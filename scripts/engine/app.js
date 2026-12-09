@@ -386,6 +386,7 @@ function viewPart(f) {
           <span class="tc-meta">${n} problems${done ? " · ✓ read" : ""}</span></a>`;
       }).join("")}
     </div>
+    <div class="palace"><h3 class="sub">Walk the memory palace — ${f.patterns.length} stations in order</h3><p class="practice-lede">Picture walking through this part as a familiar place. At each station sits one pattern's memory hook. Reciting the walk in order is a complete recall drill for the whole part.</p><ol>${f.patterns.map(p => `<li><b>${p.id}</b> — ${esc(p.mnemonic || p.cue || "")}</li>`).join("")}</ol></div>
     <div class="ch-nav"><span></span><a class="next" href="#/read/${f.patterns[0].id}">Begin part ${f.id} →<b>${esc(f.patterns[0].name)}</b></a></div>
   </div>`;
 }
@@ -457,7 +458,7 @@ function viewChapter(ch) {
     ${hasTraps ? H("Traps that cost real interviews", "", "traps") + `<ul class="traps">${mod.pitfalls.map(p => `<li>${p}</li>`).join("")}</ul>` : ""}
 
     ${H(`Practice — problems of this pattern <span class="ch-count">${probs.length}</span>`, "", "practice")}
-    ${probs.length ? `<p class="practice-lede">These are exactly the ${probs.length} course questions tagged with this pattern. Read the concepts above first. Open a problem in your course — or on LeetCode where a twin exists (linked on each card) — attempt it, and reveal hints here only when stuck. Mark solved when done.</p>` : `<p class="practice-lede">This is an <b>awareness pattern</b>: the course has no direct problem for it, which is itself useful knowledge — interviews expect recognition and the reduction, not a from-scratch implementation. Practice with the worked examples above, then try the related chapters: ${({"H16": ["H2", "H8", "C4"], "F5": ["F6", "C4"]}[ch.id] || []).map(r => `<a href="#/read/${r}">chapter ${r}</a>`).join(", ")}.</p>`}
+    ${probs.length ? `<p class="practice-lede">These are exactly the ${probs.length} course questions tagged with this pattern. Read the concepts above first. Open a problem in your course — or on LeetCode where a twin exists (linked on each card) — attempt it cold for at least 10 minutes before any hint: struggling first is what makes the hint stick afterward. Mark solved when done.</p>` : `<p class="practice-lede">This is an <b>awareness pattern</b>: the course has no direct problem for it, which is itself useful knowledge — interviews expect recognition and the reduction, not a from-scratch implementation. Practice with the worked examples above, then try the related chapters: ${({"H16": ["H2", "H8", "C4"], "F5": ["F6", "C4"]}[ch.id] || []).map(r => `<a href="#/read/${r}">chapter ${r}</a>`).join(", ")}.</p>`}
     ${probs.length ? `<div class="chips filter">
       ${["all", "easy", "medium", "hard"].map(d => `<button class="chip ${practiceFilter === d ? "cy" : ""}" data-filter="${d}">${d === "all" ? "All (" + probs.length + ")" : d[0].toUpperCase() + d.slice(1) + " (" + probs.filter(p => (p.difficulty || "").toLowerCase() === d).length + ")"}</button>`).join("")}
     </div>` : ""}
@@ -492,7 +493,7 @@ function problemCard(ctx, p, i) {
   </div>`;
 }
 
-function viewPlan() { return `<div class="chapter"><h1 class="ch-title">How to read this book</h1><p class="ch-lede">${DATA.plan.intro || ""}</p>` + (DATA.plan.phases || []).map((p, i) => `<div class="phase"><div class="pnum">${i + 1}</div><div class="pbody"><h4>${esc(p.title)}</h4><p>${p.html || ""}</p><div class="chips">${(p.items || []).map(x => `<a class="chip cy" href="#${x.r}">${esc(x.t)}</a>`).join("")}</div></div></div>`).join("") + `<h2 class="sec">Recognition meta-rules</h2>${DATA.metaRulesHtml || ""}</div>`; }
+function viewPlan() { return `<div class="chapter"><h1 class="ch-title">How to read this book</h1><p class="ch-lede">${DATA.plan.intro || ""}</p>` + `<div class="drill-box"><div class="drill-cue"><b>The evidence-based chapter loop (25 minutes)</b></div><ol class="session-loop"><li><b>Cold recall (2 min):</b> before opening the chapter, write what pattern you think a core problem needs — generation before instruction.</li><li><b>Plain idea (§1–2):</b> read until you can retell it in your own words out loud (elaboration beats highlighting).</li><li><b>Depth (§3):</b> play the animation, then predict each step before clicking Next.</li><li><b>Worked examples (§4):</b> cover the solution; produce the last step yourself.</li><li><b>Recall (§5→drill):</b> answer the Recall questions cold; only then mark the chapter read — it enters tomorrow's review queue.</li><li><b>Practice:</b> core ladder top-to-bottom, hints only after 10 cold minutes.</li></ol><p>Why: retrieval practice, spacing, interleaving, and elaboration outperform re-reading (Brown, Roediger &amp; McDermott, <em>Make It Stick</em>); meaning before procedure and dual verbal+visual coding build durable memory (Willingham, <em>Why Don't Students Like School?</em>); tight feedback loops and first-principles models drive fast skill growth (Young, <em>Ultralearning</em>).</p></div>` + (DATA.plan.phases || []).map((p, i) => `<div class="phase"><div class="pnum">${i + 1}</div><div class="pbody"><h4>${esc(p.title)}</h4><p>${p.html || ""}</p><div class="chips">${(p.items || []).map(x => `<a class="chip cy" href="#${x.r}">${esc(x.t)}</a>`).join("")}</div></div></div>`).join("") + `<h2 class="sec">Recognition meta-rules</h2>${DATA.metaRulesHtml || ""}</div>`; }
 
 function viewFoundations(f) {
   return `<div class="chapter"><div class="ch-kicker">FRONT MATTER</div><h1 class="ch-title">${esc(f.title)}</h1><p class="ch-lede">${esc(f.sub || "")}</p>` +
@@ -577,6 +578,7 @@ function viewReview() {
     ${upcoming.length ? upcoming.slice(0, 10).map(x => `<div class="srs-up"><a href="#/read/${x.c.id}">${esc(x.c.id + " · " + x.c.name)}</a><span>step ${x.st + 1}/5 · ${fmt(x.dueAt)}</span></div>`).join("") : '<p class="practice-lede">Nothing scheduled.</p>'}
     <h2 class="ch-h"><span class="hnum">✓</span>How the stretching works</h2>
     <div class="prose"><p>When you mark a chapter read, it is scheduled for tomorrow. Revisit it, try its <em>Recall</em> questions cold, then:</p>
+    <p><strong>Retrieval first (the whole point):</strong> answer from memory <em>before</em> re-reading anything. Re-reading first feels fluent but creates weak memory — psychologists call the durable kind the <em>testing effect</em>: pulling an answer out of memory is what makes it stay. If you cannot recall it, that struggle is the learning, not a failure.</p>
     <ul><li><b>Got it</b> → next review stretches (1 → 3 → 7 → 14 → 30 days), then the chapter is mastered.</li>
     <li><b>Still fuzzy</b> → it comes back tomorrow at step 1. No shame — that reset is exactly how the spacing effect works.</li></ul>
     <p>Prefer Anki? Export the deck above (222 cards: one recognition + one recall card per pattern) and import it in Anki desktop: File → Import → select the .tsv, separator Tab, allow HTML.</p></div>
@@ -629,7 +631,7 @@ function bindQuiz() {
       x.disabled = true;
     });
     const ch = CH_BY_ID[QUIZ.correct];
-    $("#quiz-feedback").innerHTML = `<div class="ex-why"><b>${ok ? "✓ Correct — " : "✗ Not quite — "}it is ${QUIZ.correct} · ${esc(ch.name)}.</b> ${esc(ch.boils || "")} <a href="#/read/${ch.id}">Open the chapter →</a></div>`;
+    $("#quiz-feedback").innerHTML = `<div class="ex-why"><b>${ok ? "✓ Correct — " : "✗ Not quite — "}it is ${QUIZ.correct} · ${esc(ch.name)}.</b> ${esc(ch.boils || "")}<br><b>Trigger to memorize:</b> ${esc(ch.cue || "")} <a href="#/read/${ch.id}">Open the chapter →</a></div>`;
     $("#quiz-next-wrap").hidden = false;
   }));
   const nx = $("#quiz-next");

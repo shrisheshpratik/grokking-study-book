@@ -429,6 +429,12 @@ table.md tr:hover td { background: rgba(34,211,238,.03); }
 .quiz-opt.correct { border-color: var(--green); background: rgba(52,211,153,.1); color: var(--text); }
 .quiz-opt.wrong { border-color: var(--red); background: rgba(248,113,113,.08); opacity: .75; }
 .quiz-opt:disabled { cursor: default; }
+.palace { margin: 28px 0; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+.palace ol { margin: 8px 0 4px 22px; font-family: var(--serif); font-size: 15.5px; line-height: 1.8; color: var(--text2); }
+.palace li b { color: var(--cyan); font-family: var(--mono); font-size: 12.5px; }
+.session-loop { margin: 10px 0 12px 22px; line-height: 1.75; color: var(--text2); font-size: 14.5px; }
+.session-loop li { margin: 6px 0; }
+.session-loop li::marker { color: var(--cyan); font-weight: 700; }
 .srs-card .p-foot { margin-top: 10px; }
 .srs-up { display: flex; justify-content: space-between; gap: 12px; padding: 9px 14px; margin: 6px 0; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; }
 .srs-up span { color: var(--text3); white-space: nowrap; }
