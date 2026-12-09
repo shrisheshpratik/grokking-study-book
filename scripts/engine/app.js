@@ -51,7 +51,7 @@ function buildNav() {
   const g = [];
   g.push(group("The Book", [item("/", "✦", "Cover & Contents"), item("/plan", "➤", "How to read / Study plan")]));
   g.push(group("Front matter", DATA.foundations.map(f => item("/foundations/" + f.id, "§", f.title))));
-  g.push(group("Memory gym", [item("/palace", "âŒ‚", "Memory palace"), item("/review", "â—·", "Review queue"), item("/quiz", "?", "Pattern quiz")]));
+  g.push(group("Memory gym", [item("/palace", "Pal", "Memory palace"), item("/review", "Rev", "Review queue"), item("/quiz", "?", "Pattern quiz")]));
   for (const f of DATA.atlas.families) {
     g.push(group("Part " + f.id + " · " + f.name.split(" ")[0], f.patterns.map((p, i) =>
       item("/read/" + p.id, f.id + (i + 1), p.name))));
@@ -69,7 +69,7 @@ function buildNav() {
   });
 }
 const group = (name, items) =>
-  `<div class="nav-group"><button class="nav-head">${esc(name)}<span class="chev">â–¼</span></button><div class="nav-items">${items.join("")}</div></div>`;
+  `<div class="nav-group"><button class="nav-head">${esc(name)}<span class="chev">▼</span></button><div class="nav-items">${items.join("")}</div></div>`;
 const item = (r, n, t) => `<a class="nav-item" data-r="${r}" href="#${r}"><span class="n">${esc(n)}</span><span class="t">${esc(t)}</span><span class="done-dot" hidden></span></a>`;
 function markActive() {
   const r = route();
@@ -105,7 +105,7 @@ function vizHTML(spec) {
     <div class="v-stage"></div><div class="v-note"></div>
     <div class="v-track"><i style="width:0%"></i></div>
     <div class="v-controls">
-      <button data-a="prev">‹ Prev</button><button data-a="play" class="play">▶ Play</button>
+      <button data-a="prev">‹ Prev</button><button data-a="play" class="play">Play</button>
       <button data-a="next">Next ›</button><span class="count"></span>
     </div></div>`;
 }
@@ -122,7 +122,7 @@ function mountViz() {
       $(".v-track i", el).style.width = ((st.i + 1) / st.spec.frames.length * 100) + "%";
     };
     st.show = show;
-    const stop = () => { if (st.timer) { clearInterval(st.timer); st.timer = null; } const b = $('[data-a=play]', el); if (b) b.textContent = "â–¶ Play"; };
+    const stop = () => { if (st.timer) { clearInterval(st.timer); st.timer = null; } const b = $('[data-a=play]', el); if (b) b.textContent = "Play"; };
     st.stop = stop;
     el.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
@@ -136,7 +136,7 @@ function mountViz() {
           if (st.i >= st.spec.frames.length - 1) st.i = 0;
           show();
           st.timer = setInterval(() => { if (st.i >= st.spec.frames.length - 1) { stop(); return; } st.i++; show(); }, st.spec.speed || 1500);
-          b.textContent = "❚❚ Pause";
+          b.textContent = "Pause";
         }
       }
     });
@@ -178,7 +178,7 @@ function arrSVG(f, W, type) {
       const y = y0 + (vals.length - 1 - i) * (ch + 4);
       s += `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="7" class="${cellClass(f, i)}"/><text x="${x + cw / 2}" y="${y + ch / 2}" class="celltxt">${esc(v)}</text>`;
     });
-    s += `<text x="${x + cw + 16}" y="${y0 + 10}" class="lbl cy">top â†‘</text>`;
+    s += `<text x="${x + cw + 16}" y="${y0 + 10}" class="lbl cy">top ↑</text>`;
     (f.labels || []).forEach(l => { s += `<text x="${x - 14}" y="${y0 + (vals.length - 1 - l.at) * (ch + 4) + ch / 2}" class="lbl ${l.c || ""}" text-anchor="end">${esc(l.t)}</text>`; });
     return s;
   }
@@ -220,7 +220,7 @@ function listSVG(f, W) {
     if (i < n - 1) s += `<path d="M${x + cw},${y + ch / 2} L${x + cw + 14},${y + ch / 2}" class="edge" marker-end="url(#varrow)"/>`;
     if (nd.lbl) s += `<text x="${x + cw / 2}" y="${y - 12}" class="lbl ${nd.lc || "cy"}" text-anchor="middle">${esc(nd.lbl)}</text>`;
   });
-  s += `<text x="${x0 + n * (cw + 18) - 18 + 8}" y="${y + ch / 2}" class="lbl">âˆ…</text>`;
+  s += `<text x="${x0 + n * (cw + 18) - 18 + 8}" y="${y + ch / 2}" class="lbl">∅</text>`;
   for (const [name, at] of Object.entries(f.marks || {})) {
     if (at == null || at < 0) continue;
     const x = x0 + at * (cw + 18) + cw / 2;
@@ -365,7 +365,7 @@ function viewCover() {
         return `<a class="toc-part" href="#/part/${f.id}">
           <span class="tp-id">${f.id}</span>
           <span class="tp-body"><b>${esc(f.name)}</b><i>${f.patterns.length} chapters · ${done} read</i></span>
-          <span class="tp-arrow">â†’</span></a>`;
+          <span class="tp-arrow">→</span></a>`;
       }).join("")}
     </div>
     <h2 class="sec">Front matter & companion</h2>
@@ -373,7 +373,7 @@ function viewCover() {
       ${DATA.foundations.map(f => `<div class="card" data-nav="/foundations/${f.id}"><span class="k">FRONT MATTER</span><h4>${esc(f.title)}</h4><p>${esc(f.sub || "")}</p></div>`).join("")}
       <div class="card" data-nav="/plan"><span class="k">APPENDIX</span><h4>Study plan & recognition rules</h4><p>14 phases, constraint budgets, and the meta-rules that pick patterns for you.</p></div>
       <div class="card" data-nav="/palace"><span class="k">MEMORY GYM</span><h4>Memory palace</h4><p>Walk ten themed palaces — every pattern is a vivid station on a journey you can tour, test yourself on, and revisit.</p></div>
-      <div class="card" data-nav="/review"><span class="k">MEMORY GYM</span><h4>Review queue</h4><p>Spaced repetition (1â†’3â†’7â†’14â†’30 days) seeded by the chapters you mark read, plus one-click Anki export.</p></div>
+      <div class="card" data-nav="/review"><span class="k">MEMORY GYM</span><h4>Review queue</h4><p>Spaced repetition (1→3→7→14→30 days) seeded by the chapters you mark read, plus one-click Anki export.</p></div>
       <div class="card" data-nav="/quiz"><span class="k">MEMORY GYM</span><h4>Pattern quiz</h4><p>See a real question, name its pattern. Recognition is the first interview skill — drill it cold.</p></div>
     </div>
     <div class="footer-note">Original study material written to accompany your purchased Educative course. Practice links open your licensed lessons.</div>
@@ -396,7 +396,7 @@ function viewPart(f) {
       }).join("")}
     </div>
     <div class="palace"><h3 class="sub">Walk the memory palace — ${f.patterns.length} stations in order</h3><p class="practice-lede">Picture walking through this part as a familiar place. At each station sits one pattern's memory hook. Reciting the walk in order is a complete recall drill for the whole part.</p><ol>${f.patterns.map(p => `<li><b>${p.id}</b> — ${esc(p.mnemonic || p.cue || "")}</li>`).join("")}</ol></div>
-    <div class="ch-nav"><span></span><a class="next" href="#/read/${f.patterns[0].id}">Begin part ${f.id} â†’<b>${esc(f.patterns[0].name)}</b></a></div>
+    <div class="ch-nav"><span></span><a class="next" href="#/read/${f.patterns[0].id}">Begin part ${f.id} →<b>${esc(f.patterns[0].name)}</b></a></div>
   </div>`;
 }
 
@@ -430,9 +430,9 @@ function viewChapter(ch) {
     <h1 class="ch-title">${esc(ch.name)}</h1>
     <div class="ch-meta">
       ${(ch.complexity || []).map(c => `<span class="chip am">${esc(c)}</span>`).join("")}
-      <a class="chip cy" href="#practice" data-scroll="practice">${probs.length} practice problems â†“</a>
-      ${hasEx ? `<a class="chip gr" href="#examples" data-scroll="examples">${ch.examples.length} worked examples â†“</a>` : ""}
-      ${mod ? `<a class="chip vi" href="#/module/${mod.id}">course companion: module ${mod.num} â†—</a>` : ""}
+      <a class="chip cy" href="#practice" data-scroll="practice">${probs.length} practice problems ↓</a>
+      ${hasEx ? `<a class="chip gr" href="#examples" data-scroll="examples">${ch.examples.length} worked examples ↓</a>` : ""}
+      ${mod ? `<a class="chip vi" href="#/module/${mod.id}">course companion: module ${mod.num} ↗</a>` : ""}
       <button class="markread ${read ? "on" : ""}" data-read="chap:${ch.id}">${read ? "✓ Chapter read" : "Mark chapter read"}</button>
     </div>
     <nav class="ch-toc"><span class="t">In this chapter</span>
@@ -491,14 +491,14 @@ function viewChapter(ch) {
 function problemCard(ctx, p, i) {
   const key = (p.mod || ctx.mod || ctx.id) + ":" + (p.name || i);
   const on = PROG.solved[key];
-  const tags = ctx.num ? (p.atlas || []).map(a => `<a class="chip cy" href="#/read/${a}">chapter ${a} â†—</a>`).join("") : "";
+  const tags = ctx.num ? (p.atlas || []).map(a => `<a class="chip cy" href="#/read/${a}">chapter ${a} ↗</a>`).join("") : "";
   return `<div class="card problem">
     <div class="p-head"><h4>${esc(p.name)}</h4>${p.difficulty ? `<span class="diff ${p.difficulty.toLowerCase()}">${esc(p.difficulty)}</span>` : ""}</div>
     <div class="ask">${p.ask || ""}</div>
     <div class="chips">${p.tier === "core" && ctx.id === p.corePattern ? `<span class="chip gr" title="${esc(p.coreReason || "")}">★ Core ladder${p._ladderN ? " #" + p._ladderN : ""}</span>` : ""}${tags}${(p.concepts || []).map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
     <div class="hints">${(p.hints || []).map((h, j) => `<details><summary>Hint ${j + 1}</summary><div class="h-body">${h}</div></details>`).join("")}
     ${p.pitfall ? `<details><summary>Trap to avoid</summary><div class="h-body">${p.pitfall}</div></details>` : ""}</div>
-    <div class="p-foot">${p.url ? `<a href="${esc(p.url)}" target="_blank">Open in course â†—</a>` : ""}
+    <div class="p-foot">${p.url ? `<a href="${esc(p.url)}" target="_blank">Open in course ↗</a>` : ""}
       ${p.lc ? `<a class="chip" href="${esc(p.lc.url)}" target="_blank" title="${esc("LeetCode #" + p.lc.n + " · " + p.lc.title)}">LeetCode #${esc(p.lc.n)}${p.lc.paid ? " · Premium" : ""} ↗</a>` : ""}
       <button class="solved-toggle ${on ? "on" : ""}" data-solved="${esc(key)}">${on ? "✓ Solved" : "Mark solved"}</button></div>
   </div>`;
@@ -533,8 +533,8 @@ function viewModule(m) {
   return `<div class="chapter"><div class="ch-kicker">COURSE COMPANION · MODULE ${String(m.num).padStart(2, "0")}</div>
   <h1 class="ch-title">${esc(m.title)}</h1>
   <p class="ch-lede">${esc(m.tagline || "")}</p>
-  <div class="ch-meta">${(m.atlas || []).map(a => `<a class="chip cy" href="#/read/${a}">chapter ${a} â†—</a>`).join("")}
-    ${m.courseUrl ? `<a class="chip" href="${esc(m.courseUrl)}" target="_blank">course â†—</a>` : ""}</div>
+  <div class="ch-meta">${(m.atlas || []).map(a => `<a class="chip cy" href="#/read/${a}">chapter ${a} ↗</a>`).join("")}
+    ${m.courseUrl ? `<a class="chip" href="${esc(m.courseUrl)}" target="_blank">course ↗</a>` : ""}</div>
   ${toc ? `<div class="toc-inline"><div class="t">In this chapter</div>${toc}</div>` : ""}
   ${(m.sections || []).map(sectionHTML).join("")}
   ${m.template ? `<h2 class="sec" id="template">The template<span class="anchor">#</span></h2>${codeHTML(m.template)}` : ""}
@@ -583,17 +583,17 @@ function viewReview() {
     <div class="ch-kicker">MEMORY GYM · SPACED REPETITION</div>
     <h1 class="ch-title">Review queue</h1>
     <p class="ch-lede">Patterns stick when you revisit them just as you are about to forget — after 1 day, then 3, 7, 14, 30. Mark a chapter read and it enters this queue automatically. Due: <b>${due.length}</b> · mastered: <b>${mastered}</b> · started: <b>${started}/${CHAPTERS.length}</b>.</p>
-    <div class="cover-cta"><button class="btn-primary" id="anki-export">Export Anki deck (.tsv)</button><a class="btn-ghost" href="#/quiz">Train recall with the pattern quiz â†’</a></div>
+    <div class="cover-cta"><button class="btn-primary" id="anki-export">Export Anki deck (.tsv)</button><a class="btn-ghost" href="#/quiz">Train recall with the pattern quiz →</a></div>
     <h2 class="ch-h"><span class="hnum">!</span>Due now (${due.length})</h2>
     ${due.length ? due.map(card).join("") : `<p class="practice-lede">Nothing due. Read a chapter and mark it read — it will appear here tomorrow. ${started ? "" : "Tip: finish one chapter, then start its core ladder."}</p>`}
-    <h2 class="ch-h"><span class="hnum">â—·</span>Coming up</h2>
+    <h2 class="ch-h"><span class="hnum">»</span>Coming up</h2>
     ${upcoming.length ? upcoming.slice(0, 10).map(x => `<div class="srs-up"><a href="#/read/${x.c.id}">${esc(x.c.id + " · " + x.c.name)}</a><span>step ${x.st + 1}/5 · ${fmt(x.dueAt)}</span></div>`).join("") : '<p class="practice-lede">Nothing scheduled.</p>'}
     <h2 class="ch-h"><span class="hnum">✓</span>How the stretching works</h2>
     <div class="prose"><p>When you mark a chapter read, it is scheduled for tomorrow. Revisit it, try its <em>Recall</em> questions cold, then:</p>
     <p><strong>Retrieval first (the whole point):</strong> answer from memory <em>before</em> re-reading anything. Re-reading first feels fluent but creates weak memory — psychologists call the durable kind the <em>testing effect</em>: pulling an answer out of memory is what makes it stay. If you cannot recall it, that struggle is the learning, not a failure.</p>
-    <ul><li><b>Got it</b> â†’ next review stretches (1 â†’ 3 â†’ 7 â†’ 14 â†’ 30 days), then the chapter is mastered.</li>
+    <ul><li><b>Got it</b> → next review stretches (1 → 3 → 7 → 14 → 30 days), then the chapter is mastered.</li>
     <li><b>Still fuzzy</b> → it comes back tomorrow at step 1. No shame — that reset is exactly how the spacing effect works.</li></ul>
-    <p>Prefer Anki? Export the deck above (222 cards: one recognition + one recall card per pattern) and import it in Anki desktop: File â†’ Import â†’ select the .tsv, separator Tab, allow HTML.</p></div>
+    <p>Prefer Anki? Export the deck above (222 cards: one recognition + one recall card per pattern) and import it in Anki desktop: File → Import → select the .tsv, separator Tab, allow HTML.</p></div>
   </div>`;
 }
 
@@ -621,9 +621,9 @@ function viewQuiz() {
         <div class="ask">${QUIZ.p.ask || ""}</div>
         <div class="quiz-opts">${QUIZ.opts.map(id => { const c = CH_BY_ID[id]; return `<button class="quiz-opt" data-pick="${id}"><b>${id}</b> ${esc(c.name)}</button>` }).join("")}</div>
         <div id="quiz-feedback"></div>
-        <div class="p-foot" id="quiz-next-wrap" hidden><button class="btn-primary" id="quiz-next">Next question â†’</button>
-        ${QUIZ.p.lc ? `<a class="chip" href="${esc(QUIZ.p.lc.url)}" target="_blank">LeetCode #${esc(QUIZ.p.lc.n)} â†—</a>` : ""}
-        <a class="chip gr" href="#/read/${ch.id}">Open chapter ${ch.id} â†—</a></div>
+        <div class="p-foot" id="quiz-next-wrap" hidden><button class="btn-primary" id="quiz-next">Next question →</button>
+        ${QUIZ.p.lc ? `<a class="chip" href="${esc(QUIZ.p.lc.url)}" target="_blank">LeetCode #${esc(QUIZ.p.lc.n)} ↗</a>` : ""}
+        <a class="chip gr" href="#/read/${ch.id}">Open chapter ${ch.id} ↗</a></div>
       </div>
     </div>
     <p class="practice-lede">Why this works: recognition is a separate skill from solving, and it is the one interviews test first. Guessing wrong here costs nothing — opening the chapter and re-reading its <em>Know it when you see it</em> section is the fix.</p>
@@ -721,9 +721,9 @@ function palaceDetailHTML(ch, fam) {
     ${ch.mnemonic ? `<div class="p-story">${esc(ch.mnemonic)}</div>` : ""}
     <div class="chips">${(ch.keys || []).map(k => `<span class="chip cy">${esc(k)}</span>`).join("")}</div>
     ${ch.cue ? `<p><strong>Trigger:</strong> ${esc(ch.cue)}</p>` : ""}
-    <div class="p-foot"><a class="btn-ghost" href="#/read/${ch.id}">Open chapter ${ch.id} â†—</a>
+    <div class="p-foot"><a class="btn-ghost" href="#/read/${ch.id}">Open chapter ${ch.id} ↗</a>
     <button class="solved-toggle" data-palstep="-1" ${i === 0 ? "disabled" : ""}>← Previous station</button>
-    <button class="solved-toggle" data-palstep="1" ${i === fam.patterns.length - 1 ? "disabled" : ""}>Next station â†’</button></div>`;
+    <button class="solved-toggle" data-palstep="1" ${i === fam.patterns.length - 1 ? "disabled" : ""}>Next station →</button></div>`;
 }
 function showStation(i, fam) {
   PAL.sel = Math.max(0, Math.min(fam.patterns.length - 1, i));
@@ -744,7 +744,7 @@ function viewPalace(fam) {
     <p class="ch-lede">${esc(t.intro)}</p>
     <div class="pal-controls">
       <button data-palstep="-1">‹ Prev station</button>
-      <button data-palstep="1" class="play">Walk me through â–¸</button>
+      <button data-palstep="1" class="play">Walk me through →</button>
       <button id="pal-recall" class="${PAL.recall ? "on" : ""}">Recall mode: ${PAL.recall ? "ON (names hidden)" : "OFF"}</button>
       <span id="pal-progress" class="pal-progress">Visited ${palVisited(fam)}/${fam.patterns.length} stations</span>
     </div>
@@ -778,14 +778,14 @@ function bindPalace() {
       showStation(PAL.sel + 1, fam);
     }, 4500);
   };
-  const stopTour = () => { if (PAL.timer) { clearInterval(PAL.timer); PAL.timer = null } const b = $("#pal-tour-btn"); if (b) b.textContent = "Walk me through â–¸" };
+  const stopTour = () => { if (PAL.timer) { clearInterval(PAL.timer); PAL.timer = null } const b = $("#pal-tour-btn"); if (b) b.textContent = "Walk me through →" };
   // tag the play button (the data-palstep=1 in controls) as tour toggle
   const play = root.querySelector(".pal-controls [data-palstep='1']");
   if (play) {
     play.id = "pal-tour-btn"; play.dataset.tour = "1"; play.dataset.palstep = "";
     play.addEventListener("click", () => {
       if (PAL.timer) { stopTour() }
-      else { play.textContent = "❚❚ Pause tour"; if (PAL.sel >= fam.patterns.length - 1) showStation(0, fam); startTour() }
+      else { play.textContent = "Pause tour"; if (PAL.sel >= fam.patterns.length - 1) showStation(0, fam); startTour() }
     });
   }
   const rc = $("#pal-recall");
@@ -915,8 +915,8 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- in-app update check (Android APK builds only) ---------- */
-const APP_VERSION_CODE = 5;
-const APP_VERSION_NAME = "1.4";
+const APP_VERSION_CODE = 6;
+const APP_VERSION_NAME = "1.5";
 async function installUpdate(url) {
   const bar = document.querySelector(".app-update");
   const setStatus = t => { const s = bar && bar.querySelector(".upd-status"); if (s) s.textContent = t; };

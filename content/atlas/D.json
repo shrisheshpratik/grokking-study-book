@@ -1,7 +1,7 @@
 {
   "id": "D",
   "name": "Recursion, Backtracking & Subsets",
-  "blurb": "Choose â†’ recurse â†’ undo. The art is in dedup rules, pruning, and knowing when the exponential cost is the intended cost.",
+  "blurb": "Choose → recurse → undo. The art is in dedup rules, pruning, and knowing when the exponential cost is the intended cost.",
   "patterns": [
     {
       "id": "D1",
@@ -306,7 +306,7 @@
       "classics": [
         "Combination Sum I/II/III/IV"
       ],
-      "md": "Reuse allowed â†’ recurse with same start index; single-use â†’ start+1; duplicates â†’ D2 skip rule. If only the COUNT is asked (Combination Sum IV), order matters â†’ it is a DP (unbounded knapsack permutation count), not backtracking.\n\n**Invariant:** path sum â‰¤ target (prune when exceeding, after sorting); candidates considered in non-decreasing index order.\n\n**Classroom notes:** Dedup invariant: combinations are generated in non-decreasing candidate index order, so each multiset has one canonical order. State-space size: exponential in the number of candidates and the target. Memoization applies only to the counting version (Combination Sum IV), where order matters and states repeat; listing all combinations has no useful overlap.",
+      "md": "Reuse allowed → recurse with same start index; single-use → start+1; duplicates → D2 skip rule. If only the COUNT is asked (Combination Sum IV), order matters → it is a DP (unbounded knapsack permutation count), not backtracking.\n\n**Invariant:** path sum ≤ target (prune when exceeding, after sorting); candidates considered in non-decreasing index order.\n\n**Classroom notes:** Dedup invariant: combinations are generated in non-decreasing candidate index order, so each multiset has one canonical order. State-space size: exponential in the number of candidates and the target. Memoization applies only to the counting version (Combination Sum IV), where order matters and states repeat; listing all combinations has no useful overlap.",
       "boils": "The question secretly asks which groups of candidates add up to a target. Reuse allowed means you may stay at the same item; single-use means move forward; duplicates need the skip rule from the dedup pattern. If only the count is asked and order matters, use a notebook of answers already computed instead of listing groups.",
       "story": "Like making change with coins: try adding a coin, recurse on the remaining amount, and undo when you overshoot.",
       "when": [
@@ -640,7 +640,7 @@
           "a": "If the cache never hits, keep backtracking."
         }
       ],
-      "name": "Memoized recursion â†’ DP bridge",
+      "name": "Memoized recursion → DP bridge",
       "trigger": "recursive brute force whose call tree repeats states",
       "modules": [
         "dynamic-programming",
