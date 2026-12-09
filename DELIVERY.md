@@ -1,5 +1,12 @@
 # Grokking Study Book — delivery & hosting
 
+## 🌐 Live site & repo (deployed)
+- **Website:** https://shrisheshpratik.github.io/grokking-study-book/
+- **Repo:** https://github.com/shrisheshpratik/grokking-study-book (public, GitHub Pages from `docs/` on `main`)
+- **Update flow:** edit anything under `content/` (or `scripts/engine/`), then run
+  `powershell -File scripts\publish.ps1` — it rebuilds, copies `site/index.html` → `docs/index.html`,
+  commits, and pushes; Pages redeploys automatically in ~1 minute.
+
 ## What you got — BOOK EDITION
 A single self-contained, dark-mode, interactive HTML **book** (not a dashboard):
 **C:\Shri\Temp\grokking-study\site\index.html** — live at http://localhost:8777 (auto-start server)
