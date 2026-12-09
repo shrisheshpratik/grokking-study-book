@@ -1,0 +1,1104 @@
+[
+  {
+    "name": "X of a Kind in a Deck of Cards",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/x-of-a-kind-in-a-deck-of-cards",
+    "difficulty": "Easy",
+    "ask": "Given card values, decide if the deck can be split into groups of equal size x>=2 where every group holds identical cards.",
+    "concepts": [
+      "frequency counts",
+      "gcd of counts",
+      "divisibility"
+    ],
+    "atlas": [
+      "J5"
+    ],
+    "hints": [
+      "The group size must divide every card value's frequency—what single number ties all those divisibility requirements together?",
+      "Compute the gcd of all frequencies; a valid x exists iff that gcd is at least 2."
+    ],
+    "pitfall": "Returning true when only one card value is present but its count is prime-incompatible, or mishandling a single distinct value."
+  },
+  {
+    "name": "Smallest Range I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-range-i",
+    "difficulty": "Easy",
+    "ask": "Each array element may be shifted by at most k (once); minimize max-min of the resulting array.",
+    "concepts": [
+      "min/max adjustment",
+      "sorting",
+      "range shrink"
+    ],
+    "atlas": [],
+    "hints": [
+      "The best you can do is pull the high end down and push the low end up—what happens when those moves collide?",
+      "Sort; try raising the smallest and lowering the largest by k; if they cross, the answer collapses to 0."
+    ],
+    "pitfall": "Applying different shifts per element without respecting that each can move at most k, or assuming the answer is always original range-2k."
+  },
+  {
+    "name": "Self Dividing Numbers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/self-dividing-numbers",
+    "difficulty": "Easy",
+    "ask": "Return all integers in [left,right] divisible by every nonzero digit they contain.",
+    "concepts": [
+      "digit extraction",
+      "divisibility",
+      "range enumeration"
+    ],
+    "atlas": [],
+    "hints": [
+      "A number is self-dividing iff it is divisible by each of its decimal digits—how do you test one candidate?",
+      "For each candidate, extract digits and check divisibility; reject any containing a zero digit."
+    ],
+    "pitfall": "Dividing by zero when a digit is 0, or forgetting that 0 in any digit disqualifies the number."
+  },
+  {
+    "name": "Range Addition II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/range-addition-ii",
+    "difficulty": "Easy",
+    "ask": "After ops that increment top-left submatrices, count cells holding the maximum value.",
+    "concepts": [
+      "overlap region",
+      "min dimensions",
+      "matrix ops"
+    ],
+    "atlas": [],
+    "hints": [
+      "Only the intersection of all operations' rectangles receives every increment—what determines that intersection?",
+      "Track the smallest row count and column count across ops; the answer is their product (or m*n if no ops)."
+    ],
+    "pitfall": "Multiplying original m and n when ops shrink the hot region, or mishandling an empty ops list."
+  },
+  {
+    "name": "Construct the Rectangle",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/construct-the-rectangle",
+    "difficulty": "Easy",
+    "ask": "Given area, return [L,W] with L*W=area, L>=W, and L-W minimized.",
+    "concepts": [
+      "factor pairs",
+      "sqrt search",
+      "closest factors"
+    ],
+    "atlas": [],
+    "hints": [
+      "The closest factor pair to a square comes from factors near sqrt(area)—search downward from there.",
+      "Start at floor(sqrt(area)) and decrement until a divisor is found; pair it with area//divisor."
+    ],
+    "pitfall": "Returning [area,1] always, or searching upward from 1 and missing the nearest-to-square pair."
+  },
+  {
+    "name": "Minimum Moves to Equal Array Elements",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-moves-to-equal-array-elements",
+    "difficulty": "Medium",
+    "ask": "Increment n-1 elements by 1 per move; find minimum moves to make all elements equal.",
+    "concepts": [
+      "invariant transformation",
+      "sum/min relation",
+      "math reduction"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "Incrementing n-1 is equivalent to decrementing 1—how does that reframe the target?",
+      "Answer equals sum(nums)-n*min(nums); each move closes one unit of gap to the minimum."
+    ],
+    "pitfall": "Simulating moves (TLE) or using max instead of min as the anchor."
+  },
+  {
+    "name": "Angle Between Hands of a Clock",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/angle-between-hands-of-a-clock",
+    "difficulty": "Medium",
+    "ask": "Given hour and minutes, return the smaller angle in degrees between clock hands.",
+    "concepts": [
+      "angle positions",
+      "modular degrees",
+      "min of two arcs"
+    ],
+    "atlas": [
+      "J8"
+    ],
+    "hints": [
+      "Each hand's position is a linear function of time—what are the two rates?",
+      "Minute hand = 6*minutes; hour hand = 30*hour + 0.5*minutes; take min(|diff|, 360-|diff|)."
+    ],
+    "pitfall": "Ignoring the hour hand's movement due to minutes, or returning the larger angle instead of the smaller."
+  },
+  {
+    "name": "Type of Triangle",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/type-of-triangle",
+    "difficulty": "Easy",
+    "ask": "Given three side lengths, classify as equilateral/isosceles/scalene or none if invalid.",
+    "concepts": [
+      "triangle inequality",
+      "side equality",
+      "classification"
+    ],
+    "atlas": [
+      "J8"
+    ],
+    "hints": [
+      "Validity requires all three pairwise triangle inequalities—what simple checks cover them?",
+      "Sort sides; valid iff a+b>c (then others hold); classify by equality count."
+    ],
+    "pitfall": "Checking only a+b>c without sorting, or misclassifying isosceles when all three equal."
+  },
+  {
+    "name": "Convert Binary Number in a Linked List to Integer",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/convert-binary-number-in-a-linked-list-to-integer",
+    "difficulty": "Easy",
+    "ask": "Interpret a linked list of 0/1 nodes (MSB at head) as a binary number and return its decimal value.",
+    "concepts": [
+      "binary accumulation",
+      "linked list",
+      "shift-left"
+    ],
+    "atlas": [
+      "J3"
+    ],
+    "hints": [
+      "Processing MSB-first, each step doubles the accumulated value and adds the new bit—what recurrence is that?",
+      "result = result*2 + node.val while traversing; no need to store bits."
+    ],
+    "pitfall": "Treating the list as little-endian, or overflowing by building a huge binary string unnecessarily."
+  },
+  {
+    "name": "Count the Hidden Sequences",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-hidden-sequences",
+    "difficulty": "Medium",
+    "ask": "Given adjacent differences and bounds [lower,upper], count how many starting values yield a valid hidden array staying in range.",
+    "concepts": [
+      "prefix sums of differences",
+      "range feasibility",
+      "counting starts"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "All elements are determined by the start value plus prefix sums of differences—what range of starts keeps every element in bounds?",
+      "Compute min/max prefix; the number of valid starts is upper-lower+1 minus (max-min), clamped at 0."
+    ],
+    "pitfall": "Counting starts without considering the full prefix range, or off-by-one in inclusive bounds."
+  },
+  {
+    "name": "Find N Unique Integers Sum up to Zero",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-n-unique-integers-sum-up-to-zero",
+    "difficulty": "Easy",
+    "ask": "Construct n distinct integers whose sum is zero.",
+    "concepts": [
+      "symmetric pairs",
+      "construction",
+      "parity handling"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "Pairs of opposites sum to zero—how do you handle odd n?",
+      "Emit pairs (-i,i) for i=1..floor(n/2); if n is odd add 0."
+    ],
+    "pitfall": "Duplicating a value or forgetting the zero for odd n."
+  },
+  {
+    "name": "Water Bottles",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/water-bottles",
+    "difficulty": "Easy",
+    "ask": "Start with numBottles full; trade numExchange empties for one full; maximize total drunk.",
+    "concepts": [
+      "exchange simulation",
+      "empty tracking",
+      "greedy trading"
+    ],
+    "atlas": [],
+    "hints": [
+      "Each trade converts empties to one more drink and one more empty—when does it stop?",
+      "Simulate or use formula: total = numBottles + (numBottles-1)//(numExchange-1)."
+    ],
+    "pitfall": "Stopping early when empties still allow another trade, or miscounting the empty from the last drunk bottle."
+  },
+  {
+    "name": "Excel Sheet Column Title",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/excel-sheet-column-title",
+    "difficulty": "Easy",
+    "ask": "Convert a positive integer to its Excel column title (bijective base-26, A..Z).",
+    "concepts": [
+      "bijective base-26",
+      "divmod",
+      "no zero digit"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "This is base-26 but with digits 1..26 instead of 0..25—how does that shift the divmod?",
+      "Decrement n before each mod 26; prepend chr(ord('A')+rem); divide by 26."
+    ],
+    "pitfall": "Using standard base-26 with 0..25 (off by one, 'Z' breaks), or forgetting to decrement before division."
+  },
+  {
+    "name": "Ugly Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/ugly-number",
+    "difficulty": "Easy",
+    "ask": "Return whether n's prime factors are only 2,3,5 (1 counts as ugly).",
+    "concepts": [
+      "prime factors",
+      "divisibility",
+      "factor stripping"
+    ],
+    "atlas": [
+      "J4"
+    ],
+    "hints": [
+      "If n is ugly, repeatedly dividing out 2,3,5 should leave 1—what remains otherwise?",
+      "Divide n by 2,3,5 as long as divisible; return n==1 (and n>0)."
+    ],
+    "pitfall": "Returning true for n<=0, or not handling n=1."
+  },
+  {
+    "name": "Reach a Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reach-a-number",
+    "difficulty": "Medium",
+    "ask": "Starting at 0, move i steps on move i (either direction); minimum moves to reach target.",
+    "concepts": [
+      "triangular numbers",
+      "parity",
+      "move count"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "After k moves the reachable positions have the same parity as 1+...+k—how many moves until target is reachable?",
+      "Increase k until triangular sum >= |target| and same parity; then answer k."
+    ],
+    "pitfall": "Ignoring parity (returning first k with sum>=target), or not taking absolute value of target."
+  },
+  {
+    "name": "Fraction Addition and Subtraction",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/fraction-addition-and-subtraction",
+    "difficulty": "Medium",
+    "ask": "Evaluate a string of fraction additions/subtractions and return an irreducible fraction.",
+    "concepts": [
+      "common denominator",
+      "gcd reduction",
+      "string parsing"
+    ],
+    "atlas": [
+      "J5"
+    ],
+    "hints": [
+      "Combine fractions under a common denominator; what reduces the result?",
+      "Use lcm of denominators (or product), accumulate numerator; reduce by gcd at the end."
+    ],
+    "pitfall": "Not reducing the final fraction, or mishandling negative signs and the leading +."
+  },
+  {
+    "name": "Solve the Equation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/solve-the-equation",
+    "difficulty": "Medium",
+    "ask": "Solve a linear equation in x (with integer coefficients) returning x=#, 'Infinite solutions', or 'No solution'.",
+    "concepts": [
+      "linear equation",
+      "coefficient aggregation",
+      "case analysis"
+    ],
+    "atlas": [],
+    "hints": [
+      "Collect x-coefficients and constants on each side—what three cases arise?",
+      "Parse terms; if coeff_x==0: infinite if const==0 else no solution; else x=-const/coeff_x."
+    ],
+    "pitfall": "Mishandling signs of moved terms, or dividing when coeff_x is zero."
+  },
+  {
+    "name": "Bulb Switcher II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/bulb-switcher-ii",
+    "difficulty": "Medium",
+    "ask": "n bulbs all on; four button types toggle subsets; after exactly presses presses, count distinct configurations.",
+    "concepts": [
+      "state space",
+      "button combinations",
+      "n small/large"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "For n large only the first few bulbs matter—what is the effective state space?",
+      "If n>=3, state depends on first 3 bulbs and button parity; enumerate reachable states for small presses."
+    ],
+    "pitfall": "Simulating all n bulbs for large n (unnecessary), or not accounting for pressing a button multiple times cancelling."
+  },
+  {
+    "name": "Escape The Ghosts",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/escape-the-ghosts",
+    "difficulty": "Medium",
+    "ask": "Decide if you can reach target on a grid before any ghost, moving simultaneously.",
+    "concepts": [
+      "Manhattan distance",
+      "ghost interception",
+      "shortest path"
+    ],
+    "atlas": [
+      "J8"
+    ],
+    "hints": [
+      "You win if your Manhattan distance to target is strictly less than every ghost's—why strict?",
+      "Compare dist(you,target) < dist(ghost,target) for all ghosts; equality means interception."
+    ],
+    "pitfall": "Using <= instead of <, or ignoring that ghosts can intercept at the destination."
+  },
+  {
+    "name": "Prime Palindrome",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/prime-palindrome",
+    "difficulty": "Medium",
+    "ask": "Find smallest prime palindrome >= n.",
+    "concepts": [
+      "primality",
+      "palindrome construction",
+      "search"
+    ],
+    "atlas": [
+      "J4"
+    ],
+    "hints": [
+      "Generate palindromes in increasing order and test primality—how to generate efficiently?",
+      "Enumerate by half-length; for each half build palindrome, test prime; handle even/odd lengths."
+    ],
+    "pitfall": "Testing all integers for primality without palindrome filter (slow), or missing palindromes of even length."
+  },
+  {
+    "name": "Consecutive Numbers Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/consecutive-numbers-sum",
+    "difficulty": "Hard",
+    "ask": "Count ways to write n as sum of consecutive positive integers.",
+    "concepts": [
+      "odd factors",
+      "number theory",
+      "counting representations"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "A run of k terms has average n/k; what does that imply about k?",
+      "Count odd divisors k of n with k*(k+1)/2 <= n; equivalently count odd factors of n."
+    ],
+    "pitfall": "Brute force over starting points for n up to 1e9 (TLE), or counting non-positive sequences."
+  },
+  {
+    "name": "Count of Matches in Tournament",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-of-matches-in-tournament",
+    "difficulty": "Easy",
+    "ask": "n teams play single-elimination with byes for odd counts; return total matches until one winner. n up to 200.",
+    "concepts": [
+      "elimination counting",
+      "invariant",
+      "simple formula"
+    ],
+    "atlas": [],
+    "hints": [
+      "Every match eliminates exactly one team—what invariant gives the total?",
+      "Total matches = n-1 regardless of byes."
+    ],
+    "pitfall": "Simulating rounds and miscounting byes, or returning n/2."
+  },
+  {
+    "name": "Calculate Money in Leetcode Bank",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/calculate-money-in-leetcode-bank",
+    "difficulty": "Easy",
+    "ask": "Deposit pattern: week k Monday deposits k, increasing by 1 each day; total after n days.",
+    "concepts": [
+      "arithmetic series",
+      "weekly blocks",
+      "prefix sums"
+    ],
+    "atlas": [],
+    "hints": [
+      "Group deposits into complete weeks plus a remainder—what's each week's sum?",
+      "Full weeks contribute k*28-ish; compute week by week or closed form; add remainder days."
+    ],
+    "pitfall": "Off-by-one in week/day indexing, or summing days as flat 1..n."
+  },
+  {
+    "name": "Count Square Sum Triples",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-square-sum-triples",
+    "difficulty": "Easy",
+    "ask": "Count triples (a,b,c) with 1<=a,b,c<=n and a^2+b^2=c^2.",
+    "concepts": [
+      "Pythagorean triples",
+      "nested loops",
+      "counting ordered pairs"
+    ],
+    "atlas": [
+      "J8"
+    ],
+    "hints": [
+      "a,b symmetric; iterate a,b and check if c is integer and <=n.",
+      "Use a set of squares or sqrt check; count both (a,b) and (b,a)."
+    ],
+    "pitfall": "Counting unordered pairs once when problem counts ordered (a,b), or sqrt precision errors."
+  },
+  {
+    "name": "Convert to Base -2",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/convert-to-base-2",
+    "difficulty": "Medium",
+    "ask": "Convert nonnegative n to its base -2 representation.",
+    "concepts": [
+      "negative base",
+      "divmod adjustment",
+      "string build"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "Standard divmod with negative base can yield negative remainders—how to fix?",
+      "While n: rem=n%(-2) may be negative; if rem<0 add 2 to rem and increment n; prepend rem."
+    ],
+    "pitfall": "Using n//(-2) without adjusting negative remainder, producing invalid digits."
+  },
+  {
+    "name": "Path In Zigzag Labelled Binary Tree",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/path-in-zigzag-labelled-binary-tree",
+    "difficulty": "Medium",
+    "ask": "Given a node label in a zigzag-labelled complete binary tree, return root-to-node path labels.",
+    "concepts": [
+      "tree levels",
+      "label mapping",
+      "parent formula"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "Labels reverse per level; map a label to its position, then parent position.",
+      "Compute level; normalize label to standard position via mirror; parent = pos//2; map back."
+    ],
+    "pitfall": "Assuming standard binary tree parent label without accounting for zigzag reversal."
+  },
+  {
+    "name": "Maximum of Absolute Value Expression",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-of-absolute-value-expression",
+    "difficulty": "Medium",
+    "ask": "Max over i,j of |arr1[i]-arr1[j]| + |arr2[i]-arr2[j]| + |i-j|.",
+    "concepts": [
+      "absolute value identity",
+      "sign cases",
+      "linear scan"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "|x|+|y|+|z| max over choices equals max over 2^3 sign combinations—how to compute each in O(n)?",
+      "For each of 8 sign combos, compute max and min of s1*arr1[i]+s2*arr2[i]+s3*i; take max difference."
+    ],
+    "pitfall": "O(n^2) double loop (TLE for 40000), or missing sign combinations."
+  },
+  {
+    "name": "Sum of Digits in Base K",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-digits-in-base-k",
+    "difficulty": "Easy",
+    "ask": "Convert n from base 10 to base k and return the sum of the resulting digits. n <= 100 and k between 2 and 10.",
+    "concepts": [
+      "base conversion",
+      "digit sum",
+      "divmod loop"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "Repeatedly take n mod k and divide by k—what accumulates?",
+      "Sum remainders while n>0."
+    ],
+    "pitfall": "Infinite loop when k=1 (not in constraints) or mishandling n=0."
+  },
+  {
+    "name": "Check If It Is a Good Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-it-is-a-good-array",
+    "difficulty": "Hard",
+    "ask": "Can some subset, each multiplied by an integer, sum to 1? (linear Diophantine / Bézout).",
+    "concepts": [
+      "gcd of array",
+      "Bézout identity",
+      "subset combination"
+    ],
+    "atlas": [
+      "J5"
+    ],
+    "hints": [
+      "The set of all integer combinations of the numbers is exactly multiples of their gcd—what must gcd be?",
+      "Return gcd of all nums == 1."
+    ],
+    "pitfall": "Checking pairwise gcds instead of overall gcd, or assuming subset (not all) changes gcd."
+  },
+  {
+    "name": "A Number After a Double Reversal",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/a-number-after-a-double-reversal",
+    "difficulty": "Easy",
+    "ask": "Reverse num, then reverse again; does it equal num? (leading zeros dropped).",
+    "concepts": [
+      "trailing zeros",
+      "reversal property",
+      "digit check"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "Double reversal changes value only if a trailing zero was dropped—what condition?",
+      "Return num==0 or num%10 != 0."
+    ],
+    "pitfall": "Actually reversing twice (unnecessary) or mishandling num=0."
+  },
+  {
+    "name": "Count Operations to Obtain Zero",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-operations-to-obtain-zero",
+    "difficulty": "Easy",
+    "ask": "Repeatedly subtract smaller from larger; count steps until one is zero.",
+    "concepts": [
+      "Euclidean subtraction",
+      "division speedup",
+      "operation count"
+    ],
+    "atlas": [
+      "J5"
+    ],
+    "hints": [
+      "This is Euclid's algorithm—how to count without step-by-step subtraction?",
+      "Use division: when a>=b, q=a//b steps reduce a by b q times; handle remainder zero case."
+    ],
+    "pitfall": "Simulating one subtraction at a time (TLE for large inputs), or off-by-one when divisible."
+  },
+  {
+    "name": "Count Integers With Even Digit Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-integers-with-even-digit-sum",
+    "difficulty": "Easy",
+    "ask": "Count positive integers <= num whose digit sum is even.",
+    "concepts": [
+      "digit sum parity",
+      "range counting",
+      "simple scan"
+    ],
+    "atlas": [],
+    "hints": [
+      "For small num just iterate; digit sum parity alternates in blocks—what's simplest correct?",
+      "Loop 1..num, compute digit sum, count evens."
+    ],
+    "pitfall": "Including 0 or using parity of number instead of digit sum."
+  },
+  {
+    "name": "Smallest Even Multiple",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-even-multiple",
+    "difficulty": "Easy",
+    "ask": "Return the smallest positive integer that is a multiple of both 2 and n. n up to 150.",
+    "concepts": [
+      "lcm",
+      "parity",
+      "least common multiple"
+    ],
+    "atlas": [
+      "J5"
+    ],
+    "hints": [
+      "LCM of 2 and n—how does parity simplify?",
+      "If n even return n else 2*n."
+    ],
+    "pitfall": "Returning 2*n always (wrong when n already even)."
+  },
+  {
+    "name": "Number of Common Factors",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-common-factors",
+    "difficulty": "Easy",
+    "ask": "Count the positive integers that divide both a and b. a,b up to 1000.",
+    "concepts": [
+      "common divisors",
+      "gcd",
+      "factor enumeration"
+    ],
+    "atlas": [
+      "J5"
+    ],
+    "hints": [
+      "Common factors are divisors of gcd(a,b)—how many?",
+      "Compute g=gcd(a,b); count divisors of g up to sqrt(g)."
+    ],
+    "pitfall": "Enumerating up to min(a,b) instead of gcd (slow), or counting gcd itself incorrectly."
+  },
+  {
+    "name": "Number of Valid Clock Times",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-valid-clock-times",
+    "difficulty": "Easy",
+    "ask": "String 'hh:mm' with '?' digits; count valid 24-hour times.",
+    "concepts": [
+      "constraint counting",
+      "digit possibilities",
+      "case analysis"
+    ],
+    "atlas": [
+      "J7"
+    ],
+    "hints": [
+      "Each '?' independently has a small set of valid digits depending on position and fixed neighbors.",
+      "Enumerate all 10^k combos for k question marks (k<=4) and validate range."
+    ],
+    "pitfall": "Treating hour tens digit independent of hour units, or not validating mm<60."
+  },
+  {
+    "name": "Find the Pivot Integer",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-pivot-integer",
+    "difficulty": "Easy",
+    "ask": "Find x where sum of 1..x equals sum of x..n, or -1 if none. n up to 1000; at most one pivot exists.",
+    "concepts": [
+      "triangular sums",
+      "equation solve",
+      "sqrt"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "Set x(x+1)/2 = total - x(x-1)/2; solve for x—what form?",
+      "x^2 = n(n+1)/2; x = sqrt(n(n+1)/2); return if perfect square."
+    ],
+    "pitfall": "Floating sqrt precision; verify x*x == n*(n+1)//2."
+  },
+  {
+    "name": "Count the Digits That Divide a Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-digits-that-divide-a-number",
+    "difficulty": "Easy",
+    "ask": "Count how many digits of num divide num evenly. num has no zero digits and is up to 1e9.",
+    "concepts": [
+      "digit extraction",
+      "divisibility",
+      "counting"
+    ],
+    "atlas": [],
+    "hints": [
+      "Extract each decimal digit and test num % digit == 0.",
+      "Handle repeated digits by counting each occurrence."
+    ],
+    "pitfall": "Skipping duplicate digit occurrences, or dividing by zero (not possible per constraints)."
+  },
+  {
+    "name": "Alternating Digit Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/alternating-digit-sum",
+    "difficulty": "Easy",
+    "ask": "Sum the digits of n with alternating signs, positive on the most significant digit. n up to 1e9.",
+    "concepts": [
+      "digit signs",
+      "alternating sum",
+      "string/number"
+    ],
+    "atlas": [],
+    "hints": [
+      "Process from most significant to least, flipping sign each digit.",
+      "Convert to string; sum int(d)*sign with sign starting +1."
+    ],
+    "pitfall": "Starting sign negative, or processing least-significant first without reversing."
+  },
+  {
+    "name": "Count Distinct Numbers on Board",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-distinct-numbers-on-board",
+    "difficulty": "Easy",
+    "ask": "Starting with n on a board, daily add i whenever some board value x satisfies x mod i == 1; count distinct values after 1e9 days. n up to 100.",
+    "concepts": [
+      "divisor structure",
+      "fixed point",
+      "number theory"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "The process reaches a fixed point quickly—what numbers eventually appear?",
+      "All numbers from 2..n get added (since for x=n?); answer is n (for n>=2) else 1."
+    ],
+    "pitfall": "Simulating 1e9 days, or returning n-1."
+  },
+  {
+    "name": "Pass the Pillow",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/pass-the-pillow",
+    "difficulty": "Easy",
+    "ask": "A pillow is passed along a line of n people, reversing direction at either end; return who holds it after time seconds. n and time up to 1000.",
+    "concepts": [
+      "periodic motion",
+      "modular arithmetic",
+      "zigzag index"
+    ],
+    "atlas": [
+      "J6"
+    ],
+    "hints": [
+      "The cycle length is 2(n-1)—where in the cycle is time?",
+      "t=time%(2*(n-1)); if t<n return t+1 else 2*n-1-t."
+    ],
+    "pitfall": "Using period n instead of 2(n-1), or 0-based vs 1-based indexing."
+  },
+  {
+    "name": "Prime In Diagonal",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/prime-in-diagonal",
+    "difficulty": "Easy",
+    "ask": "Return the largest prime among entries on either main diagonal of a square matrix, or 0. Matrix size up to 300, entries up to 4e6.",
+    "concepts": [
+      "diagonal traversal",
+      "primality",
+      "max prime"
+    ],
+    "atlas": [
+      "J4"
+    ],
+    "hints": [
+      "Collect diagonal elements, test primality, keep max prime.",
+      "Sieve up to 4e6 or trial division up to sqrt for each candidate."
+    ],
+    "pitfall": "Testing only main diagonal and forgetting anti-diagonal, or treating 1 as prime."
+  },
+  {
+    "name": "Calculate Delayed Arrival Time",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/calculate-delayed-arrival-time",
+    "difficulty": "Easy",
+    "ask": "Add delay hours to a scheduled arrival time given in 24-hour format, wrapping past midnight correctly. Constraints keep arrival under 24 and delay up to 24.",
+    "concepts": [
+      "modular arithmetic",
+      "time wrap",
+      "addition"
+    ],
+    "atlas": [
+      "J6"
+    ],
+    "hints": [
+      "Hours wrap modulo 24.",
+      "Return (arrivalTime+delayedTime)%24."
+    ],
+    "pitfall": "Returning 24 instead of 0 for midnight."
+  },
+  {
+    "name": "Find the Maximum Achievable Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-maximum-achievable-number",
+    "difficulty": "Easy",
+    "ask": "Find the maximum x that can be made equal to num using at most t operations where each changes x and num by opposite +/-1. num,t up to 50.",
+    "concepts": [
+      "paired operations",
+      "maximization",
+      "simple formula"
+    ],
+    "atlas": [],
+    "hints": [
+      "Each operation can increase x by 1 while decreasing num by 1—net?",
+      "Answer = num + 2*t."
+    ],
+    "pitfall": "Returning num+t forgetting the paired nature."
+  },
+  {
+    "name": "Number of Beautiful Pairs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-beautiful-pairs",
+    "difficulty": "Easy",
+    "ask": "Count index pairs i<j where the first digit of nums[i] and last digit of nums[j] are coprime. Array length up to 100.",
+    "concepts": [
+      "coprimality",
+      "gcd",
+      "pair counting"
+    ],
+    "atlas": [
+      "J5"
+    ],
+    "hints": [
+      "Extract first digit (divide by 10^k) and last digit (mod 10); count coprime pairs.",
+      "Nested loop with gcd(first_i,last_j)==1."
+    ],
+    "pitfall": "Using last digit of nums[i] instead of first, or gcd(0,...)."
+  },
+  {
+    "name": "Account Balance After Rounded Purchase",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/account-balance-after-rounded-purchase",
+    "difficulty": "Easy",
+    "ask": "Start with balance 100; charge the purchase amount rounded to the nearest multiple of 10 (ties round up); return remaining balance. Purchase amount is at most 100.",
+    "concepts": [
+      "rounding",
+      "nearest multiple",
+      "tie up"
+    ],
+    "atlas": [],
+    "hints": [
+      "Rounded amount = ((purchaseAmount+5)//10)*10.",
+      "Return 100 - rounded."
+    ],
+    "pitfall": "Rounding ties down, or using float round."
+  },
+  {
+    "name": "Count Symmetric Integers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-symmetric-integers",
+    "difficulty": "Easy",
+    "ask": "Count integers in [low,high] with an even number of digits whose first-half digit sum equals the second-half sum. Bounds up to 1e4.",
+    "concepts": [
+      "digit sums",
+      "symmetry",
+      "range scan"
+    ],
+    "atlas": [],
+    "hints": [
+      "Odd-digit numbers are never symmetric; split even-digit numbers in half.",
+      "For each candidate check digit count even and half sums equal."
+    ],
+    "pitfall": "Including odd-digit numbers or mis-splitting for 4+ digits."
+  },
+  {
+    "name": "Distribute Candies Among Children I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/distribute-candies-among-children-i",
+    "difficulty": "Easy",
+    "ask": "Count ways to distribute n identical candies among 3 children such that no child gets more than limit. n,limit up to 50.",
+    "concepts": [
+      "stars and bars",
+      "inclusion-exclusion",
+      "bounded counts"
+    ],
+    "atlas": [
+      "J7"
+    ],
+    "hints": [
+      "Unbounded count = C(n+2,2); subtract cases exceeding limit via inclusion-exclusion.",
+      "Apply inclusion-exclusion over which children exceed limit."
+    ],
+    "pitfall": "Forgetting inclusion-exclusion for overlaps, or not clamping negatives."
+  },
+  {
+    "name": "Maximum Height of a Triangle",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-height-of-a-triangle",
+    "difficulty": "Easy",
+    "ask": "Build alternating-color rows where row i needs i balls of one color; maximize total height given red and blue counts. Counts up to 100.",
+    "concepts": [
+      "greedy simulation",
+      "alternating colors",
+      "row costs"
+    ],
+    "atlas": [],
+    "hints": [
+      "Try both starting colors; consume rows until a color runs out.",
+      "Simulate row by row subtracting from the appropriate color."
+    ],
+    "pitfall": "Trying only one starting color, or not alternating."
+  },
+  {
+    "name": "Find the Winning Player in Coin Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-winning-player-in-coin-game",
+    "difficulty": "Easy",
+    "ask": "Coins of 75 and 10; move uses one 75 and four 10 (sum 115); optimal play; who wins?",
+    "concepts": [
+      "game theory",
+      "move count",
+      "parity"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "Each move consumes fixed counts; total moves possible = min(x, y//4)—winner by parity.",
+      "moves=min(x,y//4); Alice if moves odd else Bob."
+    ],
+    "pitfall": "Considering partial moves or wrong move composition."
+  },
+  {
+    "name": "Find the Key of the Numbers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-key-of-the-numbers",
+    "difficulty": "Easy",
+    "ask": "Zero-pad three numbers to 4 digits and take the minimum digit at each position to form a 4-digit key. Inputs up to 9999.",
+    "concepts": [
+      "digit-wise min",
+      "padding",
+      "construction"
+    ],
+    "atlas": [],
+    "hints": [
+      "Align by zero-padding to 4 digits; take min per column.",
+      "Convert to 4-char strings; build result digits."
+    ],
+    "pitfall": "Not zero-padding shorter numbers, or taking max instead of min."
+  },
+  {
+    "name": "Smallest Divisible Digit Product I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-divisible-digit-product-i",
+    "difficulty": "Easy",
+    "ask": "Find the smallest integer >= n whose digit product is divisible by t. n up to 100, t up to 10.",
+    "concepts": [
+      "digit product",
+      "search upward",
+      "divisibility"
+    ],
+    "atlas": [],
+    "hints": [
+      "Check n, n+1, ... until digit product % t == 0.",
+      "Compute digit product; note zeros make product 0 divisible by any t."
+    ],
+    "pitfall": "Infinite search without bound (constraints small), or product overflow (not in Python)."
+  },
+  {
+    "name": "Transformed Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/transformed-array",
+    "difficulty": "Easy",
+    "ask": "For a circular array, result[i] is the value at the index reached by moving nums[i] steps right (positive) or left (negative), wrapping around. Length up to 100.",
+    "concepts": [
+      "circular indexing",
+      "modular arithmetic",
+      "array transform"
+    ],
+    "atlas": [
+      "J6"
+    ],
+    "hints": [
+      "New index = (i + nums[i]) mod n, handling negatives via mod.",
+      "result[i]=nums[(i+nums[i])%n]."
+    ],
+    "pitfall": "Negative modulo in languages without floor mod; off-by-one."
+  },
+  {
+    "name": "Maximum Subarray With Equal Products",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-subarray-with-equal-products",
+    "difficulty": "Easy",
+    "ask": "Longest subarray whose product equals gcd* lcm of its elements.",
+    "concepts": [
+      "product identity",
+      "gcd/lcm",
+      "subarray property"
+    ],
+    "atlas": [
+      "J5"
+    ],
+    "hints": [
+      "For a subarray, product == gcd*lcm holds iff all but at most one element are 1? Let's derive: equality iff no two elements share a prime factor beyond...",
+      "Brute force O(n^2) given n<=100; check each subarray."
+    ],
+    "pitfall": "Assuming always whole array; must check subarrays."
+  },
+  {
+    "name": "Maximum Containers on a Ship",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-containers-on-a-ship",
+    "difficulty": "Easy",
+    "ask": "An n by n deck holds one container per cell, each weight w, with total capacity maxWeight; maximize loaded containers. n up to 1000, weights up to 1e9.",
+    "concepts": [
+      "min of constraints",
+      "area vs weight",
+      "simple min"
+    ],
+    "atlas": [],
+    "hints": [
+      "Limited by both cells (n*n) and weight (maxWeight//w).",
+      "Return min(n*n, maxWeight//w)."
+    ],
+    "pitfall": "Ignoring weight limit or using n instead of n*n."
+  },
+  {
+    "name": "Find Closest Person",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-closest-person",
+    "difficulty": "Easy",
+    "ask": "Two people move toward a third at equal speed on a number line; return who reaches first or 0 on a tie. Positions are between 1 and 100.",
+    "concepts": [
+      "distance comparison",
+      "absolute difference",
+      "tie handling"
+    ],
+    "atlas": [
+      "J8"
+    ],
+    "hints": [
+      "Compare |x-z| and |y-z|.",
+      "Return 1 if d1<d2, 2 if d2<d1, else 0."
+    ],
+    "pitfall": "Comparing positions without absolute values."
+  },
+  {
+    "name": "GCD of Odd and Even Sums",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/gcd-of-odd-and-even-sums",
+    "difficulty": "Easy",
+    "ask": "GCD of sum of first n odd positive ints and sum of first n even positive ints.",
+    "concepts": [
+      "sum formulas",
+      "gcd",
+      "number theory"
+    ],
+    "atlas": [
+      "J5"
+    ],
+    "hints": [
+      "Odd sum = n^2, even sum = n(n+1); gcd of those—what simplifies?",
+      "Return gcd(n*n, n*(n+1)) = n * gcd(n, n+1) = n."
+    ],
+    "pitfall": "Computing sums then gcd without simplifying (fine but slower); off-by-one in sums."
+  },
+  {
+    "name": "Minimum Operations to Equalize Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-equalize-array",
+    "difficulty": "Easy",
+    "ask": "Op: replace a contiguous subarray with its bitwise AND; min ops to make all elements equal.",
+    "concepts": [
+      "bitwise AND",
+      "array equality",
+      "operation count"
+    ],
+    "atlas": [
+      "J3"
+    ],
+    "hints": [
+      "If all elements already equal, 0; otherwise can you do it in 1 or 2?",
+      "If min==max return 0; if any subarray AND equals min? Generally answer 1 if exists subarray with AND==min? Actually min ops <=2: one op on whole array gives AND of all; if that equals min then 1 else 2."
+    ],
+    "pitfall": "Overcomplicating with DP; answer is 0/1/2 based on whether whole-array AND equals min."
+  },
+  {
+    "name": "Compute Decimal Representation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/compute-decimal-representation",
+    "difficulty": "Easy",
+    "ask": "Split n into its non-zero base-10 place-value components d*10^k and return them descending. n up to 1e9.",
+    "concepts": [
+      "place values",
+      "digit extraction",
+      "list build"
+    ],
+    "atlas": [],
+    "hints": [
+      "Each nonzero digit d at position k contributes d*10^k.",
+      "Iterate digits from least to most, collect nonzero components, reverse."
+    ],
+    "pitfall": "Including zero digits as 0 components (should skip), or wrong order."
+  },
+  {
+    "name": "Mirror Distance of an Integer",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/mirror-distance-of-an-integer",
+    "difficulty": "Easy",
+    "ask": "Return the absolute difference between n and the integer formed by reversing its decimal digits, dropping leading zeros. n is up to 1e9.",
+    "concepts": [
+      "digit reversal",
+      "absolute difference",
+      "integer parse"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "Reverse decimal digits (drop leading zeros) and subtract.",
+      "rev=int(str(n)[::-1]); return abs(n-rev)."
+    ],
+    "pitfall": "Keeping leading zeros in reversed string (int handles), or sign issues."
+  },
+  {
+    "name": "Closest Divisors",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/closest-divisors",
+    "difficulty": "Medium",
+    "ask": "Find two integers whose product is num+1 or num+2 with minimal absolute difference.",
+    "concepts": [
+      "factor pairs",
+      "sqrt search",
+      "min difference"
+    ],
+    "atlas": [
+      "J9"
+    ],
+    "hints": [
+      "For a given product, the closest factor pair is near sqrt(product)—search divisors from sqrt downward.",
+      "For each of num+1, num+2 find factor pair with min diff; return better."
+    ],
+    "pitfall": "Only checking num+1, or not searching from sqrt downward (slow)."
+  }
+]

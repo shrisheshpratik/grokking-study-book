@@ -1,0 +1,132 @@
+[
+  {
+    "name": "Minimum Index of a Valid Split",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-index-of-a-valid-split",
+    "difficulty": "Medium",
+    "ask": "Given an array with exactly one dominant element (frequency > n/2), find the smallest split index so both left and right subarrays also have that same dominant element; return -1 if none.",
+    "concepts": ["majority element", "running count", "split validity", "prefix scan"],
+    "atlas": ["A16", "I3"],
+    "hints": ["The dominant value is fixed for the whole array; a split is valid iff that value is dominant in both halves.", "Track how many times the dominant value has appeared in the left part as you scan; the right count is total minus left count, so compare each against half its subarray length."],
+    "pitfall": "Recomputing dominance per split with a fresh frequency map makes it O(n^2); also ensure both strict > half conditions, not just one."
+  },
+  {
+    "name": "Count Rotations With Exactly K Equal Adjacent Pairs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-rotations-with-exactly-k-equal-adjacent-pairs",
+    "difficulty": "Easy",
+    "ask": "For a string s, count how many of its n cyclic rotations have exactly k adjacent index pairs with equal neighboring characters.",
+    "concepts": ["cyclic rotation", "adjacent equal pairs", "sliding window count"],
+    "atlas": ["I6"],
+    "hints": ["A rotation just moves a block from one end to the other; its score differs from the previous only at the two seams where characters join.", "Track the current number of equal adjacent pairs and update it in O(1) when sliding the window, rather than rescanning each rotation."],
+    "pitfall": "Forgetting the wrap-around pair (last char vs first char) in each rotation's score."
+  },
+  {
+    "name": "Count Mentions Per User",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-mentions-per-user",
+    "difficulty": "Medium",
+    "ask": "Process timed MESSAGE events mentioning ALL, HERE, or specific users; users go offline for 60 units after going offline and auto-return; count mentions per user, where ALL/HERE respect online status at event time.",
+    "concepts": ["event processing", "offline windows", "mention counting"],
+    "atlas": ["I6", "I3"],
+    "hints": ["The only state needed per user is when they come back online; mentions are counted at event time based on that status.", "Track each user's return-online timestamp and a running mention count; for ALL/HERE iterate users whose return time <= event time."],
+    "pitfall": "Applying offline duration from the wrong timestamp or counting an offline user under HERE."
+  },
+  {
+    "name": "Count Substrings Divisible By Last Digit",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-substrings-divisible-by-last-digit",
+    "difficulty": "Hard",
+    "ask": "Given a digit string, count nonempty substrings whose numeric value is divisible by their last digit; substrings ending in 0 never count.",
+    "concepts": ["substring divisibility", "running remainder", "last digit"],
+    "atlas": ["I3"],
+    "hints": ["For a fixed ending position, the divisor is fixed (the last digit), so you only need remainders modulo that digit.", "Track running remainders modulo each possible last digit 1-9 as you extend the substring leftward, and count those that hit 0."],
+    "pitfall": "Treating '0' as a valid divisor or recomputing each substring's value from scratch."
+  },
+  {
+    "name": "Shortest Distance to a Character",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-distance-to-a-character",
+    "difficulty": "Easy",
+    "ask": "Given string s and a character c present in s, return for each position the minimum absolute distance to any occurrence of c.",
+    "concepts": ["nearest occurrence", "two-pass scan", "running index"],
+    "atlas": ["A18"],
+    "hints": ["The nearest c to a position is either the last c seen to its left or the first c seen to its right.", "Do one left-to-right pass tracking the most recent c position, then a right-to-left pass tracking the next c, taking the min at each index."],
+    "pitfall": "Only scanning one direction, which misses closer occurrences on the other side."
+  },
+  {
+    "name": "Find the Score of All Prefixes of an Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-score-of-all-prefixes-of-an-array",
+    "difficulty": "Medium",
+    "ask": "For each prefix ending at i, compute conver[i]=nums[i]+max(nums[0..i]), then return the running sum of conver over that prefix.",
+    "concepts": ["running maximum", "prefix sum", "conversion array"],
+    "atlas": ["A17"],
+    "hints": ["Each prefix score only needs the running maximum so far and the accumulated sum of converted values.", "Track the current maximum and the running score together; update max with max(max, nums[i]) and score with score + nums[i] + max."],
+    "pitfall": "Recomputing the prefix maximum from scratch for each i, costing O(n^2)."
+  },
+  {
+    "name": "Average Salary Excluding the Minimum and Maximum Salary",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/average-salary-excluding-the-minimum-and-maximum-salary",
+    "difficulty": "Easy",
+    "ask": "Given an array of unique salaries, return the average after removing exactly one minimum and one maximum salary.",
+    "concepts": ["running min/max", "running sum", "single pass"],
+    "atlas": ["A17"],
+    "hints": ["The answer depends only on the sum and the extreme values, not their positions.", "Track the running sum, minimum, and maximum in one pass, then subtract the extremes from the sum and divide by count-2."],
+    "pitfall": "Dividing by the full length instead of n-2, or mishandling when min and max coincide (not possible here due to uniqueness)."
+  },
+  {
+    "name": "Calculate Amount Paid in Taxes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/calculate-amount-paid-in-taxes",
+    "difficulty": "Easy",
+    "ask": "Given sorted tax brackets [upper, percent] and an income, compute total tax where each bracket taxes only the portion of income within its range.",
+    "concepts": ["tax brackets", "running previous bound", "accumulation"],
+    "atlas": ["I3"],
+    "hints": ["Tax accumulates bracket by bracket; each bracket's taxable amount is the overlap between income and that bracket's interval.", "Track the previous bracket's upper bound as you iterate; for each bracket tax min(income, upper)-prev at its rate, stopping once income is covered."],
+    "pitfall": "Taxing the entire income at the highest bracket's rate or using inclusive/exclusive bounds incorrectly."
+  },
+  {
+    "name": "Find Words Containing Character",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-words-containing-character",
+    "difficulty": "Easy",
+    "ask": "Given an array of words and a character x, return the indices of words that contain x at least once.",
+    "concepts": ["linear scan", "substring containment", "index collection"],
+    "atlas": ["I3"],
+    "hints": ["A word qualifies if any of its characters equals x; you only need a boolean per word.", "Scan each word once tracking whether x was seen, and record its index if so."],
+    "pitfall": "Returning the words instead of their indices, or case-sensitivity mistakes."
+  },
+  {
+    "name": "Percentage of Letter in String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/percentage-of-letter-in-string",
+    "difficulty": "Easy",
+    "ask": "Given a string s and a letter, return the floor of (count of that letter / length) * 100.",
+    "concepts": ["character counting", "integer percentage", "floor division"],
+    "atlas": ["I3"],
+    "hints": ["Only the count of the target letter and the string length matter.", "Track the count of matching characters in one pass, then compute count*100//len(s)."],
+    "pitfall": "Rounding instead of flooring, or multiplying after division causing precision loss."
+  },
+  {
+    "name": "Slowest Key",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/slowest-key",
+    "difficulty": "Easy",
+    "ask": "Given keysPressed and releaseTimes, return the key with longest press duration (releaseTimes[i]-releaseTimes[i-1], first from 0); tie-break by lexicographically largest key.",
+    "concepts": ["duration tracking", "running maximum", "tie-breaking"],
+    "atlas": ["A17"],
+    "hints": ["Each key's duration is derived from consecutive release times; only the best so far needs to be remembered.", "Track the maximum duration and the corresponding key, updating on strictly greater duration and on equal duration with a larger key."],
+    "pitfall": "Breaking ties by first occurrence or by smallest key instead of lexicographically largest."
+  },
+  {
+    "name": "Number of Nodes With Value One",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-nodes-with-value-one",
+    "difficulty": "Medium",
+    "ask": "In a perfect binary tree (parent of i is floor(i/2)) initially all zeros, apply range subtree flips for each query node; return total nodes with value 1 after all queries.",
+    "concepts": ["subtree flip", "parity tracking", "tree traversal"],
+    "atlas": ["I3"],
+    "hints": ["A node's final value is the parity of how many of its ancestors (including itself) were queried.", "Track a flip count per node via difference-style updates on the tree, or compute parity by walking ancestors for each node, then count ones."],
+    "pitfall": "Flipping subtrees naively per query costs O(n*q); also remember flips toggle, not set."
+  },
+  {
+    "name": "Winner of the Linked List Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/winner-of-the-linked-list-game",
+    "difficulty": "Easy",
+    "ask": "Partition an even-length linked list into adjacent pairs; Even/Odd teams score when their indexed node is strictly larger; return which team has more points or Tie.",
+    "concepts": ["pairwise comparison", "running scores", "linked list traversal"],
+    "atlas": ["A17"],
+    "hints": ["Only two running scores are needed; positions alternate even/odd.", "Traverse pairs, increment the appropriate team score based on which value is larger, then compare totals."],
+    "pitfall": "Misindexing pairs (using 1-based) or treating equal values as a point."
+  }
+]

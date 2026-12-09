@@ -1,0 +1,103 @@
+{
+  "num": 13,
+  "id": "dynamic-programming",
+  "title": "Dynamic Programming",
+  "tagline": "Overlapping subproblems + optimal substructure: design the STATE, write the transition, count states × work. Learn the 15 families, not 386 problems.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9", "E10", "E11", "E12", "E13", "E14", "E15", "D8"],
+  "sections": [
+    {
+      "h": "Recognition and the state-design pipeline",
+      "md": "DP applies when (a) the answer decomposes into overlapping subproblems and (b) optimal substructure holds (optimal answers compose from optimal sub-answers). Signals: 'count ways', 'min/max cost', 'longest/shortest subsequence', choices at each step with a bounded state.\n\nPipeline (always in this order):\n1. **Brute-force recursion** with an explicit state signature: `solve(i, remaining, last, mask…)`.\n2. **Check purity**: same signature ⇒ same answer? If not, the state is missing information — add a dimension.\n3. **Memoize** → complexity = (#states) × (work per state).\n4. **Tabulate** in dependency order; **roll space** if only recent rows are needed.\n\nThe signature IS the design. Everything else is mechanical."
+    },
+    {
+      "h": "The family map",
+      "md": "| Family | Trigger | State shape |\n|---|---|---|\n| E1 0/1 knapsack | pick-once sum/optimize | dp[i][s], sweep DOWN |\n| E2 unbounded knapsack | reusable items | dp[s], sweep UP |\n| E3 LCS/edit | two-sequence alignment | dp[i][j] prefixes |\n| E4 LIS | increasing subsequence | dp[i] or tails[] |\n| E5 palindrome | symmetric substrings/subseq | dp[l][r] by length |\n| E6 interval | choose split k in [l,r] | dp[l][r] by length |\n| E7 grid paths | monotone moves | dp[r][c] |\n| E8 state machine | hold/not/cooldown per day | variables per state |\n| E9 bitmask | n ≤ 20 subsets | dp[mask][ctx] |\n| E10 tree | subtree aggregates | post-order tuples |\n| E11 digit | count numbers ≤ bound | (pos, tight, started, mask) |\n| E12 DAG | longest path acyclic | topo order relax |\n| E13 probability | expected values | backward from absorbing |\n| E14 optimizations | window/min-split structure | deque / Knuth / D&C |\n| E15 Catalan | split into independent halves | C_n = Σ C_i·C_n−1−i |\n\nWhen a new DP problem appears, name its family first; the transition then follows the family template."
+    },
+    {
+      "h": "Knapsack: loop ORDER is the semantics",
+      "md": "0/1 (each item once): iterate capacity **downward** so dp[s−w] still refers to the previous item's row. Unbounded (reuse): iterate **upward** so dp[s−w] may already include the current item. Combinations vs permutations (Coin Change II vs Combination Sum IV): items-outer/sums-inner counts combinations; sums-outer/items-inner counts permutations.\n\nWatch the single-item case expose the reuse bug:",
+      "viz": {
+        "type": "table",
+        "title": "One item of weight 2, target 4: sweep direction matters",
+        "height": 200,
+        "speed": 1700,
+        "frames": [
+          { "rows": [[{ "v": "T", "s": "ok" }, "F", "F", "F", "F"]], "rowLabels": ["dp init"], "colLabels": ["s=0", "1", "2", "3", "4"], "note": "Only sum 0 achievable with no items." },
+          { "rows": [["T", "F", "F", "F", "F"], [{ "v": "T", "s": "ok" }, "F", { "v": "T", "s": "ok" }, "F", { "v": "F", "s": "hl" }]], "rowLabels": ["init", "x=2 DOWN"], "colLabels": ["s=0", "1", "2", "3", "4"], "note": "Downward: dp[4] reads OLD dp[2]=F → stays F. Correct: one 2 cannot make 4." },
+          { "rows": [["T", "F", "F", "F", "F"], ["T", "F", "T", "F", "F"], [{ "v": "T", "s": "bad" }, "F", { "v": "T", "s": "bad" }, "F", { "v": "T", "s": "bad" }]], "rowLabels": ["init", "DOWN ✓", "UP ✗"], "colLabels": ["s=0", "1", "2", "3", "4"], "note": "Upward with a SINGLE item: dp[4] reads dp[2] updated THIS pass → claims 4 achievable. <b>Reuse bug.</b> Upward is only legal when reuse is allowed." }
+        ]
+      }
+    },
+    {
+      "h": "Two-sequence alignment: the LCS table",
+      "md": "dp[i][j] = answer for a[:i], b[:j]. Match: diagonal + 1. Mismatch: max(drop a, drop b) for LCS; 1 + min(insert, delete, replace) for edit distance. Every alignment variant (delete operations, shortest supersequence, distinct subsequences, interleaving) reuses this table with different arithmetic.\n\nRolling: only previous row needed → O(min(m,n)) space. Reconstruction: walk back from (m,n) choosing the move that achieved the value.",
+      "viz": {
+        "type": "table",
+        "title": "LCS of 'abcde' and 'ace'",
+        "height": 250,
+        "speed": 1500,
+        "frames": [
+          { "rows": [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], "rowLabels": ["∅", "a", "b", "c", "d", "e"], "colLabels": ["∅", "a", "c", "e"], "note": "Empty prefix row/col = 0." },
+          { "rows": [[0, 0, 0, 0], [0, { "v": 1, "s": "ok" }, 1, 1], [0, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], "rowLabels": ["∅", "a", "b", "c", "d", "e"], "colLabels": ["∅", "a", "c", "e"], "note": "Row 'a': match at col 'a' → diagonal+1 = 1; carried right." },
+          { "rows": [[0, 0, 0, 0], [0, 1, 1, 1], [0, 1, 1, 1], [0, 1, { "v": 2, "s": "ok" }, 2], [0, 1, 2, 2], [0, 0, 0, 0]], "rowLabels": ["∅", "a", "b", "c", "d", "e"], "colLabels": ["∅", "a", "c", "e"], "note": "Row 'c': match at col 'c' → dp[b][a]+1 = 2." },
+          { "rows": [[0, 0, 0, 0], [0, 1, 1, 1], [0, 1, 1, 1], [0, 1, 2, 2], [0, 1, 2, 2], [0, 1, 2, { "v": 3, "s": "ok" }]], "rowLabels": ["∅", "a", "b", "c", "d", "e"], "colLabels": ["∅", "a", "c", "e"], "note": "Row 'e': match → 3. <b>LCS = 'ace', length 3.</b> Mismatch cells took max(top, left)." }
+        ]
+      }
+    },
+    {
+      "h": "LIS: patience tails and the binary-search upgrade",
+      "md": "O(n²): dp[i] = 1 + max dp[j] over j < i with a[j] < a[i]. O(n log n): tails[k] = smallest tail of any increasing subsequence of length k+1; tails stays sorted, so each x is placed by bisect_left (replace) or appended (extend). **tails is not an actual LIS** — only its length is meaningful; reconstruct via parent pointers if the sequence itself is asked.\n\n2-D nesting (Russian dolls): sort width asc, height DESC on ties, then LIS on height — the tie rule prevents equal widths nesting.",
+      "viz": {
+        "type": "array",
+        "title": "Patience tails on [3,1,4,1,5]",
+        "height": 140,
+        "speed": 1400,
+        "frames": [
+          { "cells": [3], "hl": [0], "note": "x=3: tails=[3]." },
+          { "cells": [1], "hl": [0], "note": "x=1: replaces 3 (smaller tail for length 1)." },
+          { "cells": [1, 4], "hl": [1], "note": "x=4: extends → length 2 possible." },
+          { "cells": [1, 4], "hl": [0], "note": "x=1: replaces tails[0] (no length gain)." },
+          { "cells": [1, 4, 5], "ok": [0, 1, 2], "note": "x=5: extends → <b>LIS length 3</b>. tails sorted throughout → bisect legal." }
+        ]
+      }
+    },
+    {
+      "h": "State machines, trees, masks, digits",
+      "md": "- **E8 stocks/robber**: one variable per legal state (hold, free, cooldown); update simultaneously from yesterday's values. k transactions adds a dimension; k ≥ n/2 collapses to greedy.\n- **E10 tree DP**: post-order returns a tuple (e.g. robbed/not); parent combines; rerooting second pass for whole-tree answers.\n- **E9 bitmask**: dp[mask] over used items; submask enumeration for partitions; n ≤ 20 is the license.\n- **E11 digit DP**: (pos, tight, started, mask); tight restricts digits to the bound's prefix; answer = f(R) − f(L−1).\n- **E6 interval**: iterate length ascending; burst balloons chooses the LAST burst so boundaries are fixed.\n- **E13 expectation**: backward from absorbing states; E[terminal] = 0."
+    },
+    {
+      "h": "Space rolling and optimization awareness",
+      "md": "Roll whenever dependencies are local: 1-D knapsack, LCS row, grid row, Fibonacci variables. State the rolled space honestly (O(target), O(min(m,n))…). Time optimizations to RECOGNIZE (rarely required to implement): monotonic-queue DP for sliding-window minima (Jump Game VI), Knuth/D&C for monotone split points, convex hull trick for linear transitions. Verify any optimization against the naive DP on small cases before trusting it.\n\n:::trap The purity check\nIf memoized answers look wrong, your signature merges distinct situations. Add the missing dimension (last choice, parity, flag, mask) — do not patch the transition.\n:::"
+    }
+  ],
+  "template": {
+    "title": "Knapsack / LCS / LIS / state machine",
+    "src": "def subset_sum(nums, target):\n    dp = [False] * (target + 1); dp[0] = True\n    for x in nums:\n        for s in range(target, x - 1, -1):      # 0/1: DOWN\n            dp[s] |= dp[s - x]\n    return dp[target]\n\ndef coin_change_ways(coins, amount):\n    dp = [0] * (amount + 1); dp[0] = 1\n    for c in coins:                              # items outer = combinations\n        for s in range(c, amount + 1):           # UP = unbounded\n            dp[s] += dp[s - c]\n    return dp[amount]\n\ndef lcs(a, b):\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            dp[i][j] = dp[i-1][j-1] + 1 if a[i-1] == b[j-1] else max(dp[i-1][j], dp[i][j-1])\n    return dp[m][n]\n\nfrom bisect import bisect_left\ndef lis(a):\n    tails = []\n    for x in a:\n        i = bisect_left(tails, x)\n        if i == len(tails): tails.append(x)\n        else: tails[i] = x\n    return len(tails)\n\ndef stock_cooldown(prices):\n    hold, free, cool = -float('inf'), 0, 0\n    for p in prices:\n        hold, free, cool = max(hold, cool - p), max(free, hold + p), free\n    return max(free, cool)"
+  },
+  "complexity": [
+    ["Knapsack families", "O(n · target)", "O(target)"],
+    ["LCS / edit / grid", "O(m · n)", "O(min(m,n)) rolled"],
+    ["LIS patience", "O(n log n)", "O(n)"],
+    ["Interval", "O(n³)", "O(n²)"],
+    ["Bitmask", "O(2^n · n) / O(3^n)", "O(2^n)"],
+    ["Tree / DAG", "O(n) / O(V+E)", "O(h) / O(V)"]
+  ],
+  "pitfalls": [
+    "Sweep direction wrong (0/1 up = reuse; unbounded down = undercount).",
+    "Combinations vs permutations loop order swapped.",
+    "State signature not pure (missing last/flag/mask dimension).",
+    "Interval DP iterating endpoints instead of length.",
+    "tails[] mistaken for an actual LIS sequence.",
+    "Rolling space while reconstruction needs the full table.",
+    "Digit DP forgetting tight/started flags.",
+    "Greedy attempted on non-canonical coin systems."
+  ],
+  "selfTest": [
+    { "q": "Why downward sweep for 0/1 knapsack?", "a": "dp[s−w] must refer to the state BEFORE this item; downward guarantees it hasn't been updated this pass, enforcing single use." },
+    { "q": "Coin Change II vs Combination Sum IV: what differs and why?", "a": "Loop order: items-outer counts combinations (order-free); sums-outer counts permutations (order matters)." },
+    { "q": "LIS tails array: what does tails[k] mean and why is it sorted?", "a": "Smallest possible tail of an increasing subsequence of length k+1; a longer subsequence must end larger than a shorter one's best tail, giving sortedness and bisect legality." },
+    { "q": "Burst Balloons: why choose the LAST balloon to burst in (l,r)?", "a": "Then its neighbors are the fixed boundaries l−1, r+1, making subproblems independent; choosing first leaves unknown neighbors." }
+  ],
+  "problems": []
+}

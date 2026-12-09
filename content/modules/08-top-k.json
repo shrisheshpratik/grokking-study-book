@@ -1,0 +1,60 @@
+{
+  "num": 8,
+  "id": "top-k",
+  "title": "Top K Elements",
+  "tagline": "Keep only the elite k in a size-k heap (or bucket by count): O(n log k) instead of O(n log n), and streaming-friendly.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["C1", "C5", "B6"],
+  "sections": [
+    {
+      "h": "The idea: the root is the gatekeeper",
+      "md": "To keep the k LARGEST elements seen so far, maintain a **min-heap of size k**: its root is the weakest member of the elite. A new element enters only if it beats the root (heapreplace). After the stream, the heap IS the top-k and the root is the kth largest. Mirror with a max-heap (negation) for k smallest.\n\nWhy not sort? Sorting is O(n log n) and needs all data; the size-k heap is O(n log k), O(k) space, and works online. Why not quickselect? O(n) average but offline, mutates, and worst-case O(n²) — choose by constraints (B6)."
+    },
+    {
+      "h": "Frequency variants: count, then select",
+      "md": "Top-k FREQUENT is two stages: (1) Count with a hash map / Counter — O(n). (2) Select k by count:\n- size-k min-heap over (count, item): O(m log k) where m = distinct.\n- **Bucket sort by count** (C5): counts ≤ n, so bucket[count] lists items; read buckets from n downward until k collected → O(n) total.\n- Quickselect on counts: O(m) average.\n\nSort-characters-by-frequency, top-k frequent words (with lexicographic tie-break: careful — heap tie-break needs reversed string order or a custom comparator via negated ranks), k-closest points (key = distance², no sqrt needed) are all this shape.",
+      "viz": {
+        "type": "tree",
+        "title": "Size-3 min-heap gatekeeping the top-3 largest",
+        "height": 220,
+        "speed": 1500,
+        "frames": [
+          { "nodes": [{ "id": "r", "x": 380, "y": 50, "v": 4, "s": "hl", "lbl": "root = weakest elite", "lc": "cy" }, { "id": "a", "x": 260, "y": 120, "v": 7 }, { "id": "b", "x": 500, "y": 120, "v": 9 }], "edges": [["r", "a"], ["r", "b"]], "labels": [{ "t": "stream so far: 7, 9, 4, …  elite = {4,7,9}", "y": 190 }], "note": "Heap full (k=3). Root 4 is the gate." },
+          { "nodes": [{ "id": "r", "x": 380, "y": 50, "v": 4, "s": "bad" }, { "id": "a", "x": 260, "y": 120, "v": 7 }, { "id": "b", "x": 500, "y": 120, "v": 9 }], "edges": [["r", "a"], ["r", "b"]], "labels": [{ "t": "incoming 2 ≤ root 4 → rejected, O(1)", "y": 190 }], "note": "Most stream elements die at the root comparison." },
+          { "nodes": [{ "id": "r", "x": 380, "y": 50, "v": 7, "s": "ok", "lbl": "8 replaced 4", "lc": "gr" }, { "id": "a", "x": 260, "y": 120, "v": 8 }, { "id": "b", "x": 500, "y": 120, "v": 9 }], "edges": [["r", "a"], ["r", "b"]], "labels": [{ "t": "incoming 8 > 4 → heapreplace, O(log k)", "y": 190 }], "note": "Elite now {7,8,9}; root 7 = 3rd largest so far." }
+        ]
+      }
+    },
+    {
+      "h": "The recognition table",
+      "md": "| Question | Structure | Cost |\n|---|---|---|\n| kth largest in stream | size-k min-heap | O(log k)/insert |\n| k largest offline, memory tight | size-k min-heap | O(n log k), O(k) |\n| kth largest offline, time critical, mutable | quickselect | O(n) avg |\n| top-k frequent | count + heap or buckets | O(n log k) / O(n) |\n| k closest points | size-k max-heap on dist² | O(n log k) |\n| kth smallest in sorted matrix | k-way merge heap (C2) or B3 | O(k log n) |\n| 'kth' after all inserts, many queries | sorted structure / BIT (B9/B12) | O(log n)/query |\n\n:::trap Min vs max confusion\nk LARGEST ⇒ MIN-heap (root = smallest of the elite = the gate). k SMALLEST ⇒ MAX-heap. Say it out loud once before coding; it is the single most common heap-direction bug.\n:::"
+    },
+    {
+      "h": "Tie-breaks, comparators, and Python specifics",
+      "md": "- Heap tuples compare element-wise: (priority, tiebreaker, payload). Make the tiebreaker deterministic and comparable (index, or negated rank for reverse lexicographic).\n- 'Top k frequent words' wants alphabetical order on ties: push (−count, word) into a MIN-heap of size k? Careful: with −count the root is the LEAST frequent; on equal counts the root is the alphabetically LAST word — exactly the one to evict. That inversion is the trick.\n- `heapq.nlargest/nsmallest(k, it, key=...)` is the library shortcut (O(n log k)); interviews usually want the manual heap.\n- Distances: compare squared distances; sqrt is monotone and unnecessary.\n- k > n: clamp; k == 0: empty."
+    }
+  ],
+  "template": {
+    "title": "Size-k heap + bucket frequency",
+    "src": "import heapq\nfrom collections import Counter\ndef kth_largest_stream(nums, k):\n    h = []\n    for x in nums:\n        if len(h) < k:\n            heapq.heappush(h, x)\n        elif x > h[0]:\n            heapq.heapreplace(h, x)\n    return h[0]\n\ndef top_k_frequent(nums, k):\n    cnt = Counter(nums)\n    buckets = [[] for _ in range(len(nums) + 1)]\n    for v, c in cnt.items():\n        buckets[c].append(v)\n    out = []\n    for c in range(len(buckets) - 1, 0, -1):\n        for v in buckets[c]:\n            out.append(v)\n            if len(out) == k:\n                return out\n    return out"
+  },
+  "complexity": [
+    ["Size-k heap over stream", "O(n log k)", "O(k)"],
+    ["Count + buckets", "O(n)", "O(n)"],
+    ["Quickselect", "O(n) avg / O(n²) worst", "O(1)"]
+  ],
+  "pitfalls": [
+    "Heap direction reversed (k largest needs MIN-heap).",
+    "Sorting everything when k ≪ n (wasted log n / log k factor and memory).",
+    "Uncomparable tiebreakers in heap tuples.",
+    "Frequency tie-break order wrong (alphabetical vs reverse) in top-k words.",
+    "Using sqrt for distance comparisons (unnecessary, float noise).",
+    "Forgetting k > n / k == 0 edges."
+  ],
+  "selfTest": [
+    { "q": "Why a MIN-heap for k largest?", "a": "The root must be the easiest elite member to evict — the smallest of the top-k; a new element only enters by beating it." },
+    { "q": "Top-k frequent in O(n) — how?", "a": "Counter, then bucket by count (counts bounded by n), read buckets descending until k items." },
+    { "q": "When does quickselect beat the size-k heap?", "a": "Offline, mutable array, time-critical: O(n) average vs O(n log k); but it loses on streaming, immutability, and worst-case guarantees." }
+  ],
+  "problems": []
+}

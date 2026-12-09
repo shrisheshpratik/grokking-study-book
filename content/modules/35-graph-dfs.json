@@ -1,0 +1,66 @@
+{
+  "num": 35,
+  "id": "graph-dfs",
+  "title": "Graph Depth-First Search",
+  "tagline": "Explore a path fully before backing up: connectivity, cycles (with the right color rule), and path enumeration on explicit or implicit graphs.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["H2", "H6", "H13", "H14"],
+  "sections": [
+    {
+      "h": "DFS mechanics and the color rule",
+      "viz": {
+        "type": "graph",
+        "title": "Directed cycle: edge into GREY = back edge",
+        "height": 210,
+        "speed": 1500,
+        "frames": [
+          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "hl", "lbl": "grey", "lc": "cy" }, { "id": 1, "x": 260, "y": 60, "v": 1 }, { "id": 2, "x": 420, "y": 60, "v": 2 }, { "id": 3, "x": 260, "y": 150, "v": 3 }], "edges": [[0, 1], [1, 2], [2, 3], [3, 1]], "note": "Enter 0 → GREY (on current path)." },
+          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "hl" }, { "id": 1, "x": 260, "y": 60, "v": 1, "s": "hl" }, { "id": 2, "x": 420, "y": 60, "v": 2 }, { "id": 3, "x": 260, "y": 150, "v": 3 }], "edges": [[0, 1, "hl"], [1, 2], [2, 3], [3, 1]], "note": "Path 0→1; both grey." },
+          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "hl" }, { "id": 1, "x": 260, "y": 60, "v": 1, "s": "hl" }, { "id": 2, "x": 420, "y": 60, "v": 2, "s": "hl" }, { "id": 3, "x": 260, "y": 150, "v": 3, "s": "hl" }], "edges": [[0, 1, "hl"], [1, 2, "hl"], [2, 3, "hl"], [3, 1]], "note": "Path 0→1→2→3; all grey." },
+          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "hl" }, { "id": 1, "x": 260, "y": 60, "v": 1, "s": "hl" }, { "id": 2, "x": 420, "y": 60, "v": 2, "s": "hl" }, { "id": 3, "x": 260, "y": 150, "v": 3, "s": "hl" }], "edges": [[0, 1], [1, 2], [2, 3], [3, 1, "hl"]], "note": "Edge 3→1 hits a GREY node → <b>back edge → CYCLE</b>. (Undirected rule would differ: parent check.)" },
+          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "ok", "lbl": "black", "lc": "gr" }, { "id": 1, "x": 260, "y": 60, "v": 1, "s": "ok" }, { "id": 2, "x": 420, "y": 60, "v": 2, "s": "ok" }, { "id": 3, "x": 260, "y": 150, "v": 3, "s": "ok" }], "edges": [[0, 1], [1, 2], [2, 3], [3, 1]], "note": "On exit nodes turn BLACK (finished). Grey-set = recursion path; that is the whole invariant." }
+        ]
+      },
+      "md": "Recursive DFS marks on entry; iterative DFS pushes neighbors (mark on PUSH to avoid duplicates). Three colors for DIRECTED cycle detection: white unvisited, grey on current path, black finished; an edge into GREY = back edge = cycle. Undirected cycle: visited neighbor that is not the parent.\n\nFinish times (post-order) are the payload for topological sort (reverse finish) and SCC (Kosaraju). Discovery/low-link values are the payload for bridges/articulation (H14)."
+    },
+    {
+      "h": "Components, paths, and implicit graphs",
+      "md": "- Components / provinces / islands: outer loop over unvisited seeds.\n- All paths source→target (DAG): DFS with path list + undo; exponential output inherent.\n- Clone graph: map old→new during DFS.\n- Implicit graphs: grid cells (H6), word transforms (H5), swap states — DFS enumerates, BFS optimizes steps.\n- **Reconstruct itinerary / Euler (H15)**: DFS consuming edges, append on the way OUT (Hierholzer).\n\n:::trap Mark-on-pop vs mark-on-push\nIterative DFS marking when popped allows the same node on the stack many times (exponential blowup on dense graphs). Mark when pushing.\n:::"
+    },
+    {
+      "h": "Low-link: bridges and articulation points",
+      "md": "disc[u] = discovery time; low[u] = min discovery reachable from u's subtree using ≤ 1 back edge. Edge (u,v) tree-edge is a **bridge** iff low[v] > disc[u] (nothing in v's subtree reaches u or above). Non-root u is an **articulation point** iff some child v has low[v] ≥ disc[u]; root iff ≥ 2 DFS children.\n\nCritical Connections = bridges. Min steps to disconnect = 1 if bridge/articulation exists else 2 (n>2). Skip the parent edge by EDGE ID for multigraphs (parallel edges are not bridges)."
+    },
+    {
+      "h": "SCC: Tarjan and Kosaraju",
+      "md": "**Kosaraju**: DFS finish order on G; DFS on reversed G in reverse-finish order; each tree = one SCC. **Tarjan**: single DFS with disc/low + on-stack set; when low[u] == disc[u], pop stack through u = one SCC. Condense SCCs → DAG → DP (E12).\n\nRecognize: 'mutually reachable groups', 'strongly connected', 'condensation' ⇒ SCC. Undirected 'components' is plain DFS/DSU — do not over-engineer."
+    },
+    {
+      "h": "Depth limits and iterative conversion",
+      "md": "Python recursion ~1000 frames; chain graphs of 10^5 nodes crash. Convert: explicit stack of (node, iterator-of-neighbors) frames, or push-based DFS with mark-on-push. State the conversion aloud in interviews when n is large; alternatively sys.setrecursionlimit with justification.\n\nBFS vs DFS memory: DFS stack O(depth) can be O(n) on chains; BFS queue O(width). Neither dominates universally."
+    }
+  ],
+  "template": {
+    "title": "Directed cycle colors / bridges",
+    "src": "def has_cycle_directed(n, adj):\n    color = [0] * n                      # 0 white, 1 grey, 2 black\n    def dfs(u):\n        color[u] = 1\n        for v in adj[u]:\n            if color[v] == 1: return True\n            if color[v] == 0 and dfs(v): return True\n        color[u] = 2\n        return False\n    return any(color[u] == 0 and dfs(u) for u in range(n))\n\ndef bridges(n, adj):\n    disc = [-1] * n; low = [0] * n; timer = 0; out = []\n    def dfs(u, pe):\n        nonlocal timer\n        disc[u] = low[u] = timer; timer += 1\n        for v, eid in adj[u]:\n            if eid == pe: continue\n            if disc[v] == -1:\n                dfs(v, eid)\n                low[u] = min(low[u], low[v])\n                if low[v] > disc[u]: out.append((u, v))\n            else:\n                low[u] = min(low[u], disc[v])\n    for u in range(n):\n        if disc[u] == -1: dfs(u, -1)\n    return out"
+  },
+  "complexity": [
+    ["DFS / components / cycles", "O(V + E)", "O(V)"],
+    ["Bridges / articulation / SCC", "O(V + E)", "O(V)"],
+    ["All-paths enumeration", "output-bound exponential", "O(V) path"]
+  ],
+  "pitfalls": [
+    "Undirected parent rule used on directed graphs.",
+    "Mark-on-pop iterative DFS (duplicate stack entries).",
+    "Bridge test ≥ instead of > (misses nothing? wrong: low[v] == disc[u] means back edge to u, NOT a bridge).",
+    "Parent edge skipped by node id in multigraphs.",
+    "Recursion depth on chains.",
+    "Kosaraju: second pass on original graph instead of reversed."
+  ],
+  "selfTest": [
+    { "q": "Directed cycle: which color edge proves a cycle?", "a": "An edge into a GREY node (on the current recursion path) = back edge." },
+    { "q": "Bridge condition and intuition?", "a": "low[v] > disc[u]: v's subtree cannot reach u or any ancestor without the edge, so removing it disconnects." },
+    { "q": "Kosaraju's two passes?", "a": "Finish-order DFS on G, then DFS on G reversed in reverse-finish order; each tree is an SCC." }
+  ],
+  "problems": []
+}

@@ -1,0 +1,880 @@
+[
+ {
+  "name": "Shortest Bridge",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-bridge",
+  "difficulty": "Medium",
+  "ask": "Given an n×n binary grid containing exactly two islands of connected 1s, find the minimum number of 0-cells to flip to connect the two islands. n up to 100.",
+  "concepts": [
+   "grid islands",
+   "multi-source BFS",
+   "DFS flood fill"
+  ],
+  "atlas": [
+   "H6",
+   "H3"
+  ],
+  "hints": [
+   "Two regions of 1s sit in a grid and you need the shortest run of 0s between them — which traversal expands every boundary cell of one region at the same distance level?",
+   "Mark one island with DFS, seed all its cells into a BFS queue at distance 0, and expand until you first touch the other island; that level is the bridge length."
+  ],
+  "pitfall": "Counting the source island's own cells as part of the distance, or skipping the visited marking so BFS re-explores the source island."
+ },
+ {
+  "name": "Number of Connected Components in an Undirected Graph",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-connected-components-in-an-undirected-graph",
+  "difficulty": "Medium",
+  "ask": "Given n nodes and an array of undirected edges, return the number of connected components in the graph. n ≤ 2000 and edges ≤ 1000, with no repeated edges.",
+  "concepts": [
+   "undirected graph",
+   "components",
+   "DFS/DSU"
+  ],
+  "atlas": [
+   "H2",
+   "H8"
+  ],
+  "hints": [
+   "Nodes and undirected edges; the question is how many groups have no path between them — is the graph sparse enough for an adjacency list and a visited sweep?",
+   "Run DFS/BFS from every unvisited node counting starts, or union endpoints and count distinct roots."
+  ],
+  "pitfall": "Treating the graph as directed, or not counting isolated nodes (no edges) that each form their own component."
+ },
+ {
+  "name": "Median of Two Sorted Arrays",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/median-of-two-sorted-arrays",
+  "difficulty": "Hard",
+  "ask": "Given two sorted arrays of sizes m and n, return the median of their combined sorted order in O(log(min(m,n))) time and O(1) space.",
+  "concepts": [
+   "two sorted arrays",
+   "partition cut",
+   "binary search"
+  ],
+  "atlas": [
+   "B4"
+  ],
+  "hints": [
+   "Two sorted sequences; the median splits the combined data in half — can you find the split position in the shorter array with binary search rather than merging?",
+   "Cut both arrays so left parts hold half the elements; validity requires max(left) ≤ min(right) cross-wise; adjust the cut using the violated inequality."
+  ],
+  "pitfall": "Binary searching the value instead of the cut position, or mishandling odd/even total length and empty partitions."
+ },
+ {
+  "name": "Pacific Atlantic Water Flow",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/pacific-atlantic-water-flow",
+  "difficulty": "Medium",
+  "ask": "Given an m×n height grid, return the cells from which water can flow to both the Pacific (top/left border) and Atlantic (bottom/right border) oceans, moving only to equal-or-lower neighbors.",
+  "concepts": [
+   "grid reachability",
+   "reverse BFS from borders",
+   "intersection of sets"
+  ],
+  "atlas": [
+   "H6"
+  ],
+  "hints": [
+   "Water flows downhill; instead of tracing flow from every cell, which cells can reach an ocean if you reverse the direction and start from the coasts?",
+   "Run BFS/DFS from each ocean's border cells moving uphill (to equal-or-higher neighbors); intersect the two reachable sets."
+  ],
+  "pitfall": "Flowing downhill from every cell (O((mn)^2)) instead of reversing from borders, or mishandling equal-height moves."
+ },
+ {
+  "name": "Contains Duplicate",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/contains-duplicate",
+  "difficulty": "Easy",
+  "ask": "Given an integer array, return true if any value appears more than once.",
+  "concepts": [
+   "duplicate detection",
+   "hash set",
+   "O(n)"
+  ],
+  "atlas": [
+   "I2"
+  ],
+  "hints": [
+   "You only need a yes/no on whether any value repeats; what structure gives O(1) membership while scanning once?",
+   "Insert each value into a set; if it is already present, a duplicate exists."
+  ],
+  "pitfall": "Sorting first (O(n log n)) when O(n) is expected, or not handling the empty/single-element case."
+ },
+ {
+  "name": "Maximum Subarray",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-subarray",
+  "difficulty": "Medium",
+  "ask": "Given an array of integers (possibly negative), find the contiguous subarray with the largest sum.",
+  "concepts": [
+   "max subarray",
+   "Kadane",
+   "running best"
+  ],
+  "atlas": [
+   "A17"
+  ],
+  "hints": [
+   "A contiguous subarray's sum either extends the previous best-ending subarray or starts fresh at the current element — which is better?",
+   "bestEnding = max(x, bestEnding + x); track the global max; this is a one-state DP rolled into two variables."
+  ],
+  "pitfall": "Resetting bestEnding to 0 on negatives (fails all-negative arrays), or confusing subarray with subsequence."
+ },
+ {
+  "name": "Two Sum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/two-sum",
+  "difficulty": "Easy",
+  "ask": "Given an array of integers and a target, return the indices of the two numbers that sum to target (exactly one solution exists).",
+  "concepts": [
+   "pair sum",
+   "hash map",
+   "complement lookup"
+  ],
+  "atlas": [
+   "I1"
+  ],
+  "hints": [
+   "For each element you need its partner target - x; what do you need to have stored from earlier positions?",
+   "Store value→index of seen elements; for each x, check if target - x was seen and return both indices."
+  ],
+  "pitfall": "Returning the same element twice by looking up before inserting, or assuming the input is sorted."
+ },
+ {
+  "name": "Find Minimum in Rotated Sorted Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-minimum-in-rotated-sorted-array",
+  "difficulty": "Medium",
+  "ask": "A sorted array of distinct values was rotated 1..n times; find its minimum element in O(log n).",
+  "concepts": [
+   "rotated sorted array",
+   "pivot",
+   "binary search"
+  ],
+  "atlas": [
+   "B2"
+  ],
+  "hints": [
+   "At any midpoint, compare with the right endpoint: which side must contain the pivot (minimum)?",
+   "If a[mid] > a[hi] the minimum is to the right; otherwise it is at mid or left; converge with hi = mid (not mid-1) to keep the candidate."
+  ],
+  "pitfall": "Using a[mid] < a[lo] as the test and mishandling the no-rotation case, or setting hi = mid - 1 and skipping the minimum."
+ },
+ {
+  "name": "Non-overlapping Intervals",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/non-overlapping-intervals",
+  "difficulty": "Medium",
+  "ask": "Given intervals (start, end], find the minimum number to remove so the rest do not overlap (touching endpoints do not count as overlap).",
+  "concepts": [
+   "interval scheduling",
+   "greedy by end",
+   "minimum removals"
+  ],
+  "atlas": [
+   "F1"
+  ],
+  "hints": [
+   "To keep the most intervals, which interval should you commit to first — the one that starts earliest or finishes earliest?",
+   "Sort by end; keep an interval if its start is after the last kept end, tracking that last end; removals = n - kept."
+  ],
+  "pitfall": "Sorting by start instead of end, or using <= instead of < and wrongly treating touching intervals as overlapping."
+ },
+ {
+  "name": "Meeting Rooms",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/meeting-rooms",
+  "difficulty": "Easy",
+  "ask": "Given meeting time intervals, determine whether a person can attend all of them (end time is exclusive).",
+  "concepts": [
+   "interval overlap",
+   "sort by start",
+   "adjacent check"
+  ],
+  "atlas": [
+   "A19"
+  ],
+  "hints": [
+   "If you sort intervals by start time, when can a conflict only occur?",
+   "After sorting by start, any overlap must be between adjacent intervals; check if any interval's start is before the previous end."
+  ],
+  "pitfall": "Checking all pairs O(n²) instead of adjacent after sorting, or treating end == next start as an overlap."
+ },
+ {
+  "name": "Largest Rectangle in Histogram",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/largest-rectangle-in-histogram",
+  "difficulty": "Hard",
+  "ask": "Given bar heights, find the largest rectangular area that fits under the histogram.",
+  "concepts": [
+   "monotonic stack",
+   "nearest smaller",
+   "O(n)"
+  ],
+  "atlas": [
+   "A10"
+  ],
+  "hints": [
+   "For each bar, the rectangle height is limited by the nearest shorter bar on each side; how do you find both in one pass?",
+   "Maintain a stack of indices with increasing heights; when a shorter bar arrives, pop and compute area using the popped bar as the shortest, with width from the new stack top to the current index."
+  ],
+  "pitfall": "Forgetting to process the remaining stack entries at the end, or using height instead of index for width."
+ },
+ {
+  "name": "Subtree of Another Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/subtree-of-another-tree",
+  "difficulty": "Easy",
+  "ask": "Given two binary tree roots, return true if sub_root appears as a subtree of root with identical structure and node values.",
+  "concepts": [
+   "tree isomorphism",
+   "DFS",
+   "serialization"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "A subtree match means some node in root has an identical subtree; how can you compare two trees for equality recursively?",
+   "DFS root: at each node check whether the subtree rooted there equals sub_root (recursive same-tree check), or serialize both with null markers and test substring containment."
+  ],
+  "pitfall": "Comparing only values without structure, or serializing without unique null separators causing false substring matches."
+ },
+ {
+  "name": "Sort List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sort-list",
+  "difficulty": "Medium",
+  "ask": "Sort a singly linked list in O(n log n) time and O(log n) space.",
+  "concepts": [
+   "merge sort",
+   "linked list",
+   "split/merge"
+  ],
+  "atlas": [
+   "A15"
+  ],
+  "hints": [
+   "Arrays sort in O(n log n); for a linked list, which sort needs only O(1) extra per merge and no random access?",
+   "Split at midpoint with fast/slow pointers, recursively sort the halves, then merge two sorted lists with a dummy head."
+  ],
+  "pitfall": "Using quicksort (poor linked-list performance) or not handling the empty/single-node base case."
+ },
+ {
+  "name": "Number of 1 Bits",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-1-bits",
+  "difficulty": "Easy",
+  "ask": "Given a 32-bit unsigned integer, return the count of set (1) bits.",
+  "concepts": [
+   "popcount",
+   "bit manipulation",
+   "n & (n-1)"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Each set bit can be cleared with a trick that removes the lowest set bit; how many iterations does that take?",
+   "Repeatedly do n &= n - 1 to clear the lowest set bit and count, or use a lookup table / builtin."
+  ],
+  "pitfall": "Looping over all 32 bits when the input is sparse, or sign-extending negative values in languages without unsigned types."
+ },
+ {
+  "name": "Container with Most Water",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/container-with-most-water",
+  "difficulty": "Medium",
+  "ask": "Given heights, choose two lines forming a container that maximizes area (width × min height).",
+  "concepts": [
+   "two pointers",
+   "converging",
+   "area maximization"
+  ],
+  "atlas": [
+   "A1"
+  ],
+  "hints": [
+   "Area = width × min(h[l], h[r]); moving which pointer can possibly increase the min height?",
+   "Start at both ends; advance the pointer with the smaller height, since the larger one cannot improve the min until the smaller side changes."
+  ],
+  "pitfall": "Moving the taller pointer (never helps), or computing area as width × max height."
+ },
+ {
+  "name": "Evaluate Reverse Polish Notation",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/evaluate-reverse-polish-notation",
+  "difficulty": "Medium",
+  "ask": "Evaluate an arithmetic expression in Reverse Polish Notation; tokens are integers or + - * / (division truncates toward zero).",
+  "concepts": [
+   "stack",
+   "postfix evaluation",
+   "operand handling"
+  ],
+  "atlas": [
+   "A10"
+  ],
+  "hints": [
+   "In postfix form operators come after their operands; what data structure naturally pairs an operator with its most recent operands?",
+   "Push operands; on an operator, pop two, apply, push the result; division truncates toward zero."
+  ],
+  "pitfall": "Popping operands in the wrong order (a - b vs b - a), or truncating division toward negative infinity instead of zero."
+ },
+ {
+  "name": "4Sum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/4sum",
+  "difficulty": "Medium",
+  "ask": "Given an array, find all unique quadruplets whose sum equals target.",
+  "concepts": [
+   "k-sum",
+   "sort + two pointers",
+   "dedup"
+  ],
+  "atlas": [
+   "B8"
+  ],
+  "hints": [
+   "3Sum generalizes to kSum by fixing outer elements; what invariant makes two-pointer valid once the array is sorted?",
+   "Sort, fix two outer indices (skip duplicates), then use converging two pointers on the remainder; prune when the smallest/largest possible sums exceed target."
+  ],
+  "pitfall": "Not skipping duplicate outer values (duplicate quadruplets), or overflow in the sum comparison."
+ },
+ {
+  "name": "Loud and Rich",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/loud-and-rich",
+  "difficulty": "Medium",
+  "ask": "Given richer = [xi, yi] meaning xi has more money than yi, and quiet[], return for each person the one with minimum quietness among all who are at least as rich.",
+  "concepts": [
+   "DAG",
+   "DFS memoization",
+   "richer relation"
+  ],
+  "atlas": [
+   "H2",
+   "H7"
+  ],
+  "hints": [
+   "Richer-than forms a directed acyclic relation (if A richer than B and B richer than C, then A richer than C); the answer for a person depends on all richer people.",
+   "DFS with memo: answer(i) = the quietest among i and all richer-than-i, memoized; or process in topological order from richest to poorest."
+  ],
+  "pitfall": "Treating richer as undirected, or recomputing without memo causing exponential blowup."
+ },
+ {
+  "name": "Product of Array Except Self",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/product-of-array-except-self",
+  "difficulty": "Medium",
+  "ask": "Return an array where result[i] is the product of all elements except nums[i], without using division, in O(n) time.",
+  "concepts": [
+   "prefix/suffix products",
+   "two-pass scan"
+  ],
+  "atlas": [
+   "A18"
+  ],
+  "hints": [
+   "Each position needs the product of everything left and everything right; can you compute both in two linear passes?",
+   "Pass 1 fills result[i] with the running product of elements to the left; pass 2 multiplies by the running product from the right."
+  ],
+  "pitfall": "Using division (breaks on zeros) or O(n²) recomputation per index."
+ },
+ {
+  "name": "Longest Increasing Subsequence",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-increasing-subsequence",
+  "difficulty": "Medium",
+  "ask": "Given an array, return the length of the longest strictly increasing subsequence.",
+  "concepts": [
+   "LIS",
+   "patience sorting",
+   "binary search"
+  ],
+  "atlas": [
+   "E4"
+  ],
+  "hints": [
+   "An O(n²) DP is straightforward; can you maintain the smallest possible tail for each length to enable binary search?",
+   "tails[k] = smallest tail of an increasing subsequence of length k+1; for each x, binary search its position and replace/extend; the array length is the answer."
+  ],
+  "pitfall": "Confusing the tails array with an actual subsequence, or using <= instead of < for strictly increasing."
+ },
+ {
+  "name": "Sum of Two Integers",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-two-integers",
+  "difficulty": "Medium",
+  "ask": "Return the sum of two integers without using the + or - operators.",
+  "concepts": [
+   "bitwise addition",
+   "carry propagation",
+   "XOR/AND"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Addition without +: which bit operation gives the sum without carry, and which gives the carry?",
+   "sum = a ^ b, carry = (a & b) << 1; repeat until carry is 0, masking to 32 bits for negatives."
+  ],
+  "pitfall": "Not masking to 32 bits in languages with unbounded ints, causing infinite loops on negatives."
+ },
+ {
+  "name": "Majority Element",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/majority-element",
+  "difficulty": "Easy",
+  "ask": "Given an array, return the element appearing more than n/2 times (such an element always exists).",
+  "concepts": [
+   "majority vote",
+   "Boyer-Moore",
+   "O(1) space"
+  ],
+  "atlas": [
+   "A16"
+  ],
+  "hints": [
+   "If one value appears more than half, can you pair each occurrence with a different value and cancel?",
+   "Keep a candidate and counter: same value increments, different decrements; at zero pick a new candidate; the majority survives."
+  ],
+  "pitfall": "Assuming the first element is the majority without counting, or not verifying in a second pass when the majority is not guaranteed."
+ },
+ {
+  "name": "Unique Paths",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/unique-paths",
+  "difficulty": "Medium",
+  "ask": "A robot moves only down or right on an m×n grid from top-left to bottom-right; count distinct paths. m, n ≤ 100.",
+  "concepts": [
+   "grid DP",
+   "combinatorics",
+   "path counting"
+  ],
+  "atlas": [
+   "E7"
+  ],
+  "hints": [
+   "To reach (i,j) you must come from above or from the left; what does that imply for counting?",
+   "dp[i][j] = dp[i-1][j] + dp[i][j-1] with dp[0][*]=dp[*][0]=1; or use C(m+n-2, m-1)."
+  ],
+  "pitfall": "Using recursion without memo (exponential), or integer overflow in the combinatorial formula."
+ },
+ {
+  "name": "Longest Palindromic Substring",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-palindromic-substring",
+  "difficulty": "Medium",
+  "ask": "Return the longest contiguous substring that reads the same forwards and backwards.",
+  "concepts": [
+   "palindrome DP",
+   "expand around center",
+   "O(n²)"
+  ],
+  "atlas": [
+   "E5"
+  ],
+  "hints": [
+   "A palindrome's center can be a single character or between two characters; how do you expand outward while matching?",
+   "For each center, expand while characters match and track the longest; or use DP where dp[l][r] = (s[l]==s[r]) and (r-l<3 or dp[l+1][r-1])."
+  ],
+  "pitfall": "Only considering odd-length palindromes (missing even ones), or O(n³) checking each substring."
+ },
+ {
+  "name": "Permutations II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/permutations-ii",
+  "difficulty": "Medium",
+  "ask": "Given an array that may contain duplicates, return all unique permutations.",
+  "concepts": [
+   "backtracking",
+   "dedup via sorting",
+   "used flags"
+  ],
+  "atlas": [
+   "D3"
+  ],
+  "hints": [
+   "When duplicates exist, how do you avoid generating the same permutation twice without a global set?",
+   "Sort first; at each position, skip a value equal to the previous one if that previous copy is unused at this depth (used[i-1] is false)."
+  ],
+  "pitfall": "Skipping based only on value equality without the used-flag condition, or not restoring the used flag on backtrack."
+ },
+ {
+  "name": "Number of Provinces",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-provinces",
+  "difficulty": "Medium",
+  "ask": "Given n cities and an n×n matrix where 1 means directly connected, return the number of groups of cities connected directly or indirectly (provinces).",
+  "concepts": [
+   "connected components",
+   "DSU",
+   "DFS"
+  ],
+  "atlas": [
+   "H8",
+   "H2"
+  ],
+  "hints": [
+   "Cities connected directly or indirectly form groups; the matrix gives direct edges — how do you collapse transitive connections?",
+   "Union every pair (i,j) with cities[i][j]==1, then count distinct roots; or DFS marking visited components."
+  ],
+  "pitfall": "Counting only direct edges, or treating the matrix as directed."
+ },
+ {
+  "name": "Linked List Cycle II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/linked-list-cycle-ii",
+  "difficulty": "Medium",
+  "ask": "Given a linked list head, return the node where the cycle begins, or null if there is no cycle.",
+  "concepts": [
+   "Floyd cycle",
+   "cycle entry",
+   "two phases"
+  ],
+  "atlas": [
+   "A4"
+  ],
+  "hints": [
+   "If a cycle exists, slow and fast pointers meet inside it; how does resetting one pointer to head find the entry?",
+   "Phase 1: detect a meeting point; Phase 2: move one pointer from head and one from the meeting point one step at a time — they meet at the cycle entry."
+  ],
+  "pitfall": "Returning the meeting point instead of the entry, or not handling the no-cycle case."
+ },
+ {
+  "name": "Minimum Flips to Make the Binary String Alternate",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-flips-to-make-the-binary-string-alternate",
+  "difficulty": "Medium",
+  "ask": "Given a binary string, return the minimum flips to make it alternating (starting with 0 or 1).",
+  "concepts": [
+   "pattern matching",
+   "two targets",
+   "O(n)"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "An alternating string must match one of two patterns; how many positions differ from each?",
+   "Compare the string against both '0101...' and '1010...' patterns in one pass, counting mismatches for each; return the smaller count."
+  ],
+  "pitfall": "Only checking one starting parity, or building the pattern string explicitly (wastes space)."
+ },
+ {
+  "name": "Lemonade Change",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/lemonade-change",
+  "difficulty": "Easy",
+  "ask": "Customers pay $5/$10/$20 for $5 lemonade; return whether you can always give correct change starting with no change on hand.",
+  "concepts": [
+   "greedy change",
+   "bill counts",
+   "O(n)"
+  ],
+  "atlas": [
+   "F3"
+  ],
+  "hints": [
+   "When a $20 arrives you must make $15 change; which bills should you prefer to give?",
+   "Track counts of $5 and $10; for $10 give one $5; for $20 prefer one $10 + one $5 (else three $5); fail if impossible."
+  ],
+  "pitfall": "Giving three $5 for $20 when a $10 is available (wastes fives), or not tracking counts."
+ },
+ {
+  "name": "House Robber",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/house-robber",
+  "difficulty": "Medium",
+  "ask": "Given house values in a line, maximize loot without robbing adjacent houses.",
+  "concepts": [
+   "linear DP",
+   "state machine",
+   "O(n) O(1)"
+  ],
+  "atlas": [
+   "E8"
+  ],
+  "hints": [
+   "At each house you either rob it (plus best up to i-2) or skip it (best up to i-1); which is better?",
+   "dp[i] = max(dp[i-1], dp[i-2] + nums[i]); roll into two variables prev1/prev2."
+  ],
+  "pitfall": "Allowing adjacent selections by using dp[i-1]+nums[i], or mishandling n=0/1."
+ },
+ {
+  "name": "Find All Numbers Disappeared in an Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-all-numbers-disappeared-in-an-array",
+  "difficulty": "Easy",
+  "ask": "Given an array of n integers in [1,n], return all values in [1,n] that do not appear.",
+  "concepts": [
+   "cyclic sort",
+   "index-as-hash",
+   "O(n) O(1)"
+  ],
+  "atlas": [
+   "A13"
+  ],
+  "hints": [
+   "Values are exactly the valid indices shifted by one; can you use the array itself as a visited marker?",
+   "For each value, mark index value-1 as seen (negate or add n); then collect indices whose value is still positive."
+  ],
+  "pitfall": "Using extra space (O(n)) when O(1) is expected, or modifying values in a way that loses original data."
+ },
+ {
+  "name": "Find All Duplicates in an Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-all-duplicates-in-an-array",
+  "difficulty": "Medium",
+  "ask": "Given an array of n integers in [1,n] where some appear twice, return all duplicates (each at most twice).",
+  "concepts": [
+   "cyclic sort",
+   "index marking",
+   "O(n) O(1)"
+  ],
+  "atlas": [
+   "A13"
+  ],
+  "hints": [
+   "Each value maps to a home index; a duplicate means its home is already marked — how do you detect that without extra space?",
+   "Negate the value at index |x|-1 when first seen; if already negative, x is a duplicate."
+  ],
+  "pitfall": "Not taking absolute value before indexing after negation, or returning duplicates more than once."
+ },
+ {
+  "name": "Same Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/same-tree",
+  "difficulty": "Easy",
+  "ask": "Given two binary tree roots, return true if they are structurally identical with equal values.",
+  "concepts": [
+   "tree equality",
+   "recursive DFS",
+   "base cases"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "Two trees are equal if their roots match and their left/right subtrees match recursively; what are the base cases?",
+   "Both null → true; one null → false; values differ → false; otherwise recurse on left and right."
+  ],
+  "pitfall": "Checking only values without structure, or mishandling null-vs-non-null pairs."
+ },
+ {
+  "name": "Design In-Memory File System",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/design-in-memory-file-system",
+  "difficulty": "Hard",
+  "ask": "Design an in-memory file system supporting ls, mkdir, addContentToFile, and readContentFromFile with path-based operations.",
+  "concepts": [
+   "trie of directories",
+   "file content storage",
+   "path parsing"
+  ],
+  "atlas": [
+   "I4"
+  ],
+  "hints": [
+   "Paths are slash-separated; what structure naturally represents nested directories and files with O(path length) operations?",
+   "Use a trie/dict of nodes where each node is either a directory (children map) or file (content string); parse paths and traverse/create."
+  ],
+  "pitfall": "Storing full path strings as keys (hard to list directory contents), or not handling trailing slashes."
+ },
+ {
+  "name": "Design File System",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/design-file-system",
+  "difficulty": "Medium",
+  "ask": "Design a file system supporting createPath(path, value) and get(path), where a path can be created only if its parent exists.",
+  "concepts": [
+   "hash map",
+   "parent existence check",
+   "path validation"
+  ],
+  "atlas": [
+   "I1"
+  ],
+  "hints": [
+   "Each path's value can be stored in a map; the only constraint is parent existence — how do you check that in O(path length)?",
+   "Store path→value in a hash map; createPath checks the parent path is in the map (or root), then inserts; get does a lookup."
+  ],
+  "pitfall": "Not validating that the parent exists before creating, or treating root '/' as a normal entry."
+ },
+ {
+  "name": "Asteroid Collision",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/asteroid-collision",
+  "difficulty": "Medium",
+  "ask": "Given asteroids moving left or right, return the final state after all collisions (larger survives; equal sizes destroy both).",
+  "concepts": [
+   "stack",
+   "collision resolution",
+   "direction handling"
+  ],
+  "atlas": [
+   "A10"
+  ],
+  "hints": [
+   "Collisions only happen when a right-moving asteroid is followed by a left-moving one; which side should you process to resolve them in order?",
+   "Use a stack: push right-moving; on a left-moving asteroid, pop while top is right-moving and smaller, destroy both if equal, stop if top is larger."
+  ],
+  "pitfall": "Not handling the case where the left-moving asteroid survives and collides with earlier right-movers, or destroying both incorrectly on equal."
+ },
+ {
+  "name": "Rotting Oranges",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/rotting-oranges",
+  "difficulty": "Medium",
+  "ask": "Given a grid with empty, fresh, and rotten oranges, return the minutes until no fresh orange remains, or -1 if impossible (rot spreads to 4-neighbors each minute).",
+  "concepts": [
+   "multi-source BFS",
+   "grid",
+   "level counting"
+  ],
+  "atlas": [
+   "H3"
+  ],
+  "hints": [
+   "Rot spreads simultaneously from all rotten oranges; which traversal processes all current rotten oranges together per minute?",
+   "Seed all rotten oranges into a queue at distance 0; BFS layer by layer; answer is the last layer that rotted a fresh orange; if any fresh remains return -1."
+  ],
+  "pitfall": "Running BFS from each rotten orange separately (exponential), or counting the initial state as a minute."
+ },
+ {
+  "name": "Add Binary",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/add-binary",
+  "difficulty": "Easy",
+  "ask": "Given two binary strings, return their sum as a binary string.",
+  "concepts": [
+   "string addition",
+   "carry",
+   "right-to-left"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Addition proceeds from the least significant bit; how do you handle different lengths and carry?",
+   "Pad, iterate from the right maintaining carry, prepend each result bit; reverse at the end."
+  ],
+  "pitfall": "Forgetting the final carry, or reversing the result incorrectly."
+ },
+ {
+  "name": "Multiply Strings",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/multiply-strings",
+  "difficulty": "Medium",
+  "ask": "Given two non-negative integers as strings, return their product as a string without using big-integer libraries.",
+  "concepts": [
+   "grade-school multiplication",
+   "digit arrays",
+   "carry propagation"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Multiply digit by digit like on paper; where does each product digit land in the result?",
+   "Use an array of length len(a)+len(b); for each pair of digits, add product to pos[i+j+1], then carry-propagate from right to left; strip leading zeros."
+  ],
+  "pitfall": "Using integer conversion (defeats the purpose / overflow), or mishandling leading zeros in the result."
+ },
+ {
+  "name": "Lowest Common Ancestor of a Binary Search Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/lowest-common-ancestor-of-a-binary-search-tree",
+  "difficulty": "Medium",
+  "ask": "Given a BST and two nodes, return their lowest common ancestor.",
+  "concepts": [
+   "BST property",
+   "value comparison",
+   "O(h)"
+  ],
+  "atlas": [
+   "G4"
+  ],
+  "hints": [
+   "In a BST, the LCA is the first node whose value lies between the two targets (inclusive); which direction do you go based on comparisons?",
+   "If both targets are smaller, go left; if both larger, go right; otherwise the current node is the LCA."
+  ],
+  "pitfall": "Using the binary-tree LCA algorithm (ignoring BST property) and doing O(n) instead of O(h), or mishandling when one target equals the current node."
+ },
+ {
+  "name": "Merge Two Sorted Lists",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/merge-two-sorted-lists",
+  "difficulty": "Easy",
+  "ask": "Merge two sorted linked lists into one sorted list.",
+  "concepts": [
+   "linked list merge",
+   "dummy head",
+   "two pointers"
+  ],
+  "atlas": [
+   "A15"
+  ],
+  "hints": [
+   "You need to repeatedly pick the smaller front of two lists; what pointer setup avoids special-casing the head?",
+   "Use a dummy head and a tail pointer; repeatedly attach the smaller current node and advance; attach the remainder at the end."
+  ],
+  "pitfall": "Losing the rest of a list by not attaching the remainder, or comparing node objects instead of values."
+ },
+ {
+  "name": "Balanced Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/balanced-binary-tree",
+  "difficulty": "Easy",
+  "ask": "Determine if a binary tree is height-balanced (left and right subtree heights differ by at most 1 at every node).",
+  "concepts": [
+   "height",
+   "post-order",
+   "early termination"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "Balance depends on subtree heights; computing height separately per node is wasteful — can you combine?",
+   "DFS returns height or -1 if unbalanced; a node is balanced if both children are balanced and height diff ≤ 1; propagate -1 upward."
+  ],
+  "pitfall": "Computing height O(n) per node (O(n²) total), or returning height instead of the balanced flag."
+ },
+ {
+  "name": "Maximum Profit in Job Scheduling",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-profit-in-job-scheduling",
+  "difficulty": "Hard",
+  "ask": "Given jobs with start, end, and profit, select a subset of non-overlapping jobs to maximize total profit.",
+  "concepts": [
+   "weighted interval scheduling",
+   "DP",
+   "binary search predecessor"
+  ],
+  "atlas": [
+   "B1"
+  ],
+  "hints": [
+   "Sort jobs by end time; the best profit up to job i either skips it or takes it plus the best profit of jobs ending before its start.",
+   "dp[i] = max(dp[i-1], profit[i] + dp[p(i)]) where p(i) is the last job ending ≤ start[i] found by binary search."
+  ],
+  "pitfall": "Using 0/1 knapsack (ignores time ordering), or binary searching start time without sorting by end."
+ },
+ {
+  "name": "Minimum Height Trees",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-height-trees",
+  "difficulty": "Medium",
+  "ask": "Given an undirected tree of n nodes, find all roots that yield minimum height.",
+  "concepts": [
+   "topological peeling",
+   "leaves removal",
+   "center(s)"
+  ],
+  "atlas": [
+   "H7"
+  ],
+  "hints": [
+   "The minimum-height root(s) are the center(s) of the tree; how do you find centers by removing leaves layer by layer?",
+   "Repeatedly remove all current leaves (topological peeling) until 1 or 2 nodes remain; those are the answers."
+  ],
+  "pitfall": "Running BFS from every node (O(n²)), or stopping when 0 nodes remain instead of 1-2."
+ },
+ {
+  "name": "String to Integer (atoi)",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/string-to-integer-atoi",
+  "difficulty": "Medium",
+  "ask": "Implement myAtoi: parse a string into a 32-bit signed integer, handling leading whitespace, optional sign, digits, and overflow.",
+  "concepts": [
+   "string parsing",
+   "state machine",
+   "overflow clamping"
+  ],
+  "atlas": [
+   "E8"
+  ],
+  "hints": [
+   "Parsing proceeds in stages (whitespace, sign, digits, stop); what triggers each transition and when do you stop?",
+   "Skip leading spaces, read optional sign, read digits until a non-digit, clamp to the 32-bit range; ignore trailing characters."
+  ],
+  "pitfall": "Not clamping overflow before it happens, or treating '+' alone as a valid number."
+ },
+ {
+  "name": "Trapping Rain Water",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/trapping-rain-water",
+  "difficulty": "Hard",
+  "ask": "Given bar heights, compute the total rainwater trapped between the bars.",
+  "concepts": [
+   "two pointers",
+   "monotonic stack",
+   "left/right max"
+  ],
+  "atlas": [
+   "A10",
+   "A1"
+  ],
+  "hints": [
+   "Water at position i is limited by the shorter of the tallest bar to its left and right; how can you compute both extremes efficiently?",
+   "Either precompute leftMax/rightMax arrays, or use two pointers advancing the side with the smaller current max; water += max(0, smallerMax - height)."
+  ],
+  "pitfall": "Using min of global maxima instead of per-position maxima, or off-by-one in the two-pointer update."
+ }
+]

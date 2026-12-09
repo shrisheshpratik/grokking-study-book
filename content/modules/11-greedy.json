@@ -1,0 +1,64 @@
+{
+  "num": 11,
+  "id": "greedy",
+  "title": "Greedy Techniques",
+  "tagline": "Locally optimal, globally safe: know the classic greedies by heart, and for new ones prove the exchange argument or fall back to DP.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["F1", "F2", "F3", "F4", "F5", "F6", "F7"],
+  "sections": [
+    {
+      "h": "What makes a greedy correct",
+      "md": "A greedy commits to a locally best choice and never revisits it. It is correct only when the problem has the **greedy-choice property** (a global optimum can start with the local choice) plus **optimal substructure**. Two proof tools:\n\n1. **Exchange argument**: take any optimal solution; swap its first decision for the greedy one; show feasibility/count never worsens; induct.\n2. **Stay-ahead / invariant**: show the greedy's partial state is always at least as good as any alternative's (earliest finish, farthest reach, smallest tail).\n\nIf you cannot sketch either in 30 seconds, suspect DP or backtracking instead. Greedy failures are silent — wrong answers, not TLE."
+    },
+    {
+      "h": "The classic greedies catalog",
+      "md": "| Problem shape | Greedy rule | Why safe |\n|---|---|---|\n| Max disjoint intervals / min arrows | sort by END, keep earliest finisher | leaves max room (exchange) |\n| Jump game I/II | farthest reach / layer ends | reachability monotone |\n| Gas station | reset start when tank < 0; total ≥ 0 | surplus argument |\n| Assign cookies / boats | sort both; smallest-fit / light+heavy | exchange |\n| Two-city scheduling | sort by cost difference, split half | exchange |\n| Connect sticks / Huffman | merge two smallest (min-heap) | deep items merged fewer times |\n| Meeting rooms / platforms | sort starts, heap of ends | concurrency count |\n| Partition labels | extend segment to last occurrence | closure invariant |\n| Remove k digits / smallest subsequence | monotonic stack + quota | stay-ahead |\n| Reorganize string / furthest building | max-heap frequency / regret eviction | exchange with heap |\n| Course schedule III | sort by deadline, evict longest when over | exchange |\n\nMemorize the RULE column; the WHY column is your interview justification."
+    },
+    {
+      "h": "Reachability and surplus greedies watched",
+      "md": "Jump Game: `farthest = max(farthest, i + a[i])`; if i > farthest → stuck. Jump Game II adds layers: when i crosses the current layer's end, jumps++ and the layer end becomes farthest — BFS levels without a queue.\n\nGas Station: if Σgas ≥ Σcost a solution exists; scan with tank; whenever tank < 0 set candidate = i+1 and tank = 0. The discarded prefix can never be a start (its surplus is negative and any later start inherits a worse prefix).",
+      "viz": {
+        "type": "array",
+        "title": "Jump Game II: layers of reach",
+        "height": 150,
+        "speed": 1400,
+        "frames": [
+          { "cells": [2, 3, 1, 1, 4], "marks": { "i": 0 }, "hl": [0], "labels": [{ "t": "layer 0 ends at 0; farthest = 2", "y": 20 }], "note": "Start: jumps=0, current layer end=0, farthest=2." },
+          { "cells": [2, 3, 1, 1, 4], "marks": { "i": 1 }, "hl": [1], "hl2": [2, 3], "labels": [{ "t": "i=1 crosses layer end → jumps=1, layer end=2… farthest=4", "y": 20 }], "note": "At i=1 we leave layer 0: jumps=1; farthest grows to 1+3=4." },
+          { "cells": [2, 3, 1, 1, 4], "marks": { "i": 3 }, "hl": [3], "ok": [4], "labels": [{ "t": "i=3 crosses layer end 2 → jumps=2, layer end=4", "y": 20 }], "note": "At i=3: jumps=2; layer end=4 = last index → answer 2." }
+        ]
+      }
+    },
+    {
+      "h": "Greedy + heap: regret as a first-class move",
+      "md": "Pure greedy cannot undo; a heap lets it **evict the worst past choice** when a constraint breaks:\n\n- Course Schedule III: process by deadline; keep durations in a max-heap; if total time > deadline, pop the longest course (exchange: dropping the longest never hurts feasibility).\n- Furthest Building: climb with bricks; keep brick costs in a min-heap; when bricks run out, refund the smallest brick cost by swapping a ladder onto it (ladders belong on the biggest gaps).\n- Reorganize String: always emit the most frequent remaining char (max-heap), hold the previous one out for a cooldown tick.\n\nThese are F6: greedy order + regret heap. Recognize 'process in sorted order, but allow one undo'."
+    },
+    {
+      "h": "When greedy is a trap",
+      "md": ":::trap Coin change with arbitrary denominations\n'Min coins for amount' is NOT greedy (e.g. [1,3,4], amount 6: greedy 4+1+1=3, optimal 3+3=2). It is unbounded knapsack DP (E2). Greedy works only for canonical systems (US coins) — never assume.\n:::\n- **Interval covering with weights** → DP or flow, not earliest-finish.\n- **Longest increasing subsequence** → DP/patience, not local picks.\n- **Partition into equal subsets** → backtracking/bitmask DP.\n- **0/1 choices with future coupling** → knapsack DP.\n\nRule of thumb: if a choice's value depends on WHICH later items remain (not just how many/what range), greedy usually fails."
+    }
+  ],
+  "template": {
+    "title": "Scheduling / reachability / regret",
+    "src": "def max_disjoint(ivs):\n    ivs.sort(key=lambda t: t[1])\n    kept, end = 0, -float('inf')\n    for s, e in ivs:\n        if s >= end:\n            kept += 1; end = e\n    return kept\n\ndef jump_game_ii(a):\n    jumps = layer_end = farthest = 0\n    for i in range(len(a) - 1):\n        farthest = max(farthest, i + a[i])\n        if i == layer_end:\n            jumps += 1\n            layer_end = farthest\n    return jumps\n\ndef course_schedule_iii(courses):\n    import heapq\n    courses.sort(key=lambda t: t[1])\n    h, total = [], 0\n    for dur, dl in courses:\n        heapq.heappush(h, -dur); total += dur\n        if total > dl:\n            total += heapq.heappop(h)   # drop longest (negated)\n    return len(h)"
+  },
+  "complexity": [
+    ["Sort-based greedies", "O(n log n)", "O(1)–O(n)"],
+    ["Reachability / surplus scans", "O(n)", "O(1)"],
+    ["Regret-heap greedies", "O(n log n)", "O(n)"]
+  ],
+  "pitfalls": [
+    "Assuming greedy for coin-change-like problems without canonical denominations.",
+    "Sort-by-start for max-count scheduling.",
+    "Gas station: returning candidate without checking total ≥ 0.",
+    "Regret heap direction wrong (evict longest ⇒ max-heap).",
+    "Jump II: incrementing jumps at the wrong boundary (i == layer_end, before processing i's reach update order).",
+    "No exchange-argument sketch when the interviewer asks 'why is this safe?'."
+  ],
+  "selfTest": [
+    { "q": "State the exchange argument for earliest-finish interval scheduling.", "a": "Replace an optimal solution's first interval with the earliest-finishing one: it ends no later, so all subsequent optimal intervals remain feasible; count unchanged; induct." },
+    { "q": "Why does gas station reset the candidate when tank goes negative?", "a": "Any start inside the failed prefix inherits a negative surplus at the failure point; only indices after it can be viable." },
+    { "q": "Course Schedule III: why evict the LONGEST course when over deadline?", "a": "Exchange: removing the longest frees the most time while losing one course — any optimal of the same size can be transformed to keep the shorter ones." }
+  ],
+  "problems": []
+}

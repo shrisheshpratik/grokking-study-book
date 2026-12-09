@@ -1,0 +1,600 @@
+[
+  {
+    "name": "Delete Greatest Value in Each Row",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/delete-greatest-value-in-each-row",
+    "difficulty": "Easy",
+    "ask": "Given an m×n grid of positive integers, repeatedly delete the largest value from each nonempty row and add the largest of the removed values to a running sum; return the total once the grid is empty. Original cell positions do not matter.",
+    "concepts": ["sort each row", "column-wise maxima", "collapse repeated deletions"],
+    "atlas": ["B8"],
+    "hints": [
+      "What if you sorted every row once instead of deleting step by step—what would each column of the sorted rows represent?",
+      "After sorting each row ascending, the j-th largest values across rows form a group whose contribution is their maximum; sum those maxima."
+    ],
+    "pitfall": "Forgetting that a row can contribute a smaller value in later steps after its maximum is removed, or summing all row maxima instead of only the per-step global maximum."
+  },
+  {
+    "name": "Power of Heroes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/power-of-heroes",
+    "difficulty": "Hard",
+    "ask": "Given an array of hero strengths, sum over all nonempty groups the product of (maximum strength)^2 and (minimum strength), modulo 1e9+7. Values can be up to 1e9 and n up to 1e5.",
+    "concepts": ["sort then fix min", "count groups by min/max", "powers of two"],
+    "atlas": ["B8"],
+    "hints": [
+      "Sort the array: in any group the minimum and maximum are just the smallest and largest chosen elements, and the middle elements are optional.",
+      "For each index as the minimum, pair it with each later index as the maximum and multiply by 2^(gap-1) for the optional middle elements; use prefix sums of squared values."
+    ],
+    "pitfall": "Double-counting groups when duplicate strengths are present, or forgetting the modulo on intermediate products."
+  },
+  {
+    "name": "Movement of Robots",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/movement-of-robots",
+    "difficulty": "Medium",
+    "ask": "Robots on a line move one unit per second in 'L'/'R' directions and reverse on collision; after d seconds return the sum of pairwise distances modulo 1e9+7. Collisions are elastic and instantaneous.",
+    "concepts": ["collision pass-through", "sort final positions", "pairwise distance sum"],
+    "atlas": ["B8"],
+    "hints": [
+      "Collisions between identical robots just swap identities, so you can ignore collisions and let robots pass through each other.",
+      "After d seconds each robot's position is determined by its start and direction; sort those positions and compute the sum of all pairwise distances with prefix sums."
+    ],
+    "pitfall": "Trying to simulate collisions, or computing pairwise distances without sorting (which breaks the prefix-sum distance formula)."
+  },
+  {
+    "name": "Find the Value of the Partition",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-value-of-the-partition",
+    "difficulty": "Medium",
+    "ask": "Partition a nonempty integer array into two nonempty arrays minimizing |max(nums1) - min(nums2)|. Return that minimum possible value; n up to 1e5.",
+    "concepts": ["sort then split contiguously", "adjacent gap minimum", "partition boundary"],
+    "atlas": ["B8"],
+    "hints": [
+      "Sort first: an optimal partition always separates a sorted array into a prefix and suffix, so only adjacent split points matter.",
+      "The value for split after index i is a[i+1] - a[i]; take the minimum over all valid i."
+    ],
+    "pitfall": "Considering non-contiguous partitions, which cannot beat the best contiguous split after sorting."
+  },
+  {
+    "name": "Maximize Area of Square Hole in Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-area-of-square-hole-in-grid",
+    "difficulty": "Medium",
+    "ask": "Given removable horizontal and vertical bars in an (n+2)×(m+2) grid, choose any subset to remove and return the maximum square hole area. hBars and vBars each have at most 100 entries.",
+    "concepts": ["longest consecutive removable run", "sort bar indices", "min of two dimensions"],
+    "atlas": ["B8"],
+    "hints": [
+      "A hole's side length equals the longest run of consecutively removable bars plus 1 in that dimension.",
+      "Sort each bar list and find the longest consecutive sequence; the square side is the minimum of the two longest runs, then square it."
+    ],
+    "pitfall": "Treating non-consecutive removable bars as forming one run, or forgetting the +1 for the base bars."
+  },
+  {
+    "name": "Minimum Number Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-game",
+    "difficulty": "Easy",
+    "ask": "Given an even-length array, Alice and Bob repeatedly take the two smallest remaining elements (Alice first, then Bob), but Bob's pick is appended before Alice's; return the final array.",
+    "concepts": ["sort then pair", "greedy smallest picks", "interleaved output order"],
+    "atlas": ["B8", "F3"],
+    "hints": [
+      "Sorting makes the repeated 'remove the smallest' process deterministic: the smallest two are always the next pair.",
+      "After sorting, emit elements in pairs as (second, first) of each consecutive pair."
+    ],
+    "pitfall": "Appending Alice's element before Bob's, reversing the required output order within each round."
+  },
+  {
+    "name": "Find the Number of Ways to Place People I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-number-of-ways-to-place-people-i",
+    "difficulty": "Medium",
+    "ask": "Given up to 50 distinct 2D points, count pairs (A,B) where A is upper-left of B (A.x≤B.x, A.y≥B.y) and no other point lies in or on their axis-aligned rectangle.",
+    "concepts": ["2D dominance", "empty rectangle check", "pair enumeration"],
+    "atlas": [],
+    "hints": [
+      "With n≤50, enumerate all ordered pairs and test the empty-rectangle condition directly.",
+      "For a candidate pair, ensure no third point C satisfies A.x≤C.x≤B.x and B.y≤C.y≤A.y."
+    ],
+    "pitfall": "Forgetting that points on the rectangle border also invalidate the pair, not just strictly interior points."
+  },
+  {
+    "name": "Find the Integer Added to Array II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-integer-added-to-array-ii",
+    "difficulty": "Medium",
+    "ask": "From nums1 (length n) exactly 2 elements are removed and a single x is added to every remaining element, yielding nums2 (length n-2) as a multiset. Return the minimum possible x.",
+    "concepts": ["sort both arrays", "candidate x from first elements", "multiset verification"],
+    "atlas": ["B8"],
+    "hints": [
+      "Sort both arrays; the removed elements must be among the first few of sorted nums1, so only a few candidate x values exist.",
+      "Try x = nums2[0] - nums1[j] for j in {0,1,2} and verify the remaining multisets match after removing two elements."
+    ],
+    "pitfall": "Assuming the two removed elements are always the first two, which fails when x is determined by a later alignment."
+  },
+  {
+    "name": "Length of the Longest Increasing Path",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/length-of-the-longest-increasing-path",
+    "difficulty": "Hard",
+    "ask": "Given distinct 2D points and an index k, find the maximum length of a sequence of points strictly increasing in both coordinates that contains points[k]. n up to 1e5.",
+    "concepts": ["2D partial order", "longest chain through a point", "coordinate sorting"],
+    "atlas": [],
+    "hints": [
+      "A valid path is a chain in the product order; sort points by x (and handle ties carefully) to reduce to a 1D longest-increasing-subsequence problem.",
+      "Split the chain at points[k]: compute the longest increasing chain ending at k and starting at k, then combine."
+    ],
+    "pitfall": "Sorting by x alone without breaking ties by y, which can create false increasing paths among equal x."
+  },
+  {
+    "name": "Maximum Possible Number by Binary Concatenation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-possible-number-by-binary-concatenation",
+    "difficulty": "Medium",
+    "ask": "Given exactly 3 positive integers up to 127, concatenate their binary representations in any order (no leading zeros) to maximize the resulting decimal value. Return that maximum.",
+    "concepts": ["permutation search", "binary concatenation", "string comparison"],
+    "atlas": [],
+    "hints": [
+      "With only 3 numbers, all 6 orderings are feasible; evaluate each concatenation.",
+      "Compare candidate binary strings by length first, then lexicographically, rather than converting huge strings to integers."
+    ],
+    "pitfall": "Comparing numeric values of very long binary strings via integer overflow instead of lexicographic string comparison."
+  },
+  {
+    "name": "Campus Bikes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/campus-bikes",
+    "difficulty": "Medium",
+    "ask": "Assign each of n workers a distinct bike from m (n≤m) by greedy priority: smaller Manhattan distance first, then smaller worker index, then smaller bike index. Return the assignment.",
+    "concepts": ["sort candidate pairs", "greedy assignment", "tie-break ordering"],
+    "atlas": ["B8", "F3", "F4"],
+    "hints": [
+      "Generate all worker-bike pairs with their Manhattan distance and sort by (distance, worker, bike).",
+      "Scan sorted pairs and assign a bike to a worker only when both are still unassigned."
+    ],
+    "pitfall": "Sorting only by distance and ignoring the worker/bike tie-breaks, which changes assignments on equal distances."
+  },
+  {
+    "name": "Sorting the Sentence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sorting-the-sentence",
+    "difficulty": "Easy",
+    "ask": "Each word in a shuffled sentence ends with a 1-indexed position digit (1-9); reconstruct the original sentence by ordering words by that digit and removing the digits.",
+    "concepts": ["custom sort key", "extract trailing digit", "rebuild string"],
+    "atlas": ["B8"],
+    "hints": [
+      "The last character of each word encodes its target position; sort words by that digit.",
+      "Strip the trailing digit from each word and join in sorted order."
+    ],
+    "pitfall": "Sorting lexicographically by the whole word instead of by the trailing position digit."
+  },
+  {
+    "name": "Minimum Moves to Equal Array Elements III",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-moves-to-equal-array-elements-iii",
+    "difficulty": "Easy",
+    "ask": "Given an array, you may only increment elements by 1; return the minimum moves to make all elements equal.",
+    "concepts": ["target is maximum", "sum deficit to max", "no sorting needed"],
+    "atlas": [],
+    "hints": [
+      "With only increments allowed, the final common value must be at least the current maximum; the cheapest choice is exactly the maximum.",
+      "The answer is n*max(nums) - sum(nums)."
+    ],
+    "pitfall": "Choosing a target larger than the maximum, which only adds unnecessary moves."
+  },
+  {
+    "name": "Count Elements With at Least K Greater Values",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-elements-with-at-least-k-greater-values",
+    "difficulty": "Medium",
+    "ask": "Given an array of length n and k, return how many elements have at least k elements strictly greater than themselves. n up to 1e5.",
+    "concepts": ["sort descending", "rank by greater count", "binary search boundary"],
+    "atlas": ["B1", "B8"],
+    "hints": [
+      "Sort the array; an element's number of strictly greater elements is determined by its position from the right.",
+      "For each distinct value, the count of strictly greater elements is n minus the last index of that value; count elements where this is at least k."
+    ],
+    "pitfall": "Counting elements with at least k greater-or-equal values instead of strictly greater."
+  },
+  {
+    "name": "Number of Intersecting Interval Pairs I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-intersecting-interval-pairs-i",
+    "difficulty": "Easy",
+    "ask": "Given up to 100 inclusive intervals, return the number of unordered pairs (i,j) with i<j whose intervals share at least one point.",
+    "concepts": ["interval intersection", "pair enumeration", "inclusive endpoints"],
+    "atlas": ["A19"],
+    "hints": [
+      "With n≤100, enumerate all pairs and test whether max(starts) ≤ min(ends).",
+      "Two inclusive intervals intersect iff their start maximum does not exceed their end minimum."
+    ],
+    "pitfall": "Using strict inequality for intersection, which misses intervals that touch at a single point."
+  },
+  {
+    "name": "Smallest Range II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-range-ii",
+    "difficulty": "Medium",
+    "ask": "For each element of a sorted array you must add or subtract k; minimize (max - min) of the resulting array. Return that minimum score.",
+    "concepts": ["sort then split", "left group +k right group -k", "min/max of two halves"],
+    "atlas": ["B8"],
+    "hints": [
+      "Sort first; in an optimal assignment there is a split index where everything left gets +k and everything right gets -k (or vice versa).",
+      "For each split, the new min is min(a[0]+k, a[i+1]-k) and the new max is max(a[i]+k, a[n-1]-k); take the minimum range."
+    ],
+    "pitfall": "Trying all 2^n sign assignments instead of exploiting the sorted split structure."
+  },
+  {
+    "name": "Filter Restaurants by Vegan-Friendly, Price, Distance",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/filter-restaurants-by-vegan-friendly-price-distance",
+    "difficulty": "Medium",
+    "ask": "Filter restaurants by vegan flag (if requested), max price, and max distance, then return their ids sorted by rating descending and id descending on ties.",
+    "concepts": ["multi-criteria filter", "custom sort key", "stable ordering"],
+    "atlas": ["B8"],
+    "hints": [
+      "First filter the list by the three conditions, then sort by (-rating, -id).",
+      "The sort key must encode both descending rating and descending id in one comparator."
+    ],
+    "pitfall": "Sorting before filtering, or using ascending id order on rating ties."
+  },
+  {
+    "name": "Sort Integers by The Power Value",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sort-integers-by-the-power-value",
+    "difficulty": "Medium",
+    "ask": "For integers in [lo,hi], define power as Collatz steps to reach 1; sort by power then value and return the k-th (1-indexed). Range size up to 1000.",
+    "concepts": ["memoized power computation", "custom sort key", "k-th after sort"],
+    "atlas": ["B8"],
+    "hints": [
+      "Compute each number's power with memoization (even: n/2, odd: 3n+1), then sort pairs by (power, value).",
+      "Return the element at index k-1 after sorting."
+    ],
+    "pitfall": "Recomputing powers from scratch for each number, or sorting by value before power."
+  },
+  {
+    "name": "Rearrange Words in a Sentence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rearrange-words-in-a-sentence",
+    "difficulty": "Medium",
+    "ask": "Given a sentence, reorder words by non-decreasing length, preserving original relative order on ties, and capitalize only the first character of the result.",
+    "concepts": ["stable sort by length", "case normalization", "preserve tie order"],
+    "atlas": ["B8"],
+    "hints": [
+      "A stable sort by word length automatically preserves original order among equal lengths.",
+      "Lowercase everything first, then capitalize the first character of the joined result."
+    ],
+    "pitfall": "Using an unstable sort or capitalizing each word instead of only the first."
+  },
+  {
+    "name": "High-Access Employees",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/high-access-employees",
+    "difficulty": "Medium",
+    "ask": "Given employee badge access times as 4-digit strings, return names of employees with 3+ accesses within any strictly-less-than-60-minute window.",
+    "concepts": ["group by name", "sort times", "sliding window of 3"],
+    "atlas": ["B8", "A7"],
+    "hints": [
+      "Group accesses by employee and sort each group's times.",
+      "For each employee, check whether any three consecutive accesses have first-to-third span under 60 minutes."
+    ],
+    "pitfall": "Checking only consecutive triples after sorting is actually sufficient, but checking non-consecutive triples wastes time; more importantly, do not reset the window incorrectly across the 24-hour boundary."
+  },
+  {
+    "name": "Maximum Capacity Within Budget",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-capacity-within-budget",
+    "difficulty": "Medium",
+    "ask": "Choose at most 2 distinct machines so total cost is strictly less than budget; maximize total capacity. n up to 1e5.",
+    "concepts": ["sort by cost", "two-pointer or prefix max", "at most two items"],
+    "atlas": ["B8", "A1"],
+    "hints": [
+      "Sort machines by cost; for each machine, the best partner is the one with largest capacity among those with cost < budget - cost.",
+      "Precompute prefix maximum capacity over sorted-by-cost machines to answer partner queries in O(log n) or O(1)."
+    ],
+    "pitfall": "Allowing the same machine twice, or using ≤ budget instead of strictly less."
+  },
+  {
+    "name": "Maximum Cake Area After Horizontal and Vertical Cuts",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-cake-area-after-horizontal-and-vertical-cuts",
+    "difficulty": "Medium",
+    "ask": "Given cake dimensions h×w and cut positions, make all cuts and return the maximum piece area modulo 1e9+7.",
+    "concepts": ["sort cut positions", "max gap in each dimension", "product of gaps"],
+    "atlas": ["B8"],
+    "hints": [
+      "Sort horizontal cuts and vertical cuts; the largest piece height is the largest gap between consecutive cuts (including edges 0 and h/w).",
+      "Multiply the maximum horizontal gap by the maximum vertical gap, modulo 1e9+7."
+    ],
+    "pitfall": "Forgetting to include the boundary gaps from 0 to first cut and last cut to h/w."
+  },
+  {
+    "name": "Widest Vertical Area Between Two Points With No Points",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/widest-vertical-area-between-two-points-with-no-points",
+    "difficulty": "Easy",
+    "ask": "Given points on a plane, return the maximum width of a vertical strip (infinite in y) containing no points in its interior; boundary points are allowed.",
+    "concepts": ["sort x coordinates", "max adjacent x gap", "ignore y"],
+    "atlas": ["B8"],
+    "hints": [
+      "Only x-coordinates matter; sort them and find the largest gap between consecutive distinct x values.",
+      "Points on the boundary do not count as inside, so the gap between two consecutive x values is valid."
+    ],
+    "pitfall": "Considering y-coordinates or using all pairs instead of adjacent sorted x values."
+  },
+  {
+    "name": "Alert Using Same Key-Card 3 or More Times in an Hour",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/alert-using-same-key-card-3-or-more-times-in-an-hour",
+    "difficulty": "Medium",
+    "ask": "Given parallel name/time arrays of badge accesses, return sorted names of employees who used their card 3+ times within any 60-minute window.",
+    "concepts": ["group by name", "sort times", "three-access window"],
+    "atlas": ["B8", "A7"],
+    "hints": [
+      "Group accesses by employee and sort each person's times.",
+      "An alert occurs if for some i, time[i+2] - time[i] ≤ 60 minutes."
+    ],
+    "pitfall": "Using a rolling window that does not reset per employee, or comparing times as strings without converting to minutes."
+  },
+  {
+    "name": "Minimum Difference Between Highest and Lowest K Scores",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-difference-between-highest-and-lowest-k-scores",
+    "difficulty": "Easy",
+    "ask": "Choose any k scores from an array to minimize the difference between the highest and lowest chosen score.",
+    "concepts": ["sort then sliding window", "fixed-size window of k", "min max-min"],
+    "atlas": ["B8", "A6"],
+    "hints": [
+      "Sort the scores; the optimal k chosen scores must be contiguous in sorted order.",
+      "Slide a window of size k and track the minimum of (window last - window first)."
+    ],
+    "pitfall": "Choosing non-contiguous scores, which can never beat the best contiguous window after sorting."
+  },
+  {
+    "name": "Lexicographically Smallest Array by Swapping Elements",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/lexicographically-smallest-array-by-swapping-elements",
+    "difficulty": "Medium",
+    "ask": "Given an array and a limit, you may swap any two elements whose values differ by at most limit, any number of times. Return the lexicographically smallest achievable array.",
+    "concepts": ["value-proximity graph", "connected components", "sort within components"],
+    "atlas": ["B8"],
+    "hints": [
+      "Swaps connect indices whose values are close; sort value-index pairs and union adjacent pairs whose value difference ≤ limit.",
+      "Within each connected component, sort the positions and place the component's sorted values into them."
+    ],
+    "pitfall": "Unioning by index adjacency instead of by value proximity, or forgetting to sort positions within a component."
+  },
+  {
+    "name": "Maximum Frequency of an Element After Operations II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-frequency-of-an-element-after-operations-ii",
+    "difficulty": "Hard",
+    "ask": "Given an array and k, numOperations, you may add a value in [-k,k] to up to numOperations distinct elements. Maximize the frequency of any single value.",
+    "concepts": ["sort then sliding window", "target as median of window", "operation budget"],
+    "atlas": ["B8"],
+    "hints": [
+      "Sort the array; a target value can be formed from a contiguous window where each element can be shifted into range.",
+      "For a window, the cheapest target is its median; check whether the total adjustment cost fits numOperations*k."
+    ],
+    "pitfall": "Choosing a target outside the window's reachable range, or exceeding the distinct-index operation limit."
+  },
+  {
+    "name": "Sum of Sortable Integers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-sortable-integers",
+    "difficulty": "Hard",
+    "ask": "For each divisor k of n, nums can be split into contiguous blocks of size k that are each cyclically rotatable to make the whole array sorted. Return the sum of all such sortable k.",
+    "concepts": ["divisors of n", "block multiset check", "cyclic rotation validity"],
+    "atlas": ["B8"],
+    "hints": [
+      "Only divisors of n are candidates; for each, verify every block can be rotated to match the corresponding sorted segment.",
+      "A block is a valid rotation iff it is a cyclic shift of the sorted subarray and has the same multiset."
+    ],
+    "pitfall": "Accepting a block whose multiset matches but whose cyclic order cannot produce the sorted segment."
+  },
+  {
+    "name": "Maximum and Minimum Sums of at Most Size K Subsequences",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-and-minimum-sums-of-at-most-size-k-subsequences",
+    "difficulty": "Medium",
+    "ask": "Return (sum of minimums + sum of maximums) over all nonempty subsequences of size at most k, modulo 1e9+7.",
+    "concepts": ["sort then combinatorics", "contribution of each element", "powers of two"],
+    "atlas": ["B8"],
+    "hints": [
+      "Sort the array; after sorting, the i-th smallest element is the minimum of subsequences that include it and only elements to its right.",
+      "Use binomial coefficients to count how many subsequences have each element as min or max, then sum contributions."
+    ],
+    "pitfall": "Forgetting subsequences of size 1, or using combinations of wrong sizes (at most k, not exactly k)."
+  },
+  {
+    "name": "Absolute Difference of Maximum and Minimum K Elements",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/absolute-difference-of-maximum-and-minimum-k-elements",
+    "difficulty": "Easy",
+    "ask": "Given an array of length n and k, return |sum of k largest - sum of k smallest|.",
+    "concepts": ["sort then prefix sums", "k largest and k smallest", "absolute difference"],
+    "atlas": ["B8"],
+    "hints": [
+      "Sort the array; the k smallest are the first k and the k largest are the last k.",
+      "Compute their sums and return the absolute difference."
+    ],
+    "pitfall": "Overlapping the two groups when 2k > n, which the constraints prevent but is worth guarding."
+  },
+  {
+    "name": "Largest Lexicographic String After Pair Transformation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/largest-lexicographic-string-after-pair-transformation",
+    "difficulty": "Medium",
+    "ask": "For each nums[i], start with that many 'a's and repeatedly replace two identical chars with the next letter; return the lexicographically largest final string for each.",
+    "concepts": ["pair merging carry", "binary counting", "greedy largest result"],
+    "atlas": [],
+    "hints": [
+      "This transformation is equivalent to counting in base 2 with carries: pairs of 'a' become one 'b', and so on.",
+      "Process from the least significant character upward, carrying pairs into the next letter to maximize the highest letters."
+    ],
+    "pitfall": "Merging greedily in arbitrary order, which can leave a smaller high-order letter than the carry-based result."
+  },
+  {
+    "name": "Reorder Data in Log Files",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reorder-data-in-log-files",
+    "difficulty": "Medium",
+    "ask": "Reorder logs so all letter-logs (sorted by content then id) come before digit-logs (original order preserved).",
+    "concepts": ["stable partition", "custom comparator", "letter vs digit logs"],
+    "atlas": ["B8"],
+    "hints": [
+      "Separate logs into letter and digit groups; sort letter logs by (content, id).",
+      "Concatenate sorted letter logs with digit logs in their original relative order."
+    ],
+    "pitfall": "Sorting digit logs or losing their original relative order."
+  },
+  {
+    "name": "Minimum Difference Between Max and Min in Three Moves",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-difference-between-max-and-min-in-three-moves",
+    "difficulty": "Medium",
+    "ask": "You may change up to 3 elements to any value; minimize the difference between the largest and smallest values in the array.",
+    "concepts": ["sort then trim ends", "at most 3 changes", "four candidate windows"],
+    "atlas": ["B8"],
+    "hints": [
+      "Sort the array; with 3 changes you can remove up to 3 elements from the extremes.",
+      "Try removing i from the left and 3-i from the right for i=0..3, and take the minimum (a[n-1-(3-i)] - a[i])."
+    ],
+    "pitfall": "Trying to change interior elements, which never helps more than trimming extremes."
+  },
+  {
+    "name": "Sort Array By Absolute Value",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sort-array-by-absolute-value",
+    "difficulty": "Easy",
+    "ask": "Sort an integer array in non-decreasing order by absolute value and return it.",
+    "concepts": ["custom comparator", "absolute value key", "stable tie handling"],
+    "atlas": ["B8"],
+    "hints": [
+      "Use a sort key of absolute value; Python's sort is stable so ties keep input order.",
+      "Return the sorted array directly."
+    ],
+    "pitfall": "Sorting by signed value, which places negatives before positives of equal magnitude."
+  },
+  {
+    "name": "Smallest Value of the Rearranged Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-value-of-the-rearranged-number",
+    "difficulty": "Medium",
+    "ask": "Rearrange the digits of an integer (up to 1e15, possibly negative) to minimize its value, with no leading zeros unless the number is 0.",
+    "concepts": ["digit sorting", "sign handling", "leading zero avoidance"],
+    "atlas": ["B8"],
+    "hints": [
+      "For nonnegative numbers, sort digits ascending but move the smallest nonzero digit first; for negative, sort digits descending.",
+      "Handle 0 as a special case returning 0."
+    ],
+    "pitfall": "Placing a zero as the first digit of a positive number, creating an invalid representation."
+  },
+  {
+    "name": "Successful Pairs of Spells and Potions",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/successful-pairs-of-spells-and-potions",
+    "difficulty": "Medium",
+    "ask": "Given spells and potions arrays and a success threshold, for each spell count potions such that spell*potion ≥ success. n,m up to 1e5.",
+    "concepts": ["sort potions", "binary search threshold", "per-spell count"],
+    "atlas": ["B1", "B8"],
+    "hints": [
+      "Sort potions ascending; for a spell s, the minimum potion strength needed is ceil(success/s).",
+      "Binary search the first potion meeting that threshold; all potions to its right also succeed."
+    ],
+    "pitfall": "Using floating-point division for the threshold, causing off-by-one at exact multiples."
+  },
+  {
+    "name": "Minimum Cost to Make Array Equalindromic",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-make-array-equalindromic",
+    "difficulty": "Medium",
+    "ask": "Replace elements (cost = |nums[i]-x|) so all become the same positive palindrome x; minimize total cost. n up to 1e5, values up to 1e9.",
+    "concepts": ["median minimizes L1 cost", "palindrome candidates", "cost evaluation"],
+    "atlas": ["B8"],
+    "hints": [
+      "The optimal target palindrome lies near the median of nums; generate palindromes around the median.",
+      "Evaluate total absolute deviation for each candidate palindrome and take the minimum."
+    ],
+    "pitfall": "Only testing the median itself, which may not be a palindrome, instead of nearby palindromes."
+  },
+  {
+    "name": "Minimum Operations to Make Median of Array Equal to K",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-median-of-array-equal-to-k",
+    "difficulty": "Medium",
+    "ask": "Increment/decrement elements by 1; minimum operations to make the (lower) median of the array equal to k.",
+    "concepts": ["sort then median index", "adjust right half to k", "count operations"],
+    "atlas": ["B8"],
+    "hints": [
+      "Sort the array; the median is at index n//2, so elements before it need not be touched for the median to become k.",
+      "If a[mid] < k, raise a[mid..] to at least k; if a[mid] > k, lower a[..mid] to at most k; sum the differences."
+    ],
+    "pitfall": "Adjusting all elements instead of only those on the correct side of the median index."
+  },
+  {
+    "name": "Minimum Number of Operations to Make Arrays Similar",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-operations-to-make-arrays-similar",
+    "difficulty": "Hard",
+    "ask": "You may add 2 to one element and subtract 2 from another; minimize operations so nums and target have the same multiset.",
+    "concepts": ["parity classes", "sort evens/odds separately", "pair matching"],
+    "atlas": ["B8"],
+    "hints": [
+      "Operations preserve parity, so even and odd values must be handled in separate groups.",
+      "Sort the even (and odd) parts of both arrays and pair corresponding elements; the answer is half the sum of absolute differences."
+    ],
+    "pitfall": "Mixing parity classes, which makes the target multiset unreachable."
+  },
+  {
+    "name": "Maximum Total Area Occupied by Pistons",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-total-area-occupied-by-pistons",
+    "difficulty": "Hard",
+    "ask": "Pistons move vertically between 0 and a height, bouncing at boundaries; return the maximum over time of the sum of their positions.",
+    "concepts": ["periodic motion", "bounce reflection", "maximum of sum"],
+    "atlas": [],
+    "hints": [
+      "Each piston's position is periodic; reflect its path to turn bouncing into straight-line motion.",
+      "The sum of positions is piecewise linear, so its maximum occurs at a boundary time; evaluate candidate times."
+    ],
+    "pitfall": "Simulating every second for a huge horizon instead of exploiting periodicity."
+  },
+  {
+    "name": "Minimum Cost to Make Arrays Identical",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-make-arrays-identical",
+    "difficulty": "Medium",
+    "ask": "You may (once) split arr into contiguous subarrays and rearrange them for cost k, and adjust elements by 1 for cost 1 each; minimize total cost to make arr equal brr.",
+    "concepts": ["compare rearrange vs not", "sort for rearranged case", "sum absolute differences"],
+    "atlas": ["B8"],
+    "hints": [
+      "Without rearrangement the cost is sum |arr[i]-brr[i]|; with rearrangement (cost k) sort both and sum |sorted arr - sorted brr|.",
+      "Take the minimum of the two options, adding k only in the rearranged case."
+    ],
+    "pitfall": "Adding k even when rearrangement does not reduce the adjustment cost."
+  },
+  {
+    "name": "Number of Intersecting Interval Pairs II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-intersecting-interval-pairs-ii",
+    "difficulty": "Medium",
+    "ask": "Given up to 1e5 inclusive intervals, count unordered pairs that share at least one point.",
+    "concepts": ["total pairs minus disjoint", "sort by start/end", "sweep line"],
+    "atlas": ["A19", "A20"],
+    "hints": [
+      "Count total pairs minus disjoint pairs; two intervals are disjoint iff one ends strictly before the other starts.",
+      "Sort by start (or end) and use a sweep/merge to count disjoint pairs in O(n log n)."
+    ],
+    "pitfall": "Using the O(n^2) pair enumeration from the small version on 1e5 intervals."
+  },
+  {
+    "name": "Make Array Empty",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/make-array-empty",
+    "difficulty": "Hard",
+    "ask": "Given distinct values, repeatedly remove the first element if it is the current minimum, otherwise move it to the end. Return the total operations to empty the array.",
+    "concepts": ["process values in increasing order", "track positions after removals", "cyclic distance"],
+    "atlas": ["B8"],
+    "hints": [
+      "Process values from smallest to largest; each step moves the next smallest to the front by rotating.",
+      "Maintain the current front position in the remaining circular order and add the cyclic distance to each next value."
+    ],
+    "pitfall": "Simulating the queue operation by operation, which is O(n^2) for n up to 1e5."
+  },
+  {
+    "name": "Mark Elements on Array by Performing Queries",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/mark-elements-on-array-by-performing-queries",
+    "difficulty": "Medium",
+    "ask": "Process queries that mark a given index then mark up to k smallest unmarked values (ties by smallest index); after each query return the sum of unmarked elements.",
+    "concepts": ["pre-sort unmarked by value/index", "pointer advance", "running unmarked sum"],
+    "atlas": ["B8", "B9"],
+    "hints": [
+      "Sort unmarked elements once by (value, index); marking the k smallest is just advancing a pointer.",
+      "Maintain the sum of unmarked elements and subtract newly marked values as the pointer advances."
+    ],
+    "pitfall": "Re-sorting unmarked elements after each query, making the solution O(n m log n)."
+  },
+  {
+    "name": "Maximum Coins Heroes Can Collect",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-coins-heroes-can-collect",
+    "difficulty": "Medium",
+    "ask": "For each hero, sum coins of all monsters whose power ≤ hero's power (monsters reusable across heroes). Return per-hero totals.",
+    "concepts": ["sort monsters by power", "prefix sum of coins", "binary search per hero"],
+    "atlas": ["B1", "B8"],
+    "hints": [
+      "Sort monsters by power and build prefix sums of their coins.",
+      "For each hero binary search the last monster with power ≤ hero's power and take the prefix sum."
+    ],
+    "pitfall": "Summing coins per hero by scanning all monsters, which is O(n m)."
+  },
+  {
+    "name": "Minimum Relative Loss After Buying Chocolates",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-relative-loss-after-buying-chocolates",
+    "difficulty": "Hard",
+    "ask": "For each query (k,m), choose exactly m chocolates minimizing Bob's total payment minus Alice's, where cheap items (≤k) are fully Bob's and expensive ones split at k.",
+    "concepts": ["sort prices", "prefix sums", "binary search split point"],
+    "atlas": ["B1", "B8"],
+    "hints": [
+      "Sort prices; for a chosen threshold t, items ≤t are paid fully by Bob and items >t split at k.",
+      "Use prefix sums and binary search to evaluate the best split between cheap and expensive selections per query."
+    ],
+    "pitfall": "Ignoring that the optimal selection may include a mix of cheap and expensive items rather than all cheapest."
+  }
+]

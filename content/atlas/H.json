@@ -1,0 +1,1007 @@
+{
+  "id": "H",
+  "name": "Graph Patterns",
+  "blurb": "Nodes + edges, explicit or hidden (grids, states, dependencies). Pick the traversal by what the question optimizes.",
+  "patterns": [
+    {
+      "id": "H1",
+      "name": "Graph representation & traversal basics",
+      "trigger": "choose adjacency list / matrix / edge list; implicit graphs",
+      "modules": [
+        "graphs"
+      ],
+      "complexity": [
+        "list: O(V+E) space",
+        "matrix: O(V²)"
+      ],
+      "classics": [
+        "Find if Path Exists",
+        "Clone Graph",
+        "Graph Valid Tree"
+      ],
+      "md": "Adjacency list for sparse graphs and traversal; matrix for dense graphs / O(1) edge checks / Floyd–Warshall; edge list for Kruskal and union-find inputs. Many problems hide the graph: grids (cells=nodes), word ladders (words=nodes), courses (prerequisites=edges), equations (variables=nodes).\n\n**Invariant:** representation preserves exactly the adjacency the problem defines (direction matters!).",
+      "boils": "Are these things connected, and how do I walk through them without missing or repeating a link? The real work is picking a storage layout that makes neighbor walks fast. Sometimes the connections are hidden inside a grid, a word list, or a course list.",
+      "story": "Like keeping a contacts list versus a full table: same friendships, but one is far faster for 'who are your friends?'.",
+      "when": [
+        "Connections are given directly or hidden inside a grid, word list, or course list.",
+        "You need to check if one thing can reach another, or visit every node.",
+        "Direction matters: a follows b is not the same as b follows a.",
+        "Graph is sparse (use a neighbor list) or dense (use a table)."
+      ],
+      "looks": [
+        "Given a list of edges, determine if there is a path between two nodes.",
+        "Given a grid of 0s and 1s, find all connected regions."
+      ],
+      "examples": [
+        {
+          "title": "Clone Graph",
+          "difficulty": "Medium",
+          "ask": "Given a reference to a node in a connected undirected graph, return a deep copy of the graph.",
+          "walk": [
+            "V = nodes, E = edges; graph is undirected adjacency.",
+            "Traverse with DFS or BFS; map old node to new node to avoid duplicates.",
+            "For each neighbor, create or reuse its copy and link it.",
+            "Invariant: every original node has exactly one clone and edges mirror original adjacency."
+          ],
+          "code": "class Node:\n    def __init__(self, val=0, neighbors=None):\n        self.val = val\n        self.neighbors = neighbors if neighbors is not None else []\n\ndef cloneGraph(node):\n    if not node:\n        return None\n    seen = {}\n    def dfs(u):\n        if u in seen:\n            return seen[u]\n        copy = Node(u.val)\n        seen[u] = copy\n        for v in u.neighbors:\n            copy.neighbors.append(dfs(v))\n        return copy\n    return dfs(node)\n",
+          "complexity": "O(V+E) time, O(V) space",
+          "why": "Cloning walks every node and edge once, preserving adjacency exactly as stored."
+        },
+        {
+          "title": "Find if Path Exists in Graph",
+          "difficulty": "Easy",
+          "ask": "Given n nodes and a list of undirected edges, determine if a path exists between source and destination.",
+          "walk": [
+            "V = n nodes, E = edges; build an adjacency list.",
+            "BFS or DFS from source; first visit marks nodes reachable.",
+            "If destination gets visited, a path exists.",
+            "Invariant: visited set contains exactly the nodes reachable from source."
+          ],
+          "code": "from collections import deque, defaultdict\n\ndef validPath(n, edges, source, destination):\n    adj = defaultdict(list)\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    seen = {source}\n    q = deque([source])\n    while q:\n        u = q.popleft()\n        if u == destination:\n            return True\n        for v in adj[u]:\n            if v not in seen:\n                seen.add(v)\n                q.append(v)\n    return False\n",
+          "complexity": "O(V+E) time, O(V+E) space",
+          "why": "Reachability is a basic traversal over the adjacency list representation."
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "name": "Graph DFS (components / cycles)",
+      "trigger": "count components; cycle detection directed vs undirected; bipartite check; clone graph",
+      "modules": [
+        "graph-dfs",
+        "graphs"
+      ],
+      "complexity": [
+        "O(V+E) time",
+        "O(V) space"
+      ],
+      "classics": [
+        "Number of Connected Components",
+        "Graph Valid Tree",
+        "Is Graph Bipartite",
+        "Clone Graph",
+        "Course Schedule (cycle variant)"
+      ],
+      "md": "Undirected cycle: visited neighbor that is not your parent. Directed cycle: three colors (white/grey/black) — edge into GREY = back edge = cycle. Bipartite: 2-color during DFS/BFS, conflict = odd cycle. Components: outer loop over unvisited nodes.\n\n**Invariant:** grey set == current recursion path; black == fully explored.",
+      "boils": "Under the story, the question asks: how many separate groups exist, and does any path loop back to itself? It also asks whether the graph can be split into two teams with no edge inside a team. You walk deep down one path first, then backtrack to explore other branches.",
+      "story": "Like walking a maze and marking rooms: each unmarked room starts a new wing, and a hallway back to a room you are still in means a loop.",
+      "when": [
+        "You need to count connected groups or detect a cycle.",
+        "Graph may be directed (a back edge to a node you are still exploring means a cycle) or undirected (a visited neighbor that is not your parent means a cycle).",
+        "Bipartite check: color nodes two colors; a conflict means an odd cycle.",
+        "You only need yes or no reachability, not shortest distances."
+      ],
+      "looks": [
+        "Count the number of connected components in an undirected graph.",
+        "Determine if a directed graph has a cycle.",
+        "Check if a graph is bipartite."
+      ],
+      "examples": [
+        {
+          "title": "Number of Connected Components in an Undirected Graph",
+          "difficulty": "Medium",
+          "ask": "Given n nodes and undirected edges, count how many connected components exist.",
+          "walk": [
+            "V = n, E = edges; build an adjacency list.",
+            "DFS or BFS from each unvisited node; each new start is a new component.",
+            "Invariant: visited grows to include whole components."
+          ],
+          "code": "from collections import defaultdict\n\ndef countComponents(n, edges):\n    adj = defaultdict(list)\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    seen = set()\n    def dfs(u):\n        seen.add(u)\n        for v in adj[u]:\n            if v not in seen:\n                dfs(v)\n    comp = 0\n    for i in range(n):\n        if i not in seen:\n            comp += 1\n            dfs(i)\n    return comp\n",
+          "complexity": "O(V+E) time, O(V+E) space",
+          "why": "Components are found by an outer loop over unvisited nodes plus DFS."
+        },
+        {
+          "title": "Is Graph Bipartite",
+          "difficulty": "Medium",
+          "ask": "Determine if an undirected graph can be colored with two colors so adjacent nodes differ.",
+          "walk": [
+            "V = nodes, E = edges; color each node 0 or 1.",
+            "BFS or DFS: color neighbor as 1 minus color of current node.",
+            "Conflict means not bipartite; an odd cycle causes a conflict.",
+            "Invariant: color difference holds along every explored edge."
+          ],
+          "code": "from collections import deque\n\ndef isBipartite(graph):\n    n = len(graph)\n    color = [-1] * n\n    for start in range(n):\n        if color[start] != -1:\n            continue\n        color[start] = 0\n        q = deque([start])\n        while q:\n            u = q.popleft()\n            for v in graph[u]:\n                if color[v] == -1:\n                    color[v] = 1 - color[u]\n                    q.append(v)\n                elif color[v] == color[u]:\n                    return False\n    return True\n",
+          "complexity": "O(V+E) time, O(V) space",
+          "why": "Bipartiteness is exactly 2-coloring, which BFS checks edge by edge."
+        }
+      ]
+    },
+    {
+      "id": "H3",
+      "name": "Graph BFS (unweighted shortest)",
+      "trigger": "shortest path unweighted; multi-source BFS; 0-1 BFS",
+      "modules": [
+        "graph-bfs"
+      ],
+      "complexity": [
+        "O(V+E) time",
+        "O(V) space"
+      ],
+      "classics": [
+        "Shortest Path in Binary Matrix",
+        "01 Matrix",
+        "Rotting Oranges",
+        "Word Ladder (see H5)",
+        "Minimum Height Trees (peeling variant)"
+      ],
+      "md": "Queue = frontier; first visit is the shortest distance (unweighted). Multi-source: seed ALL sources at distance 0 (rotting oranges, 01 matrix). 0/1 weights: deque — push 0-edges front, 1-edges back (0-1 BFS). BFS layers also give 'minimum steps' answers directly.\n\n**Invariant:** queue holds nodes in non-decreasing distance; dist set once, never improved.",
+      "boils": "Fewest steps from start to target when every step costs the same. It also asks how to spread from many starting points at once, like rotting oranges spreading through a grid. You always handle the closest places first, so the first visit is the shortest.",
+      "story": "Like a rumor spreading one layer per day: everyone reached on day d is exactly d steps away.",
+      "when": [
+        "All edges cost the same (one step), or cost is only 0 or 1.",
+        "You need the minimum number of steps or edges, not minimum total cost.",
+        "Multiple sources all start at distance 0 (rotting oranges, nearest zero).",
+        "Weights are only 0 or 1: push 0-cost moves to the front and 1-cost moves to the back of a double-ended queue.",
+        "Edges have varying non-negative costs with no stop limit: use the cheapest-route method (H9) instead; negative edges or a stop limit: use the limited-stops method (H10)."
+      ],
+      "looks": [
+        "Find the shortest path in an unweighted grid.",
+        "Given multiple rotting oranges, find minutes until all rot.",
+        "Find minimum steps to transform one word into another."
+      ],
+      "examples": [
+        {
+          "title": "Rotting Oranges",
+          "difficulty": "Medium",
+          "ask": "Given a grid where 0 is empty, 1 is a fresh orange, and 2 is rotten, find minutes until no fresh orange remains, or -1.",
+          "walk": [
+            "V = cells, E = 4-neighbor adjacency; rotten oranges are sources.",
+            "Multi-source BFS: seed all rotten at distance 0.",
+            "Each BFS layer is one minute; a reached fresh orange becomes rotten.",
+            "Invariant: queue holds frontier in non-decreasing time."
+          ],
+          "code": "from collections import deque\n\ndef orangesRotting(grid):\n    rows, cols = len(grid), len(grid[0])\n    q = deque()\n    fresh = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == 2:\n                q.append((r, c, 0))\n            elif grid[r][c] == 1:\n                fresh += 1\n    minutes = 0\n    dirs = [(1,0),(-1,0),(0,1),(0,-1)]\n    while q:\n        r, c, t = q.popleft()\n        minutes = max(minutes, t)\n        for dr, dc in dirs:\n            nr, nc = r+dr, c+dc\n            if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 1:\n                grid[nr][nc] = 2\n                fresh -= 1\n                q.append((nr, nc, t+1))\n    return minutes if fresh == 0 else -1\n",
+          "complexity": "O(rows*cols) time, O(rows*cols) space",
+          "why": "All rotten sources start at distance zero, so BFS layers give minutes."
+        },
+        {
+          "title": "01 Matrix",
+          "difficulty": "Medium",
+          "ask": "Given a binary matrix, return a matrix of the distance of each cell to the nearest 0.",
+          "walk": [
+            "V = cells, E = 4-neighbor; zeros are sources at distance 0.",
+            "Multi-source BFS: seed all zeros, expand into 1s.",
+            "First reach of a 1 is its nearest zero distance.",
+            "Invariant: distance set once, never improved."
+          ],
+          "code": "from collections import deque\n\ndef updateMatrix(mat):\n    rows, cols = len(mat), len(mat[0])\n    INF = float('inf')\n    dist = [[INF]*cols for _ in range(rows)]\n    q = deque()\n    for r in range(rows):\n        for c in range(cols):\n            if mat[r][c] == 0:\n                dist[r][c] = 0\n                q.append((r, c))\n    dirs = [(1,0),(-1,0),(0,1),(0,-1)]\n    while q:\n        r, c = q.popleft()\n        for dr, dc in dirs:\n            nr, nc = r+dr, c+dc\n            if 0 <= nr < rows and 0 <= nc < cols and dist[nr][nc] == INF:\n                dist[nr][nc] = dist[r][c] + 1\n                q.append((nr, nc))\n    return dist\n",
+          "complexity": "O(rows*cols) time, O(rows*cols) space",
+          "why": "Seeding all zeros at distance zero makes BFS give nearest-zero distances."
+        }
+      ]
+    },
+    {
+      "id": "H4",
+      "name": "Bidirectional BFS",
+      "trigger": "huge state space with known start AND end (word ladder, open lock, sliding puzzle)",
+      "modules": [
+        "state-space-bfs"
+      ],
+      "complexity": [
+        "O(b^(d/2)) vs O(b^d)"
+      ],
+      "classics": [
+        "Word Ladder",
+        "Open the Lock",
+        "Sliding Puzzle"
+      ],
+      "md": "Grow two frontiers (from start and from end), always expand the SMALLER one; stop when they intersect. Branching b, depth d → work drops from b^d to 2·b^(d/2). Requires reversible moves (undirected state graph) and a known target.\n\n**Invariant:** both visited maps hold exact distances from their own source; intersection gives d1+d2.",
+      "boils": "Shortest path, but the space of possible states is huge, so meet in the middle instead of expanding all the way. Grow one search from the start and one from the goal, and stop when they bump into each other. This only works when moves are reversible.",
+      "story": "Like two search parties walking toward each other from start and goal and stopping when they bump into each other.",
+      "when": [
+        "Start and target are both known.",
+        "Moves are reversible, so the state graph is undirected.",
+        "Branching factor and depth make one-direction search too big.",
+        "State space is large (word ladder, sliding puzzle, open lock)."
+      ],
+      "looks": [
+        "Transform word A to word B with fewest one-letter changes.",
+        "Open a lock with fewest wheel turns given deadends.",
+        "Solve sliding puzzle in fewest moves."
+      ],
+      "examples": [
+        {
+          "title": "Word Ladder",
+          "difficulty": "Hard",
+          "ask": "Given beginWord, endWord, and a wordList, find the length of the shortest transformation sequence where each step changes one letter.",
+          "walk": [
+            "V = words, E = one-letter changes; state space is huge.",
+            "BFS from beginWord; neighbors differ by one letter.",
+            "Bidirectional: expand the smaller frontier from both ends.",
+            "Invariant: visited maps hold exact distances from each source."
+          ],
+          "code": "from collections import deque\n\ndef ladderLength(beginWord, endWord, wordList):\n    wordSet = set(wordList)\n    if endWord not in wordSet:\n        return 0\n    q = deque([(beginWord, 1)])\n    seen = {beginWord}\n    while q:\n        word, steps = q.popleft()\n        if word == endWord:\n            return steps\n        for i in range(len(word)):\n            for ch in 'abcdefghijklmnopqrstuvwxyz':\n                nxt = word[:i] + ch + word[i+1:]\n                if nxt in wordSet and nxt not in seen:\n                    seen.add(nxt)\n                    q.append((nxt, steps+1))\n    return 0\n",
+          "complexity": "O(N*L*26) time, O(N) space",
+          "why": "Bidirectional BFS cuts b^d to 2*b^(d/2) when start and target are both known."
+        },
+        {
+          "title": "Open the Lock",
+          "difficulty": "Medium",
+          "ask": "Given a target 4-digit lock code and deadends, find the fewest turns to open it, or -1.",
+          "walk": [
+            "V = 4-digit states (10^4), E = one wheel turn.",
+            "BFS from 0000; skip deadends.",
+            "Moves are reversible and target known, so bidirectional is possible.",
+            "Invariant: visited states are reached at optimal depth."
+          ],
+          "code": "from collections import deque\n\ndef openLock(deadends, target):\n    dead = set(deadends)\n    if '0000' in dead:\n        return -1\n    if target == '0000':\n        return 0\n    q = deque([('0000', 0)])\n    seen = {'0000'}\n    while q:\n        code, steps = q.popleft()\n        for i in range(4):\n            for delta in (-1, 1):\n                d = (int(code[i]) + delta) % 10\n                nxt = code[:i] + str(d) + code[i+1:]\n                if nxt in dead or nxt in seen:\n                    continue\n                if nxt == target:\n                    return steps + 1\n                seen.add(nxt)\n                q.append((nxt, steps+1))\n    return -1\n",
+          "complexity": "O(10^4 * 8) time, O(10^4) space",
+          "why": "State-space BFS with reversible moves; bidirectional further shrinks the frontier."
+        }
+      ]
+    },
+    {
+      "id": "H5",
+      "name": "State-space BFS",
+      "trigger": "states = configurations, edges = legal moves: word ladder, minimum genetic mutation, open lock, sliding puzzle",
+      "modules": [
+        "state-space-bfs"
+      ],
+      "complexity": [
+        "O(states · moves) time"
+      ],
+      "classics": [
+        "Word Ladder I/II",
+        "Minimum Genetic Mutation",
+        "Open the Lock",
+        "Sliding Puzzle",
+        "Bus Routes"
+      ],
+      "md": "Define state encoding (string/tuple), neighbor generator (one move), visited set. BFS depth = fewest moves. Word Ladder II (all shortest paths) = BFS building a distance map + DFS backtracking along distance-decreasing edges. Bus routes: state = bus line, not stop.\n\n**Invariant:** visited == states already reached at their optimal depth.",
+      "boils": "Fewest moves to reach a target configuration, where each move is a small legal change to the current state. You never repeat a configuration you have already seen. This handles word ladders, lock codes, and sliding puzzles, and every move costs one.",
+      "story": "Like turning one lock combination into another by one wheel click at a time, never repeating a combination.",
+      "when": [
+        "State is a configuration (string or tuple); edges are legal moves.",
+        "You need minimum moves and every move costs one.",
+        "A visited set prevents revisiting states.",
+        "For all shortest paths, build a distance map then backtrack."
+      ],
+      "looks": [
+        "Find minimum genetic mutations from start to end gene.",
+        "Find fewest turns to open a combination lock.",
+        "Solve the sliding puzzle in minimum moves."
+      ],
+      "examples": [
+        {
+          "title": "Minimum Genetic Mutation",
+          "difficulty": "Medium",
+          "ask": "Given startGene, endGene, and a gene bank, find the minimum mutations to transform start into end, where each mutation changes one character.",
+          "walk": [
+            "V = genes, E = one-character change present in bank.",
+            "State-space BFS: encode gene as string; neighbors change one char to A, C, G, or T.",
+            "Visited set prevents repeats.",
+            "Invariant: visited genes are reached at optimal depth."
+          ],
+          "code": "from collections import deque\n\ndef minMutation(start, end, bank):\n    bank = set(bank)\n    if end not in bank:\n        return -1\n    q = deque([(start, 0)])\n    seen = {start}\n    chars = 'ACGT'\n    while q:\n        gene, steps = q.popleft()\n        if gene == end:\n            return steps\n        for i in range(len(gene)):\n            for ch in chars:\n                nxt = gene[:i] + ch + gene[i+1:]\n                if nxt in bank and nxt not in seen:\n                    seen.add(nxt)\n                    q.append((nxt, steps+1))\n    return -1\n",
+          "complexity": "O(bank * L * 4) time, O(bank) space",
+          "why": "Each gene is a state; one-character moves are edges; BFS gives fewest mutations."
+        },
+        {
+          "title": "Word Ladder",
+          "difficulty": "Hard",
+          "ask": "Given beginWord, endWord, and a wordList, find the length of the shortest transformation sequence where each step changes one letter.",
+          "walk": [
+            "V = words, E = one-letter changes.",
+            "State-space BFS: encode word as string; neighbors change one letter.",
+            "Visited set prevents repeats; BFS depth is fewest moves.",
+            "Invariant: visited words are reached at optimal depth."
+          ],
+          "code": "from collections import deque\n\ndef ladderLength(beginWord, endWord, wordList):\n    wordSet = set(wordList)\n    if endWord not in wordSet:\n        return 0\n    q = deque([(beginWord, 1)])\n    seen = {beginWord}\n    while q:\n        word, steps = q.popleft()\n        if word == endWord:\n            return steps\n        for i in range(len(word)):\n            for ch in 'abcdefghijklmnopqrstuvwxyz':\n                nxt = word[:i] + ch + word[i+1:]\n                if nxt in wordSet and nxt not in seen:\n                    seen.add(nxt)\n                    q.append((nxt, steps+1))\n    return 0\n",
+          "complexity": "O(N*L*26) time, O(N) space",
+          "why": "Words are states and one-letter changes are edges; BFS gives minimum moves."
+        }
+      ]
+    },
+    {
+      "id": "H6",
+      "name": "Grid as graph",
+      "trigger": "islands; flood fill; surrounded regions; pacific atlantic; shortest path in binary matrix",
+      "modules": [
+        "grid-graph"
+      ],
+      "complexity": [
+        "O(rows · cols) time"
+      ],
+      "classics": [
+        "Number of Islands",
+        "Flood Fill",
+        "Surrounded Regions",
+        "Pacific Atlantic Water Flow",
+        "Max Area of Island",
+        "Shortest Bridge"
+      ],
+      "md": "Cells = nodes, 4/8 neighbors = edges. Islands = components (DFS/BFS/UF). Boundary-reachability problems run BFS FROM the borders inward (pacific atlantic, surrounded regions) — reverse the direction of thought. Mark visited in-place or with a set; restore only if the problem needs the grid unchanged.\n\n**Invariant:** visited == exactly the cells of the processed region.",
+      "boils": "Regions of connected cells, or reachability from borders, on a 2D board. Each cell is a place and its neighbors are the cells next to it. You mark cells visited so you do not count the same region twice, and border-reachability problems start from the edges and work inward.",
+      "story": "Like islands on a map: land cells touch by sides, and flood fill colors each island one color.",
+      "when": [
+        "Input is a 2D grid of cells.",
+        "Neighbors are 4 or 8 adjacent cells.",
+        "You need components, flood fill, or border-reachability.",
+        "Border-reachability problems run search from the borders inward."
+      ],
+      "looks": [
+        "Count the number of islands in a binary grid.",
+        "Fill a connected region with a new color.",
+        "Find cells that can flow to both oceans."
+      ],
+      "examples": [
+        {
+          "title": "Number of Islands",
+          "difficulty": "Medium",
+          "ask": "Given a grid of 1 (land) and 0 (water), count the number of islands.",
+          "walk": [
+            "V = cells, E = 4-neighbor; land cells are nodes.",
+            "DFS or BFS from each unvisited 1; mark whole island visited.",
+            "Each new start increments the count.",
+            "Invariant: visited contains exactly the cells of processed islands."
+          ],
+          "code": "def numIslands(grid):\n    if not grid:\n        return 0\n    rows, cols = len(grid), len(grid[0])\n    count = 0\n    def dfs(r, c):\n        if r < 0 or r >= rows or c < 0 or c >= cols or grid[r][c] != '1':\n            return\n        grid[r][c] = '0'\n        dfs(r+1, c); dfs(r-1, c); dfs(r, c+1); dfs(r, c-1)\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == '1':\n                count += 1\n                dfs(r, c)\n    return count\n",
+          "complexity": "O(rows*cols) time, O(rows*cols) space",
+          "why": "Islands are connected components of land cells in the grid graph."
+        },
+        {
+          "title": "Surrounded Regions",
+          "difficulty": "Medium",
+          "ask": "Given a board of X and O, flip all O's not connected to the border into X.",
+          "walk": [
+            "V = cells, E = 4-neighbor; border O's are sources.",
+            "BFS or DFS from border O's inward; mark reachable O's safe.",
+            "Flip remaining O's to X; restore safe marks.",
+            "Invariant: visited contains exactly border-reachable cells."
+          ],
+          "code": "from collections import deque\n\ndef solve(board):\n    if not board:\n        return\n    rows, cols = len(board), len(board[0])\n    q = deque()\n    for r in range(rows):\n        for c in (0, cols-1):\n            if board[r][c] == 'O':\n                q.append((r, c))\n    for c in range(cols):\n        for r in (0, rows-1):\n            if board[r][c] == 'O':\n                q.append((r, c))\n    while q:\n        r, c = q.popleft()\n        if board[r][c] != 'O':\n            continue\n        board[r][c] = 'S'\n        for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)):\n            nr, nc = r+dr, c+dc\n            if 0 <= nr < rows and 0 <= nc < cols and board[nr][nc] == 'O':\n                q.append((nr, nc))\n    for r in range(rows):\n        for c in range(cols):\n            if board[r][c] == 'O':\n                board[r][c] = 'X'\n            elif board[r][c] == 'S':\n                board[r][c] = 'O'\n",
+          "complexity": "O(rows*cols) time, O(rows*cols) space",
+          "why": "Run BFS from the borders inward to find cells that escape capture."
+        }
+      ]
+    },
+    {
+      "id": "H7",
+      "name": "Topological sort (Kahn + DFS)",
+      "trigger": "course schedule I/II; alien dictionary; build order; parallel courses; sequence reconstruction",
+      "modules": [
+        "topological-sort"
+      ],
+      "complexity": [
+        "O(V+E) time",
+        "O(V) space"
+      ],
+      "classics": [
+        "Course Schedule I/II",
+        "Alien Dictionary",
+        "Parallel Courses",
+        "Sequence Reconstruction",
+        "Sort Items by Groups"
+      ],
+      "md": "Kahn: repeatedly remove in-degree-0 nodes; if fewer than V removed → cycle. DFS: post-order reverse. Alien dictionary: derive edges from first differing char of adjacent words (and invalid prefix case). Parallel courses = number of Kahn layers.\n\n**Invariant:** emitted order respects every edge; queue holds exactly the currently-free nodes.",
+      "template": {
+        "title": "Kahn's algorithm",
+        "src": "from collections import deque, defaultdict\ndef topo(n, edges):\n    adj = defaultdict(list)\n    indeg = [0] * n\n    for u, v in edges:\n        adj[u].append(v)\n        indeg[v] += 1\n    q = deque(i for i in range(n) if indeg[i] == 0)\n    order = []\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                q.append(v)\n    return order if len(order) == n else []   # [] = cycle"
+      },
+      "boils": "A valid order that respects all 'must come before' rules, or detect that the rules contradict each other. You keep removing items that have no remaining prerequisites, and if anything is left, there is a cycle. This also handles scheduling and deriving letter order.",
+      "story": "Like course prerequisites: you can only take a course after all its prerequisites, and a cycle means impossible.",
+      "when": [
+        "There are dependency or prerequisite edges (directed).",
+        "You need an ordering or to detect a cycle in dependencies.",
+        "Parallel scheduling asks for the number of layers (Kahn levels).",
+        "Alien dictionary: derive order from first differing characters."
+      ],
+      "looks": [
+        "Find if you can finish all courses given prerequisites.",
+        "Return a valid order to take courses.",
+        "Derive letter order from sorted alien words."
+      ],
+      "examples": [
+        {
+          "title": "Course Schedule II",
+          "difficulty": "Medium",
+          "ask": "Given numCourses and prerequisite pairs, return a valid order to finish all courses, or empty if impossible.",
+          "walk": [
+            "V = courses, E = prerequisite edges directed.",
+            "Kahn: in-degree 0 nodes first; remove and decrement neighbors.",
+            "If fewer than V removed, cycle means impossible.",
+            "Invariant: emitted order respects every edge."
+          ],
+          "code": "from collections import deque, defaultdict\n\ndef findOrder(numCourses, prerequisites):\n    adj = defaultdict(list)\n    indeg = [0] * numCourses\n    for a, b in prerequisites:\n        adj[b].append(a)\n        indeg[a] += 1\n    q = deque(i for i in range(numCourses) if indeg[i] == 0)\n    order = []\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                q.append(v)\n    return order if len(order) == numCourses else []\n",
+          "complexity": "O(V+E) time, O(V+E) space",
+          "why": "Topological sort emits an order respecting all dependency edges."
+        },
+        {
+          "title": "Alien Dictionary",
+          "difficulty": "Hard",
+          "ask": "Given a list of words sorted in an alien language, derive the order of letters.",
+          "walk": [
+            "V = letters, E = order edges from adjacent words.",
+            "Compare adjacent words; first differing char gives edge u to v.",
+            "Invalid if a word is a prefix of a shorter later word.",
+            "Topological sort the letters; cycle means invalid."
+          ],
+          "code": "from collections import deque, defaultdict\n\ndef alienOrder(words):\n    adj = defaultdict(set)\n    indeg = {ch: 0 for w in words for ch in w}\n    for i in range(len(words)-1):\n        w1, w2 = words[i], words[i+1]\n        minlen = min(len(w1), len(w2))\n        if w1[:minlen] == w2[:minlen] and len(w1) > len(w2):\n            return ''\n        for j in range(minlen):\n            if w1[j] != w2[j]:\n                if w2[j] not in adj[w1[j]]:\n                    adj[w1[j]].add(w2[j])\n                    indeg[w2[j]] += 1\n                break\n    q = deque(ch for ch in indeg if indeg[ch] == 0)\n    order = []\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                q.append(v)\n    return ''.join(order) if len(order) == len(indeg) else ''\n",
+          "complexity": "O(C) time where C is total chars, O(1) letters space",
+          "why": "Edges come from first differing chars; topo sort yields letter order."
+        }
+      ]
+    },
+    {
+      "id": "H8",
+      "name": "Union-Find (DSU)",
+      "trigger": "dynamic connectivity; provinces; redundant connection; accounts merge; equations satisfiability; smallest string with swaps",
+      "modules": [
+        "union-find"
+      ],
+      "complexity": [
+        "~O(α(n)) per op",
+        "O(n) space"
+      ],
+      "classics": [
+        "Number of Provinces",
+        "Redundant Connection",
+        "Accounts Merge",
+        "Satisfiability of Equality Equations",
+        "Smallest String With Swaps",
+        "Number of Islands II"
+      ],
+      "md": "parent[] + rank/size; find with path compression, union by rank. Connectivity queries become same-root checks; merges are O(α(n)). Accounts merge: union emails sharing an account, then group by root. Equations: union equalities, then check inequalities cross-root.\n\n**Invariant:** root identifies the set; compression keeps trees flat.",
+      "template": {
+        "title": "DSU with compression + rank",
+        "src": "class DSU:\n    def __init__(self, n):\n        self.p = list(range(n))\n        self.r = [0] * n\n    def find(self, x):\n        while self.p[x] != x:\n            self.p[x] = self.p[self.p[x]]   # path halving\n            x = self.p[x]\n        return x\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False                    # already connected (cycle edge)\n        if self.r[ra] < self.r[rb]:\n            ra, rb = rb, ra\n        self.p[rb] = ra\n        if self.r[ra] == self.r[rb]:\n            self.r[ra] += 1\n        return True"
+      },
+      "boils": "Which items are in the same group, and can two items be connected by merges? Groups grow as you union them. A notebook always knows which group each thing belongs to, so asking 'same group?' is just comparing leaders, and merges are nearly instant.",
+      "story": "Like clubs merging: when two clubs join, everyone shares one leader, and asking 'same club?' is just same leader.",
+      "when": [
+        "Connections are added dynamically and you query connectivity.",
+        "You need to merge groups and check same-set.",
+        "Problems like redundant edge, accounts merge, equality equations.",
+        "All edges are known offline; no shortest paths needed."
+      ],
+      "looks": [
+        "Count the number of provinces in a city network.",
+        "Find the redundant connection that creates a cycle.",
+        "Merge accounts sharing emails."
+      ],
+      "examples": [
+        {
+          "title": "Number of Provinces",
+          "difficulty": "Medium",
+          "ask": "Given an adjacency matrix of cities, count the number of provinces (connected components).",
+          "walk": [
+            "V = cities, E = roads; matrix gives O(1) edge checks.",
+            "DFS or union-find over cities; each unvisited start is a new province.",
+            "Invariant: visited cities belong to processed provinces."
+          ],
+          "code": "def findCircleNum(isConnected):\n    n = len(isConnected)\n    seen = set()\n    def dfs(u):\n        seen.add(u)\n        for v in range(n):\n            if isConnected[u][v] == 1 and v not in seen:\n                dfs(v)\n    prov = 0\n    for i in range(n):\n        if i not in seen:\n            prov += 1\n            dfs(i)\n    return prov\n",
+          "complexity": "O(n^2) time, O(n) space",
+          "why": "Provinces are connected components; matrix suits dense graph."
+        },
+        {
+          "title": "Accounts Merge",
+          "difficulty": "Medium",
+          "ask": "Given accounts where each account has a name and emails, merge accounts sharing any email and return merged accounts.",
+          "walk": [
+            "V = emails, E = co-occurrence within an account.",
+            "DSU: union emails in same account; map email to name.",
+            "Group emails by root; sort each group.",
+            "Invariant: root identifies the merged account."
+          ],
+          "code": "class DSU:\n    def __init__(self, n):\n        self.p = list(range(n))\n    def find(self, x):\n        while self.p[x] != x:\n            self.p[x] = self.p[self.p[x]]\n            x = self.p[x]\n        return x\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra != rb:\n            self.p[ra] = rb\n\ndef accountsMerge(accounts):\n    email_to_idx = {}\n    idx = 0\n    email_name = {}\n    for acc in accounts:\n        name = acc[0]\n        for e in acc[1:]:\n            if e not in email_to_idx:\n                email_to_idx[e] = idx\n                idx += 1\n            email_name[e] = name\n    dsu = DSU(idx)\n    for acc in accounts:\n        first = email_to_idx[acc[1]]\n        for e in acc[2:]:\n            dsu.union(first, email_to_idx[e])\n    groups = {}\n    for e, i in email_to_idx.items():\n        groups.setdefault(dsu.find(i), []).append(e)\n    res = []\n    for root, emails in groups.items():\n        emails.sort()\n        res.append([email_name[emails[0]]] + emails)\n    return res\n",
+          "complexity": "O(E * alpha(V)) time, O(V) space",
+          "why": "Union-Find merges emails sharing an account; root groups the merged emails."
+        }
+      ]
+    },
+    {
+      "id": "H9",
+      "name": "Dijkstra & variants",
+      "trigger": "network delay time; path with minimum effort; swim in rising water; cheapest route with fuel",
+      "modules": [
+        "weighted-shortest-paths"
+      ],
+      "complexity": [
+        "O((V+E) log V) time",
+        "O(V) space"
+      ],
+      "classics": [
+        "Network Delay Time",
+        "Path With Minimum Effort",
+        "Swim in Rising Water",
+        "Path with Maximum Probability",
+        "Cheapest Flights (unconstrained)"
+      ],
+      "md": "Min-heap of (dist, node); pop smallest, relax edges, skip stale entries (dist > recorded). Non-negative weights only. Minimax variants (minimum effort, swim) replace '+' with 'max' in the relaxation — the same algorithm works because max is monotone. Max-probability: max-heap with multiplication.\n\n**Invariant:** popped nodes have final distances; heap may hold stale duplicates.",
+      "template": {
+        "title": "Dijkstra",
+        "src": "import heapq\ndef dijkstra(n, adj, src):\n    dist = [float('inf')] * n\n    dist[src] = 0\n    h = [(0, src)]\n    while h:\n        d, u = heapq.heappop(h)\n        if d > dist[u]:\n            continue                # stale\n        for v, w in adj[u]:\n            nd = d + w\n            if nd < dist[v]:\n                dist[v] = nd\n                heapq.heappush(h, (nd, v))\n    return dist"
+      },
+      "boils": "Cheapest or least-effort route when edges have non-negative weights. Always expand the cheapest known route next, using a priority queue (a heap that always gives the smallest), and never finalize a node twice. Tolls cannot be negative, and the same idea handles 'maximum effort along a path' and 'highest probability' variants.",
+      "story": "Like choosing the cheapest toll route: always expand the cheapest known city next, and tolls cannot be negative.",
+      "when": [
+        "Edges have non-negative weights (costs, times, efforts).",
+        "You need minimum total cost, not fewest steps.",
+        "Weights can combine by max for minimum effort, or by product for probability.",
+        "Do NOT use if weights can be negative (use the limited-stops method, H10, instead).",
+        "All edges equal weight (use the equal-cost search, H3) is simpler and faster."
+      ],
+      "looks": [
+        "Find time for a signal to reach all nodes (network delay).",
+        "Find path with minimum maximum effort.",
+        "Find cheapest flights with no stop limit."
+      ],
+      "examples": [
+        {
+          "title": "Network Delay Time",
+          "difficulty": "Medium",
+          "ask": "Given a directed weighted graph of signal times, find the time for a signal from node k to reach all nodes, or -1.",
+          "walk": [
+            "V = nodes, E = directed edges with weights.",
+            "Dijkstra from k; dist[v] is earliest arrival.",
+            "Answer is max dist; if any remains inf, return -1.",
+            "Invariant: popped nodes have final distances."
+          ],
+          "code": "import heapq\n\ndef networkDelayTime(times, n, k):\n    adj = [[] for _ in range(n+1)]\n    for u, v, w in times:\n        adj[u].append((v, w))\n    INF = float('inf')\n    dist = [INF]*(n+1)\n    dist[k] = 0\n    h = [(0, k)]\n    while h:\n        d, u = heapq.heappop(h)\n        if d > dist[u]:\n            continue\n        for v, w in adj[u]:\n            nd = d + w\n            if nd < dist[v]:\n                dist[v] = nd\n                heapq.heappush(h, (nd, v))\n    mx = max(dist[1:])\n    return mx if mx != INF else -1\n",
+          "complexity": "O((V+E) log V) time, O(V+E) space",
+          "why": "Non-negative weights make Dijkstra the right relaxation order."
+        },
+        {
+          "title": "Path With Minimum Effort",
+          "difficulty": "Medium",
+          "ask": "Find a path from top-left to bottom-right of a grid minimizing the maximum absolute height difference between adjacent cells.",
+          "walk": [
+            "V = cells, E = 4-neighbor; effort of edge is absolute height diff.",
+            "Dijkstra with relaxation using max instead of plus (minimax).",
+            "Pop smallest effort; first time reaching target is answer.",
+            "Invariant: popped cells have final minimum effort."
+          ],
+          "code": "import heapq\n\ndef minimumEffortPath(heights):\n    rows, cols = len(heights), len(heights[0])\n    INF = float('inf')\n    dist = [[INF]*cols for _ in range(rows)]\n    dist[0][0] = 0\n    h = [(0, 0, 0)]\n    dirs = [(1,0),(-1,0),(0,1),(0,-1)]\n    while h:\n        d, r, c = heapq.heappop(h)\n        if d > dist[r][c]:\n            continue\n        if (r, c) == (rows-1, cols-1):\n            return d\n        for dr, dc in dirs:\n            nr, nc = r+dr, c+dc\n            if 0 <= nr < rows and 0 <= nc < cols:\n                nd = max(d, abs(heights[r][c] - heights[nr][nc]))\n                if nd < dist[nr][nc]:\n                    dist[nr][nc] = nd\n                    heapq.heappush(h, (nd, nr, nc))\n    return 0\n",
+          "complexity": "O(rows*cols log(rows*cols)) time, O(rows*cols) space",
+          "why": "Minimax relaxation replaces plus with max; Dijkstra still applies."
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "name": "Bellman–Ford / constrained shortest paths",
+      "trigger": "cheapest flights within K stops; negative edges; arbitrage detection",
+      "modules": [
+        "weighted-shortest-paths"
+      ],
+      "complexity": [
+        "O(V·E) time",
+        "O(V) space"
+      ],
+      "classics": [
+        "Cheapest Flights Within K Stops",
+        "Negative Cycle Detection",
+        "Currency Arbitrage"
+      ],
+      "md": "Relax ALL edges V−1 times; the i-th pass finalizes paths using ≤ i edges — so 'at most K stops' = K+1 passes over a SNAPSHOT of distances (copy per round to avoid cascading). A V-th improvement = negative cycle. BFS-by-layers is the equivalent queue formulation.\n\n**Invariant:** after pass i, dist[v] = best path with ≤ i edges.",
+      "boils": "Cheapest route with a limit on number of edges or stops, or shortest path when some edges have negative weight, or detect a negative cycle. You relax all edges round by round, copying distances each round so limits are respected. One more round that still improves means a negative cycle exists.",
+      "story": "Like finding cheapest flights with at most K stops: each round lets you use one more flight, so copy distances per round to avoid cascading.",
+      "when": [
+        "You need at most K stops or edges (Cheapest Flights Within K Stops).",
+        "Edges can have negative weights.",
+        "You need to detect a negative cycle (arbitrage).",
+        "Use a snapshot copy per round; K+1 passes over all edges.",
+        "Non-negative weights with no stop limit: the cheapest-route method (H9) is faster."
+      ],
+      "looks": [
+        "Find cheapest flight price with at most K stops.",
+        "Detect a negative cycle in a weighted graph.",
+        "Find arbitrage opportunity in currency exchange."
+      ],
+      "examples": [
+        {
+          "title": "Cheapest Flights Within K Stops",
+          "difficulty": "Medium",
+          "ask": "Find the cheapest flight price from src to dst with at most k stops.",
+          "walk": [
+            "V = cities, E = flights; limit on number of edges.",
+            "Bellman-Ford: K+1 passes; snapshot distances each round to avoid cascading.",
+            "After pass i, dist[v] is best path with at most i edges.",
+            "Invariant: dist holds best cost within current edge budget."
+          ],
+          "code": "def findCheapestPrice(n, flights, src, dst, k):\n    INF = float('inf')\n    dist = [INF]*n\n    dist[src] = 0\n    for _ in range(k+1):\n        snap = dist[:]\n        for u, v, w in flights:\n            if dist[u] != INF and dist[u] + w < snap[v]:\n                snap[v] = dist[u] + w\n        dist = snap\n    return dist[dst] if dist[dst] != INF else -1\n",
+          "complexity": "O(K*E) time, O(V) space",
+          "why": "Snapshot per round enforces the at-most-K-stops constraint."
+        },
+        {
+          "title": "Negative Cycle Detection",
+          "difficulty": "Medium",
+          "ask": "Given a weighted directed graph, detect if a negative cycle exists.",
+          "walk": [
+            "V = nodes, E = edges; allow negative weights.",
+            "Relax all edges V-1 times (Bellman-Ford).",
+            "If any edge can still be relaxed on V-th pass, negative cycle exists.",
+            "Invariant: after V-1 passes, distances are final unless a negative cycle."
+          ],
+          "code": "def hasNegativeCycle(n, edges):\n    dist = [0]*n\n    for _ in range(n-1):\n        for u, v, w in edges:\n            if dist[u] + w < dist[v]:\n                dist[v] = dist[u] + w\n    for u, v, w in edges:\n        if dist[u] + w < dist[v]:\n            return True\n    return False\n",
+          "complexity": "O(V*E) time, O(V) space",
+          "why": "A V-th relaxation improvement proves a negative cycle."
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "name": "Floyd–Warshall",
+      "trigger": "all-pairs shortest paths, small n; find city with fewest reachable neighbors",
+      "modules": [
+        "weighted-shortest-paths"
+      ],
+      "complexity": [
+        "O(V³) time",
+        "O(V²) space"
+      ],
+      "classics": [
+        "Find the City With Smallest Number of Neighbors",
+        "All-Pairs Shortest Paths",
+        "Transitive Closure"
+      ],
+      "md": "Triple loop k, i, j: dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]) — 'allow k as an intermediate'. Order matters: k outermost. Handles negative edges (no negative cycles); diagonal detects cycles.\n\n**Invariant:** after round k, dist uses intermediates ⊆ {0..k}.",
+      "boils": "Shortest path between every pair of nodes, for small graphs. Allow one more city as a waypoint each round, and after all rounds you have the best route between any two. This also handles reachability between all pairs and negative edges.",
+      "story": "Like a distance table between all cities: allow one more city as a waypoint each round.",
+      "when": [
+        "You need all-pairs shortest paths.",
+        "Number of nodes is small (n cubed is acceptable).",
+        "Graph may have negative edges (no negative cycles).",
+        "Transitive closure or reachability between all pairs."
+      ],
+      "looks": [
+        "Find the city with the smallest number of neighbors at a distance threshold.",
+        "Compute all-pairs shortest paths.",
+        "Determine reachability between all pairs."
+      ],
+      "examples": [
+        {
+          "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
+          "difficulty": "Medium",
+          "ask": "Given n cities and weighted edges, find the city with the fewest reachable cities within distance threshold.",
+          "walk": [
+            "V = cities small; need all-pairs shortest paths.",
+            "Floyd-Warshall: triple loop k, i, j allowing k as intermediate.",
+            "Count cities within threshold for each source; pick smallest (ties by larger index).",
+            "Invariant: after round k, dist uses intermediates 0..k."
+          ],
+          "code": "def findTheCity(n, edges, distanceThreshold):\n    INF = float('inf')\n    dist = [[INF]*n for _ in range(n)]\n    for i in range(n):\n        dist[i][i] = 0\n    for u, v, w in edges:\n        dist[u][v] = w\n        dist[v][u] = w\n    for k in range(n):\n        for i in range(n):\n            for j in range(n):\n                if dist[i][k] + dist[k][j] < dist[i][j]:\n                    dist[i][j] = dist[i][k] + dist[k][j]\n    best, bestCount = 0, n+1\n    for i in range(n):\n        cnt = sum(1 for j in range(n) if i != j and dist[i][j] <= distanceThreshold)\n        if cnt <= bestCount:\n            bestCount = cnt\n            best = i\n    return best\n",
+          "complexity": "O(V^3) time, O(V^2) space",
+          "why": "All-pairs distances via Floyd-Warshall then count neighbors under threshold."
+        },
+        {
+          "title": "Transitive Closure",
+          "difficulty": "Medium",
+          "ask": "Given a directed graph, determine for every pair whether one can reach the other.",
+          "walk": [
+            "V small; reachability between all pairs.",
+            "Floyd-style: if i reaches k and k reaches j, then i reaches j.",
+            "Boolean matrix; OR instead of min.",
+            "Invariant: after round k, reach uses intermediates 0..k."
+          ],
+          "code": "def transitiveClosure(n, edges):\n    reach = [[False]*n for _ in range(n)]\n    for i in range(n):\n        reach[i][i] = True\n    for u, v in edges:\n        reach[u][v] = True\n    for k in range(n):\n        for i in range(n):\n            for j in range(n):\n                if reach[i][k] and reach[k][j]:\n                    reach[i][j] = True\n    return reach\n",
+          "complexity": "O(V^3) time, O(V^2) space",
+          "why": "Floyd-style triple loop computes all-pairs reachability."
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "name": "MST (Kruskal / Prim)",
+      "trigger": "min cost to connect all points; optimize water distribution; connecting cities with cheapest edges",
+      "modules": [
+        "mst",
+        "union-find"
+      ],
+      "complexity": [
+        "Kruskal O(E log E)",
+        "Prim O(E log V)"
+      ],
+      "classics": [
+        "Min Cost to Connect All Points",
+        "Optimize Water Distribution",
+        "Connecting Cities With Minimum Cost"
+      ],
+      "md": "Kruskal: sort edges, add if it joins two DSU components (skip cycles) until V−1 edges. Prim: grow one tree with a min-heap of crossing edges (Dijkstra-shaped). Virtual node trick: wells vs pipes = connect each house to a 'water source' node with well cost.\n\n**Invariant:** chosen edges form a forest; cut property guarantees each greedy addition is safe.",
+      "boils": "Cheapest set of edges that connects all nodes into one tree with no cycles, possibly with a virtual source node. Always add the cheapest edge that joins two separate groups, and stop when everything is connected. This is not about shortest paths between pairs.",
+      "story": "Like connecting houses with pipes at minimum total cost: always add the cheapest edge that joins two separate components.",
+      "when": [
+        "You need to connect all nodes with minimum total edge weight.",
+        "Edges can be added in any order; result is a tree (V-1 edges).",
+        "Virtual node trick for choosing wells versus pipes.",
+        "No need for shortest paths between pairs."
+      ],
+      "looks": [
+        "Find minimum cost to connect all points.",
+        "Optimize water distribution between houses and wells.",
+        "Find minimum cost to connect all cities."
+      ],
+      "examples": [
+        {
+          "title": "Min Cost to Connect All Points",
+          "difficulty": "Medium",
+          "ask": "Given points in a plane, find the minimum cost to connect all points where cost is Manhattan distance.",
+          "walk": [
+            "V = points, E = all pairs with Manhattan cost.",
+            "Kruskal: sort edges by cost, add if joins two DSU components.",
+            "Stop when V-1 edges added.",
+            "Invariant: chosen edges form a forest; cut property keeps it safe."
+          ],
+          "code": "class DSU:\n    def __init__(self, n):\n        self.p = list(range(n))\n    def find(self, x):\n        while self.p[x] != x:\n            self.p[x] = self.p[self.p[x]]\n            x = self.p[x]\n        return x\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False\n        self.p[ra] = rb\n        return True\n\ndef minCostConnectPoints(points):\n    n = len(points)\n    edges = []\n    for i in range(n):\n        for j in range(i+1, n):\n            d = abs(points[i][0]-points[j][0]) + abs(points[i][1]-points[j][1])\n            edges.append((d, i, j))\n    edges.sort()\n    dsu = DSU(n)\n    cost = 0\n    used = 0\n    for d, u, v in edges:\n        if dsu.union(u, v):\n            cost += d\n            used += 1\n            if used == n-1:\n                break\n    return cost\n",
+          "complexity": "O(V^2 log V) time, O(V^2) space",
+          "why": "MST connects all points with minimum total Manhattan distance."
+        },
+        {
+          "title": "Optimize Water Distribution in a Village",
+          "difficulty": "Hard",
+          "ask": "Given house-to-house pipe costs and well costs per house, find the minimum cost to supply water to all houses.",
+          "walk": [
+            "V = houses plus a virtual source node for wells.",
+            "Connect virtual source to house i with cost well[i]; pipes are house-house edges.",
+            "Run MST (Kruskal) over all edges including virtual ones.",
+            "Invariant: MST picks cheapest way to connect every house to water."
+          ],
+          "code": "class DSU:\n    def __init__(self, n):\n        self.p = list(range(n))\n    def find(self, x):\n        while self.p[x] != x:\n            self.p[x] = self.p[self.p[x]]\n            x = self.p[x]\n        return x\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False\n        self.p[ra] = rb\n        return True\n\ndef minCostToSupplyWater(n, wells, pipes):\n    edges = []\n    for i in range(n):\n        edges.append((wells[i], 0, i+1))\n    for u, v, w in pipes:\n        edges.append((w, u, v))\n    edges.sort()\n    dsu = DSU(n+1)\n    cost = 0\n    used = 0\n    for w, u, v in edges:\n        if dsu.union(u, v):\n            cost += w\n            used += 1\n            if used == n:\n                break\n    return cost\n",
+          "complexity": "O(E log E) time, O(V) space",
+          "why": "Virtual source turns well choice into an MST edge decision."
+        }
+      ]
+    },
+    {
+      "id": "H13",
+      "name": "SCC (Tarjan / Kosaraju)",
+      "trigger": "strongly connected components; condensation DAG; critical network analysis",
+      "modules": [
+        "advanced-graphs"
+      ],
+      "complexity": [
+        "O(V+E) time"
+      ],
+      "classics": [
+        "Strongly Connected Components",
+        "Critical Connections (bridge cousin)",
+        "Reachability in condensation"
+      ],
+      "md": "Kosaraju: DFS finish order, reverse graph, DFS in reverse-finish order → each tree is an SCC. Tarjan: one DFS with discovery/low-link values and an on-stack set; low[u] == disc[u] pops an SCC. Condensation (SCCs as nodes) is a DAG → DP on it.\n\n**Invariant:** low-link = earliest discovery reachable via subtree + one back/cross edge to stack.",
+      "boils": "Which nodes can reach each other both ways, and collapse each such group into one node to get a graph with no cycles. Then you can reason about the groups instead of individual nodes. This matters for directed graphs only.",
+      "story": "Like friend circles where everyone can reach everyone: compress each circle to one dot, then connections between circles have no cycles.",
+      "when": [
+        "Graph is directed.",
+        "You need groups that are mutually reachable (strongly connected components).",
+        "Condensation forms a graph with no cycles; dynamic programming on it.",
+        "Critical network or reachability analysis."
+      ],
+      "looks": [
+        "Find strongly connected components of a directed graph.",
+        "Compute reachability in the condensation DAG.",
+        "Identify critical network components."
+      ],
+      "examples": [
+        {
+          "title": "Strongly Connected Components (Kosaraju)",
+          "difficulty": "Medium",
+          "ask": "Given a directed graph, count the number of strongly connected components.",
+          "walk": [
+            "V = nodes, E = directed edges.",
+            "First DFS: record finish order.",
+            "Reverse graph; DFS in reverse finish order; each tree is an SCC.",
+            "Invariant: reverse-finish order ensures SCCs are found one at a time."
+          ],
+          "code": "def kosaraju(n, edges):\n    adj = [[] for _ in range(n)]\n    radj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n        radj[v].append(u)\n    seen = [False]*n\n    order = []\n    def dfs1(u):\n        seen[u] = True\n        for v in adj[u]:\n            if not seen[v]:\n                dfs1(v)\n        order.append(u)\n    for i in range(n):\n        if not seen[i]:\n            dfs1(i)\n    seen = [False]*n\n    comp = 0\n    for u in reversed(order):\n        if not seen[u]:\n            comp += 1\n            stack = [u]\n            seen[u] = True\n            while stack:\n                x = stack.pop()\n                for v in radj[x]:\n                    if not seen[v]:\n                        seen[v] = True\n                        stack.append(v)\n    return comp\n",
+          "complexity": "O(V+E) time, O(V+E) space",
+          "why": "Kosaraju uses finish order on original graph then DFS on reversed graph."
+        },
+        {
+          "title": "Largest Strongly Connected Component",
+          "difficulty": "Medium",
+          "ask": "Find the size of the largest strongly connected component in a directed graph.",
+          "walk": [
+            "Same Kosaraju, but track component sizes.",
+            "DFS on reversed graph; count nodes per tree.",
+            "Return max size.",
+            "Invariant: each tree in second pass is exactly one SCC."
+          ],
+          "code": "def largestSCC(n, edges):\n    adj = [[] for _ in range(n)]\n    radj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n        radj[v].append(u)\n    seen = [False]*n\n    order = []\n    def dfs1(u):\n        seen[u] = True\n        for v in adj[u]:\n            if not seen[v]:\n                dfs1(v)\n        order.append(u)\n    for i in range(n):\n        if not seen[i]:\n            dfs1(i)\n    seen = [False]*n\n    best = 0\n    for u in reversed(order):\n        if not seen[u]:\n            size = 0\n            stack = [u]\n            seen[u] = True\n            while stack:\n                x = stack.pop()\n                size += 1\n                for v in radj[x]:\n                    if not seen[v]:\n                        seen[v] = True\n                        stack.append(v)\n            best = max(best, size)\n    return best\n",
+          "complexity": "O(V+E) time, O(V+E) space",
+          "why": "Each second-pass tree is one SCC; track its size."
+        }
+      ]
+    },
+    {
+      "id": "H14",
+      "name": "Bridges & articulation points",
+      "trigger": "critical connections; minimum edges to disconnect; network reliability",
+      "modules": [
+        "advanced-graphs"
+      ],
+      "complexity": [
+        "O(V+E) time"
+      ],
+      "classics": [
+        "Critical Connections in a Network",
+        "Articulation Points",
+        "Min Steps to Disconnect Graph"
+      ],
+      "md": "Tarjan low-link: edge (u,v) is a bridge iff low[v] > disc[u] (no back edge from v's subtree reaches u or above). Articulation: non-root u with a child v where low[v] ≥ disc[u]; root with ≥ 2 DFS children. Skip the parent edge correctly (by edge id for multigraphs).\n\n**Invariant:** low[v] > disc[u] ⇔ removing (u,v) separates v's subtree.",
+      "boils": "Which single edge or node, if removed, disconnects the graph? You check whether any subtree has no back edge reaching above its parent. This finds the weak points in a network, and you must skip the parent edge correctly when there are multiple edges.",
+      "story": "Like a bridge whose removal splits a city in two: check if any subtree has no back edge reaching above.",
+      "when": [
+        "You need edges or nodes whose removal disconnects the graph.",
+        "Undirected graph; Tarjan low-link search (walk deep, track earliest reachable).",
+        "Network reliability or critical connections.",
+        "Skip the parent edge correctly (by edge id for multigraphs)."
+      ],
+      "looks": [
+        "Find critical connections in a network.",
+        "Find articulation points in a graph.",
+        "Find minimum edges to make graph disconnected."
+      ],
+      "examples": [
+        {
+          "title": "Critical Connections in a Network",
+          "difficulty": "Hard",
+          "ask": "Given n servers and connections, find all bridges whose removal disconnects the network.",
+          "walk": [
+            "V = servers, E = connections; undirected.",
+            "Tarjan DFS: discovery time and low-link per node.",
+            "Edge (u, v) is a bridge if low[v] > disc[u].",
+            "Skip parent edge by id for multigraphs."
+          ],
+          "code": "def criticalConnections(n, connections):\n    adj = [[] for _ in range(n)]\n    for i, (u, v) in enumerate(connections):\n        adj[u].append((v, i))\n        adj[v].append((u, i))\n    disc = [-1]*n\n    low = [0]*n\n    time = [0]\n    bridges = []\n    def dfs(u, parent_edge):\n        disc[u] = low[u] = time[0]\n        time[0] += 1\n        for v, eid in adj[u]:\n            if eid == parent_edge:\n                continue\n            if disc[v] == -1:\n                dfs(v, eid)\n                low[u] = min(low[u], low[v])\n                if low[v] > disc[u]:\n                    bridges.append([u, v])\n            else:\n                low[u] = min(low[u], disc[v])\n    for i in range(n):\n        if disc[i] == -1:\n            dfs(i, -1)\n    return bridges\n",
+          "complexity": "O(V+E) time, O(V+E) space",
+          "why": "low[v] > disc[u] means no back edge, so (u, v) is a bridge."
+        },
+        {
+          "title": "Articulation Points",
+          "difficulty": "Medium",
+          "ask": "Find all articulation points in an undirected graph.",
+          "walk": [
+            "Tarjan low-link DFS.",
+            "Non-root u with child v where low[v] >= disc[u] is articulation.",
+            "Root is articulation if it has at least 2 DFS children.",
+            "Invariant: low-link captures earliest reachable discovery."
+          ],
+          "code": "def articulationPoints(n, edges):\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    disc = [-1]*n\n    low = [0]*n\n    time = [0]\n    ap = set()\n    def dfs(u, parent):\n        children = 0\n        disc[u] = low[u] = time[0]\n        time[0] += 1\n        for v in adj[u]:\n            if disc[v] == -1:\n                children += 1\n                dfs(v, u)\n                low[u] = min(low[u], low[v])\n                if parent != -1 and low[v] >= disc[u]:\n                    ap.add(u)\n                if parent == -1 and children >= 2:\n                    ap.add(u)\n            elif v != parent:\n                low[u] = min(low[u], disc[v])\n    for i in range(n):\n        if disc[i] == -1:\n            dfs(i, -1)\n    return sorted(ap)\n",
+          "complexity": "O(V+E) time, O(V+E) space",
+          "why": "Articulation points split the graph when removed."
+        }
+      ]
+    },
+    {
+      "id": "H15",
+      "name": "Eulerian path (Hierholzer)",
+      "trigger": "reconstruct itinerary; valid arrangement of pairs; use every edge exactly once",
+      "modules": [
+        "advanced-graphs"
+      ],
+      "complexity": [
+        "O(E) time"
+      ],
+      "classics": [
+        "Reconstruct Itinerary",
+        "Valid Arrangement of Pairs",
+        "Cracking the Safe (de Bruijn variant)"
+      ],
+      "md": "Directed Euler path exists iff degree balance: all equal except start (+1) and end (−1). Hierholzer: DFS consuming edges (pop from adjacency), append node on the way OUT; reverse the result. Lexicographic itinerary: sort adjacency descending and pop from the end.\n\n**Invariant:** post-order append records nodes after all their outgoing edges are used.",
+      "boils": "Can you traverse every edge exactly once, and in what order? This is possible only if degree counts balance: all even except start and end. You walk and consume edges, then reverse the recorded order to get the route. This handles itineraries and ticket chains.",
+      "story": "Like using every road exactly once on a trip: possible only if every city has an even number of roads, except the start and end cities.",
+      "when": [
+        "You must use every edge exactly once.",
+        "Directed: count balance (start +1, end -1, rest 0).",
+        "Walk consuming edges, record on exit, reverse result.",
+        "Lexicographic: sort adjacency descending, pop from end."
+      ],
+      "looks": [
+        "Reconstruct an itinerary using all tickets.",
+        "Find valid arrangement of pairs.",
+        "Generate de Bruijn sequence (cracking the safe)."
+      ],
+      "examples": [
+        {
+          "title": "Reconstruct Itinerary",
+          "difficulty": "Medium",
+          "ask": "Given a list of airline tickets as [from, to], reconstruct the itinerary in order using all tickets.",
+          "walk": [
+            "V = airports, E = tickets; must use every edge.",
+            "Hierholzer: DFS consuming edges; append node on exit; reverse result.",
+            "Lexicographic: sort adjacency descending, pop from end.",
+            "Invariant: post-order records nodes after all outgoing edges used."
+          ],
+          "code": "import collections\n\ndef findItinerary(tickets):\n    adj = collections.defaultdict(list)\n    for u, v in sorted(tickets, reverse=True):\n        adj[u].append(v)\n    route = []\n    def dfs(u):\n        while adj[u]:\n            dfs(adj[u].pop())\n        route.append(u)\n    dfs('JFK')\n    return route[::-1]\n",
+          "complexity": "O(E log E) time, O(V+E) space",
+          "why": "Eulerian path over tickets; Hierholzer consumes every edge once."
+        },
+        {
+          "title": "Valid Arrangement of Pairs",
+          "difficulty": "Hard",
+          "ask": "Given pairs [a_i, b_i], arrange them so adjacent pairs share the connecting value (b_i equals a_{i+1}).",
+          "walk": [
+            "V = values, E = pairs as directed edges.",
+            "Eulerian path exists with degree balance.",
+            "Hierholzer: DFS consuming edges, append on exit, reverse.",
+            "Invariant: post-order gives the arrangement."
+          ],
+          "code": "import collections\n\ndef validArrangement(pairs):\n    adj = collections.defaultdict(list)\n    indeg = collections.defaultdict(int)\n    outdeg = collections.defaultdict(int)\n    for u, v in pairs:\n        adj[u].append(v)\n        outdeg[u] += 1\n        indeg[v] += 1\n    start = pairs[0][0]\n    for u in outdeg:\n        if outdeg[u] - indeg[u] == 1:\n            start = u\n            break\n    route = []\n    def dfs(u):\n        while adj[u]:\n            dfs(adj[u].pop())\n        route.append(u)\n    dfs(start)\n    route.reverse()\n    return [[route[i], route[i+1]] for i in range(len(route)-1)]\n",
+          "complexity": "O(E) time, O(V+E) space",
+          "why": "Pairs form edges; Eulerian path arranges them end-to-end."
+        }
+      ]
+    },
+    {
+      "id": "H16",
+      "name": "Bipartite matching / flow (awareness)",
+      "trigger": "maximum assignment/matching; max-flow min-cut shaped problems",
+      "modules": [
+        "advanced-graphs"
+      ],
+      "complexity": [
+        "Hungarian O(n³)",
+        "Dinic O(V²E)"
+      ],
+      "classics": [
+        "Maximum Bipartite Matching",
+        "Assignment problems",
+        "Project selection / closure (flow)"
+      ],
+      "md": "Recognize the shape: two sides with compatibility edges, maximize pairs → augmenting-path matching (Kuhn) or Hopcroft–Karp. 'Select items with prerequisites, maximize profit' → min-cut closure. Rare in interviews; know the reduction and the library-level algorithm names, implement only if asked.\n\n**Invariant:** augmenting path flips matched/unmatched edges, increasing matching by exactly 1.",
+      "boils": "Maximum number of pairs or assignments between two sides, or max profit selection with prerequisites. Find the largest set of non-overlapping compatible pairs. This comes up rarely in interviews; know the idea and library names, and implement only if asked. An augmenting path flips matched and unmatched edges to grow the matching by one.",
+      "story": "Like matching workers to jobs by compatibility: find largest set of non-overlapping pairs.",
+      "when": [
+        "Two sides with compatibility edges; maximize pairs.",
+        "Assignment problems; Hungarian method, cubic time in n.",
+        "Project selection or closure becomes min-cut.",
+        "Rare in interviews; know the reduction and library names."
+      ],
+      "looks": [
+        "Find maximum bipartite matching.",
+        "Solve assignment problem.",
+        "Select projects with prerequisites to maximize profit."
+      ],
+      "examples": [
+        {
+          "title": "Maximum Bipartite Matching (Kuhn)",
+          "difficulty": "Medium",
+          "ask": "Given a bipartite graph, find the maximum number of matched pairs.",
+          "walk": [
+            "Two sides L and R with compatibility edges.",
+            "Kuhn: for each left node, try to find an augmenting path via DFS.",
+            "matched[r] stores which left node r is paired with; try to reassign.",
+            "Invariant: each augmenting path increases matching by exactly 1."
+          ],
+          "code": "def maxBipartiteMatching(adj, nL, nR):\n    matchR = [-1] * nR\n    def tryK(u, seen):\n        for v in adj[u]:\n            if not seen[v]:\n                seen[v] = True\n                if matchR[v] == -1 or tryK(matchR[v], seen):\n                    matchR[v] = u\n                    return True\n        return False\n    result = 0\n    for u in range(nL):\n        seen = [False] * nR\n        if tryK(u, seen):\n            result += 1\n    return result\n",
+          "complexity": "O(V*E) time, O(V) space",
+          "why": "Augmenting paths flip matched and unmatched edges to grow matching."
+        },
+        {
+          "title": "Is Perfect Matching Possible",
+          "difficulty": "Medium",
+          "ask": "Determine if every node on the left can be matched to a distinct node on the right.",
+          "walk": [
+            "Run Kuhn matching.",
+            "Perfect matching exists iff matching size equals size of left side (and left <= right).",
+            "Same augmenting path idea.",
+            "Invariant: matching size never exceeds min of the two side sizes."
+          ],
+          "code": "def hasPerfectMatching(adj, nL, nR):\n    if nL > nR:\n        return False\n    matchR = [-1] * nR\n    def tryK(u, seen):\n        for v in adj[u]:\n            if not seen[v]:\n                seen[v] = True\n                if matchR[v] == -1 or tryK(matchR[v], seen):\n                    matchR[v] = u\n                    return True\n        return False\n    matched = 0\n    for u in range(nL):\n        seen = [False] * nR\n        if tryK(u, seen):\n            matched += 1\n    return matched == nL\n",
+          "complexity": "O(V*E) time, O(V) space",
+          "why": "Perfect matching is a maximum matching covering all left nodes."
+        }
+      ]
+    }
+  ]
+}

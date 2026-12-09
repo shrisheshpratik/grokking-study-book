@@ -1,0 +1,194 @@
+[
+ {
+  "name": "Count of Range Sum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-of-range-sum",
+  "difficulty": "Hard",
+  "ask": "Given an array of up to 1e5 integers and bounds lower and upper, count contiguous subarrays whose sum falls in the inclusive interval [lower, upper]. Sums can be large, and the answer fits in 32 bits.",
+  "concepts": [
+   "prefix sums",
+   "range counting",
+   "coordinate compression",
+   "Fenwick"
+  ],
+  "atlas": [
+   "B12",
+   "B10",
+   "B7"
+  ],
+  "hints": [
+   "A subarray sum S(i,j) equals prefix[j+1]-prefix[i]; the condition becomes a pair (i<j) whose difference lies in range — what structure counts earlier prefixes in [x,y]?",
+   "Compress all prefix sums plus their shifted bounds (prefix-lower and prefix-upper), then sweep j left-to-right, inserting prefix[j] into the BIT and querying the range count."
+  ],
+  "pitfall": "Forgetting to include the empty prefix 0, or failing to compress both the prefix values and their shifted bounds, leads to off-by-one or out-of-range indices."
+ },
+ {
+  "name": "Create Sorted Array through Instructions",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/create-sorted-array-through-instructions",
+  "difficulty": "Hard",
+  "ask": "Insert up to 1e5 values one by one into a sorted list; the cost of each insertion is the minimum of the count strictly smaller and the count strictly greater currently present. Return the total cost modulo 1e9+7.",
+  "concepts": [
+   "order statistics",
+   "point updates",
+   "coordinate compression",
+   "Fenwick"
+  ],
+  "atlas": [
+   "B12",
+   "B10"
+  ],
+  "hints": [
+   "Each insertion's cost depends on how many already-inserted elements are below or above the new value — a running count by value, queried before inserting.",
+   "Compress instruction values to ranks; query prefix(rank-1) for smaller and (inserted so far - prefix(rank)) for greater, then add 1 at the rank."
+  ],
+  "pitfall": "Using <= instead of strict < / > when counting smaller or greater mishandles duplicates and inflates the cost."
+ },
+ {
+  "name": "Distribute Elements Into Two Arrays II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/distribute-elements-into-two-arrays-ii",
+  "difficulty": "Hard",
+  "ask": "Distribute n up to 1e5 values into two arrays by comparing, for each new value, how many existing elements in each array are strictly greater; tie-break by smaller length (then arr1). Return arr1 followed by arr2.",
+  "concepts": [
+   "online greater-count",
+   "order statistics",
+   "Fenwick",
+   "coordinate compression"
+  ],
+  "atlas": [
+   "B12",
+   "B9",
+   "B10"
+  ],
+  "hints": [
+   "The decision for element i needs greaterCount in each array independently — two separate ordered structures, one per array, queried online.",
+   "Compress all nums values once; for each array maintain a BIT of counts; greaterCount = total_in_array - prefix(rank)."
+  ],
+  "pitfall": "Sharing one BIT across both arrays, or querying before the element is assigned, corrupts the counts; each array needs its own state."
+ },
+ {
+  "name": "Find the Index of Permutation",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-index-of-permutation",
+  "difficulty": "Medium",
+  "ask": "Given a permutation of 1..n with n up to 1e5, return its 0-based index in the lexicographically sorted list of all permutations of [1,2,...,n].",
+  "concepts": [
+   "factorial number system",
+   "order statistics",
+   "Fenwick"
+  ],
+  "atlas": [
+   "B12"
+  ],
+  "hints": [
+   "The rank's most significant digit is how many unused numbers are smaller than perm[0], times (n-1)!; after fixing each position, remove that value from consideration.",
+   "A BIT over values 1..n supports 'count unused smaller than x' and 'remove x' in O(log n); combine with precomputed factorials."
+  ],
+  "pitfall": "Forgetting to remove the used value from the BIT, or mishandling 1-based versus 0-based rank accumulation, shifts all subsequent counts."
+ },
+ {
+  "name": "Peaks in Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/peaks-in-array",
+  "difficulty": "Hard",
+  "ask": "For an array up to 1e5 with point updates and up to 1e5 queries, count indices in [l,r] that are strictly greater than both neighbors (endpoints excluded), or update nums[index] to a new value.",
+  "concepts": [
+   "point update",
+   "range count",
+   "Fenwick",
+   "local peaks"
+  ],
+  "atlas": [
+   "B12",
+   "B11"
+  ],
+  "hints": [
+   "A peak is a local property of three adjacent values; an update at index i can only change peak status at i-1, i, and i+1.",
+   "Maintain a binary array marking peaks and answer range counts as prefix differences; update the three affected positions on each point update."
+  ],
+  "pitfall": "Counting endpoints as peaks, or updating only the changed index while forgetting its two neighbors, gives wrong counts after updates."
+ },
+ {
+  "name": "Maximum Profitable Triplets With Increasing Prices II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-profitable-triplets-with-increasing-prices-ii",
+  "difficulty": "Hard",
+  "ask": "Given prices and profits arrays of length up to 50000, find indices i<j<k with prices[i]<prices[j]<prices[k] maximizing profits[i]+profits[j]+profits[k]; return -1 if no such triplet exists.",
+  "concepts": [
+   "increasing triplet",
+   "max profit prefix/suffix",
+   "coordinate compression",
+   "Fenwick"
+  ],
+  "atlas": [
+   "B12",
+   "B10"
+  ],
+  "hints": [
+   "For each middle j, the best left profit among indices with smaller price and the best right profit among larger price are independent; precompute one and query the other online.",
+   "Compress prices; sweep left-to-right maintaining a BIT of max profit by price rank to get bestLeft[j], then sweep right-to-left for bestRight[j], and take the max over j."
+  ],
+  "pitfall": "Using sum instead of max in the BIT, or not handling strict price inequalities (rank-1 vs rank), yields wrong triplet profits."
+ },
+ {
+  "name": "Count Smaller Elements With Opposite Parity",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-smaller-elements-with-opposite-parity",
+  "difficulty": "Medium",
+  "ask": "For an array up to 1e5, for each i count indices j>i with nums[j]<nums[i] and opposite parity (one even, one odd).",
+  "concepts": [
+   "inversions with parity",
+   "sweep right-to-left",
+   "coordinate compression",
+   "Fenwick"
+  ],
+  "atlas": [
+   "B12",
+   "B10",
+   "B7"
+  ],
+  "hints": [
+   "This is an inversion count with an extra parity filter — sweep from right to left so the BIT holds elements to the right of i.",
+   "Keep two BITs (or one with parity-tagged ranks): query strictly smaller counts among values of opposite parity, then insert nums[i]."
+  ],
+  "pitfall": "Mixing the parity of the current element with the queried elements, or querying prefix(rank) instead of prefix(rank-1), double-counts equal values."
+ },
+ {
+  "name": "Number of Pairs Satisfying Inequality",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-pairs-satisfying-inequality",
+  "difficulty": "Hard",
+  "ask": "Given two length-n arrays and an integer diff, count index pairs i<j with nums1[i]-nums1[j] <= nums2[i]-nums2[j]+diff, where n is up to 1e5.",
+  "concepts": [
+   "inequality rearrangement",
+   "pair counting",
+   "coordinate compression",
+   "Fenwick"
+  ],
+  "atlas": [
+   "B12",
+   "B10",
+   "B7"
+  ],
+  "hints": [
+   "Rearrange the inequality so all i-terms are on one side and j-terms on the other: a[i] <= a[j]+diff where a[k]=nums1[k]-nums2[k].",
+   "Sweep j from left to right; for each j count previously seen i with a[i] <= a[j]+diff via a BIT over compressed a values."
+  ],
+  "pitfall": "Sweeping in the wrong direction (counting j<i) or compressing a[j]+diff without including shifted values breaks the count."
+ },
+ {
+  "name": "Count Subarrays With Majority Element II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-subarrays-with-majority-element-ii",
+  "difficulty": "Hard",
+  "ask": "Given an array up to 1e5 and a target, count contiguous subarrays where the target appears strictly more than half the length.",
+  "concepts": [
+   "majority via prefix sums",
+   "pair counting",
+   "coordinate compression",
+   "Fenwick"
+  ],
+  "atlas": [
+   "B12",
+   "B10",
+   "B7"
+  ],
+  "hints": [
+   "Map each element to +1 if it equals target else -1; a subarray has target as majority iff its transformed sum is positive.",
+   "That becomes counting pairs of prefix sums with prefix[i] < prefix[j]; sweep left-to-right querying how many earlier prefixes are smaller, using a BIT over compressed prefix values."
+  ],
+  "pitfall": "Using >= instead of > (majority is strictly more than half) or forgetting the empty prefix 0 miscounts single-element subarrays."
+ }
+]

@@ -1,0 +1,412 @@
+[
+  {
+    "name": "Network Delay Time",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/network-delay-time",
+    "difficulty": "Medium",
+    "ask": "Given n nodes, directed weighted edges with travel times, and a source node, find the time for a signal sent from the source to reach every node, or -1 if some node is unreachable.",
+    "concepts": ["single-source shortest path", "non-negative weights", "max over distances", "unreachable handling"],
+    "atlas": ["H9"],
+    "hints": ["Each edge has a travel time; what is the earliest time the signal can first arrive at each node?", "After computing earliest arrivals, the overall delay is the largest arrival time; any infinite distance means not all nodes were reached."],
+    "pitfall": "Applying unweighted BFS to weighted edges, or returning the last popped distance instead of the maximum finite distance."
+  },
+  {
+    "name": "Paths in Maze That Lead to Same Room",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/paths-in-maze-that-lead-to-same-room",
+    "difficulty": "Medium",
+    "ask": "Given a maze of rooms connected by one-way doors, determine whether two specified routes end in the same room, treating rooms as nodes and doors as directed edges.",
+    "concepts": ["reachability", "directed graph", "path following", "shared destination"],
+    "atlas": ["H2", "H3"],
+    "hints": ["Follow each route's sequence of moves through the maze and record the final room reached.", "If both routes land in the same room the answer is yes; cycles in the maze can make naive simulation revisit rooms, so track visited states."],
+    "pitfall": "Assuming doors are bidirectional or stopping simulation early before a cycle completes."
+  },
+  {
+    "name": "Clone Graph",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/clone-graph",
+    "difficulty": "Medium",
+    "ask": "Given a reference to one node of an undirected connected graph, create and return a deep copy where every node and edge is duplicated so mutations in the copy do not affect the original.",
+    "concepts": ["deep copy", "old-to-new map", "DFS/BFS traversal", "cycle safety"],
+    "atlas": ["H2", "H1"],
+    "hints": ["How do you avoid infinite loops when the graph contains cycles during traversal?", "Create each new node once and store the mapping from original to copy before wiring neighbors."],
+    "pitfall": "Traversing without an old-to-new map, causing infinite recursion on cyclic graphs."
+  },
+  {
+    "name": "Graph Valid Tree",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/graph-valid-tree",
+    "difficulty": "Medium",
+    "ask": "Given n nodes and an undirected edge list, decide whether the edges form a valid tree: connected, acyclic, and with exactly n-1 edges.",
+    "concepts": ["tree validation", "connectivity", "acyclicity", "edge count"],
+    "atlas": ["H2", "H8"],
+    "hints": ["A tree on n nodes has exactly n-1 edges and no cycles; which of these can be checked with union-find?", "Any union that finds both endpoints already connected reveals a cycle; after all edges, all nodes must share one root."],
+    "pitfall": "Checking only connectivity or only edge count, or treating a directed edge list as undirected."
+  },
+  {
+    "name": "Bus Routes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/bus-routes",
+    "difficulty": "Hard",
+    "ask": "Given bus routes as lists of stops and a start and target stop, find the minimum number of bus rides needed to travel from start to target, where transferring between routes at a shared stop is free.",
+    "concepts": ["state-space BFS", "routes as nodes", "transfers", "minimum rides"],
+    "atlas": ["H5", "H3"],
+    "hints": ["Treating stops as nodes explodes the state space; what smaller entities can be nodes instead?", "A bus route becomes a node connected to every stop it serves; the first time a route is reached gives its ride count, and all its stops are then reachable."],
+    "pitfall": "BFS over stops without tracking which routes have been taken, leading to exponential blowup or wrong ride counts."
+  },
+  {
+    "name": "Reconstruct Itinerary",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reconstruct-itinerary",
+    "difficulty": "Hard",
+    "ask": "Given airline tickets as directed edges from departure to arrival airports, reconstruct an itinerary starting at JFK that uses every ticket exactly once, choosing the lexicographically smallest valid sequence when multiple exist.",
+    "concepts": ["Eulerian path", "Hierholzer", "lexical ordering", "edge consumption"],
+    "atlas": ["H15"],
+    "hints": ["Every ticket must be used exactly once, so this is about using all edges, not visiting all nodes.", "When multiple next airports are available, process the lexicographically largest first so it is appended last and the smallest ends up earliest."],
+    "pitfall": "Greedy DFS without consuming edges, or appending nodes before all outgoing edges are exhausted."
+  },
+  {
+    "name": "Lucky Numbers in a Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/lucky-numbers-in-a-matrix",
+    "difficulty": "Easy",
+    "ask": "Given an m by n matrix of distinct integers, return the element that is the minimum in its row and the maximum in its column, or an empty result if none exists.",
+    "concepts": ["row minimum", "column maximum", "matrix scan", "candidate filtering"],
+    "atlas": ["H1"],
+    "hints": ["For each row there is exactly one minimum candidate; which of those candidates also dominates its entire column?", "Compute row minima and column maxima, then intersect the two candidate sets."],
+    "pitfall": "Scanning all cells for both conditions per cell instead of precomputing row and column extrema."
+  },
+  {
+    "name": "Path with Maximum Probability",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/path-with-maximum-probability",
+    "difficulty": "Medium",
+    "ask": "Given an undirected graph with edges carrying success probabilities and two nodes start and end, find the maximum probability of a path from start to end, or 0 if unreachable.",
+    "concepts": ["max-probability path", "modified Dijkstra", "max-heap relaxation", "probability product"],
+    "atlas": ["H9"],
+    "hints": ["Probabilities multiply along a path; which standard shortest-path algorithm adapts to maximizing a product?", "Use a max-heap and relax by multiplying, skipping stale entries whose recorded probability is already higher."],
+    "pitfall": "Adding probabilities instead of multiplying, or using a min-heap without negating."
+  },
+  {
+    "name": "Reorder Routes to Make All Paths Lead to the City Zero",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reorder-routes-to-make-all-paths-lead-to-the-city-zero",
+    "difficulty": "Medium",
+    "ask": "Given n cities forming a tree whose n-1 roads were each made one-way, find the minimum number of roads to reverse so every city can reach city 0.",
+    "concepts": ["tree traversal", "edge orientation", "DFS from root", "count wrong-direction edges"],
+    "atlas": ["H2"],
+    "hints": ["The underlying undirected graph is a tree, so there is exactly one path from each city to city 0; which edges along those paths point the wrong way?", "Root the tree at city 0 and count edges that point away from the root during a DFS."],
+    "pitfall": "Counting an edge as needing reversal based on its original label rather than its direction relative to the rooted tree."
+  },
+  {
+    "name": "Tree Diameter",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/tree-diameter",
+    "difficulty": "Medium",
+    "ask": "Given an undirected tree with n nodes, return the number of edges in the longest path between any two nodes.",
+    "concepts": ["tree diameter", "two-DFS method", "longest path", "farthest node"],
+    "atlas": ["H2"],
+    "hints": ["The longest path in a tree connects two leaves; how can two breadth-first or depth-first searches find them?", "Find any farthest node from an arbitrary start, then find the farthest node from that node; the distance is the diameter."],
+    "pitfall": "Computing the height from a single root, which misses paths that do not pass through that root."
+  },
+  {
+    "name": "Find the Town Judge",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-town-judge",
+    "difficulty": "Easy",
+    "ask": "Given n people and a list of directed trust pairs, find the person trusted by everyone except themselves and who trusts no one, or -1 if no such unique judge exists.",
+    "concepts": ["in/out degree", "directed graph", "candidate filtering", "unique node"],
+    "atlas": ["H1"],
+    "hints": ["The judge has in-degree n-1 and out-degree 0; track these counts without building full adjacency.", "A single pass over trust pairs updates both counts; then scan for the unique node satisfying both conditions."],
+    "pitfall": "Checking only that someone is trusted by all while ignoring that the judge must trust no one."
+  },
+  {
+    "name": "Find Center of Star Graph",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-center-of-star-graph",
+    "difficulty": "Easy",
+    "ask": "Given the edges of an undirected star graph, find the single central node connected to every other node.",
+    "concepts": ["star graph", "high-degree node", "edge intersection", "O(1) lookup"],
+    "atlas": ["H1"],
+    "hints": ["In a star, the center appears in every edge; how many edges do you need to inspect to identify it?", "The center is the common node between any two edges, so comparing the endpoints of the first two edges suffices."],
+    "pitfall": "Building full adjacency and scanning degrees when a constant-time comparison of two edges works."
+  },
+  {
+    "name": "Longest Cycle in a Graph",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-cycle-in-a-graph",
+    "difficulty": "Hard",
+    "ask": "Given a directed graph where each node has at most one outgoing edge, find the length of the longest cycle, or -1 if none exists.",
+    "concepts": ["functional graph", "cycle detection", "directed edges", "path length"],
+    "atlas": ["H2"],
+    "hints": ["Each node has out-degree at most one, so every component is a path leading into a cycle or a standalone cycle; how do you measure a cycle's length?", "Track visitation times or depths along each walk; when you revisit a node on the current path, the cycle length is the difference in depths."],
+    "pitfall": "Treating the graph as general directed and using three-color DFS without exploiting the at-most-one-outgoing-edge property, or miscounting the tail length."
+  },
+  {
+    "name": "Minimum Cost to Make at Least One Valid Path in a Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+    "difficulty": "Hard",
+    "ask": "Given a grid where each cell points to a neighbor, find the minimum number of cell signs to change so a valid path exists from top-left to bottom-right, each change costing 1.",
+    "concepts": ["0-1 BFS", "grid graph", "edge weights 0/1", "minimum modifications"],
+    "atlas": ["H3", "H6"],
+    "hints": ["Following a cell's sign costs 0, moving to any other neighbor costs 1; what traversal handles 0/1 weights?", "Use a deque, pushing 0-cost moves to the front and 1-cost moves to the back, so the first arrival at the target is optimal."],
+    "pitfall": "Using Dijkstra with a priority queue when 0-1 BFS is simpler, or marking visited when popped rather than enqueued."
+  },
+  {
+    "name": "Shortest Cycle in a Graph",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-cycle-in-a-graph",
+    "difficulty": "Hard",
+    "ask": "Given an undirected simple graph, find the length of the shortest cycle, or -1 if the graph is acyclic.",
+    "concepts": ["shortest cycle", "BFS from each node", "undirected graph", "parent tracking"],
+    "atlas": ["H2", "H3"],
+    "hints": ["A shortest cycle through a node can be found by BFS layers; when a cross edge connects two nodes whose levels differ by at least 1, what cycle length does it imply?", "Run BFS from each node and, on finding an edge to an already-visited non-parent node, compute the cycle length from their depths."],
+    "pitfall": "Using the undirected parent rule incorrectly and missing cycles, or running one global BFS instead of one per node."
+  },
+  {
+    "name": "Shortest Path Visiting All Nodes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-path-visiting-all-nodes",
+    "difficulty": "Hard",
+    "ask": "Given an undirected connected graph with up to 12 nodes, find the shortest walk that visits every node, allowing revisits and edge reuse, starting and ending anywhere.",
+    "concepts": ["state-space BFS", "bitmask visited set", "Hamiltonian walk", "revisits allowed"],
+    "atlas": ["H5", "H3"],
+    "hints": ["The state must encode both current node and which nodes have been visited; what is the maximum state count for n <= 12?", "BFS over (node, visited-mask) states, where transitions move along an edge and set the new node's bit."],
+    "pitfall": "Treating it as a Hamiltonian path that cannot revisit nodes, or using a visited set that ignores the mask."
+  },
+  {
+    "name": "Max Area of Island",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/max-area-of-island",
+    "difficulty": "Medium",
+    "ask": "Given a binary grid where 1 is land and 0 is water, return the area of the largest 4-directionally connected island, or 0 if none exists.",
+    "concepts": ["grid components", "flood fill", "DFS/BFS", "area counting"],
+    "atlas": ["H6"],
+    "hints": ["Each island is a connected component of land cells; how do you measure its size while traversing?", "Flood fill from every unvisited land cell, counting cells; keep the maximum count."],
+    "pitfall": "Counting water cells or failing to mark cells visited during flood fill, causing repeated counts."
+  },
+  {
+    "name": "Shortest Path in a Grid with Obstacles Elimination",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-path-in-a-grid-with-obstacles-elimination",
+    "difficulty": "Hard",
+    "ask": "Given a grid of empty cells and obstacles, find the minimum steps from top-left to bottom-right allowing at most k obstacles to be removed, or -1 if impossible.",
+    "concepts": ["state-space BFS", "obstacle budget", "grid graph", "minimum steps"],
+    "atlas": ["H6", "H5", "H3"],
+    "hints": ["The state is position plus remaining obstacle budget; how does removing an obstacle change the budget?", "BFS over (row, col, k) states; moving into an obstacle decrements k, and visited is keyed by all three values."],
+    "pitfall": "Tracking only position in visited, which prunes paths that still have budget and could be shorter."
+  },
+  {
+    "name": "Snakes and Ladders",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/snakes-and-ladders",
+    "difficulty": "Medium",
+    "ask": "Given an n by n board labeled in boustrophedon order with snakes and ladders, find the minimum die rolls to reach the last square from square 1, following forced jumps after each roll.",
+    "concepts": ["state-space BFS", "board labeling", "forced transitions", "minimum moves"],
+    "atlas": ["H5", "H3"],
+    "hints": ["Each square's outgoing move is deterministic after a roll; what are the nodes and edges of this hidden graph?", "BFS where each node is a square and edges are the 1-to-6 forward moves followed by any snake or ladder jump."],
+    "pitfall": "Labeling squares in the wrong row direction or marking a square visited before applying its snake/ladder jump."
+  },
+  {
+    "name": "Walls and Gates",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/walls-and-gates",
+    "difficulty": "Medium",
+    "ask": "Given a grid with walls, gates, and empty rooms, fill each empty room in place with its distance to the nearest gate, leaving unreachable rooms unchanged.",
+    "concepts": ["multi-source BFS", "grid graph", "in-place update", "nearest gate"],
+    "atlas": ["H3", "H6"],
+    "hints": ["Instead of running BFS from each room, start from all gates at once; what distance does each gate seed?", "Multi-source BFS from every gate simultaneously gives each room its nearest-gate distance in one pass."],
+    "pitfall": "Running single-source BFS from each room, which is too slow, or overwriting gates and walls."
+  },
+  {
+    "name": "The Maze",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/the-maze",
+    "difficulty": "Medium",
+    "ask": "Given a maze of empty cells and walls, a start, and a destination, determine whether the ball can stop exactly at the destination, where it rolls until blocked by a wall or boundary.",
+    "concepts": ["grid graph", "rolling ball", "stop positions", "reachability"],
+    "atlas": ["H6", "H3"],
+    "hints": ["The ball only stops where blocked; intermediate cells are not states, only stopping positions are.", "From each stop, roll in each of four directions to the next stopping cell and BFS over those stops."],
+    "pitfall": "Treating every cell as a stop state, which counts passing through the destination as success."
+  },
+  {
+    "name": "Shortest Path in Binary Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-path-in-binary-matrix",
+    "difficulty": "Medium",
+    "ask": "Given an n by n binary matrix, find the shortest clear path from top-left to bottom-right where 1s are blocked and 8-directional moves are allowed, returning the number of cells in the path or -1.",
+    "concepts": ["8-directional BFS", "grid graph", "shortest path", "binary obstacles"],
+    "atlas": ["H6", "H3"],
+    "hints": ["Movement includes diagonals, so each cell has up to 8 neighbors; BFS layers give cell counts directly.", "Check the start and end cells are 0 before BFS, and mark visited when enqueuing."],
+    "pitfall": "Using 4-directional movement or counting edges instead of cells."
+  },
+  {
+    "name": "Making A Large Island",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/making-a-large-island",
+    "difficulty": "Hard",
+    "ask": "Given an n by n binary grid, you may flip at most one 0 to 1; return the size of the largest island after that operation.",
+    "concepts": ["island components", "DSU/labeling", "flip candidate", "area sum"],
+    "atlas": ["H6", "H8"],
+    "hints": ["Label each island and record its area; flipping a 0 can merge the distinct islands adjacent to it.", "For each 0, sum the areas of unique neighboring islands plus one, and take the maximum; if the grid is all 1s, the answer is n*n."],
+    "pitfall": "Double-counting the same island when two neighbors belong to it, or forgetting the all-ones case."
+  },
+  {
+    "name": "Minimum Edge Reversals So Every Node Is Reachable",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-edge-reversals-so-every-node-is-reachable",
+    "difficulty": "Hard",
+    "ask": "Given a directed tree on n nodes, for each node x find the minimum edges to reverse so x can reach every other node.",
+    "concepts": ["tree rerooting", "edge reversal cost", "DFS DP", "all-root answers"],
+    "atlas": ["H2", "H1"],
+    "hints": ["First compute the reversal cost for an arbitrary root with a DFS, counting edges pointing away from the root.", "When moving the root across an edge, the cost changes by +1 or -1 depending on that edge's original direction; propagate in a second DFS."],
+    "pitfall": "Recomputing the cost independently for every root, or mishandling the direction sign during rerooting."
+  },
+  {
+    "name": "Keys and Rooms",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/keys-and-rooms",
+    "difficulty": "Medium",
+    "ask": "Given n rooms where room i contains keys to other rooms and room 0 starts unlocked, determine whether all rooms can eventually be entered.",
+    "concepts": ["reachability", "graph traversal", "keys as edges", "connectivity"],
+    "atlas": ["H2"],
+    "hints": ["Rooms are nodes and keys are directed edges; can you reach every node from node 0?", "DFS or BFS from room 0 collecting keys; if the visited set size equals n, all rooms are reachable."],
+    "pitfall": "Treating keys as undirected or stopping when a room has no new keys without checking all collected keys."
+  },
+  {
+    "name": "Minimum Knight Moves",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-knight-moves",
+    "difficulty": "Medium",
+    "ask": "Given a target coordinate on an infinite chessboard, find the minimum knight moves from (0,0) to reach it, where a knight moves in an L shape.",
+    "concepts": ["state-space BFS", "infinite board", "symmetry pruning", "minimum moves"],
+    "atlas": ["H5", "H3"],
+    "hints": ["The board is infinite but the shortest path stays near the target; how can you bound the search?", "BFS over coordinates with the 8 knight moves; exploit symmetry by searching in the first quadrant and pruning far-away states."],
+    "pitfall": "Using bidirectional BFS incorrectly with asymmetric moves, or not bounding the search causing memory blowup."
+  },
+  {
+    "name": "Sliding Puzzle",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sliding-puzzle",
+    "difficulty": "Hard",
+    "ask": "Given a 2 by 3 sliding puzzle with tiles 0-5, find the minimum moves to reach the solved configuration, or -1 if impossible.",
+    "concepts": ["state-space BFS", "permutation state", "string encoding", "solvability"],
+    "atlas": ["H5", "H4"],
+    "hints": ["Encode the board as a string and generate neighbors by swapping the blank with adjacent tiles.", "BFS over board states gives minimum moves; bidirectional BFS from start and goal can speed it up."],
+    "pitfall": "Not encoding the full board state, or ignoring that some permutations are unsolvable."
+  },
+  {
+    "name": "Minimum Genetic Mutation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-genetic-mutation",
+    "difficulty": "Medium",
+    "ask": "Given start and end gene strings and a bank of valid genes, find the minimum single-character mutations to transform start to end where every intermediate gene is in the bank, or -1 if impossible.",
+    "concepts": ["state-space BFS", "Hamming distance 1", "gene bank", "minimum mutations"],
+    "atlas": ["H5", "H3"],
+    "hints": ["Genes are nodes and an edge connects two genes differing in exactly one character; which genes are valid nodes?", "BFS from start, generating all genes one mutation away that are in the bank; stop when end is reached."],
+    "pitfall": "Generating all 4^8 possible genes instead of only those in the bank, or not including endGene in the bank check."
+  },
+  {
+    "name": "Validate Binary Tree Nodes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/validate-binary-tree-nodes",
+    "difficulty": "Medium",
+    "ask": "Given n nodes with left and right child arrays, determine whether they form exactly one valid binary tree.",
+    "concepts": ["tree validation", "single root", "in-degree check", "cycle detection"],
+    "atlas": ["H2", "H1"],
+    "hints": ["A valid binary tree has exactly one root (no parent), every other node has one parent, and it is connected and acyclic.", "Count parents per node; multiple parents or multiple roots invalidate it, then verify reachability from the root covers all nodes."],
+    "pitfall": "Checking only that no node has two parents while ignoring disconnected components or cycles."
+  },
+  {
+    "name": "Find Closest Node to Given Two Nodes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-closest-node-to-given-two-nodes",
+    "difficulty": "Medium",
+    "ask": "Given a directed graph where each node has at most one outgoing edge and two start nodes, find the node reachable from both that minimizes the maximum of the two distances, breaking ties by smallest index, or -1 if none.",
+    "concepts": ["functional graph", "distance computation", "minimax node", "tie-breaking"],
+    "atlas": ["H2", "H1"],
+    "hints": ["Compute distances from each start node along the functional graph's paths.", "For each common reachable node, compare the maximum of its two distances and pick the smallest, with index tie-breaking."],
+    "pitfall": "Not handling nodes that reach a cycle, which can make distances infinite or incorrect."
+  },
+  {
+    "name": "Shortest Path With K Consecutive Identical Characters",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-path-with-k-consecutive-identical-characters",
+    "difficulty": "Medium",
+    "ask": "Given a directed weighted graph with a character per node and an integer k, find the minimum total weight of a path from node 0 to node n-1 whose node labels have at most k consecutive identical characters, or -1 if none.",
+    "concepts": ["state-space Dijkstra", "consecutive run length", "weighted shortest path", "state dimension"],
+    "atlas": ["H9", "H5"],
+    "hints": ["The constraint depends on the current run length of identical characters, so the state must include it.", "Dijkstra over (node, current run length) states, relaxing edges and updating the run length based on the next node's label."],
+    "pitfall": "Tracking only the node in Dijkstra, which ignores the consecutive-character constraint."
+  },
+  {
+    "name": "Minimum Time to Break Locks II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-to-break-locks-ii",
+    "difficulty": "Hard",
+    "ask": "Given lock strengths, starting energy 0 and factor 1 that increases by 1 each lock broken, find the minimum minutes to break all locks, where energy accumulates per minute and resets on each break.",
+    "concepts": ["scheduling", "energy accumulation", "break order", "optimization"],
+    "atlas": [],
+    "hints": ["Locks can be broken in any order; what determines the time to break a lock given a chosen order?", "For an order, the time for each lock is the ceiling of its strength divided by the current factor, plus reset; try dynamic programming over subsets for small n."],
+    "pitfall": "Assuming locks must be broken in increasing strength order, which is not always optimal."
+  },
+  {
+    "name": "Maximize Value of Function in a Ball Passing Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-value-of-function-in-a-ball-passing-game",
+    "difficulty": "Hard",
+    "ask": "Given a receiver array where player x passes to receiver[x] and an integer k, choose a starting player to maximize the score after exactly k passes, where each received player's index is added.",
+    "concepts": ["functional graph", "binary lifting", "cycle handling", "k-th successor"],
+    "atlas": ["H2"],
+    "hints": ["Each player has one successor, forming chains into cycles; for large k, binary lifting finds the k-th successor efficiently.", "Compute prefix sums along the functional graph and handle entering a cycle by reducing k modulo the cycle length."],
+    "pitfall": "Simulating k steps per starting player, which is too slow for k up to 1e10."
+  },
+  {
+    "name": "Maximum Sum of Edge Values in a Graph",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-sum-of-edge-values-in-a-graph",
+    "difficulty": "Hard",
+    "ask": "Given a connected undirected graph where each node has degree at most 2, assign distinct values 1..n to nodes to maximize the sum over edges of the product of endpoint values.",
+    "concepts": ["path/cycle assignment", "degree constraint", "greedy pairing", "product maximization"],
+    "atlas": ["H1"],
+    "hints": ["Degree at most 2 means components are paths or cycles; where should the largest values go to maximize products?", "Pair largest with second-largest values on adjacent nodes, generally placing high values next to high values."],
+    "pitfall": "Assigning values arbitrarily without considering that products are maximized by pairing large with large."
+  },
+  {
+    "name": "Smallest Greater Multiple Made of Two Digits",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-greater-multiple-made-of-two-digits",
+    "difficulty": "Medium",
+    "ask": "Given k and two digits, find the smallest integer strictly greater than k that is a multiple of k and uses only those two digits, or -1 if none.",
+    "concepts": ["BFS over numbers", "digit constraints", "modular arithmetic", "minimum value"],
+    "atlas": ["H5", "H3"],
+    "hints": ["Build numbers digit by digit and track remainders modulo k; what remainder means the number is a multiple?", "BFS over remainders, appending each digit, finds the smallest valid multiple in increasing length/lexicographic order."],
+    "pitfall": "Enumerating multiples of k and checking digits, which can be huge, instead of BFS over remainders."
+  },
+  {
+    "name": "Minimum Generations to Target Point",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-generations-to-target-point",
+    "difficulty": "Medium",
+    "ask": "Given a set of 3D points, each generation creates new points as coordinate-wise floor averages of pairs; find the minimum generation at which the target point appears, or -1.",
+    "concepts": ["state-space BFS", "point generation", "reachability", "generation layers"],
+    "atlas": ["H5", "H3"],
+    "hints": ["Points are nodes and averaging a pair creates an edge to a new point; BFS by generation finds the earliest appearance.", "Use a set of seen points and generate all pairwise averages per generation until the target appears or no new points are added."],
+    "pitfall": "Not deduplicating points, causing exponential blowup, or stopping before checking that the target was generated."
+  },
+  {
+    "name": "Surrounded Regions",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/surrounded-regions",
+    "difficulty": "Medium",
+    "ask": "Given a grid of X and O, capture all O regions fully surrounded by X by flipping them to X in place, leaving O connected to the boundary unchanged.",
+    "concepts": ["grid graph", "boundary reachability", "flood fill", "in-place mutation"],
+    "atlas": ["H6", "H2"],
+    "hints": ["Regions touching the boundary cannot be captured; how do you find all O cells connected to the boundary?", "Flood fill from boundary O cells and mark them safe; flip all remaining O to X."],
+    "pitfall": "Running flood fill from interior O cells instead of from the boundary, or forgetting to restore safe marks."
+  },
+  {
+    "name": "Minimum Cost to Buy Apples",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-buy-apples",
+    "difficulty": "Medium",
+    "ask": "Given cities connected by weighted bidirectional roads and per-city apple prices, for each starting city find the minimum total cost to travel to some city, buy an apple, and return.",
+    "concepts": ["weighted shortest paths", "multi-source idea", "round-trip cost", "per-source answer"],
+    "atlas": ["H9", "H3"],
+    "hints": ["The cost for city i is 2 times the shortest path to a chosen apple city plus that city's apple price; how can this be computed for all cities?", "Either run Dijkstra from each city or add a super-source connected to each city with edge weight appleCost/2 and compute shortest paths; then double and add appropriately."],
+    "pitfall": "Computing one-way distance only and forgetting the return trip, or using unweighted BFS on weighted roads."
+  },
+  {
+    "name": "Minimum Time to Reach Target With Limited Power",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-to-reach-target-with-limited-power",
+    "difficulty": "Hard",
+    "ask": "Given a directed weighted graph with per-node power costs and an initial power budget, find the minimum time to reach target from source without exceeding the power budget.",
+    "concepts": ["state-space Dijkstra", "power budget", "weighted shortest path", "resource constraint"],
+    "atlas": ["H9", "H5"],
+    "hints": ["Time is minimized subject to a power constraint; what state captures both progress and remaining resource?", "Dijkstra over (node, remaining power) or use DP where distance is time and power is the resource; prune dominated states."],
+    "pitfall": "Ignoring that power is consumed when leaving a node, or tracking only time without the power state."
+  },
+  {
+    "name": "Maximize Amount After Two Days of Conversions",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-amount-after-two-days-of-conversions",
+    "difficulty": "Medium",
+    "ask": "Given two days of currency conversion rates, starting with 1 unit of initial currency, perform any number of conversions each day to maximize the amount of initial currency after day 2.",
+    "concepts": ["weighted graph", "currency arbitrage", "day separation", "maximization"],
+    "atlas": ["H11", "H9"],
+    "hints": ["Each day's conversions form a graph where edge weights are rates; what quantity should be maximized across two days?", "Compute the best conversion factor from initial currency to every currency on day 1, then from every currency back to initial on day 2, and maximize the product."],
+    "pitfall": "Mixing day-1 and day-2 rates into one graph, or multiplying rates in the wrong order."
+  },
+  {
+    "name": "Minimum Operations to Equalize Binary String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-equalize-binary-string",
+    "difficulty": "Hard",
+    "ask": "Given a binary string and an integer k, find the minimum number of operations that flip exactly k distinct bits to make all characters 1, or -1 if impossible.",
+    "concepts": ["state-space search", "sliding window", "flip operations", "parity invariant"],
+    "atlas": ["H5"],
+    "hints": ["Each operation flips exactly k bits; what invariant determines impossibility?", "Model as BFS over states for small strings, or use a greedy sliding window for large ones; parity of zero count and k matters."],
+    "pitfall": "Assuming any string can be cleared when k and the number of zeros have incompatible parity."
+  }
+]

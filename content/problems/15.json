@@ -1,0 +1,332 @@
+[
+ {
+  "name": "Compilation Order",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/compilation-order",
+  "difficulty": "Medium",
+  "ask": "Given a set of source files and dependency pairs where one file must be compiled before another, return a valid compilation order for all files, or an empty result when a cyclic dependency makes compilation impossible. Multiple valid orders may exist.",
+  "concepts": [
+   "DAG ordering",
+   "in-degree peeling",
+   "cycle detection",
+   "dependency graph"
+  ],
+  "atlas": [
+   "H7",
+   "H2"
+  ],
+  "hints": [
+   "Some files have no prerequisites and can start immediately; what happens when you remove them from the dependency graph?",
+   "Track how many prerequisites each file still has, and only release a file when that count hits zero; a leftover file means a cycle."
+  ],
+  "pitfall": "Reversing the edge direction (course -> prerequisite instead of prerequisite -> course) still passes small examples but produces invalid orders."
+ },
+ {
+  "name": "Alien Dictionary",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/alien-dictionary",
+  "difficulty": "Hard",
+  "ask": "Given a list of words sorted by an unknown alien alphabet over lowercase English letters, derive and return any valid ordering of the unique letters; return an empty string if no consistent ordering exists. Adjacent words may impose constraints, and a longer word cannot precede its own prefix.",
+  "concepts": [
+   "character ordering",
+   "DAG from words",
+   "topological sort",
+   "prefix invalidity"
+  ],
+  "atlas": [
+   "H7",
+   "H2"
+  ],
+  "hints": [
+   "Compare only adjacent words in the given list; the first differing character between them reveals one ordering rule.",
+   "If a word appears as a prefix of the previous word, the input is invalid regardless of other rules; isolated letters with no constraints still belong in the answer."
+  ],
+  "pitfall": "Forgetting the prefix-invalid case (longer word before its shorter prefix) or dropping letters that never appear in any differing pair."
+ },
+ {
+  "name": "Verifying an Alien Dictionary",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/verifying-an-alien-dictionary",
+  "difficulty": "Easy",
+  "ask": "Given a list of words and a string defining the alien alphabet order, determine whether the words are sorted lexicographically under that order. Return true if every adjacent pair is in non-decreasing order, false otherwise.",
+  "concepts": [
+   "custom comparator",
+   "adjacent pair check",
+   "prefix rule"
+  ],
+  "atlas": [
+   "H1"
+  ],
+  "hints": [
+   "You only need to verify adjacent word pairs; if all adjacent pairs are ordered, the whole list is ordered.",
+   "When two words share a prefix, the shorter one must come first; a differing character is compared by its position in the given order string."
+  ],
+  "pitfall": "Comparing characters by their English ASCII order instead of their index in the supplied order string."
+ },
+ {
+  "name": "Course Schedule II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/course-schedule-ii",
+  "difficulty": "Medium",
+  "ask": "Given n courses labeled 0 to n-1 and prerequisite pairs where taking course a requires first completing course b, return any valid order to finish all courses, or an empty array if a cyclic prerequisite chain makes it impossible.",
+  "concepts": [
+   "prerequisite DAG",
+   "topological order",
+   "cycle detection"
+  ],
+  "atlas": [
+   "H7",
+   "H2"
+  ],
+  "hints": [
+   "Courses with no prerequisites are immediately available; removing one may unlock others.",
+   "Emit nodes as they become dependency-free; if fewer than n are emitted, a cycle exists."
+  ],
+  "pitfall": "Treating the graph as undirected when checking for cycles, which falsely flags valid prerequisite chains."
+ },
+ {
+  "name": "Course Schedule",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/course-schedule",
+  "difficulty": "Medium",
+  "ask": "Given n courses and a list of prerequisite pairs, decide whether it is possible to finish all courses, returning true if the prerequisite graph is acyclic and false otherwise.",
+  "concepts": [
+   "cycle detection",
+   "directed graph",
+   "feasibility check"
+  ],
+  "atlas": [
+   "H7",
+   "H2"
+  ],
+  "hints": [
+   "This is a yes/no version of ordering: you do not need the order itself, only whether one exists.",
+   "A topological sort that cannot emit all nodes proves a directed cycle; Kahn's leftover count or a three-color DFS both work."
+  ],
+  "pitfall": "Using the undirected visited-neighbor rule for cycle detection on a directed prerequisite graph."
+ },
+ {
+  "name": "Find All Possible Recipes from Given Supplies",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-all-possible-recipes-from-given-supplies",
+  "difficulty": "Medium",
+  "ask": "Given recipes, their ingredient lists (where ingredients may themselves be recipes), and an initial set of supplies with infinite quantity, return all recipes that can eventually be created. Recipes that mutually depend on each other and nothing else cannot be made.",
+  "concepts": [
+   "dependency graph",
+   "topological peeling",
+   "mutual cycles",
+   "supply propagation"
+  ],
+  "atlas": [
+   "H7",
+   "H2"
+  ],
+  "hints": [
+   "Treat each recipe and each base supply as a node; an edge runs from an ingredient to the recipe that needs it.",
+   "Start with all initially available supplies as free nodes and propagate availability until no new recipe becomes makeable."
+  ],
+  "pitfall": "Counting a recipe as makeable before all of its ingredients are available, or forgetting that two recipes listing each other form an unresolvable cycle."
+ },
+ {
+  "name": "Build a Matrix with Conditions",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/build-a-matrix-with-conditions",
+  "difficulty": "Hard",
+  "ask": "Given k values and two sets of ordering constraints (one for rows, one for columns), construct a k by k matrix containing each value exactly once with zeros elsewhere, satisfying both row and column orderings, or return an empty matrix if either constraint set is cyclic.",
+  "concepts": [
+   "two independent topological sorts",
+   "row/column placement",
+   "cycle detection"
+  ],
+  "atlas": [
+   "H7",
+   "H2"
+  ],
+  "hints": [
+   "Row constraints and column constraints are independent DAGs; solve each with a topological sort.",
+   "Map each value to its rank in the row order and its rank in the column order to place it in the matrix."
+  ],
+  "pitfall": "Mixing row and column constraints into a single graph, or assuming one valid topological order implies the other exists."
+ },
+ {
+  "name": "Longest Path With Different Adjacent Characters",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-path-with-different-adjacent-characters",
+  "difficulty": "Hard",
+  "ask": "Given a rooted tree with a character per node, find the length of the longest simple path in which no two adjacent nodes share the same character. The path may pass through the root and is not restricted to downward edges.",
+  "concepts": [
+   "tree diameter",
+   "DFS with state",
+   "character constraint",
+   "path combination"
+  ],
+  "atlas": [
+   "E10"
+  ],
+  "hints": [
+   "For each node, the best downward path with differing adjacent characters can be combined with the best downward path through another child.",
+   "A node contributes to the answer by joining its two best child chains, provided their characters differ from the node's character."
+  ],
+  "pitfall": "Only considering root-to-leaf paths instead of arbitrary paths that bend at a common ancestor."
+ },
+ {
+  "name": "Parallel Courses III",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/parallel-courses-iii",
+  "difficulty": "Hard",
+  "ask": "Given n courses with prerequisite pairs and a per-course duration in months, find the minimum total months to finish all courses when any number of prerequisite-satisfied courses may run in parallel.",
+  "concepts": [
+   "weighted DAG",
+   "longest path",
+   "parallel scheduling",
+   "earliest finish time"
+  ],
+  "atlas": [
+   "H7",
+   "E12"
+  ],
+  "hints": [
+   "A course can start only after all its prerequisites finish; its finish time is its duration plus the latest prerequisite finish time.",
+   "Process courses in topological order and relax each prerequisite edge to propagate earliest finish times."
+  ],
+  "pitfall": "Taking the sum of durations instead of the longest prerequisite chain, or ignoring that multiple courses run concurrently."
+ },
+ {
+  "name": "Parallel Courses",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/parallel-courses",
+  "difficulty": "Medium",
+  "ask": "Given n courses labeled 1 to n and prerequisite pairs, determine the minimum number of semesters to complete all courses when unlimited courses can be taken per semester, or -1 if a circular dependency exists.",
+  "concepts": [
+   "topological layers",
+   "Kahn BFS",
+   "queue snapshot",
+   "cycle detection"
+  ],
+  "atlas": [
+   "H7",
+   "H2"
+  ],
+  "hints": [
+   "Courses with no remaining prerequisites form one semester's batch; removing them may free the next batch.",
+   "Count peeling rounds using queue snapshots, not individual popped nodes."
+  ],
+  "pitfall": "Counting semesters per node instead of per layer, which overcounts when multiple courses become free together."
+ },
+ {
+  "name": "Sort Items by Groups Respecting Dependencies",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sort-items-by-groups-respecting-dependencies",
+  "difficulty": "Hard",
+  "ask": "Given n items each assigned to a group (or its own unique group when unassigned) and per-item dependency lists, order all items so dependencies come first and items of the same group are contiguous. Return any valid order or an empty list if impossible.",
+  "concepts": [
+   "nested topological sort",
+   "group ordering",
+   "contiguity constraint",
+   "two-level DAG"
+  ],
+  "atlas": [
+   "H7",
+   "H2"
+  ],
+  "hints": [
+   "There are two ordering problems: groups among themselves and items within each group.",
+   "Derive group-level dependencies from item dependencies, topologically sort groups, then sort items within each group and concatenate."
+  ],
+  "pitfall": "Sorting items globally without enforcing that same-group items end up contiguous, or mishandling unassigned items as a single shared group."
+ },
+ {
+  "name": "Collect Coins in a Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/collect-coins-in-a-tree",
+  "difficulty": "Hard",
+  "ask": "Given an undirected tree where some nodes hold coins, starting from any node you may collect all coins within distance 2 or move to an adjacent node; find the minimum number of edge traversals to collect every coin and return to the start.",
+  "concepts": [
+   "tree pruning",
+   "distance-2 collection",
+   "edge traversal count",
+   "leaf removal"
+  ],
+  "atlas": [
+   "H1"
+  ],
+  "hints": [
+   "Edges that are too far from any coin never need to be traversed; identify the minimal subtree connecting all coin-bearing regions.",
+   "A node whose subtree contains no coin within collection range can be pruned, reducing the traversal cost."
+  ],
+  "pitfall": "Counting each edge once instead of twice (out and back) when the collection route must return to the start."
+ },
+ {
+  "name": "Stamping The Sequence",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/stamping-the-sequence",
+  "difficulty": "Hard",
+  "ask": "Given a stamp and a target string, starting from a string of question marks, repeatedly overwrite a window with the stamp to reach the target; return the starting indices of each stamp application in order, or an empty array if impossible within the allowed number of turns.",
+  "concepts": [
+   "reverse construction",
+   "greedy un-stamping",
+   "window matching",
+   "dependency of positions"
+  ],
+  "atlas": [
+   "H7"
+  ],
+  "hints": [
+   "Work backwards from the target: a stamp window can be removed once every character it covers is either already accounted for or matches the stamp.",
+   "When a window becomes fully removable, mark its positions as free and recheck neighboring windows."
+  ],
+  "pitfall": "Trying to build the target forward without backtracking, which misses the many valid stamp orders."
+ },
+ {
+  "name": "Strange Printer II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/strange-printer-ii",
+  "difficulty": "Hard",
+  "ask": "A printer paints solid rectangles of a single color, each color at most once, overwriting previous colors. Given a target grid, determine whether the grid can be produced by some sequence of such rectangular prints.",
+  "concepts": [
+   "color dependency DAG",
+   "bounding boxes",
+   "topological order",
+   "cycle detection"
+  ],
+  "atlas": [
+   "H7",
+   "H2"
+  ],
+  "hints": [
+   "Each color's printed rectangle is its bounding box in the target; a color that appears inside another color's rectangle must be printed after it.",
+   "Build a dependency edge from the outer color to the inner color and check the resulting graph is acyclic."
+  ],
+  "pitfall": "Using each color's actual shape instead of its bounding box, or missing that a color printed first can be partially overwritten."
+ },
+ {
+  "name": "Largest Color Value in a Directed Graph",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/largest-color-value-in-a-directed-graph",
+  "difficulty": "Hard",
+  "ask": "Given a directed graph whose nodes are colored and directed edges between nodes, find the maximum frequency of any single color along any directed path, returning -1 if the graph contains a cycle.",
+  "concepts": [
+   "DAG longest path",
+   "per-color counts",
+   "topological DP",
+   "cycle detection"
+  ],
+  "atlas": [
+   "H7",
+   "E12",
+   "H2"
+  ],
+  "hints": [
+   "Along any path, track how many times each color has appeared; a node updates its color counts from its predecessors.",
+   "Process nodes in topological order and propagate color-count arrays along edges; a cycle makes the answer -1."
+  ],
+  "pitfall": "Storing only the single best color count per node instead of counts for all colors, which breaks propagation when a different color dominates later."
+ },
+ {
+  "name": "Distance to a Cycle in Undirected Graph",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/distance-to-a-cycle-in-undirected-graph",
+  "difficulty": "Hard",
+  "ask": "Given a connected undirected graph with exactly one cycle, return an array where each entry is the minimum number of edges from that vertex to any vertex on the cycle.",
+  "concepts": [
+   "leaf peeling",
+   "cycle identification",
+   "multi-source BFS",
+   "undirected graph"
+  ],
+  "atlas": [
+   "H7",
+   "H2",
+   "H3"
+  ],
+  "hints": [
+   "Leaves (degree-1 nodes) cannot be on the cycle; repeatedly remove them to expose the cycle nodes.",
+   "Once cycle nodes are identified, run a multi-source BFS from all of them to compute distances to the rest."
+  ],
+  "pitfall": "Treating the cycle-finding as a directed problem, or forgetting that the graph is connected so every node reaches the cycle."
+ }
+]

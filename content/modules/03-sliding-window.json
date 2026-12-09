@@ -1,0 +1,68 @@
+{
+  "num": 3,
+  "id": "sliding-window",
+  "title": "Sliding Window",
+  "tagline": "Maintain a contiguous candidate interval with an exact contents descriptor; expand always, shrink by rule — O(n) instead of O(n²) or O(n³).",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["A6", "A7", "A8", "A9"],
+  "sections": [
+    {
+      "h": "The idea: reuse the overlap between consecutive candidates",
+      "md": "Brute force re-examines every subarray from scratch. Consecutive windows overlap almost entirely, so keep ONE window and update its descriptor (sum, frequency map, distinct count, max-deque) in O(1) per slide. The window is defined by `[left, right]`; the descriptor must always describe **exactly** that range — every bug in this pattern is a descriptor that drifted out of sync.\n\nTwo regimes:\n- **Fixed size k**: build once, then add-entering/remove-leaving each step.\n- **Dynamic**: expand right every step; shrink left according to a rule that depends on whether you want the LONGEST or SHORTEST valid window."
+    },
+    {
+      "h": "The longest/shortest shrink rule (the whole pattern in one line)",
+      "md": "- **Longest valid**: `while invalid(window): shrink`. After the loop the window is valid; record its length. You only measure valid windows.\n- **Shortest valid**: `while valid(window): record; shrink`. You measure at the moment validity holds, then try to get smaller.\n\nGetting this backwards is the most common sliding-window bug. Say the invariant out loud: 'after shrinking, the window is the longest valid one ending at right' (longest case).",
+      "viz": {
+        "type": "array",
+        "title": "Longest substring without repeats: a b c a b c b b",
+        "height": 150,
+        "speed": 1400,
+        "frames": [
+          { "cells": ["a", "b", "c", "a", "b", "c", "b", "b"], "marks": { "L": 0, "R": 0 }, "hl": [0], "note": "window 'a' — valid, best=1." },
+          { "cells": ["a", "b", "c", "a", "b", "c", "b", "b"], "marks": { "L": 0, "R": 2 }, "hl": [0, 1, 2], "note": "window 'abc' — valid, best=3." },
+          { "cells": ["a", "b", "c", "a", "b", "c", "b", "b"], "marks": { "L": 0, "R": 3 }, "bad": [0, 3], "note": "entering 'a' duplicates a at 0 → INVALID. Shrink until the old 'a' leaves." },
+          { "cells": ["a", "b", "c", "a", "b", "c", "b", "b"], "marks": { "L": 1, "R": 3 }, "hl": [1, 2, 3], "dim": [0], "note": "window 'bca' — valid again, best stays 3." },
+          { "cells": ["a", "b", "c", "a", "b", "c", "b", "b"], "marks": { "L": 2, "R": 4 }, "hl": [2, 3, 4], "dim": [0, 1], "note": "entering 'b' at 4 duplicated b at 1 → shrank past it: window 'cab', valid, best stays 3." },
+          { "cells": ["a", "b", "c", "a", "b", "c", "b", "b"], "marks": { "L": 3, "R": 5 }, "hl": [3, 4, 5], "dim": [0, 1, 2], "note": "entering 'c' at 5 duplicated c at 2 → shrank: window 'abc', valid, best stays 3." },
+          { "cells": ["a", "b", "c", "a", "b", "c", "b", "b"], "marks": { "L": 7, "R": 7 }, "hl": [7], "dim": [0, 1, 2, 3, 4, 5, 6], "note": "tail 'bb' shrinks to a single 'b'. <b>Answer 3.</b> Every index entered and left at most once → O(n)." }
+        ]
+      }
+    },
+    {
+      "h": "Frequency-map windows: the matched-count trick",
+      "md": "For anagram / minimum-window-substring problems, keep `need` (target counts) and `have` (window counts) plus `matched` = number of distinct chars whose have ≥ need. Expand until matched == len(need); then shrink while matched stays full, recording answers at each valid step. Updating matched on each add/remove is O(1); rescanning the map each step would be O(alphabet) and slow.\n\n:::tip Minimum Window Substring skeleton\nexpand right; while matched == need: record window; remove left; left++. The record-inside-shrink is what makes it a SHORTEST problem.\n:::"
+    },
+    {
+      "h": "When the window breaks: negatives and monotonicity",
+      "md": ":::trap Negative numbers kill sum-windows\n'Minimum size subarray with sum ≥ target' assumes adding elements increases the sum. With negatives, shrinking can INCREASE the sum and the invariant collapses. Use prefix sums + hash (A11) or a monotonic deque over prefixes (A9 variant) instead.\n:::\n- 'At most k distinct' → longest with distinct-count descriptor.\n- 'Exactly k distinct' = atMost(k) − atMost(k−1) (counting version) — a classic reduction.\n- Window max/min → monotonic deque (A9), because a plain sum-style descriptor cannot answer max in O(1).\n- Longest substring with at most k replacements: window valid iff len − maxFreq ≤ k; track maxFreq lazily (it only needs to be a historical max for the shrink rule to stay correct)."
+    },
+    {
+      "h": "Fixed windows and streams",
+      "md": "Fixed-k problems (max average subarray, first negative per window, permutation-in-string) are the easy regime: the descriptor update is mechanical. Streaming variants (moving average, hit counter) are the same idea with a deque of timestamps instead of indices — pop expired from the front. Recognize 'contiguous + aggregate + slide' and you have the pattern before you finish reading the question."
+    }
+  ],
+  "template": {
+    "title": "Longest / shortest / frequency skeletons",
+    "src": "# longest valid\ndef longest(a):\n    l = 0; best = 0; freq = {}\n    for r, x in enumerate(a):\n        freq[x] = freq.get(x, 0) + 1\n        while freq[x] > 1:            # invalid: duplicate\n            freq[a[l]] -= 1; l += 1\n        best = max(best, r - l + 1)\n    return best\n\n# shortest valid (min size subarray sum >= t, non-negative)\ndef shortest(a, t):\n    l = 0; s = 0; best = float('inf')\n    for r, x in enumerate(a):\n        s += x\n        while s >= t:                 # valid: record then shrink\n            best = min(best, r - l + 1)\n            s -= a[l]; l += 1\n    return best if best < float('inf') else 0\n\n# minimum window substring (matched trick)\nfrom collections import Counter\ndef min_window(s, t):\n    need = Counter(t); matched = 0; l = 0; best = (float('inf'), 0, 0)\n    have = {}\n    for r, c in enumerate(s):\n        have[c] = have.get(c, 0) + 1\n        if c in need and have[c] == need[c]:\n            matched += 1\n        while matched == len(need):\n            if r - l + 1 < best[0]:\n                best = (r - l + 1, l, r)\n            d = s[l]; have[d] -= 1; l += 1\n            if d in need and have[d] < need[d]:\n                matched -= 1\n    return s[best[1]:best[2]+1] if best[0] < float('inf') else ''"
+  },
+  "complexity": [
+    ["Fixed / dynamic window", "O(n)", "O(k) or O(alphabet)"],
+    ["Window max via deque", "O(n)", "O(k)"],
+    ["Min window substring", "O(n + m)", "O(alphabet)"]
+  ],
+  "pitfalls": [
+    "Longest vs shortest shrink rule reversed.",
+    "Descriptor out of sync: forgetting to remove a[left] when shrinking, or double-adding on expand.",
+    "Applying sum-windows to arrays with negatives.",
+    "Recording the answer outside the validity loop (longest case must record only valid windows).",
+    "Off-by-one on window length: r - l + 1, and fixed-k first answer at i == k-1.",
+    "Using list.pop(0) for the deque (O(n)) — collections.deque."
+  ],
+  "selfTest": [
+    { "q": "Why is the dynamic window O(n) despite the inner while?", "a": "left only advances; across the whole run it moves ≤ n times, so expand+shrink total ≤ 2n steps (amortized argument)." },
+    { "q": "Minimum window substring: why record inside the shrink loop?", "a": "It is a SHORTEST problem: every fully-matched window is a candidate, and shrinking finds the smallest one ending at each right." },
+    { "q": "Subarray sum ≥ target with negative values — window or not?", "a": "Not a sum-window: monotonicity fails. Prefix sums + hash map (count) or monotonic deque over prefixes (shortest)." }
+  ],
+  "problems": []
+}

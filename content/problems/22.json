@@ -1,0 +1,529 @@
+[
+ {
+  "name": "Implement Trie",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/implement-trie-prefix-tree",
+  "difficulty": "Medium",
+  "ask": "Implement a prefix tree supporting insert(word), search(word) returning true only when the full word was inserted and its final node is marked terminal, and startsWith(prefix) returning true when the prefix path exists regardless of terminal status. Inputs are lowercase letters; operations must run in time proportional to word length.",
+  "concepts": [
+   "trie",
+   "terminal flag",
+   "prefix walk",
+   "O(L) ops"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "Each node needs a child map plus a boolean marking word endings; a path alone does not imply a complete word.",
+   "Insert creates missing nodes and sets terminal at the end; search walks then checks terminal, while prefix search walks only."
+  ],
+  "pitfall": "Returning true for a prefix that was never inserted as a complete word because the terminal flag was ignored."
+ },
+ {
+  "name": "Search Suggestions System",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/search-suggestions-system",
+  "difficulty": "Medium",
+  "ask": "Given a list of products and a search word typed one character at a time, after each typed prefix return up to three lexicographically smallest products that have that prefix. Products and prefix consist of lowercase letters; if fewer than three match, return all matches.",
+  "concepts": [
+   "trie",
+   "autocomplete",
+   "lexicographic DFS",
+   "prefix"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "The structure needed supports both prefix existence and ordered enumeration of completions.",
+   "After locating the prefix node, an in-order DFS collects terminals; pruning or storing sorted child lists keeps each step small."
+  ],
+  "pitfall": "Returning suggestions that do not actually start with the current prefix, or exceeding three results."
+ },
+ {
+  "name": "Replace Words",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/replace-words",
+  "difficulty": "Medium",
+  "ask": "Given a dictionary of root words and a sentence, replace each sentence word by its shortest dictionary root that is a prefix of it; if none matches, keep the original word. Return the transformed sentence. Roots and words are lowercase letters.",
+  "concepts": [
+   "trie",
+   "shortest root",
+   "prefix replacement"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "You need the first terminal encountered along a word's path, not the longest matching prefix.",
+   "Walk the trie for each word and stop at the first node marked terminal; if you fall off, keep the original."
+  ],
+  "pitfall": "Using the longest matching root instead of the shortest, or replacing a word that has no root."
+ },
+ {
+  "name": "Design Add and Search Words Data Structure",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/design-add-and-search-words-data-structure",
+  "difficulty": "Medium",
+  "ask": "Design a data structure supporting addWord(word) and search(word), where search may contain '.' wildcards that match any single lowercase letter. Return true if any inserted word matches the pattern exactly, including length. All inputs are lowercase letters or '.'.",
+  "concepts": [
+   "trie",
+   "wildcard '.'",
+   "DFS branching",
+   "terminal check"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "A literal character advances one child; a wildcard must try every child at that level.",
+   "Branch recursively over children when encountering '.' and require a terminal node at the exact final depth."
+  ],
+  "pitfall": "Treating '.' as a literal child key or accepting a match whose final node is not terminal."
+ },
+ {
+  "name": "Word Search II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/word-search-ii",
+  "difficulty": "Hard",
+  "ask": "Given an m x n board of letters and a list of words, return all words that can be formed by adjacent (horizontal/vertical) cells without reusing a cell. Each cell holds a lowercase letter; the word list and board are small enough that a naive per-word search is too slow.",
+  "concepts": [
+   "trie + grid DFS",
+   "pruning",
+   "backtracking",
+   "dedup"
+  ],
+  "atlas": [
+   "G9",
+   "D6"
+  ],
+  "hints": [
+   "Instead of searching each word separately, store all targets in one structure keyed by prefixes so one DFS can walk targets and grid cells in parallel.",
+   "Prune a branch when no target uses the current prefix, and remove a word after reporting it so it is not emitted twice."
+  ],
+  "pitfall": "Forgetting to restore the visited cell marker on backtrack, or reporting the same word multiple times."
+ },
+ {
+  "name": "Top K Frequent Words",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/top-k-frequent-words",
+  "difficulty": "Medium",
+  "ask": "Given a list of strings words and an integer k, return the k most frequently occurring strings sorted by descending frequency, breaking ties by lexicographic order. Word length is at most 10, and k is at most the number of unique words.",
+  "concepts": [
+   "frequency count",
+   "heap / sort",
+   "tie-break",
+   "O(n log k)"
+  ],
+  "atlas": [
+   "I1",
+   "C1"
+  ],
+  "hints": [
+   "First reduce to frequencies; the ordering rule combines count descending with lexicographic ascending.",
+   "A min-heap of size k or sorting unique entries both work; define the comparator carefully for the tie-break."
+  ],
+  "pitfall": "Sorting ties in the wrong direction, or returning more or fewer than k words."
+ },
+ {
+  "name": "Lexicographical Numbers",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/lexicographical-numbers",
+  "difficulty": "Medium",
+  "ask": "Given an integer n, return all numbers from 1 to n in lexicographical (dictionary) order, where numbers are compared digit by digit. n is at most 1000. The result is an ordering, not a sorted numeric list.",
+  "concepts": [
+   "lexicographic DFS",
+   "digit trie",
+   "prefix counting"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "Treat the range as a trie of digits; a DFS that appends a digit and recurses, pruning values above n, yields dictionary order.",
+   "At each node, try multiplying by 10 first (deeper same prefix) before incrementing the last digit."
+  ],
+  "pitfall": "Sorting numerically and assuming it equals lexicographic order, or emitting 0 or values greater than n."
+ },
+ {
+  "name": "Longest Common Prefix",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-common-prefix",
+  "difficulty": "Easy",
+  "ask": "Given an array of strings strs, find the longest common prefix shared by all strings; return an empty string if none exists. There are up to 200 strings of length up to 200, all lowercase letters.",
+  "concepts": [
+   "common prefix",
+   "trie / sorting",
+   "early termination"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "The answer is the shared path from the root in a trie of all strings; equivalently, sort and compare only first and last.",
+   "Stop at the first position where any string differs or ends."
+  ],
+  "pitfall": "Assuming the shortest string's full length is the answer, or comparing strings that are prefixes of others incorrectly."
+ },
+ {
+  "name": "Index Pairs of a String",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/index-pairs-of-a-string",
+  "difficulty": "Easy",
+  "ask": "Given a text string and an array of unique words, return all index pairs [i, j] such that the substring text[i...j] is one of the words, sorted first by i then by j. Text length is at most 100 and there are at most 20 words.",
+  "concepts": [
+   "trie of words",
+   "substring scan",
+   "sorted pairs"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "For each starting position, walk the trie along text characters and record every terminal reached.",
+   "Sorting by start then end comes naturally if you scan starts in increasing order and lengths in increasing order."
+  ],
+  "pitfall": "Missing a word that occurs multiple times, or reporting overlapping pairs out of order."
+ },
+ {
+  "name": "K-th Smallest in Lexicographical Order",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/k-th-smallest-in-lexicographical-order",
+  "difficulty": "Hard",
+  "ask": "Given integers n and k, return the k-th smallest number in [1, n] when sorted lexicographically (like dictionary words). n can be up to 10^9, so enumerating all numbers is infeasible.",
+  "concepts": [
+   "lexicographic counting",
+   "prefix ranges",
+   "O(log n) steps"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "Instead of listing, count how many numbers share a given prefix and skip whole blocks at once.",
+   "For a prefix p, the count of numbers in [1,n] with that prefix is derived from the interval [p, p+1) scaled by powers of ten."
+  ],
+  "pitfall": "Counting by numeric value instead of lexicographic blocks, causing off-by-one in the k-th selection."
+ },
+ {
+  "name": "Palindrome Pairs",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/palindrome-pairs",
+  "difficulty": "Hard",
+  "ask": "Given an array of unique strings, return all index pairs (i, j) with i != j such that words[i] + words[j] is a palindrome. The required complexity is linear in the total length of all words. There can be up to 1000 words of length up to 300.",
+  "concepts": [
+   "trie",
+   "palindrome split",
+   "reverse words",
+   "O(total length)"
+  ],
+  "atlas": [
+   "G9"
+  ],
+  "hints": [
+   "A concatenation is a palindrome when one part is the reverse of a suffix/prefix of the other and the middle is itself a palindrome.",
+   "Store reversed words in a trie; for each word, split it at every position and check whether the trie contains the needed complementary piece with a palindromic remainder."
+  ],
+  "pitfall": "Double-counting pairs or including i == j, and mishandling empty strings."
+ },
+ {
+  "name": "Longest Common Suffix Queries",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-common-suffix-queries",
+  "difficulty": "Hard",
+  "ask": "Given wordsContainer and wordsQuery, for each query find the container word sharing the longest common suffix with it; tie-break by smallest length then earliest index. Return the chosen container index for each query. Strings are up to 5000 characters with up to 10^4 queries.",
+  "concepts": [
+   "reverse trie",
+   "suffix matching",
+   "tie-break rules"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "Suffix questions become prefix questions if you reverse every string and build a trie.",
+   "Walk the reversed query in the reversed trie; the deepest node with stored container metadata gives the longest suffix, applying tie-breaks at each terminal."
+  ],
+  "pitfall": "Applying tie-breaks in the wrong priority order, or matching on prefix instead of suffix."
+ },
+ {
+  "name": "Map Sum Pairs",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/map-sum-pairs",
+  "difficulty": "Medium",
+  "ask": "Design a structure supporting insert(key, val) (overwriting an existing key's value) and sum(prefix) returning the total value of all keys starting with prefix. Keys and prefixes are lowercase letters up to length 50, values up to 1000.",
+  "concepts": [
+   "trie",
+   "prefix sum",
+   "delta updates",
+   "payload node"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "Each trie node can store an aggregate for its prefix; an insert affects every prefix node along the key's path.",
+   "When a key is updated, add the difference (new - old) to each node's sum rather than recomputing, keeping both ops O(L)."
+  ],
+  "pitfall": "Overwriting a key without subtracting its old contribution, double-counting on updates."
+ },
+ {
+  "name": "Check If a Word is a Prefix of Any Word in a Sentence",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-a-word-is-a-prefix-of-any-word-in-a-sentence",
+  "difficulty": "Easy",
+  "ask": "Given a sentence of space-separated words and a searchWord, return the 1-based index of the first word for which searchWord is a prefix; if none, return -1. Sentence length is at most 100 and searchWord at most 10.",
+  "concepts": [
+   "prefix check",
+   "string split",
+   "first match"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "Split the sentence into words and test each in order whether it starts with searchWord.",
+   "Stop at the first match to satisfy the earliest-index requirement."
+  ],
+  "pitfall": "Returning 0-based index instead of 1-based, or checking substring anywhere rather than prefix."
+ },
+ {
+  "name": "Longest Word With All Prefixes",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-word-with-all-prefixes",
+  "difficulty": "Medium",
+  "ask": "Given an array of words, find the longest word such that every prefix of it is also present in the array; tie-break by lexicographically smallest, return empty string if none. There are up to 1000 words of length up to 1000 with total length up to 1000.",
+  "concepts": [
+   "trie",
+   "terminal at each prefix",
+   "DFS/BFS",
+   "tie-break"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "A valid word corresponds to a path from root where every node along it is terminal.",
+   "DFS or BFS over the trie, tracking the deepest terminal-continuous path; apply the lexicographic tie-break at equal lengths."
+  ],
+  "pitfall": "Accepting a word whose intermediate prefix is missing, or mishandling the lexicographic tie-break."
+ },
+ {
+  "name": "Count Prefixes of a Given String",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-prefixes-of-a-given-string",
+  "difficulty": "Easy",
+  "ask": "Given an array of strings words and a string s, return how many strings in words are a prefix of s, counting duplicates independently. words length up to 1000 and each string up to length 10.",
+  "concepts": [
+   "prefix test",
+   "counting",
+   "duplicates"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "For each word, check whether s starts with it; increment for every occurrence.",
+   "Because lengths are tiny, a direct startsWith check per word is sufficient."
+  ],
+  "pitfall": "Deduplicating identical words instead of counting each occurrence."
+ },
+ {
+  "name": "Short Encoding of Words",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/short-encoding-of-words",
+  "difficulty": "Medium",
+  "ask": "Given an array of words, find the minimum length of a reference string s such that each word appears as a substring ending at a '#' separator. Words are up to 7 lowercase letters and there are up to 2000 of them.",
+  "concepts": [
+   "suffix trie",
+   "reverse strings",
+   "redundant words"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "A word needs its own slot unless it is a suffix of another word, in which case it can share.",
+   "Insert reversed words into a trie; a word is redundant if its reversed form is a prefix of another reversed word's path."
+  ],
+  "pitfall": "Adding 1 for separators incorrectly, or failing to remove words that are suffixes of others."
+ },
+ {
+  "name": "Maximum XOR With an Element From Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-xor-with-an-element-from-array",
+  "difficulty": "Hard",
+  "ask": "Given an array nums and queries [x_i, m_i], for each query return the maximum value of x_i XOR nums[j] over indices j with nums[j] <= m_i, or -1 if all nums exceed m_i. There can be 10^5 numbers and queries, values up to 10^9.",
+  "concepts": [
+   "binary trie",
+   "greedy high bits",
+   "offline sorting",
+   "threshold"
+  ],
+  "atlas": [
+   "G9",
+   "J1"
+  ],
+  "hints": [
+   "Higher bits dominate, so a bitwise trie lets you greedily choose the opposite bit when available.",
+   "Handle the m_i threshold by sorting nums and queries together, inserting eligible numbers into the trie as the threshold grows."
+  ],
+  "pitfall": "Processing bits low-to-high, which breaks the greedy dominance property, or ignoring the threshold."
+ },
+ {
+  "name": "Count Pairs With XOR in a Range",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-pairs-with-xor-in-a-range",
+  "difficulty": "Hard",
+  "ask": "Given an array nums and bounds low, high, return the number of index pairs (i, j) with i < j whose XOR lies in [low, high]. nums has up to 2*10^4 elements with values up to 2*10^4.",
+  "concepts": [
+   "XOR trie",
+   "prefix counting",
+   "range [low, high]"
+  ],
+  "atlas": [
+   "G9",
+   "J1"
+  ],
+  "hints": [
+   "Count pairs with XOR <= X efficiently with a bitwise trie, then answer [low, high] as count(<=high) - count(<=low-1).",
+   "At each bit, decide how many existing numbers lead to a 0 or 1 result bit and accumulate accordingly."
+  ],
+  "pitfall": "Counting ordered pairs instead of i < j, or mishandling the inclusive lower bound."
+ },
+ {
+  "name": "Number of Strings That Appear as Substrings in Word",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-strings-that-appear-as-substrings-in-word",
+  "difficulty": "Easy",
+  "ask": "Given an array of patterns and a word, return how many patterns occur as a contiguous substring of word. There are up to 100 patterns and word length up to 100, all lowercase letters.",
+  "concepts": [
+   "substring search",
+   "contains check"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "For each pattern, test whether it appears anywhere in word using a direct contains check.",
+   "Because sizes are small, no advanced string matching is needed."
+  ],
+  "pitfall": "Confusing subsequence with contiguous substring."
+ },
+ {
+  "name": "Phone Number Prefix",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/phone-number-prefix",
+  "difficulty": "Easy",
+  "ask": "Given an array of digit strings, determine whether any phone number is a prefix of another; return true if no number is a prefix of another, false otherwise. There are up to 50 strings of length up to 50.",
+  "concepts": [
+   "prefix relationship",
+   "trie",
+   "sorting"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "Sort the numbers; a prefix relationship can only occur between adjacent entries after sorting.",
+   "Alternatively, insert into a trie and detect a terminal node encountered before the end of an insertion."
+  ],
+  "pitfall": "Returning the opposite boolean, or missing a prefix that equals an entire other number."
+ },
+ {
+  "name": "Number of Prefix Connected Groups",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-prefix-connected-groups",
+  "difficulty": "Medium",
+  "ask": "Given words and an integer k, two words are in the same group if both have length at least k and share the exact prefix of length k. Return the number of groups containing at least two words. There are up to 5000 words of length up to 100.",
+  "concepts": [
+   "prefix grouping",
+   "hash map",
+   "threshold k"
+  ],
+  "atlas": [
+   "I1"
+  ],
+  "hints": [
+   "Extract the first k characters of each sufficiently long word and count occurrences by that key.",
+   "Only keys with count >= 2 contribute to the answer."
+  ],
+  "pitfall": "Including words shorter than k, or counting groups with a single word."
+ },
+ {
+  "name": "Number of Distinct Substrings in a String",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-distinct-substrings-in-a-string",
+  "difficulty": "Medium",
+  "ask": "Given a string s of length up to 500 of lowercase letters, return the number of distinct contiguous substrings. Brute-force enumeration of all O(n^2) substrings may be acceptable but deduplication must be efficient.",
+  "concepts": [
+   "suffix trie",
+   "substring enumeration",
+   "distinct count"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "Each distinct substring corresponds to a path in a suffix trie; counting non-root nodes gives the answer.",
+   "Alternatively, insert all suffixes into a trie and count nodes, or use a hash set of substrings given the small bound."
+  ],
+  "pitfall": "Counting duplicate substrings multiple times, or off-by-one in the node count."
+ },
+ {
+  "name": "Minimum Number of Valid Strings to Form Target I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-valid-strings-to-form-target-i",
+  "difficulty": "Medium",
+  "ask": "Given words and a target string, a string is valid if it is a prefix of at least one word. Return the minimum number of valid strings whose concatenation forms target, or -1 if impossible. Target length up to 5000 and total word length up to 10^5.",
+  "concepts": [
+   "prefix trie",
+   "DP over target",
+   "min segmentation"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "Build a trie of words; from each target position, follow trie edges to find all valid next pieces.",
+   "DP[i] = minimum pieces to form target[i:]; transition over all trie-reachable prefixes from i."
+  ],
+  "pitfall": "Trying every word as a piece instead of using the trie, leading to O(n * words) blowup, or mishandling unreachable positions."
+ },
+ {
+  "name": "Longest Word in Dictionary",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-word-in-dictionary",
+  "difficulty": "Medium",
+  "ask": "Given an array of words, return the longest word that can be built one character at a time by other words in the array; tie-break by lexicographically smallest, return empty string if none. There are up to 1000 words of length up to 30.",
+  "concepts": [
+   "trie",
+   "incremental build",
+   "terminal chain",
+   "tie-break"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "A word qualifies if every one of its prefixes is also a word in the array.",
+   "Sort or trie-walk so that shorter words are available first; track the best qualifying word by length then lexicographic order."
+  ],
+  "pitfall": "Ignoring the tie-break, or qualifying a word whose first character alone is not present."
+ },
+ {
+  "name": "Longest Common Prefix of K Strings After Removal",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-common-prefix-of-k-strings-after-removal",
+  "difficulty": "Hard",
+  "ask": "Given words and k, for each index i compute the maximum common prefix length shared by any k strings among the remaining words after removing words[i]; return these values. There can be 10^5 words with total length 10^5.",
+  "concepts": [
+   "trie counts",
+   "top-2 per node",
+   "removal impact"
+  ],
+  "atlas": [
+   "G8",
+   "I1"
+  ],
+  "hints": [
+   "At each trie node, know how many words pass through it; the answer for a full set is the deepest node with count >= k.",
+   "For removal, only nodes on the removed word's path can drop below k; track the two largest counts per node to know if removal breaks the threshold."
+  ],
+  "pitfall": "Recomputing from scratch per removal, or using only a single count per node so removals cannot be assessed."
+ },
+ {
+  "name": "Count Prefix and Suffix Pairs II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-prefix-and-suffix-pairs-ii",
+  "difficulty": "Hard",
+  "ask": "Given an array of words, count index pairs (i, j) with i < j such that words[i] is both a prefix and a suffix of words[j]. There can be 10^5 words with total length 5*10^5, all lowercase letters.",
+  "concepts": [
+   "trie of combined key",
+   "prefix+suffix",
+   "counting pairs"
+  ],
+  "atlas": [
+   "G8"
+  ],
+  "hints": [
+   "A word is both prefix and suffix of another; combining the two conditions into a single composite key can make counting efficient.",
+   "Process words in order and query how many earlier words are both a prefix and suffix of the current word using a trie over paired characters."
+  ],
+  "pitfall": "Counting pairs with i >= j, or matching prefix and suffix independently and multiplying."
+ }
+]

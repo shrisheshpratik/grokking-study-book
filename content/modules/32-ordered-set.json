@@ -1,0 +1,61 @@
+{
+  "num": 32,
+  "id": "ordered-set",
+  "title": "Ordered Set",
+  "tagline": "When inserts and deletes interleave with order queries (floor, ceiling, rank, kth), keep the data sorted UNDER updates.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["B9", "B10", "B12"],
+  "sections": [
+    {
+      "h": "The gap hash maps and re-sorting leave",
+      "md": "Hash map: O(1) membership, NO order. Sorted array + bisect: O(log n) queries but O(n) inserts (shifting). Re-sort per query: O(n log n). An ordered set (balanced BST / skip list / B-tree) gives O(log n) for insert, delete, predecessor, successor, rank, kth — the missing quadrant.\n\nPython has no built-in: `sortedcontainers.SortedList` (allowed in many interviews/judges), or bisect+insort when n ≤ ~10^4, or a Fenwick/segment tree over compressed coordinates (B10/B12) when you must hand-roll.\n\n**My Calendar I/II/III**: booking = ordered intervals; overlap check = predecessor/successor queries; triple-booking count = sweep or segment tree over endpoints."
+    },
+    {
+      "h": "Operations and their meanings",
+      "viz": {
+        "type": "tree",
+        "title": "Ordered BST: floor/ceiling of 5 by walk",
+        "height": 230,
+        "speed": 1500,
+        "frames": [
+          { "nodes": [{ "id": 8, "x": 380, "y": 40, "v": 8, "s": "hl" }, { "id": 4, "x": 220, "y": 110, "v": 4 }, { "id": 12, "x": 540, "y": 110, "v": 12 }, { "id": 2, "x": 140, "y": 180, "v": 2 }, { "id": 6, "x": 300, "y": 180, "v": 6 }, { "id": 10, "x": 460, "y": 180, "v": 10 }, { "id": 14, "x": 620, "y": 180, "v": 14 }], "edges": [[8, 4], [8, 12], [4, 2], [4, 6], [12, 10], [12, 14]], "note": "Query 5: 5 < 8 → go left; 8 is a ceiling candidate." },
+          { "nodes": [{ "id": 8, "x": 380, "y": 40, "v": 8, "s": "ok" }, { "id": 4, "x": 220, "y": 110, "v": 4, "s": "hl" }, { "id": 12, "x": 540, "y": 110, "v": 12 }, { "id": 2, "x": 140, "y": 180, "v": 2 }, { "id": 6, "x": 300, "y": 180, "v": 6 }, { "id": 10, "x": 460, "y": 180, "v": 10 }, { "id": 14, "x": 620, "y": 180, "v": 14 }], "edges": [[8, 4, "hl"], [8, 12], [4, 2], [4, 6], [12, 10], [12, 14]], "note": "5 > 4 → go right; 4 becomes floor candidate." },
+          { "nodes": [{ "id": 8, "x": 380, "y": 40, "v": 8, "s": "ok" }, { "id": 4, "x": 220, "y": 110, "v": 4, "s": "ok" }, { "id": 12, "x": 540, "y": 110, "v": 12 }, { "id": 2, "x": 140, "y": 180, "v": 2 }, { "id": 6, "x": 300, "y": 180, "v": 6, "s": "hl" }, { "id": 10, "x": 460, "y": 180, "v": 10 }, { "id": 14, "x": 620, "y": 180, "v": 14 }], "edges": [[8, 4], [8, 12], [4, 2], [4, 6, "hl"], [12, 10], [12, 14]], "note": "5 < 6 → go left; 6 tightens ceiling." },
+          { "nodes": [{ "id": 8, "x": 380, "y": 40, "v": 8 }, { "id": 4, "x": 220, "y": 110, "v": 4, "s": "ok", "lbl": "floor", "lc": "gr" }, { "id": 12, "x": 540, "y": 110, "v": 12 }, { "id": 2, "x": 140, "y": 180, "v": 2 }, { "id": 6, "x": 300, "y": 180, "v": 6, "s": "ok", "lbl": "ceiling", "lc": "gr" }, { "id": 10, "x": 460, "y": 180, "v": 10 }, { "id": 14, "x": 620, "y": 180, "v": 14 }], "edges": [[8, 4], [8, 12], [4, 2], [4, 6], [12, 10], [12, 14]], "note": "Left child null → stop. <b>floor=4, ceiling=6</b> in O(h); inserts/deletes keep order live." }
+        ]
+      },
+      "md": "| Operation | Meaning | Typical use |\n|---|---|---|\n| insert / remove | maintain order | dynamic set |\n| floor(x) / ceiling(x) | greatest ≤ x / least ≥ x | closest value, booking conflicts |\n| rank(x) | count < x | order statistics |\n| kth(k) | element of rank k | streaming kth |\n| range count(l, r) | rank(r+1) − rank(l) | sliding counts |\n\nWith duplicates use an ordered MULTISET (counts per key) or SortedList (keeps duplicates). Sliding Window Median can be done with two multisets or one SortedList + index arithmetic — often simpler than two heaps + lazy deletion."
+    },
+    {
+      "h": "Hand-rolled alternatives",
+      "md": "- **Fenwick over compressed values**: insert = add(rank, 1); kth = binary lifting on the tree; rank = prefix sum. O(log n) all ops, O(n) space (B12).\n- **Segment tree over coordinates**: range counts + kth via descent (B11).\n- **Treap / skip list**: implement only if explicitly asked; know the names and expected costs.\n- **Two heaps + lazy deletion** for median specifically (C3).\n\n:::idea Trigger\n'Dynamic' + 'closest / floor / ceiling / kth / count in range' ⇒ ordered structure. Static data ⇒ sort once + bisect. Median-only stream ⇒ two heaps.\n:::"
+    },
+    {
+      "h": "Complexity honesty in Python",
+      "md": "State the structure you assume: 'with a balanced BST / SortedList, O(log n) per operation; with bisect+insort the insert is O(n), acceptable only for n ≤ 10^4'. Interviewers accept library ordered containers when you name their costs; they penalize pretending insort is O(log n).\n\nCoordinate compression reminder: values up to 10^9 with ≤ 10^5 distinct → rank-map first, then array-based ordered structures work."
+    }
+  ],
+  "template": {
+    "title": "SortedList usage + Fenwick kth",
+    "src": "# pip install sortedcontainers  (allowed on many judges)\nfrom sortedcontainers import SortedList\nsl = SortedList()\nsl.add(5); sl.add(2); sl.add(9)\ni = sl.bisect_left(5)          # rank of 5\nfloor = sl[i - 1] if i else None\nceil = sl[i] if i < len(sl) else None\nkth = sl[2]                    # 0-based kth\nsl.remove(2)\n\n# hand-rolled: Fenwick + binary lifting for kth\nclass BIT:\n    def __init__(self, n): self.n = n; self.t = [0] * (n + 1)\n    def add(self, i, v):\n        while i <= self.n: self.t[i] += v; i += i & -i\n    def kth(self, k):\n        pos = 0\n        for pw in range(self.n.bit_length(), -1, -1):\n            nxt = pos + (1 << pw)\n            if nxt <= self.n and self.t[nxt] < k:\n                pos = nxt; k -= self.t[nxt]\n        return pos + 1"
+  },
+  "complexity": [
+    ["Balanced BST / SortedList ops", "O(log n)", "O(n)"],
+    ["bisect + insort (small n)", "O(log n) query / O(n) insert", "O(n)"],
+    ["Fenwick rank/kth", "O(log n)", "O(n)"]
+  ],
+  "pitfalls": [
+    "Claiming insort is O(log n).",
+    "Floor/ceiling off-by-one at bisect boundaries (empty sides).",
+    "Ordered SET vs MULTISET when duplicates exist.",
+    "Forgetting compression before array-based structures.",
+    "Re-sorting per query in a dynamic loop.",
+    "kth 0-based vs 1-based confusion."
+  ],
+  "selfTest": [
+    { "q": "Why can't a hash map answer 'closest value to x'?", "a": "No order information; closest requires predecessor/successor, i.e., a sorted structure." },
+    { "q": "My Calendar III (max concurrent bookings): two viable structures?", "a": "Sweep line over events, or segment tree with range-add/max over compressed endpoints; SortedList of endpoints + scan also works at small n." },
+    { "q": "Fenwick kth: what does binary lifting descend on?", "a": "Prefix-count blocks: accumulate counts while < k, jumping by powers of two — O(log n) without an explicit tree." }
+  ],
+  "problems": []
+}

@@ -1,0 +1,64 @@
+{
+  "num": 4,
+  "id": "intervals",
+  "title": "Intervals",
+  "tagline": "Ranges on a line: the sort key you choose IS the algorithm. Merge by start, schedule by end, count concurrency by sweep.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["A19", "A20", "F1", "F4"],
+  "sections": [
+    {
+      "h": "The three questions intervals ask",
+      "md": "Almost every interval problem is one of three shapes:\n\n1. **Union/overlap structure** — merge overlapping ranges, insert a range, intersect two lists. Tool: sort by START, sweep clusters.\n2. **Selection/scheduling** — keep as many non-overlapping as possible, burst balloons with fewest arrows. Tool: sort by END, greedy keep-earliest-finishing (F1).\n3. **Concurrency** — how many overlap at once (meeting rooms, platforms, car pooling). Tool: sweep line events (+1 start, −1 end) or a min-heap of end times (A20).\n\nIdentifying the shape first tells you the sort key before you think about code."
+    },
+    {
+      "h": "Merge sweep: the cluster invariant",
+      "md": "Sort by start. Keep an open cluster `[s, e]`. Next interval `[s2, e2]`: if `s2 <= e` it overlaps → `e = max(e, e2)`; else emit the cluster and open a new one. Touching endpoints (`s2 == e`) count as overlapping in Merge Intervals but NOT in some meeting-room variants — read the convention.\n\nInsert Interval is the same sweep with the new interval injected: emit everything ending before it, merge everything intersecting it, emit the rest. Interval List Intersections uses two pointers, advancing whichever interval ENDs first (the intersection ends at min(e1, e2)).",
+      "viz": {
+        "type": "array",
+        "title": "Merge sweep over sorted starts",
+        "height": 170,
+        "speed": 1500,
+        "frames": [
+          { "cells": ["[1,3]", "[2,6]", "[8,10]", "[15,18]"], "hl": [0], "note": "Open cluster [1,3]." },
+          { "cells": ["[1,6]", "[2,6]", "[8,10]", "[15,18]"], "hl": [0, 1], "note": "[2,6] starts ≤ 3 → merge: cluster end = max(3,6) = 6." },
+          { "cells": ["[1,6]", "[2,6]", "[8,10]", "[15,18]"], "hl": [0], "hl2": [2], "note": "[8,10] starts 8 &gt; 6 → emit [1,6]; open [8,10]." },
+          { "cells": ["[1,6]", "[8,10]", "[15,18]"], "ok": [0, 1, 2], "note": "[15,18] disjoint → emit. Result: [1,6], [8,10], [15,18]." }
+        ]
+      }
+    },
+    {
+      "h": "Scheduling greedy: why END, not start",
+      "md": "To maximize count of disjoint intervals, sort by END and keep the first, then every interval whose start ≥ last kept end. Exchange argument: replacing an optimal solution's first interval with the earliest-finishing one leaves at least as much room — never worse. Sorting by start fails (a long early interval blocks many short ones).\n\nMinimum arrows = same sweep: shoot at the current cluster's end; every balloon covering that point pops; skip them; repeat. Non-overlapping Intervals = n − (max disjoint count)."
+    },
+    {
+      "h": "Concurrency: events vs heap",
+      "md": "**Events**: split each interval into (start, +1), (end, −1); sort by time (ends before starts when touching is not overlapping); running sum's max = answer. O(n log n), O(n).\n\n**Heap**: sort by start; min-heap of end times; for each interval pop all ends ≤ start (rooms freed), push its end; heap size max = rooms. Same complexity, and the heap version generalizes to 'which room' questions.\n\nEmployee Free Time = merge ALL employees' intervals (k-way merge, C2) then read the gaps between clusters. Car Pooling = difference array over stops (A12) — capacity check is a prefix max."
+    },
+    {
+      "h": "Traps and conventions",
+      "md": ":::trap Endpoint conventions\n[1,2] and [2,3]: overlapping for merge, non-overlapping for room booking. The problem statement decides; encode it in the comparison (`<=` vs `<`) and in event tie-order.\n:::\n- Unsorted input is the norm — sorting is part of the solution, not a precondition.\n- Insert Interval can be done in O(n) without sorting if input is already sorted and disjoint (three-phase sweep).\n- Interval intersection output must be clipped: [max(s1,s2), min(e1,e2)] only when max ≤ min.\n- 'Minimum removals to make rest non-overlap' = n − greedy count, NOT a merge count."
+    }
+  ],
+  "template": {
+    "title": "Merge / schedule / rooms",
+    "src": "def merge(ivs):\n    ivs.sort(key=lambda t: t[0])\n    out = []\n    for s, e in ivs:\n        if out and s <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out\n\ndef max_disjoint(ivs):\n    ivs.sort(key=lambda t: t[1])          # END key\n    kept, last_end = 0, -float('inf')\n    for s, e in ivs:\n        if s >= last_end:\n            kept += 1; last_end = e\n    return kept\n\ndef min_rooms(ivs):\n    import heapq\n    ivs.sort(key=lambda t: t[0])\n    h = []\n    for s, e in ivs:\n        while h and h[0] <= s:\n            heapq.heappop(h)\n        heapq.heappush(h, e)\n    return len(h)"
+  },
+  "complexity": [
+    ["Merge / insert / intersect", "O(n log n)", "O(n)"],
+    ["Greedy scheduling / arrows", "O(n log n)", "O(1)"],
+    ["Rooms / sweep / heap", "O(n log n)", "O(n)"]
+  ],
+  "pitfalls": [
+    "Sorting by start for a scheduling (max-count) problem.",
+    "Wrong endpoint convention (touching intervals).",
+    "Merge: forgetting max() when extending the cluster end (nested intervals).",
+    "Rooms heap: popping only one expired end instead of all.",
+    "Intersections: emitting empty ranges when max(start) > min(end)."
+  ],
+  "selfTest": [
+    { "q": "Why does sort-by-end greedy maximize disjoint interval count?", "a": "Exchange argument: the earliest-finishing interval leaves the maximum remaining room; swapping it into any optimal solution's first slot never reduces the count, inductively." },
+    { "q": "Meeting Rooms II with touching intervals [1,2],[2,3] — one room or two?", "a": "One: an end at 2 frees the room before a start at 2. Encode as pop-while heap[0] <= start (or ends-before-starts event order)." },
+    { "q": "Employee Free Time across k sorted schedules — first move?", "a": "K-way merge all intervals into one sorted union (C2), then the gaps between merged clusters are the free time." }
+  ],
+  "problems": []
+}

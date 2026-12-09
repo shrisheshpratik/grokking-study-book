@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Brace Expansion",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/brace-expansion",
+    "difficulty": "Medium",
+    "ask": "Given a valid string of lowercase letters, commas, and braces with no nesting, where each brace group lists distinct character choices, return every word formed by picking one choice per position, sorted lexicographically. String length is at most 50.",
+    "concepts": ["Backtracking", "Cartesian product", "Lexicographic order", "Parsing groups"],
+    "atlas": ["D2"],
+    "hints": [
+      "The input is an ordered sequence of positions, each offering one or more character choices; a complete word commits to exactly one choice at every position. What shape of search tree does that describe?",
+      "First split the string into ordered groups (a lone character is a group of one). Then DFS one level per group, appending the chosen character and undoing on backtrack; keep groups' choices sorted so completed words emerge in lexicographic order."
+    ],
+    "pitfall": "Forgetting to sort the choices inside each brace group (or the final results), yielding words in input order instead of lexicographic order."
+  }
+]

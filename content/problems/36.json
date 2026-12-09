@@ -1,0 +1,245 @@
+[
+ {
+  "name": "Kill Process",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/kill-process",
+  "difficulty": "Medium",
+  "ask": "Given pid and ppid arrays describing a process tree (one root with ppid 0), terminate the process with the given id and return the ids of it and all descendants. n up to 5e4.",
+  "concepts": [
+   "process tree",
+   "descendant closure",
+   "children adjacency",
+   "BFS/DFS traversal"
+  ],
+  "atlas": [
+   "H3"
+  ],
+  "hints": [
+   "Does killing a process affect only its direct children, or the entire descendant subtree?",
+   "Build a children map from ppid, then traverse from the target collecting every reachable descendant."
+  ],
+  "pitfall": "Building only parent pointers with no children map, or using recursion that overflows on deep chains."
+ },
+ {
+  "name": "Is Graph Bipartite?",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/is-graph-bipartite",
+  "difficulty": "Medium",
+  "ask": "Given an undirected graph as an adjacency list, decide whether its vertices can be partitioned into two sets so every edge crosses between them. n up to 100.",
+  "concepts": [
+   "2-coloring",
+   "odd cycle",
+   "BFS layers",
+   "disconnected components"
+  ],
+  "atlas": [
+   "H2"
+  ],
+  "hints": [
+   "A conflict occurs when an edge connects two vertices of the same color; what cycle length does that imply?",
+   "Color vertices during traversal and reject if a neighbor already has the same color; restart for each unvisited component."
+  ],
+  "pitfall": "Assuming the graph is connected and coloring only from vertex 0, missing other components."
+ },
+ {
+  "name": "Possible Bipartition",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/possible-bipartition",
+  "difficulty": "Medium",
+  "ask": "n people with dislike pairs; can they be split into two groups so no disliked pair shares a group? n up to 2000, up to 1e4 dislike pairs.",
+  "concepts": [
+   "2-coloring",
+   "dislike graph",
+   "BFS/DFS",
+   "connected components"
+  ],
+  "atlas": [
+   "H2"
+  ],
+  "hints": [
+   "This is the same 2-coloring question on a graph whose edges are the dislike pairs.",
+   "Build adjacency from dislikes, color people during traversal, and return false if a dislike edge connects same-colored people."
+  ],
+  "pitfall": "Treating dislike pairs as directed, or forgetting to start a fresh traversal for each unvisited person."
+ },
+ {
+  "name": "Jump Game IV",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/jump-game-iv",
+  "difficulty": "Hard",
+  "ask": "In an integer array arr, from index i you may jump to i+1, i-1, or any j with arr[j]==arr[i]. Return the minimum jumps to reach the last index. Length up to 5e4.",
+  "concepts": [
+   "implicit graph",
+   "value buckets",
+   "BFS shortest path",
+   "visited indices"
+  ],
+  "atlas": [
+   "H3",
+   "H5"
+  ],
+  "hints": [
+   "Edges are implicit: adjacent indices plus all indices sharing the same value. How do you avoid scanning every equal value each step?",
+   "Group indices by value; when a value is first used, enqueue all its indices and clear that bucket so it is never reprocessed."
+  ],
+  "pitfall": "Not clearing value buckets after first use (O(n^2)), or marking visited only at dequeue."
+ },
+ {
+  "name": "Jump Game III",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/jump-game-iii",
+  "difficulty": "Medium",
+  "ask": "Given non-negative arr and a start index, determine if you can reach any index with value 0 by jumping i+arr[i] or i-arr[i] within bounds. Length up to 5e4.",
+  "concepts": [
+   "reachability",
+   "BFS/DFS",
+   "bounded jumps",
+   "visited set"
+  ],
+  "atlas": [
+   "H3"
+  ],
+  "hints": [
+   "Each index has at most two outgoing moves; you need reachability, not a shortest distance.",
+   "Traverse from start marking visited; return true as soon as you land on an index whose value is 0."
+  ],
+  "pitfall": "Infinite loops from not marking visited, or checking for zero before validating bounds."
+ },
+ {
+  "name": "Maximum Candies You Can Get from Boxes",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-candies-you-can-get-from-boxes",
+  "difficulty": "Hard",
+  "ask": "n boxes with open/closed status, candies, keys, contained boxes, and initial boxes. Open a box if you own it and it is open or you hold its key; collect its candies and contents. Maximize total candies.",
+  "concepts": [
+   "state BFS",
+   "key unlocking",
+   "box ownership",
+   "openable queue"
+  ],
+  "atlas": [
+   "H3"
+  ],
+  "hints": [
+   "A closed box becomes openable only when its key arrives; how do you know when to revisit locked boxes?",
+   "Keep owned-but-locked boxes aside and, whenever a new key is obtained, move any now-openable box into the BFS queue."
+  ],
+  "pitfall": "Re-scanning all locked boxes every step, or opening a box before you own it."
+ },
+ {
+  "name": "Map of Highest Peak",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/map-of-highest-peak",
+  "difficulty": "Medium",
+  "ask": "Given an m x n grid of water (1) and land (0) cells, assign non-negative heights with water=0 and adjacent cells differing by at most 1, maximizing the maximum height. m,n up to 1000.",
+  "concepts": [
+   "multi-source BFS",
+   "grid graph",
+   "distance to nearest water",
+   "layered BFS"
+  ],
+  "atlas": [
+   "H3",
+   "H6"
+  ],
+  "hints": [
+   "Under these constraints height equals distance to the nearest water cell; which cells are sources?",
+   "Seed all water cells at distance 0 and run one multi-source BFS outward; each cell's distance becomes its height."
+  ],
+  "pitfall": "Running BFS from each land cell, or assigning heights by scanning instead of propagating from all waters at once."
+ },
+ {
+  "name": "Nearest Exit from Entrance in Maze",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/nearest-exit-from-entrance-in-maze",
+  "difficulty": "Medium",
+  "ask": "Given an m x n maze of '.' and '+' and an entrance, find the minimum steps to any border empty cell that is not the entrance, or -1. m,n up to 100.",
+  "concepts": [
+   "grid BFS",
+   "shortest path",
+   "border exit",
+   "4-neighbor moves"
+  ],
+  "atlas": [
+   "H3",
+   "H6"
+  ],
+  "hints": [
+   "An exit is any border empty cell except the entrance; how do you detect it during BFS?",
+   "BFS from the entrance and, when you pop a border cell that is not the entrance, return its distance."
+  ],
+  "pitfall": "Counting the entrance itself as an exit, or marking visited at dequeue and re-enqueueing cells."
+ },
+ {
+  "name": "The Time When the Network Becomes Idle",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/the-time-when-the-network-becomes-idle",
+  "difficulty": "Medium",
+  "ask": "n servers connected by unit-weight links; server 0 is master. Every data server sends one message at t=0 and retries based on patience; master replies along the reverse shortest path. Find when the network becomes idle.",
+  "concepts": [
+   "BFS distances",
+   "reply round-trip",
+   "retry schedule",
+   "max over servers"
+  ],
+  "atlas": [
+   "H3"
+  ],
+  "hints": [
+   "Each server's messages repeat every 2*dist seconds governed by its patience; when does its last message finish?",
+   "Compute BFS distance from 0 for each server; last send = floor((2*dist-1)/patience)*patience; idle time = last_send + 2*dist + 1."
+  ],
+  "pitfall": "Using the one-way distance instead of the round trip, or an off-by-one on the final reply second."
+ },
+ {
+  "name": "Shortest Distance After Road Addition Queries I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-distance-after-road-addition-queries-i",
+  "difficulty": "Medium",
+  "ask": "n cities form a chain 0->1->...->n-1; process queries that add a directed edge u->v, and after each return the shortest path length from 0 to n-1. n, queries up to 500.",
+  "concepts": [
+   "unweighted shortest path",
+   "incremental edges",
+   "BFS per query",
+   "directed graph"
+  ],
+  "atlas": [
+   "H3"
+  ],
+  "hints": [
+   "Each new edge can only shorten or keep the path; how do you recompute cheaply given small n?",
+   "After each addition run BFS from 0 over unit-weight edges and record dist[n-1]."
+  ],
+  "pitfall": "Assuming the original chain stays shortest after additions, or using Dijkstra unnecessarily on unit weights."
+ },
+ {
+  "name": "Maximize Target Nodes After Connecting Trees I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-target-nodes-after-connecting-trees-i",
+  "difficulty": "Medium",
+  "ask": "Two trees with n and m nodes; for each node i in tree1 add one edge to any node in tree2, maximizing the number of nodes within distance k from i. Return an array of size n.",
+  "concepts": [
+   "tree BFS",
+   "distance counts",
+   "cross-tree edge",
+   "tree2 precomputation"
+  ],
+  "atlas": [
+   "H3"
+  ],
+  "hints": [
+   "For a chosen cross edge, distance to a tree2 node is dist1(i,a)+1+dist2(b,node); how many tree2 nodes fall within k?",
+   "Precompute for tree2 the count of nodes within each distance from every node, then combine with tree1 distances."
+  ],
+  "pitfall": "Recomputing BFS over tree2 for each i (O(n*m)), or ignoring that the tree2 endpoint of the cross edge is freely chosen."
+ },
+ {
+  "name": "Get Watched Videos by Your Friends",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/get-watched-videos-by-your-friends",
+  "difficulty": "Medium",
+  "ask": "n people with watched videos and mutual friendships; given your id and a level, return videos watched by all people whose shortest distance to you is exactly level, sorted by frequency then lexicographically.",
+  "concepts": [
+   "BFS level",
+   "exact distance",
+   "video frequency",
+   "sorting"
+  ],
+  "atlas": [
+   "H3"
+  ],
+  "hints": [
+   "You need people whose shortest distance is exactly level, not at most level.",
+   "BFS from your id, collect nodes at depth level, aggregate their video counts, then sort by count then name."
+  ],
+  "pitfall": "Collecting all nodes within level instead of exactly level, or sorting only by frequency."
+ }
+]

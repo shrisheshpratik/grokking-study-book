@@ -1,0 +1,1142 @@
+[
+  {
+    "name": "Count Numbers with Unique Digits",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-numbers-with-unique-digits",
+    "difficulty": "Medium",
+    "ask": "Given n (0 to 8), count integers x with 0 <= x < 10^n whose decimal digits are all distinct.",
+    "concepts": [
+      "digit DP",
+      "(pos,tight,started,mask)",
+      "used-digit bitmask"
+    ],
+    "atlas": [
+      "E11"
+    ],
+    "hints": [
+      "The property is about distinct digits across the whole number; which dimensions must the state carry to know what is still allowed?",
+      "Build the number digit by digit with a mask of used digits and a tight flag; count valid completions and take Count(R) style reasoning for the bound."
+    ],
+    "pitfall": "Forgetting the started flag (so leading zeros are treated as a used digit) or mishandling n=0."
+  },
+  {
+    "name": "Divisor Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/divisor-game",
+    "difficulty": "Easy",
+    "ask": "Given n (1 to 1000), Alice and Bob alternately subtract a proper divisor x of the current n; the player unable to move loses. Return whether Alice wins with optimal play.",
+    "concepts": [
+      "game DP",
+      "dp[n] win/lose",
+      "proper divisor transitions"
+    ],
+    "atlas": [
+      "D8"
+    ],
+    "hints": [
+      "This is a turn-based game with optimal play; what does dp[n] need to know about smaller states?",
+      "Define dp[n] = whether the current player can force a win from n; transition over all proper divisors x of n to n-x."
+    ],
+    "pitfall": "Assuming a simple parity rule without checking small cases, or recomputing divisors each transition inefficiently."
+  },
+  {
+    "name": "Ones and Zeroes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/ones-and-zeroes",
+    "difficulty": "Medium",
+    "ask": "Given binary strings strs and limits m zeros and n ones, return the maximum subset size (order ignored) using at most m zeros and n ones total.",
+    "concepts": [
+      "0/1 knapsack",
+      "dp[m][n] best count",
+      "each string used once"
+    ],
+    "atlas": [
+      "E1"
+    ],
+    "hints": [
+      "Each string costs a (zero-count, one-count) pair and gives value 1; is reuse allowed?",
+      "dp[z][o] = max count using a subset with z zeros and o ones; update z,o downward so each string is used at most once."
+    ],
+    "pitfall": "Sweeping capacity upward (reuse bug) or indexing the 2-D capacity in the wrong order."
+  },
+  {
+    "name": "Predict the Winner",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/predict-the-winner",
+    "difficulty": "Medium",
+    "ask": "Two players alternately take either end of an array (length up to 20); both optimal. Return whether player 1's score is at least player 2's.",
+    "concepts": [
+      "interval DP",
+      "dp[l][r] score difference",
+      "two-ended choice"
+    ],
+    "atlas": [
+      "E6"
+    ],
+    "hints": [
+      "Both players play optimally on a contiguous subarray; what is the value of a subarray for the player to move?",
+      "dp[l][r] = max(nums[l]-dp[l+1][r], nums[r]-dp[l][r-1]); iterate by increasing length so inner intervals are final."
+    ],
+    "pitfall": "Iterating by endpoints instead of length, or comparing absolute scores instead of the difference."
+  },
+  {
+    "name": "Pascal's Triangle II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/pascals-triangle-ii",
+    "difficulty": "Easy",
+    "ask": "Given rowIndex (0 to 33), return that row of Pascal's triangle where each entry is the sum of the two above it.",
+    "concepts": [
+      "row construction",
+      "rolling array",
+      "combinatorial row"
+    ],
+    "atlas": [
+      "E7"
+    ],
+    "hints": [
+      "Each row depends only on the previous row; can you update in place without clobbering values you still need?",
+      "Build the row with a single array, updating from right to left so each new value reads the previous row's entries."
+    ],
+    "pitfall": "Updating left to right and overwriting entries before they are read, producing wrong rows."
+  },
+  {
+    "name": "Minimum ASCII Delete Sum for Two Strings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-ascii-delete-sum-for-two-strings",
+    "difficulty": "Medium",
+    "ask": "Given two strings s1, s2 (lengths up to 1000), delete characters (cost = ASCII value) so both become equal, minimizing total delete cost.",
+    "concepts": [
+      "two-sequence alignment",
+      "dp[i][j] min cost",
+      "match vs delete"
+    ],
+    "atlas": [
+      "E3"
+    ],
+    "hints": [
+      "This is an alignment of two prefixes; on a match you carry cost, on a mismatch you delete from one side.",
+      "dp[i][j] = min cost for s1[:i], s2[:j]; match keeps diagonal, mismatch deletes cheaper side plus its ASCII cost."
+    ],
+    "pitfall": "Using character counts instead of positions, or forgetting that equal characters may be skipped without cost."
+  },
+  {
+    "name": "Delete Operation for Two Strings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/delete-operation-for-two-strings",
+    "difficulty": "Medium",
+    "ask": "Given two strings word1 and word2 (lengths up to 500), find the minimum total number of deletions from either string to make the two strings equal.",
+    "concepts": [
+      "LCS reduction",
+      "dp[i][j] deletions",
+      "edit distance variant"
+    ],
+    "atlas": [
+      "E3"
+    ],
+    "hints": [
+      "Minimum deletions to equalize two strings relates to their longest common subsequence; how?",
+      "Either compute LCS and answer len1+len2-2*LCS, or align prefixes with delete costs; iterate i,j over lengths."
+    ],
+    "pitfall": "Computing LCS but forgetting to double-count, or mis-indexing the deletion transition."
+  },
+  {
+    "name": "Out of Boundary Paths",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/out-of-boundary-paths",
+    "difficulty": "Medium",
+    "ask": "On an m x n grid, a ball starts at (startRow, startColumn); count distinct paths that leave the grid within at most maxMove moves (mod 1e9+7).",
+    "concepts": [
+      "grid path DP",
+      "dp[move][r][c] paths",
+      "boundary exits"
+    ],
+    "atlas": [
+      "E7"
+    ],
+    "hints": [
+      "Count paths by number of moves used so far; from a cell you may move to neighbors or step off the grid.",
+      "dp[k][r][c] = paths ending in-bounds after k moves; stepping off adds to the answer; iterate moves ascending."
+    ],
+    "pitfall": "Counting off-grid moves as states instead of accumulating them into the answer, or wrong modulo application."
+  },
+  {
+    "name": "Guess Number Higher or Lower II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/guess-number-higher-or-lower-ii",
+    "difficulty": "Medium",
+    "ask": "Given n (1 to 200), find the minimum money to guarantee guessing a secret number in 1..n under the pay-the-guess cost rule.",
+    "concepts": [
+      "interval DP",
+      "dp[lo][hi] min worst cost",
+      "choose split guess"
+    ],
+    "atlas": [
+      "E6"
+    ],
+    "hints": [
+      "The cost of a guess splits the remaining range into two subproblems; which one governs the worst case?",
+      "dp[l][r] = min over guess g of g + max(dp[l][g-1], dp[g+1][r]); iterate by increasing interval length."
+    ],
+    "pitfall": "Using average instead of max of the two subranges, or iterating intervals by endpoints."
+  },
+  {
+    "name": "Largest Divisible Subset",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/largest-divisible-subset",
+    "difficulty": "Medium",
+    "ask": "Given distinct positive integers (up to 1000), find the largest subset where every pair (a,b) has a % b == 0 or b % a == 0.",
+    "concepts": [
+      "DAG chain DP",
+      "sort then dp[i] chain length",
+      "divisibility edges"
+    ],
+    "atlas": [
+      "E12"
+    ],
+    "hints": [
+      "After sorting, divisibility becomes a directed acyclic relation; what is dp[i]?",
+      "Sort nums; dp[i] = 1 + max(dp[j] for j < i with nums[i] % nums[j] == 0); track predecessor for reconstruction."
+    ],
+    "pitfall": "Forgetting to sort (breaking acyclicity) or checking divisibility in both directions incorrectly."
+  },
+  {
+    "name": "Length of Longest Fibonacci Subsequence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/length-of-longest-fibonacci-subsequence",
+    "difficulty": "Medium",
+    "ask": "Given strictly increasing positive integers (up to 1000), find the length of the longest subsequence where each term is the sum of the two previous (at least 3 terms).",
+    "concepts": [
+      "sequence DP",
+      "dp[i][j] length ending at pair",
+      "x+y lookup"
+    ],
+    "atlas": [
+      "E12"
+    ],
+    "hints": [
+      "A Fibonacci-like subsequence is determined by its last two values; how can you extend it?",
+      "dp[i][j] = 2 + dp[k][i] where arr[k] = arr[j]-arr[i] if present; use a value-to-index map for O(1) lookup."
+    ],
+    "pitfall": "Using O(n^3) triple loops without the map, or not requiring at least 3 terms."
+  },
+  {
+    "name": "Binary Trees With Factors",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/binary-trees-with-factors",
+    "difficulty": "Medium",
+    "ask": "Given distinct integers (up to 1000), count distinct binary trees where every non-leaf node equals the product of its children (mod 1e9+7).",
+    "concepts": [
+      "factor-pair DP",
+      "dp[value] tree count",
+      "sorted values"
+    ],
+    "atlas": [
+      "E12"
+    ],
+    "hints": [
+      "A value can be an internal node only if it factors into two present values; how do smaller values combine?",
+      "Sort arr; dp[x] = 1 + sum over factor pairs (a,b) in arr with a*b=x of dp[a]*dp[b]; process in increasing order."
+    ],
+    "pitfall": "Counting the same unordered pair twice, or not processing values in increasing order."
+  },
+  {
+    "name": "New 21 Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/new-21-game",
+    "difficulty": "Medium",
+    "ask": "Alice draws 1..maxPts uniformly while her score < k, stopping once >= k. Return the probability her final score is <= n.",
+    "concepts": [
+      "probability DP",
+      "dp[score] probability",
+      "backward from absorbing states"
+    ],
+    "atlas": [
+      "E13"
+    ],
+    "hints": [
+      "Probabilities propagate forward from the start, but the stopping condition makes suffix states absorbing; which direction is natural?",
+      "dp[s] = probability of ending <= n starting from score s; for s >= k it is 1 if s <= n else 0; for s < k average over draws."
+    ],
+    "pitfall": "Iterating states in the wrong order or not clamping the draw window at the upper bound."
+  },
+  {
+    "name": "Odd Even Jump",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/odd-even-jump",
+    "difficulty": "Hard",
+    "ask": "Starting at some index, you jump rightward alternating odd/even rules until stuck or at the last index; count starting indices that reach the last index.",
+    "concepts": [
+      "monotonic next index",
+      "dp[i][parity] reachability",
+      "sorted-value lookup"
+    ],
+    "atlas": [
+      "E14"
+    ],
+    "hints": [
+      "The next jump target is determined by value ordering, not position; how can you precompute it efficiently?",
+      "Precompute oddNext[i] and evenNext[i] via monotonic structures or sorted maps, then dp[i][parity] = dp[next][other parity]."
+    ],
+    "pitfall": "Computing next targets by scanning all later indices (O(n^2)) without need, or mishandling ties by smallest index."
+  },
+  {
+    "name": "2 Keys Keyboard",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/2-keys-keyboard",
+    "difficulty": "Medium",
+    "ask": "Starting with one 'A', using only Copy All and Paste, find the minimum operations to reach exactly n characters (n up to 1000).",
+    "concepts": [
+      "factorization DP",
+      "dp[n] min ops",
+      "divisor transitions"
+    ],
+    "atlas": [
+      "D8"
+    ],
+    "hints": [
+      "Reaching n from smaller counts: a paste chain of length d corresponds to a factor d; what subproblem does that reduce to?",
+      "dp[n] = min over divisors d>1 of dp[n/d] + d (copy once then paste d-1 times); base dp[1]=0."
+    ],
+    "pitfall": "Trying all operation sequences with BFS over states (n*clipboard) when a divisor recurrence suffices, or missing the copy step."
+  },
+  {
+    "name": "Minimum Cost to Cut a Stick",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-cut-a-stick",
+    "difficulty": "Hard",
+    "ask": "A stick of length n must be cut at all positions in cuts; each cut costs the current segment length. Minimize total cost by choosing cut order.",
+    "concepts": [
+      "interval DP",
+      "dp[l][r] min cost",
+      "try last cut in range"
+    ],
+    "atlas": [
+      "E6"
+    ],
+    "hints": [
+      "The cost of a cut depends on the segment currently being cut; which cut should be 'last' in an interval to make subproblems independent?",
+      "Sort cuts with 0 and n as boundaries; dp[l][r] = min over cut k in (l,r) of (r-l) + dp[l][k] + dp[k][r]."
+    ],
+    "pitfall": "Iterating by endpoints instead of interval length, or forgetting to add the segment length (r-l) as cut cost."
+  },
+  {
+    "name": "Domino and Tromino Tiling",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/domino-and-tromino-tiling",
+    "difficulty": "Medium",
+    "ask": "Count distinct ways to tile a 2 x n board with 2x1 dominoes and L-trominoes, modulo 1e9+7 (n up to 1000).",
+    "concepts": [
+      "tiling recurrence",
+      "dp[n] ways",
+      "state of the leading edge"
+    ],
+    "atlas": [
+      "D8"
+    ],
+    "hints": [
+      "A tiling of width n either ends with a full column or has a protruding L-shape; what smaller widths result?",
+      "Use dp[n] for full 2xn boards and a helper for boards with one cell missing; combine with the recurrence and take mod."
+    ],
+    "pitfall": "Trying to tile column by column without tracking the jagged edge state, causing undercount."
+  },
+  {
+    "name": "Maximum Number of Events That Can Be Attended II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-events-that-can-be-attended-ii",
+    "difficulty": "Hard",
+    "ask": "Given events [start,end,value] and a limit k, choose at most k non-overlapping events to maximize total value.",
+    "concepts": [
+      "weighted interval scheduling",
+      "dp[i][j] value",
+      "binary search next compatible"
+    ],
+    "atlas": [
+      "E12"
+    ],
+    "hints": [
+      "With at most k events, the state needs both event index and remaining count; how do you skip to the next compatible event?",
+      "Sort by end day; dp[i][j] = max(skip i, value_i + dp[next(i)][j-1]) where next(i) is the first event starting after end_i."
+    ],
+    "pitfall": "Not sorting by end day or linear-scanning for the next compatible event (TLE)."
+  },
+  {
+    "name": "Scramble String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/scramble-string",
+    "difficulty": "Hard",
+    "ask": "Given equal-length strings s1, s2 (length up to 30), determine if s2 is a scramble of s1 via recursive splits with optional swaps.",
+    "concepts": [
+      "interval DP",
+      "dp[i][j][len] scramble",
+      "split point"
+    ],
+    "atlas": [
+      "E6"
+    ],
+    "hints": [
+      "A scramble splits a substring into two parts that may be swapped; equality of character multisets is a necessary prune.",
+      "dp[i][j][l] = true if s1[i:i+l] scrambles to s2[j:j+l]; try every split k with or without swap."
+    ],
+    "pitfall": "Forgetting the character-count prune (TLE) or iterating splits in the wrong order."
+  },
+  {
+    "name": "Minimum Falling Path Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-falling-path-sum",
+    "difficulty": "Medium",
+    "ask": "In an n x n matrix (n up to 100), find a top-to-bottom falling path (next row col c-1,c,c+1) with minimum sum.",
+    "concepts": [
+      "grid path DP",
+      "dp[r][c] min sum",
+      "three predecessors"
+    ],
+    "atlas": [
+      "E7"
+    ],
+    "hints": [
+      "Each cell's best path comes from three cells in the previous row; which direction keeps dependencies solved?",
+      "dp[r][c] = matrix[r][c] + min(dp[r-1][c-1], dp[r-1][c], dp[r-1][c+1]) with bounds; answer is min of last row."
+    ],
+    "pitfall": "Reading dp[r-1][c] that was already overwritten in a rolling array, or mishandling column bounds."
+  },
+  {
+    "name": "Find the Minimum Amount of Time to Brew Potions",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-minimum-amount-of-time-to-brew-potions",
+    "difficulty": "Medium",
+    "ask": "n wizards in fixed order brew m potions in order; wizard i spends skill[i]*mana[j] on potion j; no waiting between wizards. Minimize total finish time.",
+    "concepts": [
+      "pipeline DP",
+      "dp[j][i] finish time",
+      "no-wait constraint"
+    ],
+    "atlas": [
+      "E8"
+    ],
+    "hints": [
+      "Potions move wizard to wizard with no gaps; what determines when wizard i can start potion j?",
+      "dp[j][i] = max(dp[j-1][i], dp[j][i-1]) + skill[i]*mana[j] (previous potion on this wizard or this potion on previous wizard)."
+    ],
+    "pitfall": "Allowing a potion to wait between wizards, or using max of the wrong two dependencies."
+  },
+  {
+    "name": "Best Time to Buy and Sell Stock with Transaction Fee",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/best-time-to-buy-and-sell-stock-with-transaction-fee",
+    "difficulty": "Medium",
+    "ask": "Given daily prices and a per-sale fee, maximize profit with at most one share held at a time and unlimited transactions.",
+    "concepts": [
+      "state machine",
+      "hold/free states",
+      "fee on sell"
+    ],
+    "atlas": [
+      "E8"
+    ],
+    "hints": [
+      "Track the best profit ending each day in 'holding a share' vs 'not holding'; how does the fee enter?",
+      "hold = max(hold, free - price); free = max(free, hold_prev + price - fee); update simultaneously from prior day."
+    ],
+    "pitfall": "Updating hold and free in place (using today's hold to compute free) or charging the fee on buy."
+  },
+  {
+    "name": "Minimum Operations to Reduce an Integer to 0",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-reduce-an-integer-to-0",
+    "difficulty": "Medium",
+    "ask": "Given n up to 1e5, you may add or subtract any power of two each operation; find the minimum operations to reach 0.",
+    "concepts": [
+      "binary representation",
+      "carry propagation",
+      "add/subtract powers of two"
+    ],
+    "atlas": [
+      "E11"
+    ],
+    "hints": [
+      "Adding/subtracting powers of two is like editing binary digits with carries; what pattern minimizes operations?",
+      "Process bits with carry: a run of 1s can be cleared by one add (carry) instead of many subtracts; compare both options."
+    ],
+    "pitfall": "Greedy subtracting the largest power each step, which is not always optimal (e.g., 15 -> 16-1)."
+  },
+  {
+    "name": "Rotated Digits",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rotated-digits",
+    "difficulty": "Medium",
+    "ask": "Count numbers in [1,n] (n up to 1e4) that become a different valid number after rotating each digit 180 degrees.",
+    "concepts": [
+      "digit DP",
+      "rotation validity",
+      "valid rotated digits"
+    ],
+    "atlas": [
+      "E11"
+    ],
+    "hints": [
+      "Some digits are invalid under rotation and some map to themselves; the result must differ from the original.",
+      "Digit DP tracking whether a differing rotated digit has appeared and whether the number is still tight to n."
+    ],
+    "pitfall": "Treating 0/1/8-only numbers as good (they are not, since the result equals the original) or allowing 3/4/7."
+  },
+  {
+    "name": "Largest Plus Sign",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/largest-plus-sign",
+    "difficulty": "Medium",
+    "ask": "On an n x n grid initially all 1s except given mines (0s), find the order of the largest axis-aligned plus sign of 1s.",
+    "concepts": [
+      "grid DP",
+      "arm lengths",
+      "four directions"
+    ],
+    "atlas": [
+      "E7"
+    ],
+    "hints": [
+      "A plus sign of order k needs arms of length k-1 in all four directions; how to compute arm reach efficiently?",
+      "Precompute for each cell the consecutive 1s in each of the four directions, then take the min of the four arms."
+    ],
+    "pitfall": "Recomputing arms per cell naively (O(n^3)) or not taking the min across all four directions."
+  },
+  {
+    "name": "Champagne Tower",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/champagne-tower",
+    "difficulty": "Medium",
+    "ask": "Pour 'poured' cups into the top glass of a pyramid; each glass holds 1 cup and spills equally to the two below. Return the amount in glass (query_row, query_glass).",
+    "concepts": [
+      "grid flow DP",
+      "spill propagation",
+      "row by row"
+    ],
+    "atlas": [
+      "E7"
+    ],
+    "hints": [
+      "Excess beyond capacity flows equally downward; processing row by row keeps dependencies available.",
+      "dp[r][c] = amount in glass (r,c); if > 1, spill (dp[r][c]-1)/2 to (r+1,c) and (r+1,c+1); cap final answer at 1."
+    ],
+    "pitfall": "Not capping a glass at 1 when reporting, or allocating an n x n table when only two rows are needed."
+  },
+  {
+    "name": "Count The Repetitions",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-repetitions",
+    "difficulty": "Hard",
+    "ask": "Given s1 repeated n1 times and s2 repeated n2 times, find the max m such that s2 repeated m times is a subsequence of s1 repeated n1.",
+    "concepts": [
+      "subsequence counting",
+      "cycle detection",
+      "state progress"
+    ],
+    "atlas": [
+      "D8"
+    ],
+    "hints": [
+      "Scanning s1 repeatedly, track how many s2 copies are completed; the progress state must repeat with a period.",
+      "Simulate matching s2 inside s1 cycles, recording (s2 position -> (cycle, count)); detect the cycle and skip n1 cycles arithmetically."
+    ],
+    "pitfall": "Simulating all n1 cycles when n1 is 1e6, or resetting the s2 pointer incorrectly at cycle boundaries."
+  },
+  {
+    "name": "Remove Boxes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-boxes",
+    "difficulty": "Hard",
+    "ask": "Given colored boxes, remove contiguous same-color runs for k^2 points; maximize total points by choosing removal order.",
+    "concepts": [
+      "interval DP",
+      "dp[l][r][k]",
+      "merge same-colored boxes"
+    ],
+    "atlas": [
+      "E6"
+    ],
+    "hints": [
+      "Boxes of the same color can be merged across intervals if removed together; the state needs a count of trailing same-color boxes.",
+      "dp[l][r][k] = max over split m of dp[l][m][0] + dp[m+1][r][k+1] plus (k+1)^2 when box l matches box m+1."
+    ],
+    "pitfall": "Iterating by endpoints instead of length, or forgetting the k dimension (merging same colors)."
+  },
+  {
+    "name": "Count Different Palindromic Subsequences",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-different-palindromic-subsequences",
+    "difficulty": "Hard",
+    "ask": "Given a string s consisting only of a, b, c, d (length up to 1000), count the distinct nonempty palindromic subsequences modulo 1e9+7.",
+    "concepts": [
+      "palindrome DP",
+      "dp[l][r] count",
+      "next/prev same char"
+    ],
+    "atlas": [
+      "E5"
+    ],
+    "hints": [
+      "Distinct palindromes require avoiding duplicates from inner same characters; how to bound the count?",
+      "dp[l][r] counts distinct palindromic subsequences in s[l..r]; handle next/prev occurrences of s[l] to avoid double counting."
+    ],
+    "pitfall": "Counting all palindromic subsequences (with duplicates) or mishandling the empty inner case."
+  },
+  {
+    "name": "Decode Ways II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/decode-ways-ii",
+    "difficulty": "Hard",
+    "ask": "Given a string of digits and '*' (wildcard 1-9), count decodings where '*' can be any digit, modulo 1e9+7.",
+    "concepts": [
+      "linear DP",
+      "dp[i] ways",
+      "single or double digit"
+    ],
+    "atlas": [
+      "D8"
+    ],
+    "hints": [
+      "Each position decodes as one digit or a two-digit code; wildcards multiply the number of options.",
+      "dp[i] = ways to decode prefix of length i; add contributions for one-char and two-char codes, handling '*' cases and leading zeros."
+    ],
+    "pitfall": "Allowing '06'-style two-digit codes or not taking modulo at each step (overflow)."
+  },
+  {
+    "name": "Can I Win",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/can-i-win",
+    "difficulty": "Medium",
+    "ask": "Numbers 1..maxChoosableInteger (up to 20), players add unused numbers to a running total; first to reach desiredTotal (up to 300) wins. Return if player 1 can force a win.",
+    "concepts": [
+      "bitmask DP",
+      "dp[mask] win/lose",
+      "used-number mask"
+    ],
+    "atlas": [
+      "E9"
+    ],
+    "hints": [
+      "The remaining available numbers are captured by a bitmask; the running total is derivable from the mask.",
+      "dp[mask] = whether the current player can force a win given the set of used numbers (mask); try each unused number."
+    ],
+    "pitfall": "Storing the running total as an extra state dimension (redundant) or not memoizing on mask."
+  },
+  {
+    "name": "Race Car",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/race-car",
+    "difficulty": "Hard",
+    "ask": "A car starts at position 0 speed 1; instructions A (accelerate) and R (reverse) move it. Find min instructions to reach target (up to 1e4).",
+    "concepts": [
+      "BFS/DP on state",
+      "(position,speed) states",
+      "shortest path"
+    ],
+    "atlas": [
+      "D8"
+    ],
+    "hints": [
+      "State is (position, speed); transitions are A and R; target position is the goal.",
+      "BFS over (pos, speed) with visited set, or DP with memoized recursion; bound speed to about 2*target."
+    ],
+    "pitfall": "Letting speed grow unbounded (state explosion) or not bounding the search region around target."
+  },
+  {
+    "name": "Maximum Repeating Substring",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-repeating-substring",
+    "difficulty": "Easy",
+    "ask": "Given sequence and word, return the largest k such that word repeated k times is a substring of sequence.",
+    "concepts": [
+      "string matching",
+      "repeat counting",
+      "substring check"
+    ],
+    "atlas": [
+      "D8"
+    ],
+    "hints": [
+      "k is monotone: if word^k is a substring then word^(k-1) is too; how to find the max?",
+      "Binary search or incrementally check word repeated k times as a substring; k bounded by len(sequence)//len(word)."
+    ],
+    "pitfall": "Binary searching without a monotone property proof, or off-by-one in the repeat count."
+  },
+  {
+    "name": "Longest Arithmetic Subsequence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-arithmetic-subsequence",
+    "difficulty": "Medium",
+    "ask": "Given an array (length up to 1000), find the length of the longest subsequence with constant consecutive difference.",
+    "concepts": [
+      "sequence DP",
+      "dp[i][diff] length",
+      "difference as key"
+    ],
+    "atlas": [
+      "E4"
+    ],
+    "hints": [
+      "An arithmetic subsequence is fixed by its last index and common difference; how to extend?",
+      "dp[i][d] = 1 + max(dp[j][d] for j < i with nums[i]-nums[j]=d); use a map per index for differences."
+    ],
+    "pitfall": "Using O(n^2) 2D array indexed by difference range (negative diffs) or not handling diff=0."
+  },
+  {
+    "name": "Minimum Score Triangulation of Polygon",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-score-triangulation-of-polygon",
+    "difficulty": "Medium",
+    "ask": "Given a convex polygon's vertex values (n up to 50), triangulate to minimize the sum of triangle products (values[i]*values[j]*values[k]).",
+    "concepts": [
+      "interval DP",
+      "dp[i][j] min score",
+      "choose root vertex k"
+    ],
+    "atlas": [
+      "E6"
+    ],
+    "hints": [
+      "A triangulation of polygon (i..j) picks a triangle (i,k,j) splitting into two smaller polygons.",
+      "dp[i][j] = min over k in (i,j) of values[i]*values[k]*values[j] + dp[i][k] + dp[k][j]; iterate by length."
+    ],
+    "pitfall": "Iterating by endpoints instead of interval length, or using k from i+1 to j-1 with wrong split."
+  },
+  {
+    "name": "Filling Bookcase Shelves",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/filling-bookcase-shelves",
+    "difficulty": "Medium",
+    "ask": "Books with thickness/height placed in order onto shelves of width shelfWidth; shelf height is max book height on it. Minimize total height.",
+    "concepts": [
+      "linear DP",
+      "dp[i] min height",
+      "last shelf grouping"
+    ],
+    "atlas": [
+      "D8"
+    ],
+    "hints": [
+      "The last shelf contains a contiguous suffix of books; how to choose where it starts?",
+      "dp[i] = min over j of dp[j] + max height of books[j..i-1], subject to total thickness <= shelfWidth."
+    ],
+    "pitfall": "Not grouping the last shelf as a contiguous suffix, or scanning j without the width constraint."
+  },
+  {
+    "name": "Numbers With Repeated Digits",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/numbers-with-repeated-digits",
+    "difficulty": "Hard",
+    "ask": "Given an integer n up to 1e9, count the positive integers in the range [1, n] that contain at least one repeated decimal digit.",
+    "concepts": [
+      "digit DP",
+      "complement count",
+      "used-digit mask"
+    ],
+    "atlas": [
+      "E11"
+    ],
+    "hints": [
+      "Counting 'at least one repeat' directly is awkward; what complement is easier?",
+      "Count numbers with all distinct digits (digit DP) and subtract from n; or Count(R)-Count(L-1) style."
+    ],
+    "pitfall": "Forgetting to subtract the zero case or mishandling the tight/started flags in the distinct-digit count."
+  },
+  {
+    "name": "Make Array Strictly Increasing",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/make-array-strictly-increasing",
+    "difficulty": "Hard",
+    "ask": "Given arr1 and arr2, replace arr1 elements with arr2 values (min ops) to make arr1 strictly increasing; -1 if impossible.",
+    "concepts": [
+      "DP with sorted candidates",
+      "dp[i][v] min ops",
+      "binary search in arr2"
+    ],
+    "atlas": [
+      "E4"
+    ],
+    "hints": [
+      "For each position the chosen value must exceed the previous; arr2 provides candidate replacements.",
+      "Sort/dedup arr2; dp[i][v] = min ops for prefix i ending at value v; transition from previous values < v."
+    ],
+    "pitfall": "Not deduplicating arr2 or using O(n^2) candidate scan instead of binary search."
+  },
+  {
+    "name": "Smallest Sufficient Team",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-sufficient-team",
+    "difficulty": "Hard",
+    "ask": "Given required skills (up to 16) and people with skill sets, return indices of the smallest team covering all skills.",
+    "concepts": [
+      "bitmask DP",
+      "dp[mask] min team size",
+      "skill bitmask"
+    ],
+    "atlas": [
+      "E9"
+    ],
+    "hints": [
+      "Coverage of skills is a bitmask of up to 16 bits; what does dp[mask] represent?",
+      "dp[mask] = minimum people to achieve skill coverage mask; transition by adding one person's skill mask."
+    ],
+    "pitfall": "Iterating people in the outer loop incorrectly (ordering) or not reconstructing the chosen indices."
+  },
+  {
+    "name": "Count Vowels Permutation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-vowels-permutation",
+    "difficulty": "Hard",
+    "ask": "Count strings of length n over a,e,i,o,u following given follow rules, modulo 1e9+7.",
+    "concepts": [
+      "state machine",
+      "dp[vowel] counts",
+      "transition rules"
+    ],
+    "atlas": [
+      "E8"
+    ],
+    "hints": [
+      "Each vowel can only be followed by certain vowels; the state is just the last vowel.",
+      "dp[v] = number of valid strings of current length ending in vowel v; update all v simultaneously from previous counts."
+    ],
+    "pitfall": "Updating in place (using updated counts within the same step) or mishandling the 'i' rule (no ii)."
+  },
+  {
+    "name": "Uncrossed Lines",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/uncrossed-lines",
+    "difficulty": "Medium",
+    "ask": "Given two integer arrays nums1 and nums2, draw the maximum number of non-crossing lines connecting equal values, where each position in either array may be used at most once.",
+    "concepts": [
+      "LCS",
+      "dp[i][j] max lines",
+      "match/drop"
+    ],
+    "atlas": [
+      "E3"
+    ],
+    "hints": [
+      "Non-crossing equal-value connections are exactly a common subsequence; which recurrence applies?",
+      "dp[i][j] = max(dp[i-1][j], dp[i][j-1]) plus 1 on a match (nums1[i-1]==nums2[j-1])."
+    ],
+    "pitfall": "Treating it as maximum matching that ignores order, or off-by-one in the prefix indices of the table."
+  },
+  {
+    "name": "Stone Removal Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/stone-removal-game",
+    "difficulty": "Easy",
+    "ask": "A pile of n stones; first turn removes 10, each subsequent turn removes one fewer than the previous. Player unable to move loses. Return if Alice wins.",
+    "concepts": [
+      "game DP",
+      "dp[stones][lastRemoved]",
+      "move decreases by 1"
+    ],
+    "atlas": [
+      "D8"
+    ],
+    "hints": [
+      "The move size depends on the previous move, so the state must include it.",
+      "dp[s][k] = whether current player wins with s stones and last removal k; transition removes k-1 stones if possible."
+    ],
+    "pitfall": "Ignoring that the removal amount decreases each turn, or assuming a simple parity outcome."
+  },
+  {
+    "name": "Number of Dice Rolls With Target Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-dice-rolls-with-target-sum",
+    "difficulty": "Medium",
+    "ask": "Given n dice each with k faces numbered 1 to k, count the number of ways to roll them so the sum equals target, modulo 1e9+7.",
+    "concepts": [
+      "DP over dice",
+      "dp[dice][sum] ways",
+      "face transitions"
+    ],
+    "atlas": [
+      "E2"
+    ],
+    "hints": [
+      "Each die contributes 1..k and dice are distinguishable by position; what is the transition?",
+      "dp[i][s] = sum of dp[i-1][s-f] for f in 1..k; iterate dice outer, sum inner."
+    ],
+    "pitfall": "Counting combinations instead of ordered rolls (dice are distinguishable) or wrong modulo."
+  },
+  {
+    "name": "Largest 1-Bordered Square",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/largest-1-bordered-square",
+    "difficulty": "Medium",
+    "ask": "Given a 0/1 grid, find the maximum number of cells in a square whose entire border consists of 1s.",
+    "concepts": [
+      "grid DP",
+      "prefix sums of 1s",
+      "border check"
+    ],
+    "atlas": [
+      "E7"
+    ],
+    "hints": [
+      "A bordered square needs continuous 1s on all four sides; how to test sizes efficiently?",
+      "Precompute consecutive 1s horizontally and vertically, then for each cell try decreasing square sizes checking all four borders."
+    ],
+    "pitfall": "Checking all cells for each size naively (O(n^3)) or not pruning by current best."
+  },
+  {
+    "name": "K-Concatenation Maximum Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/k-concatenation-maximum-sum",
+    "difficulty": "Medium",
+    "ask": "Given arr and k, find the maximum subarray sum in arr concatenated k times (empty subarray allowed, sum 0).",
+    "concepts": [
+      "Kadane variant",
+      "total sum sign",
+      "prefix/suffix"
+    ],
+    "atlas": [
+      "E14"
+    ],
+    "hints": [
+      "For k >= 2, the best subarray either stays in one copy or spans the boundary using suffix+prefix+(k-2)*total.",
+      "Compute Kadane max (single copy), max suffix, max prefix; if total > 0 add (k-2)*total to suffix+prefix."
+    ],
+    "pitfall": "Using k copies explicitly (too slow for k=1e5) or mishandling negative total."
+  },
+  {
+    "name": "Maximum Subarray Sum with One Deletion",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-subarray-sum-with-one-deletion",
+    "difficulty": "Medium",
+    "ask": "Given an array, find the max sum of a nonempty subarray where you may delete at most one element.",
+    "concepts": [
+      "linear DP",
+      "two states",
+      "with/without deletion"
+    ],
+    "atlas": [
+      "E14"
+    ],
+    "hints": [
+      "Track the best subarray ending at i with no deletion and with one deletion; how does deletion enter?",
+      "noDel[i] = max(arr[i], noDel[i-1]+arr[i]); oneDel[i] = max(noDel[i-1], oneDel[i-1]+arr[i]); answer max of oneDel."
+    ],
+    "pitfall": "Allowing the subarray to become empty after deletion, or not considering noDel[i-1] as the deletion point."
+  },
+  {
+    "name": "Greatest Sum Divisible by Three",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/greatest-sum-divisible-by-three",
+    "difficulty": "Medium",
+    "ask": "Given an array, choose a subset maximizing total sum such that the sum is divisible by 3.",
+    "concepts": [
+      "state machine",
+      "dp[0..2] best sums",
+      "mod 3 states"
+    ],
+    "atlas": [
+      "E1"
+    ],
+    "hints": [
+      "The only relevant property of a partial sum is its remainder mod 3; track best sum per remainder.",
+      "dp[r] = max sum with remainder r mod 3; for each x, update dp[(r+x)%3] = max(dp[(r+x)%3], dp[r]+x) simultaneously."
+    ],
+    "pitfall": "Updating in place (using today's values) or initializing remainders to 0 instead of -inf for 1 and 2."
+  },
+  {
+    "name": "Count Square Submatrices with All Ones",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-square-submatrices-with-all-ones",
+    "difficulty": "Medium",
+    "ask": "Given a binary matrix, count all square submatrices consisting entirely of 1s.",
+    "concepts": [
+      "grid DP",
+      "dp[r][c] square side",
+      "min of three neighbors"
+    ],
+    "atlas": [
+      "E7"
+    ],
+    "hints": [
+      "The largest square ending at (r,c) determines how many squares end there; what recurrence gives that side length?",
+      "dp[r][c] = 0 if matrix[r][c]==0 else 1 + min(dp[r-1][c], dp[r][c-1], dp[r-1][c-1]); sum all dp values."
+    ],
+    "pitfall": "Counting only maximal squares instead of all, or forgetting to add 1 for the cell itself."
+  },
+  {
+    "name": "Maximum Non Negative Product in a Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-non-negative-product-in-a-matrix",
+    "difficulty": "Medium",
+    "ask": "From (0,0) to (m-1,n-1) moving right/down, maximize the product of visited cells; return max non-negative product mod 1e9+7 or -1.",
+    "concepts": [
+      "grid DP",
+      "track max and min product",
+      "negative flips"
+    ],
+    "atlas": [
+      "E7"
+    ],
+    "hints": [
+      "Negative values flip max/min, so you must track both extremes at each cell.",
+      "dpMax[r][c], dpMin[r][c] from the two possible predecessors; answer dpMax[last] if >=0 else -1."
+    ],
+    "pitfall": "Tracking only the maximum (missing the min that becomes max after a negative) or applying mod before comparing."
+  },
+  {
+    "name": "Best Team With No Conflicts",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/best-team-with-no-conflicts",
+    "difficulty": "Medium",
+    "ask": "Given scores and ages, pick a team maximizing total score with no conflict (younger player must not have strictly higher score than older).",
+    "concepts": [
+      "sort by age then score",
+      "LIS-like DP",
+      "max weight increasing subsequence"
+    ],
+    "atlas": [
+      "E4"
+    ],
+    "hints": [
+      "After sorting by age (and score for ties), a valid team is one with non-decreasing scores; what DP applies?",
+      "Sort by age asc, score asc; dp[i] = scores[i] + max(dp[j] for j < i with scores[j] <= scores[i])."
+    ],
+    "pitfall": "Sorting by age only without tie-breaking by score (allowing same-age conflicts) or using LIS on scores without weights."
+  },
+  {
+    "name": "Count Sorted Vowel Strings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-sorted-vowel-strings",
+    "difficulty": "Medium",
+    "ask": "Count strings of length n over vowels a,e,i,o,u that are lexicographically non-decreasing.",
+    "concepts": [
+      "combinatorics/DP",
+      "dp[vowel] counts",
+      "non-decreasing constraint"
+    ],
+    "atlas": [
+      "D8"
+    ],
+    "hints": [
+      "A non-decreasing string is determined by counts of each vowel; transitions add a vowel no smaller than the last.",
+      "dp[v] = number of valid strings ending in vowel v; new dp[v] = sum of dp[u] for u <= v (plus starting new)."
+    ],
+    "pitfall": "Using combinations with repetition incorrectly (C(n+4,4)) without verifying the non-decreasing mapping, or wrong ordering."
+  },
+  {
+    "name": "Stone Game VII",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/stone-game-vii",
+    "difficulty": "Medium",
+    "ask": "Two players remove either end stone; the remover scores the sum of the remaining stones. Alice maximizes the score difference. Return it.",
+    "concepts": [
+      "interval DP",
+      "dp[l][r] score difference",
+      "prefix sums"
+    ],
+    "atlas": [
+      "E6"
+    ],
+    "hints": [
+      "Removing an end leaves a subarray; the score is the sum of what remains, expressible via prefix sums.",
+      "dp[l][r] = max( (sum(l+1..r) - dp[l+1][r]), (sum(l..r-1) - dp[l][r-1]) ); iterate by length."
+    ],
+    "pitfall": "Using the removed stone's value instead of the remaining sum, or wrong prefix-sum indexing."
+  },
+  {
+    "name": "Jump Game VI",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/jump-game-vi",
+    "difficulty": "Medium",
+    "ask": "From index 0 you may jump up to k steps forward; maximize the sum of visited values reaching the last index.",
+    "concepts": [
+      "sliding window DP",
+      "monotonic deque",
+      "dp[i] max score"
+    ],
+    "atlas": [
+      "E14"
+    ],
+    "hints": [
+      "dp[i] = nums[i] + max(dp[j]) for j in [i-k, i-1]; the inner max is a sliding window maximum.",
+      "Maintain a monotonic deque of indices with decreasing dp values; pop front when out of window, back when dominated."
+    ],
+    "pitfall": "Using a segment tree (works but slower) or forgetting to handle negative nums (deque still valid)."
+  },
+  {
+    "name": "Maximum Absolute Sum of Any Subarray",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-absolute-sum-of-any-subarray",
+    "difficulty": "Medium",
+    "ask": "Given an array, find the maximum absolute value of the sum of any contiguous subarray.",
+    "concepts": [
+      "Kadane variant",
+      "max and min subarray sum",
+      "absolute value"
+    ],
+    "atlas": [
+      "E14"
+    ],
+    "hints": [
+      "The maximum absolute subarray sum is either the maximum subarray sum or the minimum (most negative) subarray sum.",
+      "Run Kadane for max subarray sum and for min subarray sum; answer = max(maxSum, -minSum)."
+    ],
+    "pitfall": "Only computing the maximum subarray sum and missing negative-sum subarrays with large absolute value."
+  },
+  {
+    "name": "Minimum Sideway Jumps",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-sideway-jumps",
+    "difficulty": "Medium",
+    "ask": "A frog on lane 2 at point 0 travels a 3-lane road of length n with obstacles; minimize side jumps to reach point n.",
+    "concepts": [
+      "grid/DP",
+      "dp[point][lane] min jumps",
+      "obstacle handling"
+    ],
+    "atlas": [
+      "E7"
+    ],
+    "hints": [
+      "State is (point, lane); moves are forward (free) or side jump (cost 1); obstacles block a lane at a point.",
+      "dp[i][lane] = min jumps to be at point i on lane; forward if no obstacle ahead, side jump costs 1 to another unobstructed lane."
+    ],
+    "pitfall": "Charging for forward moves or allowing a side jump into an obstructed lane."
+  },
+  {
+    "name": "Maximum Compatibility Score Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-compatibility-score-sum",
+    "difficulty": "Medium",
+    "ask": "m students and m mentors (m up to 8); assign each student a distinct mentor to maximize total compatibility (matching answers).",
+    "concepts": [
+      "bitmask DP",
+      "dp[mask] best score",
+      "assign by student index"
+    ],
+    "atlas": [
+      "E9"
+    ],
+    "hints": [
+      "With m <= 8, the set of used mentors is a bitmask; student index equals popcount(mask).",
+      "dp[mask] = max compatibility using the first popcount(mask) students assigned to mentors in mask."
+    ],
+    "pitfall": "Iterating students in the outer loop with a 2D table (works but larger) or miscomputing compatibility."
+  },
+  {
+    "name": "Count Number of Texts",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-number-of-texts",
+    "difficulty": "Medium",
+    "ask": "Given a string of digit presses, count possible decoded messages on a classic phone keypad (press 1-3 or 1-4 times per char), mod 1e9+7.",
+    "concepts": [
+      "linear DP",
+      "group lengths",
+      "keypad mapping"
+    ],
+    "atlas": [
+      "D8"
+    ],
+    "hints": [
+      "A run of identical digits can be split into groups of size 1-3 (or 1-4 for 7/9); how to count splits?",
+      "dp[i] = sum over valid group sizes ending at i of dp[i-size]; group size limits depend on the digit."
+    ],
+    "pitfall": "Allowing group sizes beyond the key's letter count, or not resetting between different digits."
+  },
+  {
+    "name": "Count Number of Ways to Place Houses",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-number-of-ways-to-place-houses",
+    "difficulty": "Medium",
+    "ask": "A street has n plots on each of its two sides; on each side no two houses may be adjacent, and the sides are independent. Count placements modulo 1e9+7.",
+    "concepts": [
+      "linear DP",
+      "no-adjacent placements",
+      "two independent sides"
+    ],
+    "atlas": [
+      "E8"
+    ],
+    "hints": [
+      "Each side independently has Fibonacci-like no-adjacent counts; the two sides multiply.",
+      "ways_one_side(n) follows dp[i] = dp[i-1] + dp[i-2]; answer = ways_one_side(n)^2 mod 1e9+7."
+    ],
+    "pitfall": "Forgetting the two sides are independent (multiplying incorrectly) or off-by-one in the no-adjacent recurrence."
+  },
+  {
+    "name": "Find All Good Indices",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-all-good-indices",
+    "difficulty": "Medium",
+    "ask": "Return indices i where the k elements before i are non-increasing and the k after are non-decreasing.",
+    "concepts": [
+      "prefix monotonic runs",
+      "linear scan",
+      "boundary conditions"
+    ],
+    "atlas": [
+      "D8"
+    ],
+    "hints": [
+      "The conditions are local monotonicity of fixed length k; can they be checked with prefix run lengths?",
+      "Precompute left[i] = length of non-increasing run ending at i and right[i] = length of non-decreasing run starting at i; collect i with both >= k."
+    ],
+    "pitfall": "Checking each index with an O(k) scan (O(nk)) or mishandling the boundary k <= i < n-k."
+  },
+  {
+    "name": "Count Ways To Build Good Strings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-ways-to-build-good-strings",
+    "difficulty": "Medium",
+    "ask": "Starting empty, repeatedly append '0' zero times or '1' one times; count strings with length in [low,high] mod 1e9+7.",
+    "concepts": [
+      "linear DP",
+      "dp[len] ways",
+      "operation counts"
+    ],
+    "atlas": [
+      "E2"
+    ],
+    "hints": [
+      "A string of length L can be built by appending a zero-block or a one-block to a shorter string.",
+      "dp[L] = dp[L-zero] + dp[L-one] for L >= max(zero,one); sum dp[L] for L in [low,high]."
+    ],
+    "pitfall": "Not handling L exactly equal to zero/one (base cases) or summing outside [low,high]."
+  }
+]

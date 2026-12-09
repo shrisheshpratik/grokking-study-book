@@ -1,0 +1,1509 @@
+[
+  {
+    "name": "Set Matrix Zeros",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/set-matrix-zeroes",
+    "difficulty": "Medium",
+    "ask": "Given an m x n matrix, set every cell in any row or column that contains a zero to zero, doing it in place with O(1) extra space. The catch is you cannot naively overwrite cells and then read the original zeros, so marker information must be encoded (e.g., in the first row/column).",
+    "concepts": [
+      "in-place encoding",
+      "marker rows/cols",
+      "two-pass update",
+      "O(1) space"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "This is an in-place transform: you need to remember which rows/columns were zero without allocating a separate boolean array.",
+      "Use the first row and first column as markers for the rest of the matrix, plus two flags for whether those markers themselves were originally zero; then apply zeros in a second pass."
+    ],
+    "pitfall": "Forgetting the two flags for the first row/column, or zeroing the marker row/col before recording whether they themselves were zero."
+  },
+  {
+    "name": "Rotate Image",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rotate-image",
+    "difficulty": "Medium",
+    "ask": "Rotate an n x n matrix 90 degrees clockwise in place. No extra 2D array is allowed; the rotation must be expressed as a composition of simpler in-place operations.",
+    "concepts": [
+      "in-place transform",
+      "transpose",
+      "reflection",
+      "O(1) space"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "This is a transform family problem: a 90-degree rotation can be decomposed into two simpler in-place operations.",
+      "Transpose the matrix (swap cells across the main diagonal, upper triangle only) and then reverse each row; doing both on the full matrix double-swaps and undoes the work."
+    ],
+    "pitfall": "Swapping every transposed pair twice (which is a no-op), or reversing columns instead of rows for a clockwise rotation."
+  },
+  {
+    "name": "Spiral Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/spiral-matrix",
+    "difficulty": "Medium",
+    "ask": "Return all elements of an m x n matrix in clockwise spiral order starting from the top-left corner. The traversal must visit every cell exactly once.",
+    "concepts": [
+      "spiral traversal",
+      "boundary shrinking",
+      "direction vectors",
+      "index bookkeeping"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is pure traversal: maintain four boundaries and peel one ring at a time.",
+      "After walking each of the four sides, shrink the corresponding boundary and re-check bounds before the next walk, since a single row or column would otherwise be emitted twice."
+    ],
+    "pitfall": "Skipping the bound re-checks before the bottom-row and left-column walks, double-emitting on single-row or single-column matrices."
+  },
+  {
+    "name": "Where Will the Ball Fall",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/where-will-the-ball-fall",
+    "difficulty": "Medium",
+    "ask": "Given an m x n grid where each cell slants left or right, drop a ball from each column of the top row and report the column where it exits the bottom (or -1 if it gets stuck). Balls follow the slant direction and can get trapped in V-shapes.",
+    "concepts": [
+      "grid simulation",
+      "per-column tracking",
+      "trap detection",
+      "boundary checks"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is a simulation over a grid: track one ball at a time and follow the slant, watching for traps.",
+      "A ball is stuck when a cell points right while its right neighbor points left (or vice versa); otherwise advance diagonally downward and record the exit column."
+    ],
+    "pitfall": "Assuming a ball always exits, missing the V-shaped trap where adjacent slants point toward each other."
+  },
+  {
+    "name": "Island Perimeter",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/island-perimeter",
+    "difficulty": "Easy",
+    "ask": "Given a rectangular grid of 0s (water) and 1s (land) with exactly one island and no lakes, return the perimeter of that island. Dimensions up to 100 x 100.",
+    "concepts": [
+      "grid traversal",
+      "edge counting",
+      "neighbor checks",
+      "boundary handling"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is neighbor aggregation on a grid: each land cell contributes 4 edges, minus 1 for each adjacent land cell (or water boundary).",
+      "Count land-water adjacencies (including grid edges) rather than subtracting shared edges; both are O(mn) and avoid double counting."
+    ],
+    "pitfall": "Counting each shared edge twice, or forgetting that grid boundaries also contribute perimeter."
+  },
+  {
+    "name": "Convert 1D Array Into 2D Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/convert-1d-array-into-2d-array",
+    "difficulty": "Easy",
+    "ask": "Reshape a 0-indexed 1D integer array into an m x n 2D array preserving element order, returning an empty array if the total element count is not m * n.",
+    "concepts": [
+      "index mapping",
+      "reshaping",
+      "bounds check",
+      "row-major order"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is index arithmetic: element at flat index k maps to row k // n and column k % n.",
+      "First verify original.length == m * n; otherwise return empty, then fill row by row."
+    ],
+    "pitfall": "Skipping the length check, or swapping m and n when computing the flat index."
+  },
+  {
+    "name": "Spiral Matrix II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/spiral-matrix-ii",
+    "difficulty": "Medium",
+    "ask": "Given a positive integer n, build an n x n matrix filled with numbers 1 to n^2 in clockwise spiral order.",
+    "concepts": [
+      "spiral construction",
+      "boundary shrinking",
+      "counter fill",
+      "in-place assignment"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "Same traversal family as Spiral Matrix, but you write a running counter instead of reading values.",
+      "Maintain four boundaries and fill top row, right column, bottom row, left column in order, shrinking and re-checking bounds before each walk."
+    ],
+    "pitfall": "Missing bound re-checks on the last two walks, overwriting cells in single-row/column layers."
+  },
+  {
+    "name": "Flip Columns For Maximum Number of Equal Rows",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/flip-columns-for-maximum-number-of-equal-rows",
+    "difficulty": "Medium",
+    "ask": "Given a binary m x n matrix, you may flip any columns (toggle all bits in a column). Return the maximum number of rows that can become all identical after such flips.",
+    "concepts": [
+      "pattern normalization",
+      "hash map counting",
+      "column flips",
+      "row signatures"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "This is a normalization problem: two rows can be made equal by column flips iff one is the bitwise complement of the other.",
+      "Normalize each row so its first entry is 0 (flip the whole row's pattern relative to column 0), then count duplicate normalized patterns with a hash map."
+    ],
+    "pitfall": "Comparing raw rows instead of normalizing, or forgetting that flipping columns affects all rows simultaneously."
+  },
+  {
+    "name": "Number of Spaces Cleaning Robot Cleaned",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-spaces-cleaning-robot-cleaned",
+    "difficulty": "Medium",
+    "ask": "A robot starts at the top-left empty cell facing right, moving straight until it hits a wall or obstacle, then turns 90 degrees clockwise. It runs indefinitely; return the number of unique cells cleaned when it revisits a cell facing the same direction.",
+    "concepts": [
+      "grid simulation",
+      "cycle detection",
+      "direction state",
+      "visited set"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is grid simulation with state: the state is (row, col, direction), not just position.",
+      "Stop when a (cell, direction) pair repeats, using a visited set keyed by that triple; count unique cells cleaned along the way."
+    ],
+    "pitfall": "Tracking only visited cells instead of (cell, direction), causing premature or late termination."
+  },
+  {
+    "name": "Transpose Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/transpose-matrix",
+    "difficulty": "Easy",
+    "ask": "Return the transpose of a given m x n matrix (swap rows and columns). The result may be a new matrix; no in-place constraint is given.",
+    "concepts": [
+      "transpose",
+      "index swap",
+      "new matrix",
+      "O(mn) time"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "This is the basic transform: output[r][c] = input[c][r].",
+      "Allocate an n x m result and fill it; if doing it in place on a square matrix, swap only the upper triangle (r < c) to avoid double-swapping."
+    ],
+    "pitfall": "Swapping all pairs in the in-place square case, which swaps twice and leaves the matrix unchanged."
+  },
+  {
+    "name": "Count Negative Numbers in a Sorted Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-negative-numbers-in-a-sorted-matrix",
+    "difficulty": "Easy",
+    "ask": "Given an m x n matrix where each row and each column is sorted in non-increasing order, return the total number of negative entries.",
+    "concepts": [
+      "staircase search",
+      "sorted rows/cols",
+      "O(m+n) time",
+      "Young tableau"
+    ],
+    "atlas": [
+      "B1"
+    ],
+    "hints": [
+      "This is staircase search on a Young tableau: start at bottom-left and move up while negative, right while non-negative.",
+      "Each step either discards a row of non-negatives or a column of negatives, so the whole count is O(m + n)."
+    ],
+    "pitfall": "Starting at the wrong corner (top-left), which does not give a monotone decision."
+  },
+  {
+    "name": "Minimum Time Takes to Reach Destination Without Drowning",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-takes-to-reach-destination-without-drowning",
+    "difficulty": "Hard",
+    "ask": "On a grid of S (start), D (destination), . (empty), X (stone), and * (flooded), you move one cell per second while flooding spreads one cell per second to adjacent empties. Find the minimum seconds to reach D without stepping on flooded or about-to-flood cells, or -1.",
+    "concepts": [
+      "BFS",
+      "multi-source flood",
+      "time-dependent obstacles",
+      "shortest path"
+    ],
+    "atlas": [
+      "H3",
+      "H9"
+    ],
+    "hints": [
+      "This is time-aware BFS: flooding is a multi-source BFS from all * cells, giving each cell a flood time.",
+      "Then BFS the player where a cell is usable only if arrival time < flood time; the destination is never flooded."
+    ],
+    "pitfall": "Treating flooding as static obstacles, or allowing the player to arrive exactly when a cell floods."
+  },
+  {
+    "name": "Smallest Rectangle Enclosing Black Pixels",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-rectangle-enclosing-black-pixels",
+    "difficulty": "Hard",
+    "ask": "Given a binary image where all black pixels form one connected region and one known black pixel (x, y), find the area of the smallest axis-aligned rectangle enclosing all black pixels in sub-O(mn) time.",
+    "concepts": [
+      "binary search on boundaries",
+      "monotone rows/cols",
+      "O(m log n + n log m)",
+      "matrix"
+    ],
+    "atlas": [
+      "B1",
+      "B5"
+    ],
+    "hints": [
+      "This is binary search on the four boundaries: each boundary is the first/last row or column containing any black pixel.",
+      "Because black pixels form one connected component, a row/column boundary search is monotone; binary search each of the four edges."
+    ],
+    "pitfall": "Scanning the whole matrix (violating the sub-O(mn) requirement), or searching boundaries without monotonicity."
+  },
+  {
+    "name": "Minimize Maximum Value in a Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-maximum-value-in-a-grid",
+    "difficulty": "Hard",
+    "ask": "Given a grid of distinct positive integers, replace each value with a positive integer preserving relative order along every row and column, minimizing the overall maximum. Return the resulting matrix.",
+    "concepts": [
+      "DAG longest path",
+      "topological order",
+      "relative order",
+      "minimize max"
+    ],
+    "atlas": [
+      "E12",
+      "H7"
+    ],
+    "hints": [
+      "This is DP on a DAG: cells are nodes with edges from smaller to larger neighbors in the same row/column.",
+      "The minimal value at each cell is 1 plus the max of its in-neighbors' values; process cells in increasing original value order."
+    ],
+    "pitfall": "Updating cells in row-major order instead of value order, so dependencies are not yet final."
+  },
+  {
+    "name": "Kth Smallest Number in Multiplication Table",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/kth-smallest-number-in-multiplication-table",
+    "difficulty": "Hard",
+    "ask": "Given m, n, and k, find the kth smallest value in the m x n multiplication table where entry (i, j) = i * j (1-indexed), without building the table.",
+    "concepts": [
+      "binary search on answer",
+      "monotone count",
+      "value range",
+      "O(m log(mn))"
+    ],
+    "atlas": [
+      "B3"
+    ],
+    "hints": [
+      "This is binary search on the answer value: for a candidate v, count how many table entries are <= v.",
+      "Counting is O(m) using per-row min(n, v // i); feasibility is monotone in v."
+    ],
+    "pitfall": "Building the full table (O(mn) memory/time), or counting with off-by-one in the row contribution."
+  },
+  {
+    "name": "Swim in Rising Water",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/swim-in-rising-water",
+    "difficulty": "Hard",
+    "ask": "Given an n x n grid of unique elevations, water rises one unit per second. Find the minimum time t such that a path exists from (0,0) to (n-1,n-1) where every cell on the path has elevation <= t.",
+    "concepts": [
+      "Dijkstra",
+      "minimax path",
+      "binary search on time",
+      "union-find"
+    ],
+    "atlas": [
+      "H9"
+    ],
+    "hints": [
+      "This is a minimax path problem: minimize the maximum elevation along a path, solvable by Dijkstra with max instead of sum.",
+      "Alternatively binary-search on t and BFS connectivity; both are monotone in t."
+    ],
+    "pitfall": "Using sum-of-weights Dijkstra instead of max-of-weights, or assuming diagonal moves are allowed."
+  },
+  {
+    "name": "Best Meeting Point",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/best-meeting-point",
+    "difficulty": "Hard",
+    "ask": "Given a binary grid where 1s are friends' homes, find the cell minimizing the sum of Manhattan distances to all friends.",
+    "concepts": [
+      "Manhattan median",
+      "independent dimensions",
+      "coordinate sorting",
+      "O(mn log(mn))"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "This is a separable optimization: Manhattan distance splits into x and y, so minimize each dimension independently.",
+      "Collect row and column coordinates of all 1s, sort each, and take the median (middle element) for each dimension."
+    ],
+    "pitfall": "Searching all cells (O(mn * friends)) instead of using the median, or coupling x and y."
+  },
+  {
+    "name": "Game of Life",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/game-of-life",
+    "difficulty": "Medium",
+    "ask": "Given an m x n board of 0s (dead) and 1s (alive), update it to the next generation in place using Conway's rules, where all updates are simultaneous.",
+    "concepts": [
+      "in-place encoding",
+      "neighbor counting",
+      "simultaneous update",
+      "state bits"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "This is simultaneous update in place: reads must see old state while writes record new state.",
+      "Encode transitions with sentinel values (e.g., 2 = alive->dead, 3 = dead->alive), count live neighbors from the low bits, then decode in a second pass."
+    ],
+    "pitfall": "Overwriting cells before all neighbors are counted, so reads see new state."
+  },
+  {
+    "name": "Toeplitz Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/toeplitz-matrix",
+    "difficulty": "Easy",
+    "ask": "Determine whether a matrix is Toeplitz: every top-left to bottom-right diagonal has identical elements, i.e., mat[i][j] == mat[i+1][j+1] whenever in bounds.",
+    "concepts": [
+      "diagonal property",
+      "O(mn) check",
+      "streaming rows",
+      "constant memory"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is a local diagonal check: verify mat[i][j] == mat[i+1][j+1] for all valid i, j.",
+      "For the streaming variant, keep only the previous row and compare shifted columns."
+    ],
+    "pitfall": "Checking anti-diagonals instead of main diagonals, or reading out of bounds."
+  },
+  {
+    "name": "Diagonal Traverse",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/diagonal-traverse",
+    "difficulty": "Medium",
+    "ask": "Return all elements of an m x n matrix in diagonal order, where diagonals alternate direction (up-right, then down-left, and so on).",
+    "concepts": [
+      "diagonal grouping",
+      "r+c key",
+      "direction alternation",
+      "index bookkeeping"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is traversal by anti-diagonal: cells with the same r + c belong to one diagonal.",
+      "Group by r+c, reverse every other group, then concatenate; or use a direction vector with turn rules."
+    ],
+    "pitfall": "Forgetting to alternate direction per diagonal, or mishandling non-square matrices."
+  },
+  {
+    "name": "Search a 2D Matrix II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/search-a-2d-matrix-ii",
+    "difficulty": "Medium",
+    "ask": "Given an m x n matrix where each row and each column is sorted ascending, determine whether a target value exists, in better than O(mn).",
+    "concepts": [
+      "staircase search",
+      "Young tableau",
+      "O(m+n) time",
+      "O(1) space"
+    ],
+    "atlas": [
+      "B1"
+    ],
+    "hints": [
+      "This is staircase search: start at top-right (or bottom-left), which gives a monotone decision.",
+      "If current > target move left; if current < target move down; each step eliminates a row or column."
+    ],
+    "pitfall": "Starting at top-left, which gives no monotone direction, or assuming full sortedness for binary search."
+  },
+  {
+    "name": "Reshape the Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reshape-the-matrix",
+    "difficulty": "Easy",
+    "ask": "Reshape an m x n matrix into r x c preserving row-major order, returning the original matrix unchanged if the reshape is impossible.",
+    "concepts": [
+      "index mapping",
+      "row-major order",
+      "bounds check",
+      "flattening"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is index arithmetic: flat index k maps to (k // c, k % c) in the new matrix.",
+      "Return the original if m*n != r*c; otherwise stream elements in row-major order."
+    ],
+    "pitfall": "Returning a new matrix when impossible instead of the original, or wrong flat indexing."
+  },
+  {
+    "name": "Image Smoother",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/image-smoother",
+    "difficulty": "Easy",
+    "ask": "Given a grayscale image matrix, replace each cell with the floor of the average of itself and its valid 8-neighbors (in bounds).",
+    "concepts": [
+      "neighbor aggregation",
+      "bounds checks",
+      "direction arrays",
+      "averaging"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is neighbor aggregation: for each cell sum valid neighbors and divide by their count.",
+      "Use a direction array of 8 offsets and floor the average; write into a new matrix to avoid using updated values."
+    ],
+    "pitfall": "Updating in place and reading already-smoothed values, or integer division before summing."
+  },
+  {
+    "name": "Find Winner on a Tic Tac Toe Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-winner-on-a-tic-tac-toe-game",
+    "difficulty": "Easy",
+    "ask": "Given a sequence of moves on a 3x3 Tic-Tac-Toe board (A plays X first, B plays O), determine whether A wins, B wins, the game is a draw, or it is still pending.",
+    "concepts": [
+      "board simulation",
+      "win detection",
+      "move parity",
+      "3x3 rules"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is board simulation: place marks by move parity, then check rows, columns, and diagonals.",
+      "A win requires exactly three in a line; with 9 moves and no win it is a draw, fewer with no win is pending."
+    ],
+    "pitfall": "Declaring a win before checking all lines, or ignoring that both cannot win."
+  },
+  {
+    "name": "Available Captures for Rook",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/available-captures-for-rook",
+    "difficulty": "Easy",
+    "ask": "On an 8x8 board with one white rook, white bishops, black pawns, and empty squares, return how many pawns the rook can capture (blocked by bishops, stopped by pawns).",
+    "concepts": [
+      "line of sight",
+      "4 directions",
+      "blocking pieces",
+      "grid scan"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is line-of-sight scanning: from the rook, scan each of the four directions until a piece or edge.",
+      "A pawn in that direction counts if no bishop blocks it first; bishops block without counting."
+    ],
+    "pitfall": "Continuing past a blocking bishop, or scanning all cells instead of stopping at first piece."
+  },
+  {
+    "name": "Richest Customer Wealth",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/richest-customer-wealth",
+    "difficulty": "Easy",
+    "ask": "Given an m x n accounts matrix where accounts[i][j] is customer i's money in bank j, return the maximum row sum (richest customer's wealth).",
+    "concepts": [
+      "row sum",
+      "max aggregation",
+      "O(mn) time",
+      "O(1) space"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is row aggregation: wealth of a customer is the sum of their row.",
+      "Compute each row sum and track the maximum; no sorting needed."
+    ],
+    "pitfall": "Summing columns instead of rows, or returning the customer index instead of wealth."
+  },
+  {
+    "name": "Coloring A Border",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/coloring-a-border",
+    "difficulty": "Medium",
+    "ask": "Given a grid, a starting cell (row, col), and a color, color the border of the connected component (same original color, 4-directional) containing that cell, where border cells touch the grid edge or a different-colored cell.",
+    "concepts": [
+      "flood fill",
+      "connected component",
+      "border detection",
+      "in-place recolor"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is flood fill plus border classification: first identify the component, then recolor only border cells.",
+      "A cell is border if any 4-neighbor is out of bounds or has a different original color; use a visited marker or temporary color to avoid reprocessing."
+    ],
+    "pitfall": "Recoloring the whole component, or misclassifying interior cells as border."
+  },
+  {
+    "name": "Magic Squares In Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/magic-squares-in-grid",
+    "difficulty": "Medium",
+    "ask": "Count the number of contiguous 3x3 subgrids that are magic squares (distinct 1..9 with equal row, column, and diagonal sums).",
+    "concepts": [
+      "sliding window 3x3",
+      "magic square check",
+      "distinct values",
+      "O(mn)"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is a fixed-size subgrid scan: slide a 3x3 window and validate the magic property.",
+      "A 3x3 magic square must contain 1..9 exactly once and have magic sum 15; check rows, columns, and both diagonals."
+    ],
+    "pitfall": "Ignoring the distinct 1..9 requirement, or checking sums without verifying all values are present."
+  },
+  {
+    "name": "Battleships in a Board",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/battleships-in-a-board",
+    "difficulty": "Medium",
+    "ask": "Given an m x n board of 'X' (ship) and '.' (water), where ships are horizontal/vertical, size >= 1, and separated by at least one empty cell, return the number of ships.",
+    "concepts": [
+      "component counting",
+      "ship detection",
+      "top-left anchor",
+      "O(mn)"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is component counting with a twist: count only ship 'heads' (top-leftmost cell of each ship).",
+      "A cell is a head if it is 'X' and neither its top nor left neighbor is 'X'; no need for full flood fill."
+    ],
+    "pitfall": "Counting every 'X' cell, or using flood fill that mutates the board unnecessarily."
+  },
+  {
+    "name": "Special Positions in a Binary Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/special-positions-in-a-binary-matrix",
+    "difficulty": "Easy",
+    "ask": "Count positions (i, j) in a binary matrix where mat[i][j] == 1 and every other entry in row i and column j is 0.",
+    "concepts": [
+      "row/col counts",
+      "O(mn) preprocessing",
+      "special cell",
+      "prefix sums"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is a counting problem: precompute row sums and column sums.",
+      "A 1 at (i,j) is special iff rowSum[i] == 1 and colSum[j] == 1."
+    ],
+    "pitfall": "Checking each cell by scanning its row and column (O(mn(m+n))) instead of precomputing sums."
+  },
+  {
+    "name": "Matrix Diagonal Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/matrix-diagonal-sum",
+    "difficulty": "Easy",
+    "ask": "Given a square matrix, return the sum of elements on both the primary and secondary diagonals, counting the center cell only once for odd n.",
+    "concepts": [
+      "diagonal indexing",
+      "center dedup",
+      "O(n) time",
+      "O(1) space"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is diagonal indexing: primary is (i,i), secondary is (i, n-1-i).",
+      "Sum both and subtract mat[n//2][n//2] when n is odd to avoid double counting the center."
+    ],
+    "pitfall": "Double counting the center cell on odd-sized matrices."
+  },
+  {
+    "name": "Check if Matrix Is X-Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-matrix-is-x-matrix",
+    "difficulty": "Easy",
+    "ask": "A square matrix is an X-Matrix if all elements on both diagonals are non-zero and all off-diagonal elements are zero. Return true/false.",
+    "concepts": [
+      "diagonal classification",
+      "O(n^2) check",
+      "X pattern",
+      "index test"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is classification by position: an element is on a diagonal iff i == j or i + j == n - 1.",
+      "Verify non-zero on diagonals and zero elsewhere in one pass."
+    ],
+    "pitfall": "Using i == j only (missing the anti-diagonal), or checking n < 3 edge cases incorrectly."
+  },
+  {
+    "name": "Largest Local Values in a Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/largest-local-values-in-a-matrix",
+    "difficulty": "Easy",
+    "ask": "Given an n x n matrix, build an (n-2) x (n-2) matrix where each entry is the maximum of the 3x3 submatrix centered at the corresponding position.",
+    "concepts": [
+      "3x3 window",
+      "max aggregation",
+      "O(n^2) time",
+      "sliding max"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is a fixed 3x3 window max: for each valid top-left, scan the 3x3 block.",
+      "O(n^2 * 9) is fine for n <= 100; no need for a sliding-window deque."
+    ],
+    "pitfall": "Off-by-one in the output dimensions (n-2, not n-1), or including out-of-bounds cells."
+  },
+  {
+    "name": "Row With Maximum Ones",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/row-with-maximum-ones",
+    "difficulty": "Easy",
+    "ask": "Given a binary matrix, return the index of the row with the most 1s (smallest index on ties) along with that count.",
+    "concepts": [
+      "row counting",
+      "max tracking",
+      "tie-breaking",
+      "O(mn)"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is row aggregation with tie-breaking: count 1s per row and keep the best (smallest index on ties).",
+      "If rows are sorted, binary search the first 1 per row for O(m log n)."
+    ],
+    "pitfall": "Updating the best on equal counts (breaking the smallest-index tie rule), or assuming sorted rows."
+  },
+  {
+    "name": "Find the Width of Columns of a Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-width-of-columns-of-a-grid",
+    "difficulty": "Easy",
+    "ask": "Given a grid of integers, return an array where each entry is the maximum string length (including minus sign) among the integers in that column.",
+    "concepts": [
+      "column aggregation",
+      "string length",
+      "O(mn) time",
+      "O(n) space"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is column aggregation: for each column, track the max decimal string length.",
+      "Convert each number to string and take len; account for the minus sign on negatives."
+    ],
+    "pitfall": "Measuring numeric magnitude instead of character count, or ignoring negative signs."
+  },
+  {
+    "name": "Matrix Similarity After Cyclic Shifts",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/matrix-similarity-after-cyclic-shifts",
+    "difficulty": "Easy",
+    "ask": "Given a matrix and k, apply k cyclic shifts (even rows left by 1, odd rows right by 1) and return whether the result equals the original.",
+    "concepts": [
+      "cyclic shift",
+      "periodicity",
+      "row parity",
+      "modular arithmetic"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "This is periodicity: a row returns to itself after a number of shifts equal to its length.",
+      "Reduce k modulo n per row; even rows shift left, odd rows shift right; compare to original."
+    ],
+    "pitfall": "Simulating k full shifts (up to 50) naively when modular reduction suffices, or wrong parity."
+  },
+  {
+    "name": "Modify the Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/modify-the-matrix",
+    "difficulty": "Easy",
+    "ask": "Given a matrix where -1 marks a hole, build an answer matrix where each -1 is replaced by the maximum value in its column (other cells unchanged).",
+    "concepts": [
+      "column max",
+      "hole filling",
+      "two-pass",
+      "O(mn)"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "This is two-pass: first compute each column's max ignoring -1, then fill holes.",
+      "Each column is guaranteed at least one non-negative, so the max is well-defined."
+    ],
+    "pitfall": "Computing the column max including -1 (which would be -1 if all else negative), or mutating while scanning."
+  },
+  {
+    "name": "Check if Grid Satisfies Conditions",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-grid-satisfies-conditions",
+    "difficulty": "Easy",
+    "ask": "Given an n x m grid, return true if every cell equals the one below it and differs from the one to its right.",
+    "concepts": [
+      "local property check",
+      "vertical equality",
+      "horizontal inequality",
+      "O(mn)"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is a local predicate check over all adjacent pairs.",
+      "Verify grid[i][j] == grid[i+1][j] and grid[i][j] != grid[i][j+1] for all valid indices."
+    ],
+    "pitfall": "Checking only some pairs, or off-by-one at the last row/column."
+  },
+  {
+    "name": "Make a Square with the Same Color",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/make-a-square-with-the-same-color",
+    "difficulty": "Easy",
+    "ask": "Given a 3x3 grid of 'B'/'W', determine if you can make some 2x2 square all one color by changing at most one cell.",
+    "concepts": [
+      "2x2 window",
+      "hamming distance",
+      "at most one change",
+      "small grid"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is a small exhaustive check: try each of the four 2x2 windows.",
+      "A 2x2 window can be made uniform with <=1 change iff at least 3 of its cells already share a color."
+    ],
+    "pitfall": "Checking the whole 3x3 instead of 2x2 windows, or requiring zero changes."
+  },
+  {
+    "name": "Snake in Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/snake-in-matrix",
+    "difficulty": "Easy",
+    "ask": "On an n x n grid numbered row-major from 0, a snake starts at (0,0); apply a list of UP/DOWN/LEFT/RIGHT commands and return the final cell's value.",
+    "concepts": [
+      "position tracking",
+      "command simulation",
+      "row-major index",
+      "O(commands)"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is command simulation: maintain (r, c) and apply each move.",
+      "Final value = r * n + c; inputs guarantee in-bounds moves."
+    ],
+    "pitfall": "Computing the value as c * n + r, or updating r/c in the wrong direction."
+  },
+  {
+    "name": "Zigzag Grid Traversal With Skip",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/zigzag-grid-traversal-with-skip",
+    "difficulty": "Easy",
+    "ask": "Traverse an n x m grid in zigzag row order (left-to-right on even rows, right-to-left on odd rows), collecting every other visited element starting with the first.",
+    "concepts": [
+      "zigzag traversal",
+      "alternating direction",
+      "index parity",
+      "skip pattern"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is zigzag traversal with a skip: walk rows in alternating directions and take every other element.",
+      "Track a global visited counter; include an element when its counter is even."
+    ],
+    "pitfall": "Resetting the skip counter per row instead of globally, or reversing the wrong rows."
+  },
+  {
+    "name": "Flip Square Submatrix Vertically",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/flip-square-submatrix-vertically",
+    "difficulty": "Easy",
+    "ask": "Given a grid and (x, y, k), vertically flip (reverse rows of) the k x k submatrix whose top-left is (x, y), in place.",
+    "concepts": [
+      "submatrix flip",
+      "in-place swap",
+      "row reversal",
+      "bounds"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "This is an in-place submatrix transform: reverse the row order within the k x k block.",
+      "Swap row x+i with row x+k-1-i for i in 0..k/2, restricted to columns y..y+k-1."
+    ],
+    "pitfall": "Flipping columns instead of rows, or swapping the full rows instead of the submatrix columns."
+  },
+  {
+    "name": "Alphabet Board Path",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/alphabet-board-path",
+    "difficulty": "Medium",
+    "ask": "On a 5x5 (plus 'z' on its own row) alphabet board, starting at 'a', produce a sequence of U/D/L/R/! moves to spell a target string, staying in bounds.",
+    "concepts": [
+      "coordinate mapping",
+      "path construction",
+      "special 'z' row",
+      "ordering of moves"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is coordinate pathfinding on a fixed board: map each letter to (row, col), then move between consecutive targets.",
+      "Handle 'z' specially (row 5, col 0); order horizontal/vertical moves to avoid leaving the board (e.g., move vertically before horizontal when going to/from z)."
+    ],
+    "pitfall": "Moving horizontally first near 'z', which steps off the board."
+  },
+  {
+    "name": "Print Words Vertically",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/print-words-vertically",
+    "difficulty": "Medium",
+    "ask": "Given a sentence, return the words printed vertically: column i contains the i-th character of each word, padded with spaces for shorter words, with trailing spaces stripped.",
+    "concepts": [
+      "column extraction",
+      "padding",
+      "trailing trim",
+      "O(total chars)"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is column-wise extraction over words: output length equals the longest word.",
+      "For each column index, build a string from each word's character (or space), then rstrip."
+    ],
+    "pitfall": "Not stripping trailing spaces, or padding with the wrong count."
+  },
+  {
+    "name": "Matrix Block Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/matrix-block-sum",
+    "difficulty": "Medium",
+    "ask": "Given an m x n matrix and k, return a matrix where each cell is the sum of all elements within Chebyshev distance k (clamped to bounds).",
+    "concepts": [
+      "2D prefix sum",
+      "range sum query",
+      "O(mn) after build",
+      "bounds clamping"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "This is a 2D prefix-sum problem: build prefix sums once, then each answer cell is an O(1) range query.",
+      "Clamp the rectangle [i-k, i+k] x [j-k, j+k] to matrix bounds before querying."
+    ],
+    "pitfall": "Recomputing each block sum naively (O(k^2) per cell), or wrong prefix-sum indexing."
+  },
+  {
+    "name": "Sort the Matrix Diagonally",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sort-the-matrix-diagonally",
+    "difficulty": "Medium",
+    "ask": "Sort each top-left to bottom-right diagonal of an m x n matrix in ascending order, in place.",
+    "concepts": [
+      "diagonal grouping",
+      "per-diagonal sort",
+      "r-c key",
+      "O(mn log(min(m,n)))"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is diagonal grouping: cells with the same (r - c) lie on one diagonal.",
+      "Collect each diagonal, sort it, and write it back in the same order."
+    ],
+    "pitfall": "Grouping by r + c (anti-diagonals) instead of r - c, or writing back in wrong order."
+  },
+  {
+    "name": "Largest Magic Square",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/largest-magic-square",
+    "difficulty": "Medium",
+    "ask": "Given an m x n integer matrix, return the side length of the largest square subgrid that is a magic square (equal row, column, and diagonal sums).",
+    "concepts": [
+      "magic square",
+      "prefix sums",
+      "subgrid scan",
+      "O(mn * min(m,n))"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "This is subgrid validation with prefix sums: try side lengths from large to small and validate.",
+      "Use 2D prefix sums for O(1) row/column/diagonal sum checks per candidate."
+    ],
+    "pitfall": "Checking only sums without ensuring the full k x k is tested, or O(n^4) without prefix sums."
+  },
+  {
+    "name": "Cyclically Rotating a Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/cyclically-rotating-a-grid",
+    "difficulty": "Medium",
+    "ask": "Given an m x n matrix (both dimensions even) and k, rotate each concentric rectangular layer counter-clockwise by k positions, in place.",
+    "concepts": [
+      "layer extraction",
+      "ring rotation",
+      "mod k",
+      "in-place write-back"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "This is ring rotation: extract each layer into a 1D list, rotate by k mod length, write back.",
+      "Layer boundaries shrink by 1 each ring; handle k with modulo to avoid full rotations."
+    ],
+    "pitfall": "Rotating clockwise instead of counter-clockwise, or not reducing k modulo layer length."
+  },
+  {
+    "name": "Find All Groups of Farmland",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-all-groups-of-farmland",
+    "difficulty": "Medium",
+    "ask": "Given a binary matrix where 1s form disjoint axis-aligned rectangles, return the top-left and bottom-right corners of every rectangle.",
+    "concepts": [
+      "rectangle detection",
+      "DFS/BFS",
+      "corner expansion",
+      "O(mn)"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is component/rectangle detection: each farmland group is a maximal rectangle.",
+      "For each unvisited 1, expand right and down to find the rectangle's bottom-right corner, then mark visited."
+    ],
+    "pitfall": "Using full flood fill when rectangle expansion suffices, or not marking cells visited."
+  },
+  {
+    "name": "Check if Word Can Be Placed In Crossword",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-word-can-be-placed-in-crossword",
+    "difficulty": "Medium",
+    "ask": "Given a crossword board (' ', '#', or letters) and a word, return true if the word fits in some contiguous run bounded by edges or '#' in any of the four directions, matching letters or empty cells.",
+    "concepts": [
+      "run detection",
+      "bounded segments",
+      "4 directions",
+      "letter matching"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is run scanning: find maximal contiguous non-# segments in each row and column.",
+      "A segment of length exactly word.length is valid if each cell is ' ' or matches the corresponding letter."
+    ],
+    "pitfall": "Allowing segments not bounded by '#' or edges, or reversing direction incorrectly."
+  },
+  {
+    "name": "Decode the Slanted Ciphertext",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/decode-the-slanted-ciphertext",
+    "difficulty": "Medium",
+    "ask": "Given an encoded string produced by writing text diagonally into a matrix with a given number of rows and reading row by row, decode it back to the original text (no trailing spaces).",
+    "concepts": [
+      "diagonal reconstruction",
+      "matrix indexing",
+      "slanted cipher",
+      "O(rows*cols)"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is diagonal reconstruction: rebuild the matrix by filling rows, then read along diagonals.",
+      "The number of columns is derived from the encoded length and rows; read diagonals starting at (0, c) for each top-row column."
+    ],
+    "pitfall": "Including trailing spaces in the output, or wrong column count."
+  },
+  {
+    "name": "Count Unguarded Cells in the Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-unguarded-cells-in-the-grid",
+    "difficulty": "Medium",
+    "ask": "Given m, n, and lists of guard and wall positions, return the number of unoccupied cells not visible to any guard (line of sight blocked by walls or other guards).",
+    "concepts": [
+      "line of sight",
+      "4 directions",
+      "blocking",
+      "grid marking"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is line-of-sight marking: from each guard, mark cells in all four directions until a wall or guard.",
+      "Use a visited/guarded grid; walls and guards are occupied and not counted."
+    ],
+    "pitfall": "Not stopping at walls/guards, or counting occupied cells as unguarded."
+  },
+  {
+    "name": "Maximum Sum of an Hourglass",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-sum-of-an-hourglass",
+    "difficulty": "Medium",
+    "ask": "Given an m x n matrix, return the maximum sum over all 3x3 hourglass shapes (top row of 3, middle center, bottom row of 3).",
+    "concepts": [
+      "fixed shape scan",
+      "3x3 window",
+      "O(mn) time",
+      "sum aggregation"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is a fixed-shape scan: slide the hourglass and sum its 7 cells.",
+      "O(mn) with direct summation is fine for 150x150; no prefix sums needed."
+    ],
+    "pitfall": "Rotating the hourglass (not allowed), or off-by-one in window bounds."
+  },
+  {
+    "name": "Check Knight Tour Configuration",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-knight-tour-configuration",
+    "difficulty": "Medium",
+    "ask": "Given an n x n grid where each cell holds its visit step (starting 0 at top-left), return true if it forms a valid knight tour (every step is a legal knight move covering all cells).",
+    "concepts": [
+      "knight moves",
+      "step validation",
+      "tour check",
+      "O(n^2)"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is validation: check start is (0,0) with value 0, all values 0..n^2-1 present, and each consecutive pair is a knight move.",
+      "Build a position map from value to cell to verify adjacent steps."
+    ],
+    "pitfall": "Only checking move legality without verifying all cells are visited exactly once."
+  },
+  {
+    "name": "Sparse Matrix Multiplication",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sparse-matrix-multiplication",
+    "difficulty": "Medium",
+    "ask": "Multiply two sparse matrices mat1 (m x k) and mat2 (k x n), returning the m x n result, exploiting sparsity.",
+    "concepts": [
+      "sparse representation",
+      "row-wise multiply",
+      "O(nonzero products)",
+      "hash map"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is sparse multiplication: store non-zero entries and multiply only those.",
+      "For each non-zero in mat1 row, add its contribution to result columns where mat2 has non-zeros."
+    ],
+    "pitfall": "Doing dense O(mkn) multiplication ignoring sparsity, or misaligning indices."
+  },
+  {
+    "name": "Valid Word Square",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/valid-word-square",
+    "difficulty": "Easy",
+    "ask": "Given an array of strings, return true if the kth row equals the kth column for every valid k (ragged rows allowed).",
+    "concepts": [
+      "row/column equality",
+      "ragged handling",
+      "O(total chars)",
+      "index bounds"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is row/column comparison: words[k] must equal the kth column read top-to-bottom.",
+      "Handle ragged lengths by treating missing characters as absent; compare lengths first."
+    ],
+    "pitfall": "Indexing out of bounds on ragged rows, or comparing without length checks."
+  },
+  {
+    "name": "Candy Crush",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/candy-crush",
+    "difficulty": "Medium",
+    "ask": "Simulate Candy Crush: repeatedly find horizontal/vertical runs of 3+ same candies, crush them to 0, apply gravity per column, until stable. Return the final board.",
+    "concepts": [
+      "simulation loop",
+      "run detection",
+      "gravity",
+      "in-place marking"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is iterative simulation: mark runs, crush, apply gravity, repeat until no crush.",
+      "Mark cells to crush (e.g., negate) so detection and crushing are separate passes; then drop non-zero per column."
+    ],
+    "pitfall": "Crushing before marking all runs (missing simultaneous crushes), or gravity in wrong direction."
+  },
+  {
+    "name": "Projection Area of 3D Shapes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/projection-area-of-3d-shapes",
+    "difficulty": "Easy",
+    "ask": "Given an n x n grid of tower heights, return the total area of top, front, and side projections of the resulting 3D shape.",
+    "concepts": [
+      "projection counting",
+      "top view",
+      "max per row/col",
+      "O(n^2)"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is projection counting: top = number of non-zero cells; front = sum of row maxima; side = sum of column maxima.",
+      "Each projection is independent and O(n^2) total."
+    ],
+    "pitfall": "Counting top projection as sum of heights, or confusing row vs column for side view."
+  },
+  {
+    "name": "Delete Columns to Make Sorted",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/delete-columns-to-make-sorted",
+    "difficulty": "Easy",
+    "ask": "Given an array of equal-length strings forming a grid, count columns that are not lexicographically sorted top-to-bottom (those must be deleted).",
+    "concepts": [
+      "column sort check",
+      "lexicographic order",
+      "O(n * len)",
+      "counting"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is a column-wise sortedness check: a column is bad if any adjacent pair is out of order.",
+      "For each column, scan top to bottom and count columns with any descent."
+    ],
+    "pitfall": "Comparing full strings instead of single characters, or checking rows instead of columns."
+  },
+  {
+    "name": "Determine Whether Matrix Can Be Obtained By Rotation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/determine-whether-matrix-can-be-obtained-by-rotation",
+    "difficulty": "Easy",
+    "ask": "Given two n x n binary matrices, determine whether mat can equal target after 0, 90, 180, or 270 degree clockwise rotation.",
+    "concepts": [
+      "rotation comparison",
+      "4 orientations",
+      "in-place rotate",
+      "O(n^2)"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "This is orientation enumeration: compare target against mat and its 3 rotations.",
+      "Reuse the rotate-90 primitive (transpose + row reverse) to generate each orientation."
+    ],
+    "pitfall": "Rotating in the wrong direction or comparing after mutating the original."
+  },
+  {
+    "name": "Remove All Ones With Row and Column Flips",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-all-ones-with-row-and-column-flips",
+    "difficulty": "Medium",
+    "ask": "Given an m×n binary matrix, you may flip any row or column (0↔1) any number of times. Decide whether it can be turned into an all-zero matrix. m,n up to 300.",
+    "concepts": [
+      "binary matrix",
+      "row/column flips",
+      "parity invariant"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "Notice that flipping a row is forced once you decide the first row's fate; the real question is column consistency.",
+      "Each row must be either identical to the first row or its bitwise complement; otherwise no sequence of flips works."
+    ],
+    "pitfall": "Forgetting that column flips are shared across rows, so a single inconsistent row makes the whole transformation impossible."
+  },
+  {
+    "name": "Count Artifacts That Can Be Extracted",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-artifacts-that-can-be-extracted",
+    "difficulty": "Medium",
+    "ask": "An n×n grid hides rectangular artifacts; given their bounding boxes and a list of excavated cells, count how many artifacts have every cell excavated. n up to 1000, up to 1e5 artifacts/digs.",
+    "concepts": [
+      "grid coverage",
+      "set lookup",
+      "rectangle membership"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "Think of each dig as marking a cell; an artifact is extractable only when all cells in its rectangle are marked.",
+      "Store excavated cells in a hash set and test each artifact's full cell range, or count digs per artifact."
+    ],
+    "pitfall": "Checking only the corners of an artifact's rectangle instead of every cell it occupies."
+  },
+  {
+    "name": "Spiral Matrix IV",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/spiral-matrix-iv",
+    "difficulty": "Medium",
+    "ask": "Given m,n and the head of a linked list, fill an m×n matrix in clockwise spiral order starting at (0,0); pad any leftover cells with -1. m×n up to 1e5.",
+    "concepts": [
+      "spiral traversal",
+      "boundary pointers",
+      "linked list consumption"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "This is a spiral fill: walk the top row, right column, bottom row, left column, then shrink the four boundaries.",
+      "Re-check bounds before each of the four walks to avoid double-emitting on single-row or single-column matrices."
+    ],
+    "pitfall": "Emitting the bottom row or left column again when the matrix has collapsed to one row or one column."
+  },
+  {
+    "name": "Match Alphanumerical Pattern in Matrix I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/match-alphanumerical-pattern-in-matrix-i",
+    "difficulty": "Medium",
+    "ask": "In an m×n integer board, find the top-left corner of the first r×c submatrix matching a character pattern: digits must match exactly, letters map to unique integers 0–999 consistently. Return [i,j] or empty.",
+    "concepts": [
+      "submatrix matching",
+      "bijective mapping",
+      "pattern search"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "Try every possible top-left position; for each, build and verify a digit/letter mapping as you scan cells.",
+      "A letter's first occurrence fixes its value; later occurrences must agree, and two letters can never share a value."
+    ],
+    "pitfall": "Accepting a mapping where two different letters map to the same integer."
+  },
+  {
+    "name": "Find the Minimum Area to Cover All Ones II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-minimum-area-to-cover-all-ones-ii",
+    "difficulty": "Hard",
+    "ask": "Given a binary grid up to 30×30 with at least three 1s, partition coverage into three non-overlapping axis-aligned rectangles (boundaries may touch) covering all 1s; minimize the sum of their areas.",
+    "concepts": [
+      "rectangle partition",
+      "DP over splits",
+      "binary grid"
+    ],
+    "atlas": [
+      "E7"
+    ],
+    "hints": [
+      "The three rectangles are non-overlapping, so think of cutting the grid by horizontal or vertical lines into regions each handled by one rectangle.",
+      "A rectangle's minimal area for a region is the bounding box of the 1s inside it; search over split positions."
+    ],
+    "pitfall": "Allowing rectangles to overlap in the search, or forgetting that a region with no 1s still needs no rectangle."
+  },
+  {
+    "name": "Total Characters in String After Transformations II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/total-characters-in-string-after-transformations-ii",
+    "difficulty": "Hard",
+    "ask": "Given string s (up to 1e5), t up to 1e9 transformations, and nums[26] (1–25), each character expands into nums[c-'a'] consecutive cyclic letters; return final length mod 1e9+7.",
+    "concepts": [
+      "linear recurrence",
+      "matrix exponentiation",
+      "modular arithmetic"
+    ],
+    "atlas": [
+      "E7"
+    ],
+    "hints": [
+      "Only the count of each letter matters, not their order; track a 26-length count vector across transformations.",
+      "Because t is huge, the per-step linear map must be exponentiated (fast matrix power) rather than applied t times."
+    ],
+    "pitfall": "Applying transformations one character at a time or simulating the string directly, which explodes in size."
+  },
+  {
+    "name": "Sort Matrix by Diagonals",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sort-matrix-by-diagonals",
+    "difficulty": "Medium",
+    "ask": "Given an n×n integer matrix, sort each diagonal: bottom-left triangle including the main diagonal non-increasing, top-right triangle excluding the main diagonal non-decreasing. n up to 10.",
+    "concepts": [
+      "diagonal traversal",
+      "in-place sorting",
+      "direction split"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "Diagonals are identified by r-c (or r+c); group cells by that key, sort each group, then write back in the same diagonal order.",
+      "The main diagonal belongs to the non-increasing group; everything strictly above it is non-decreasing."
+    ],
+    "pitfall": "Sorting all diagonals the same way, or misclassifying which side of the main diagonal a diagonal belongs to."
+  },
+  {
+    "name": "Execution of All Suffix Instructions Staying in a Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/execution-of-all-suffix-instructions-staying-in-a-grid",
+    "difficulty": "Medium",
+    "ask": "On an n×n grid, a robot starts at startPos and runs suffixes of instruction string s (L/R/U/D). For each start index i, count how many instructions execute before leaving the grid or finishing. Return per-i counts.",
+    "concepts": [
+      "suffix simulation",
+      "grid bounds",
+      "reverse scan"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "Process start indices from last to first, maintaining the robot's position after the current suffix.",
+      "If the first move of suffix i stays in bounds, its count is 1 plus the count for suffix i+1 from the new position; otherwise 0."
+    ],
+    "pitfall": "Re-simulating each suffix from scratch, giving O(m²) instead of one reverse pass."
+  },
+  {
+    "name": "Image Overlap",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/image-overlap",
+    "difficulty": "Medium",
+    "ask": "Given two n×n binary matrices (n≤30), translate one (no rotation) horizontally/vertically by any amount, erasing out-of-bounds cells; maximize the number of positions where both have 1.",
+    "concepts": [
+      "translation",
+      "coordinate differences",
+      "frequency map"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "An overlap occurs for pairs of 1-cells whose relative offset matches; count how many 1-pairs share each offset.",
+      "Collect coordinates of 1s in each image and tally (r1-r2, c1-c2) differences in a map."
+    ],
+    "pitfall": "Trying all O(n⁴) translations by brute force instead of grouping by offset."
+  },
+  {
+    "name": "Bomb Enemy",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/bomb-enemy",
+    "difficulty": "Medium",
+    "ask": "Given an m×n grid of 'W' (wall), 'E' (enemy), '0' (empty), place one bomb in an empty cell to destroy enemies in its row and column until walls; maximize destroyed enemies. m,n up to 500.",
+    "concepts": [
+      "line of sight",
+      "wall barriers",
+      "row/column passes"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "Enemies are counted per contiguous segment between walls, not per whole row/column.",
+      "Do one pass per row to assign each empty cell a row-enemy count, then one pass per column to add the column count and take the max."
+    ],
+    "pitfall": "Counting all enemies in a row/column ignoring walls that block the blast."
+  },
+  {
+    "name": "Find the Degree of Each Vertex",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-degree-of-each-vertex",
+    "difficulty": "Easy",
+    "ask": "Given an n×n symmetric 0/1 adjacency matrix (no self-loops) for an undirected graph, return the degree of each vertex. n≤100.",
+    "concepts": [
+      "adjacency matrix",
+      "row sum",
+      "graph degree"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "In an adjacency matrix, the degree of vertex i is simply the sum of row i.",
+      "Since the matrix is symmetric with zero diagonal, each edge is counted once per endpoint."
+    ],
+    "pitfall": "Double-counting edges by summing both the row and column, or including the diagonal."
+  },
+  {
+    "name": "Maximum Consistent Columns in a Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-consistent-columns-in-a-grid",
+    "difficulty": "Hard",
+    "ask": "Given an m×n integer matrix and a limit, select a subsequence of columns (in order) maximizing length such that in every row the absolute difference between consecutive selected columns' values is at most limit. m,n≤250.",
+    "concepts": [
+      "column subsequence",
+      "consistency constraint",
+      "longest path/DAG"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "Two columns can be adjacent in the selection only if they are consistent across all rows; this defines a directed edge between column indices.",
+      "The answer is the longest chain of columns where each step satisfies the per-row bound, solvable as longest path in a DAG."
+    ],
+    "pitfall": "Treating it as a simple longest increasing subsequence on a single row, ignoring the other rows' constraints."
+  },
+  {
+    "name": "Matrix Cells in Distance Order",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/matrix-cells-in-distance-order",
+    "difficulty": "Easy",
+    "ask": "Given rows, cols and a center (rCenter,cCenter), return all cell coordinates ordered by nondecreasing Manhattan distance from the center. rows,cols≤100.",
+    "concepts": [
+      "Manhattan distance",
+      "bucket sort by distance",
+      "ordering"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "Manhattan distances range from 0 to rows+cols-2, so bucket cells by distance and emit buckets in increasing order.",
+      "Ties within a distance may appear in any order, so no secondary sort is needed."
+    ],
+    "pitfall": "Sorting all cells with a general comparator when a counting/bucket pass is simpler and sufficient."
+  },
+  {
+    "name": "Create Grid With Exactly One Path",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/create-grid-with-exactly-one-path",
+    "difficulty": "Easy",
+    "ask": "Given m,n (≤25), construct an m×n grid of '.' and '#' such that there is exactly one valid right/down path from (0,0) to (m-1,n-1). Return any valid grid.",
+    "concepts": [
+      "path counting",
+      "grid construction",
+      "obstacle placement"
+    ],
+    "atlas": [
+      "E7"
+    ],
+    "hints": [
+      "A single forced corridor from start to end yields exactly one path; block every cell that would create an alternative route.",
+      "Make the first row and first column (or a staircase) the only open cells, with all other cells blocked."
+    ],
+    "pitfall": "Leaving an extra opening that creates a second distinct path, or blocking the start/end cell."
+  },
+  {
+    "name": "Create Grid With Exactly K Paths I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/create-grid-with-exactly-k-paths-i",
+    "difficulty": "Medium",
+    "ask": "Given m,n (≤10) and k (≤4), construct an m×n grid of '.'/'#' with exactly k distinct right/down paths from (0,0) to (m-1,n-1), or return empty if impossible.",
+    "concepts": [
+      "path counting",
+      "grid construction",
+      "small k"
+    ],
+    "atlas": [
+      "E7"
+    ],
+    "hints": [
+      "With small k, you can shape a small open region whose path count equals k by combining a few independent choices.",
+      "Count paths on a candidate grid with DP to verify it has exactly k before returning."
+    ],
+    "pitfall": "Returning a grid without verifying its path count, or assuming any k is achievable for given dimensions."
+  },
+  {
+    "name": "Check if Move is Legal",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-move-is-legal",
+    "difficulty": "Medium",
+    "ask": "On an 8×8 board of '.', 'W', 'B', given an empty target cell and a color, decide if placing that color creates at least one good line: 3+ cells in a straight direction with the new cell as an endpoint, the other endpoint the same color, and all between opposite color.",
+    "concepts": [
+      "Othello/Reversi",
+      "line scanning",
+      "8 directions"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "For each of the 8 directions from the target cell, walk until you hit a wall/non-opposite cell and check the endpoint condition.",
+      "A good line requires the first cell in that direction to be opposite color and the terminating cell to be your color."
+    ],
+    "pitfall": "Treating a line with an empty cell or same-color cell in the middle as valid."
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "num": 26,
+  "id": "custom-data-structures",
+  "title": "Custom Data Structures",
+  "tagline": "Design questions are contracts: list the operations and their required costs, then compose standard structures until every line of the contract is met.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["I4", "I5", "I6", "I7", "I8"],
+  "sections": [
+    {
+      "h": "The contract-first method",
+      "md": "Write the operation table BEFORE coding: e.g. LRU = get O(1), put O(1), evict least-recent O(1). Then ask which primitive gives each cost:\n\n- O(1) lookup → hash map.\n- O(1) order update / eviction → doubly linked list (or OrderedDict).\n- O(1) random → array + index map with swap-delete.\n- O(log n) ordered query → balanced BST / heap / bisect.\n- O(1) amortized queue → deque or two stacks.\n\nCompose: map points INTO the order structure; both must be updated together on every operation. The invariant 'map and order structure agree' is the whole correctness argument."
+    },
+    {
+      "h": "LRU and LFU",
+      "viz": {
+        "type": "list",
+        "title": "LRU: DLL order = recency (head = most recent)",
+        "height": 170,
+        "speed": 1500,
+        "frames": [
+          { "nodes": [{ "v": "A" }, { "v": "B" }, { "v": "C" }], "labels": [{ "t": "after put A, put B, put C (cap 3)", "y": 20 }], "note": "Map: key→node. DLL: head=most recent, tail=eviction candidate." },
+          { "nodes": [{ "v": "B", "s": "hl" }, { "v": "A" }, { "v": "C" }], "labels": [{ "t": "get(B): move B to head", "y": 20 }], "note": "O(1): unlink B, push front. Map unchanged (same node)." },
+          { "nodes": [{ "v": "D", "s": "ok" }, { "v": "B" }, { "v": "A" }], "labels": [{ "t": "put(D): evict tail C, push D", "y": 20 }], "note": "Capacity full → tail (C, least recent) evicted; map entry deleted. <b>Map and DLL must agree after every op.</b>" }
+        ]
+      },
+      "md": "**LRU**: hash key→DLL node; get/put move node to head; evict tail. Python: OrderedDict.move_to_end / popitem(last=False).\n\n**LFU**: hash key→(value, freq); hash freq→DLL of keys; min_freq pointer. On freq increment move key between bucket lists; evict tail of min_freq bucket. All O(1) because bucket jumps are pointer ops.\n\n:::trap LFU tie-break\nWithin equal frequency, evict least-recently-used — bucket DLL order must be recency, and min_freq must update on every insert/evict.\n:::"
+    },
+    {
+      "h": "O(1) randomized and snapshot designs",
+      "md": "**Insert/Delete/getRandom O(1)**: array + value→index; delete swaps with last, fixes moved index, pops. Duplicates: value→set of indices. getRandom = uniform array pick.\n\n**Snapshot Array**: per-index list of (snap_id, value); set appends; snap returns counter++; get binary-searches last snap ≤ query. O(log snaps) get, O(1) set/snap.\n\n**Time-based KV**: same per-key timestamp list + bisect_right−1.\n\n**Underground System**: entry map id→(station, t); exit accumulates (sum, count) per pair; average on demand."
+    },
+    {
+      "h": "Iterators, counters, and lazy evaluation",
+      "md": "**Flatten Nested List**: stack of iterators; next() descends until scalar; hasNext peeks without consuming (cache lookahead).\n**BST Iterator**: controlled inorder — stack of left spine; next pops and pushes right spine; O(h) space, O(1) amortized.\n**Hit Counter / Moving Average**: deque of timestamps/events; pop expired from front; size or sum is the answer.\n**Logger Rate Limiter**: key→last-allowed time; allow if now − last ≥ 10.\n**Peeking/Zigzag iterators**: compose underlying iterators with a small state machine.\n\nThe contract word 'amortized' is your friend: expensive steps are rare and charged across the sequence."
+    },
+    {
+      "h": "Interview delivery for design rounds",
+      "md": "1. Restate operations + costs + capacity/eviction semantics. 2. Draw the composed structures and the shared invariant. 3. Code with small helpers (move_to_front, evict). 4. Walk one get/put/evict sequence aloud. 5. State complexities per operation and space. 6. Mention alternatives (OrderedDict vs manual DLL) and thread-safety/production notes if asked.\n\nDesign rounds score structure choice and invariant clarity more than code golf."
+    }
+  ],
+  "template": {
+    "title": "LRU (manual DLL) + randomized set",
+    "src": "class Node:\n    def __init__(self, k=0, v=0):\n        self.k, self.v = k, v\n        self.prev = self.next = None\n\nclass LRUCache:\n    def __init__(self, cap):\n        self.cap = cap; self.map = {}\n        self.head, self.tail = Node(), Node()\n        self.head.next, self.tail.prev = self.tail, self.head\n    def _remove(self, n):\n        n.prev.next, n.next.prev = n.next, n.prev\n    def _push_front(self, n):\n        n.next, n.prev = self.head.next, self.head\n        self.head.next.prev = n; self.head.next = n\n    def get(self, k):\n        if k not in self.map: return -1\n        n = self.map[k]; self._remove(n); self._push_front(n)\n        return n.v\n    def put(self, k, v):\n        if k in self.map:\n            n = self.map[k]; n.v = v\n            self._remove(n); self._push_front(n); return\n        if len(self.map) == self.cap:\n            lru = self.tail.prev\n            self._remove(lru); del self.map[lru.k]\n        n = Node(k, v); self.map[k] = n; self._push_front(n)\n\nimport random\nclass RandomizedSet:\n    def __init__(self): self.a = []; self.idx = {}\n    def insert(self, v):\n        if v in self.idx: return False\n        self.idx[v] = len(self.a); self.a.append(v); return True\n    def remove(self, v):\n        if v not in self.idx: return False\n        i = self.idx[v]; last = self.a[-1]\n        self.a[i] = last; self.idx[last] = i\n        self.a.pop(); del self.idx[v]; return True\n    def getRandom(self): return random.choice(self.a)"
+  },
+  "complexity": [
+    ["LRU / LFU", "O(1) per op", "O(capacity)"],
+    ["Randomized set", "O(1) per op", "O(n)"],
+    ["Snapshot / time-KV", "O(1) set, O(log s) get", "O(n · s)"],
+    ["Iterators", "O(1) amortized next", "O(h)/O(depth)"]
+  ],
+  "pitfalls": [
+    "Map and order structure disagreeing after an update.",
+    "LRU evicting head instead of tail (or vice versa by convention).",
+    "LFU min_freq not reset on insert of new key (freq 1).",
+    "Randomized delete forgetting to fix moved element's index.",
+    "Snapshot get using linear scan instead of binary search.",
+    "hasNext consuming elements (must peek).",
+    "Capacity 0 edge case."
+  ],
+  "selfTest": [
+    { "q": "LRU: why a doubly linked list rather than a heap of timestamps?", "a": "Move-to-front and tail eviction must be O(1); heap updates are O(log n). DLL + map gives both O(1)." },
+    { "q": "RandomizedSet delete: why swap-with-last?", "a": "Array pop from end is O(1); swapping keeps the array dense and uniform; only the moved element's index needs fixing." },
+    { "q": "LFU: what two maps and one pointer maintain O(1)?", "a": "key→(val,freq), freq→DLL of keys, min_freq; bucket jumps are pointer operations." }
+  ],
+  "problems": []
+}

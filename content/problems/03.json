@@ -1,0 +1,2848 @@
+[
+ {
+  "name": "Repeated DNA Sequences",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/repeated-dna-sequences",
+  "difficulty": "Medium",
+  "ask": "Given a DNA string over A/C/G/T, return every 10-letter substring that occurs more than once. The fixed window size and alphabet make a rolling hash or frequency map natural.",
+  "concepts": [
+   "fixed window",
+   "rolling hash",
+   "frequency map"
+  ],
+  "atlas": [
+   "A6",
+   "A8"
+  ],
+  "hints": [
+   "The window size is fixed at 10 — does the window ever change length?",
+   "Track seen 10-mers in a hash set; a second sighting marks a repeat."
+  ],
+  "pitfall": "Forgetting that overlapping occurrences count, or hashing the whole window each slide instead of updating in O(1)."
+ },
+ {
+  "name": "Sliding Window Maximum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sliding-window-maximum",
+  "difficulty": "Hard",
+  "ask": "For each position of a fixed-size window sliding across an integer array, report its maximum. A naive re-scan per window is O(nk); the fixed size plus need for a running extremum points to a monotonic structure.",
+  "concepts": [
+   "fixed window",
+   "monotonic deque",
+   "running max"
+  ],
+  "atlas": [
+   "A6",
+   "A9"
+  ],
+  "hints": [
+   "A new larger value makes older smaller values useless forever — what data structure discards dominated tails?",
+   "Pop from the back while the new value is >= tail, and from the front once an index leaves the window."
+  ],
+  "pitfall": "Using a heap without lazy deletion, or forgetting to evict indices that slide out of the window."
+ },
+ {
+  "name": "Minimum Window Subsequence",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-window-subsequence",
+  "difficulty": "Hard",
+  "ask": "Find the shortest contiguous substring of s1 that contains s2 as a subsequence (ordered, not necessarily adjacent). The substring must stay contiguous while s2 only needs to appear in order.",
+  "concepts": [
+   "shortest valid window",
+   "subsequence match",
+   "two pointers"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Is validity monotonic as the window grows — does a larger window ever lose the subsequence property?",
+   "Grow right until s2 is matched as a subsequence, then try to shrink left while still matching."
+  ],
+  "pitfall": "Confusing substring (contiguous) with subsequence (ordered) and assuming any window containing the chars in any order qualifies."
+ },
+ {
+  "name": "Longest Repeating Character Replacement",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-repeating-character-replacement",
+  "difficulty": "Medium",
+  "ask": "Given s and k, find the longest substring that can become all identical characters by replacing at most k characters. The window is valid when its length minus its most frequent char count is at most k.",
+  "concepts": [
+   "longest valid window",
+   "frequency map",
+   "replace budget"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "What is the minimum number of replacements a window needs, expressed via its character counts?",
+   "Validity depends on (window length - max frequency); max frequency can be tracked lazily without recomputing."
+  ],
+  "pitfall": "Recomputing max frequency on every shrink, or shrinking when the window is still valid and thus missing longer answers."
+ },
+ {
+  "name": "Minimum Window Substring",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-window-substring",
+  "difficulty": "Hard",
+  "ask": "Return the shortest substring of s containing all characters of t with at least their required counts. The constraint that every target character must be satisfied forces a frequency-map window.",
+  "concepts": [
+   "shortest valid window",
+   "frequency map",
+   "matched count"
+  ],
+  "atlas": [
+   "A8"
+  ],
+  "hints": [
+   "How do you know the window is fully satisfied without rescanning the map each step?",
+   "Maintain a matched count of distinct chars whose window count reached the needed count; record answers inside the shrink loop."
+  ],
+  "pitfall": "Recording the answer outside the shrink loop, or decrementing matched incorrectly when removing a character."
+ },
+ {
+  "name": "Longest Substring without Repeating Characters",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-substring-without-repeating-characters",
+  "difficulty": "Medium",
+  "ask": "Find the length of the longest substring with no repeated characters. Each entering character can invalidate the window, so the window must shrink until all counts are at most 1.",
+  "concepts": [
+   "longest valid window",
+   "frequency map",
+   "distinctness"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "When a duplicate enters, which side must move to restore uniqueness?",
+   "Shrink left until the duplicate's earlier occurrence leaves the window."
+  ],
+  "pitfall": "Moving left only one step per duplicate, or resetting the window instead of shrinking it."
+ },
+ {
+  "name": "Minimum Size Subarray Sum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-size-subarray-sum",
+  "difficulty": "Medium",
+  "ask": "Given positive integers, find the minimum length of a contiguous subarray whose sum is at least target. Positivity gives the monotonicity a sum window needs.",
+  "concepts": [
+   "shortest valid window",
+   "running sum",
+   "positive values"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Does adding an element ever decrease the sum here, or does validity move one way?",
+   "Shrink while the sum still meets target, recording the length at each valid step."
+  ],
+  "pitfall": "Applying this sum-window to arrays with negatives, where shrinking can increase the sum and break the invariant."
+ },
+ {
+  "name": "Best Time to Buy and Sell Stock",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/best-time-to-buy-and-sell-stock",
+  "difficulty": "Easy",
+  "ask": "Given daily prices, choose one buy day and a later sell day to maximize profit, or 0 if none. The buy must precede the sell, so track the cheapest price seen so far.",
+  "concepts": [
+   "running minimum",
+   "single pass",
+   "profit max"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "What is the best buy price for a sell on day i?",
+   "Maintain the minimum price up to i and consider selling at i."
+  ],
+  "pitfall": "Allowing a sell before a buy, or resetting the minimum after a profitable sale."
+ },
+ {
+  "name": "Fruit Into Baskets",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/fruit-into-baskets",
+  "difficulty": "Medium",
+  "ask": "Collect the maximum fruits from a row moving right, using only two baskets each holding one fruit type. This is the longest substring with at most 2 distinct values.",
+  "concepts": [
+   "longest valid window",
+   "distinct count",
+   "at most k"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "The basket limit translates to a bound on how many distinct values the window may contain.",
+   "Shrink when a third distinct type enters, and track the distinct count via a frequency map."
+  ],
+  "pitfall": "Shrinking to empty on a new type instead of just past the previous occurrence of the evicted type."
+ },
+ {
+  "name": "Frequency of the Most Frequent Element",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/frequency-of-the-most-frequent-element",
+  "difficulty": "Medium",
+  "ask": "With at most k increments, maximize how often one value can appear. For a window, the cost to make all elements equal to the max is (length * max - sum), and it must not exceed k.",
+  "concepts": [
+   "longest valid window",
+   "cost budget",
+   "sliding sum"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "If every element in the window became the window's maximum, how many increments would that cost?",
+   "Window valid when (len * max - sum) <= k; max is the current rightmost-ish largest value."
+  ],
+  "pitfall": "Forgetting that the target value must be the window's max, or updating the sum incorrectly on shrink."
+ },
+ {
+  "name": "Maximum Average Subarray I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-average-subarray-i",
+  "difficulty": "Easy",
+  "ask": "Return the maximum average of any contiguous subarray of exactly length k. The fixed length means the window slides mechanically, updating a running sum.",
+  "concepts": [
+   "fixed window",
+   "running sum",
+   "average"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Does the window size ever change here?",
+   "Add the entering element and subtract the leaving one each slide; compare sums (averages share the denominator)."
+  ],
+  "pitfall": "Dividing each window's sum by k and comparing floats, or off-by-one on the first full window at index k-1."
+ },
+ {
+  "name": "Diet Plan Performance",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/diet-plan-performance",
+  "difficulty": "Easy",
+  "ask": "Over every consecutive k-day window of calorie intake, gain/lose a point based on whether the window sum is below lower, above upper, or in between. Fixed window with a running total.",
+  "concepts": [
+   "fixed window",
+   "running sum",
+   "threshold scoring"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "The review window has a fixed length k — build it once then slide.",
+   "Maintain the window sum and classify it against lower/upper at each step."
+  ],
+  "pitfall": "Recomputing each window's sum from scratch, or mishandling the inclusive bounds."
+ },
+ {
+  "name": "Subarrays with K Different Integers",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/subarrays-with-k-different-integers",
+  "difficulty": "Hard",
+  "ask": "Count contiguous subarrays containing exactly k distinct integers. Exact-k is awkward directly, but splits into at-most-k minus at-most-(k-1).",
+  "concepts": [
+   "exact k distinct",
+   "at most k reduction",
+   "frequency map"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Is 'exactly k distinct' easier to count directly, or via a difference of two simpler counts?",
+   "Count windows with at most k distinct and subtract those with at most k-1 distinct."
+  ],
+  "pitfall": "Trying to shrink a single window to maintain exactly k distinct, which is not monotonic."
+ },
+ {
+  "name": "Count Subarrays With Score Less Than K",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-subarrays-with-score-less-than-k",
+  "difficulty": "Hard",
+  "ask": "Given positive integers, count subarrays whose score (sum * length) is strictly less than k. Positivity makes the score grow as the window grows, enabling a shrink-while-invalid window.",
+  "concepts": [
+   "counting valid windows",
+   "running sum",
+   "positive monotonicity"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "As right moves right, does the score ever decrease without shrinking left?",
+   "Shrink left while score >= k, then every window ending at right with left..right is valid, adding (right-left+1) candidates."
+  ],
+  "pitfall": "Adding 1 instead of (right-left+1) valid windows, or applying the trick to arrays with negatives."
+ },
+ {
+  "name": "Count Substrings With K-Frequency Characters II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-substrings-with-k-frequency-characters-ii",
+  "difficulty": "Hard",
+  "ask": "Count substrings where at least one character appears at least k times. For a fixed right, find the smallest left such that the window is valid; then all larger windows ending at right are also valid.",
+  "concepts": [
+   "counting valid windows",
+   "frequency threshold",
+   "shortest valid"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Is validity monotonic in window size — does a bigger window ever stop having a char with count >= k?",
+   "For each right, shrink left while still valid, counting the valid positions."
+  ],
+  "pitfall": "Counting each valid window individually instead of (left+1) once the minimal left is found."
+ },
+ {
+  "name": "Substring with Concatenation of All Words",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/substring-with-concatenation-of-all-words",
+  "difficulty": "Hard",
+  "ask": "Find all starting indices of substrings that are a concatenation of every word in words exactly once, in any order, all words same length. Fixed total length with a word-frequency map.",
+  "concepts": [
+   "fixed window",
+   "word frequency map",
+   "sliding by word length"
+  ],
+  "atlas": [
+   "A6",
+   "A8"
+  ],
+  "hints": [
+   "The window length is fixed to (number of words * word length) — how should it slide?",
+   "Slide in steps of word length and compare word-frequency maps; a mismatched word resets the run."
+  ],
+  "pitfall": "Sliding one character at a time instead of one word at a time, or not resetting counts on a bad word."
+ },
+ {
+  "name": "Binary Subarrays With Sum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-subarrays-with-sum",
+  "difficulty": "Medium",
+  "ask": "Count non-empty subarrays of a binary array whose sum equals goal. Since entries are 0/1, count at-most-goal minus at-most-(goal-1) subarrays.",
+  "concepts": [
+   "counting by at-most",
+   "binary array",
+   "sliding window"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Can you count subarrays with sum at most X efficiently?",
+   "Answer = atMost(goal) - atMost(goal-1); atMost uses a shrinking window on non-negative sums."
+  ],
+  "pitfall": "Using a single window to count exact sums directly, which is not monotonic."
+ },
+ {
+  "name": "Permutation in String",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/permutation-in-string",
+  "difficulty": "Medium",
+  "ask": "Determine whether any permutation of s1 appears as a contiguous substring of s2. Fixed window of size |s1| with a character frequency map decides equality.",
+  "concepts": [
+   "fixed window",
+   "anagram check",
+   "frequency map"
+  ],
+  "atlas": [
+   "A6",
+   "A8"
+  ],
+  "hints": [
+   "The candidate window has a fixed length |s1| — what must match between window and s1?",
+   "Slide a fixed window and compare character counts, using a matched counter for O(1) updates."
+  ],
+  "pitfall": "Comparing full maps each slide (O(alphabet) per step) or forgetting to remove the leaving character."
+ },
+ {
+  "name": "Number of Substrings Containing All Three Characters",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-substrings-containing-all-three-characters",
+  "difficulty": "Medium",
+  "ask": "Count substrings of an a/b/c string that contain at least one of each character. For each right, the valid windows are those whose left is at most the earliest point where all three have appeared.",
+  "concepts": [
+   "counting valid windows",
+   "last occurrence",
+   "three distinct"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "For a fixed right, what is the largest left that still leaves all three characters present?",
+   "Track the last occurrence of each char; valid lefts are 0..min(last a, last b, last c)."
+  ],
+  "pitfall": "Counting only the minimal window instead of all valid left positions."
+ },
+ {
+  "name": "Find the Index of the First Occurrence in a String",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-index-of-the-first-occurrence-in-a-string",
+  "difficulty": "Easy",
+  "ask": "Return the starting index of the first occurrence of needle in haystack, or -1. A fixed-length window the size of needle slides across haystack comparing characters.",
+  "concepts": [
+   "fixed window",
+   "pattern match",
+   "substring search"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "The candidate has a fixed length |needle| — how do you advance it?",
+   "Slide a window of needle's length and compare; advance by one on mismatch (or use a faster skip)."
+  ],
+  "pitfall": "Off-by-one on the last valid start index (haystack.length - needle.length)."
+ },
+ {
+  "name": "Max Consecutive Ones III",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/max-consecutive-ones-iii",
+  "difficulty": "Medium",
+  "ask": "Given a binary array and k, find the longest run of 1s achievable by flipping at most k zeros. The window stays valid while its zero count is at most k.",
+  "concepts": [
+   "longest valid window",
+   "zero budget",
+   "flip count"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "What makes a window invalid here — too many of which value?",
+   "Shrink left while the number of zeros in the window exceeds k."
+  ],
+  "pitfall": "Shrinking one step per invalid state instead of while invalid, or counting ones instead of zeros."
+ },
+ {
+  "name": "Longest Subarray With Diff At Most Limit",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-subarray-with-diff-at-most-limit",
+  "difficulty": "Medium",
+  "ask": "Find the longest subarray where the difference between any two elements is at most limit. Window validity requires tracking both the current max and min efficiently.",
+  "concepts": [
+   "longest valid window",
+   "running max/min",
+   "monotonic deque"
+  ],
+  "atlas": [
+   "A7",
+   "A9"
+  ],
+  "hints": [
+   "A plain sum-style descriptor cannot answer max/min in O(1) — what structure keeps extrema for a sliding window?",
+   "Maintain two monotonic deques for max and min; shrink while max - min > limit."
+  ],
+  "pitfall": "Recomputing max/min over the window each step, making it O(nk)."
+ },
+ {
+  "name": "Subarray Product Less Than K",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/subarray-product-less-than-k",
+  "difficulty": "Medium",
+  "ask": "Count contiguous subarrays whose product is strictly less than k, with positive integers. Growing the window multiplies the product, so shrink while product >= k.",
+  "concepts": [
+   "counting valid windows",
+   "running product",
+   "positive monotonicity"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Does the product ever decrease when you add a positive element?",
+   "Shrink left while product >= k, then add (right-left+1) valid subarrays ending at right."
+  ],
+  "pitfall": "Dividing by zero or mishandling k <= 1 (no valid subarray when k <= 1)."
+ },
+ {
+  "name": "Count Number of Nice Subarrays",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-number-of-nice-subarrays",
+  "difficulty": "Medium",
+  "ask": "Count contiguous subarrays containing exactly k odd numbers. Transform each element to 1 if odd else 0, then count subarrays with sum exactly k via at-most-k minus at-most-(k-1).",
+  "concepts": [
+   "exact k via at-most",
+   "parity transform",
+   "sliding count"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Can you reduce 'exactly k odds' to counting subarrays with sum at most something?",
+   "Count at most k odds minus at most k-1 odds; at-most uses a non-negative sum window."
+  ],
+  "pitfall": "Counting windows with exactly k directly without the monotonic at-most reduction."
+ },
+ {
+  "name": "Moving Stones Until Consecutive II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/moving-stones-until-consecutive-ii",
+  "difficulty": "Medium",
+  "ask": "Given distinct stone positions, find min and max moves to make them consecutive by moving endpoint stones. Sort first; then a fixed-size window of n stones over the sorted positions finds the best gap.",
+  "concepts": [
+   "sorted positions",
+   "fixed window",
+   "gap counting"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "After sorting, a valid final block of n consecutive positions corresponds to a window of n stones — what varies?",
+   "Slide a window of size n over sorted unique positions; min moves = n - max stones already in some n-length span."
+  ],
+  "pitfall": "Forgetting the circular/endpoint move constraints for the minimum, or not sorting first."
+ },
+ {
+  "name": "Longest Turbulent Subarray",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-turbulent-subarray",
+  "difficulty": "Medium",
+  "ask": "Find the maximum length of a subarray where comparison signs alternate between consecutive pairs. The run extends while the sign flips; reset on equality or same sign.",
+  "concepts": [
+   "alternating signs",
+   "run length",
+   "single pass"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "What breaks a turbulent run — equality or a repeated sign?",
+   "Track the current run length and reset to 1 (or 2) when the alternation breaks."
+  ],
+  "pitfall": "Resetting to 0 instead of 1, or mishandling equal adjacent elements."
+ },
+ {
+  "name": "Maximum Ascending Subarray Sum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-ascending-subarray-sum",
+  "difficulty": "Easy",
+  "ask": "Return the maximum sum of a contiguous strictly ascending subarray. Accumulate the running sum while ascending; reset when the ascent breaks.",
+  "concepts": [
+   "ascending run",
+   "running sum",
+   "reset on break"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "When does an ascending run end?",
+   "Add to the running sum while nums[i] > nums[i-1]; otherwise start a new run at nums[i]."
+  ],
+  "pitfall": "Resetting the sum to 0 instead of the current element when the run breaks."
+ },
+ {
+  "name": "Number of Subarrays with Bounded Maximum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-subarrays-with-bounded-maximum",
+  "difficulty": "Medium",
+  "ask": "Count contiguous subarrays whose maximum is between left and right inclusive. Count subarrays with max <= right, then subtract those with max < left (i.e., max <= left-1).",
+  "concepts": [
+   "counting by max bound",
+   "at-most reduction",
+   "single pass"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Can you count subarrays whose maximum is at most X in one pass?",
+   "Answer = count(max <= right) - count(max <= left-1); each count resets on elements > X."
+  ],
+  "pitfall": "Trying to track the exact max in a sliding window instead of using the at-most reduction."
+ },
+ {
+  "name": "Occurrences After Bigram",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/occurrences-after-bigram",
+  "difficulty": "Easy",
+  "ask": "Given text and two words first and second, return every word that immediately follows an occurrence of first immediately followed by second. A fixed 3-word window scans the token list.",
+  "concepts": [
+   "fixed window",
+   "token scan",
+   "bigram match"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "The pattern is three consecutive words — what window size does that imply?",
+   "Scan triples of consecutive words; when the first two match, record the third."
+  ],
+  "pitfall": "Mishandling the last word or assuming words can be multi-spaced."
+ },
+ {
+  "name": "Longest Substring with At Most K Distinct Characters",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-substring-with-at-most-k-distinct-characters",
+  "difficulty": "Medium",
+  "ask": "Return the maximum length of a contiguous substring containing at most k distinct characters. The window shrinks when a (k+1)-th distinct character enters.",
+  "concepts": [
+   "longest valid window",
+   "distinct count",
+   "at most k"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "What invalidates the window — too many of what?",
+   "Maintain a frequency map and distinct count; shrink while distinct > k."
+  ],
+  "pitfall": "Decrementing distinct count only when a count hits zero, or forgetting k=0 edge case."
+ },
+ {
+  "name": "Maximum Points You Can Obtain from Cards",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-points-you-can-obtain-from-cards",
+  "difficulty": "Medium",
+  "ask": "Take exactly k cards from either end of a row to maximize total points. Equivalently, minimize the sum of the remaining contiguous middle of length n-k.",
+  "concepts": [
+   "fixed window",
+   "complement subarray",
+   "prefix sum"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Taking k from the ends leaves a contiguous block of n-k in the middle — what are you optimizing?",
+   "Minimize the sum of a fixed-length n-k window; answer = total - that minimum."
+  ],
+  "pitfall": "Trying to choose greedily from ends instead of the complement-window reduction."
+ },
+ {
+  "name": "Minimum Swaps to Group All 1's Together II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-swaps-to-group-all-1s-together-ii",
+  "difficulty": "Medium",
+  "ask": "In a circular binary array, find the minimum swaps to group all 1s into one contiguous block (wrap allowed). A fixed window of size = number of 1s minimizes the zeros inside.",
+  "concepts": [
+   "circular array",
+   "fixed window",
+   "zero count"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "The final block has a fixed size equal to the total count of 1s — where can it sit?",
+   "Slide a window of that size over the doubled array; min swaps = min zeros in any such window."
+  ],
+  "pitfall": "Forgetting the circular wrap, or not doubling the array to handle wrap windows."
+ },
+ {
+  "name": "Maximum Number of Occurrences of a Substring",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-occurrences-of-a-substring",
+  "difficulty": "Medium",
+  "ask": "Among substrings of length between minSize and maxSize with at most maxLetters distinct chars, return the maximum occurrence count (overlaps allowed). Only minSize-length substrings can maximize counts.",
+  "concepts": [
+   "fixed window",
+   "distinct letters",
+   "occurrence count"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "Can a longer substring occur more often than its shorter prefix?",
+   "Only minSize matters; slide a minSize window, track frequency maps with <= maxLetters distinct."
+  ],
+  "pitfall": "Considering all lengths up to maxSize, which only adds work without increasing the answer."
+ },
+ {
+  "name": "Maximum Erasure Value",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-erasure-value",
+  "difficulty": "Medium",
+  "ask": "Choose one contiguous subarray with all distinct elements to maximize its sum. The window shrinks when a duplicate enters, while tracking a running sum.",
+  "concepts": [
+   "longest/sum window",
+   "all distinct",
+   "running sum"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "What invalidates the window here?",
+   "Shrink left until the duplicate leaves, updating the running sum on both add and remove."
+  ],
+  "pitfall": "Forgetting to subtract a[left] from the sum when shrinking, desyncing sum from window."
+ },
+ {
+  "name": "Maximum Sum of Distinct Subarrays With Length K",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-sum-of-distinct-subarrays-with-length-k",
+  "difficulty": "Medium",
+  "ask": "Among every contiguous subarray of exactly length k with all distinct elements, return the maximum sum (or 0). Fixed window with a frequency map and running sum.",
+  "concepts": [
+   "fixed window",
+   "distinctness",
+   "running sum"
+  ],
+  "atlas": [
+   "A6",
+   "A8"
+  ],
+  "hints": [
+   "The window length is fixed at k — how do you maintain validity and sum together?",
+   "Slide the window, update sum and frequency map; record sum only when all counts are 1."
+  ],
+  "pitfall": "Recording the sum for windows that contain duplicates."
+ },
+ {
+  "name": "Longest Nice Subarray",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-nice-subarray",
+  "difficulty": "Medium",
+  "ask": "Find the longest subarray where the bitwise AND of every pair of elements is 0. Since AND is monotonic under adding elements, shrink while the accumulated OR conflicts.",
+  "concepts": [
+   "longest valid window",
+   "bitwise OR accumulator",
+   "pairwise AND"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "What aggregate captures whether adding an element breaks pairwise AND=0?",
+   "Maintain the OR of the window; if (OR & new) != 0, shrink left until it clears."
+  ],
+  "pitfall": "Using pairwise checks O(n^2) instead of the OR accumulator, or not updating OR on shrink."
+ },
+ {
+  "name": "Count Vowel Substrings of a String",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-vowel-substrings-of-a-string",
+  "difficulty": "Easy",
+  "ask": "Count substrings that consist only of vowels and contain all five vowels at least once. A valid window needs all-vowel chars and all five present.",
+  "concepts": [
+   "counting valid windows",
+   "vowel set",
+   "all five present"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "A valid substring must be all vowels and contain a,e,i,o,u — how do you count them ending at each right?",
+   "For each right, find the smallest left such that the window (of vowels) contains all five; count valid lefts."
+  ],
+  "pitfall": "Counting windows that include consonants, or not handling the all-vowel run boundaries."
+ },
+ {
+  "name": "Reschedule Meetings for Maximum Free Time I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/reschedule-meetings-for-maximum-free-time-i",
+  "difficulty": "Medium",
+  "ask": "With at most k meetings reschedulable, maximize a contiguous free interval in [0,eventTime]. Sliding over the gaps between meetings, take k+1 consecutive gaps.",
+  "concepts": [
+   "fixed window over gaps",
+   "sliding sum",
+   "at most k removals"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Rescheduling k meetings merges k+1 gaps — what fixed-size window does that imply?",
+   "Build the gaps array; slide a window of size k+1 and maximize the summed gap length."
+  ],
+  "pitfall": "Using k instead of k+1 gaps, or forgetting the boundary gaps at 0 and eventTime."
+ },
+ {
+  "name": "Grumpy Bookstore Owner",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/grumpy-bookstore-owner",
+  "difficulty": "Medium",
+  "ask": "Maximize satisfied customers given a single consecutive window of minutes where grumpiness is suppressed. Add the base satisfied customers plus the best window's recovered customers.",
+  "concepts": [
+   "fixed window",
+   "base plus gain",
+   "sliding sum"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "The secret technique covers a fixed length minutes — what do you maximize over that window?",
+   "Base = customers when not grumpy; window gain = grumpy customers in the window; maximize gain."
+  ],
+  "pitfall": "Forgetting to add the base satisfied customers to the best window gain."
+ },
+ {
+  "name": "Largest 3-Same-Digit Number in String",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/largest-3-same-digit-number-in-string",
+  "difficulty": "Easy",
+  "ask": "Find the maximum 3-digit substring consisting of a single repeated digit. A fixed window of length 3 slides across the string, checking uniformity.",
+  "concepts": [
+   "fixed window",
+   "uniform substring",
+   "max value"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "The good integer has fixed length 3 — how do you scan for it?",
+   "Slide a length-3 window; if all three chars equal, candidate = that triple; keep the max."
+  ],
+  "pitfall": "Comparing strings lexicographically instead of numerically, or missing the empty-string case."
+ },
+ {
+  "name": "Find the K-Beauty of a Number",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-k-beauty-of-a-number",
+  "difficulty": "Easy",
+  "ask": "Count length-k substrings of num (as a string) whose integer value divides num evenly (0 never divides). A fixed window of length k slides with overlap.",
+  "concepts": [
+   "fixed window",
+   "divisibility",
+   "overlap allowed"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "The substring length is fixed at k — how do you handle leading zeros and value 0?",
+   "Slide a length-k window; parse its value; if nonzero and num % value == 0, count it."
+  ],
+  "pitfall": "Treating a leading-zero substring as invalid, or dividing by zero."
+ },
+ {
+  "name": "Longest Even Odd Subarray With Threshold",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-even-odd-subarray-with-threshold",
+  "difficulty": "Easy",
+  "ask": "Find the longest subarray starting even, alternating parity, with every element <= threshold. The run extends while parity alternates and values stay under threshold.",
+  "concepts": [
+   "alternating parity",
+   "threshold bound",
+   "run length"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "When must the current run reset to a new start?",
+   "Start a new run at i when nums[i] is even and <= threshold; extend while parity alternates and values <= threshold."
+  ],
+  "pitfall": "Not resetting when an element exceeds threshold, or mishandling the starting parity condition."
+ },
+ {
+  "name": "Longest Alternating Subarray",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-alternating-subarray",
+  "difficulty": "Easy",
+  "ask": "Find the longest subarray where differences strictly follow +1, -1, +1, ... (or the reverse). The run extends while the expected difference matches, else reset.",
+  "concepts": [
+   "alternating differences",
+   "run length",
+   "reset on mismatch"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "What is the expected difference at position i within a run?",
+   "Track run length; if nums[i]-nums[i-1] equals the expected (+1/-1 by parity), extend, else reset to 1."
+  ],
+  "pitfall": "Resetting to 0 instead of 1, or not handling the two possible starting signs."
+ },
+ {
+  "name": "Shortest Subarray With OR at Least K I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-subarray-with-or-at-least-k-i",
+  "difficulty": "Easy",
+  "ask": "Given non-negative integers, find the shortest non-empty subarray whose bitwise OR is at least k. OR only grows as the window grows, so shrink while still valid.",
+  "concepts": [
+   "shortest valid window",
+   "bitwise OR",
+   "monotonic growth"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Does the OR of a window ever decrease when you add an element?",
+   "Shrink left while OR >= k, recording the length at each valid step."
+  ],
+  "pitfall": "Using AND instead of OR, or not recomputing OR correctly on shrink (OR is not invertible — track counts of set bits)."
+ },
+ {
+  "name": "Alternating Groups I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/alternating-groups-i",
+  "difficulty": "Easy",
+  "ask": "In a circular binary array, count 3-element contiguous groups where the middle differs from both neighbors. A fixed window of size 3 scans the circular array.",
+  "concepts": [
+   "circular array",
+   "fixed window",
+   "alternation count"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "The group has fixed size 3 and the array is circular — how do you handle wrap?",
+   "Check triples (i, i+1, i+2) mod n; count those where middle differs from both."
+  ],
+  "pitfall": "Forgetting the circular wrap triples at the end."
+ },
+ {
+  "name": "Minimum Positive Sum Subarray",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-positive-sum-subarray",
+  "difficulty": "Easy",
+  "ask": "Among subarrays of length in [l,r] with strictly positive sum, return the minimum such sum. Negative values break sum-window monotonicity, so use prefix sums.",
+  "concepts": [
+   "prefix sums",
+   "range length bound",
+   "positive sum"
+  ],
+  "atlas": [
+   "A11"
+  ],
+  "hints": [
+   "Does a sum window work when elements can be negative?",
+   "Use prefix sums: for each right, consider lefts within [r-l+1..r] range and minimize prefix[right+1]-prefix[left] subject to >0."
+  ],
+  "pitfall": "Applying a sliding sum window to data with negatives, where shrinking can increase the sum."
+ },
+ {
+  "name": "Find Special Substring of Length K",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-special-substring-of-length-k",
+  "difficulty": "Easy",
+  "ask": "Determine if there is a length-k substring of one distinct character whose immediate neighbors (if any) differ from it. A fixed window of length k checks uniformity and boundaries.",
+  "concepts": [
+   "fixed window",
+   "single distinct char",
+   "boundary check"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "The candidate has fixed length k and must be all one character — what else must hold?",
+   "Slide a length-k window; if all chars equal and (left-1 char != c or none) and (right+1 char != c or none), success."
+  ],
+  "pitfall": "Forgetting the boundary condition, or checking distinct count incorrectly."
+ },
+ {
+  "name": "Get Equal Substrings Within Budget",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/get-equal-substrings-within-budget",
+  "difficulty": "Medium",
+  "ask": "Given two equal-length strings and a cost budget (absolute ASCII diff per position), find the longest substring transformable within budget. Cost is non-negative and grows with the window.",
+  "concepts": [
+   "longest valid window",
+   "cost budget",
+   "running cost"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Is the total cost monotonic in window size?",
+   "Shrink left while the running cost exceeds maxCost."
+  ],
+  "pitfall": "Using character counts instead of positional cost, or not updating cost on shrink."
+ },
+ {
+  "name": "Sequential Digits",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sequential-digits",
+  "difficulty": "Medium",
+  "ask": "Return all integers in [low,high] whose digits each increase by exactly 1. Generate candidates by starting digit and length rather than scanning the range.",
+  "concepts": [
+   "candidate generation",
+   "digit sequence",
+   "sorted output"
+  ],
+  "atlas": [
+   "E11"
+  ],
+  "hints": [
+   "Is scanning every integer in range efficient?",
+   "Generate all sequential-digit numbers by start digit and length, then filter by range and sort."
+  ],
+  "pitfall": "Scanning the full range up to 1e9, or mishandling the leading-digit constraint."
+ },
+ {
+  "name": "Minimum Operations to Reduce X to Zero",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-reduce-x-to-zero",
+  "difficulty": "Medium",
+  "ask": "Remove elements only from the ends to reduce x to 0; minimize removals. Equivalently, maximize the length of a contiguous middle subarray whose sum is total - x.",
+  "concepts": [
+   "fixed-length complement",
+   "running sum",
+   "two ends"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Removing from both ends leaves a contiguous middle — what sum must that middle have?",
+   "Find the longest subarray with sum (total - x); answer = n - that length, or -1 if none."
+  ],
+  "pitfall": "Trying to simulate removals greedily, or mishandling the case total < x."
+ },
+ {
+  "name": "Longest Substring Of All Vowels in Order",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-substring-of-all-vowels-in-order",
+  "difficulty": "Medium",
+  "ask": "Find the longest 'beautiful' substring: contains all five vowels and is in nondecreasing vowel order. Track the current run satisfying order and vowel presence.",
+  "concepts": [
+   "ordered vowels",
+   "run tracking",
+   "all five present"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "When does an ordered vowel run break?",
+   "Extend while vowels are nondecreasing; reset on a decrease; require all five present for a candidate."
+  ],
+  "pitfall": "Resetting on equal vowels (equal is allowed since nondecreasing), or not tracking vowel presence."
+ },
+ {
+  "name": "Jump Game VII",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/jump-game-vii",
+  "difficulty": "Medium",
+  "ask": "Starting at index 0 of a binary string, can you reach the last index using jumps of length in [minJump,maxJump] landing only on '0's? Track reachable indices and use a sliding window of recent reachability.",
+  "concepts": [
+   "reachability DP",
+   "sliding window of reachable",
+   "jump range"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Reachability at i depends on whether any reachable index in [i-maxJump, i-minJump] exists — what structure counts that?",
+   "Maintain a sliding window sum of reachable positions; reachable[i] = (window sum > 0) and s[i]=='0'."
+  ],
+  "pitfall": "O(n*range) without the sliding window, or off-by-one on the jump bounds."
+ },
+ {
+  "name": "Maximize the Confusion of an Exam",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-the-confusion-of-an-exam",
+  "difficulty": "Medium",
+  "ask": "With at most k flips, find the longest substring of identical answers (T/F). The window is valid when its minority count is at most k, for either target letter.",
+  "concepts": [
+   "longest valid window",
+   "flip budget",
+   "two targets"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "For a fixed target letter, what makes the window invalid?",
+   "Run the longest window with at most k of the other letter, for both 'T' and 'F', take the max."
+  ],
+  "pitfall": "Only trying one target letter, or counting the majority instead of the minority."
+ },
+ {
+  "name": "K Radius Subarray Averages",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/k-radius-subarray-averages",
+  "difficulty": "Medium",
+  "ask": "For each index, return the average of the radius-k window around it, or -1 if it doesn't fit. A fixed window of size 2k+1 slides, maintaining a running sum.",
+  "concepts": [
+   "fixed window",
+   "running sum",
+   "boundary -1"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "The window has fixed size 2k+1 — when is it valid for index i?",
+   "Maintain a running sum; for indices with fewer than k on either side output -1."
+  ],
+  "pitfall": "Integer division rounding, or off-by-one on the first/last valid centers."
+ },
+ {
+  "name": "Maximum White Tiles Covered by a Carpet",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-white-tiles-covered-by-a-carpet",
+  "difficulty": "Medium",
+  "ask": "Given non-overlapping white tile intervals and a carpet of fixed length, maximize covered white tiles. A sliding window over sorted intervals maintains the covered length.",
+  "concepts": [
+   "fixed length carpet",
+   "interval window",
+   "running covered length"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "The carpet has fixed length carpetLen — how do intervals slide in/out?",
+   "Sort intervals; expand right while total span fits carpetLen, tracking covered white length; shrink left."
+  ],
+  "pitfall": "Counting gaps between intervals as covered, or not clipping the last partial tile."
+ },
+ {
+  "name": "Sliding Subarray Beauty",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sliding-subarray-beauty",
+  "difficulty": "Medium",
+  "ask": "For each fixed-size-k subarray, return the x-th smallest negative number (or 0 if fewer than x negatives). A fixed window slides; the x-th smallest negative needs an ordered structure per window.",
+  "concepts": [
+   "fixed window",
+   "x-th smallest negative",
+   "ordered multiset"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "The window size is fixed at k — what must you maintain to get the x-th smallest negative?",
+   "Maintain counts of values (range is small, -50..50) or a balanced structure; extract the x-th smallest negative per window."
+  ],
+  "pitfall": "Re-sorting each window (O(k log k) per step) instead of maintaining counts."
+ },
+ {
+  "name": "Number of Substrings With Only 1s",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-substrings-with-only-1s",
+  "difficulty": "Medium",
+  "ask": "Count substrings consisting solely of '1's in a binary string, modulo 1e9+7. Runs of consecutive 1s contribute len*(len+1)/2.",
+  "concepts": [
+   "runs of 1s",
+   "combinatorial count",
+   "single pass"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Does the answer decompose into independent runs?",
+   "For each maximal run of 1s of length L, add L*(L+1)/2."
+  ],
+  "pitfall": "Counting overlapping substrings incorrectly, or forgetting the modulo."
+ },
+ {
+  "name": "Longest Strictly Increasing or Decreasing Subarray",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-strictly-increasing-or-decreasing-subarray",
+  "difficulty": "Easy",
+  "ask": "Return the maximum length of a contiguous strictly increasing or strictly decreasing subarray. Track the current run direction and length, resetting on a break or direction change.",
+  "concepts": [
+   "run length",
+   "direction tracking",
+   "reset on break"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "What breaks a strictly increasing run?",
+   "Extend while the comparison matches the current direction; reset to 2 (or 1) on a break or direction flip."
+  ],
+  "pitfall": "Not resetting on direction change from increasing to decreasing."
+ },
+ {
+  "name": "Contains Duplicate III",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/contains-duplicate-iii",
+  "difficulty": "Hard",
+  "ask": "Determine if there exist two indices within indexDiff whose values differ by at most valueDiff. A sliding window of recent indices needs an ordered set to test value proximity.",
+  "concepts": [
+   "sliding window of indices",
+   "value proximity",
+   "ordered set"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "For each new element, you need to know if any recent value is within valueDiff — what structure supports that?",
+   "Maintain a balanced/ordered set of the last indexDiff values; check floor/ceil of nums[i] within valueDiff."
+  ],
+  "pitfall": "Using a hash set (no ordering) and thus O(window) per check, or not evicting old indices."
+ },
+ {
+  "name": "Longest Substring with At Least K Repeating Characters",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-substring-with-at-least-k-repeating-characters",
+  "difficulty": "Medium",
+  "ask": "Find the longest substring where every character appears at least k times. A divide-and-conquer on characters with count < k, or a sliding window over the number of distinct chars, both work.",
+  "concepts": [
+   "frequency threshold",
+   "divide and conquer",
+   "all chars >= k"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "If a character appears fewer than k times in a candidate, can it ever be part of a valid substring?",
+   "Split the string on any char with count < k and recurse; or slide a window fixing the number of distinct chars."
+  ],
+  "pitfall": "Checking only the global distinct set instead of per-window counts."
+ },
+ {
+  "name": "Max Consecutive Ones II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/max-consecutive-ones-ii",
+  "difficulty": "Medium",
+  "ask": "Given a binary array, find the longest run of 1s you can form if you may flip at most one 0 to 1. The single allowed flip is the only relaxation, so the constraint that forces the pattern is the contiguous run with a bounded number of 'bad' (zero) elements.",
+  "concepts": [
+   "dynamic window",
+   "at most one zero",
+   "longest valid"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Is the answer asking for the longest contiguous block, and does validity change monotonically as you extend the block?",
+   "Track how many zeros are inside the current block; shrink from the left only while that count exceeds the allowed one."
+  ],
+  "pitfall": "Recording the best length outside the validity loop, or forgetting to decrement the zero count when the left pointer passes a zero."
+ },
+ {
+  "name": "Longest Continuous Increasing Subsequence",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-continuous-increasing-subsequence",
+  "difficulty": "Easy",
+  "ask": "Given an integer array, return the length of the longest contiguous subarray whose elements strictly increase from left to right. The contiguity plus the strict local comparison is what makes a single left-to-right scan with reset sufficient.",
+  "concepts": [
+   "contiguous run",
+   "strict increase",
+   "reset on break"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Does a single decreasing step force the whole run to restart, or can the window keep extending?",
+   "The descriptor is just the previous element; reset the run length whenever the next value is not strictly larger."
+  ],
+  "pitfall": "Using non-strict comparison (<=) and counting equal adjacent values as increasing."
+ },
+ {
+  "name": "Find K-Length Substrings With No Repeated Characters",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-k-length-substrings-with-no-repeated-characters",
+  "difficulty": "Medium",
+  "ask": "Given a string and an integer k, count the substrings of exactly length k that contain only distinct characters. The fixed length turns this into a sliding window of size k whose descriptor is a character frequency map.",
+  "concepts": [
+   "fixed window",
+   "frequency map",
+   "distinct count"
+  ],
+  "atlas": [
+   "A6",
+   "A8"
+  ],
+  "hints": [
+   "Is the window size fixed by k, or does it grow and shrink dynamically?",
+   "Maintain a frequency map of the current k characters and a count of how many have frequency above one; a window is good when that count is zero."
+  ],
+  "pitfall": "Rebuilding the frequency map for every window instead of updating it in O(1) per slide."
+ },
+ {
+  "name": "Minimum Swaps to Group All 1's Together",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-swaps-to-group-all-1s-together",
+  "difficulty": "Medium",
+  "ask": "Given a binary array, find the minimum adjacent swaps needed to bring all 1s together into one contiguous block. The number of 1s is fixed, so the target block has a fixed size and the cost is the number of 0s inside each candidate window.",
+  "concepts": [
+   "fixed window",
+   "count of ones",
+   "min zeros in window"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "What is the size of the contiguous block you are ultimately forming?",
+   "Slide a window whose size equals the total number of 1s; the answer is the window with the fewest 0s."
+  ],
+  "pitfall": "Forgetting the circular nature of the array, or computing swaps as zeros instead of using the fixed window of ones."
+ },
+ {
+  "name": "Swap For Longest Repeated Character Substring",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/swap-for-longest-repeated-character-substring",
+  "difficulty": "Medium",
+  "ask": "Given a string, you may swap any two characters at most once; return the longest contiguous run of identical characters achievable. The single swap means the window validity depends on whether the non-dominant characters can be covered by one swap.",
+  "concepts": [
+   "dynamic window",
+   "frequency map",
+   "one swap budget"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "Is this a longest or shortest problem, and what makes a window invalid given one free swap?",
+   "A window is valid when its length minus the frequency of its most common character is at most one; track that maximum frequency lazily."
+  ],
+  "pitfall": "Recomputing the max frequency from scratch each step, or shrinking based on a stale max frequency."
+ },
+ {
+  "name": "Detect Pattern of Length M Repeated K or More Times",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/detect-pattern-of-length-m-repeated-k-or-more-times",
+  "difficulty": "Easy",
+  "ask": "Given an array of positive integers, determine whether some contiguous block of length m repeats k or more times consecutively. The pattern length m times k gives a fixed window size to verify block-by-block equality.",
+  "concepts": [
+   "fixed window",
+   "pattern repetition",
+   "block equality"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "What total length must a valid repeated run have at minimum?",
+   "Slide a window of size m*k and check that every consecutive m-length chunk inside it is identical."
+  ],
+  "pitfall": "Checking only the first and last block, or off-by-one in the window size (m*k, not m+k)."
+ },
+ {
+  "name": "Defuse the Bomb",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/defuse-the-bomb",
+  "difficulty": "Easy",
+  "ask": "Given a circular array and an integer k, replace each element with the sum of the next k elements (or previous |k| if k is negative, or 0 if k is zero). The circularity plus fixed k makes this a fixed-size sliding window sum around a ring.",
+  "concepts": [
+   "fixed window",
+   "circular array",
+   "running sum"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Does k change the window size between positions, or is it constant?",
+   "Compute the sum of a fixed k-sized window and slide it around the doubled array, handling the sign of k for direction."
+  ],
+  "pitfall": "Not doubling the array for circular access, or mishandling the k=0 and negative-k cases."
+ },
+ {
+  "name": "Minimum Adjacent Swaps for K Consecutive Ones",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-adjacent-swaps-for-k-consecutive-ones",
+  "difficulty": "Hard",
+  "ask": "Given a binary array and an integer k, find the minimum adjacent swaps to gather any k ones into a contiguous subarray. The positions of the ones are fixed; a fixed-size window over those positions plus a prefix sum gives the movement cost.",
+  "concepts": [
+   "fixed window over positions",
+   "prefix sums",
+   "median cost"
+  ],
+  "atlas": [
+   "A6",
+   "A11"
+  ],
+  "hints": [
+   "Which elements actually move, and what is the natural anchor for a group of k ones?",
+   "Collect the indices of all 1s, slide a window of k of them, and compute the cost to bring them together using prefix sums."
+  ],
+  "pitfall": "Counting swaps over the whole array instead of over the compressed list of one-positions."
+ },
+ {
+  "name": "Substrings of Size Three with Distinct Characters",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/substrings-of-size-three-with-distinct-characters",
+  "difficulty": "Easy",
+  "ask": "Given a string, count the length-3 substrings whose three characters are all distinct. The fixed tiny length makes each window a simple distinctness check.",
+  "concepts": [
+   "fixed window",
+   "distinct characters",
+   "counting"
+  ],
+  "atlas": [
+   "A6",
+   "A8"
+  ],
+  "hints": [
+   "Is the window size variable, or locked to three?",
+   "Slide a window of size 3 and increment the answer whenever its three characters are pairwise different."
+  ],
+  "pitfall": "Counting a repeated occurrence only once, when each instance must be counted separately."
+ },
+ {
+  "name": "Minimum Number of Operations to Make Array Continuous",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-operations-to-make-array-continuous",
+  "difficulty": "Hard",
+  "ask": "Given an array, replace elements so that all values become unique and span exactly length-1 from min to max; return the minimum replacements. Sorting plus a dynamic window captures the largest subset already fitting in a range of size n.",
+  "concepts": [
+   "sort then window",
+   "max-min within n-1",
+   "longest valid subset"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "After sorting, what range constraint must a kept subset satisfy?",
+   "Find the longest subarray where max - min <= n-1; the answer is n minus that length."
+  ],
+  "pitfall": "Forgetting uniqueness, or using the original order instead of sorting first."
+ },
+ {
+  "name": "Maximum Number of People That Can Be Caught in Tag",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-people-that-can-be-caught-in-tag",
+  "difficulty": "Medium",
+  "ask": "Given a binary array where 1s are 'it' and 0s are targets, plus a distance dist, maximize the number of targets caught, where each 'it' catches at most one target within dist and each target is caught once. The distance bound turns this into an ordered matching with a sliding reachability window.",
+  "concepts": [
+   "greedy matching",
+   "distance bound",
+   "sliding reachability"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Should you match greedily from left to right, and what does 'within dist' imply about ordering?",
+   "Process positions in order, maintaining the set of available 'it's within dist of the current target, and match the earliest feasible one."
+  ],
+  "pitfall": "Matching a target to a far 'it' when a closer one is available, reducing future matches."
+ },
+ {
+  "name": "Maximum Fruits Harvested After at Most K Steps",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-fruits-harvested-after-at-most-k-steps",
+  "difficulty": "Hard",
+  "ask": "Fruits sit at sorted positions on a number line; starting at startPos with at most k steps, maximize collected fruits. The cost of a contiguous range of fruit positions depends on which end you turn at, so a sliding window over positions with a cost check captures the best range.",
+  "concepts": [
+   "sorted positions",
+   "cost-bounded range",
+   "turn point"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "For a chosen contiguous range of fruits, which two turn strategies (left-first or right-first) minimize steps?",
+   "Slide a window over the sorted fruit positions and keep it while the minimum steps to cover it from startPos is at most k."
+  ],
+  "pitfall": "Considering only one turn direction, or forgetting that you can stop early without returning to start."
+ },
+ {
+  "name": "Minimum Removals to Balance Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-removals-to-balance-array",
+  "difficulty": "Medium",
+  "ask": "Given an array and k, remove the fewest elements so the remaining array has max <= min * k. Sorting then finding the longest subarray satisfying max <= min*k directly gives the answer as n minus that length.",
+  "concepts": [
+   "sort then window",
+   "max <= min*k",
+   "longest valid subarray"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Is validity monotonic in window size once the array is sorted?",
+   "After sorting, slide a window and keep it while the last element is at most k times the first; record the largest valid window."
+  ],
+  "pitfall": "Shrinking the wrong end, or checking max-min <= k instead of max <= min*k."
+ },
+ {
+  "name": "Longest Semi-Repeating Subarray",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-semi-repeating-subarray",
+  "difficulty": "Medium",
+  "ask": "Given an array and k, find the longest contiguous subarray containing at most k distinct elements that each appear at least twice. The 'distinct repeated elements' count is the descriptor that validity is checked against.",
+  "concepts": [
+   "dynamic window",
+   "distinct repeated count",
+   "frequency map"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "What quantity must stay at most k, and does it change monotonically as the window grows?",
+   "Track element frequencies and how many distinct values have frequency >= 2; shrink while that number exceeds k."
+  ],
+  "pitfall": "Tracking distinct elements instead of distinct elements appearing at least twice."
+ },
+ {
+  "name": "Minimum Discards to Balance Inventory",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-discards-to-balance-inventory",
+  "difficulty": "Medium",
+  "ask": "Items arrive over days; an arrival is discarded if keeping it would push its type's count above m within the most recent w accepted days. The fixed window of w days with a per-type frequency cap drives each accept/discard decision.",
+  "concepts": [
+   "fixed window w",
+   "frequency cap m",
+   "sliding acceptance"
+  ],
+  "atlas": [
+   "A6",
+   "A8"
+  ],
+  "hints": [
+   "Is the window size fixed to w, and does 'accepted arrivals only' change how you slide?",
+   "Maintain a frequency map over the current w-day window of accepted items; discard when adding would exceed m."
+  ],
+  "pitfall": "Counting discarded items in the frequency window, or sliding the window by calendar days instead of accepted arrivals."
+ },
+ {
+  "name": "Distinct Points Reachable After Substring Removal",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/distinct-points-reachable-after-substring-removal",
+  "difficulty": "Medium",
+  "ask": "Given a string of U/D/L/R moves and k, remove exactly one contiguous substring of length k and count distinct final positions reachable. The final position is the total displacement minus the removed segment's displacement, so distinct reachable points come from distinct removed-segment sums.",
+  "concepts": [
+   "prefix sums",
+   "fixed-length removal",
+   "distinct endpoints"
+  ],
+  "atlas": [
+   "A6",
+   "A11"
+  ],
+  "hints": [
+   "How does removing a length-k substring express in terms of prefix sums?",
+   "Compute prefix displacements; for each possible removed window, the result is total minus that window's displacement; collect results in a set."
+  ],
+  "pitfall": "Forgetting that the removed substring must have exactly length k, or deduplicating by window instead of by final coordinate."
+ },
+ {
+  "name": "Minimum Recolors to Get K Consecutive Black Blocks",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-recolors-to-get-k-consecutive-black-blocks",
+  "difficulty": "Easy",
+  "ask": "Given a string of B/W blocks and k, find the minimum white-to-black recolors so some k consecutive blocks are black. The fixed block length k means the cost of each candidate is its number of Ws.",
+  "concepts": [
+   "fixed window",
+   "min whites in window",
+   "sliding cost"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Is the target length fixed or dynamic?",
+   "Slide a window of size k and take the minimum count of 'W' inside it."
+  ],
+  "pitfall": "Recomputing the W count per window instead of updating it by one on each slide."
+ },
+ {
+  "name": "Take K of Each Character From Left and Right",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/take-k-of-each-character-from-left-and-right",
+  "difficulty": "Medium",
+  "ask": "Given a string of a/b/c and k, take characters only from the two ends each minute; return the minimum minutes to collect at least k of each character. Equivalently, find the longest middle substring you can leave untouched while still having enough of each character outside it.",
+  "concepts": [
+   "two ends",
+   "longest removable middle",
+   "frequency balance"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "Is it easier to minimize taken characters or maximize the untouched middle?",
+   "Find the longest subarray such that removing it leaves at least k of each character; answer is n minus that length."
+  ],
+  "pitfall": "Trying to greedily take from ends without checking the global k-per-character constraint."
+ },
+ {
+  "name": "Maximum Frequency Score of a Subarray",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-frequency-score-of-a-subarray",
+  "difficulty": "Hard",
+  "ask": "Given an array and k, among all subarrays of length k maximize the frequency score, where each distinct value contributes value times (its count raised to itself). The fixed length k makes every candidate a window whose frequency map you maintain.",
+  "concepts": [
+   "fixed window",
+   "frequency map",
+   "score maintenance"
+  ],
+  "atlas": [
+   "A6",
+   "A8"
+  ],
+  "hints": [
+   "Does the window size vary, or is it locked to k?",
+   "Slide a fixed window of size k, maintain counts, and recompute the score incrementally as counts change."
+  ],
+  "pitfall": "Updating the score incorrectly when a count changes by more than one, or ignoring modulo 1e9+7."
+ },
+ {
+  "name": "Maximize Win From Two Segments",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-win-from-two-segments",
+  "difficulty": "Medium",
+  "ask": "Given sorted prize positions and k, choose two segments of length at most k to maximize distinct prizes collected. The first segment's prize count is a fixed-window quantity, and the second is found by binary search after it.",
+  "concepts": [
+   "fixed window",
+   "two segments",
+   "prefix counts"
+  ],
+  "atlas": [
+   "A6",
+   "A11"
+  ],
+  "hints": [
+   "What is the prize count of a segment of length at most k starting at a given prize?",
+   "For each possible first segment, compute its prize count via a sliding window, then combine with the best second segment to its right."
+  ],
+  "pitfall": "Double-counting prizes covered by both segments, or allowing segments to be unordered."
+ },
+ {
+  "name": "Find the Longest Semi-Repetitive Substring",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-longest-semi-repetitive-substring",
+  "difficulty": "Medium",
+  "ask": "Given a digit string, find the longest substring with at most one adjacent pair of identical digits. The descriptor is the number of 'bad' adjacent equal pairs inside the window.",
+  "concepts": [
+   "dynamic window",
+   "adjacent-pair count",
+   "longest valid"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "What single count determines validity, and is it monotonic in window size?",
+   "Count adjacent equal pairs in the current window; shrink from the left while that count exceeds one."
+  ],
+  "pitfall": "Counting all equal pairs instead of only adjacent ones."
+ },
+ {
+  "name": "Count Substrings Without Repeating Character",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-substrings-without-repeating-character",
+  "difficulty": "Medium",
+  "ask": "Given a string, count all substrings with no repeated characters. Every valid window contributes its length in new substrings ending at the right pointer, so a dynamic distinct-character window yields the total.",
+  "concepts": [
+   "dynamic window",
+   "distinct characters",
+   "count by right end"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "How many new valid substrings end at the current position?",
+   "Maintain the longest valid window ending at right; add its length to the answer at each step."
+  ],
+  "pitfall": "Adding 1 per position instead of the window length, or shrinking past the duplicate incorrectly."
+ },
+ {
+  "name": "Count Zero Request Servers",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-zero-request-servers",
+  "difficulty": "Medium",
+  "ask": "Given servers, logs of (server, time), x and queries, for each query count servers with zero requests in [query-x, query]. A fixed time window plus a frequency map of active servers answers each query after sorting logs.",
+  "concepts": [
+   "fixed time window",
+   "frequency map",
+   "distinct active servers"
+  ],
+  "atlas": [
+   "A6",
+   "A8"
+  ],
+  "hints": [
+   "Is the time interval length fixed to x for every query?",
+   "For each query, count distinct servers with a request in the fixed interval; subtract from n."
+  ],
+  "pitfall": "Using request count instead of distinct servers, or including requests outside the inclusive interval."
+ },
+ {
+  "name": "Maximum Beauty of an Array After Applying Operation",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-beauty-of-an-array-after-applying-operation",
+  "difficulty": "Medium",
+  "ask": "Given an array and k, you may shift each element by at most k once; maximize the longest subsequence of equal elements. Sorting then finding the longest subarray with max-min <= 2k gives the answer.",
+  "concepts": [
+   "sort then window",
+   "range width 2k",
+   "longest valid subarray"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "After sorting, what condition lets a group of elements all be shifted to a common value?",
+   "Find the longest subarray where max - min <= 2*k; that length is the maximum beauty."
+  ],
+  "pitfall": "Using k instead of 2*k as the allowed spread."
+ },
+ {
+  "name": "Count Complete Subarrays in an Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-complete-subarrays-in-an-array",
+  "difficulty": "Medium",
+  "ask": "Given an array, count subarrays whose number of distinct elements equals the total distinct count of the whole array. The monotonicity of distinct count lets you count valid subarrays ending at each position with a sliding window.",
+  "concepts": [
+   "distinct count",
+   "at-most reduction",
+   "count by right end"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "Is distinct count monotonic as a window expands?",
+   "For each right end, find the smallest left such that the window has all distinct values; every larger left also works."
+  ],
+  "pitfall": "Counting windows with fewer distinct elements as complete."
+ },
+ {
+  "name": "Find the Longest Equal Subarray",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-longest-equal-subarray",
+  "difficulty": "Medium",
+  "ask": "Given an array and k, you may delete at most k elements; return the longest contiguous equal-value subarray achievable. For each value, a dynamic window tracks how many non-matching elements must be deleted.",
+  "concepts": [
+   "per-value window",
+   "deletion budget",
+   "longest valid"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "What is the deletion cost of a window dominated by one value?",
+   "For each value, slide a window and keep it while (window length - count of that value) <= k; record the count of that value."
+  ],
+  "pitfall": "Using window length instead of the dominant value's count as the answer."
+ },
+ {
+  "name": "Minimum Size Subarray in Infinite Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-size-subarray-in-infinite-array",
+  "difficulty": "Medium",
+  "ask": "Given an array of positive integers and a target, find the minimum length of a subarray of the infinitely repeated array summing to target. Positivity gives monotonic sums, so a shortest sliding window over (at most) two copies works.",
+  "concepts": [
+   "positive sums",
+   "shortest valid window",
+   "infinite repetition"
+  ],
+  "atlas": [
+   "A7",
+   "A11"
+  ],
+  "hints": [
+   "Why does positivity make a shortest sliding window valid here?",
+   "Slide a window over a doubled array, shrinking while the sum is at least target; the answer is the minimum valid length found."
+  ],
+  "pitfall": "Extending the window beyond 2n, or assuming a window always exists."
+ },
+ {
+  "name": "Length of Longest Subarray With at Most K Frequency",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/length-of-longest-subarray-with-at-most-k-frequency",
+  "difficulty": "Medium",
+  "ask": "Given an array and k, find the longest subarray where every element's frequency is at most k. The per-element frequency cap is the validity condition for a dynamic window.",
+  "concepts": [
+   "dynamic window",
+   "frequency cap",
+   "longest valid"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "What makes a window invalid, and is that condition monotonic?",
+   "Shrink from the left while any element's count exceeds k; record the length after restoring validity."
+  ],
+  "pitfall": "Shrinking only when the newly added element exceeds k, ignoring other elements."
+ },
+ {
+  "name": "Count Complete Substrings",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-complete-substrings",
+  "difficulty": "Hard",
+  "ask": "Given a string and k, count substrings where every distinct character appears exactly k times and adjacent characters differ by at most 2 in alphabet position. The exact-multiplicity condition fixes possible lengths, enabling a sliding window with a frequency map.",
+  "concepts": [
+   "exact frequency k",
+   "adjacent alphabet bound",
+   "fixed candidate lengths"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "What lengths can a valid substring have, given the exact-k condition?",
+   "For each candidate length that is a multiple of k, slide a window and check both the exact frequency and adjacency constraints."
+  ],
+  "pitfall": "Ignoring the adjacency constraint, or checking lengths that are not multiples of k."
+ },
+ {
+  "name": "Number of Subarrays That Match a Pattern I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-subarrays-that-match-a-pattern-i",
+  "difficulty": "Medium",
+  "ask": "Given nums and a pattern of -1/0/1, count subarrays of size m+1 whose adjacent comparisons match the pattern. The fixed subarray size m+1 makes each check a constant-time window slide.",
+  "concepts": [
+   "fixed window",
+   "comparison pattern",
+   "linear scan"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Is the candidate length fixed by the pattern?",
+   "Slide a window of length m+1 and count it when every adjacent pair comparison matches the corresponding pattern entry."
+  ],
+  "pitfall": "Off-by-one in window length (m+1, not m)."
+ },
+ {
+  "name": "Number of Subarrays That Match a Pattern II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-subarrays-that-match-a-pattern-ii",
+  "difficulty": "Hard",
+  "ask": "Same comparison-pattern matching as the previous problem but with n up to 1e6, so an O(n) single pass is required. The fixed window size and per-step comparison check remain the core idea.",
+  "concepts": [
+   "fixed window",
+   "O(n) single pass",
+   "comparison pattern"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Does the larger constraint change the pattern, or only the required complexity?",
+   "Avoid O(n*m) by comparing adjacent pairs once and sliding a fixed-size validity window over them."
+  ],
+  "pitfall": "Re-checking the whole pattern for every starting position, causing O(n*m)."
+ },
+ {
+  "name": "Maximum Length Substring With Two Occurrences",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-length-substring-with-two-occurrences",
+  "difficulty": "Easy",
+  "ask": "Given a string, return the longest substring where every character appears at most twice. The at-most-2 frequency cap is the validity condition for a dynamic longest window.",
+  "concepts": [
+   "dynamic window",
+   "frequency cap 2",
+   "longest valid"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "What frequency threshold makes a window invalid?",
+   "Shrink from the left while any character's count exceeds 2; record the length after restoring validity."
+  ],
+  "pitfall": "Shrinking only for the character that just exceeded the cap."
+ },
+ {
+  "name": "Shortest Subarray With OR at Least K II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-subarray-with-or-at-least-k-ii",
+  "difficulty": "Medium",
+  "ask": "Given a non-negative array and k, find the shortest subarray whose bitwise OR is at least k. OR is monotonic under extension, so a shortest dynamic window works, with bit counts as the descriptor.",
+  "concepts": [
+   "bitwise OR",
+   "bit count descriptor",
+   "shortest valid"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Is OR monotonic as the window grows, and what descriptor lets you remove an element?",
+   "Maintain per-bit counts in the window; shrink while the OR is still >= k, updating bit counts on removal."
+  ],
+  "pitfall": "Trying to remove an element's contribution to OR without per-bit counts."
+ },
+ {
+  "name": "Find the Median of the Uniqueness Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-median-of-the-uniqueness-array",
+  "difficulty": "Hard",
+  "ask": "Given an array, consider the multiset of distinct counts of all non-empty subarrays; return its median. Binary search on a target distinct count, using a sliding window to count subarrays with at most that many distinct elements.",
+  "concepts": [
+   "binary search on answer",
+   "at-most distinct count",
+   "sliding window counting"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "How can you count subarrays with distinct count <= X efficiently?",
+   "Use a sliding window to count subarrays with at most X distinct elements; binary search X to reach the median rank."
+  ],
+  "pitfall": "Counting subarrays with exactly X distinct instead of at most X."
+ },
+ {
+  "name": "Alternating Groups II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/alternating-groups-ii",
+  "difficulty": "Medium",
+  "ask": "Given a circular array of 0/1 colors and k, count length-k contiguous groups (around the circle) where adjacent colors strictly alternate. The circularity is handled by doubling the array with a fixed window of size k.",
+  "concepts": [
+   "circular array",
+   "fixed window k",
+   "alternation check"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "How do you handle the wrap-around groups?",
+   "Double the array and slide a fixed window of size k, counting windows where no adjacent pair is equal."
+  ],
+  "pitfall": "Forgetting that the first and last tiles are adjacent, or double-counting wrap groups."
+ },
+ {
+  "name": "Find the Power of K-Size Subarrays I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-power-of-k-size-subarrays-i",
+  "difficulty": "Medium",
+  "ask": "Given an array and k, for each length-k subarray return its maximum if its elements are consecutive and sorted ascending by +1, otherwise -1. The fixed window size and a local sortedness check determine each answer.",
+  "concepts": [
+   "fixed window",
+   "consecutive +1 check",
+   "local validity"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Is the window size fixed, and what local property must hold?",
+   "For each fixed window, verify every adjacent difference is +1; if so return the max, else -1."
+  ],
+  "pitfall": "Checking sortedness without requiring the exact +1 step."
+ },
+ {
+  "name": "Find the Power of K-Size Subarrays II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-power-of-k-size-subarrays-ii",
+  "difficulty": "Medium",
+  "ask": "Same power-of-k-subarrays problem at larger n, requiring an O(n) pass. A fixed window with a running count of 'bad' adjacent gaps avoids rechecking each window.",
+  "concepts": [
+   "fixed window",
+   "running bad-gap count",
+   "O(n)"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Can you maintain the number of non-(+1) adjacent gaps inside the window?",
+   "Slide the window and update a count of bad gaps; the window is valid when that count is zero."
+  ],
+  "pitfall": "Recomputing validity per window, leading to O(n*k)."
+ },
+ {
+  "name": "Count Substrings That Satisfy K-Constraint I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-substrings-that-satisfy-k-constraint-i",
+  "difficulty": "Easy",
+  "ask": "Given a binary string and k, count substrings where either the number of 0s is at most k or the number of 1s is at most k. A window is invalid only when both counts exceed k, which bounds its length and enables counting.",
+  "concepts": [
+   "binary string",
+   "OR of two caps",
+   "counting valid substrings"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "When is a window invalid under this OR condition?",
+   "Count total substrings minus those where both 0-count and 1-count exceed k, or use a validity window accordingly."
+  ],
+  "pitfall": "Treating the condition as AND instead of OR."
+ },
+ {
+  "name": "Count Substrings With K-Frequency Characters I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-substrings-with-k-frequency-characters-i",
+  "difficulty": "Medium",
+  "ask": "Given a string and k, count substrings where at least one character appears at least k times. Sliding windows over each character's positions, or an at-most-(k-1) reduction, handle the counting.",
+  "concepts": [
+   "frequency threshold",
+   "counting substrings",
+   "at-most reduction"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "Is it easier to count substrings where no character reaches k, then subtract?",
+   "Count substrings with all frequencies < k using a dynamic window, and subtract from the total."
+  ],
+  "pitfall": "Double-counting substrings that have multiple characters reaching k."
+ },
+ {
+  "name": "Shortest Matching Substring",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-matching-substring",
+  "difficulty": "Hard",
+  "ask": "Given a string and a pattern with exactly two wildcards '*', find the shortest substring matching it. The pattern splits into three fixed literal parts; the middle can be empty, so a two-pointer scan over match positions finds the minimum span.",
+  "concepts": [
+   "wildcard pattern",
+   "literal parts",
+   "minimum span"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "How does the pattern decompose around the two wildcards?",
+   "Locate the first literal, then the last literal, and minimize the distance between a valid first match and a valid last match."
+  ],
+  "pitfall": "Allowing the two wildcards to overlap incorrectly, or not handling empty middle."
+ },
+ {
+  "name": "Smallest Subarray to Sort in Every Sliding Window",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-subarray-to-sort-in-every-sliding-window",
+  "difficulty": "Medium",
+  "ask": "For every sliding window of size k, find the shortest contiguous subarray that, if sorted, makes the whole window sorted. Each window is processed independently with min/max boundary detection.",
+  "concepts": [
+   "per-window analysis",
+   "unsorted boundaries",
+   "min/max within window"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Within a single window, which elements are already in their sorted place?",
+   "Find the leftmost and rightmost positions where the element is out of order, then extend to include any element smaller/larger than the window's min/max."
+  ],
+  "pitfall": "Applying a global sort instead of per-window boundaries."
+ },
+ {
+  "name": "Count Partitions With Max-Min Difference at Most K",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-partitions-with-max-min-difference-at-most-k",
+  "difficulty": "Medium",
+  "ask": "Count the ways to partition an array into contiguous non-empty subarrays such that each part has max-min <= k. A DP where each position's valid previous starts form a contiguous range found by a sliding window.",
+  "concepts": [
+   "DP over partitions",
+   "sliding valid start range",
+   "max-min <= k"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "For a fixed right end, is the set of valid left starts contiguous?",
+   "Use a sliding window to maintain the leftmost start where max-min <= k, then DP sums the ways."
+  ],
+  "pitfall": "Assuming valid starts are not contiguous, or recomputing max/min per DP state."
+ },
+ {
+  "name": "Count Prime-Gap Balanced Subarrays",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-prime-gap-balanced-subarrays",
+  "difficulty": "Medium",
+  "ask": "Given an array and k, count subarrays containing at least two primes whose max prime minus min prime <= k. Non-prime elements do not affect the prime range, so a sliding window over prime positions with a gap constraint handles counting.",
+  "concepts": [
+   "prime positions",
+   "gap constraint",
+   "counting subarrays"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "Which elements determine validity, and are they contiguous in the original array?",
+   "Track the min and max prime in the current window; shrink while their difference exceeds k, counting valid windows."
+  ],
+  "pitfall": "Treating non-prime elements as breaking the window, or requiring primes to be adjacent."
+ },
+ {
+  "name": "Transform Array to All Equal Elements",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/transform-array-to-all-equal-elements",
+  "difficulty": "Medium",
+  "ask": "Given an array of ±1 and k, you may flip signs of adjacent pairs; determine if all elements can become equal in at most k operations. The operation propagates left-to-right, so a greedy single pass decides feasibility and counts operations.",
+  "concepts": [
+   "adjacent-pair flip",
+   "greedy propagation",
+   "operation count"
+  ],
+  "atlas": [
+   "A2"
+  ],
+  "hints": [
+   "Does the first element force all later choices?",
+   "Process left to right: whenever the current element is -1, flip this and the next element; count operations and check the bound."
+  ],
+  "pitfall": "Trying both target signs without noting the leftmost element determines the rest."
+ },
+ {
+  "name": "Count Subarrays of Length Three With a Condition",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-subarrays-of-length-three-with-a-condition",
+  "difficulty": "Easy",
+  "ask": "Given an array, count length-3 subarrays where the sum of the first and third elements equals half the middle element. The fixed length 3 makes this a direct linear scan.",
+  "concepts": [
+   "fixed length 3",
+   "arithmetic condition",
+   "linear scan"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Is there any window to maintain, or is each triple independent?",
+   "Iterate i from 0 to n-3 and count triples satisfying nums[i] + nums[i+2] == nums[i+1] / 2."
+  ],
+  "pitfall": "Integer division or parity issues when checking the half condition."
+ },
+ {
+  "name": "Minimum Subarray Length With Distinct Sum At Least K",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-subarray-length-with-distinct-sum-at-least-k",
+  "difficulty": "Medium",
+  "ask": "Given positive integers and k, find the shortest subarray whose sum of distinct elements is at least k. The distinct-sum descriptor changes on add/remove, enabling a shortest dynamic window.",
+  "concepts": [
+   "distinct sum",
+   "shortest valid window",
+   "frequency map"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "Is the distinct sum monotonic as the window grows?",
+   "Maintain a frequency map and the sum of values with count exactly 1? Actually distinct sum = sum of values whose count > 0; shrink while it is >= k."
+  ],
+  "pitfall": "Using total sum instead of distinct sum, or not updating the distinct sum on removal."
+ },
+ {
+  "name": "Maximum Requests Without Violating the Limit",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-requests-without-violating-the-limit",
+  "difficulty": "Medium",
+  "ask": "Given per-user requests with timestamps, k and a window length, retain the maximum number of requests such that no window contains more than k requests per user. A greedy keep-earliest with a sliding time window per user maximizes retention.",
+  "concepts": [
+   "per-user time window",
+   "rate limit",
+   "greedy retention"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "For each user, does keeping earlier requests ever hurt?",
+   "Sort by time per user and greedily keep a request unless it would make k+1 in the last window."
+  ],
+  "pitfall": "Applying one global window across users instead of per-user."
+ },
+ {
+  "name": "Smallest Unique Subarray",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-unique-subarray",
+  "difficulty": "Hard",
+  "ask": "Given an array, find the minimum length of a subarray that occurs exactly once. A subarray is unique iff its last occurrence of its first? Use last-occurrence positions to bound the shortest unique subarray ending at each index.",
+  "concepts": [
+   "unique occurrence",
+   "last occurrence",
+   "minimum length"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "For a subarray ending at i to be unique, how far left can it start?",
+   "The shortest unique subarray ending at i ends at the previous occurrence of nums[i] plus one; track the best over all i."
+  ],
+  "pitfall": "Confusing 'unique elements' with 'subarray occurs once'."
+ },
+ {
+  "name": "Count Good Cyclic Rotations",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-good-cyclic-rotations",
+  "difficulty": "Medium",
+  "ask": "Given an even-length array, count cyclic rotations whose first half sum exceeds the second half sum. A fixed window of size n/2 sliding over the doubled array, compared against half the total sum, answers this.",
+  "concepts": [
+   "circular array",
+   "fixed window n/2",
+   "sum comparison"
+  ],
+  "atlas": [
+   "A6",
+   "A11"
+  ],
+  "hints": [
+   "Is the window size fixed, and what threshold does each window's sum need to beat?",
+   "Slide a window of size n/2 over the doubled array; count windows whose sum is strictly greater than total/2."
+  ],
+  "pitfall": "Using integer division for the threshold, or double-counting rotations."
+ },
+ {
+  "name": "Longest Subarray With at Most K Distinct Prime Factors",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-subarray-with-at-most-k-distinct-prime-factors",
+  "difficulty": "Medium",
+  "ask": "Given an array and k, find the longest subarray whose total number of distinct prime factors across all elements is at most k. The union of prime factors is the descriptor for a dynamic longest window.",
+  "concepts": [
+   "prime factorization",
+   "distinct prime factors",
+   "dynamic window"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "What set must stay within size k?",
+   "Factor each number, maintain a global frequency map of prime factors in the window, and shrink while distinct primes exceed k."
+  ],
+  "pitfall": "Counting prime factors with multiplicity instead of distinct primes."
+ },
+ {
+  "name": "Longest Subarray With Restricted Pair Sums",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-subarray-with-restricted-pair-sums",
+  "difficulty": "Medium",
+  "ask": "Given an array, find the longest subarray where no element equals the sum of two other distinct elements. Validity is not a simple count, so check the condition on extension and shrink until restored.",
+  "concepts": [
+   "pair-sum restriction",
+   "dynamic window",
+   "validity check"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "When does adding a new element break validity?",
+   "On adding an element, check if it forms a forbidden triple with any pair in the window; shrink from the left until none do."
+  ],
+  "pitfall": "Only checking the new element as the sum, not also as a summand."
+ },
+ {
+  "name": "Longest Substring with At Most Two Distinct Characters",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-substring-with-at-most-two-distinct-characters",
+  "difficulty": "Medium",
+  "ask": "Given a string, find the longest substring containing at most two distinct characters. The distinct-character count cap is the validity condition for a dynamic longest window.",
+  "concepts": [
+   "dynamic window",
+   "distinct count <= 2",
+   "longest valid"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "Is this a longest or shortest problem, and what is the validity threshold?",
+   "Shrink from the left while distinct characters exceed 2; record the length after validity is restored."
+  ],
+  "pitfall": "Shrinking to zero distinct instead of two, or recording before shrinking."
+ },
+ {
+  "name": "Largest Subarray Length K",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/largest-subarray-length-k",
+  "difficulty": "Easy",
+  "ask": "Given an array of unique integers and k, return the lexicographically largest subarray of length k. The fixed size k means you compare candidate windows lexicographically.",
+  "concepts": [
+   "fixed window",
+   "lexicographic compare",
+   "sliding max"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Is the window size fixed, and how do you compare two equal-length subarrays?",
+   "Slide a fixed window of size k and keep the lexicographically largest one encountered."
+  ],
+  "pitfall": "Comparing by first element only instead of full lexicographic order."
+ },
+ {
+  "name": "Distinct Numbers in Each Subarray",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/distinct-numbers-in-each-subarray",
+  "difficulty": "Medium",
+  "ask": "Given an array and k, return for each length-k window the number of distinct integers. A fixed window with a frequency map updated in O(1) per slide yields all answers.",
+  "concepts": [
+   "fixed window",
+   "frequency map",
+   "distinct count per window"
+  ],
+  "atlas": [
+   "A6",
+   "A8"
+  ],
+  "hints": [
+   "Is the window size fixed by k?",
+   "Maintain a frequency map and a distinct counter; add the entering element and remove the leaving one each slide."
+  ],
+  "pitfall": "Recomputing distinct count per window, or not decrementing to zero before removing."
+ },
+ {
+  "name": "Length of the Longest Valid Substring",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/length-of-the-longest-valid-substring",
+  "difficulty": "Hard",
+  "ask": "Given a string and forbidden substrings, find the longest substring containing none of them. Validity is lost when a forbidden string ends at the current position, so shrink the left boundary past its start.",
+  "concepts": [
+   "forbidden substrings",
+   "dynamic window",
+   "longest valid"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "When does a window become invalid, and which forbidden occurrence matters?",
+   "On each right step, check if any forbidden string ends at right; if so move left to just after its starting position."
+  ],
+  "pitfall": "Checking all forbidden strings naively at every position, or shrinking by only one."
+ },
+ {
+  "name": "Subarrays of Size K With Average at Least Threshold",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/subarrays-of-size-k-with-average-at-least-threshold",
+  "difficulty": "Medium",
+  "ask": "Given an array, k and threshold, count length-k subarrays whose average is at least threshold. Multiplying through by k turns this into a fixed-window sum comparison.",
+  "concepts": [
+   "fixed window",
+   "sum vs k*threshold",
+   "counting"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Is the window size fixed, and can you avoid floating point?",
+   "Slide a fixed window of size k; count it when its sum is at least k * threshold."
+  ],
+  "pitfall": "Using floating-point averages and incurring precision errors."
+ },
+ {
+  "name": "Maximum Vowels in a Substring of Given Length",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-vowels-in-a-substring-of-given-length",
+  "difficulty": "Medium",
+  "ask": "Given a string and k, return the maximum number of vowels in any length-k substring. The fixed length k lets you maintain a running vowel count in O(1) per slide.",
+  "concepts": [
+   "fixed window",
+   "vowel count",
+   "running sum"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Is the window size fixed to k?",
+   "Maintain the vowel count of the current window; add the entering character's contribution and remove the leaving one."
+  ],
+  "pitfall": "Recounting vowels per window, or misclassifying 'y' as a vowel."
+ },
+ {
+  "name": "Find Two Non-overlapping Subarrays With Target Sum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-two-non-overlapping-subarrays-with-target-sum",
+  "difficulty": "Medium",
+  "ask": "Given a positive array and target, find two non-overlapping subarrays each summing to target with minimum total length. Prefix sums locate target-sum subarrays; scanning left-to-right and right-to-left keeps the best disjoint pair.",
+  "concepts": [
+   "prefix sums",
+   "non-overlapping",
+   "best left/right"
+  ],
+  "atlas": [
+   "A11"
+  ],
+  "hints": [
+   "How do you ensure the two subarrays do not overlap?",
+   "Precompute the shortest target-sum subarray ending at or before each index, and the shortest starting at or after each index, then combine."
+  ],
+  "pitfall": "Allowing the two subarrays to overlap, or not considering both orderings."
+ },
+ {
+  "name": "Length of the Longest Alphabetical Continuous Substring",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/length-of-the-longest-alphabetical-continuous-substring",
+  "difficulty": "Medium",
+  "ask": "Given a lowercase string, find the longest substring of consecutive alphabet letters in increasing order. A single left-to-right scan resets the run when the next letter is not exactly one step ahead.",
+  "concepts": [
+   "consecutive letters",
+   "run length",
+   "reset on break"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "What breaks a run, and does the window need to shrink or just reset?",
+   "Extend while s[i] == s[i-1]+1; otherwise reset the current run length to 1."
+  ],
+  "pitfall": "Using alphabetical order without requiring unit step between letters."
+ },
+ {
+  "name": "Shortest Lexicographically Smallest Beautiful String",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-lexicographically-smallest-beautiful-string",
+  "difficulty": "Medium",
+  "ask": "Given a binary string and k, return the shortest substring with exactly k ones; tie-break by lexicographically smallest. The fixed count k drives a shortest dynamic window, with a tie-break among equal-length candidates.",
+  "concepts": [
+   "shortest valid window",
+   "exact count k",
+   "lexicographic tie-break"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "Is this a longest or shortest problem, and what count must the window have?",
+   "Slide a window maintaining the number of 1s; shrink while it still has at least k 1s, tracking the shortest and lex-smallest."
+  ],
+  "pitfall": "Recording only the first shortest window instead of the lex-smallest among ties."
+ },
+ {
+  "name": "Count Substrings With Every Vowel and K Consonants I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-substrings-with-every-vowel-and-k-consonants-i",
+  "difficulty": "Medium",
+  "ask": "Given a word and a non-negative k, count substrings that contain all five vowels at least once and exactly k consonants. The combination of an 'all vowels present' requirement with an exact consonant count forces a sliding window over both vowel coverage and consonant totals.",
+  "concepts": [
+   "sliding window",
+   "frequency map",
+   "vowel coverage"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "Is validity monotonic as the window grows—does adding a character ever remove a vowel or decrease the consonant count?",
+   "Track vowel coverage as a satisfied-count and consonants as a running total; shrink while consonants exceed k or a vowel is missing."
+  ],
+  "pitfall": "Recording substrings before the window is fully valid, or counting 'at most k' consonants instead of 'exactly k' without the atMost(k) minus atMost(k-1) split."
+ },
+ {
+  "name": "Merge Close Characters",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/merge-close-characters",
+  "difficulty": "Medium",
+  "ask": "Given a string s and an integer k, repeatedly delete the later of two identical characters within distance k until no such pair remains. The repeated local merging suggests maintaining a bounded recent window of kept characters.",
+  "concepts": [
+   "sliding window",
+   "last-occurrence check",
+   "greedy merge"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "When building the result left to right, which earlier kept characters could force a merge with the new one?",
+   "Keep a recent window of the output; if the same character already sits within k positions, skip appending it."
+  ],
+  "pitfall": "Measuring distance against original indices instead of positions in the evolving result string."
+ },
+ {
+  "name": "Number of Smooth Descent Periods of a Stock",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-smooth-descent-periods-of-a-stock",
+  "difficulty": "Medium",
+  "ask": "Given daily stock prices, count contiguous periods where each day is exactly 1 lower than the previous; single days count. The strict local condition makes a run break at the first non-unit drop.",
+  "concepts": [
+   "sliding window",
+   "run length",
+   "local condition"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "When does a smooth descent run end—on the first day that is not exactly one less than its predecessor?",
+   "Extend while the unit-drop condition holds; a break resets the run, and each run of length L contributes L*(L+1)/2 periods."
+  ],
+  "pitfall": "Restarting the run counter incorrectly after a break, or counting only maximal runs instead of all sub-periods."
+ },
+ {
+  "name": "Maximum Number of Robots Within Budget",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-robots-within-budget",
+  "difficulty": "Hard",
+  "ask": "Given charge times and running costs, find the longest contiguous robot sequence whose total cost (max charge time plus sum of running costs times count) stays within budget. Both a max and a sum must be tracked over a variable window.",
+  "concepts": [
+   "sliding window",
+   "monotonic deque",
+   "running sum"
+  ],
+  "atlas": [
+   "A7",
+   "A9"
+  ],
+  "hints": [
+   "Which descriptor needs a deque because a plain running total cannot answer max in O(1)?",
+   "Shrink while cost exceeds budget; use a decreasing deque for the max charge and a running sum for running costs, keeping both in sync with left."
+  ],
+  "pitfall": "Forgetting to pop deque entries when the left pointer passes them, or recomputing the max from scratch each shrink."
+ },
+ {
+  "name": "Number of Subarrays Having Even Product",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-subarrays-having-even-product",
+  "difficulty": "Medium",
+  "ask": "Given an array, count non-empty subarrays whose product is even. Since a product is even iff at least one element is even, validity is monotonic once an even appears.",
+  "concepts": [
+   "sliding window",
+   "parity",
+   "run counting"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "What makes a product even, and does adding elements ever turn an even product back to odd?",
+   "For each position, find the nearest even at or before it; subarrays ending here that include it are valid."
+  ],
+  "pitfall": "Multiplying values and checking parity directly, risking overflow and O(n^2) scanning."
+ },
+ {
+  "name": "Count the Number of Good Subarrays",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-number-of-good-subarrays",
+  "difficulty": "Medium",
+  "ask": "Given nums and k, count subarrays with at least k index pairs (i,j) where nums[i] equals nums[j]. The pair count only grows as the window expands, enabling a shortest-valid window.",
+  "concepts": [
+   "sliding window",
+   "frequency map",
+   "pair counting"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "How does adding an element change the number of equal pairs—by its current frequency before increment?",
+   "Shrink while pairs are at least k, recording candidates; maintain a running pair count updated in O(1) on add and remove."
+  ],
+  "pitfall": "Updating the pair count after changing frequency instead of before, or recording answers outside the validity loop."
+ },
+ {
+  "name": "Maximum Sum of Almost Unique Subarray",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-sum-of-almost-unique-subarray",
+  "difficulty": "Medium",
+  "ask": "Given nums, m, and k, find the maximum sum among length-k subarrays containing at least m distinct values. The fixed window size makes the descriptor update mechanical.",
+  "concepts": [
+   "fixed sliding window",
+   "frequency map",
+   "distinct count"
+  ],
+  "atlas": [
+   "A6",
+   "A8"
+  ],
+  "hints": [
+   "Since every candidate has the same length k, what is the only property you must check per window?",
+   "Slide by adding the entering element and removing the leaving one, tracking distinct count and sum; consider windows with distinct count at least m."
+  ],
+  "pitfall": "Letting the window size vary, or forgetting to remove the outgoing element's frequency."
+ },
+ {
+  "name": "Subarrays Where Max Element Appears at Least K Times",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/subarrays-where-max-element-appears-at-least-k-times",
+  "difficulty": "Medium",
+  "ask": "Given nums and k, count subarrays where the array's maximum value appears at least k times. Every valid subarray contains only values up to that global maximum and enough copies of it.",
+  "concepts": [
+   "sliding window",
+   "frequency map",
+   "global maximum"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "Which value must appear k times, and how do gaps between its occurrences bound valid windows?",
+   "Use positions of the maximum; between any k consecutive occurrences, multiply left and right choices of boundaries."
+  ],
+  "pitfall": "Counting subarrays that contain k copies but also a larger element, or off-by-one on boundary choices."
+ },
+ {
+  "name": "Apply Operations to Maximize Frequency Score",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/apply-operations-to-maximize-frequency-score",
+  "difficulty": "Hard",
+  "ask": "Given nums and k operations of +/-1, maximize the frequency of the most common value. After sorting, a window can be made equal with cost based on its sum and rightmost value.",
+  "concepts": [
+   "sliding window",
+   "sorted array",
+   "prefix sum"
+  ],
+  "atlas": [
+   "A7",
+   "A11"
+  ],
+  "hints": [
+   "Why sort first, and what does a contiguous window in sorted order represent as a target value?",
+   "For a window ending at right, shrink left while the cost to raise all elements to nums[right] exceeds k; use prefix sums for O(1) range sums."
+  ],
+  "pitfall": "Using the mean instead of the rightmost element as the target, or overflowing the cost accumulator."
+ },
+ {
+  "name": "Count Alternating Subarrays",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-alternating-subarrays",
+  "difficulty": "Medium",
+  "ask": "Given a binary array, count subarrays with no equal adjacent elements. Validity breaks the moment two neighbors match.",
+  "concepts": [
+   "sliding window",
+   "run length",
+   "adjacency condition"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "When an alternating run breaks, how many subarrays did that run contribute?",
+   "Either group maximal alternating runs and sum L*(L+1)/2, or slide while adjacent values differ and count windows ending at right."
+  ],
+  "pitfall": "Counting each alternating subarray by expanding from every start, yielding O(n^2)."
+ },
+ {
+  "name": "Count Substrings Rearrangeable to Contain a String I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-substrings-rearrangeable-to-contain-a-string-i",
+  "difficulty": "Medium",
+  "ask": "Given word1 and word2, count substrings of word1 whose characters can be rearranged so word2 is a prefix. The substring must contain at least word2's multiset.",
+  "concepts": [
+   "sliding window",
+   "frequency map",
+   "containment"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "What is the smallest window ending at each position that contains word2's multiset, and how many substrings ending there are valid?",
+   "Track a matched count of characters reaching needed counts; shrink while fully matched and record the minimal left."
+  ],
+  "pitfall": "Recording the answer only at the minimal window instead of counting all starts up to the minimal left."
+ },
+ {
+  "name": "Count Substrings Rearrangeable to Contain a String II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-substrings-rearrangeable-to-contain-a-string-ii",
+  "difficulty": "Hard",
+  "ask": "Same as the I version but with word1 up to 1e6. Count substrings containing word2's multiset; the same linear matched-count window must scale to the larger input.",
+  "concepts": [
+   "sliding window",
+   "frequency map",
+   "large input"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "Does the linear window still hold at 1e6, and what must stay O(1) per step?",
+   "Use the matched-count trick rather than rescanning the map; ensure removals update matched before advancing left."
+  ],
+  "pitfall": "Rescanning the frequency map each step, turning O(n) into O(n * alphabet)."
+ },
+ {
+  "name": "Maximum Coins From K Consecutive Bags",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-coins-from-k-consecutive-bags",
+  "difficulty": "Medium",
+  "ask": "Given non-overlapping coin segments and an integer k, find the maximum coins in any k consecutive bag positions. Positions span up to 1e9, so the window slides over compressed ranges.",
+  "concepts": [
+   "fixed sliding window",
+   "range compression",
+   "prefix sum"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Can you slide one bag at a time over 1e9 positions, or must you compress consecutive same-value runs?",
+   "Build a prefix sum over segments, then slide a fixed k-length window across the compressed positions."
+  ],
+  "pitfall": "Treating each segment as a single point and ignoring its length in the window sum."
+ },
+ {
+  "name": "Sum of Weighted Modes in Subarrays",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-weighted-modes-in-subarrays",
+  "difficulty": "Medium",
+  "ask": "Given nums and k, for every length-k subarray compute the mode (highest frequency, smallest on ties) times its frequency, and sum these weights. The fixed window needs an updatable mode.",
+  "concepts": [
+   "fixed sliding window",
+   "frequency map",
+   "mode tracking"
+  ],
+  "atlas": [
+   "A6",
+   "A8"
+  ],
+  "hints": [
+   "How can the mode change when one element leaves and one enters—must you recompute from scratch?",
+   "Maintain frequencies and a count of how many values have each frequency; update the current max frequency in O(1) amortized."
+  ],
+  "pitfall": "Recomputing the mode by scanning the map for every window, making it O(n * distinct)."
+ },
+ {
+  "name": "Best Time to Buy and Sell Stock using Strategy",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/best-time-to-buy-and-sell-stock-using-strategy",
+  "difficulty": "Medium",
+  "ask": "Given prices and strategy, you may replace one length-k strategy segment so its first half becomes 0 and second half 1. Maximize total profit. The operation's effect is a fixed-length delta window.",
+  "concepts": [
+   "fixed sliding window",
+   "delta array",
+   "prefix sum"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "How does applying the operation change profit relative to the original, and is that change localized to k positions?",
+   "Compute the per-index delta of the operation, then find the maximum sum over any length-k window of deltas added to the base profit."
+  ],
+  "pitfall": "Modifying the strategy array in place and losing the original profit baseline."
+ },
+ {
+  "name": "Minimum Inversion Count in Subarrays of Fixed Length",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-inversion-count-in-subarrays-of-fixed-length",
+  "difficulty": "Hard",
+  "ask": "Given nums and k, find the minimum inversions among all length-k subarrays. Inversions are pairs out of order within the window.",
+  "concepts": [
+   "fixed sliding window",
+   "inversion count",
+   "Fenwick tree"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "How does the inversion count change when the window slides by one element?",
+   "Remove the leaving element's contribution (elements greater or smaller it paired with) and add the entering element's, using a Fenwick tree over compressed values."
+  ],
+  "pitfall": "Recomputing inversions per window from scratch, giving O(n*k log k)."
+ },
+ {
+  "name": "Count Subarrays With Cost Less Than or Equal to K",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-subarrays-with-cost-less-than-or-equal-to-k",
+  "difficulty": "Medium",
+  "ask": "Given nums and k, count subarrays whose cost (max minus min) times length is at most k. Both max and min must be tracked over a variable window.",
+  "concepts": [
+   "sliding window",
+   "monotonic deque",
+   "cost condition"
+  ],
+  "atlas": [
+   "A7",
+   "A9"
+  ],
+  "hints": [
+   "Is the cost monotonic as the window grows—does widening never decrease (max-min)*length?",
+   "Maintain two deques for max and min; shrink left while cost exceeds k, then add right-left+1 valid subarrays ending at right."
+  ],
+  "pitfall": "Shrinking based only on max-min while ignoring the length factor, or recording before validity."
+ },
+ {
+  "name": "Count Good Subarrays",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-good-subarrays",
+  "difficulty": "Hard",
+  "ask": "Given nums, count subarrays whose bitwise OR is present as an element within that subarray. Since OR only accumulates bits as the window expands, validity is tied to a single element equaling the OR.",
+  "concepts": [
+   "sliding window",
+   "bitwise OR",
+   "monotonicity"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "When can the OR of a window equal one of its elements, and how does that constrain the other elements?",
+   "For each position as the anchor equal to the OR, extend left and right only over elements whose bits are subset of it; count maximal ranges without another anchor."
+  ],
+  "pitfall": "Assuming OR validity is monotonic in window size and using a plain shrink loop."
+ },
+ {
+  "name": "Valid Subarrays With Exactly One Peak",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/valid-subarrays-with-exactly-one-peak",
+  "difficulty": "Medium",
+  "ask": "Given nums and k, count subarrays containing exactly one peak, with each boundary within k of that peak. The peak's local dominance and distance limits define valid ranges.",
+  "concepts": [
+   "sliding window",
+   "peak detection",
+   "range counting"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "For a fixed peak, what are the nearest peaks or boundaries that would introduce a second peak?",
+   "For each peak, extend left and right until hitting another peak or the k limit; multiply independent left and right choices."
+  ],
+  "pitfall": "Counting subarrays that contain zero or multiple peaks, or ignoring the k distance cap."
+ },
+ {
+  "name": "Replace the Substring for Balanced String",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/replace-the-substring-for-balanced-string",
+  "difficulty": "Medium",
+  "ask": "Given a QWER string, find the minimum replacement substring length so each character appears n/4 times. The window must contain all excess characters beyond n/4.",
+  "concepts": [
+   "sliding window",
+   "shortest valid window",
+   "frequency map"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "What condition makes a window removable—must every character outside it be within the n/4 quota?",
+   "Shrink while the window still contains all excess; record its length at each valid shrink step."
+  ],
+  "pitfall": "Recording the window length before shrinking, or miscomputing the excess as n/4 minus count instead of count minus n/4."
+ },
+ {
+  "name": "Number of Unique Flavors After Sharing K Candies",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-unique-flavors-after-sharing-k-candies",
+  "difficulty": "Medium",
+  "ask": "Given candies and k, give away a contiguous block of k and maximize unique flavors you keep. The removed block's composition determines which flavors disappear entirely.",
+  "concepts": [
+   "fixed sliding window",
+   "frequency map",
+   "remaining uniqueness"
+  ],
+  "atlas": [
+   "A6",
+   "A8"
+  ],
+  "hints": [
+   "A flavor is lost only if all its occurrences lie inside the removed block—how do you count survivors per window?",
+   "Slide a fixed k window; maintain total distinct and distinct-with-count-zero-outside; update both on add and remove."
+  ],
+  "pitfall": "Counting distinct in the removed window as lost flavors, ignoring duplicates outside."
+ },
+ {
+  "name": "Continuous Subarrays",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/continuous-subarrays",
+  "difficulty": "Medium",
+  "ask": "Given nums, count subarrays where any two elements differ by at most 2. The condition depends on both max and min of the window.",
+  "concepts": [
+   "sliding window",
+   "monotonic deque",
+   "max-min condition"
+  ],
+  "atlas": [
+   "A7",
+   "A9"
+  ],
+  "hints": [
+   "Is the max-min spread monotonic as the window grows, and which descriptors track it?",
+   "Maintain two deques for max and min; shrink while max - min exceeds 2, then add right-left+1."
+  ],
+  "pitfall": "Tracking only max or only min, or using a sorted structure with O(log n) per slide unnecessarily."
+ },
+ {
+  "name": "Count Non-Decreasing Subarrays After K Operations",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-non-decreasing-subarrays-after-k-operations",
+  "difficulty": "Hard",
+  "ask": "Given nums and k increments, count subarrays that can be made non-decreasing with at most k operations. The required increments form a monotonic cost as the window widens.",
+  "concepts": [
+   "sliding window",
+   "cost monotonicity",
+   "greedy increments"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "What is the minimal increments needed to make a window non-decreasing, and does it only grow with the window?",
+   "For each right, find the smallest left such that the cumulative deficit cost is at most k; count subarrays ending at right."
+  ],
+  "pitfall": "Assuming the cost is independent of order, or resetting the cost incorrectly on shrink."
+ },
+ {
+  "name": "Minimum Operations to Make Subarray Elements Equal",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-subarray-elements-equal",
+  "difficulty": "Medium",
+  "ask": "Given nums and k, find the minimum operations to make all elements equal in some length-k subarray, where one operation changes an element by 1. The cost centers on the median.",
+  "concepts": [
+   "fixed sliding window",
+   "median",
+   "absolute deviations"
+  ],
+  "atlas": [
+   "A6"
+  ],
+  "hints": [
+   "Which statistic minimizes the sum of absolute differences, and how do you maintain it while sliding?",
+   "For each fixed window, sort or use two heaps to get the median, then sum absolute deviations; keep the minimum."
+  ],
+  "pitfall": "Using the mean instead of the median, or recomputing the sort for every window from scratch."
+ },
+ {
+  "name": "Count Stable Subarrays",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-stable-subarrays",
+  "difficulty": "Hard",
+  "ask": "Given nums and queries [l,r], for each query count non-decreasing subarrays fully inside that range. Stability is a local monotonic property.",
+  "concepts": [
+   "sliding window",
+   "run lengths",
+   "offline queries"
+  ],
+  "atlas": [
+   "A7"
+  ],
+  "hints": [
+   "How do maximal non-decreasing runs decompose into stable subarrays, and how do query boundaries cut them?",
+   "Precompute run lengths; for a query, sum contributions of runs intersecting [l,r], handling partial runs at the ends."
+  ],
+  "pitfall": "Answering each query by scanning the range, causing O(n * queries)."
+ },
+ {
+  "name": "Count Substrings That Satisfy K-Constraint II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-substrings-that-satisfy-k-constraint-ii",
+  "difficulty": "Hard",
+  "ask": "Given a binary string and queries [l,r], for each query count substrings inside the range where zeros are at most k or ones are at most k. The condition is a disjunction of two count constraints.",
+  "concepts": [
+   "sliding window",
+   "prefix counts",
+   "offline queries"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "How can you precompute, for each left, the rightmost position where a window still satisfies the constraint?",
+   "Use two-pointer to build next arrays for zero-count and one-count limits, then answer queries with prefix sums."
+  ],
+  "pitfall": "Applying the k-constraint to the whole query range instead of every substring."
+ },
+ {
+  "name": "Count Substrings With Every Vowel and K Consonants II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-substrings-with-every-vowel-and-k-consonants-ii",
+  "difficulty": "Medium",
+  "ask": "Same as the I version but with word length up to 2e5. Count substrings with all five vowels and exactly k consonants; the linear matched-count window must scale.",
+  "concepts": [
+   "sliding window",
+   "frequency map",
+   "large input"
+  ],
+  "atlas": [
+   "A7",
+   "A8"
+  ],
+  "hints": [
+   "What changes at 2e5 that makes an O(n * alphabet) approach fail?",
+   "Keep the matched-count update O(1) per slide; avoid nested loops or map rescans."
+  ],
+  "pitfall": "Using an O(n^2) enumeration of substrings for the larger constraints."
+ }
+]

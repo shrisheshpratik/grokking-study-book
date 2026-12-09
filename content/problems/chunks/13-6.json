@@ -1,0 +1,262 @@
+[
+  {
+    "name": "Minimum Sum After Divisible Sum Deletions",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-sum-after-divisible-sum-deletions",
+    "difficulty": "Medium",
+    "ask": "Given nums and k, repeatedly delete a contiguous subarray whose sum is divisible by k (remaining sides merge) and return the minimum possible remaining sum. Lengths, values, and k up to 1e5.",
+    "concepts": ["linear DP on prefix positions", "prefix-sum mod k bucketing", "dp[i] = min remaining sum for prefix i"],
+    "atlas": ["E14"],
+    "hints": ["A deletable subarray [j..i] exists iff prefix sums at j-1 and i have the same remainder mod k; you are maximizing removed sum.", "dp[i] = min(dp[i-1]+nums[i], best dp[j-1] among j with matching prefix mod); keep the best dp per remainder."],
+    "pitfall": "Scanning all j for each i is O(n^2); bucket by prefix remainder and track the best dp[j-1] per mod, handling the empty prefix (mod 0)."
+  },
+  {
+    "name": "Count No-Zero Pairs That Sum to N",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-no-zero-pairs-that-sum-to-n",
+    "difficulty": "Hard",
+    "ask": "For n up to 1e15, count positive pairs (a,b) with a+b=n such that neither decimal representation contains a zero digit.",
+    "concepts": ["digit DP", "count numbers without zero digit", "constraint on a and n-a"],
+    "atlas": ["E11"],
+    "hints": ["Count valid a in [1,n-1] whose decimal has no zero and whose complement n-a also has no zero.", "State is (position, tight for a, tight for n-a, started); memoize and handle leading zeros carefully."],
+    "pitfall": "Forgetting that b=n-a must also be zero-free, or mishandling the tight flag for the complement."
+  },
+  {
+    "name": "Count Distinct Integers After Removing Zeros",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-distinct-integers-after-removing-zeros",
+    "difficulty": "Medium",
+    "ask": "For every integer 1..n (n up to 1e15), delete all '0' digits from its decimal form; return how many distinct positive integers result.",
+    "concepts": ["digit DP / combinatorics", "zero-removal mapping", "distinct value counting"],
+    "atlas": ["E11"],
+    "hints": ["Instead of simulating, count distinct images of the map 'remove zeros' over 1..n.", "A result's digits come from non-zero digits of sources, so count distinct non-zero-digit strings reachable within the image of n."],
+    "pitfall": "Double-counting distinct results that arise from multiple sources (e.g., 10 and 100 both map to 1); dedup by value, not by source."
+  },
+  {
+    "name": "Minimum Cost to Partition a Binary String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-partition-a-binary-string",
+    "difficulty": "Hard",
+    "ask": "Given binary string s and encCost/flatCost, partition s into segments: zero-only segments cost flatCost, segments with ones cost length*k*encCost (k ones); even-length segments may optionally split in half. Return minimum total cost.",
+    "concepts": ["interval DP over substrings", "dp[l][r] by length", "optional halving of even segments"],
+    "atlas": ["E6"],
+    "hints": ["A segment's cost is determined by its length and one-count; an even segment may be kept or split into two equal halves.", "Compute dp over intervals by increasing length: base cost for the whole interval, plus, if even length, min with dp[left half]+dp[right half]."],
+    "pitfall": "Iterating intervals by endpoints instead of length, so inner halves are not yet solved when needed."
+  },
+  {
+    "name": "Maximum Sum of M Non-Overlapping Subarrays I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-sum-of-m-non-overlapping-subarrays-i",
+    "difficulty": "Hard",
+    "ask": "Given nums and m,l,r, pick between 1 and m disjoint subarrays, each length in [l,r], to maximize total sum. n up to 1000.",
+    "concepts": ["DP over positions and count", "sliding-window max over lengths", "dp[i][c] max sum using first i"],
+    "atlas": ["E14"],
+    "hints": ["dp[i][c] either skips i or ends a subarray of length in [l,r] ending at i; the latter needs best dp[j-1][c-1]+sum(j+1..i).", "Use prefix sums plus a running max over the valid start window to avoid O(n) per transition."],
+    "pitfall": "Forgetting the 'at least 1' lower bound (c can be 1..m) or mishandling negative numbers by forcing nonempty picks."
+  },
+  {
+    "name": "Palindromic Subarray Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/palindromic-subarray-sum",
+    "difficulty": "Hard",
+    "ask": "Given positive integers nums, find the maximum sum of a contiguous subarray that reads the same forwards and backwards. n up to 1e5.",
+    "concepts": ["palindrome DP", "palindromic substrings", "max sum among palindromic windows"],
+    "atlas": ["E5"],
+    "hints": ["A palindrome is determined by its center and expansion; every palindromic subarray has a center (single or between two elements).", "Expand around each center while tracking the running sum, updating the best whenever the expanded window stays palindromic."],
+    "pitfall": "Building an O(n^2) palindrome table at n=1e5 (too slow); prefer center expansion, and watch integer overflow in the running sum."
+  },
+  {
+    "name": "Maximum Earnings From Taxi",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-earnings-from-taxi",
+    "difficulty": "Medium",
+    "ask": "n points on a road, rides [start,end,tip]; earn (end-start+tip) per ride, at most one passenger at a time, move only forward. Return max total earnings.",
+    "concepts": ["1D DP over points", "weighted interval scheduling", "dp[i] best earnings ending at point i"],
+    "atlas": ["E14"],
+    "hints": ["Sort rides by end; dp[i] = max(dp[i-1], max over rides ending at i of dp[start]+end-start+tip).", "Process points left to right, carrying forward the best earnings; group rides by their end point for O(n+R)."],
+    "pitfall": "Forgetting dp[i] = max(dp[i], dp[i-1]) to allow skipping points, or using ride index instead of point coordinate."
+  },
+  {
+    "name": "Maximize Total Cost of Alternating Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-total-cost-of-alternating-subarrays",
+    "difficulty": "Medium",
+    "ask": "Partition nums into contiguous subarrays; cost of a subarray alternates starting with +; maximize total cost. n up to 1e5.",
+    "concepts": ["state-machine DP", "dp0/dp1 by sign parity", "extend vs restart subarray"],
+    "atlas": ["E8"],
+    "hints": ["Each subarray's cost always starts with a positive term, so at each index you either extend the current subarray (flip sign) or start a new one.", "Keep two states per position: best cost where nums[i] is added with + (new/odd offset) and with - (even offset); transition from both previous states."],
+    "pitfall": "Resetting the sign incorrectly when starting a new subarray, or updating both states from stale values instead of yesterday's."
+  },
+  {
+    "name": "Minimum Cost Path with Alternating Directions II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-path-with-alternating-directions-ii",
+    "difficulty": "Medium",
+    "ask": "m x n grid, start (0,0) at second 1 paying (r+1)(c+1); move right/down on odd seconds (alternating direction), wait on even seconds; waitCost for waiting. Min cost to reach bottom-right.",
+    "concepts": ["grid path DP with time/state", "dp[r][c][dir/parity]", "waiting as a transition"],
+    "atlas": ["E7"],
+    "hints": ["State must include position and the parity/direction of the last move because moves must alternate; time is determined by steps taken.", "Run DP over (r,c,lastDir) with transitions for move (only if time parity allows) and wait, processing in increasing time."],
+    "pitfall": "Treating time as free or independent of position; seconds equal steps plus waits, so state must track parity."
+  },
+  {
+    "name": "Maximize Meeting Earnings with Idle Gaps",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-meeting-earnings-with-idle-gaps",
+    "difficulty": "Hard",
+    "ask": "Given meetings [start,end,revenue], choose non-overlapping subset; total = sum revenues + sum idle gaps between consecutive chosen meetings. Maximize.",
+    "concepts": ["weighted interval scheduling", "idle gap as bonus", "dp sorted by end time"],
+    "atlas": ["E14"],
+    "hints": ["Sort by end time; dp[i] = max(dp[i-1], revenue_i + gap from previous + dp[p(i)]) where p(i) is last meeting ending <= start_i.", "The idle gap start_i - end_prev can be folded into the transition as (start_i - end_prev) added when chaining."],
+    "pitfall": "Forgetting that the gap is added only between consecutive chosen meetings, or computing p(i) with strict vs non-strict overlap (<= allowed)."
+  },
+  {
+    "name": "The Earliest and Latest Rounds Where Players Compete",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/the-earliest-and-latest-rounds-where-players-compete",
+    "difficulty": "Hard",
+    "ask": "Tournament of n players in a row; firstPlayer and secondPlayer always win; determine the earliest and latest round in which they could meet.",
+    "concepts": ["interval DP over bracket halves", "dp feasibility of meeting rounds", "min/max round"],
+    "atlas": ["E6"],
+    "hints": ["A player's survival path splits the bracket; model the sub-bracket containing both players and when their halves merge.", "Track earliest and latest meeting round across valid outcomes rather than assuming a fixed bracket."],
+    "pitfall": "Assuming a fixed bracket; relative order is preserved but winners can be arranged, so both min and max rounds must be searched."
+  },
+  {
+    "name": "Number of Ways to Build Sturdy Brick Wall",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-ways-to-build-sturdy-brick-wall",
+    "difficulty": "Medium",
+    "ask": "Given height, width and brick lengths, count walls of height rows where no vertical joint aligns between adjacent rows (mod 1e9+7).",
+    "concepts": ["bitmask DP over row patterns", "compatibility between adjacent rows", "dp[row][pattern]"],
+    "atlas": ["E9"],
+    "hints": ["Enumerate all row patterns (bitmasks of joint positions) that sum to width; two rows are compatible if their joint bitmasks don't overlap.", "dp[h][p] = sum over compatible previous patterns q of dp[h-1][q]; first row allows any pattern."],
+    "pitfall": "Including the outer boundaries as joints (they are allowed to align) or missing modulo on the count."
+  },
+  {
+    "name": "Maximum Number of Operations With the Same Score II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-operations-with-the-same-score-ii",
+    "difficulty": "Medium",
+    "ask": "Given nums, repeatedly delete first two, last two, or first+last elements (all operations same sum score); return max number of operations.",
+    "concepts": ["interval DP", "dp[l][r] max ops for subarray", "score fixed by first operation"],
+    "atlas": ["E6"],
+    "hints": ["The common score is determined by the first operation; try each of the three possible first sums as the target score.", "For a fixed target, dp[l][r] = 1 + max of valid moves whose pair sums to target, recursing on the shrunk interval; memoize."],
+    "pitfall": "Trying all three first-move scores but sharing memo across different targets, or not handling intervals of length < 2."
+  },
+  {
+    "name": "Maximum Total Subarray Value I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-total-subarray-value-i",
+    "difficulty": "Medium",
+    "ask": "Given nums and k, value of a subarray = max-min; choose k subarrays (repeats allowed) to maximize total value. n up to 5e4, k up to 1e5.",
+    "concepts": ["max-min over a window", "repetition allows scaling", "best single subarray value"],
+    "atlas": ["D8"],
+    "hints": ["Since the same subarray may be chosen multiple times, the best total is k times the best value of any single subarray.", "The best single subarray value is max(nums)-min(nums) (the whole array contains both extrema); guard n=1 where value is 0."],
+    "pitfall": "Overcomplicating with DP when repetition is allowed; also handle k=0 / single-element arrays."
+  },
+  {
+    "name": "Minimum Cost to Make Two Binary Strings Equal",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-make-two-binary-strings-equal",
+    "difficulty": "Medium",
+    "ask": "Given equal-length binary strings s,t and flip/swap/crossSwap costs, make s==t with min cost using flips, adjacent swaps, and index-wise cross swaps.",
+    "concepts": ["mismatch pairing", "cost trade-offs between operations", "greedy over mismatch types"],
+    "atlas": ["D8"],
+    "hints": ["Classify mismatched positions into (0,1) and (1,0) types; adjacent swaps pair same-type mismatches, cross swaps pair opposite types.", "Compare cost of fixing a pair via two flips vs swap vs cross-swap; process greedily by position with adjacent pairing."],
+    "pitfall": "Pairing mismatches of the wrong type with adjacent swaps (they don't cancel) or ignoring that swaps change positions."
+  },
+  {
+    "name": "Paint House IV",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/paint-house-iv",
+    "difficulty": "Medium",
+    "ask": "n houses (even) in a row, 3 colors, adjacent houses differ, and houses symmetric about the center differ; minimize painting cost.",
+    "concepts": ["state-machine DP over pairs", "dp[i][c1][c2] for symmetric pair", "color constraints"],
+    "atlas": ["E8"],
+    "hints": ["Process pairs (i, n-1-i) from both ends inward; state is the colors chosen for the two houses of the current pair.", "Transitions must enforce: pair's two colors differ, and each differs from its neighbor's color on both sides."],
+    "pitfall": "Forgetting the symmetry constraint (house i != house n-1-i) or updating dp in place causing reuse within the same row."
+  },
+  {
+    "name": "Minimum Partition Score",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-partition-score",
+    "difficulty": "Hard",
+    "ask": "Partition nums into k contiguous nonempty subarrays; subarray with sum S scores S*(S+1)/2; minimize total score. n up to 1000.",
+    "concepts": ["partition DP", "dp[i][j] min score for first i into j parts", "prefix sums"],
+    "atlas": ["E14"],
+    "hints": ["dp[i][j] = min over split p of dp[p][j-1] + score(sum(p+1..i)); precompute prefix sums for O(1) segment sum.", "Iterate j outer, i inner, p inner; O(n^2 k) may be heavy—consider convex-hull/Knuth optimization if needed."],
+    "pitfall": "Loop order causing dp[p][j-1] unset, or integer overflow in S*(S+1)/2 with large sums."
+  },
+  {
+    "name": "Count Sequences to K",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-sequences-to-k",
+    "difficulty": "Hard",
+    "ask": "Starting value 1, for each nums[i] choose multiply, divide, or skip; count distinct choice sequences yielding final value k. n up to 19.",
+    "concepts": ["DP over value states", "map from current value to count", "multiply/divide/skip transitions"],
+    "atlas": ["E8"],
+    "hints": ["State is a map from current value to number of ways; each element updates the map by multiplying/dividing/skipping.", "Use a dictionary and process elements left to right; prune values that cannot reach k (e.g., divisibility)."],
+    "pitfall": "Using a set instead of counts (loses multiplicity) or allowing division that doesn't divide evenly."
+  },
+  {
+    "name": "Maximum Strength of K Disjoint Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-strength-of-k-disjoint-subarrays",
+    "difficulty": "Hard",
+    "ask": "Choose exactly k disjoint nonempty subarrays of nums (k odd); strength combines them with alternating signs by index; maximize. n*k up to 1e6.",
+    "concepts": ["DP with k and parity dimension", "dp[i][j][sign]", "disjoint subarray selection"],
+    "atlas": ["E14"],
+    "hints": ["dp[i][j][0/1] = best strength considering first i elements, j subarrays chosen, with the j-th subarray's contribution sign determined by parity.", "Transitions: skip i, extend current subarray (flip sign), or start a new subarray; group by j parity."],
+    "pitfall": "Confusing the sign of a subarray's contribution with its index parity, or not enforcing nonempty subarrays."
+  },
+  {
+    "name": "Choose Edges to Maximize Score in a Tree",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/choose-edges-to-maximize-score-in-a-tree",
+    "difficulty": "Medium",
+    "ask": "Weighted tree rooted at 0; select edges with no shared node (matching) to maximize total weight. n up to 1e5.",
+    "concepts": ["tree DP", "post-order matching", "dp[node][taken/not]"],
+    "atlas": ["E10"],
+    "hints": ["Post-order: for each node, compute (best if its parent edge is taken, best if not) from children's values.", "If parent edge taken, children edges cannot be taken; otherwise each child independently chooses take/not."],
+    "pitfall": "Forgetting that taking an edge forbids both endpoint-adjacent edges, or processing children before their subtrees."
+  },
+  {
+    "name": "Maximum Score After Applying Operations on a Tree",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-score-after-applying-operations-on-a-tree",
+    "difficulty": "Medium",
+    "ask": "Tree with node values; take a node's value (set to 0) for score, but every root-to-leaf path sum must stay >0. Maximize score. n up to 2e4.",
+    "concepts": ["tree DP", "post-order with health constraint", "choose subset of nodes to take"],
+    "atlas": ["E10"],
+    "hints": ["A node can be taken only if all root-to-leaf paths through it remain positive after removing its value.", "DP returns per-subtree the max score and the minimum path sum to leaves; combine children with the health constraint."],
+    "pitfall": "Taking a node that makes a root-to-leaf path non-positive, or not propagating the minimum path sum upward."
+  },
+  {
+    "name": "Maximize Sum of Weights after Edge Removals",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-sum-of-weights-after-edge-removals",
+    "difficulty": "Hard",
+    "ask": "Tree with edge weights and k; remove edges so every node has degree <= k; maximize remaining weight sum. n up to 1e5.",
+    "concepts": ["tree DP with degree budget", "knapsack over children", "keep top k child edges"],
+    "atlas": ["E10"],
+    "hints": ["For each node, choose which incident child edges to keep subject to degree budget k, combining children's DP values.", "Sort children by marginal gain (keep edge + child's best with edge vs without) and keep the best up to k; handle parent edge as one budget slot."],
+    "pitfall": "Counting the parent edge against the child's degree budget inconsistently, or not reserving a slot for the parent edge."
+  },
+  {
+    "name": "Minimum Costs Using the Train Line",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-costs-using-the-train-line",
+    "difficulty": "Hard",
+    "ask": "Two parallel tracks (regular/express) over n+1 stops; regular/express travel costs, transfer regular->express costs expressCost, express->regular free. Start regular at stop 0. Min cost to reach stop n.",
+    "concepts": ["state-machine DP over stops", "dp[i][track]", "transfer costs"],
+    "atlas": ["E8"],
+    "hints": ["dp[i][0/1] = min cost to be at stop i on regular/express; transition by traveling or transferring.", "Process stops left to right; at each stop, first allow transfers (regular->express costs, reverse free), then travel to i+1."],
+    "pitfall": "Applying transfer cost in both directions or traveling before allowing the free express->regular transfer."
+  },
+  {
+    "name": "Subtree Inversion Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/subtree-inversion-sum",
+    "difficulty": "Hard",
+    "ask": "Tree with node values and k; invert (negate) all values in a node's subtree; valid if any two selected nodes have distance >= k when one is ancestor of another. Maximize total sum.",
+    "concepts": ["tree DP with inversion state", "ancestor-distance constraint", "dp[node][depth/selected]"],
+    "atlas": ["E10"],
+    "hints": ["State per node: whether its subtree is inverted, combined with the nearest selected ancestor's distance.", "Post-order combines children; enforce that no selected node is within distance k of an ancestor selected node."],
+    "pitfall": "Forgetting that inverting an ancestor also affects descendants' values, or mishandling the distance constraint across levels."
+  },
+  {
+    "name": "Maximum Points After Collecting Coins From All Nodes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-points-after-collecting-coins-from-all-nodes",
+    "difficulty": "Hard",
+    "ask": "Tree with coins per node; collect all coins; for a node choose coins-k points, or floor(coins/2) points which halves coins in its subtree. Maximize total points.",
+    "concepts": ["tree DP", "method choice with subtree side effect", "dp[node][halved?]"],
+    "atlas": ["E10"],
+    "hints": ["Two methods: take coins-k (no side effect) or take floor(coins/2) (halves all descendant coins).", "DP returns best score for subtree under 'normal' and 'halved' coin states; combine children accordingly."],
+    "pitfall": "Not propagating the halving effect to descendants when the floor/2 method is chosen at an ancestor."
+  },
+  {
+    "name": "Maximum Coin Collection",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-coin-collection",
+    "difficulty": "Medium",
+    "ask": "Two lanes of coins; Mario starts in lane1, may switch lane1->lane2 once and lane2->lane1 once (up to 3 segments). Max coins over at least 1 mile.",
+    "concepts": ["state-machine DP", "states: lane1a, lane2, lane1b", "at most two switches"],
+    "atlas": ["E8"],
+    "hints": ["Three states: initial lane1, lane2 (after first switch), final lane1 (after second switch); each position pick the best cumulative coins per state.", "Transition: stay in current state (add lane coins) or switch (carry best forward without adding); ensure at least one mile total."],
+    "pitfall": "Allowing more than two switches or not requiring total distance >= 1."
+  }
+]

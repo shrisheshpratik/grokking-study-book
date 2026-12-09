@@ -1,0 +1,602 @@
+[
+  {
+    "name": "Maximum Number of Non-Overlapping Substrings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-non-overlapping-substrings",
+    "difficulty": "Hard",
+    "ask": "Given a lowercase string, choose the maximum number of disjoint substrings such that whenever a character appears in a chosen substring, every occurrence of that character in the whole string lies in that same substring; among max-count solutions minimize total length.",
+    "concepts": ["greedy", "intervals", "character ranges"],
+    "atlas": ["F1", "A19"],
+    "hints": ["First compute each character's first and last occurrence; a valid substring must span at least those bounds, and merging overlapping character ranges yields candidate intervals.", "Then it is maximum disjoint intervals: sort candidates by end and keep the earliest-finishing one that starts after the last kept end; the exchange argument shows earliest finish leaves maximum room."],
+    "pitfall": "Picking the shortest candidate for each character without merging ranges can produce overlapping or invalid substrings."
+  },
+  {
+    "name": "Minimum Insertions to Balance a Parentheses String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-insertions-to-balance-a-parentheses-string",
+    "difficulty": "Medium",
+    "ask": "Given a string of '(' and ')', each '(' must be matched by exactly two consecutive ')' appearing after it. You may insert '(' or ')' anywhere; return the minimum insertions needed.",
+    "concepts": ["greedy", "parentheses", "counting"],
+    "atlas": ["F7"],
+    "hints": ["Scan left to right tracking pending closing parentheses; on an unmatched ')' insert as needed based on current parity.", "The invariant is that after each prefix the number of owed closings is minimal and only parity affects future insertions."],
+    "pitfall": "Treating ')' as needing one close (like standard parentheses) instead of two, which miscounts insertions."
+  },
+  {
+    "name": "Put Boxes Into the Warehouse I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/put-boxes-into-the-warehouse-i",
+    "difficulty": "Medium",
+    "ask": "Given box heights and warehouse room heights (left to right), a box enters from the left and can occupy room i only if its height is at most room i and at most every room before i; each room holds one box. Maximize placed boxes.",
+    "concepts": ["greedy", "sorting", "two pointers"],
+    "atlas": ["F4"],
+    "hints": ["Sort boxes descending and walk rooms left to right tracking the minimum height seen so far; a box fits if it is at most that running minimum.", "Pairing largest boxes with the tightest reachable rooms (exchange) avoids wasting tall rooms on short boxes."],
+    "pitfall": "Sorting boxes ascending, which wastes capacity and undercounts placements."
+  },
+  {
+    "name": "Put Boxes Into the Warehouse II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/put-boxes-into-the-warehouse-ii",
+    "difficulty": "Medium",
+    "ask": "Same as I but boxes may enter from either end; each room holds one box and a box cannot pass a room shorter than it. Maximize placed boxes.",
+    "concepts": ["greedy", "sorting", "two pointers"],
+    "atlas": ["F4"],
+    "hints": ["Sort boxes descending; use two pointers at both warehouse ends, always placing the current box in the taller feasible end.", "The exchange argument: assigning the tallest remaining box to the more permissive end never reduces future placements."],
+    "pitfall": "Treating the two entrances independently and double-counting rooms."
+  },
+  {
+    "name": "Find Valid Matrix Given Row and Column Sums",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-valid-matrix-given-row-and-column-sums",
+    "difficulty": "Medium",
+    "ask": "Given row sums and column sums with equal totals, construct any nonnegative integer matrix with those row and column sums.",
+    "concepts": ["greedy", "construction", "matrix"],
+    "atlas": ["F7"],
+    "hints": ["Fill cells greedily with min(remaining row sum, remaining column sum), then decrement both.", "The invariant is that remaining row and column totals stay nonnegative with equal aggregate, so the greedy never gets stuck."],
+    "pitfall": "Filling a row entirely into one column, which can violate a column sum later."
+  },
+  {
+    "name": "Kth Smallest Instructions",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/kth-smallest-instructions",
+    "difficulty": "Hard",
+    "ask": "From (0,0) to (row, column) using only down ('V') and right ('H') moves, with 'H' < 'V' lexicographically, return the k-th lexicographically smallest instruction string.",
+    "concepts": ["greedy", "combinatorics", "construction"],
+    "atlas": ["F7"],
+    "hints": ["At each step decide H vs V by counting valid completions starting with H using binomial coefficients C(remaining H-1 + V, V).", "If that count is at least k choose H, else subtract it and choose V; k stays within the range of remaining suffixes."],
+    "pitfall": "Recomputing combinations with large factorials causing overflow, or off-by-one in comparison against k."
+  },
+  {
+    "name": "Sell Diminishing-Valued Colored Balls",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sell-diminishing-valued-colored-balls",
+    "difficulty": "Medium",
+    "ask": "You have counts of balls per color; selling one from a color with k remaining yields value k and decrements k. Sell exactly orders balls total to maximize total value (mod 1e9+7).",
+    "concepts": ["greedy", "max-heap", "sorting"],
+    "atlas": ["F4"],
+    "hints": ["Always sell from the color with the largest current count, since its marginal value is highest.", "Batch equal levels: sort distinct counts descending and sell whole levels at once to avoid simulating one ball at a time."],
+    "pitfall": "Selling one ball at a time with a heap for up to 1e9 orders, causing TLE."
+  },
+  {
+    "name": "Minimum Initial Energy to Finish Tasks",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-initial-energy-to-finish-tasks",
+    "difficulty": "Hard",
+    "ask": "Each task needs a minimum energy to start and consumes actual energy. You may order tasks arbitrarily; find the minimum initial energy to finish all.",
+    "concepts": ["greedy", "sorting", "exchange argument"],
+    "atlas": ["F3"],
+    "hints": ["Sort tasks by (minimum - actual) descending; tasks with larger slack buffers should go first.", "Exchange argument: swapping two adjacent tasks where the first has smaller (minimum-actual) never lowers the peak requirement."],
+    "pitfall": "Sorting by actual consumption or by minimum alone, which is not exchange-safe."
+  },
+  {
+    "name": "Equal Sum Arrays With Minimum Number of Operations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/equal-sum-arrays-with-minimum-number-of-operations",
+    "difficulty": "Medium",
+    "ask": "Given two arrays with values 1..6, each operation changes one element to any 1..6 value. Return minimum operations to make the two sums equal, or -1.",
+    "concepts": ["greedy", "sorting", "delta reduction"],
+    "atlas": ["F4"],
+    "hints": ["Compute the sum difference; each operation can change it by at most 5, so sort possible per-element deltas descending and apply the largest first.", "If the difference is odd or exceeds 5 times available operations, it is impossible."],
+    "pitfall": "Assuming any difference divisible by 5 is fixable without checking available element deltas."
+  },
+  {
+    "name": "Minimum Elements to Add to Form a Given Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-elements-to-add-to-form-a-given-sum",
+    "difficulty": "Medium",
+    "ask": "Given array nums with sum S and bounds limit and goal, append elements with absolute value at most limit to make total sum equal goal; minimize number appended.",
+    "concepts": ["greedy", "math", "construction"],
+    "atlas": ["F7"],
+    "hints": ["Each appended element can contribute at most limit toward closing the gap, so the answer is ceil(|goal - S| / limit).", "The invariant is that remaining gap shrinks by at most limit per element, and sign can be chosen freely."],
+    "pitfall": "Forgetting that appended values may be negative, which matters only for the sign of the gap, not the count."
+  },
+  {
+    "name": "Maximum Number of Consecutive Values You Can Make",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-consecutive-values-you-can-make",
+    "difficulty": "Medium",
+    "ask": "Given coin denominations, you may form any subset sum; return the largest X such that every integer 0..X-1 is formable.",
+    "concepts": ["greedy", "sorting", "prefix reachability"],
+    "atlas": ["F4"],
+    "hints": ["Sort coins; maintain reachable prefix [0, reach); a coin at most reach+1 extends reach by its value, otherwise there is a gap.", "The greedy choice of smallest available coin is optimal because any larger coin cannot fill a gap below it."],
+    "pitfall": "Not sorting first, or using reach < coin-1 instead of reach+1 as the gap test."
+  },
+  {
+    "name": "Minimum Operations to Make the Array Increasing",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-the-array-increasing",
+    "difficulty": "Easy",
+    "ask": "You may increment elements by 1; return minimum increments to make the array strictly increasing.",
+    "concepts": ["greedy", "single pass", "construction"],
+    "atlas": ["F7"],
+    "hints": ["Walk left to right; if nums[i] <= nums[i-1], raise it to nums[i-1]+1 and add the difference.", "The invariant is that the prefix stays strictly increasing with minimal total increments because each element is raised only as much as forced."],
+    "pitfall": "Raising earlier elements instead of later ones, which cascades and increases cost."
+  },
+  {
+    "name": "Maximum Building Height",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-building-height",
+    "difficulty": "Hard",
+    "ask": "Buildings 1..n in a line, building 1 height 0, adjacent heights differ by at most 1, with per-building max height restrictions. Return the maximum possible height of any building.",
+    "concepts": ["greedy", "two-pass", "restrictions"],
+    "atlas": ["F7", "A18"],
+    "hints": ["Left-to-right cap each height by previous+1 and its restriction; right-to-left cap by next+1; take the min of the two passes.", "The invariant is that after both passes each height is the tightest feasible bound from either side."],
+    "pitfall": "Applying restrictions only once (one direction), leaving infeasible peaks."
+  },
+  {
+    "name": "Maximum Element After Decreasing and Rearranging",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-element-after-decreasing-and-rearranging",
+    "difficulty": "Medium",
+    "ask": "You may decrease elements and rearrange arbitrarily so that first element is 1 and adjacent differences are at most 1. Return the maximum possible value of an element.",
+    "concepts": ["greedy", "sorting", "construction"],
+    "atlas": ["F4"],
+    "hints": ["Sort ascending, set arr[0]=1, then arr[i]=min(arr[i], arr[i-1]+1).", "The invariant is that the prefix remains a valid 1..k chain with the largest possible values under the cap."],
+    "pitfall": "Forgetting to clamp to arr[i-1]+1 when the original value is larger, producing invalid gaps."
+  },
+  {
+    "name": "Array With Elements Not Equal to Average of Neighbors",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/array-with-elements-not-equal-to-average-of-neighbors",
+    "difficulty": "Medium",
+    "ask": "Rearrange an array so that for every interior index, nums[i] is not the average of its two neighbors.",
+    "concepts": ["greedy", "sorting", "rearrangement"],
+    "atlas": ["F4"],
+    "hints": ["Sort and interleave the lower half with the upper half, which breaks equality of neighbors.", "The structural argument: after sorting, pairing extremes prevents a middle value from sitting between two equal-ish neighbors."],
+    "pitfall": "Returning the sorted array unchanged, where middle elements often equal averages."
+  },
+  {
+    "name": "Minimum Cost Homecoming of a Robot in a Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-homecoming-of-a-robot-in-a-grid",
+    "difficulty": "Medium",
+    "ask": "A robot moves on an m x n grid from startPos to homePos; moving into a cell costs its row cost or column cost. Return minimum total cost.",
+    "concepts": ["greedy", "independent dimensions", "shortest path"],
+    "atlas": ["F4"],
+    "hints": ["Row and column movements are independent; for each dimension sum the minimum cost cells along the interval between start and home coordinates.", "There is no interaction between axes, so greedy per-dimension minima are optimal."],
+    "pitfall": "Running a full Dijkstra on the grid, which is unnecessary and slower."
+  },
+  {
+    "name": "Minimum Number of Food Buckets to Feed the Hamsters",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-food-buckets-to-feed-the-hamsters",
+    "difficulty": "Medium",
+    "ask": "String of 'H' (hamster) and '.' (empty); place buckets on empty cells; a bucket feeds adjacent hamsters. Minimize buckets to feed all, or -1.",
+    "concepts": ["greedy", "scan", "placement"],
+    "atlas": ["F7"],
+    "hints": ["Scan left to right; when an unfed hamster is found, place the bucket as far right as possible (i+1 if empty, else i-1).", "The invariant is that each bucket covers the current leftmost unfed hamster while maximizing future coverage."],
+    "pitfall": "Placing the bucket immediately left (i-1) when i+1 is also valid, wasting coverage."
+  },
+  {
+    "name": "Minimum Cost of Buying Candies With Discount",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-of-buying-candies-with-discount",
+    "difficulty": "Easy",
+    "ask": "Every 2 candies bought at regular price lets you take a 3rd (of cost at most the min of the two) free. Return minimum cost to get all candies.",
+    "concepts": ["greedy", "sorting", "grouping"],
+    "atlas": ["F4"],
+    "hints": ["Sort descending; take candies in groups of three, paying for the two most expensive and getting the cheapest free.", "Exchange argument: in any group of three, the free one should be the cheapest to minimize paid sum."],
+    "pitfall": "Sorting ascending and grouping, which makes the free (cheapest) the most expensive."
+  },
+  {
+    "name": "Maximize the Topmost Element After K Moves",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-the-topmost-element-after-k-moves",
+    "difficulty": "Medium",
+    "ask": "Pile with top at index 0; each move removes top or (if removed nonempty) puts any removed element back on top. Exactly k moves. Maximize final top value, or -1.",
+    "concepts": ["greedy", "cases", "array"],
+    "atlas": ["F7"],
+    "hints": ["If k < n, the answer is the max of the first k+1 elements (you can surface any of them); if k >= n, you can empty and restore the global max.", "Handle the empty/parity edge: when k >= n, the pile can become empty and the final state depends on parity."],
+    "pitfall": "Ignoring the case k >= n where the pile can become empty and the final state depends on parity."
+  },
+  {
+    "name": "Minimum Deletions to Make Array Beautiful",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-deletions-to-make-array-beautiful",
+    "difficulty": "Medium",
+    "ask": "Delete minimum elements so the final array has even length and nums[i] != nums[i+1] for every even i.",
+    "concepts": ["greedy", "scan", "pairing"],
+    "atlas": ["F7"],
+    "hints": ["Scan and build pairs greedily: when the next element equals the last kept, skip it; otherwise form a pair.", "The invariant is that the built prefix is beautiful and as long as possible."],
+    "pitfall": "Deleting both elements of an equal pair instead of just one."
+  },
+  {
+    "name": "Minimum Number of Operations to Convert Time",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-operations-to-convert-time",
+    "difficulty": "Easy",
+    "ask": "Convert current time to correct time by adding 1, 5, 15, or 60 minutes per operation; current <= correct. Minimize operations.",
+    "concepts": ["greedy", "canonical coins", "math"],
+    "atlas": ["F4"],
+    "hints": ["Use the largest increments first: minute difference divided by 60, then 15, then 5, then 1; these denominations are canonical so greedy is optimal.", "Compute total minute difference, then greedy divide by 60, 15, 5, 1."],
+    "pitfall": "Applying greedy to arbitrary coin systems; here it works only because these denominations are canonical."
+  },
+  {
+    "name": "Maximum Balanced Shipments",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-balanced-shipments",
+    "difficulty": "Medium",
+    "ask": "Given parcel weights in a row, a shipment is a contiguous subarray whose last weight is strictly less than its max. Maximize number of disjoint balanced shipments.",
+    "concepts": ["greedy", "scan", "max tracking"],
+    "atlas": ["F7"],
+    "hints": ["Scan left to right tracking the running max; whenever the current element is less than the running max, cut a shipment here and reset.", "The invariant is that each cut happens at the earliest point a balance is achieved, leaving maximum room for later shipments."],
+    "pitfall": "Resetting the running max incorrectly after a cut, or cutting too late."
+  },
+  {
+    "name": "Determine if a Simple Graph Exists",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/determine-if-a-simple-graph-exists",
+    "difficulty": "Medium",
+    "ask": "Given a degree sequence, determine whether a simple undirected graph with those degrees exists.",
+    "concepts": ["greedy", "sorting", "Erdős–Gallai"],
+    "atlas": ["F4"],
+    "hints": ["Sort degrees descending; repeatedly remove the largest degree d and decrement the next d degrees, checking nonnegativity.", "The Erdős–Gallai theorem gives an O(n log n) prefix-sum check: for each k, sum of first k degrees <= k(k-1)+sum of min(deg_i,k) for i>k."],
+    "pitfall": "Only checking the handshaking lemma (even sum), which is necessary but not sufficient."
+  },
+  {
+    "name": "Partition Array Such That Maximum Difference Is K",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/partition-array-such-that-maximum-difference-is-k",
+    "difficulty": "Medium",
+    "ask": "Partition an array into the minimum number of subsequences such that in each, max - min <= k.",
+    "concepts": ["greedy", "sorting", "grouping"],
+    "atlas": ["F4"],
+    "hints": ["Sort; start a new group at the smallest unused element and include all elements <= start + k.", "The invariant is that each group spans a minimal value range, so greedy grouping from the smallest is optimal."],
+    "pitfall": "Grouping by original order instead of sorting, which inflates the count."
+  },
+  {
+    "name": "Find Minimum Time to Finish All Jobs II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-minimum-time-to-finish-all-jobs-ii",
+    "difficulty": "Medium",
+    "ask": "Equal-length arrays jobs and workers; assign each job to one worker; time for a pair is ceil(job/worker); all workers run simultaneously. Minimize total days to finish all.",
+    "concepts": ["greedy", "sorting", "assignment"],
+    "atlas": ["F3"],
+    "hints": ["Sort jobs and workers both ascending and pair corresponding indices; this minimizes the maximum ceil(job/worker).", "Exchange argument: crossing assignments cannot reduce the maximum because larger jobs with smaller workers dominate."],
+    "pitfall": "Pairing largest job with largest worker, which is for sum minimization, not max minimization."
+  },
+  {
+    "name": "Longest Binary Subsequence Less Than or Equal to K",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-binary-subsequence-less-than-or-equal-to-k",
+    "difficulty": "Medium",
+    "ask": "Given a binary string and k, return length of longest subsequence representing a binary number <= k (leading zeros allowed).",
+    "concepts": ["greedy", "binary", "subsequence"],
+    "atlas": ["F7"],
+    "hints": ["Take all '0's (they never increase value), then greedily take '1's from the rightmost positions while the resulting value stays <= k.", "The invariant is that appending 1s from the right adds the smallest possible place values."],
+    "pitfall": "Taking 1s from the left, which makes the number too large."
+  },
+  {
+    "name": "Maximum Number of Groups Entering a Competition",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-groups-entering-a-competition",
+    "difficulty": "Medium",
+    "ask": "Form k consecutive groups from sorted grades such that each next group has strictly greater sum and size. Maximize k.",
+    "concepts": ["greedy", "sorting", "grouping"],
+    "atlas": ["F7"],
+    "hints": ["Sort ascending; greedily build groups of sizes 1, 2, 3, ... taking the smallest available elements, checking sum strictly increases.", "The invariant is that using the smallest possible elements for each group leaves the most for later groups."],
+    "pitfall": "Not requiring both sum and size to strictly increase, or grouping without sorting."
+  },
+  {
+    "name": "Minimum Hours of Training to Win a Competition",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-hours-of-training-to-win-a-competition",
+    "difficulty": "Easy",
+    "ask": "Defeat opponents in order; each requires strictly greater energy and experience than opponent's. Training adds +1 energy or +1 experience per hour before start. Minimize hours.",
+    "concepts": ["greedy", "simulation", "training"],
+    "atlas": ["F7"],
+    "hints": ["Process opponents in order; before each, train just enough energy and experience to strictly exceed requirements.", "The invariant is that training is deferred until needed, which minimizes total since experience grows from wins."],
+    "pitfall": "Training energy/experience upfront for all opponents, overcounting."
+  },
+  {
+    "name": "Split the Array to Make Coprime Products",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/split-the-array-to-make-coprime-products",
+    "difficulty": "Hard",
+    "ask": "Find smallest split index such that product of left part and product of right part are coprime.",
+    "concepts": ["greedy", "gcd", "prefix/suffix"],
+    "atlas": ["F7"],
+    "hints": ["Compute prefix gcd and suffix gcd; the split is valid when both gcds equal 1.", "You can stop at the first index where prefix gcd becomes 1 and suffix gcd is 1."],
+    "pitfall": "Computing huge products instead of gcds, causing overflow."
+  },
+  {
+    "name": "Construct the Longest New String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/construct-the-longest-new-string",
+    "difficulty": "Medium",
+    "ask": "Given x 'AA', y 'BB', z 'AB' strings, concatenate a subset to maximize length without 'AAA' or 'BBB' substring.",
+    "concepts": ["greedy", "construction", "counts"],
+    "atlas": ["F7"],
+    "hints": ["Use 'AB' separators to avoid triples; interleave AA and BB blocks, inserting AB between runs of same letter.", "The invariant is that no three identical consecutive letters appear; maximize by using all AB and balancing AA/BB."],
+    "pitfall": "Blindly concatenating all strings, creating AAA/BBB."
+  },
+  {
+    "name": "Shortest String That Contains Three Strings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-string-that-contains-three-strings",
+    "difficulty": "Medium",
+    "ask": "Given three strings, find shortest string containing all three as substrings; tie-break lexicographically smallest.",
+    "concepts": ["greedy", "string overlap", "brute force"],
+    "atlas": ["F7"],
+    "hints": ["Try all 6 permutations; for each, merge adjacent strings by their maximum overlap; take the shortest (then lex smallest).", "The invariant is that optimal superstring of 3 can be found by considering pairwise overlaps in some order."],
+    "pitfall": "Only trying one order, missing a shorter overlap arrangement."
+  },
+  {
+    "name": "Maximum Number of Groups With Increasing Length",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-groups-with-increasing-length",
+    "difficulty": "Hard",
+    "ask": "Given usage limits per distinct element, form max groups where each group has distinct elements and strictly increasing sizes.",
+    "concepts": ["greedy", "sorting", "group sizes"],
+    "atlas": ["F4"],
+    "hints": ["Sort usage limits; greedily form groups of sizes 1, 2, 3, ... consuming one from each available element, preferring smallest limits first.", "The invariant is that minimal group sizes leave maximum capacity for future larger groups."],
+    "pitfall": "Forming large groups first, exhausting elements needed for many small groups."
+  },
+  {
+    "name": "Check if it is Possible to Split Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-it-is-possible-to-split-array",
+    "difficulty": "Medium",
+    "ask": "Can you split array into n singletons via splits where each resulting subarray of length at least 2 has sum >= m?",
+    "concepts": ["greedy", "splitting", "conditions"],
+    "atlas": ["F7"],
+    "hints": ["If n=1 trivially true; otherwise need at least one adjacent pair with sum >= m to start splitting.", "The invariant: once one valid split exists, you can recursively split the rest."],
+    "pitfall": "Requiring every adjacent pair to have sum >= m instead of just one starting split."
+  },
+  {
+    "name": "Find the Minimum Possible Sum of a Beautiful Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-minimum-possible-sum-of-a-beautiful-array",
+    "difficulty": "Medium",
+    "ask": "n distinct positive ints, no pair sums to target; minimize total sum.",
+    "concepts": ["greedy", "pair avoidance", "construction"],
+    "atlas": ["F7"],
+    "hints": ["Greedily pick smallest available integers 1, 2, ...; skip a number if its complement (target - x) is already chosen or will be needed.", "The invariant is choosing the smallest feasible value at each step minimizes the sum."],
+    "pitfall": "Picking pairs summing to target inadvertently, violating beauty."
+  },
+  {
+    "name": "Minimum Operations to Form Subsequence With Target Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-form-subsequence-with-target-sum",
+    "difficulty": "Hard",
+    "ask": "Array of powers of 2; operation splits an element x>1 into two x/2. Min ops so a subsequence sums to target.",
+    "concepts": ["greedy", "powers of two", "splitting"],
+    "atlas": ["F7"],
+    "hints": ["Process target bits from high to low; for each needed power, if unavailable split a larger available power into halves.", "The invariant is that splitting a larger power is always at least as good as multiple smaller splits."],
+    "pitfall": "Splitting smaller powers first, causing extra operations."
+  },
+  {
+    "name": "Minimum Operations to Make a Special Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-a-special-number",
+    "difficulty": "Medium",
+    "ask": "Delete minimum digits from num so the result is divisible by 25 (or 0).",
+    "concepts": ["greedy", "suffix", "divisibility"],
+    "atlas": ["F7"],
+    "hints": ["A number divisible by 25 ends in 00, 25, 50, 75 (or is 0); for each suffix pattern find the rightmost occurrence pair and compute deletions.", "Take the minimum deletions over the feasible ending patterns."],
+    "pitfall": "Forgetting the case where deleting all digits yields 0."
+  },
+  {
+    "name": "Split Array Into Maximum Number of Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/split-array-into-maximum-number-of-subarrays",
+    "difficulty": "Medium",
+    "ask": "Split array into max number of contiguous subarrays such that sum of their bitwise ANDs is minimized.",
+    "concepts": ["greedy", "bitwise AND", "splitting"],
+    "atlas": ["F7"],
+    "hints": ["Extend a subarray until its running AND becomes 0, then cut; AND only decreases as elements are added.", "The invariant is that cutting as soon as AND hits 0 maximizes the number of zero-score subarrays."],
+    "pitfall": "Cutting before AND reaches 0, leaving fewer total subarrays."
+  },
+  {
+    "name": "Longest Unequal Adjacent Groups Subsequence I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-unequal-adjacent-groups-subsequence-i",
+    "difficulty": "Easy",
+    "ask": "Given words and binary groups, return longest subsequence where adjacent selected words have different group values.",
+    "concepts": ["greedy", "subsequence", "groups"],
+    "atlas": ["F7"],
+    "hints": ["Take the first word, then whenever the group changes from the last taken, take that word.", "The invariant is that selecting at every group transition yields maximum length."],
+    "pitfall": "Skipping a transition, which reduces length unnecessarily."
+  },
+  {
+    "name": "Minimum Operations to Maximize Last Elements in Arrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-maximize-last-elements-in-arrays",
+    "difficulty": "Medium",
+    "ask": "Two arrays length n; swap nums1[i], nums2[i] per index; minimize swaps so nums1[n-1] is max of nums1 and nums2[n-1] is max of nums2.",
+    "concepts": ["greedy", "swaps", "cases"],
+    "atlas": ["F7"],
+    "hints": ["Try two cases: either swap at the last index or not; for each, count required swaps in earlier indices to make the last elements the global maxima.", "Take the minimum of the feasible cases."],
+    "pitfall": "Only considering one case for the final swap."
+  },
+  {
+    "name": "Minimum Number of Coins to be Added",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-coins-to-be-added",
+    "difficulty": "Medium",
+    "ask": "Given coins and target, add minimum coins (any values) so every 1..target is formable as subset sum.",
+    "concepts": ["greedy", "sorting", "prefix reachability"],
+    "atlas": ["F7"],
+    "hints": ["Sort coins; maintain reachable prefix; if next coin > reach+1, add a coin of value reach+1 and double reach.", "The invariant is that the reachable prefix grows as fast as possible."],
+    "pitfall": "Adding coins larger than reach+1, which leaves gaps."
+  },
+  {
+    "name": "Count Tested Devices After Test Operations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-tested-devices-after-test-operations",
+    "difficulty": "Easy",
+    "ask": "Process devices in order; if battery > 0 mark tested and decrement all later batteries by 1 (floor 0). Return tested count.",
+    "concepts": ["greedy", "simulation", "counting"],
+    "atlas": ["F7"],
+    "hints": ["Simulate with a running offset of how many times batteries have been decremented; a device is tested if its effective battery > 0.", "This avoids O(n^2) updates."],
+    "pitfall": "Actually decrementing all later elements, causing O(n^2) time."
+  },
+  {
+    "name": "Remove Adjacent Almost-Equal Characters",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-adjacent-almost-equal-characters",
+    "difficulty": "Medium",
+    "ask": "Change minimum characters so no adjacent characters are equal or alphabet-adjacent.",
+    "concepts": ["greedy", "scan", "replacement"],
+    "atlas": ["F7"],
+    "hints": ["Scan left to right; when s[i] is almost equal to s[i-1], change s[i] to a letter not almost equal to either neighbor.", "Greedy earliest fix is safe because later positions only depend on the previous character."],
+    "pitfall": "Changing s[i-1] instead of s[i], which can break already-fixed prefix."
+  },
+  {
+    "name": "Divide Array Into Arrays With Max Difference",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/divide-array-into-arrays-with-max-difference",
+    "difficulty": "Medium",
+    "ask": "Divide array into n/3 triples such that within each triple max - min <= k; return triples or empty.",
+    "concepts": ["greedy", "sorting", "grouping"],
+    "atlas": ["F4"],
+    "hints": ["Sort; group into consecutive triples (0,1,2), (3,4,5), ...; check each triple's range <= k.", "If sorted grouping fails, no grouping works (exchange argument)."],
+    "pitfall": "Trying arbitrary groupings instead of sorted consecutive triples."
+  },
+  {
+    "name": "Partition String Into Substrings With Values at Most K",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/partition-string-into-substrings-with-values-at-most-k",
+    "difficulty": "Medium",
+    "ask": "Partition digit string into minimum number of contiguous substrings each with numeric value <= k.",
+    "concepts": ["greedy", "partition", "string"],
+    "atlas": ["F7"],
+    "hints": ["Greedy take the longest valid substring from the left; if a single digit > k, impossible.", "The invariant is that taking the longest valid prefix leaves the shortest suffix."],
+    "pitfall": "Taking shortest valid prefix, which can increase count or fail."
+  },
+  {
+    "name": "Determine the Minimum Sum of a k-avoiding Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/determine-the-minimum-sum-of-a-k-avoiding-array",
+    "difficulty": "Medium",
+    "ask": "n distinct positive ints such that no two sum to k; minimize total sum.",
+    "concepts": ["greedy", "pair avoidance", "construction"],
+    "atlas": ["F7"],
+    "hints": ["Greedily take smallest positive integers 1, 2, ...; for each candidate x, skip if k-x already taken.", "The invariant is that smallest feasible choices minimize sum."],
+    "pitfall": "Including both x and k-x, violating k-avoiding."
+  },
+  {
+    "name": "Count the Number of Good Partitions",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-number-of-good-partitions",
+    "difficulty": "Hard",
+    "ask": "Count partitions of array into contiguous subarrays such that no value appears in two different subarrays (mod 1e9+7).",
+    "concepts": ["greedy", "intervals", "counting"],
+    "atlas": ["F7"],
+    "hints": ["For each value, its occurrences define a minimal segment; merge overlapping segments into blocks. Cuts can only be made between blocks.", "Number of good partitions = 2^(number of allowed cut gaps between blocks)."],
+    "pitfall": "Counting cuts inside a block, which would split a value across subarrays."
+  },
+  {
+    "name": "Replace Question Marks in String to Minimize Its Value",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/replace-question-marks-in-string-to-minimize-its-value",
+    "difficulty": "Medium",
+    "ask": "Replace '?' to minimize total value where cost of position i is count of same char before i; tie-break lex smallest.",
+    "concepts": ["greedy", "frequency", "construction"],
+    "atlas": ["F7"],
+    "hints": ["For each '?' choose the letter with the smallest current frequency (and smallest letter on ties), updating counts as you go.", "The invariant is that minimizing prefix frequency at each step minimizes total inversions."],
+    "pitfall": "Choosing 'a' always, which can increase cost if 'a' already frequent."
+  },
+  {
+    "name": "Minimum Deletions to Make String K-Special",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-deletions-to-make-string-k-special",
+    "difficulty": "Medium",
+    "ask": "Delete minimum chars so that for any two chars present, their frequency difference <= k.",
+    "concepts": ["greedy", "frequency", "deletion"],
+    "atlas": ["F7"],
+    "hints": ["Try each possible target frequency for the most frequent remaining char; delete excess from chars above target+k and delete chars whose count < target.", "Take the minimum deletions over candidate targets."],
+    "pitfall": "Only deleting from the most frequent char, not handling chars below target."
+  },
+  {
+    "name": "Minimum Rectangles to Cover Points",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-rectangles-to-cover-points",
+    "difficulty": "Medium",
+    "ask": "Points on plane, rectangles of width at most w extending vertically infinitely; minimize rectangles to cover all points.",
+    "concepts": ["greedy", "sorting", "interval covering"],
+    "atlas": ["F1", "A19"],
+    "hints": ["Sort points by x; place each rectangle's left edge at the leftmost uncovered point's x and cover up to x+w.", "The invariant is that starting each rectangle at the leftmost uncovered point maximizes coverage."],
+    "pitfall": "Sorting by y instead of x, or using height instead of width."
+  },
+  {
+    "name": "Latest Time You Can Obtain After Replacing Characters",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/latest-time-you-can-obtain-after-replacing-characters",
+    "difficulty": "Easy",
+    "ask": "String length 5 time with '?'s; return latest valid 12-hour time (00:00-11:59) after replacement.",
+    "concepts": ["greedy", "string", "construction"],
+    "atlas": ["F7"],
+    "hints": ["Fill each '?' with the largest valid digit from left to right, respecting hour <= 11 and minute <= 59.", "The invariant is that maximizing earlier positions (hour tens) dominates later ones."],
+    "pitfall": "Filling all '?' with 9, producing invalid times."
+  },
+  {
+    "name": "Maximum Number of Potholes That Can Be Fixed",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-potholes-that-can-be-fixed",
+    "difficulty": "Medium",
+    "ask": "Road string of '.' and 'x'; fixing a contiguous run of k potholes costs k+1 budget. Maximize potholes fixed within budget.",
+    "concepts": ["greedy", "sorting", "cost"],
+    "atlas": ["F4"],
+    "hints": ["Extract runs of consecutive 'x's; cost of a run of length k is k+1; sort runs by cost per pothole and fix cheapest first.", "The invariant is that fixing shorter runs first maximizes count per budget."],
+    "pitfall": "Fixing the first run encountered rather than the cheapest per pothole."
+  },
+  {
+    "name": "Lexicographically Smallest String After a Swap",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/lexicographically-smallest-string-after-a-swap",
+    "difficulty": "Easy",
+    "ask": "At most one swap of adjacent same-parity digits; return lex smallest string.",
+    "concepts": ["greedy", "scan", "swap"],
+    "atlas": ["F7"],
+    "hints": ["Find the first position where swapping with the next same-parity digit makes it smaller; perform that swap.", "The invariant is that the leftmost improvement dominates lexicographic order."],
+    "pitfall": "Swapping any same-parity pair instead of the first beneficial one."
+  },
+  {
+    "name": "Maximum Number of Operations to Move Ones to the End",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-operations-to-move-ones-to-the-end",
+    "difficulty": "Medium",
+    "ask": "Binary string; operation moves a '1' followed by '0' rightward until hitting another '1' or end. Max operations.",
+    "concepts": ["greedy", "counting", "binary"],
+    "atlas": ["F7"],
+    "hints": ["Count, for each 1, the number of 0s to its right that it can pass; sum contributions with care for blocking 1s.", "The invariant is that total operations equals sum over 1s of zeros to their right minus adjustments for intervening 1s."],
+    "pitfall": "Counting all (1,0) inversions, which overcounts when multiple 1s share zeros."
+  },
+  {
+    "name": "Minimum Number of Increasing Subsequence to Be Removed",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-increasing-subsequence-to-be-removed",
+    "difficulty": "Hard",
+    "ask": "Remove all elements by repeatedly deleting a strictly increasing subsequence; minimize number of operations.",
+    "concepts": ["greedy", "patience sorting", "LIS"],
+    "atlas": ["E4"],
+    "hints": ["By Dilworth, the answer equals the length of the longest non-increasing subsequence; compute it with patience sorting.", "The invariant is that the number of piles in patience sorting equals the length of the longest non-increasing subsequence."],
+    "pitfall": "Computing LIS instead of longest non-increasing subsequence."
+  },
+  {
+    "name": "Find the Lexicographically Smallest Valid Sequence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-lexicographically-smallest-valid-sequence",
+    "difficulty": "Medium",
+    "ask": "Given word1 and word2, find lex smallest strictly increasing index sequence in word1 such that the selected chars are almost equal to word2 (at most one mismatch).",
+    "concepts": ["greedy", "two pointers", "construction"],
+    "atlas": ["F7"],
+    "hints": ["Match word2 left to right; at each position choose the smallest index > previous that keeps feasibility (enough remaining chars for the rest, with mismatch budget).", "The invariant is that greedily taking the smallest feasible index yields lex smallest sequence."],
+    "pitfall": "Taking the first occurrence without checking remaining feasibility, causing failure later."
+  },
+  {
+    "name": "Maximum Number of Distinct Elements After Operations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-distinct-elements-after-operations",
+    "difficulty": "Medium",
+    "ask": "Each element can be changed by at most k; maximize number of distinct elements.",
+    "concepts": ["greedy", "sorting", "assignment"],
+    "atlas": ["F4"],
+    "hints": ["Sort; assign each element to the smallest available value >= nums[i]-k that is not already used and <= nums[i]+k.", "The invariant is that assigning the smallest feasible value leaves room for later elements."],
+    "pitfall": "Assigning values without sorting, causing collisions."
+  },
+  {
+    "name": "Minimum Operations to Make Columns Strictly Increasing",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-columns-strictly-increasing",
+    "difficulty": "Easy",
+    "ask": "Increment cells by 1 to make every column strictly increasing top-to-bottom; minimize operations.",
+    "concepts": ["greedy", "scan", "columns"],
+    "atlas": ["F7"],
+    "hints": ["Process each column top to bottom; if grid[i][j] <= grid[i-1][j], raise it to grid[i-1][j]+1.", "The invariant is that the column prefix stays strictly increasing with minimal increments."],
+    "pitfall": "Processing row by row instead of column by column."
+  },
+  {
+    "name": "Reschedule Meetings for Maximum Free Time II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reschedule-meetings-for-maximum-free-time-ii",
+    "difficulty": "Medium",
+    "ask": "Event [0, eventTime] with n non-overlapping meetings; reschedule at most one meeting to maximize longest continuous free gap.",
+    "concepts": ["greedy", "intervals", "gaps"],
+    "atlas": ["F7"],
+    "hints": ["Compute gaps between meetings; try removing each meeting and merging its neighboring gaps plus its duration, tracking the max resulting gap.", "The invariant is that moving one meeting can at most merge two adjacent gaps with its own duration."],
+    "pitfall": "Only considering the largest original gap, ignoring the benefit of moving a meeting."
+  },
+  {
+    "name": "Maximum Manhattan Distance After K Changes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-manhattan-distance-after-k-changes",
+    "difficulty": "Medium",
+    "ask": "Movement string N/S/E/W; change at most k chars to maximize Manhattan distance from origin at any prefix point.",
+    "concepts": ["greedy", "directions", "maximization"],
+    "atlas": ["F7"],
+    "hints": ["Try each of the four dominant directions (NE/NW/SE/SW); for each, count how many moves already align and how many changes are needed to make all moves align.", "If changes suffice for a direction, distance = n; otherwise compute aligned + (k - (n-aligned)) with parity adjustment."],
+    "pitfall": "Ignoring parity: after using changes, leftover changes must be even to preserve distance."
+  },
+  {
+    "name": "Select K Disjoint Special Substrings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/select-k-disjoint-special-substrings",
+    "difficulty": "Medium",
+    "ask": "Determine if at least k disjoint nonempty substrings exist where each substring contains all occurrences of every char in it and is not the whole string.",
+    "concepts": ["greedy", "intervals", "character ranges"],
+    "atlas": ["F1", "A19"],
+    "hints": ["For each character, its occurrences define an interval; merge overlapping intervals into minimal special substrings. Then greedily select non-overlapping ones by earliest end.", "The invariant is that merging overlapping character ranges yields the smallest possible special substrings."],
+    "pitfall": "Selecting a special substring that is the entire string, which is forbidden."
+  }
+]

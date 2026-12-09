@@ -1,0 +1,228 @@
+[
+ {
+  "name": "Subsets",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/subsets",
+  "difficulty": "Medium",
+  "ask": "Given an array of distinct integers, return every subset of it (the power set), including the empty set, in any order. With n up to 10, the 2^n output size is expected and unavoidable.",
+  "concepts": [
+   "power set",
+   "backtracking",
+   "bitmask enumeration",
+   "cascading"
+  ],
+  "atlas": [
+   "D1",
+   "D2",
+   "J2"
+  ],
+  "hints": [
+   "The result contains 2^n sets; first decide whether the problem asks you to list them or only count them.",
+   "Record the current path at every node of the DFS, not only at leaves, and use a start index so each element is added at most once in increasing index order."
+  ],
+  "pitfall": "Appending the mutable path by reference instead of a copy, or forgetting to pop it after recursing, corrupts every recorded subset."
+ },
+ {
+  "name": "Permutations",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/permutations",
+  "difficulty": "Medium",
+  "ask": "Given an array of distinct integers, return all possible orderings of its elements. Every element must be used exactly once and order matters.",
+  "concepts": [
+   "permutations",
+   "backtracking",
+   "used[] tracking",
+   "swap-in-place"
+  ],
+  "atlas": [
+   "D3"
+  ],
+  "hints": [
+   "Unlike subsets, order matters, so a start index alone cannot generate all orderings; track which elements have already been placed.",
+   "Either keep a used[] boolean array and append any unused element, or swap candidates into position i and recurse on the suffix."
+  ],
+  "pitfall": "Using a start index as if order did not matter, which silently drops most permutations."
+ },
+ {
+  "name": "Letter Combinations of a Phone Number",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/letter-combinations-of-a-phone-number",
+  "difficulty": "Medium",
+  "ask": "Given a string of digits 2-9, return all letter strings formed by choosing one letter per digit according to a phone keypad mapping. Digits with no letters (0 or 1) contribute nothing, yielding an empty result.",
+  "concepts": [
+   "product of choices",
+   "backtracking",
+   "cascading",
+   "cartesian product"
+  ],
+  "atlas": [
+   "D1"
+  ],
+  "hints": [
+   "Each digit contributes a small set of options and you need one choice per digit, so think product-of-choices rather than subsets of one set.",
+   "Build the string position by position; when the current string reaches the input length, record a copy."
+  ],
+  "pitfall": "Treating the result as a set of subsets and deduplicating, or mishandling inputs containing 0 or 1 which map to no letters."
+ },
+ {
+  "name": "Generate Parentheses",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/generate-parentheses",
+  "difficulty": "Medium",
+  "ask": "Given n pairs of parentheses, generate all well-formed (balanced) strings containing n opening and n closing brackets.",
+  "concepts": [
+   "backtracking",
+   "constraint pruning",
+   "balanced brackets",
+   "count tracking"
+  ],
+  "atlas": [
+   "D2"
+  ],
+  "hints": [
+   "A prefix is extendable only if the open count never exceeds n and the close count never exceeds the open count.",
+   "Branch on adding '(' or ')' while those counts allow it, and record a string only when both counts reach n."
+  ],
+  "pitfall": "Generating all 2^(2n) bracket strings and filtering, or allowing close to exceed open, which yields invalid strings or duplicates."
+ },
+ {
+  "name": "Find K-Sum Subsets",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-k-sum-subsets",
+  "difficulty": "Medium",
+  "ask": "Given an array of distinct positive integers and a target k, return all subsets whose elements sum exactly to k. Constraints: 1 <= n <= 10, 1 <= x <= 100, 1 <= k <= 1000.",
+  "concepts": [
+   "combination sum",
+   "subset sum",
+   "backtracking",
+   "pruning by sort"
+  ],
+  "atlas": [
+   "D4",
+   "D2"
+  ],
+  "hints": [
+   "This is a single-use combination sum: each element may be chosen at most once, so advance the start index after picking.",
+   "Sort first and break the loop once the running sum exceeds k, since later candidates are no smaller."
+  ],
+  "pitfall": "Reusing the same element multiple times by recursing with the same start index, or skipping the sort that makes the pruning break valid."
+ },
+ {
+  "name": "Letter Case Permutation",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/letter-case-permutation",
+  "difficulty": "Medium",
+  "ask": "Given a string of letters and digits, return all strings where each letter independently appears in either case while digits stay fixed. String length is at most 12.",
+  "concepts": [
+   "permutations of cases",
+   "backtracking",
+   "branching on letters",
+   "product of choices"
+  ],
+  "atlas": [
+   "D3"
+  ],
+  "hints": [
+   "Digits are forced (a single branch); each letter doubles the number of strings by offering two case choices.",
+   "Recurse over positions, appending the chosen character, and record the string when you reach the end."
+  ],
+  "pitfall": "Mutating the shared character array in place without restoring it, or branching on digits and creating duplicate identical strings."
+ },
+ {
+  "name": "Letter Tile Possibilities",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/letter-tile-possibilities",
+  "difficulty": "Medium",
+  "ask": "Given up to 7 uppercase tiles, count the number of distinct non-empty sequences you can form using each tile at most once. The answer is a count, not a list.",
+  "concepts": [
+   "permutations of subsets",
+   "duplicate dedup",
+   "counting",
+   "backtracking"
+  ],
+  "atlas": [
+   "D3",
+   "D2"
+  ],
+  "hints": [
+   "You need every length from 1 to n, and sequences are ordered, so count permutations of every subset size.",
+   "With duplicate letters, sort and skip equal siblings at the same depth to avoid counting the same sequence twice."
+  ],
+  "pitfall": "Enumerating all sequences into a set instead of counting during DFS, or forgetting that the empty sequence must not be counted."
+ },
+ {
+  "name": "Subsets II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/subsets-ii",
+  "difficulty": "Medium",
+  "ask": "Given an integer array that may contain duplicate elements, return all distinct subsets (the power set without duplicate subsets). Array length is at most 10.",
+  "concepts": [
+   "subset enumeration",
+   "duplicate dedup",
+   "sorting",
+   "backtracking"
+  ],
+  "atlas": [
+   "D2",
+   "D1"
+  ],
+  "hints": [
+   "Sort first so equal values become adjacent; then at one recursion depth skip a value equal to the previous sibling.",
+   "Use i > start (not i > 0) for the skip so deeper levels can still reuse a value after taking an earlier copy."
+  ],
+  "pitfall": "Using i > 0 instead of i > start, which incorrectly removes valid subsets containing repeated values."
+ },
+ {
+  "name": "Maximum Good People Based on Statements",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-good-people-based-on-statements",
+  "difficulty": "Hard",
+  "ask": "Given n (2 <= n <= 15) people, each either good (always truthful) or bad, and an n x n statement matrix, find the maximum number who can be good. A good person's statements about others must all be consistent with the chosen set.",
+  "concepts": [
+   "subset enumeration",
+   "bitmask brute force",
+   "consistency check",
+   "2^n search"
+  ],
+  "atlas": [
+   "J2",
+   "D1"
+  ],
+  "hints": [
+   "Try every subset of people as the good set (2^n, feasible for n <= 15) and keep those where all good people's statements hold.",
+   "A candidate good set is valid only if every good person's statements about others match their membership in the set."
+  ],
+  "pitfall": "Assuming bad people must lie (they may tell truth or lie), which over-constrains the search and lowers the answer."
+ },
+ {
+  "name": "Count Connected Subgraphs with Even Node Sum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-connected-subgraphs-with-even-node-sum",
+  "difficulty": "Hard",
+  "ask": "Given an undirected graph with n (<= 13) nodes labeled 0 to n-1, node values 0 or 1, and its edge list, count nonempty connected subsets of nodes whose value sum is even.",
+  "concepts": [
+   "subset enumeration",
+   "bitmask",
+   "connectivity check",
+   "parity"
+  ],
+  "atlas": [
+   "J2"
+  ],
+  "hints": [
+   "Enumerate nonempty subsets of nodes via bitmask (2^n, n <= 13) and test connectivity using only edges whose both endpoints are in the subset.",
+   "Check parity of the sum first as a cheap filter before running the connectivity test."
+  ],
+  "pitfall": "Counting subsets that are disconnected, or forgetting that a single node is always connected and counts when its value is even."
+ },
+ {
+  "name": "Partition Array into Two Equal Product Subsets",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/partition-array-into-two-equal-product-subsets",
+  "difficulty": "Medium",
+  "ask": "Given distinct integers and a target, decide whether the array can be split into two disjoint subsets whose element products both equal target. Constraints: 3 <= n <= 12, 1 <= target <= 10^15.",
+  "concepts": [
+   "subset partition",
+   "product target",
+   "bitmask enumeration",
+   "backtracking"
+  ],
+  "atlas": [
+   "J2"
+  ],
+  "hints": [
+   "One subset's product must be target; the complement then must also multiply to target, so search for a subset with product target.",
+   "Prune early: if the running product exceeds target or no longer divides it, stop exploring that branch."
+  ],
+  "pitfall": "Ignoring that 1s and shared factors can create multiple valid subsets, or using floating division that loses precision for large products."
+ }
+]

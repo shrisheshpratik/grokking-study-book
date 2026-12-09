@@ -1,0 +1,195 @@
+[
+ {
+  "name": "Merge Sorted Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/merge-sorted-array",
+  "difficulty": "Easy",
+  "ask": "Given two non-decreasing arrays where nums1 holds m real values followed by n zero slots and nums2 holds n values, merge nums2 into nums1 in place so the combined array stays sorted.",
+  "concepts": [
+   "in-place merge",
+   "two pointers",
+   "tail-first fill"
+  ],
+  "atlas": [
+   "A2",
+   "A15"
+  ],
+  "hints": [
+   "Both inputs are already sorted; where should the largest remaining element go so you never overwrite unread data?",
+   "Fill from the back using two read pointers and one write pointer, requiring no extra array."
+  ],
+  "pitfall": "Filling from the front clobbers not-yet-read elements of nums1."
+ },
+ {
+  "name": "Kth Smallest Number in M Sorted Lists",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/kth-smallest-number-in-m-sorted-lists",
+  "difficulty": "Medium",
+  "ask": "Given m ascending integer lists and k, return the k-th smallest value counting every occurrence across lists as distinct; if k exceeds the total count return the largest, and empty lists return 0.",
+  "concepts": [
+   "k-way merge",
+   "min-heap fronts",
+   "kth element"
+  ],
+  "atlas": [
+   "C2"
+  ],
+  "hints": [
+   "Each list is sorted, so its smallest unchosen value is a candidate for the global next; keep one candidate per list.",
+   "Pop the heap's minimum k times, advancing the list that produced it; stop early once k pops are done."
+  ],
+  "pitfall": "Seeding empty lists or forgetting to push the next element after a pop loses candidates."
+ },
+ {
+  "name": "Find K Pairs with Smallest Sums",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-k-pairs-with-smallest-sums",
+  "difficulty": "Medium",
+  "ask": "Given two non-decreasing arrays and k, return k pairs with one element from each array whose sums are smallest among all possible pairs; ties may be returned in any order.",
+  "concepts": [
+   "min-heap",
+   "best-first expansion",
+   "k smallest pairs"
+  ],
+  "atlas": [
+   "C2"
+  ],
+  "hints": [
+   "The smallest-sum pair is (first, first); from a popped pair, only its rightward and downward neighbors are new candidates worth considering.",
+   "Track visited index pairs so the same pair is never enqueued twice."
+  ],
+  "pitfall": "Pushing both neighbors without deduplication explodes the heap with duplicates."
+ },
+ {
+  "name": "Merge K Sorted Lists",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/merge-k-sorted-lists",
+  "difficulty": "Hard",
+  "ask": "Given k singly linked lists each sorted in ascending order, merge all of them into a single sorted linked list and return it.",
+  "concepts": [
+   "k-way merge",
+   "min-heap",
+   "linked list"
+  ],
+  "atlas": [
+   "C2",
+   "A15"
+  ],
+  "hints": [
+   "Seed the heap with each list's head; the global minimum is always a heap root.",
+   "When popping a node, append it to the output tail and push that node's successor if one exists."
+  ],
+  "pitfall": "Equal values require a tiebreaker in the heap tuple, otherwise uncomparable node objects raise errors."
+ },
+ {
+  "name": "Kth Smallest Element in a Sorted Matrix",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/kth-smallest-element-in-a-sorted-matrix",
+  "difficulty": "Medium",
+  "ask": "Given an n by n matrix whose rows and columns are both sorted in ascending order, find the k-th smallest element.",
+  "concepts": [
+   "matrix as sorted lists",
+   "k-way merge",
+   "min-heap"
+  ],
+  "atlas": [
+   "C2"
+  ],
+  "hints": [
+   "Each row is a sorted list, so seed the heap with the first element of every row.",
+   "Pop k-1 times, advancing within the popped row; the heap root is then the answer."
+  ],
+  "pitfall": "Seeding all n squared entries defeats the O(k log n) bound; seed only row heads."
+ },
+ {
+  "name": "K-th Smallest Prime Fraction",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/kth-smallest-prime-fraction",
+  "difficulty": "Medium",
+  "ask": "Given a sorted array whose first element is 1 and the rest are primes, plus k, find the k-th smallest fraction arr[i]/arr[j] with i < j, returned as [numerator, denominator].",
+  "concepts": [
+   "sorted fractions",
+   "min-heap fronts",
+   "kth element"
+  ],
+  "atlas": [
+   "C2"
+  ],
+  "hints": [
+   "For a fixed numerator index i, fractions decrease as the denominator index grows, so each numerator defines a sorted stream.",
+   "Seed one front per numerator and pop k times, advancing the denominator index."
+  ],
+  "pitfall": "Misjudging sort direction (fractions shrink as denominator grows) leads to advancing the wrong way."
+ },
+ {
+  "name": "Super Ugly Number",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/super-ugly-number",
+  "difficulty": "Medium",
+  "ask": "Given n and a list of distinct sorted primes, return the n-th positive integer whose only prime factors come from that list.",
+  "concepts": [
+   "ugly numbers",
+   "k pointers",
+   "k-way merge"
+  ],
+  "atlas": [
+   "C2"
+  ],
+  "hints": [
+   "Each prime defines a stream of multiples; the next ugly number is the minimum among current multiples.",
+   "Advance every pointer whose multiple equals the chosen minimum to avoid duplicates."
+  ],
+  "pitfall": "Advancing only one pointer on ties leaves duplicate ugly numbers in the result."
+ },
+ {
+  "name": "Find the Kth Smallest Sum of a Matrix With Sorted Rows",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows",
+  "difficulty": "Hard",
+  "ask": "Given a matrix whose rows are sorted in non-decreasing order and an integer k, choose exactly one element from each row and return the k-th smallest possible combination sum.",
+  "concepts": [
+   "combination sums",
+   "min-heap",
+   "k smallest"
+  ],
+  "atlas": [
+   "C2"
+  ],
+  "hints": [
+   "Merge rows one at a time, keeping only the k smallest running sums so the heap stays small.",
+   "Seed with the first column's sum and expand by swapping one row's chosen index at a time."
+  ],
+  "pitfall": "Keeping all combination sums exhausts memory; cap intermediate lists at k."
+ },
+ {
+  "name": "Maximum Spending After Buying Items",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-spending-after-buying-items",
+  "difficulty": "Hard",
+  "ask": "Given m shops each offering n items sorted non-increasing, buy exactly one item per day for m times n days, where buying value v on day d costs v times d, choosing the last remaining item of any shop each day; maximize total spending.",
+  "concepts": [
+   "greedy scheduling",
+   "max-heap",
+   "rearrangement"
+  ],
+  "atlas": [
+   "C4"
+  ],
+  "hints": [
+   "Larger multipliers should pair with larger values; process days from last to first and always take the largest available item.",
+   "A max-heap of each shop's current last item lets you pick the global largest in O(log m) per day."
+  ],
+  "pitfall": "Buying cheap items late wastes high multipliers; prioritize value, not shop order."
+ },
+ {
+  "name": "Maximum Total Subarray Value II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-total-subarray-value-ii",
+  "difficulty": "Hard",
+  "ask": "Given an array and k, where a subarray's value is its maximum minus its minimum, select k distinct subarrays to maximize the sum of their values.",
+  "concepts": [
+   "subarray value",
+   "max-heap candidates",
+   "greedy selection"
+  ],
+  "atlas": [
+   "C1",
+   "C4"
+  ],
+  "hints": [
+   "The highest-value subarray is the whole array; further candidates arise by trimming either end from a chosen subarray.",
+   "A max-heap of candidate subarrays by value, expanding by removing the left or right end, yields the top k."
+  ],
+  "pitfall": "Expanding a subarray in both directions without tracking bounds duplicates candidates."
+ }
+]

@@ -1,0 +1,64 @@
+{
+  "num": 23,
+  "id": "hash-maps",
+  "title": "Hash Maps",
+  "tagline": "Trade space for time: store what you'll need LATER, keyed so the future query is O(1).",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["I1", "I2", "I3", "A11", "C5"],
+  "sections": [
+    {
+      "h": "The one-pass principle",
+      "viz": {
+        "type": "array",
+        "title": "Two Sum: the map holds the past, the query asks the complement",
+        "height": 150,
+        "speed": 1500,
+        "frames": [
+          { "cells": [2, 7, 11, 15], "marks": { "i": 0 }, "hl": [0], "labels": [{ "t": "target 9; seen = {2:0}; query 9−2=7 → absent", "y": 20 }], "note": "Store value→index AFTER querying, so the current element can't pair with itself." },
+          { "cells": [2, 7, 11, 15], "marks": { "i": 1 }, "hl": [1], "labels": [{ "t": "query 9−7=2 → SEEN at index 0", "y": 20 }], "note": "The complement lookup is O(1): the answer pair already exists in the map." },
+          { "cells": [2, 7, 11, 15], "ok": [0, 1], "dim": [2, 3], "note": "<b>Answer [0,1]</b> in one pass. Never reached 11 or 15 — the map made the future query cheap." }
+        ]
+      },
+      "md": "A hash map shines when the answer for position i depends on something seen EARLIER. Store that something as you go, keyed for the future lookup:\n\n- Two Sum: store value→index; query target−x.\n- Subarray sum k: store prefix→count; query P−k (A11).\n- Longest consecutive: store set; only start runs at heads (I2).\n- Group anagrams: store signature→list.\n\nThe design question is always: **what key makes the future query O(1)?** Choose the key before writing the loop."
+    },
+    {
+      "h": "Signatures and canonical forms",
+      "md": "Grouping problems need a canonical key equal for all members of a group:\n- Anagrams: sorted string, or 26-count tuple (O(L) vs O(L log L)).\n- Isomorphic strings / word pattern: two bijection maps checked together (both directions!).\n- Shifted strings / grouped shifts: differences mod 26 tuple.\n- Equivalent dominoes / fractions: normalized (min,max) or reduced (a/g, b/g).\n\n:::trap Bijection vs function\nIsomorphic requires BOTH maps consistent; one direction allows many-to-one and accepts invalid pairs.\n:::"
+    },
+    {
+      "h": "Sets, existence, and run-heads",
+      "md": "Set = O(1) membership. Longest Consecutive Sequence: insert all; for each x with x−1 absent, walk x+1, x+2… counting. Each element is visited by at most one walk → O(n) despite nested loops (the run-head guard is the proof).\n\nContains Duplicate II/III: last-index map (I3) or sliding window of size k with a set / bucketed ordered structure. Happy number: seen-set or Floyd.\n\nIntersection/union/difference of arrays: sets, or sort+pointers when memory-tight or output sorted."
+    },
+    {
+      "h": "Counting, frequencies, and buckets",
+      "md": "Counter/defaultdict(int) for frequencies; then:\n- top-k frequent → heap or buckets (C1/C5),\n- first unique → count then first index with count 1,\n- ransom note / magazine → decrement availability,\n- sort by frequency → stable sort on (−count, value) or bucket read.\n\nWhen counts are bounded by n, buckets give O(n) — remember the range bound is what licenses counting sort."
+    },
+    {
+      "h": "Hashing pitfalls and complexity honesty",
+      "md": "- Average O(1), worst O(n) per op under collisions; state 'average' in interviews.\n- Keys must be hashable: tuples not lists; frozenset for set-keys.\n- Mutable keys/aliasing: storing a list reference then mutating it corrupts groups — store copies/tuples.\n- Python dict preserves insertion order (3.7+) — useful for 'first seen' semantics.\n- Negative modulo for shift signatures: (a−b) % 26.\n- Memory: O(n) map is the price of O(n) time; say the trade-off explicitly."
+    }
+  ],
+  "template": {
+    "title": "Two sum / group anagrams / consecutive",
+    "src": "def two_sum(a, t):\n    seen = {}\n    for i, x in enumerate(a):\n        if t - x in seen:\n            return [seen[t - x], i]\n        seen[x] = i\n    return []\n\nfrom collections import defaultdict\ndef group_anagrams(ws):\n    g = defaultdict(list)\n    for w in ws:\n        key = tuple(sorted(w))\n        g[key].append(w)\n    return list(g.values())\n\ndef longest_consecutive(a):\n    s = set(a); best = 0\n    for x in s:\n        if x - 1 in s: continue        # run head only\n        y = x\n        while y + 1 in s: y += 1\n        best = max(best, y - x + 1)\n    return best"
+  },
+  "complexity": [
+    ["One-pass map / set algorithms", "O(n) average", "O(n)"],
+    ["Group anagrams (count key)", "O(n · L)", "O(n · L)"],
+    ["Longest consecutive", "O(n)", "O(n)"]
+  ],
+  "pitfalls": [
+    "Storing after querying in two-sum (misses pair with current element as second).",
+    "One-direction map for isomorphic strings.",
+    "Mutable group keys / aliased lists.",
+    "Longest consecutive without run-head guard (O(n²)).",
+    "Forgetting 'average' qualifier on hash complexity.",
+    "Unhashable keys (lists) — convert to tuples."
+  ],
+  "selfTest": [
+    { "q": "Two Sum: why store value→index of PAST elements and query target−x?", "a": "The pair's first element is already seen; the map answers 'where was it?' in O(1); storing current first would allow using it twice." },
+    { "q": "Longest consecutive: why O(n) with an inner while?", "a": "Only run heads (x−1 absent) start walks; each element belongs to exactly one walk." },
+    { "q": "Anagram grouping: count-tuple key vs sorted-string key trade-off?", "a": "Count tuple O(L) build vs sorted O(L log L); both canonical; tuple better for long words, sorted simpler for small alphabets." }
+  ],
+  "problems": []
+}

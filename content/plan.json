@@ -1,0 +1,75 @@
+{
+  "intro": "The course's module order is not the best learning order. This plan re-sequences the 41 modules into 14 phases so each phase only depends on earlier ones, and pairs every phase with its Atlas family. Read Foundations first, always. Within a phase: Atlas triggers → module deep dive → question guides → solve in the course.",
+  "phases": [
+    { "title": "Foundations — the lens", "md": "Complexity budgets, the Python toolkit, recursion mechanics, recognition meta-rules and the interview loop. Everything later assumes these.", "items": [
+      { "t": "Complexity & Constraints", "r": "/foundations/complexity" },
+      { "t": "Python Toolkit", "r": "/foundations/python-toolkit" },
+      { "t": "Recursion & Call Stack", "r": "/foundations/recursion" },
+      { "t": "Pattern Recognition", "r": "/foundations/recognition" },
+      { "t": "Interview Loop", "r": "/foundations/interview-loop" } ] },
+    { "title": "Linear structures: pointers & windows", "md": "The highest-yield family in interviews. Master the invariant sentences (what lies left/right of each pointer) until they are reflexes.", "items": [
+      { "t": "Atlas A", "r": "/atlas/A" },
+      { "t": "01 Two Pointers", "r": "/module/two-pointers" },
+      { "t": "02 Fast & Slow", "r": "/module/fast-slow-pointers" },
+      { "t": "03 Sliding Window", "r": "/module/sliding-window" },
+      { "t": "05 Linked List In-Place", "r": "/module/linked-list-inplace" },
+      { "t": "14 Cyclic Sort", "r": "/module/cyclic-sort" },
+      { "t": "31 Prefix Sum", "r": "/module/prefix-sum" } ] },
+    { "title": "Hashing & state tracking", "md": "The universal accelerator: trade space for time. Also the design patterns (LRU, O(1) random) that interviewers love.", "items": [
+      { "t": "Atlas I", "r": "/atlas/I" },
+      { "t": "23 Hash Maps", "r": "/module/hash-maps" },
+      { "t": "24 Knowing What to Track", "r": "/module/knowing-what-to-track" },
+      { "t": "26 Custom Data Structures", "r": "/module/custom-data-structures" } ] },
+    { "title": "Search & sort", "md": "Binary search in all its disguises — including binary search on the ANSWER, the most under-recognized pattern in interviews.", "items": [
+      { "t": "Atlas B", "r": "/atlas/B" },
+      { "t": "09 Modified Binary Search", "r": "/module/modified-binary-search" },
+      { "t": "16 Sort and Search", "r": "/module/sort-and-search" },
+      { "t": "32 Ordered Set", "r": "/module/ordered-set" } ] },
+    { "title": "Stacks & monotonic structures", "md": "LIFO thinking, then the monotonic stack/deque — the pattern behind every 'next greater' and histogram problem.", "items": [
+      { "t": "18 Stacks", "r": "/module/stacks" },
+      { "t": "30 Monotonic Stack", "r": "/module/monotonic-stack" } ] },
+    { "title": "Heaps & streams", "md": "When you cannot sort or look back: top-k, k-way merge, and the two-heap median invariant.", "items": [
+      { "t": "Atlas C", "r": "/atlas/C" },
+      { "t": "06 Two Heaps", "r": "/module/two-heaps" },
+      { "t": "07 K-way Merge", "r": "/module/k-way-merge" },
+      { "t": "08 Top K Elements", "r": "/module/top-k" } ] },
+    { "title": "Trees & tries", "md": "DFS carries information down and aggregates up; BFS owns levels. Tries turn prefix questions into walks.", "items": [
+      { "t": "Atlas G", "r": "/atlas/G" },
+      { "t": "20 Tree DFS", "r": "/module/tree-dfs" },
+      { "t": "21 Tree BFS", "r": "/module/tree-bfs" },
+      { "t": "22 Trie", "r": "/module/trie" } ] },
+    { "title": "Recursion, subsets & backtracking", "md": "Choice → recurse → undo. Dedup rules and pruning are what separate passing from TLE.", "items": [
+      { "t": "Atlas D", "r": "/atlas/D" },
+      { "t": "10 Subsets", "r": "/module/subsets" },
+      { "t": "12 Backtracking", "r": "/module/backtracking" } ] },
+    { "title": "Greedy & intervals", "md": "Prove the exchange argument or know the classic greedy by heart. Intervals: the sort key is the algorithm.", "items": [
+      { "t": "Atlas F", "r": "/atlas/F" },
+      { "t": "04 Intervals", "r": "/module/intervals" },
+      { "t": "11 Greedy Techniques", "r": "/module/greedy" } ] },
+    { "title": "Dynamic programming", "md": "The biggest module. Work by FAMILY (knapsack, LCS, LIS, interval, state-machine, bitmask, tree, digit), not by problem count.", "items": [
+      { "t": "Atlas E", "r": "/atlas/E" },
+      { "t": "13 Dynamic Programming", "r": "/module/dynamic-programming" } ] },
+    { "title": "Graphs I: traversal & order", "md": "Representations, DFS/BFS, grids as graphs, state-space BFS, topological sort and union-find.", "items": [
+      { "t": "Atlas H", "r": "/atlas/H" },
+      { "t": "19 Graphs", "r": "/module/graphs" },
+      { "t": "35 Graph DFS", "r": "/module/graph-dfs" },
+      { "t": "36 Graph BFS", "r": "/module/graph-bfs" },
+      { "t": "37 State-Space BFS", "r": "/module/state-space-bfs" },
+      { "t": "38 Grid as Graph", "r": "/module/grid-graph" },
+      { "t": "15 Topological Sort", "r": "/module/topological-sort" },
+      { "t": "25 Union Find", "r": "/module/union-find" } ] },
+    { "title": "Graphs II & range structures", "md": "Weighted shortest paths, MST, SCC/bridges/Euler; then segment trees and Fenwick trees for dynamic range queries.", "items": [
+      { "t": "39 Weighted Shortest Paths", "r": "/module/weighted-shortest-paths" },
+      { "t": "40 Minimum Spanning Trees", "r": "/module/mst" },
+      { "t": "41 Advanced Graph Algorithms", "r": "/module/advanced-graphs" },
+      { "t": "33 Segment Tree", "r": "/module/segment-tree" },
+      { "t": "34 Binary Indexed Tree", "r": "/module/fenwick-tree" } ] },
+    { "title": "Bits, math & geometry", "md": "XOR identities, sieves, modular arithmetic, combinatorics and the geometry primitives that appear in disguised form.", "items": [
+      { "t": "Atlas J", "r": "/atlas/J" },
+      { "t": "27 Bitwise Manipulation", "r": "/module/bitwise" },
+      { "t": "28 Math and Geometry", "r": "/module/math-geometry" } ] },
+    { "title": "Mixed mastery", "md": "Mixed challenges with no pattern label — the real interview condition. Then the course's mock interviews. Re-read Atlas triggers weekly from here on.", "items": [
+      { "t": "29 Challenge Yourself", "r": "/module/challenge" },
+      { "t": "Full Atlas review", "r": "/atlas" } ] }
+  ]
+}

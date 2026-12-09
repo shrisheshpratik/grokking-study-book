@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Merge Close Characters II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/merge-close-characters-ii",
+    "difficulty": "Medium",
+    "ask": "Given a string s and distance k, repeatedly delete the later character of the closest (by index) pair of identical characters whose positions differ by at most k, until none remain; return the final string. s length up to 5e5.",
+    "concepts": ["stack", "proximity merge", "greedy reduction"],
+    "atlas": ["A10"],
+    "hints": ["Which earlier character does the current one pair with when their distance is within k?", "Keep a stack of surviving characters with their positions; when a new char matches the top within k, drop the new one so only the earlier survives."],
+    "pitfall": "Scanning left-to-right and deleting in place without re-checking earlier survivors can miss cascading merges."
+  },
+  {
+    "name": "Minimum String Length After Balanced Removals",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-string-length-after-balanced-removals",
+    "difficulty": "Medium",
+    "ask": "Given a string of 'a' and 'b', you may repeatedly delete any contiguous substring with equal counts of the two letters; return the minimum possible remaining length. s length up to 1e5.",
+    "concepts": ["balanced deletion", "count invariant", "greedy"],
+    "atlas": ["A10"],
+    "hints": ["Each deletion removes equal numbers of a and b—what quantity is invariant?", "The difference between total a and b counts never changes, so the leftover length is bounded by that difference."],
+    "pitfall": "Deleting substrings one at a time and recomputing can be O(n^2); the invariant gives the answer directly."
+  },
+  {
+    "name": "Count Robot Groups",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-robot-groups",
+    "difficulty": "Medium",
+    "ask": "n robots move rightward with given positions and speeds; whenever a robot or group gets within distance behind another, they merge and adopt the rightmost robot's speed; return the number of final groups. positions strictly increasing.",
+    "concepts": ["monotonic stack", "merge by speed", "rightmost leader"],
+    "atlas": ["A10"],
+    "hints": ["A faster robot behind a slower one eventually catches up; which robot's speed governs after a merge?", "Process robots from right to left, keeping a stack of group leaders; a new robot merges into the group ahead when it is fast enough to catch it."],
+    "pitfall": "Comparing speeds without accounting for the merged group's adopted speed double-counts or misses merges."
+  },
+  {
+    "name": "Baseball Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/baseball-game",
+    "difficulty": "Easy",
+    "ask": "Apply a sequence of scorekeeping operations (integer, '+', 'D', 'C') to a record and return the sum of remaining scores. '+' sums the last two, 'D' doubles the last, 'C' removes the last. Up to 1000 operations.",
+    "concepts": ["stack", "LIFO record", "operation dispatch"],
+    "atlas": ["A10"],
+    "hints": ["Which score is 'previous' when an operation arrives—how is it accessed?", "Maintain a stack of scores; push new values and pop on 'C', reading the top(s) for 'D' and '+'."],
+    "pitfall": "Forgetting that '+' needs the two most recent surviving scores, not the original last two after a 'C'."
+  },
+  {
+    "name": "Find Mirror Score of a String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-mirror-score-of-a-string",
+    "difficulty": "Medium",
+    "ask": "For each index left to right, pair it with the closest unmarked earlier index whose character is its alphabet mirror (a-z, b-y, ...), mark both, and add their index difference to the score; return the total. s length up to 1e5.",
+    "concepts": ["stack per mirror pair", "LIFO matching", "closest unmarked"],
+    "atlas": ["A10"],
+    "hints": ["'Closest unmarked earlier index' for a given mirror character means the most recently seen unmarked one—what structure gives that?", "Keep a stack of unmarked positions for each mirror pair; on a character, pop the mirror's stack top to form the pair."],
+    "pitfall": "Using a queue (FIFO) instead of a stack picks the oldest rather than the closest unmarked index."
+  },
+  {
+    "name": "Merge Adjacent Equal Elements",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/merge-adjacent-equal-elements",
+    "difficulty": "Medium",
+    "ask": "Repeatedly replace any adjacent equal pair in an integer array by their sum until no adjacent equals remain; return the resulting array. nums length up to 1e5.",
+    "concepts": ["stack", "adjacent merge", "cascade"],
+    "atlas": ["A10"],
+    "hints": ["After a merge creates a new value, it may equal its new neighbor—when does that re-check happen?", "Walk left to right with a stack; when the top equals the current value, pop and push their sum, then check again against the new top."],
+    "pitfall": "Merging in one pass without re-checking the new top against its neighbor leaves equal adjacent values."
+  },
+  {
+    "name": "Maximum Binary Tree",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-binary-tree",
+    "difficulty": "Medium",
+    "ask": "Given unique integers, build a binary tree whose root is the array's maximum, with left and right subtrees built recursively from the elements left and right of that maximum; return the root. nums length up to 1000.",
+    "concepts": ["monotonic stack", "divide and conquer", "tree construction"],
+    "atlas": ["A10"],
+    "hints": ["Each element's parent is the nearest greater element on either side—which of the two candidates?", "A decreasing stack over the array can link each node to its parent in linear time, or recurse on the max index."],
+    "pitfall": "Re-scanning for the maximum in every subarray yields O(n^2) and TLE for large n; use the nearest-greater insight."
+  }
+]

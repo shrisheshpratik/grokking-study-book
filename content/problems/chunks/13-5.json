@@ -1,0 +1,602 @@
+[
+  {
+    "name": "Find the Maximum Sequence Value of Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-maximum-sequence-value-of-array",
+    "difficulty": "Hard",
+    "ask": "Given an integer array nums and k, choose a subsequence of length 2k, split it into two halves of k, and maximize the XOR of their bitwise ORs. Constraints: 2<=n<=400, 1<=nums[i]<2^7, 1<=k<=n/2.",
+    "concepts": ["OR/XOR subsequence value", "state: (i, taken1, taken2, or1, or2)", "choose/skip per element"],
+    "atlas": ["E8"],
+    "hints": ["The value depends only on the OR of two halves of size k; think DP over positions tracking how many are taken in each half and their ORs.", "State dp[i][a][b][x][y] = best achievable after processing prefix i with a taken in the first half, b in the second, ORs x and y; transition adds the current element to either half or skips it; maximize the final XOR."],
+    "pitfall": "The OR state space is 2^7; forgetting to bound taken counts to k or enumerating OR combinations exhaustively blows up memory."
+  },
+  {
+    "name": "Find the Number of Possible Ways for an Event",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-number-of-possible-ways-for-an-event",
+    "difficulty": "Hard",
+    "ask": "Given n performers, x stages, and score bound y, each performer joins one stage, nonempty stages are bands each scored 1..y; count arrangements mod 1e9+7. Constraints: 1<=n,x,y<=1000.",
+    "concepts": ["surjective assignment counting", "Stirling numbers", "state: (performers, bands)"],
+    "atlas": ["E14"],
+    "hints": ["Count by the number m of nonempty bands first, then choose stages and scores; surjections are Stirling numbers.", "State dp[i][j] = ways to assign i performers into exactly j nonempty labeled bands; transition dp[i][j] = j*dp[i-1][j] + dp[i-1][j-1], then multiply by C(x,j)*j!*y^j."],
+    "pitfall": "Treating performers as indistinguishable or forgetting to choose which stages are used overcounts or undercounts."
+  },
+  {
+    "name": "Zero Array Transformation IV",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/zero-array-transformation-iv",
+    "difficulty": "Medium",
+    "ask": "Given nums and queries [l,r,val], each query may decrement any subset of indices in [l,r] by val; find the minimum prefix length k of queries (or -1) making all elements zero. Constraints: 1<=n<=10, 0<=nums[i]<=1000, 1<=queries<=1000.",
+    "concepts": ["subset decrement feasibility", "bitmask over positions", "binary search on k"],
+    "atlas": ["E9"],
+    "hints": ["n is tiny (<=10), so represent which positions are already satisfied as a bitmask; a query can target any subset of its range.", "State over covered positions: check whether the first k queries can zero all positions; transition assigns each query's val to a subset of still-positive indices in [l,r]."],
+    "pitfall": "Assuming each query must be applied to the whole range ignores the subset choice and gives wrong feasibility."
+  },
+  {
+    "name": "Maximum Length of Repeated Subarray",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-length-of-repeated-subarray",
+    "difficulty": "Medium",
+    "ask": "Given two integer arrays nums1 and nums2, return the maximum length of a contiguous subarray appearing in both. Constraints: 1<=lengths<=1000, 0<=values<=100.",
+    "concepts": ["contiguous common subarray", "LCS variant", "dp[i][j]=match run length"],
+    "atlas": ["E3"],
+    "hints": ["Unlike LCS, the match must be contiguous: a mismatch resets the run to 0.", "State dp[i][j] = length of the common suffix ending at i,j; transition dp[i][j]=dp[i-1][j-1]+1 if equal else 0; scan the max."],
+    "pitfall": "Using the standard LCS recurrence (max of skip) instead of reset-on-mismatch counts non-contiguous subsequences."
+  },
+  {
+    "name": "Palindrome Partitioning II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/palindrome-partitioning-ii",
+    "difficulty": "Hard",
+    "ask": "Given a string s, partition it so every part is a palindrome; return the minimum number of cuts. Constraints: 1<=|s|<=2000, lowercase letters only.",
+    "concepts": ["min cuts palindrome partition", "palindrome table", "dp[i] prefix cuts"],
+    "atlas": ["E5"],
+    "hints": ["Precompute which substrings are palindromes, then DP over prefixes minimizing cuts.", "State dp[i] = min cuts for prefix length i; transition dp[i] = min(dp[j]+1) for j<i where s[j..i-1] is a palindrome; depends on shorter prefixes first."],
+    "pitfall": "Recomputing palindrome checks inside the DP makes it O(n^3); precompute the table by expanding centers or by length."
+  },
+  {
+    "name": "Maximize Palindrome Length From Subsequences",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-palindrome-length-from-subsequences",
+    "difficulty": "Hard",
+    "ask": "Given word1 and word2, build a string from a nonempty subsequence of each (concatenated); maximize the palindrome length obtainable. Constraints: 1<=lengths<=1000, lowercase letters only.",
+    "concepts": ["cross-string palindrome", "LCS with reverse", "two-sided DP"],
+    "atlas": ["E5", "E3"],
+    "hints": ["A palindrome is symmetric; the left half may come from word1 and the right half from word2, matched in reverse.", "State over prefixes of word1 and reversed word2 (LCS-style); transition match extends the diagonal, otherwise skip from either side; ensure both sides are nonempty."],
+    "pitfall": "Forgetting the nonempty requirement on both subsequences yields a one-sided palindrome of max length."
+  },
+  {
+    "name": "House Robber V",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/house-robber-v",
+    "difficulty": "Medium",
+    "ask": "Given arrays nums (money) and colors (same length), maximize robbed money without robbing two adjacent houses of the same color. Constraints: 1<=n<=1e5, 1<=nums[i],colors[i]<=1e5.",
+    "concepts": ["robber with color constraint", "state machine per color", "dp[i][color]"],
+    "atlas": ["E8"],
+    "hints": ["The adjacency restriction now depends on color, so track the best robbed/not state per last color.", "State last[i][c] = max money up to i ending with color c robbed or not; transition skips or takes if colors differ; keep two scalars per color."],
+    "pitfall": "Using only global robbed/not ignores the color of the last robbed house and allows illegal adjacent same-color robberies."
+  },
+  {
+    "name": "Minimum Cost to Divide Array Into Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-divide-array-into-subarrays",
+    "difficulty": "Hard",
+    "ask": "Partition nums into nonempty contiguous subarrays; the j-th subarray ending at i_j costs (prefixSum[i_j]+k*j)*(sum of cost in that subarray); minimize total. Constraints: 1<=n<=1000, 1<=nums[i],cost[i]<=1000, 1<=k.",
+    "concepts": ["partition DP", "prefix sums", "dp[i] min cost prefix"],
+    "atlas": ["E6", "E14"],
+    "hints": ["Try every last split point for each prefix; cost uses prefix sums and subarray cost sums.", "State dp[i] = min total cost for first i elements; transition dp[i] = min over j<i of dp[j] + (prefixNums[i]+k*segments)*costSum(j,i); iterate i ascending."],
+    "pitfall": "Forgetting that the segment index increments the k*j term, or recomputing subarray cost sums without prefix sums, makes it O(n^3)."
+  },
+  {
+    "name": "Number of Ways to Stay in the Same Place After Steps",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-ways-to-stay-in-the-same-place-after-steps",
+    "difficulty": "Hard",
+    "ask": "A pointer starts at index 0 in an array of length arrLen; each step move left, right, or stay within bounds; count ways to end at 0 after exactly steps steps mod 1e9+7. Constraints: 1<=steps<=500, 1<=arrLen<=1e6.",
+    "concepts": ["walk counting DP", "position-time table", "bounded position"],
+    "atlas": ["E7"],
+    "hints": ["Position can only reach up to steps away from 0, so cap the state space to min(arrLen-1, steps).", "State dp[t][p] = ways after t steps at position p; transition from p-1, p, p+1; iterate t ascending, p within bounds."],
+    "pitfall": "Allocating dp over full arrLen (up to 1e6) wastes memory and time; bound position by steps."
+  },
+  {
+    "name": "Build Array With Maximum Found in K Comparisons",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/build-array-with-maximum-found-in-k-comparisons",
+    "difficulty": "Hard",
+    "ask": "Given n, m, k, count arrays of length n with values in [1,m] whose left-to-right maximum count (search_cost) equals k. Constraints: 1<=n<=50, 1<=m<=100, 0<=k<=n.",
+    "concepts": ["left-to-right maxima count", "DP over max & cost", "state (i, max, cost)"],
+    "atlas": ["E8"],
+    "hints": ["Process positions left to right; track the current max and how many maxima have been seen.", "State dp[i][v][c] = number of prefixes length i with current max v and c maxima; transition append value <=v (no new max) or >v (new max, cost+1); answer dp[n][*][k]."],
+    "pitfall": "Counting values larger than the current max without incrementing cost, or allowing cost to exceed k, corrupts counts."
+  },
+  {
+    "name": "Maximum Score from Performing Multiplication Operations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-score-from-performing-multiplication-operations",
+    "difficulty": "Hard",
+    "ask": "Given nums (length n) and multipliers (length m), each operation takes from either end of nums and multiplies by multipliers[i] in order; maximize total. Constraints: 1<=m<=300, m<=n<=1e5, values in [-1000,1000].",
+    "concepts": ["two-pointer picks", "interval DP", "state (i, leftTaken)"],
+    "atlas": ["E6"],
+    "hints": ["After i ops, if l taken from the left then r=i-l taken from the right; state is just (i,l).", "State dp[i][l] = best score after i ops with l from left; transition take left (l+1) or right (r+1); iterate i ascending, l from 0..i."],
+    "pitfall": "Using interval DP over original indices without mapping to ops count explodes state; use (ops, leftCount) instead."
+  },
+  {
+    "name": "Number of Ways to Rearrange Sticks With K Visible",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-ways-to-rearrange-sticks-with-k-visible",
+    "difficulty": "Hard",
+    "ask": "Given n uniquely sized sticks 1..n, count permutations where exactly k sticks are visible from the left. Constraints: 1<=n<=1000, 1<=k<=n, answer mod 1e9+7.",
+    "concepts": ["insertion DP", "visibility count", "state (i, visible)"],
+    "atlas": ["E14"],
+    "hints": ["Insert sticks in increasing length; a new tallest stick is visible only if placed at the front.", "State dp[i][j] = ways using first i sticks with j visible; transition dp[i][j] = dp[i-1][j-1] (place i at front, new visible) + (i-1)*dp[i-1][j] (elsewhere); iterate i ascending."],
+    "pitfall": "Inserting in decreasing order breaks the simple recurrence; process smallest-to-largest so only the new stick can become a new visible maximum."
+  },
+  {
+    "name": "Minimize Difference Between Target and Chosen Elements",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-difference-between-target-and-chosen-elements",
+    "difficulty": "Medium",
+    "ask": "Given an m x n matrix and target, choose one element from each row to minimize |sum - target|. Constraints: 1<=m,n<=70, 1<=mat[i][j]<=70, 1<=target<=800.",
+    "concepts": ["row-choice sum DP", "reachable sums", "0/1 per row"],
+    "atlas": ["E1"],
+    "hints": ["Each row contributes exactly one value; track reachable sums after each row.", "State dp[r][s] = reachable sum s using first r rows; transition for each value v in row r: dp[r][s+v] |= dp[r-1][s]; iterate rows then sums."],
+    "pitfall": "Treating each cell as independently selectable (0/1 knapsack over all cells) allows multiple picks from one row."
+  },
+  {
+    "name": "Maximum Students Taking Exam",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-students-taking-exam",
+    "difficulty": "Hard",
+    "ask": "Given an m x n classroom grid ('.' available, '#' broken), maximize students seated so no student can see another's paper (left/right/front diagonals). Constraints: 1<=m<=8, n seats columns.",
+    "concepts": ["row bitmask DP", "conflict masks", "compatibility between rows"],
+    "atlas": ["E9"],
+    "hints": ["n is small (<=8), so encode each row's seating as a bitmask with no adjacent students and no broken seats.", "State dp[r][mask] = max students through row r ending with mask; transition only to compatible next-row masks (no diagonal conflicts); iterate rows ascending."],
+    "pitfall": "Checking only same-row adjacencies misses diagonal visibility between consecutive rows."
+  },
+  {
+    "name": "Check if an Original String Exists From Two Encodings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-an-original-string-exists-from-two-encodings",
+    "difficulty": "Hard",
+    "ask": "Given two encoded strings s1, s2 (lowercase letters or run lengths 1..999), decide whether some original lowercase string encodes to both. Constraints: 1<=lengths<=40, digits 1..9 only, at most 3 consecutive digits.",
+    "concepts": ["encoding match DP", "parse letters/runs", "two-pointer DP"],
+    "atlas": ["E3"],
+    "hints": ["Both encodings derive from one original; align their decoded pieces (letters or counts).", "State dp[i][j] = whether prefixes s1[:i], s2[:j] can come from a common original; transition consume a letter from both or match/combine run lengths; iterate i,j ascending."],
+    "pitfall": "Treating a run length as a literal character instead of a count of skipped letters causes false mismatches."
+  },
+  {
+    "name": "Check if There Is a Valid Parentheses String Path",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-there-is-a-valid-parentheses-string-path",
+    "difficulty": "Hard",
+    "ask": "Given an m x n grid of '(' and ')', a path from top-left to bottom-right moving down/right forms a string; return whether any path is a valid parentheses string. Constraints: grid of parentheses.",
+    "concepts": ["grid path with balance", "DP state (r,c,bal)", "balance never negative"],
+    "atlas": ["E7"],
+    "hints": ["A valid parentheses path needs even length and nonnegative balance ending at 0; balance is an extra state dimension.", "State dp[r][c][b] = reachable balance b at cell (r,c); transition +/-1 by cell char, prune b<0; iterate cells in row-major order."],
+    "pitfall": "Ignoring that path length (m+n-1) must be even, or allowing negative balance, gives false positives."
+  },
+  {
+    "name": "Minimum Time to Remove All Cars With Illegal Goods",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-to-remove-all-cars-with-illegal-goods",
+    "difficulty": "Hard",
+    "ask": "Given binary string s (1=illegal), remove all 1s; removing from either end costs 1, from any position costs 2; minimize total time. Constraints: 1<=|s|<=2e5.",
+    "concepts": ["end vs middle removal", "prefix 1-counts", "min over split"],
+    "atlas": ["E14"],
+    "hints": ["Removing from an end is cheaper; decide a prefix/suffix of 1s removed from ends, rest from middle.", "For each possible number i of 1s removed from the left, compute cost via prefix counts and take the min over i."],
+    "pitfall": "Assuming all interior 1s must be removed individually at cost 2 forgets that trimming ends can handle runs."
+  },
+  {
+    "name": "Number of Ways to Reach a Position in Exactly k Steps",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-ways-to-reach-a-position-in-exactly-k-steps",
+    "difficulty": "Medium",
+    "ask": "Starting at startPos on an infinite line, each step moves +/-1; count distinct ways to reach endPos after exactly k steps mod 1e9+7. Constraints: 1<=startPos,endPos,k<=1000.",
+    "concepts": ["1D walk counting", "parity feasibility", "dp[step][pos]"],
+    "atlas": ["E7"],
+    "hints": ["Feasible only if parity of (k - |end-start|) is even and k>=distance; then DP over steps.", "State dp[t][p] = ways after t steps at position p; transition dp[t][p]=dp[t-1][p-1]+dp[t-1][p+1]; iterate t ascending, p within reachable range."],
+    "pitfall": "Not checking parity/distance feasibility wastes time; array bounds must also cover negative positions."
+  },
+  {
+    "name": "Maximize Consecutive Elements After Array Modification",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-consecutive-elements-after-array-modification",
+    "difficulty": "Hard",
+    "ask": "Given nums, you may increment any element by at most 1 (once); select a subset of resulting values forming consecutive integers when sorted; maximize count. Constraints: 1<=n<=1e5, 1<=nums[i]<=1e6.",
+    "concepts": ["consecutive value multiset", "increment by 1", "greedy/DP on values"],
+    "atlas": ["E14"],
+    "hints": ["Sort values; each can become x or x+1; count how many can fill each target value.", "DP/greedy over sorted unique values tracking counts; transition assigns each original value to v or v+1 without reuse; maximize the filled consecutive run."],
+    "pitfall": "Greedy assigning every element to its original value leaves gaps; allowing +1 lets values bridge consecutive targets."
+  },
+  {
+    "name": "Minimum Substring Partition of Equal Frequency",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-substring-partition-of-equal-frequency",
+    "difficulty": "Medium",
+    "ask": "Given string s, partition into the minimum number of substrings such that in each substring every distinct character has the same frequency. Constraints: 1<=|s|<=1000, lowercase only.",
+    "concepts": ["partition DP", "equal-frequency check", "dp[i] prefix"],
+    "atlas": ["E14"],
+    "hints": ["Try every valid next substring ending at i; validity depends on frequency equality.", "State dp[i] = min partitions for prefix length i; transition dp[i] = min(dp[j]+1) over j where s[j..i-1] has all distinct chars equal frequency; iterate i ascending."],
+    "pitfall": "Checking frequency equality by recomputing from scratch each time is O(n^3); maintain counts incrementally."
+  },
+  {
+    "name": "Longest Strictly Increasing Subsequence, Non-Zero AND",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-strictly-increasing-subsequence-non-zero-and",
+    "difficulty": "Medium",
+    "ask": "Given nums, return the length of the longest strictly increasing subsequence whose bitwise AND of all elements is >0. Constraints: 1<=n<=1e5, 0<=nums[i]<=1e9.",
+    "concepts": ["LIS with AND constraint", "state includes AND value", "per-bit LIS"],
+    "atlas": ["E4", "E14"],
+    "hints": ["The AND of the subsequence must share at least one bit; consider each possible high bit separately.", "For each bit b, keep only elements with bit b set and compute LIS on that filtered increasing subsequence; answer is max over bits."],
+    "pitfall": "Tracking full AND in DP state explodes; exploiting that AND>0 means some bit stays 1 reduces to 30 independent LIS runs."
+  },
+  {
+    "name": "Longest Non-Decreasing Subarray After One Replacement",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-non-decreasing-subarray-after-one-replacement",
+    "difficulty": "Medium",
+    "ask": "Given nums, you may replace at most one element with any integer; return the max length of a contiguous non-decreasing subarray obtainable. Constraints: 1<=n<=1e5, |nums[i]|<=1e9.",
+    "concepts": ["subarray with one replacement", "state (used/unused)", "dp[i][used]"],
+    "atlas": ["E8"],
+    "hints": ["Track whether the one replacement has been used; a replacement can fix a single descent.", "State dp[i][0/1] = longest valid subarray ending at i without/with replacement; transition extend if non-decreasing else replace (if unused) or reset; iterate i ascending."],
+    "pitfall": "Resetting the run on every descent instead of allowing one replacement, or consuming replacement without need, understates length."
+  },
+  {
+    "name": "Longest Alternating Subarray After One Removal",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-alternating-subarray-after-one-removal",
+    "difficulty": "Hard",
+    "ask": "Given nums, remove at most one element; return the max length of a contiguous alternating subarray (strict up/down alternation). Constraints: 2<=n<=1e5, 1<=nums[i]<=1e5.",
+    "concepts": ["alternating subarray", "one removal", "state (phase, removed)"],
+    "atlas": ["E8"],
+    "hints": ["Alternation has two phases (up/down); removing one element can bridge a broken alternation.", "State dp[i][phase][r] = longest alternating subarray ending at i; transition extend if alternation holds, else remove previous or current if r=0; iterate i ascending."],
+    "pitfall": "Allowing removal to also flip phase incorrectly, or not tracking which phase the subarray is in, gives wrong maxima."
+  },
+  {
+    "name": "Longest Arithmetic Sequence After Changing One Element",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-arithmetic-sequence-after-changing-one-element",
+    "difficulty": "Medium",
+    "ask": "Given nums, replace at most one element with any integer; return the max length of a contiguous arithmetic subarray. Constraints: 4<=n<=1e5, 1<=nums[i]<=1e5.",
+    "concepts": ["arithmetic subarray", "one modification", "state (diff, used)"],
+    "atlas": ["E8"],
+    "hints": ["An arithmetic subarray has constant difference d; one change can fix one break.", "State dp[i][d][used] conceptually = longest run ending at i with difference d and used flag; compress by tracking current diff and a used flag; iterate i ascending."],
+    "pitfall": "Tracking only the last difference without a used flag cannot distinguish a free fix from an already-spent one."
+  },
+  {
+    "name": "Paint Fence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/paint-fence",
+    "difficulty": "Medium",
+    "ask": "Given n posts and k colors, count ways to paint so no more than 2 consecutive posts share a color. Constraints: 1<=n<=50, 1<=k<=1e5.",
+    "concepts": ["fence coloring count", "state by run length", "dp same/diff"],
+    "atlas": ["E8"],
+    "hints": ["Only whether the last two posts share a color matters, not their exact color.", "State same[i], diff[i] = ways ending at i with last two same/different; transition same[i]=diff[i-1], diff[i]=(same[i-1]+diff[i-1])*(k-1); iterate i ascending."],
+    "pitfall": "Using k choices for 'different' without subtracting the same color (k-1) overcounts."
+  },
+  {
+    "name": "Combination Sum IV",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/combination-sum-iv",
+    "difficulty": "Medium",
+    "ask": "Given distinct integers nums and target, return the total number of ordered sequences (permutations) of nums summing to target. Constraints: 1<=|nums|<=200, 1<=nums[i]<=1000, 1<=target<=1000.",
+    "concepts": ["ordered combinations count", "unbounded knapsack", "sums-outer loop"],
+    "atlas": ["E2"],
+    "hints": ["Order matters, so this is the permutation-count variant of unbounded knapsack.", "State dp[s] = number of ordered sequences summing to s; transition dp[s] += dp[s-x] for each x; iterate s from 1..target outer, x inner (permutations)."],
+    "pitfall": "Looping items outer and sums inner counts combinations (order-free), not permutations."
+  },
+  {
+    "name": "Longest Palindromic Subsequence After K Operations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-palindromic-subsequence-after-k-operations",
+    "difficulty": "Medium",
+    "ask": "Given string s and k, each operation changes a character to previous/next in circular alphabet; maximize palindromic subsequence length after at most k ops. Constraints: 1<=|s|<=200, 1<=k<=200, lowercase only.",
+    "concepts": ["palindrome subsequence with edits", "interval DP", "state (l,r,k)"],
+    "atlas": ["E5"],
+    "hints": ["Palindrome subsequence is an interval problem; edits add a budget dimension.", "State dp[l][r][b] = max palindromic subsequence length in s[l..r] with b ops; transition match/edit endpoints or drop one end; iterate interval length ascending."],
+    "pitfall": "Forgetting that edits cost budget when endpoints differ, or allowing negative budget, overcounts length."
+  },
+  {
+    "name": "Climbing Stairs II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/climbing-stairs-ii",
+    "difficulty": "Medium",
+    "ask": "Staircase with n+1 steps 0..n and costs[i] for step i; from i jump to i+1/2/3 with cost costs[j]+(j-i)^2; min total cost from step 0 to n. Constraints: 1<=n<=1e5, 1<=costs[i]<=1e4.",
+    "concepts": ["jump DP", "cost with distance penalty", "dp[i] min cost"],
+    "atlas": ["E14"],
+    "hints": ["Only last 3 positions matter as predecessors; cost depends on jump distance squared.", "State dp[i] = min cost to reach step i; transition dp[i] = min over d=1..3 of dp[i-d] + costs[i] + d*d; iterate i ascending."],
+    "pitfall": "Using costs[j] for the source instead of destination, or forgetting the (j-i)^2 term, gives wrong minima."
+  },
+  {
+    "name": "Longest Almost-Palindromic Substring",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-almost-palindromic-substring",
+    "difficulty": "Medium",
+    "ask": "Given string s, find the longest substring that can become a palindrome by deleting at most one character. Constraints: 2<=|s|<=2500, lowercase only.",
+    "concepts": ["almost-palindrome substring", "two-pointer with one skip", "expand"],
+    "atlas": ["E5"],
+    "hints": ["A substring is almost palindromic if it can be made palindrome by deleting <=1 char; expand around centers allowing one mismatch.", "Track skips used (0 or 1) while expanding outward; transition match extends, one mismatch consumes the skip; iterate by increasing radius."],
+    "pitfall": "Allowing the skip on both sides independently (two skips total) instead of at most one deletion overall."
+  },
+  {
+    "name": "Minimum Removals to Achieve Target XOR",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-removals-to-achieve-target-xor",
+    "difficulty": "Medium",
+    "ask": "Given nums and target, remove the minimum number of elements so the XOR of the remaining equals target; return min removals or -1. Constraints: 1<=n<=40, 0<=nums[i]<=1e4, 0<=target<=1e4.",
+    "concepts": ["XOR subset removal", "DP over (index, xor)", "min removals"],
+    "atlas": ["E9", "E14"],
+    "hints": ["Equivalently keep a subset with XOR=target minimizing removals = n - max kept; n small.", "State dp[i][x] = max kept from first i with XOR x; transition keep (dp[i-1][x^nums[i]]+1) or skip; iterate i ascending, x over XOR range."],
+    "pitfall": "DP over XOR without bounding the xor range by max value, or confusing removals with kept count."
+  },
+  {
+    "name": "Minimum Operations to Achieve At Least K Peaks",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-achieve-at-least-k-peaks",
+    "difficulty": "Hard",
+    "ask": "Given circular array nums and k, increment any element by 1 (cost 1); minimize ops so at least k elements are peaks (strictly greater than both circular neighbors), or -1. Constraints: 2<=n<=5000, |nums[i]|<=1e5, 0<=k<=n.",
+    "concepts": ["circular peaks", "DP over chosen peaks", "cost to raise"],
+    "atlas": ["E14"],
+    "hints": ["Peaks cannot be adjacent; choose a subset of positions to be peaks minimizing raise costs.", "State dp[i][j][0/1] = min cost considering first i positions with j peaks and whether i is a peak; transition enforce no adjacent peaks and compute raise cost; iterate i ascending."],
+    "pitfall": "Forgetting circular adjacency between last and first positions, or peak strictness."
+  },
+  {
+    "name": "Minimum Operations to Make Array Modulo Alternating I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-array-modulo-alternating-i",
+    "difficulty": "Medium",
+    "ask": "Given nums and k, make nums[i]%k equal x on even indices and y on odd (x!=y, 0<=x,y<k) with min +/-1 operations. Constraints: 1<=n<=100, 1<=nums[i]<=1e9, 2<=k<=100.",
+    "concepts": ["modulo alternating", "cost per residue", "min over (x,y)"],
+    "atlas": ["E14"],
+    "hints": ["For fixed x,y cost is sum over positions of distance to nearest number congruent x/y mod k; try all pairs.", "Precompute cost[i][r] = min ops to make nums[i] ≡ r mod k; then answer = min over distinct x,y of sum costs; O(n*k^2)."],
+    "pitfall": "Forgetting x and y must be distinct, or computing cost as absolute difference without modular nearest."
+  },
+  {
+    "name": "Count Distinct Ways to Form Target from Two Strings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-distinct-ways-to-form-target-from-two-strings",
+    "difficulty": "Hard",
+    "ask": "Given word1, word2, target, count distinct ways to construct target by interleaving subsequences of word1 and word2, using at least one char from each. Constraints: 1<=lengths<=100, lowercase only.",
+    "concepts": ["interleaving subsequence count", "two-source DP", "state (i,j,t)"],
+    "atlas": ["E3"],
+    "hints": ["Both sources must contribute; align positions in word1, word2, and target.", "State dp[i][j][t] = ways to form target[:t] using prefixes word1[:i], word2[:j]; transition consume from word1 if matches or from word2; iterate i,j,t ascending."],
+    "pitfall": "Forgetting the at-least-one-from-each constraint, or allowing the same character to be used twice."
+  },
+  {
+    "name": "Number of ZigZag Arrays I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-zigzag-arrays-i",
+    "difficulty": "Hard",
+    "ask": "Given n, l, r, count arrays of length n with values in [l,r] that strictly alternate increasing/decreasing (two orientations) mod 1e9+7. Constraints: 3<=n<=2000, 1<=l<r<=2000.",
+    "concepts": ["zigzag counting", "state (i, last, dir)", "DP over value"],
+    "atlas": ["E8"],
+    "hints": ["Alternation direction at position i determines whether the next must be larger or smaller.", "State dp[i][v][d] = count of zigzag prefixes length i ending value v with last step direction d; transition dp[i][v][up] = sum over u<v dp[i-1][u][down]; iterate i ascending."],
+    "pitfall": "O(n*range^2) without prefix sums; use cumulative sums to make O(n*range)."
+  },
+  {
+    "name": "Sum of Beautiful Subsequences",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-beautiful-subsequences",
+    "difficulty": "Hard",
+    "ask": "Given nums, a strictly increasing subsequence is beautiful with beauty = GCD of its elements; return the sum of beauty over all nonempty such subsequences. Constraints: 1<=n<=1e4, 1<=nums[i]<=7e4.",
+    "concepts": ["increasing subsequence by GCD", "DP over value/GCD", "sum of beauties"],
+    "atlas": ["E4", "E14"],
+    "hints": ["Process values in increasing order; for each element, update GCD buckets using previous elements smaller than it.", "State dp[g] = sum of beauties (or counts) of increasing subsequences ending with GCD g; transition for new value x: newgcd = gcd(g,x); iterate g descending to avoid reuse; answer sum over g of g*count."],
+    "pitfall": "Updating GCD buckets in ascending order reuses the same element multiple times within one pass."
+  },
+  {
+    "name": "Split Array With Same Average",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/split-array-with-same-average",
+    "difficulty": "Hard",
+    "ask": "Given nums, determine if it can be partitioned into two nonempty arrays with equal average. Constraints: 1<=n<=30, 0<=nums[i]<=1e4.",
+    "concepts": ["equal average partition", "subset sum over (count,sum)", "meet-in-middle/DP"],
+    "atlas": ["E1", "E9"],
+    "hints": ["Equal averages means sumA/|A| = sumB/|B| = total/n, so sumA = total*|A|/n must be integer.", "DP over subsets tracking (count,sum) reachable; check if any nonempty proper subset has sum*n == count*total; n<=30 allows meet-in-the-middle."],
+    "pitfall": "Checking only equal sums (not averages) is wrong; also exclude empty/full subsets."
+  },
+  {
+    "name": "Valid Binary Strings With Cost Limit",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/valid-binary-strings-with-cost-limit",
+    "difficulty": "Medium",
+    "ask": "Given n and k, list all binary strings of length n with no consecutive 1s and cost (sum of 0-based indices of 1s) at most k, in lexicographic order. Constraints: 1<=n<=12, 0<=k<=n*(n-1)/2.",
+    "concepts": ["constrained binary strings", "backtracking enumeration", "cost bound"],
+    "atlas": ["E14"],
+    "hints": ["n is tiny; backtrack placing 0/1 with no adjacent 1s and running cost.", "State (position, lastBit, costSoFar); transition append 0 (cost same) or 1 if last is 0 and cost+pos<=k; collect complete strings."],
+    "pitfall": "Generating all 2^n strings then filtering is wasteful but okay for n<=12; for larger n use DP count instead."
+  },
+  {
+    "name": "Parallel Courses II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/parallel-courses-ii",
+    "difficulty": "Hard",
+    "ask": "Given n courses (1..n), prerequisite relations (DAG), and k max courses per semester, return the minimum semesters to take all courses. Constraints: 1<=n<=15, 1<=k<=n.",
+    "concepts": ["semester scheduling bitmask", "dp over completed set", "prereq masks"],
+    "atlas": ["E9"],
+    "hints": ["n<=15 licenses bitmask DP over completed courses.", "State dp[mask] = min semesters to complete exactly mask; transition add a subset of available (prereqs satisfied) courses of size <=k not in mask; iterate masks ascending by popcount."],
+    "pitfall": "Adding courses one at a time instead of up to k per semester, or not precomputing prereq masks, is too slow or wrong."
+  },
+  {
+    "name": "Number of Balanced Integers in a Range",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-balanced-integers-in-a-range",
+    "difficulty": "Hard",
+    "ask": "Given low and high, count balanced integers in [low,high], where digit sum at odd positions equals digit sum at even positions (1-indexed from left). Constraints: 1<=low<=high<=1e15.",
+    "concepts": ["digit DP", "position parity sum", "count(R)-count(L-1)"],
+    "atlas": ["E11"],
+    "hints": ["Standard digit DP with an extra state for difference of odd/even digit sums.", "State (pos, tight, started, diff); transition add digit d, update diff by +/-d depending on position parity; count numbers with diff=0."],
+    "pitfall": "Forgetting the tight flag or the started flag (leading zeros) miscounts, especially for zero and small numbers."
+  },
+  {
+    "name": "Maximum Alternating Subsequence Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-alternating-subsequence-sum",
+    "difficulty": "Medium",
+    "ask": "Given nums, the alternating sum of a subsequence indexed from 0 is (sum at even indices) - (sum at odd indices); maximize over subsequences. Constraints: 1<=n<=1e5, 1<=nums[i]<=1e5.",
+    "concepts": ["alternating subsequence", "two states (even/odd length)", "maximize"],
+    "atlas": ["E8"],
+    "hints": ["Only the parity of subsequence length matters for the sign of the next pick.", "State even, odd = best alternating sum ending with even/odd length; transition even = max(even, odd + x), odd = max(odd, even - x); iterate x ascending."],
+    "pitfall": "Resetting states per element instead of carrying forward, or requiring nonempty subsequence incorrectly."
+  },
+  {
+    "name": "Maximum Number of Points with Cost",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-points-with-cost",
+    "difficulty": "Medium",
+    "ask": "Given m x n matrix points, choose one cell per row to maximize sum of points[r][c] minus |c_prev - c_curr| between adjacent rows. Constraints: m*n<=1e5, 0<=points[r][c]<=1e5.",
+    "concepts": ["row choice with distance penalty", "DP with monotonic deque", "left/right prefix max"],
+    "atlas": ["E7", "E14"],
+    "hints": ["Naive transition dp[r][c] = points[r][c] + max_c' (dp[r-1][c'] - |c-c'|) is O(m*n^2); optimize the absolute term.", "Split |c-c'| into c-c' for c'<=c and c'-c for c'>=c; use running maxima from left and right to make O(m*n)."],
+    "pitfall": "Applying the monotonic optimization incorrectly (not resetting per row) or O(n^2) TLE on large n."
+  },
+  {
+    "name": "Maximum Alternating Subarray Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-alternating-subarray-sum",
+    "difficulty": "Medium",
+    "ask": "Given nums, find the maximum alternating sum over nonempty contiguous subarrays, starting with addition. Constraints: 1<=n<=1e5, |nums[i]|<=1e5.",
+    "concepts": ["alternating subarray", "two states", "contiguous reset"],
+    "atlas": ["E8"],
+    "hints": ["Contiguous means a break can reset; track best ending here with + or - sign.", "State pos, neg = best alternating sum of subarray ending at i with +/- sign parity; transition reset to nums[i] when needed; iterate i ascending."],
+    "pitfall": "Mixing subsequence (skip allowed) recurrence with subarray (contiguous) recurrence; contiguous requires reset to nums[i]."
+  },
+  {
+    "name": "Solving Questions With Brainpower",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/solving-questions-with-brainpower",
+    "difficulty": "Medium",
+    "ask": "Given questions [points_i, brainpower_i] in order, for each either solve (gain points, skip next brainpower_i questions) or skip; maximize total points. Constraints: 1<=n<=1e5, 1<=points_i,brainpower_i<=1e5.",
+    "concepts": ["skip-forward DP", "process right-to-left", "dp[i] from i"],
+    "atlas": ["E14"],
+    "hints": ["Decisions only move forward, so DP from the end is natural.", "State dp[i] = max points from suffix starting i; transition dp[i] = max(dp[i+1], points_i + dp[i+brainpower_i+1]); iterate i descending."],
+    "pitfall": "Iterating left-to-right without knowing future skip targets, or off-by-one in skip index (i+brainpower+1)."
+  },
+  {
+    "name": "Number of Ways to Select Buildings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-ways-to-select-buildings",
+    "difficulty": "Medium",
+    "ask": "Given binary string s (0=office,1=restaurant), count triples i<j<k forming 010 or 101. Constraints: 3<=|s|<=1e5.",
+    "concepts": ["pattern counting", "prefix counts", "O(n)"],
+    "atlas": ["E14"],
+    "hints": ["Count by middle character: for each j, number of 0s before times 1s after, etc.", "State running counts of 0/1 prefixes; transition for each position as middle add count0_before*count1_after + count1_before*count0_after; iterate j ascending."],
+    "pitfall": "Double counting patterns by iterating all triples O(n^3), or mis-handling 010 vs 101."
+  },
+  {
+    "name": "Selling Pieces of Wood",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/selling-pieces-of-wood",
+    "difficulty": "Hard",
+    "ask": "Given m x n wood and prices for (h,w) pieces, you may cut horizontally/vertically any number of times; maximize revenue (no rotation). Constraints: prices entries.",
+    "concepts": ["2D cutting DP", "dp[h][w]", "try all cut positions"],
+    "atlas": ["E6"],
+    "hints": ["A rectangle's best value = max of selling as-is or cutting horizontally/vertically into two sub-rectangles.", "State dp[h][w] = max revenue for h x w; transition dp[h][w] = max(price[h][w], max over horizontal/vertical cuts dp[a][w]+dp[h-a][w] etc.); iterate dimensions ascending."],
+    "pitfall": "Forgetting pieces can be left unsold (0) or that cuts can be recursive; also rotation not allowed."
+  },
+  {
+    "name": "Minimum Time to Kill All Monsters",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-to-kill-all-monsters",
+    "difficulty": "Hard",
+    "ask": "Given power array; start 0 mana, 0 defeated; each day gain 1+k mana (k defeated), mana accumulates; defeat monster when mana>=power[i], spending all mana; minimize days to defeat all. Constraints: 1<=n<=17, 1<=power[i]<=1e9.",
+    "concepts": ["bitmask DP over defeated", "mana accumulation", "order matters"],
+    "atlas": ["E9"],
+    "hints": ["n<=17; state is set of defeated monsters; mana resets after each kill so cost depends on count defeated.", "State dp[mask] = min days to defeat mask; transition add one undefeated monster i if accumulated mana >= power[i]; compute days needed from mask's count."],
+    "pitfall": "Computing mana as (days)*(k+1) without accounting that days accumulate between kills, or ignoring reset."
+  },
+  {
+    "name": "Minimum Total Distance Traveled",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-total-distance-traveled",
+    "difficulty": "Hard",
+    "ask": "Given robot positions and factories (position, capacity), assign each robot to a factory within capacity minimizing total travel distance. Constraints: 1<=robot.length,factory.length<=100.",
+    "concepts": ["assignment DP after sorting", "dp[i][j] robots/factories", "capacity handling"],
+    "atlas": ["E14"],
+    "hints": ["Sort robots and factories by position; optimal assignment is non-crossing.", "State dp[i][j] = min distance for first i robots using first j factories (with capacities); transition assign robot i to factory j or skip factory; iterate i,j ascending."],
+    "pitfall": "Not sorting or allowing crossing assignments, which cannot be optimal but DP assumes order."
+  },
+  {
+    "name": "Count Increasing Quadruplets",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-increasing-quadruplets",
+    "difficulty": "Hard",
+    "ask": "Given a permutation of 1..n, count quadruplets i<j<k<l with nums[i]<nums[k]<nums[j]<nums[l]. Constraints: 4<=n<=4000.",
+    "concepts": ["quadruplet counting", "fix middle pair (j,k)", "prefix/suffix counts"],
+    "atlas": ["E4", "E14"],
+    "hints": ["Condition nums[i]<nums[k]<nums[j]<nums[l]; fix j,k and count i with nums[i]<nums[k] and i<j, and l with nums[l]>nums[j] and l>k.", "Precompute for each (j,k) counts; iterate pairs O(n^2) with O(1) lookups via prefix counts."],
+    "pitfall": "O(n^4) brute force TLE; also condition order is nums[i]<nums[k]<nums[j]<nums[l] (not sorted indices)."
+  },
+  {
+    "name": "Count the Number of K-Free Subsets",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-number-of-k-free-subsets",
+    "difficulty": "Medium",
+    "ask": "Given unique positive integers nums and k, count subsets (including empty) with no pair of elements whose difference is k. Constraints: 1<=n<=50, 1<=nums[i]<=1000, 1<=k<=1000.",
+    "concepts": ["independent sets on difference-k chains", "subset DP", "group by mod k"],
+    "atlas": ["E9"],
+    "hints": ["Values linked by difference k form chains; choices within a chain are independent across chains.", "Group numbers by residue mod k; for each chain (x, x+k, x+2k,...) DP count independent subsets (no adjacent); multiply across chains."],
+    "pitfall": "Treating all elements as one chain instead of grouping by residue mod k, or forgetting empty set."
+  },
+  {
+    "name": "Collecting Chocolates",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/collecting-chocolates",
+    "difficulty": "Medium",
+    "ask": "Given costs nums[0..n-1] for chocolate types, you may pay x to rotate circularly (type i now costs nums[(i+1)%n]); collect at least one of each type; minimize total cost. Constraints: 1<=n<=1000, 1<=nums[i]<=1e9, 1<=x<=1e9.",
+    "concepts": ["circular rotation cost", "min over rotation counts", "prefix minima"],
+    "atlas": ["E14"],
+    "hints": ["For a fixed number r of rotations, each type i can be collected at min cost over rotations 0..r at its positions.", "State dp[r][i] = min cost to collect type i using r rotations; transition take min over rotations; answer min over r of total; iterate r ascending."],
+    "pitfall": "Assuming all types collected in one rotation; optimal may use different rotation counts per type with cumulative cost."
+  },
+  {
+    "name": "Visit Array Positions to Maximize Score",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/visit-array-positions-to-maximize-score",
+    "difficulty": "Medium",
+    "ask": "Given nums and x, start at index 0; visit strictly increasing indices; moving i->j adds nums[j], penalty x if parities differ; initial score nums[0]; maximize. Constraints: 2<=n<=1e5, 1<=nums[i],x<=1e6.",
+    "concepts": ["increasing index path", "parity penalty", "dp[i] best score ending at i"],
+    "atlas": ["E14"],
+    "hints": ["dp[i] = best score ending at i; transition from any j<i with parity penalty.", "State dp[i] = max over j<i of dp[j] + nums[i] - (parity diff ? x : 0); optimize by keeping best dp[j] per parity to make O(n)."],
+    "pitfall": "O(n^2) transition TLE; maintain two running maxima (odd/even last value parity) for O(n)."
+  },
+  {
+    "name": "Minimum Increment Operations to Make Array Beautiful",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-increment-operations-to-make-array-beautiful",
+    "difficulty": "Medium",
+    "ask": "Given nums and k, array is beautiful if max of every subarray of size at least 3 is >= k; increment ops cost 1; minimize ops. Constraints: 3<=n<=1e5, 0<=nums[i]<=1e9, 0<=k<=1e9.",
+    "concepts": ["local max constraint", "greedy/DP", "every window of 3"],
+    "atlas": ["E14"],
+    "hints": ["Only subarrays of size exactly 3 matter (max of larger >= max of some size-3); ensure each consecutive triple has max>=k.", "Greedy/DP: for each i from 2..n-1, if max(nums[i-2..i])<k, raise nums[i] to k; iterate left to right."],
+    "pitfall": "Raising the wrong element (not the rightmost of the triple) can invalidate previous windows; raise the current (rightmost) element."
+  },
+  {
+    "name": "Maximum Balanced Subsequence Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-balanced-subsequence-sum",
+    "difficulty": "Hard",
+    "ask": "Given nums, a subsequence with indices i_0<...<i_{k-1} is balanced if nums[i_{j+1}]-nums[i_j] >= i_{j+1}-i_j for all j; maximize sum (single element always balanced). Constraints: 1<=n<=1e5, |nums[i]|<=1e9.",
+    "concepts": ["balanced subsequence", "transformed values", "LIS-like DP"],
+    "atlas": ["E4", "E14"],
+    "hints": ["Rewrite condition as nums[i]-i is non-decreasing along the subsequence.", "State dp by transformed value (nums[i]-i): for each i in order, dp[i] = nums[i] + max dp[j] over j<i with nums[j]-j <= nums[i]-i; use coordinate compression + Fenwick/segment tree for O(n log n)."],
+    "pitfall": "Using original values for ordering instead of nums[i]-i misses the balance condition."
+  },
+  {
+    "name": "Count the Number of Powerful Integers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-number-of-powerful-integers",
+    "difficulty": "Hard",
+    "ask": "Given start, finish, limit, and suffix s, count integers in [start,finish] whose every digit <= limit and which end with suffix s. Constraints: 1<=start<=finish<=1e15, 1<=limit<=9.",
+    "concepts": ["digit DP", "suffix constraint", "digit bound"],
+    "atlas": ["E11"],
+    "hints": ["The suffix s is fixed; count valid prefixes such that full number in range and all digits <= limit.", "Digit DP over the prefix with tight flags for lower/upper bounds and a flag that suffix matched; transition digits 0..limit (and forced suffix digits)."],
+    "pitfall": "Forgetting to enforce that all digits (including suffix) <= limit, or mishandling leading zeros."
+  },
+  {
+    "name": "Find the Maximum Sum of Node Values",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-maximum-sum-of-node-values",
+    "difficulty": "Hard",
+    "ask": "Given a tree with node values nums, edge [u,v] lets you XOR both endpoints by k (any number of times); maximize total sum of all node values. Constraints: 2<=n<=2e4, 1<=k<=1e9, 0<=nums[i]<=1e9.",
+    "concepts": ["tree DP", "XOR toggle parity", "even number of toggles"],
+    "atlas": ["E10"],
+    "hints": ["Each node's final value is nums[i] or nums[i]^k; toggles along edges flip pairs, so reachable toggled sets have parity constraints.", "Tree DP: dp[u][0/1] = max sum in subtree when u is not/toggled, with parity constraint; transition combine children; iterate post-order."],
+    "pitfall": "Assuming arbitrary subset can be toggled; edge operations enforce parity constraints (toggled nodes form an even-cardinality set)."
+  },
+  {
+    "name": "Maximum Total Damage With Spell Casting",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-total-damage-with-spell-casting",
+    "difficulty": "Medium",
+    "ask": "Given spells power (damage), casting damage x forbids casting any spell with damage x-2,x-1,x+1,x+2; each spell at most once; maximize total damage. Constraints: 1<=n<=1e5, 1<=power[i]<=1e9.",
+    "concepts": ["damage with forbidden neighbors", "sorted unique values", "take/skip DP"],
+    "atlas": ["E8", "E1"],
+    "hints": ["Sort unique damages; forbidden range is +/-2, so decisions on distinct values form a 1D chain.", "State dp[v] = max damage considering damages <= v; transition dp[v] = max(dp[prev], count(v)*v + dp[last allowed before v-2]); iterate unique values ascending."],
+    "pitfall": "Using raw array indices instead of unique damage values, or treating +/-1/±2 forbidden incorrectly."
+  },
+  {
+    "name": "Maximum Energy Boost From Two Drinks",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-energy-boost-from-two-drinks",
+    "difficulty": "Medium",
+    "ask": "Given energyDrinkA and energyDrinkB (length n), each hour choose A or B for its boost; switching drinks costs 1 hour with 0 boost; maximize total boost. Constraints: 3<=n<=1e5, 1<=boosts<=1e5.",
+    "concepts": ["drink switching with cooldown", "state A/B", "dp per hour"],
+    "atlas": ["E8"],
+    "hints": ["Track best total ending this hour drinking A or B; switching incurs a skipped hour.", "State a[i], b[i] = max boost through hour i ending with A/B; transition a[i] = max(a[i-1]+A[i], b[i-2]+A[i] (switch)) etc.; iterate i ascending."],
+    "pitfall": "Forgetting the 1-hour cleanup when switching, or allowing both drinks same hour."
+  },
+  {
+    "name": "Maximum Multiplication Score",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-multiplication-score",
+    "difficulty": "Medium",
+    "ask": "Given a (size 4) and b (size at least 4), choose 0<=i0<...<i3<b.length to maximize a[0]*b[i0]+...+a[3]*b[i3]. Constraints: 4<=|b|<=1e5, |a[i],b[i]|<=1e5.",
+    "concepts": ["4-pick weighted sum", "DP over b with 4 states", "maximize"],
+    "atlas": ["E8", "E14"],
+    "hints": ["Only 4 picks; maintain best score after choosing 0..4 elements as you scan b.", "State s0..s4 = best score with that many picks after processing prefix; transition for each b[j]: s4 = max(s4, s3 + a[3]*b[j]) etc. downward; iterate j ascending."],
+    "pitfall": "Updating s1..s4 in ascending order lets one b[j] be used multiple times in the same step."
+  },
+  {
+    "name": "Best Time to Buy and Sell Stock V",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/best-time-to-buy-and-sell-stock-v",
+    "difficulty": "Medium",
+    "ask": "Given prices and k, at most k transactions; each can be normal (buy then sell) or short (sell then buy back); no overlapping; maximize profit. Constraints: 2<=n<=1000, 1<=prices[i]<=1e9, 1<=k<=n/2.",
+    "concepts": ["stock with short selling", "state machine with k", "hold/short/free"],
+    "atlas": ["E8"],
+    "hints": ["Short selling adds a 'short' state (owe stock); k limits number of completed transactions.", "State dp[t][state] for t transactions used; states free/long/short; transition buy/sell/short/cover; iterate days ascending, t ascending."],
+    "pitfall": "Counting a short sale as not consuming a transaction, or allowing overlapping positions."
+  },
+  {
+    "name": "Trionic Array II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/trionic-array-ii",
+    "difficulty": "Hard",
+    "ask": "Given nums, find the maximum sum of a trionic subarray: strictly increasing, then strictly decreasing, then strictly increasing, each segment nonempty. Constraints: 4<=n<=1e5, |nums[i]|<=1e9.",
+    "concepts": ["trionic subarray", "phase state machine", "max sum over phases"],
+    "atlas": ["E8"],
+    "hints": ["Track best sum ending at i in each of 4 phases: start, inc, dec, inc2.", "State p0..p3 = best sum of subarray ending at i in phase; transition p1 = max(p0+nums[i] if inc, p1+nums[i]), etc.; iterate i ascending; answer max p3."],
+    "pitfall": "Allowing empty segments (p0 starting anywhere) or not requiring the middle decrease to be nonempty."
+  }
+]

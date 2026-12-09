@@ -1,0 +1,366 @@
+[
+  {
+    "name": "Remove Nodes From Linked List",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-nodes-from-linked-list",
+    "difficulty": "Medium",
+    "ask": "Given the head of a singly linked list, delete every node that has a strictly greater value somewhere to its right, and return the head of the modified list. Up to 1e5 nodes, values up to 1e5.",
+    "concepts": ["monotonic stack", "linked list", "next greater", "right-to-left scan"],
+    "atlas": ["A10"],
+    "hints": [
+      "Which nodes are still 'waiting' for a strictly greater value to their right, and in what value order must that waiting set be kept?",
+      "Maintain waiting nodes in decreasing value order; a new larger value resolves all smaller ones, and each node is pushed and popped at most once."
+    ],
+    "pitfall": "Using non-strict comparison removes nodes equal to a later value even though only strictly greater values qualify."
+  },
+  {
+    "name": "Find Building Where Alice and Bob Can Meet",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-building-where-alice-and-bob-can-meet",
+    "difficulty": "Hard",
+    "ask": "Given building heights and queries [a,b], a person may stay or move right to a strictly taller building; for each query find the leftmost building reachable by both Alice and Bob, or -1. Up to 5e4 heights and queries.",
+    "concepts": ["monotonic stack", "next greater", "reachability chain", "binary lifting"],
+    "atlas": ["A10"],
+    "hints": [
+      "A move always lands on the next greater height to the right, so reachable buildings from an index form a chain of 'next greater' jumps.",
+      "Precompute each building's next greater building with a monotonic stack, then answer queries by jumping along that chain (e.g. binary lifting)."
+    ],
+    "pitfall": "Forgetting that a person may stay at the starting building, so the meeting point can be either original index."
+  },
+  {
+    "name": "Minimum Operations to Convert All Elements to Zero",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-convert-all-elements-to-zero",
+    "difficulty": "Medium",
+    "ask": "Given a nonnegative array, each operation zeroes all occurrences of some x in a contiguous subarray where every element is at least x; minimize operations to zero the whole array. n up to 1e5.",
+    "concepts": ["monotonic stack", "histogram levels", "distinct values", "contribution"],
+    "atlas": ["A10"],
+    "hints": [
+      "Think of each positive value as a horizontal band; an operation is needed when a value forms a new layer not already covered by a taller neighbor.",
+      "Use an increasing stack of values: a new element adds an operation only when it exceeds the current top, and equal values reuse the same level."
+    ],
+    "pitfall": "Counting equal adjacent values multiple times instead of treating them as one level."
+  },
+  {
+    "name": "Lexicographically Smallest String Without Duplicates",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/lexicographically-smallest-string-without-duplicates",
+    "difficulty": "Hard",
+    "ask": "Given a string of lowercase letters, delete duplicate occurrences so each distinct character remains at least once, producing the lexicographically smallest possible result. Length up to 1e5.",
+    "concepts": ["monotonic stack", "greedy", "last occurrence", "lexicographic"],
+    "atlas": ["A10"],
+    "hints": [
+      "A character can be removed from the result only if it occurs again later; which character is 'waiting' to be possibly dropped?",
+      "Maintain a stack of chosen characters in increasing order; pop the top when a smaller unused character can still be appended later, tracking remaining counts and in-stack flags."
+    ],
+    "pitfall": "Popping a character whose last occurrence has already passed, making it impossible to include later."
+  },
+  {
+    "name": "Next Greater Element II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/next-greater-element-ii",
+    "difficulty": "Medium",
+    "ask": "For a circular integer array, return for each element the first strictly greater element scanning forward with wraparound, or -1 if none. Length up to 1e4.",
+    "concepts": ["monotonic stack", "circular array", "next greater", "wraparound"],
+    "atlas": ["A10"],
+    "hints": [
+      "Circularity means an element's answer may lie in a second copy of the array; how do you avoid pushing duplicates or double-recording answers?",
+      "Iterate 2n positions using i % n with the next-greater pop rule, but push indices only during the first pass so each element is resolved once."
+    ],
+    "pitfall": "Pushing indices in both passes causes the same element to be resolved twice or leftover answers overwritten."
+  },
+  {
+    "name": "Minimum Cost Tree From Leaf Values",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-tree-from-leaf-values",
+    "difficulty": "Medium",
+    "ask": "Given an array of positive leaf values, build a full binary tree with those leaves in inorder; each internal node equals the product of the largest leaf in each subtree; minimize the sum of internal values. Length up to 40.",
+    "concepts": ["monotonic stack", "greedy", "Cartesian tree", "range maximum"],
+    "atlas": ["A10"],
+    "hints": [
+      "The smallest leaf must be merged with its smaller neighbor to minimize its product contribution; which neighbor is 'waiting' to be paired?",
+      "Use a monotonic increasing stack of leaf values; when a smaller value arrives, merge the popped leaf with the smaller of its left and right neighbors and add the product."
+    ],
+    "pitfall": "Merging with the larger neighbor instead of the smaller, inflating the product."
+  },
+  {
+    "name": "Constrained Subsequence Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/constrained-subsequence-sum",
+    "difficulty": "Hard",
+    "ask": "Given an integer array and k, find the maximum sum of a non-empty subsequence where consecutive chosen indices differ by at most k. Length up to 1e5.",
+    "concepts": ["monotonic deque", "sliding window DP", "deque-optimized DP"],
+    "atlas": ["A9", "E14"],
+    "hints": [
+      "dp[i] equals nums[i] plus the best dp among the previous k positions; the inner max over a sliding window is the bottleneck.",
+      "Maintain a deque of indices with decreasing dp values over the last k positions; the front is the best predecessor and expired fronts are popped."
+    ],
+    "pitfall": "Letting the deque hold indices outside the k-window, using stale (too-old) dp values."
+  },
+  {
+    "name": "Depth of BST Given Insertion Order",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/depth-of-bst-given-insertion-order",
+    "difficulty": "Medium",
+    "ask": "Given the insertion order of distinct values 1..n into an initially empty BST, return the maximum depth (nodes along the longest root-to-leaf path). n up to 1e5.",
+    "concepts": ["monotonic stack", "BST insertion", "predecessor/successor", "depth"],
+    "atlas": ["A10"],
+    "hints": [
+      "Each new value attaches as a child of either its inorder predecessor or successor among already inserted values, whichever is deeper.",
+      "Find predecessor/successor with a sorted structure (or monotonic extremes) and set the new depth to 1 plus the max of their depths."
+    ],
+    "pitfall": "Assuming the new node always attaches to the last inserted node; BST placement depends on value order."
+  },
+  {
+    "name": "Verify Preorder Sequence in Binary Search Tree",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/verify-preorder-sequence-in-binary-search-tree",
+    "difficulty": "Medium",
+    "ask": "Given an array of unique integers, determine whether it is a valid preorder traversal of some binary search tree. Length up to 1e4.",
+    "concepts": ["monotonic stack", "BST preorder", "lower bound", "stack"],
+    "atlas": ["A10"],
+    "hints": [
+      "In BST preorder, once you descend into a right subtree, all later values must exceed a lower bound set by the last popped ancestor.",
+      "Use a stack of ancestors and a running lower bound: push on descent, pop when moving right, and reject any value below the bound."
+    ],
+    "pitfall": "Not updating the lower bound when popping, allowing smaller values after a right turn."
+  },
+  {
+    "name": "Max Value of Equation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/max-value-of-equation",
+    "difficulty": "Hard",
+    "ask": "Given points sorted by x and an integer k, maximize y_i + y_j + |x_i - x_j| over pairs with |x_i - x_j| <= k (i < j). Up to 1e5 points.",
+    "concepts": ["monotonic deque", "sliding window", "equation transform"],
+    "atlas": ["A9"],
+    "hints": [
+      "Since x_j > x_i, |x_i - x_j| = x_j - x_i, so the objective becomes (y_i - x_i) + (y_j + x_j).",
+      "Slide j forward maintaining a deque of candidate i's with decreasing (y_i - x_i); pop expired indices (x_j - x_i > k) from the front and dominated ones from the back."
+    ],
+    "pitfall": "Forgetting to remove candidates whose x-distance exceeds k before reading the front."
+  },
+  {
+    "name": "Buildings With an Ocean View",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/buildings-with-an-ocean-view",
+    "difficulty": "Medium",
+    "ask": "Given building heights in a row with the ocean to the right, return the indices of buildings whose right side contains only strictly smaller heights. Length up to 1e5.",
+    "concepts": ["monotonic stack", "next greater", "right-to-left scan"],
+    "atlas": ["A10"],
+    "hints": [
+      "A building sees the ocean iff no building to its right is at least as tall; scanning right-to-left, which height is 'blocking'?",
+      "Track the running maximum from the right; a building qualifies when its height exceeds the running max, then update the max."
+    ],
+    "pitfall": "Treating an equal-height building to the right as non-blocking; equal height blocks the view."
+  },
+  {
+    "name": "Maximum of Minimum Values in All Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-of-minimum-values-in-all-subarrays",
+    "difficulty": "Medium",
+    "ask": "For each subarray length 1..n, return the maximum possible minimum value among all contiguous subarrays of that length. Array length up to 1e5.",
+    "concepts": ["monotonic stack", "subarray minimum", "contribution", "span"],
+    "atlas": ["A10"],
+    "hints": [
+      "Each element is the minimum of a maximal contiguous range; for which subarray lengths can it be the answer?",
+      "Compute for each element the nearest smaller elements on both sides with a monotonic stack to get its span; it is then a candidate for all lengths up to that span."
+    ],
+    "pitfall": "Double-counting equal elements by using <= on both sides; use strict on one side to partition ties."
+  },
+  {
+    "name": "Number of People That Can Be Seen in a Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-people-that-can-be-seen-in-a-grid",
+    "difficulty": "Medium",
+    "ask": "In an m x n grid of heights, count pairs in the same row (left-to-right) or same column (top-to-bottom) where every person between them is strictly shorter than both endpoints. m, n up to 1e3.",
+    "concepts": ["monotonic stack", "visibility", "next greater", "grid"],
+    "atlas": ["A10"],
+    "hints": [
+      "For a starting person, visible targets extend until the first person at least as tall; how can you count them without O(n^2)?",
+      "Process each row and column with a monotonic decreasing stack; each new person resolves (pops) shorter people in front, counting one visibility per pop plus possibly the next taller."
+    ],
+    "pitfall": "Counting a person behind an equal-height blocker; equal height blocks visibility."
+  },
+  {
+    "name": "Apply Operations to Maximize Score",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/apply-operations-to-maximize-score",
+    "difficulty": "Hard",
+    "ask": "Given positive nums and k, repeatedly pick an unselected subarray, multiply score by its element with the highest prime score (ties: smallest index), at most k times; return score mod 1e9+7.",
+    "concepts": ["monotonic stack", "prime score", "range maximum", "greedy"],
+    "atlas": ["A10"],
+    "hints": [
+      "An element with a given prime score is the chosen maximum for a range until a higher prime score appears; which ranges does it dominate?",
+      "Compute each index's maximal subarray where it has the highest prime score using a monotonic stack on prime scores, then greedily take the largest values first."
+    ],
+    "pitfall": "Tie-breaking by smallest index requires strict comparison on one side so equal prime scores do not both claim the same range."
+  },
+  {
+    "name": "Maximal Range That Each Element Is Maximum in It",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximal-range-that-each-element-is-maximum-in-it",
+    "difficulty": "Medium",
+    "ask": "For an array of distinct values, for each index return the length of the longest contiguous subarray where that element is the maximum. Length up to 1e5.",
+    "concepts": ["monotonic stack", "previous/next greater", "range of dominance"],
+    "atlas": ["A10"],
+    "hints": [
+      "An element dominates a range until a larger element appears on either side; the boundaries are its nearest greater elements.",
+      "Find previous and next greater elements with a monotonic decreasing stack; answer length equals next_greater - previous_greater - 1."
+    ],
+    "pitfall": "With duplicates, non-strict comparisons double-count; here values are distinct so boundaries are unambiguous."
+  },
+  {
+    "name": "Maximum Length of Semi-Decreasing Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-length-of-semi-decreasing-subarrays",
+    "difficulty": "Medium",
+    "ask": "Given an array, find the longest subarray whose first element is strictly greater than its last element; return 0 if none. Length up to 1e5.",
+    "concepts": ["monotonic stack", "semi-decreasing", "farthest boundary"],
+    "atlas": ["A10"],
+    "hints": [
+      "For a fixed left endpoint, the longest valid subarray ends at the last index whose value is smaller than the left value.",
+      "Compute farthest-smaller positions with a monotonic decreasing stack scanning right-to-left, then take the max distance."
+    ],
+    "pitfall": "Assuming the middle elements must be decreasing; only the two boundary values matter."
+  },
+  {
+    "name": "Jump Game VIII",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/jump-game-viii",
+    "difficulty": "Medium",
+    "ask": "From index 0 to n-1, jump rightward if all intermediates are strictly less (when nums[i] <= nums[j]) or all >= (when nums[i] > nums[j]); cost is costs[j]; minimize total cost. n up to 1e5.",
+    "concepts": ["monotonic stack", "graph shortest path", "nearest greater/smaller", "min cost"],
+    "atlas": ["A10"],
+    "hints": [
+      "Allowed jumps from i land exactly at the first greater-or-equal or first smaller-or-equal element in each direction; which indices are 'visible' from i?",
+      "Precompute nearest greater and nearest smaller neighbors with monotonic stacks, build the sparse jump edges, then run Dijkstra over that graph."
+    ],
+    "pitfall": "Including intermediate indices as jump targets; only the first qualifying boundary in each direction is valid."
+  },
+  {
+    "name": "Maximum Number of Books You Can Take",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-books-you-can-take",
+    "difficulty": "Hard",
+    "ask": "Given books per shelf, choose a contiguous segment and take c[i] books with 1 <= c[i] <= books[i] and strictly increasing c[i]; maximize total taken. Length up to 1e5.",
+    "concepts": ["monotonic stack", "increasing ramp", "previous smaller", "DP"],
+    "atlas": ["A10"],
+    "hints": [
+      "For a segment ending at i, taken counts form a ramp increasing by 1, capped by the smallest (books[j] - (i - j)) along the way.",
+      "Use a monotonic stack to find, for each i, the previous index where the ramp must reset, then dp[i] = dp[prev] plus the arithmetic sum of the ramp."
+    ],
+    "pitfall": "Letting the ramp exceed a shelf's capacity by not resetting at the constraining shelf."
+  },
+  {
+    "name": "Count Subarrays Where Boundary Elements Are Maximum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-subarrays-where-boundary-elements-are-maximum",
+    "difficulty": "Hard",
+    "ask": "Given a positive array, count subarrays whose first and last elements both equal the subarray's maximum. Length up to 1e5.",
+    "concepts": ["monotonic stack", "boundary maximum", "next greater", "counting"],
+    "atlas": ["A10"],
+    "hints": [
+      "For a subarray's max to be both endpoints, no interior element may exceed them; boundaries are the nearest greater elements.",
+      "For each value as the maximum, use a monotonic stack to find its maximal span where it is the max, then count valid left/right boundary pairs with tie-breaking."
+    ],
+    "pitfall": "Counting the same subarray multiple times when equal maxima appear; break ties by index."
+  },
+  {
+    "name": "Beautiful Towers I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/beautiful-towers-i",
+    "difficulty": "Medium",
+    "ask": "Given heights, choose result[i] <= heights[i] forming a mountain (nondecreasing then nonincreasing) that maximizes the sum. n up to 1e3.",
+    "concepts": ["monotonic stack", "mountain array", "prefix caps", "two-pass"],
+    "atlas": ["A10"],
+    "hints": [
+      "For a fixed peak, the optimal left side is as tall as possible while nondecreasing and capped by heights; how does it propagate from the peak?",
+      "Compute for each peak the sum of the greedy nondecreasing prefix and nonincreasing suffix, or precompute left/right capped arrays."
+    ],
+    "pitfall": "Allowing left-side values to exceed a lower height in between, violating the cap."
+  },
+  {
+    "name": "Beautiful Towers II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/beautiful-towers-ii",
+    "difficulty": "Medium",
+    "ask": "Given maxHeights, build a mountain array with heights[i] <= maxHeights[i] that maximizes the sum. n up to 1e5.",
+    "concepts": ["monotonic stack", "mountain array", "range minimum", "contribution"],
+    "atlas": ["A10"],
+    "hints": [
+      "For a peak at i, each position's height is capped by the minimum of maxHeights along the path from the peak; which positions share the same cap?",
+      "Use a monotonic stack to find, for each index as peak, the nearest smaller maxHeights on both sides, then sum contributions over ranges."
+    ],
+    "pitfall": "Using O(n^2) per peak; need a monotonic stack to get ranges in linear time."
+  },
+  {
+    "name": "Find Sorted Submatrices With Maximum Element at Most K",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-sorted-submatrices-with-maximum-element-at-most-k",
+    "difficulty": "Hard",
+    "ask": "Given an m x n grid and k, count submatrices whose every row is non-increasing and whose maximum element is at most k. m, n up to 1e3.",
+    "concepts": ["monotonic stack", "submatrix counting", "row monotonicity"],
+    "atlas": ["A10"],
+    "hints": [
+      "Rows must be non-increasing; a submatrix is valid only where consecutive columns in each row are non-increasing and <= k.",
+      "Compute for each cell the run length of non-increasing values <= k, then count rectangles histogram-style with a monotonic stack."
+    ],
+    "pitfall": "Counting submatrices whose max exceeds k because only row-wise monotonicity was checked."
+  },
+  {
+    "name": "Maximum and Minimum Sums of at Most Size K Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-and-minimum-sums-of-at-most-size-k-subarrays",
+    "difficulty": "Hard",
+    "ask": "Given nums and k, sum the minimum and maximum values over all contiguous subarrays of size at most k. n up to 8e4.",
+    "concepts": ["monotonic deque", "sliding window", "min/max sum"],
+    "atlas": ["A9", "A10"],
+    "hints": [
+      "Each element contributes as min or max of subarrays ending within distance k; count how many subarrays it dominates.",
+      "Use monotonic deques to find previous/next greater (for min) and previous/next smaller (for max) while capping the span at k."
+    ],
+    "pitfall": "Counting subarrays longer than k by not capping the contribution span at k."
+  },
+  {
+    "name": "Count Bowl Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-bowl-subarrays",
+    "difficulty": "Medium",
+    "ask": "Given distinct integers, count subarrays of length at least 3 whose two boundary elements are both strictly greater than every element between them. n up to 1e5.",
+    "concepts": ["monotonic stack", "bowl subarray", "boundary maxima", "next greater"],
+    "atlas": ["A10"],
+    "hints": [
+      "A bowl's boundaries are the nearest greater elements around the interior minimum; which element is the 'bottom'?",
+      "For each index as the minimum of a bowl, use a monotonic stack to find nearest greater elements on both sides; count bowls from the product of boundary choices."
+    ],
+    "pitfall": "Off-by-one in the span when counting boundary choices; distinct values avoid equality ties."
+  },
+  {
+    "name": "Smallest Subsequence of Distinct Characters",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-subsequence-of-distinct-characters",
+    "difficulty": "Medium",
+    "ask": "Given a string s, return the lexicographically smallest subsequence that contains every distinct character of s exactly once. Length up to 1000.",
+    "concepts": ["monotonic stack", "lexicographically smallest", "last occurrence"],
+    "atlas": ["A10"],
+    "hints": [
+      "A character can be removed from the chosen prefix only if it appears again later; who is 'waiting' to be possibly dropped?",
+      "Maintain a stack of chosen characters; pop the top if the incoming character is smaller and the top occurs again later, using last-occurrence indices and an in-stack flag."
+    ],
+    "pitfall": "Popping a character with no later occurrence, losing it from the result."
+  },
+  {
+    "name": "Max Chunks To Make Sorted II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/max-chunks-to-make-sorted-ii",
+    "difficulty": "Hard",
+    "ask": "Partition an array into the maximum number of contiguous chunks such that sorting each chunk individually and concatenating yields a sorted array. Length up to 2000.",
+    "concepts": ["monotonic stack", "prefix max", "suffix min", "partition"],
+    "atlas": ["A10"],
+    "hints": [
+      "A cut is valid where everything on the left is <= everything on the right; which aggregates capture 'left max' vs 'right min'?",
+      "Track the running maximum from the left; a new chunk can start when that running max equals the corresponding suffix minimum."
+    ],
+    "pitfall": "Comparing prefix max to suffix min at the wrong boundary, off by one."
+  },
+  {
+    "name": "Next Greater Node In Linked List",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/next-greater-node-in-linked-list",
+    "difficulty": "Medium",
+    "ask": "For each node in a singly linked list, return the value of the first later node strictly greater, or 0 if none. n up to 1e4.",
+    "concepts": ["monotonic stack", "linked list", "next greater"],
+    "atlas": ["A10"],
+    "hints": [
+      "Nodes are processed in list order; unresolved nodes wait for a larger later value.",
+      "Traverse the list maintaining a stack of nodes with decreasing values; when a larger value arrives, pop and set answers, then push the current node."
+    ],
+    "pitfall": "Returning 0 vs -1: this problem uses 0 for 'no greater node', unlike array variants."
+  },
+  {
+    "name": "Sum of Total Strength of Wizards",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-total-strength-of-wizards",
+    "difficulty": "Hard",
+    "ask": "Given a strength array, for every contiguous non-empty subarray compute (minimum strength) times (sum of strengths); return the total over all subarrays mod 1e9+7. Length up to 1e5.",
+    "concepts": ["monotonic stack", "subarray minimum", "contribution", "prefix sums"],
+    "atlas": ["A10"],
+    "hints": [
+      "Each element is the minimum of a maximal range; within that range it contributes value times the sum of all subarray sums.",
+      "Find nearest smaller elements on both sides with a monotonic stack, then use prefix sums of prefix sums to compute the range's subarray-sum total in O(1)."
+    ],
+    "pitfall": "Computing subarray sums naively in O(n^2); need prefix-sum-of-prefix-sums for the range."
+  }
+]

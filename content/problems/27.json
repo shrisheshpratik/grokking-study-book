@@ -1,0 +1,1931 @@
+[
+ {
+  "name": "Find the Difference",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-difference",
+  "difficulty": "Easy",
+  "ask": "Given two strings s and t where t is s shuffled with exactly one extra character inserted, return that extra character; lengths differ by one and characters are lowercase letters.",
+  "concepts": [
+   "XOR cancellation",
+   "character codes"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "Which bitwise operation cancels matching values regardless of order?",
+   "XOR all character codes of both strings; equal characters cancel and the extra character remains."
+  ],
+  "pitfall": "Forgetting that XOR works on integer code points; accumulate into an int rather than XORing string objects."
+ },
+ {
+  "name": "Complement of Base 10 Integer",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/complement-of-base-10-integer",
+  "difficulty": "Easy",
+  "ask": "Given a non-negative integer, return the bitwise complement of its binary representation without leading zeros, so only the meaningful bits are inverted.",
+  "concepts": [
+   "bitwise complement",
+   "mask width"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "The complement should only flip the bits that actually represent the number; leading zeros must stay zero.",
+   "Compute the bit length, build a mask of that many ones, then XOR the number with the mask."
+  ],
+  "pitfall": "Using Python's ~ flips infinite leading ones and produces a negative number."
+ },
+ {
+  "name": "Flipping an Image",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/flipping-an-image",
+  "difficulty": "Easy",
+  "ask": "Given a binary matrix of 0s and 1s, reverse each row horizontally and then flip every 0 to 1 and 1 to 0, returning the resulting matrix.",
+  "concepts": [
+   "row reversal",
+   "bit flip"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Each row is independent, and reversing then flipping commutes with flipping then reversing.",
+   "Reverse the row and XOR each element with 1 (or replace v with 1 - v)."
+  ],
+  "pitfall": "Mutating the matrix while reading original values; reverse first, then flip in place."
+ },
+ {
+  "name": "Single Number",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/single-number",
+  "difficulty": "Easy",
+  "ask": "Given a non-empty array where every element appears exactly twice except one element that appears once, find and return that single element.",
+  "concepts": [
+   "XOR cancellation",
+   "parity"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "Which operation makes a value cancel itself when applied twice?",
+   "XOR all elements together; paired values cancel to zero and the singleton remains."
+  ],
+  "pitfall": "Assuming the array is sorted; XOR needs no ordering but values must be integers."
+ },
+ {
+  "name": "Single Number II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/single-number-ii",
+  "difficulty": "Medium",
+  "ask": "Given a non-empty array where exactly two elements appear once and all other elements appear twice, return the two elements that appeared only once using constant extra space.",
+  "concepts": [
+   "XOR split",
+   "lowbit partition"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "XOR-ing everything yields a XOR b of the two singletons; any set bit separates them.",
+   "Use the lowbit of that total XOR to partition elements, then XOR each group to recover one singleton."
+  ],
+  "pitfall": "Treating this like a triples variant; here elements repeat twice, not three times."
+ },
+ {
+  "name": "Encode and Decode Strings",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/encode-and-decode-strings",
+  "difficulty": "Medium",
+  "ask": "Design an encode function that packs a list of strings into one string and a decode function that unpacks it back, handling empty strings and arbitrary content.",
+  "concepts": [
+   "length-prefix encoding",
+   "delimiter safety"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "A simple join with a separator breaks when strings contain that separator.",
+   "Prefix each string with its length and a delimiter so decoding knows exact boundaries."
+  ],
+  "pitfall": "Using a bare separator character; it corrupts decoding when that character appears in data."
+ },
+ {
+  "name": "Reverse Bits",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-bits",
+  "difficulty": "Easy",
+  "ask": "Given a 32-bit unsigned integer, return the integer obtained by reversing the order of all 32 bits.",
+  "concepts": [
+   "bit reversal",
+   "fixed width"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Build the result by shifting it left and bringing in the current low bit of n.",
+   "Loop 32 times: result = (result << 1) | (n & 1), then n >>= 1."
+  ],
+  "pitfall": "Python's unlimited ints; mask inputs and outputs to 32 bits and treat values as unsigned."
+ },
+ {
+  "name": "Find the Longest Substring Having Vowels in Even Counts",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-longest-substring-having-vowels-in-even-counts",
+  "difficulty": "Medium",
+  "ask": "Given a string of lowercase letters, return the length of the longest substring in which each vowel a, e, i, o, u appears an even number of times.",
+  "concepts": [
+   "parity bitmask",
+   "prefix XOR"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "Track the parity of the five vowels as a 5-bit mask; equal masks mean even counts between positions.",
+   "Record the first occurrence of each mask and take the maximum distance between equal masks."
+  ],
+  "pitfall": "Forgetting the empty prefix mask 0 at index -1, which is needed for substrings starting at index 0."
+ },
+ {
+  "name": "Longest Subarray With Maximum Bitwise AND",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-subarray-with-maximum-bitwise-and",
+  "difficulty": "Medium",
+  "ask": "Given an integer array, find the length of the longest contiguous subarray whose bitwise AND equals the maximum bitwise AND achievable by any subarray.",
+  "concepts": [
+   "AND monotonicity",
+   "run length"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "AND only loses bits as more elements join, so the best possible AND is the array's maximum element.",
+   "Find the longest contiguous run of elements that each contain all bits of that maximum."
+  ],
+  "pitfall": "Assuming the max-AND subarray must contain identical values; elements can be supersets of the max's bits."
+ },
+ {
+  "name": "Count Triplets That Can Form Two Arrays of Equal XOR",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-triplets-that-can-form-two-arrays-of-equal-xor",
+  "difficulty": "Medium",
+  "ask": "Given an array, count index triplets i < j <= k such that the XOR of arr[i..j-1] equals the XOR of arr[j..k]; array length is at most 300.",
+  "concepts": [
+   "XOR cancellation",
+   "prefix XOR"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "Equality of the two XORs implies the XOR of the whole range arr[i..k] is zero.",
+   "For each k, count earlier i whose prefix XOR matches so the total range XOR is zero, with any valid split."
+  ],
+  "pitfall": "Off-by-one in the split index; j ranges from i+1 to k, and the zero-total-XOR condition is what matters."
+ },
+ {
+  "name": "Sum of All Subset XOR Totals",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-all-subset-xor-totals",
+  "difficulty": "Easy",
+  "ask": "Given an array of up to 12 integers, compute the sum of the XOR totals of all subsets, including the empty subset and treating same values at different indices as distinct.",
+  "concepts": [
+   "subset enumeration",
+   "bit contribution"
+  ],
+  "atlas": [
+   "J1",
+   "J2"
+  ],
+  "hints": [
+   "Each bit contributes independently: if at least one element has that bit, half of all subsets include it.",
+   "Alternatively enumerate all 2^n masks and XOR their chosen elements."
+  ],
+  "pitfall": "The empty subset contributes 0, so it changes nothing, but skipping it in enumeration is still fine."
+ },
+ {
+  "name": "Find The K-th Lucky Number",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-k-th-lucky-number",
+  "difficulty": "Medium",
+  "ask": "A lucky number uses only digits 4 and 7; given k up to 1e9, return the k-th lucky number as a string in increasing numeric order.",
+  "concepts": [
+   "binary counting",
+   "digit mapping"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Lucky strings of length L correspond to L-bit binary numbers with 0 mapped to 4 and 1 to 7.",
+   "Find the length by powers of two, then index within that length."
+  ],
+  "pitfall": "Off-by-one from 1-indexing; map k+1 to binary and strip its leading 1."
+ },
+ {
+  "name": "Minimum Number of K Consecutive Bit Flips",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-k-consecutive-bit-flips",
+  "difficulty": "Hard",
+  "ask": "Given a binary array and an integer k, find the minimum number of k-length consecutive flips needed to make all bits 1, or -1 if impossible.",
+  "concepts": [
+   "sliding window",
+   "difference array"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Process left to right; whenever the current effective bit is 0, you must flip starting there.",
+   "Track active flips with a running count or queue, and fail if a needed flip extends past the end."
+  ],
+  "pitfall": "Mutating the array while reading original values; maintain a separate flip-parity indicator."
+ },
+ {
+  "name": "Minimum One Bit Operations to Make Integers Zero",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-one-bit-operations-to-make-integers-zero",
+  "difficulty": "Hard",
+  "ask": "Given n up to 1e9, reduce it to zero using the allowed single-bit flip rules and return the minimum number of operations.",
+  "concepts": [
+   "Gray code",
+   "bitwise reduction"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "The allowed moves form a Gray-code path, so the cost is the inverse Gray code of n.",
+   "Accumulate n XOR (n >> 1) XOR (n >> 2) ... until n becomes zero."
+  ],
+  "pitfall": "Confusing the direction of the formula; verify it on small values like 1, 2, and 3."
+ },
+ {
+  "name": "Triples with Bitwise AND Equal To Zero",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/triples-with-bitwise-and-equal-to-zero",
+  "difficulty": "Hard",
+  "ask": "Given an array of up to 1000 integers each below 2^10, count index triples (i, j, k) whose bitwise AND is zero.",
+  "concepts": [
+   "bitmask enumeration",
+   "SOS DP"
+  ],
+  "atlas": [
+   "J2"
+  ],
+  "hints": [
+   "Only 10 bits matter, so collapse duplicates into frequency counts.",
+   "For each pair's AND mask, count values whose AND with it is zero using subset or superset counts."
+  ],
+  "pitfall": "Indices may repeat since i, j, k are not required to be distinct; do not enforce uniqueness."
+ },
+ {
+  "name": "Power of Two",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/power-of-two",
+  "difficulty": "Easy",
+  "ask": "Given an integer n in the 32-bit signed range, determine whether it is a power of two.",
+  "concepts": [
+   "single set bit",
+   "bit identity"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "A power of two has exactly one set bit.",
+   "Check n > 0 and (n & (n - 1)) == 0."
+  ],
+  "pitfall": "Zero and negatives are not powers of two; handle the sign and zero explicitly."
+ },
+ {
+  "name": "Hamming Distance",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/hamming-distance",
+  "difficulty": "Easy",
+  "ask": "Given two non-negative integers x and y up to 2^31 - 1, return the number of bit positions where their binary representations differ.",
+  "concepts": [
+   "XOR",
+   "popcount"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Differing positions are exactly the set bits of x XOR y.",
+   "Return the popcount of x ^ y."
+  ],
+  "pitfall": "In Python, bin on negatives includes a minus sign; mask to the proper width first."
+ },
+ {
+  "name": "Minimum Operations to Make the Integer Zero",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-the-integer-zero",
+  "difficulty": "Medium",
+  "ask": "Given num1 and num2, each operation subtracts 2^i + num2 from num1 for some i in [0, 60]; find the minimum operations to reach exactly zero, or -1.",
+  "concepts": [
+   "bit count parity",
+   "search on t"
+  ],
+  "atlas": [
+   "J3",
+   "J6"
+  ],
+  "hints": [
+   "Each operation contributes one num2 plus one power of two, so with t operations the remainder must be a sum of exactly t powers of two.",
+   "Try t from 0 upward; remainder = num1 - t*num2 must have popcount <= t with matching parity."
+  ],
+  "pitfall": "Forgetting parity; splitting a power of two increases the term count by one, so counts must agree in parity."
+ },
+ {
+  "name": "Single Number III",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/single-number-iii",
+  "difficulty": "Medium",
+  "ask": "Given an array where every value occurs exactly twice except two distinct values that occur once, return those two values in any order.",
+  "concepts": [
+   "XOR split",
+   "lowbit partition"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "XOR all values to get a XOR b, then split on a set bit such as its lowbit.",
+   "Partition numbers by that bit; XOR each group to isolate one singleton."
+  ],
+  "pitfall": "Returning the combined XOR instead of the two group XORs."
+ },
+ {
+  "name": "Divide Two Integers",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/divide-two-integers",
+  "difficulty": "Medium",
+  "ask": "Given dividend and divisor in the 32-bit signed range with divisor nonzero, return the truncated-toward-zero quotient without using *, /, or %.",
+  "concepts": [
+   "bitwise long division",
+   "sign handling"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Build the quotient bit by bit from the highest bit down using shifts and subtraction.",
+   "Handle the sign separately and clamp the result to the 32-bit signed range."
+  ],
+  "pitfall": "Overflow on INT_MIN divided by -1; clamp the result to 2^31 - 1."
+ },
+ {
+  "name": "Binary Number with Alternating Bits",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-number-with-alternating-bits",
+  "difficulty": "Easy",
+  "ask": "Given a positive integer n up to 2^31 - 1, determine whether its binary representation has alternating bits, meaning adjacent bits always differ.",
+  "concepts": [
+   "bit pattern check",
+   "shift and XOR"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "n XOR (n >> 1) is all ones exactly when bits alternate.",
+   "Verify that value has no zero bits, e.g. (n ^ (n >> 1)) & ((n ^ (n >> 1)) + 1) == 0."
+  ],
+  "pitfall": "n = 1 has no adjacent pairs and should be considered alternating."
+ },
+ {
+  "name": "Bitwise AND of Numbers Range",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/bitwise-and-of-numbers-range",
+  "difficulty": "Medium",
+  "ask": "Given left and right with 0 <= left <= right <= 2^31 - 1, return the bitwise AND of every integer in the inclusive range.",
+  "concepts": [
+   "common prefix",
+   "range AND"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Only the shared high-order prefix survives AND over a contiguous range.",
+   "Shift both endpoints right until they match, count shifts, then shift back."
+  ],
+  "pitfall": "AND-ing every number sequentially is O(n) and times out on large ranges."
+ },
+ {
+  "name": "Binary Gap",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-gap",
+  "difficulty": "Easy",
+  "ask": "Given a positive integer n up to 1e9, return the maximum distance between two adjacent 1 bits in its binary representation, or 0 if fewer than two 1 bits exist.",
+  "concepts": [
+   "bit positions",
+   "max gap"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Track the index of the last seen 1 bit and update the maximum gap at each new 1.",
+   "Ignore leading zeros by starting tracking at the first 1."
+  ],
+  "pitfall": "Measuring the gap as the number of bits including an endpoint; it should be the index difference."
+ },
+ {
+  "name": "Longest Nice Substring",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-nice-substring",
+  "difficulty": "Easy",
+  "ask": "A string is nice if every letter present appears in both uppercase and lowercase; given s of uppercase and lowercase letters, return the longest nice substring (earliest on ties).",
+  "concepts": [
+   "divide and conquer",
+   "character sets"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "If a character lacks its counterpart, no valid substring can contain it, so split there.",
+   "Recursively solve the left and right parts around any offending character."
+  ],
+  "pitfall": "Checking all substrings is O(n^3); divide-and-conquer on missing counterparts is far faster."
+ },
+ {
+  "name": "Decode XORed Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/decode-xored-array",
+  "difficulty": "Easy",
+  "ask": "Given encoded where encoded[i] = arr[i] XOR arr[i+1] and the first element arr[0], reconstruct and return the original array arr.",
+  "concepts": [
+   "XOR invertibility",
+   "prefix walk"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "XOR is its own inverse, so arr[i+1] = arr[i] XOR encoded[i].",
+   "Walk forward accumulating each next element."
+  ],
+  "pitfall": "encoded has length n-1, so index it carefully against arr."
+ },
+ {
+  "name": "Total Hamming Distance",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/total-hamming-distance",
+  "difficulty": "Medium",
+  "ask": "Given an array of up to 1e4 integers up to 1e9, return the sum of Hamming distances over all unordered pairs.",
+  "concepts": [
+   "per-bit counts",
+   "combinatorics"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Bits are independent; for each bit position, differing pairs equal ones count times zeros count.",
+   "Avoid O(n^2) pair enumeration by counting set bits per position."
+  ],
+  "pitfall": "Overflow in fixed-width languages; Python is fine but keep the result as a plain int."
+ },
+ {
+  "name": "UTF-8 Validation",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/utf-8-validation",
+  "difficulty": "Medium",
+  "ask": "Given an integer array of bytes, determine whether it is a valid UTF-8 encoding, where characters are 1 to 4 bytes with specified leading and continuation bit patterns.",
+  "concepts": [
+   "bit masks",
+   "byte validation"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Use masks to read leading bits: 1-byte starts with 0, n-byte starts with n ones then 0.",
+   "Each continuation byte must have its top two bits set to 10."
+  ],
+  "pitfall": "Only the least significant 8 bits of each integer count; mask before checking."
+ },
+ {
+  "name": "XOR Operation in an Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/xor-operation-in-an-array",
+  "difficulty": "Easy",
+  "ask": "Given n and start, define nums[i] = start + 2*i and return the bitwise XOR of all elements; n is at most 1000.",
+  "concepts": [
+   "XOR aggregation",
+   "arithmetic progression"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "n is small, so a direct XOR loop over the defined values is acceptable.",
+   "The progression step is 2*i, not 2^i."
+  ],
+  "pitfall": "Misreading the formula as start + 2^i instead of start + 2*i."
+ },
+ {
+  "name": "Power of Four",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/power-of-four",
+  "difficulty": "Easy",
+  "ask": "Given an integer n in the 32-bit signed range, return true if n is a power of four.",
+  "concepts": [
+   "power of two",
+   "even bit position"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "A power of four is a power of two whose single set bit sits in an even position.",
+   "Check n > 0, n & (n - 1) == 0, and n & 0x55555555 != 0."
+  ],
+  "pitfall": "Accepting powers of two that are not powers of four, such as 2 or 8."
+ },
+ {
+  "name": "Number of Even and Odd Bits",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-even-and-odd-bits",
+  "difficulty": "Easy",
+  "ask": "Given a positive integer n up to 1000, count how many 1 bits occur at even indices and at odd indices, indexing from 0 at the least significant bit, and return [even, odd].",
+  "concepts": [
+   "bit indexing",
+   "parity of position"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Iterate bits from the least significant side, incrementing the even or odd counter by position parity.",
+   "Mask and shift right each step."
+  ],
+  "pitfall": "Indexing from the most significant bit instead of the least significant bit."
+ },
+ {
+  "name": "Sum of Values at Indices With K Set Bits",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-values-at-indices-with-k-set-bits",
+  "difficulty": "Easy",
+  "ask": "Given a 0-indexed array nums and integer k, return the sum of nums[i] for indices i whose binary representation has exactly k set bits.",
+  "concepts": [
+   "popcount",
+   "index property"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Compute the popcount of each index and compare it to k.",
+   "n is at most 1000, so a direct loop is fine."
+  ],
+  "pitfall": "Using the value's popcount instead of the index's popcount."
+ },
+ {
+  "name": "Maximum Strong Pair XOR I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-strong-pair-xor-i",
+  "difficulty": "Easy",
+  "ask": "Given an array of up to 50 positive integers up to 100, a pair is strong if |x - y| <= min(x, y); return the maximum XOR among all strong pairs, including pairing an element with itself.",
+  "concepts": [
+   "brute force",
+   "XOR"
+  ],
+  "atlas": [
+   "J1",
+   "G9"
+  ],
+  "hints": [
+   "n is tiny, so enumerate all pairs including self-pairs.",
+   "Check the strong condition and track the maximum XOR."
+  ],
+  "pitfall": "Forgetting that self-pairs are allowed and can be the maximum."
+ },
+ {
+  "name": "Find the K-or of an Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-k-or-of-an-array",
+  "difficulty": "Easy",
+  "ask": "Given a 0-indexed array nums and integer k, set bit i in the result to 1 iff at least k elements of nums have bit i set, and return that integer.",
+  "concepts": [
+   "per-bit threshold",
+   "bit counting"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "For each bit position, count how many elements have it set and set the result bit if the count reaches k.",
+   "Build the result by OR-ing qualifying bits."
+  ],
+  "pitfall": "OR-ing all elements first and then thresholding; counts must be per bit."
+ },
+ {
+  "name": "Check if Bitwise OR Has Trailing Zeros",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-bitwise-or-has-trailing-zeros",
+  "difficulty": "Easy",
+  "ask": "Given an array of positive integers, determine whether at least two elements can be selected so their bitwise OR has at least one trailing zero.",
+  "concepts": [
+   "parity",
+   "OR property"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "A trailing zero in the OR means the result is even, so every selected number must be even.",
+   "Check whether at least two even numbers exist."
+  ],
+  "pitfall": "Thinking one even plus odds can yield a trailing zero; OR with an odd sets the low bit."
+ },
+ {
+  "name": "The Two Sneaky Numbers of Digitville",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/the-two-sneaky-numbers-of-digitville",
+  "difficulty": "Easy",
+  "ask": "Given an array of length n + 2 containing numbers 0 to n - 1 where exactly two numbers appear twice and the rest once, return the two duplicates in any order.",
+  "concepts": [
+   "duplicate detection",
+   "XOR or hashing"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "XOR all values with 0..n-1; the duplicates leave a XOR b, which can then be split.",
+   "A boolean seen array also works given small n."
+  ],
+  "pitfall": "Assuming the input is sorted; it is not."
+ },
+ {
+  "name": "Construct the Minimum Bitwise Array I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/construct-the-minimum-bitwise-array-i",
+  "difficulty": "Easy",
+  "ask": "Given an array of primes, for each prime find the minimum non-negative x such that x OR (x + 1) equals that prime, or -1 if none exists.",
+  "concepts": [
+   "OR increment identity",
+   "lowest zero bit"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "x OR (x+1) sets the lowest 0 bit of x, so work backwards from the prime.",
+   "Find the lowest 0 bit of the prime and clear the bit just below it; prime 2 has no solution."
+  ],
+  "pitfall": "Forgetting that 2 (binary 10) has no valid x and must return -1."
+ },
+ {
+  "name": "Smallest Number With All Set Bits",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-number-with-all-set-bits",
+  "difficulty": "Easy",
+  "ask": "Given a positive integer n up to 1000, return the smallest x >= n whose binary representation consists entirely of 1 bits.",
+  "concepts": [
+   "all-ones numbers",
+   "bit length"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "All-ones numbers are 1, 3, 7, 15, ...; find the smallest one at least n.",
+   "Use the bit length of n to form (1 << bitlen) - 1, increasing bitlen if needed."
+  ],
+  "pitfall": "Overshooting when n is already an all-ones number."
+ },
+ {
+  "name": "Bitwise OR of Even Numbers in an Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/bitwise-or-of-even-numbers-in-an-array",
+  "difficulty": "Easy",
+  "ask": "Given an integer array, return the bitwise OR of all even numbers in it, or 0 if there are no even numbers.",
+  "concepts": [
+   "filtering",
+   "OR aggregation"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Select elements where num % 2 == 0 and OR them together.",
+   "If none are even, return 0."
+  ],
+  "pitfall": "Including odd numbers, which would set the low bit incorrectly."
+ },
+ {
+  "name": "Count Monobit Integers",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-monobit-integers",
+  "difficulty": "Easy",
+  "ask": "Given n up to 1000, count how many integers in [0, n] are monobit, meaning all bits in their standard binary representation are identical.",
+  "concepts": [
+   "all-ones numbers",
+   "counting"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Positive monobit numbers are exactly 2^k - 1 (all ones), plus zero.",
+   "Count k >= 0 with 2^k - 1 <= n, then add one for zero."
+  ],
+  "pitfall": "Including numbers with mixed bits such as 5 (101)."
+ },
+ {
+  "name": "Decode XORed Permutation",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/decode-xored-permutation",
+  "difficulty": "Medium",
+  "ask": "Given an odd n and an encoded array where encoded[i] = perm[i] XOR perm[i+1] for a permutation of 1..n, reconstruct and return perm.",
+  "concepts": [
+   "XOR of 1..n",
+   "prefix recovery"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "The XOR of 1..n is known from n mod 4, and n being odd makes encoded have even length.",
+   "Recover perm[0] by combining that known XOR with a parity-selected subset of encoded, then prefix-XOR forward."
+  ],
+  "pitfall": "XOR-ing all encoded entries instead of the parity-selected subset gives the wrong first element."
+ },
+ {
+  "name": "Maximum XOR for Each Query",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-xor-for-each-query",
+  "difficulty": "Medium",
+  "ask": "Given a sorted array nums and maximumBit, for each query remove the last element and find k in [0, 2^maximumBit) maximizing the XOR of all remaining elements with k.",
+  "concepts": [
+   "bitwise complement",
+   "suffix XOR"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "To maximize a XOR k, k should be the bitwise complement of the current XOR sum within maximumBit bits.",
+   "Process removals from the end while maintaining the XOR of the remaining prefix."
+  ],
+  "pitfall": "Using a full 32-bit complement instead of masking to maximumBit bits."
+ },
+ {
+  "name": "Find Unique Binary String",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-unique-binary-string",
+  "difficulty": "Medium",
+  "ask": "Given n unique binary strings each of length n, return any binary string of length n that does not appear in the input.",
+  "concepts": [
+   "diagonalization",
+   "construction"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Construct a result whose i-th bit differs from the i-th bit of the i-th given string.",
+   "This guarantees the result differs from every listed string in at least one position."
+  ],
+  "pitfall": "Assuming a sorted order or numeric conversion; diagonalization works for any ordering."
+ },
+ {
+  "name": "Maximum XOR After Operations",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-xor-after-operations",
+  "difficulty": "Medium",
+  "ask": "Given an array nums, each operation may replace nums[i] with nums[i] AND (nums[i] XOR x) for any x; return the maximum possible XOR sum of all elements after any number of operations.",
+  "concepts": [
+   "submask reachability",
+   "OR bound"
+  ],
+  "atlas": [
+   "J2"
+  ],
+  "hints": [
+   "The operation can only clear bits, so each final element is a submask of its original.",
+   "If a bit appears in any element, keep it in exactly one element to make the XOR sum have that bit."
+  ],
+  "pitfall": "Thinking the operation can set bits; it only clears them."
+ },
+ {
+  "name": "Find The Original Array of Prefix Xor",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-original-array-of-prefix-xor",
+  "difficulty": "Medium",
+  "ask": "Given pref where pref[i] = arr[0] XOR ... XOR arr[i], reconstruct and return the unique array arr.",
+  "concepts": [
+   "XOR invertibility",
+   "prefix difference"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "XOR is its own inverse, so arr[i] = pref[i] XOR pref[i-1] for i > 0.",
+   "Handle arr[0] = pref[0] separately."
+  ],
+  "pitfall": "Indexing pref[i-1] when i is 0."
+ },
+ {
+  "name": "Range Product Queries of Powers",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/range-product-queries-of-powers",
+  "difficulty": "Medium",
+  "ask": "Given n, form the minimal list of powers of 2 summing to n sorted ascending, then answer queries [start, end] with the product of that slice modulo 1e9+7.",
+  "concepts": [
+   "binary decomposition",
+   "prefix products"
+  ],
+  "atlas": [
+   "J6"
+  ],
+  "hints": [
+   "The minimal powers are exactly the set bits of n.",
+   "Answer each query with prefix products modulo 1e9+7."
+  ],
+  "pitfall": "Sorting the powers; binary bits are already in increasing order by position."
+ },
+ {
+  "name": "Minimize XOR",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-xor",
+  "difficulty": "Medium",
+  "ask": "Given positive integers num1 and num2, find x with the same number of set bits as num2 that minimizes x XOR num1.",
+  "concepts": [
+   "greedy bit placement",
+   "popcount matching"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "To minimize XOR, spend x's set bits where num1 already has 1s first.",
+   "Process bits from high to low, filling remaining set bits in positions where num1 has 0."
+  ],
+  "pitfall": "Placing bits from low to high; higher bits dominate the XOR value."
+ },
+ {
+  "name": "Minimum Impossible OR",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-impossible-or",
+  "difficulty": "Medium",
+  "ask": "Given an array nums, a positive integer is expressible if some non-empty subsequence has that exact bitwise OR; return the smallest positive integer that is not expressible.",
+  "concepts": [
+   "greedy OR",
+   "gap detection"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Sort the array and maintain the smallest unattainable value res starting at 1.",
+   "If the next number <= res, OR it into res; otherwise res is the answer."
+  ],
+  "pitfall": "Using subset-sum addition instead of OR when combining; the gap test still applies."
+ },
+ {
+  "name": "Convert a Number to Hexadecimal",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/convert-a-number-to-hexadecimal",
+  "difficulty": "Easy",
+  "ask": "Given an integer in the 32-bit signed range, return its hexadecimal string in lowercase with two's complement for negatives and no leading zeros except for zero.",
+  "concepts": [
+   "base conversion",
+   "two's complement"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Recognize this as a fixed-width base conversion: negative inputs are not converted directly but reinterpreted in two's complement as an unsigned 32-bit value first.",
+   "The key invariant is that each hexadecimal digit is exactly four bits, so the 32-bit value is consumed nibble by nibble from least significant to most significant, dropping leading zero nibbles except for zero itself."
+  ],
+  "pitfall": "Python's hex() adds a 0x prefix and handles negatives differently; build the string manually."
+ },
+ {
+  "name": "Integer Replacement",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/integer-replacement",
+  "difficulty": "Medium",
+  "ask": "Given a positive integer n up to 2^31 - 1, replace even n with n/2 and odd n with n+1 or n-1; return the minimum steps to reach 1.",
+  "concepts": [
+   "greedy bits",
+   "trailing zeros"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "For odd n, choose +1 or -1 based on which produces more trailing zeros, using n mod 4.",
+   "Special-case n = 3, where -1 is better."
+  ],
+  "pitfall": "Overflow when n = 2^31 - 1 and n + 1; use Python's unbounded ints or 64-bit."
+ },
+ {
+  "name": "Number Complement",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-complement",
+  "difficulty": "Easy",
+  "ask": "Given a positive integer less than 2^31, return its complement, inverting only the bits of its binary representation without leading zeros.",
+  "concepts": [
+   "fixed-width complement",
+   "mask"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Only invert bits up to the highest set bit.",
+   "Build a mask of that width and XOR the number with it."
+  ],
+  "pitfall": "Using ~ flips infinite leading ones in Python and gives a negative."
+ },
+ {
+  "name": "IP to CIDR",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/ip-to-cidr",
+  "difficulty": "Medium",
+  "ask": "Given a starting IPv4 address and n, return the minimum list of CIDR blocks that exactly covers the n consecutive IP addresses starting there.",
+  "concepts": [
+   "CIDR alignment",
+   "greedy blocks"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "A CIDR block size must be a power of two and aligned to its starting IP.",
+   "Greedily take the largest aligned block not exceeding the remaining count."
+  ],
+  "pitfall": "Choosing block size from the remaining count without checking alignment."
+ },
+ {
+  "name": "Prime Number of Set Bits in Binary Representation",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/prime-number-of-set-bits-in-binary-representation",
+  "difficulty": "Easy",
+  "ask": "Given left and right with 1 <= left <= right <= 1e6 and right - left <= 1e4, return how many numbers in the range have a prime number of set bits.",
+  "concepts": [
+   "popcount",
+   "small prime check"
+  ],
+  "atlas": [
+   "J3",
+   "J4"
+  ],
+  "hints": [
+   "Popcount is at most about 20, so precompute primes up to 20.",
+   "For each number compute its popcount and check primality."
+  ],
+  "pitfall": "Recomputing primality for each number instead of using the small fixed set."
+ },
+ {
+  "name": "Chalkboard XOR Game",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/chalkboard-xor-game",
+  "difficulty": "Hard",
+  "ask": "Alice and Bob alternately remove one number from a chalkboard; a player loses if their removal makes the XOR of the rest zero, and wins immediately if the XOR is already zero at their turn. Return whether Alice wins with optimal play.",
+  "concepts": [
+   "game theory",
+   "XOR parity"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "If the initial XOR is zero, the first player wins immediately.",
+   "Otherwise the parity of the count decides: even count means first wins, odd means loses."
+  ],
+  "pitfall": "Trying to simulate the game tree; the parity result makes it O(1)."
+ },
+ {
+  "name": "Encode Number",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/encode-number",
+  "difficulty": "Medium",
+  "ask": "Given a non-negative integer num up to 1e9, return its binary encoding string ordered first by length and then lexicographically, with 0 mapping to the empty string.",
+  "concepts": [
+   "length grouping",
+   "binary encoding"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Numbers are grouped by binary length: 2^L values of length L starting at 2^L - 1.",
+   "Find L, then write num - (2^L - 1) in L bits."
+  ],
+  "pitfall": "Forgetting that 0 maps to the empty string."
+ },
+ {
+  "name": "Number of Steps to Reduce a Number to Zero",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-steps-to-reduce-a-number-to-zero",
+  "difficulty": "Easy",
+  "ask": "Given an integer num up to 1e6, return the number of steps to reduce it to zero, dividing by 2 when even and subtracting 1 when odd.",
+  "concepts": [
+   "bit simulation",
+   "step counting"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Loop: if even divide by 2, otherwise subtract 1, counting steps.",
+   "For the given bound a direct loop is fast enough."
+  ],
+  "pitfall": "Returning 0 for num = 0 is correct; ensure the loop does not run."
+ },
+ {
+  "name": "Concatenation of Consecutive Binary Numbers",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/concatenation-of-consecutive-binary-numbers",
+  "difficulty": "Medium",
+  "ask": "Given n up to 1e5, return the decimal value of the binary string formed by concatenating the binary representations of 1 through n, modulo 1e9+7.",
+  "concepts": [
+   "bit length changes",
+   "modular accumulation"
+  ],
+  "atlas": [
+   "J6"
+  ],
+  "hints": [
+   "Maintain the result and the bit length of the current i; append by shifting left by that bit length and OR-ing i.",
+   "Reduce modulo 1e9+7 each step."
+  ],
+  "pitfall": "Using a fixed shift width; the bit length changes at powers of two."
+ },
+ {
+  "name": "Find XOR Sum of All Pairs Bitwise AND",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-xor-sum-of-all-pairs-bitwise-and",
+  "difficulty": "Hard",
+  "ask": "Given two arrays arr1 and arr2, consider every pairwise bitwise AND arr1[i] & arr2[j] and return the XOR sum of all those values.",
+  "concepts": [
+   "per-bit parity",
+   "pair counts"
+  ],
+  "atlas": [
+   "J1",
+   "J3"
+  ],
+  "hints": [
+   "XOR sum is determined per bit by the parity of how many pairs have that bit set.",
+   "A bit contributes iff both arrays have an odd count of elements with that bit."
+  ],
+  "pitfall": "Computing all pairs is O(n*m) and too slow; use per-bit counts."
+ },
+ {
+  "name": "Minimum Bit Flips to Convert Number",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-bit-flips-to-convert-number",
+  "difficulty": "Easy",
+  "ask": "Given two integers start and goal up to 1e9, determine the minimum number of single-bit flips needed to transform start into goal.",
+  "concepts": [
+   "XOR",
+   "popcount"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Differing bits are exactly start XOR goal.",
+   "Return the popcount of start ^ goal."
+  ],
+  "pitfall": "Counting flips by comparing decimal values instead of bits."
+ },
+ {
+  "name": "Maximum XOR of Subsequences",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-xor-of-subsequences",
+  "difficulty": "Hard",
+  "ask": "Given an array nums, select two subsequences and return the maximum possible XOR of their two XOR sums.",
+  "concepts": [
+   "linear basis",
+   "GF(2) vector space"
+  ],
+  "atlas": [
+   "G9"
+  ],
+  "hints": [
+   "XOR sums of subsequences form a vector space over GF(2).",
+   "The best x XOR y is just the maximum single subset XOR, so build a linear basis and greedily maximize."
+  ],
+  "pitfall": "Assuming two non-empty subsequences restrict the answer; an empty subsequence is allowed."
+ },
+ {
+  "name": "Longest Subsequence With Non-Zero Bitwise XOR",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-subsequence-with-non-zero-bitwise-xor",
+  "difficulty": "Medium",
+  "ask": "Given an array of up to 1e5 non-negative integers, return the maximum length of a subsequence whose bitwise XOR is not zero, or 0 if none exists.",
+  "concepts": [
+   "total XOR",
+   "drop one element"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "If the total XOR of all elements is nonzero, the whole array works.",
+   "If the total is zero, drop one nonzero element if possible to get length n-1; all zeros means 0."
+  ],
+  "pitfall": "Dropping an element when the total is already nonzero, unnecessarily shortening the answer."
+ },
+ {
+  "name": "Minimum Numbers of Function Calls to Make Target Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-numbers-of-function-calls-to-make-target-array",
+  "difficulty": "Medium",
+  "ask": "Starting from an all-zero array, you may increment one element by 1 or double the whole array; find the minimum calls to reach a given target array of up to 1e5 entries each up to 1e9.",
+  "concepts": [
+   "reverse operations",
+   "bit counting",
+   "global doubling"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Work backwards from the target: an even array was last doubled, otherwise decrement an odd element.",
+   "Each target value's binary popcount contributes increments, and the array's max bit-length drives doublings."
+  ],
+  "pitfall": "Counting operations per element independently overcounts shared doublings; process the whole array in lockstep."
+ },
+ {
+  "name": "Largest Combination With Bitwise AND Greater Than Zero",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/largest-combination-with-bitwise-and-greater-than-zero",
+  "difficulty": "Medium",
+  "ask": "Given up to 1e5 positive integers up to 1e7, pick the largest subset whose bitwise AND is strictly positive.",
+  "concepts": [
+   "per-bit counts",
+   "AND positivity",
+   "max frequency"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "A positive AND needs at least one bit position that is 1 in every chosen number.",
+   "For each bit, count how many candidates have it set; the answer is the largest such count."
+  ],
+  "pitfall": "AND is not additive; you cannot combine bits from different positions into one subset."
+ },
+ {
+  "name": "Bitwise XOR of All Pairings",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/bitwise-xor-of-all-pairings",
+  "difficulty": "Medium",
+  "ask": "Given two arrays of up to 1e5 integers up to 1e9, XOR every pair (a[i] XOR b[j]) and XOR all those results together.",
+  "concepts": [
+   "XOR cancellation",
+   "parity of counts",
+   "order independence"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "XOR depends only on how many times each value appears, modulo 2.",
+   "Each a[i] is paired with every b[j], so an element's contribution cancels unless the other array's length is odd."
+  ],
+  "pitfall": "Building the O(n*m) pairing list is unnecessary and too slow; exploit parity instead."
+ },
+ {
+  "name": "Apply Bitwise Operations to Make Strings Equal",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/apply-bitwise-operations-to-make-strings-equal",
+  "difficulty": "Medium",
+  "ask": "Given two length-n (2 to 1e5) binary strings, you may replace s[i],s[j] with (s[i] OR s[j], s[i] XOR s[j]); decide if s can become target.",
+  "concepts": [
+   "invariant under op",
+   "count of ones",
+   "parity"
+  ],
+  "atlas": [
+   "J1",
+   "J3"
+  ],
+  "hints": [
+   "Check what the operation preserves about the multiset or counts of ones.",
+   "If both strings have at least one '1', transformation is always possible; otherwise compare directly."
+  ],
+  "pitfall": "Assuming the operation can create a 1 from all zeros; it cannot, so the all-zero case needs exact equality."
+ },
+ {
+  "name": "Neighboring Bitwise XOR",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/neighboring-bitwise-xor",
+  "difficulty": "Medium",
+  "ask": "Given a derived binary array (length up to 1e5) where derived[i] = original[i] XOR original[(i+1) mod n], decide if some binary original exists.",
+  "concepts": [
+   "circular XOR",
+   "consistency condition",
+   "parity invariant"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "XOR all derived entries and use the circular definition to see what constraint emerges.",
+   "A valid original exists iff the XOR of all derived values is 0."
+  ],
+  "pitfall": "Forgetting the wrap-around (last element XORs with original[0]) breaks the parity condition."
+ },
+ {
+  "name": "Find a Good Subset of the Matrix",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-a-good-subset-of-the-matrix",
+  "difficulty": "Hard",
+  "ask": "Given an m x n (m up to 1e4, n up to 5) binary matrix, find a nonempty row subset whose per-column sums are at most half the subset size.",
+  "concepts": [
+   "small column count",
+   "bitmask over columns",
+   "subset feasibility"
+  ],
+  "atlas": [
+   "J2"
+  ],
+  "hints": [
+   "With at most 5 columns, encode each row as a small bitmask and reason about column counts.",
+   "Small subsets (size 1-3) often suffice; check empty/all-zero rows and pairs/triples."
+  ],
+  "pitfall": "Enumerating all 2^m row subsets is impossible; exploit that n is tiny."
+ },
+ {
+  "name": "Apply Operations on Array to Maximize Sum of Squares",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/apply-operations-on-array-to-maximize-sum-of-squares",
+  "difficulty": "Hard",
+  "ask": "Given up to 1e5 numbers up to 1e9 and k, you may replace (a_i AND a_j, a_i OR a_j) pairs freely; maximize the sum of squares of k chosen elements mod 1e9+7.",
+  "concepts": [
+   "bit-count preservation",
+   "redistribution",
+   "greedy high bits"
+  ],
+  "atlas": [
+   "J1",
+   "J3"
+  ],
+  "hints": [
+   "The AND/OR operation preserves the total count of set bits in each bit position across the array.",
+   "To maximize squares, concentrate set bits into as few numbers as possible, greedily from the highest bit."
+  ],
+  "pitfall": "Maximizing sum of values instead of squares gives a different distribution; squares reward concentration."
+ },
+ {
+  "name": "Find the XOR of Numbers Which Appear Twice",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-xor-of-numbers-which-appear-twice",
+  "difficulty": "Easy",
+  "ask": "Given up to 50 integers up to 50 where each appears once or twice, return the XOR of all values appearing twice (0 if none).",
+  "concepts": [
+   "XOR cancellation",
+   "frequency parity",
+   "small range"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "XOR of a value with itself is 0, so paired occurrences cancel.",
+   "Track which values have appeared an odd number of times; the twice-appearing ones leave a residue."
+  ],
+  "pitfall": "Confusing 'appears twice' with 'appears once'; the XOR of all elements cancels the singletons, not the pairs."
+ },
+ {
+  "name": "Find Subarray With Bitwise OR Closest to K",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-subarray-with-bitwise-or-closest-to-k",
+  "difficulty": "Hard",
+  "ask": "Given an array of up to 1e5 integers up to 1e9 and k up to 1e9, minimize |k - OR of a contiguous subarray|.",
+  "concepts": [
+   "OR monotonicity",
+   "distinct OR values",
+   "sliding window"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "OR only grows as a subarray extends, and there are at most ~30 distinct OR values ending at any position.",
+   "Maintain the set of distinct ORs for subarrays ending at i and update in O(bits)."
+  ],
+  "pitfall": "Checking all O(n^2) subarrays is too slow; exploit that OR has few distinct values per endpoint."
+ },
+ {
+  "name": "Bitwise OR of Adjacent Elements",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/bitwise-or-of-adjacent-elements",
+  "difficulty": "Easy",
+  "ask": "Given an array of up to 100 integers up to 100, return an array where each entry is nums[i] OR nums[i+1].",
+  "concepts": [
+   "adjacent OR",
+   "linear scan"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Each output depends only on a neighboring pair.",
+   "A single pass computing the OR of consecutive elements suffices."
+  ],
+  "pitfall": "Off-by-one in output length: result has n-1 elements, not n."
+ },
+ {
+  "name": "Count Triplets with Even XOR Set Bits I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-triplets-with-even-xor-set-bits-i",
+  "difficulty": "Easy",
+  "ask": "Given three arrays of up to 100 integers up to 100, count triplets (a[i],b[j],c[k]) whose XOR has an even number of set bits.",
+  "concepts": [
+   "parity of popcount",
+   "XOR property",
+   "brute force feasible"
+  ],
+  "atlas": [
+   "J1",
+   "J3"
+  ],
+  "hints": [
+   "The parity of set bits in x XOR y XOR z depends on the parities of each operand.",
+   "Precompute counts of elements with even/odd popcount per array, then combine."
+  ],
+  "pitfall": "Computing popcount of the XOR for every triplet is O(n^3 * bits) but n is small; for larger inputs use parity counts."
+ },
+ {
+  "name": "Number of Bit Changes to Make Two Integers Equal",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-bit-changes-to-make-two-integers-equal",
+  "difficulty": "Easy",
+  "ask": "Given n,k up to 1e6, you may change 1-bits of n to 0; find minimum operations to make n equal k, or -1 if impossible.",
+  "concepts": [
+   "bit subset relation",
+   "popcount of difference",
+   "feasibility"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "You can only clear bits, never set them, so k's set bits must be a subset of n's.",
+   "Count the 1-bits in n that are 0 in k; if k has a 1 where n has 0, impossible."
+  ],
+  "pitfall": "Forgetting the subset condition leads to counting flips both ways, which the operation does not allow."
+ },
+ {
+  "name": "Convert Date to Binary",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/convert-date-to-binary",
+  "difficulty": "Easy",
+  "ask": "Given a date string yyyy-mm-dd (years 1900-2100), convert year, month, and day to binary without leading zeros, joined by '-'.",
+  "concepts": [
+   "binary conversion",
+   "string formatting",
+   "base 2"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Parse the three numeric fields and convert each to its binary representation.",
+   "Use built-in base conversion or repeated division by 2."
+  ],
+  "pitfall": "Keeping leading zeros or mishandling month/day widths; output must have no leading zeros per part."
+ },
+ {
+  "name": "Construct the Minimum Bitwise Array II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/construct-the-minimum-bitwise-array-ii",
+  "difficulty": "Medium",
+  "ask": "Given up to 100 prime integers up to 1e9, find the smallest nonnegative x with x | (x+1) == nums[i], or -1 if none.",
+  "concepts": [
+   "x|(x+1) identity",
+   "lowest zero bit",
+   "prime inputs"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "x | (x+1) sets the lowest 0-bit of x and clears lower bits; reverse by clearing that bit in nums[i].",
+   "If nums[i]+1 is a power of two (all ones below), no x exists except handling carefully."
+  ],
+  "pitfall": "Not verifying the candidate actually satisfies the equation; some primes have no solution."
+ },
+ {
+  "name": "Number of Unique XOR Triplets I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-unique-xor-triplets-i",
+  "difficulty": "Medium",
+  "ask": "Given a permutation of 1..n (n up to 1e5), count distinct values of nums[i] XOR nums[j] XOR nums[k] over all triples (indices may repeat).",
+  "concepts": [
+   "XOR range",
+   "permutation structure",
+   "distinct count"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "Because indices may repeat, any value x can be combined with 0 (nums[i] XOR nums[i]) to form x.",
+   "The set of reachable XORs equals the set of values in the array plus combinations; leverage that 0 is reachable."
+  ],
+  "pitfall": "Assuming indices must be distinct; repetition allows 0, greatly expanding reachable values."
+ },
+ {
+  "name": "Number of Unique XOR Triplets II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-unique-xor-triplets-ii",
+  "difficulty": "Medium",
+  "ask": "Given up to 1500 integers up to 1500, count distinct XOR sums nums[i] XOR nums[j] XOR nums[k] for i <= j <= k.",
+  "concepts": [
+   "XOR combinations",
+   "bounded values",
+   "distinct count"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "Values are small (<=1500), so the XOR result fits in ~11 bits; use a boolean array of reachable XORs.",
+   "First compute all pairwise XORs, then XOR with each element and mark reachable."
+  ],
+  "pitfall": "O(n^3) enumeration is too slow for n=1500; use the small value range to cap distinct XORs."
+ },
+ {
+  "name": "Once Twice",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/once-twice",
+  "difficulty": "Medium",
+  "ask": "In an array where every value appears exactly 3 times except one appearing once and one twice, return [once, twice] (n up to 1e5, 32-bit signed values).",
+  "concepts": [
+   "mod-3 counting",
+   "ones/twos state machine",
+   "XOR generalization"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "XOR alone fails because triples do not cancel to 0 under XOR.",
+   "Count each bit modulo 3 to recover the two special values, then separate them."
+  ],
+  "pitfall": "Using plain XOR cancels pairs but leaves triples, giving wrong residues; need mod-3 per bit."
+ },
+ {
+  "name": "XOR After Range Multiplication Queries I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/xor-after-range-multiplication-queries-i",
+  "difficulty": "Medium",
+  "ask": "Given n,q up to 1e3, apply queries that multiply every k-th element in [l,r] by v mod 1e9+7, then return the XOR of all elements.",
+  "concepts": [
+   "range updates",
+   "strided indices",
+   "modular arithmetic"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Constraints are small enough to apply each query directly by stepping k positions.",
+   "Compute the final array then XOR; watch the modulo and index bounds."
+  ],
+  "pitfall": "Indexing (idx-l) divisible by k means idx = l, l+k, ...; off-by-one in the stride start."
+ },
+ {
+  "name": "Toggle Light Bulbs",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/toggle-light-bulbs",
+  "difficulty": "Easy",
+  "ask": "Given up to 100 bulb ids up to 100, toggle each occurrence and return the sorted ids still on.",
+  "concepts": [
+   "toggle parity",
+   "set/map",
+   "sorting"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "A bulb's final state depends on whether it was toggled an odd number of times.",
+   "Use a boolean map or XOR-style parity tracking per id."
+  ],
+  "pitfall": "Returning ids in insertion order instead of sorted ascending."
+ },
+ {
+  "name": "Minimum Number of Flips to Reverse Binary String",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-flips-to-reverse-binary-string",
+  "difficulty": "Easy",
+  "ask": "Given n up to 1e9, find the minimum bit flips to turn its binary representation into its reversed string.",
+  "concepts": [
+   "bit reversal",
+   "Hamming distance",
+   "string compare"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Compare each bit from the left with the corresponding bit from the right.",
+   "Count positions where the bit and its mirror differ."
+  ],
+  "pitfall": "Including leading zeros in the reversal; use the representation without leading zeros."
+ },
+ {
+  "name": "Sort Integers by Binary Reflection",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sort-integers-by-binary-reflection",
+  "difficulty": "Easy",
+  "ask": "Given up to 100 integers up to 1e9, sort by the value obtained by reversing their binary bits (ties broken by original value).",
+  "concepts": [
+   "bit reversal",
+   "custom comparator",
+   "stable tie-break"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Compute the reflected integer for each element by reversing its bit string.",
+   "Sort by reflected value, then by original value for ties."
+  ],
+  "pitfall": "Reversing the fixed 32-bit form instead of the minimal representation changes reflected values."
+ },
+ {
+  "name": "Minimum Operations to Make Binary Palindrome",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-binary-palindrome",
+  "difficulty": "Medium",
+  "ask": "Given up to 5000 integers up to 5000, for each find the minimum +/-1 operations to reach a binary palindrome.",
+  "concepts": [
+   "binary palindrome",
+   "nearest palindrome",
+   "search around value"
+  ],
+  "atlas": [
+   "J3",
+   "J9"
+  ],
+  "hints": [
+   "Binary palindromes are sparse; for each value search outward (or enumerate palindromes up to a bound) until a palindrome is found.",
+   "Increment/decrement by 1 changes the integer, not its bits, so compare decimal distance."
+  ],
+  "pitfall": "Generating only palindromes of the same bit-length misses the case where crossing a power of two is cheaper."
+ },
+ {
+  "name": "Maximum Bitwise AND After Increment Operations",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-bitwise-and-after-increment-operations",
+  "difficulty": "Hard",
+  "ask": "Given n up to 5e4, k up to 1e9, m up to n, you may increment elements (total +k) to maximize the AND of a chosen m-subset.",
+  "concepts": [
+   "greedy bit construction",
+   "high-to-low bits",
+   "cost feasibility"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Build the answer bit from the highest bit down, testing whether m elements can all have the candidate prefix.",
+   "For a candidate prefix, each element needs enough increments to reach the next multiple; sum costs and compare to k."
+  ],
+  "pitfall": "Greedy from the low bit upward is wrong because higher bits dominate the AND value."
+ },
+ {
+  "name": "Minimum Bitwise OR From Grid",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-bitwise-or-from-grid",
+  "difficulty": "Medium",
+  "ask": "Given an m x n grid (m*n up to 1e5) of values up to 1e5, pick one value per row to minimize the bitwise OR of the chosen values.",
+  "concepts": [
+   "OR minimization",
+   "high-to-low greedy",
+   "feasibility check"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Decide the answer bit by bit from the highest bit, keeping a bit 0 if possible.",
+   "A bit can be 0 in the result only if every row has at least one value without that bit (given already fixed lower bits)."
+  ],
+  "pitfall": "Treating OR minimization like sum minimization; bits are independent and higher bits dominate."
+ },
+ {
+  "name": "Exactly One Consecutive Set Bits Pair",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/exactly-one-consecutive-set-bits-pair",
+  "difficulty": "Easy",
+  "ask": "Given n up to 1e5, return true if its binary representation contains exactly one adjacent pair of 1s.",
+  "concepts": [
+   "bit pattern",
+   "adjacent set bits",
+   "counting"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Scan bits and count transitions where two consecutive bits are both 1.",
+   "Be careful whether overlapping runs (111) count as one or two pairs."
+  ],
+  "pitfall": "Counting runs of 1s instead of adjacent pairs; '111' has two adjacent pairs, not one."
+ },
+ {
+  "name": "Lexicographically Largest Power Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/lexicographically-largest-power-array",
+  "difficulty": "Hard",
+  "ask": "Given up to 5e4 integers < 2^15, permute them to maximize a 15-length array where power[i] is the longest prefix whose every element has bit (14-i) set.",
+  "concepts": [
+   "bitwise prefix lengths",
+   "greedy bit order",
+   "permutation optimization"
+  ],
+  "atlas": [
+   "J2",
+   "J3"
+  ],
+  "hints": [
+   "Process bits from highest to lowest; decide how many leading elements can keep that bit set.",
+   "Counts of numbers with each bit determine the achievable prefix lengths."
+  ],
+  "pitfall": "Optimizing a later (lower) bit at the expense of an earlier (higher) bit violates lexicographic order."
+ },
+ {
+  "name": "Sort Integers by The Number of 1 Bits",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sort-integers-by-the-number-of-1-bits",
+  "difficulty": "Easy",
+  "ask": "Given up to 500 integers up to 1e4, sort ascending by popcount, then by value.",
+  "concepts": [
+   "popcount",
+   "custom sort key",
+   "tie-break"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Use popcount as the primary key and the numeric value as the secondary key.",
+   "Built-in bit_count (or bin(x).count('1')) gives the popcount."
+  ],
+  "pitfall": "Sorting only by popcount loses the required numeric tie-break."
+ },
+ {
+  "name": "Game of Nim",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/game-of-nim",
+  "difficulty": "Medium",
+  "ask": "Given up to 7 piles of up to 7 stones, players remove any positive count from one pile; determine if the first player wins under optimal play.",
+  "concepts": [
+   "Nim-sum",
+   "XOR of pile sizes",
+   "impartial game"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "Compute the XOR of all pile sizes.",
+   "The first player loses iff the Nim-sum is 0."
+  ],
+  "pitfall": "Applying the rule to games that are not Nim (e.g., with move restrictions) gives wrong results."
+ },
+ {
+  "name": "Minimum Operations to Make Array XOR Equal to K",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-array-xor-equal-to-k",
+  "difficulty": "Medium",
+  "ask": "Given up to 1e5 integers up to 1e6 and k up to 1e6, you may flip a single bit of any element per operation; minimize operations so the array XOR equals k.",
+  "concepts": [
+   "XOR target",
+   "bitwise difference",
+   "popcount"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "The array's XOR combined with k determines which bits must change.",
+   "Count set bits in (XOR of all elements) XOR k."
+  ],
+  "pitfall": "Flipping bits in individual elements instead of reasoning about the aggregate XOR can overcount operations."
+ },
+ {
+  "name": "Number of Distinct Binary Strings After Operations",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-distinct-binary-strings-after-operations",
+  "difficulty": "Medium",
+  "ask": "Given a binary string of length up to 1e5 and k, you may flip any length-k substring any number of times; count reachable strings mod 1e9+7.",
+  "concepts": [
+   "invariant under flips",
+   "parity classes",
+   "modular counting"
+  ],
+  "atlas": [
+   "J1"
+  ],
+  "hints": [
+   "Flipping a length-k window toggles k bits; find an invariant relating positions modulo gcd(n,k) or similar.",
+   "Positions whose indices are congruent mod gcd(n,k) share parity of flips."
+  ],
+  "pitfall": "Assuming all 2^n strings are reachable; the operation preserves certain parity invariants."
+ },
+ {
+  "name": "Number of Excellent Pairs",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-excellent-pairs",
+  "difficulty": "Hard",
+  "ask": "Given up to 1e5 integers up to 1e9 and k up to 60, count distinct ordered pairs (a,b) from the array such that popcount(a|b)+popcount(a&b) >= k.",
+  "concepts": [
+   "bit identity",
+   "popcount sum",
+   "frequency by popcount"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Use the identity popcount(a|b)+popcount(a&b) = popcount(a)+popcount(b).",
+   "Then count pairs by popcount values, possibly with a frequency map and convolution."
+  ],
+  "pitfall": "Computing popcount of OR and AND per pair is O(n^2 * bits); use the identity to reduce to popcount sums."
+ },
+ {
+  "name": "Maximum OR",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-or",
+  "difficulty": "Medium",
+  "ask": "Given up to 1e5 integers up to 1e9 and k up to 15, you may multiply any element by 2 (up to k total) to maximize the bitwise OR of all elements.",
+  "concepts": [
+   "bit shifting",
+   "greedy allocation",
+   "OR maximization"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Multiplying by 2 shifts bits left; allocating shifts to push high bits into the OR.",
+   "Try greedily: for each element, consider shifting it to set the highest possible new bit in the overall OR."
+  ],
+  "pitfall": "Spending all shifts on one element may not maximize OR; distribute based on which new bits appear."
+ },
+ {
+  "name": "Minimum Array End",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-array-end",
+  "difficulty": "Medium",
+  "ask": "Given n and x up to 1e8, build a strictly increasing array of size n whose AND is x, minimizing the last element.",
+  "concepts": [
+   "AND constraint",
+   "bit placement",
+   "counting bits"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Bits set in x must be set in every element; free bits (0 in x) can vary to create increasing values.",
+   "Fill the (n-1)th value's free bits with the binary representation of n-1."
+  ],
+  "pitfall": "Placing the counter bits in positions that are set in x corrupts the AND constraint."
+ },
+ {
+  "name": "Maximum Number That Makes Result of Bitwise AND Zero",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-that-makes-result-of-bitwise-and-zero",
+  "difficulty": "Medium",
+  "ask": "Given n up to 1e15, find the largest x such that the AND of all integers from x to n inclusive is 0.",
+  "concepts": [
+   "range AND",
+   "highest bit",
+   "zero result"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "The AND of a range [x,n] loses high bits once the range spans a power-of-two boundary.",
+   "Set x so that the range crosses the highest set bit of n, forcing that bit to 0."
+  ],
+  "pitfall": "Choosing x too small may make the AND nonzero due to lower bits not yet spanning a boundary."
+ },
+ {
+  "name": "Count Triplets with Even XOR Set Bits II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-triplets-with-even-xor-set-bits-ii",
+  "difficulty": "Medium",
+  "ask": "Given three arrays of up to 1e5 integers up to 1e9, count triplets whose XOR has an even number of set bits.",
+  "concepts": [
+   "parity of popcount",
+   "XOR parity",
+   "frequency counts"
+  ],
+  "atlas": [
+   "J1",
+   "J3"
+  ],
+  "hints": [
+   "The parity of popcount(x XOR y XOR z) equals the XOR of the individual parities.",
+   "Count how many elements in each array have even/odd popcount, then combine counts."
+  ],
+  "pitfall": "O(n^3) is infeasible; use the parity reduction to O(n)."
+ },
+ {
+  "name": "Count Binary Palindromic Numbers",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-binary-palindromic-numbers",
+  "difficulty": "Hard",
+  "ask": "Given n up to 1e15, count integers k in [0,n] whose binary representation (0 as '0') is a palindrome.",
+  "concepts": [
+   "binary palindrome",
+   "digit DP",
+   "counting up to n"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Generate binary palindromes by half-length and count those <= n.",
+   "Split by bit-length; for each length, enumerate palindromic bit patterns."
+  ],
+  "pitfall": "Forgetting that 0 counts as a palindrome ('0') and off-by-one at powers of two."
+ },
+ {
+  "name": "Find Nth Smallest Integer With K One Bits",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-nth-smallest-integer-with-k-one-bits",
+  "difficulty": "Hard",
+  "ask": "Given n up to 2^50 and k up to 50, return the n-th smallest positive integer with exactly k set bits (answer < 2^50).",
+  "concepts": [
+   "combinatorial number system",
+   "bit positions",
+   "n-th combination"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Choose bit positions from high to low; at each position decide 0/1 using binomial counts.",
+   "The number of k-subsets of lower positions is C(remaining, k)."
+  ],
+  "pitfall": "Building numbers in increasing numeric order by low bits first; must decide from the highest bit down."
+ },
+ {
+  "name": "Bitwise OR of All Subsequence Sums",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/bitwise-or-of-all-subsequence-sums",
+  "difficulty": "Medium",
+  "ask": "Given up to 1e5 integers up to 1e9, return the bitwise OR of the sum of every possible subsequence (empty sum 0).",
+  "concepts": [
+   "subsequence sums",
+   "OR over all",
+   "bit reachability"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "A bit b is set in the result if some subsequence sum has bit b set.",
+   "If the total sum has bit b, lower combinations can produce all bits up to the highest set bit of the total."
+  ],
+  "pitfall": "Enumerating all 2^n subsequences is impossible; reason about which bits are reachable in any sum."
+ },
+ {
+  "name": "Maximum Xor Product",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-xor-product",
+  "difficulty": "Medium",
+  "ask": "Given a,b < 2^50 and n up to 50, choose x in [0,2^n) maximizing (a XOR x)*(b XOR x) mod 1e9+7.",
+  "concepts": [
+   "greedy bit construction",
+   "product maximization",
+   "high-to-low bits"
+  ],
+  "atlas": [
+   "J1",
+   "J3"
+  ],
+  "hints": [
+   "Decide bits of x from high to low; a higher bit set in either factor dominates the product.",
+   "At each bit, test whether setting it keeps the product larger considering both factors."
+  ],
+  "pitfall": "Greedy per-factor XOR (maximizing each independently) ignores the product tradeoff."
+ },
+ {
+  "name": "Maximum Product of Two Integers With No Common Bits",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-product-of-two-integers-with-no-common-bits",
+  "difficulty": "Medium",
+  "ask": "Given up to 1e5 integers up to 1e6, find the max product of two distinct elements with no common set bits (0 if none).",
+  "concepts": [
+   "disjoint bitmasks",
+   "best per mask",
+   "subset enumeration"
+  ],
+  "atlas": [
+   "J2",
+   "J3"
+  ],
+  "hints": [
+   "For each element, its bitmask must be disjoint from its partner's; enumerate complementary masks.",
+   "Precompute the maximum value for each bitmask (and its supersets) to pair efficiently."
+  ],
+  "pitfall": "Checking all O(n^2) pairs is too slow; group by bitmask and use subset/superset DP."
+ },
+ {
+  "name": "Gray Code",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/gray-code",
+  "difficulty": "Medium",
+  "ask": "Given n up to 16, return any n-bit Gray code sequence of 2^n integers where adjacent (and first/last) values differ by one bit.",
+  "concepts": [
+   "reflected binary",
+   "Gray code formula",
+   "single-bit adjacency"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Gray code has a simple formula: i XOR (i >> 1).",
+   "Generate i from 0 to 2^n-1 and apply the formula."
+  ],
+  "pitfall": "Returning values not forming a cycle; ensure first and last also differ by one bit."
+ },
+ {
+  "name": "Number of Valid Words for Each Puzzle",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-valid-words-for-each-puzzle",
+  "difficulty": "Hard",
+  "ask": "Given up to 1e5 words and up to 1e4 puzzles of length 7, count words that contain the puzzle's first letter and use only puzzle letters.",
+  "concepts": [
+   "bitmask of letters",
+   "subset check",
+   "frequency map"
+  ],
+  "atlas": [
+   "J2",
+   "J3"
+  ],
+  "hints": [
+   "Encode each word/puzzle as a 26-bit mask; a word is valid if (wordMask & ~puzzleMask)==0 and first letter bit set.",
+   "Count word masks in a map, then for each puzzle sum counts of submasks containing the first letter."
+  ],
+  "pitfall": "Checking each word against each puzzle is O(words*puzzles); use bitmask subset enumeration instead."
+ },
+ {
+  "name": "Circular Permutation in Binary Representation",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/circular-permutation-in-binary-representation",
+  "difficulty": "Medium",
+  "ask": "Given n up to 16 and start < 2^n, return a circular permutation of 0..2^n-1 starting at start where adjacent values differ by one bit (including last to first).",
+  "concepts": [
+   "Gray code",
+   "XOR with start",
+   "circular adjacency"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "Start from the standard Gray code sequence and XOR every element with start.",
+   "XOR with a constant preserves single-bit differences between adjacent elements."
+  ],
+  "pitfall": "XORing with start but forgetting that the first/last adjacency must also be preserved; it is, since Gray code is cyclic."
+ },
+ {
+  "name": "Find a Value of a Mysterious Function Closest to Target",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-a-value-of-a-mysterious-function-closest-to-target",
+  "difficulty": "Hard",
+  "ask": "Given an array of up to 1e5 integers up to 1e6 and target up to 1e7, find min |(AND of a contiguous subarray) - target|.",
+  "concepts": [
+   "range AND",
+   "distinct AND values",
+   "sliding endpoints"
+  ],
+  "atlas": [
+   "J3"
+  ],
+  "hints": [
+   "AND of a subarray ending at i has at most ~20 distinct values as the start moves left.",
+   "Maintain the set of distinct ANDs for subarrays ending at i and update in O(bits)."
+  ],
+  "pitfall": "Checking all O(n^2) subarrays is too slow; exploit that AND changes rarely."
+ }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "name": "K-Similar Strings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/k-similar-strings",
+    "difficulty": "Hard",
+    "ask": "Given two anagram strings s1 and s2 over letters a-f with length up to 20, find the minimum number of swaps of any two positions that transforms s1 into s2.",
+    "concepts": ["state-space BFS", "string as state", "swap moves", "visited set"],
+    "atlas": ["H5", "H3"],
+    "hints": [
+      "Treat each string as a node and each legal swap that moves a character closer to its target position as an edge; the answer is the fewest edges from s1 to s2.",
+      "Encode states as immutable strings, generate neighbors by fixing the first mismatched position and trying swaps with later positions that supply the needed character, and mark visited at enqueue to avoid re-expansion."
+    ],
+    "pitfall": "Trying all pairs of swaps (including useless ones) explodes branching; not deduplicating states or enqueuing without marking visited causes exponential blowup."
+  },
+  {
+    "name": "Shortest Path with Alternating Colors",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-path-with-alternating-colors",
+    "difficulty": "Medium",
+    "ask": "Given n nodes and separate directed red and blue edge lists, find for every node the shortest path from node 0 whose edge colors strictly alternate, or -1 if none.",
+    "concepts": ["state = (node, last color)", "BFS layers", "alternating edges"],
+    "atlas": ["H5", "H3"],
+    "hints": [
+      "A node alone is not enough state because the next allowed edge color depends on the previous edge; consider what extra information must travel with each visited node.",
+      "BFS over states (node, color of last edge taken), enqueuing neighbors reached by edges of the opposite color and marking each state visited at enqueue; answer per original node is the minimum over both colors."
+    ],
+    "pitfall": "Treating node as the only visited key lets a path reuse a node with the wrong last color, or forgetting that the first edge may be either color (seed both)."
+  },
+  {
+    "name": "Stepping Numbers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/stepping-numbers",
+    "difficulty": "Medium",
+    "ask": "Given low and high up to 2e9, return all integers in [low, high] whose adjacent digits differ by exactly 1, sorted.",
+    "concepts": ["BFS over digit strings", "state = number", "digit adjacency"],
+    "atlas": ["H5", "H3"],
+    "hints": [
+      "Numbers are nodes and appending a digit differing by 1 from the last digit is an edge; starting from single digits and BFS by length generates stepping numbers in increasing order.",
+      "Generate neighbors by appending lastDigit plus or minus 1 (with 0-9 bounds), use a visited set on the number, and filter by [low, high] at dequeue; handle 0 as a single-digit seed carefully."
+    ],
+    "pitfall": "Forgetting the 0 digit seed or double-counting numbers like 10 and 01, or not bounding generation so it exceeds high unnecessarily."
+  },
+  {
+    "name": "Minimum Moves to Reach Target with Rotations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-moves-to-reach-target-with-rotations",
+    "difficulty": "Hard",
+    "ask": "An n x n grid has obstacles; a length-2 snake starts horizontally at (0,0)-(0,1) and must reach (n-1,n-2)-(n-1,n-1) horizontally, moving right/down or rotating around an end when adjacent cells are free.",
+    "concepts": ["state = (head cell, orientation)", "grid BFS", "rotation checks"],
+    "atlas": ["H5", "H3"],
+    "hints": [
+      "The snake's position is not a single cell; encode its state by its head cell plus orientation, and treat each legal slide or rotation as one edge.",
+      "Generate neighbors with bounds and obstacle checks including the extra cells a rotation sweeps, and mark states visited at enqueue; the target state is horizontal at the bottom-right."
+    ],
+    "pitfall": "Using only the head cell as state ignores orientation, or forgetting the two extra empty cells required for a rotation, leading to invalid or missed moves."
+  },
+  {
+    "name": "Second Minimum Time to Reach Destination",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/second-minimum-time-to-reach-destination",
+    "difficulty": "Hard",
+    "ask": "In a connected undirected graph with n vertices, each vertex's traffic light alternates green and red every change minutes starting green; travel each edge in 1 minute and you may only depart on green. Return the second smallest arrival time at vertex n, and paths may repeat vertices or edges.",
+    "concepts": ["state = (node, parity)", "traffic-light wait", "second shortest"],
+    "atlas": ["H5", "H3"],
+    "hints": [
+      "Arrival time modulo 2*change determines whether you must wait; track the two best distinct arrival times per node rather than a single distance.",
+      "Expand states with edge weight 1 plus possible waiting, keep the first and second minimum arrival times at the destination, and finalize when the second is popped."
+    ],
+    "pitfall": "Recording only the minimum time per node loses the second-best candidate, or computing wait time with the wrong parity (signals are green on [0,change), red on [change,2change))."
+  },
+  {
+    "name": "Minimum Reverse Operations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-reverse-operations",
+    "difficulty": "Hard",
+    "ask": "Given array size n, starting index p of a target element, banned indices, and subarray length k, reverse any length-k window; return for each index i the minimum reversals to bring the target to i, or -1.",
+    "concepts": ["state = target position", "reverse-window moves", "reachability BFS"],
+    "atlas": ["H5", "H3"],
+    "hints": [
+      "Only the target's position matters, not the rest of the array; each reversal of a window containing the target moves it to a new position that is an edge.",
+      "From position p, generate reachable positions by reversing windows of length k that contain it (p maps to windowStart + windowEnd - p), skip banned positions, and BFS with a visited set; fill the answer array with distances."
+    ],
+    "pitfall": "Materializing the whole array state is unnecessary and explodes state space; or missing that a reversal maps position p to (l + r - p) and mishandling window bounds."
+  },
+  {
+    "name": "Minimum Number of Operations to Make X and Y Equal",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-operations-to-make-x-and-y-equal",
+    "difficulty": "Medium",
+    "ask": "Given positive integers x and y up to 1e4, transform x into y using divide by 11 if divisible, divide by 5 if divisible, decrement, or increment; find the minimum number of operations.",
+    "concepts": ["state-space BFS", "arithmetic moves", "bounded values"],
+    "atlas": ["H5", "H3"],
+    "hints": [
+      "States are integer values; edges are the four allowed operations applied to the current value, and BFS by operation count gives the minimum.",
+      "Generate neighbors from x (or work backward from y with inverse operations), mark visited at enqueue, and bound values to avoid unbounded growth; consider both directions of transform."
+    ],
+    "pitfall": "Letting values grow without a bound or visited cap causes infinite exploration, or forgetting that increment and decrement are always allowed while divisions require divisibility."
+  },
+  {
+    "name": "Split and Merge Array Transformation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/split-and-merge-array-transformation",
+    "difficulty": "Medium",
+    "ask": "Given nums1 and nums2 (a permutation of nums1, n up to 6), in one operation extract any contiguous subarray and insert it anywhere in the remainder; find minimum operations to transform nums1 into nums2.",
+    "concepts": ["state = array tuple", "extract-insert moves", "BFS over permutations"],
+    "atlas": ["H5", "H3"],
+    "hints": [
+      "With n at most 6 the configuration space is small enough that each array arrangement can be a node; a single extract-and-insert is one edge.",
+      "Encode state as a tuple, generate all distinct arrays reachable by one extract-insert, mark visited at enqueue, and BFS from nums1 to nums2; bidirectional expansion helps since both endpoints are known."
+    ],
+    "pitfall": "Using a list as a dict or set key (unhashable) instead of a tuple, or generating duplicate states and inflating the queue."
+  },
+  {
+    "name": "Sort Array Using Prefix Reversals",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sort-array-using-prefix-reversals",
+    "difficulty": "Medium",
+    "ask": "Given a permutation of 0..n-1 (n up to 8) and a set of allowed prefix lengths pre, reverse a prefix of that length in one move; return minimum moves to sort ascending, or -1.",
+    "concepts": ["state = permutation", "prefix reversal moves", "BFS with allowed k"],
+    "atlas": ["H5", "H3"],
+    "hints": [
+      "Each permutation is a node and applying an allowed prefix reversal is an edge; BFS from the given permutation to the sorted one yields the minimum.",
+      "Encode permutations as tuples, generate neighbors only for k in pre, mark visited at enqueue; if the sorted tuple is never reached return -1."
+    ],
+    "pitfall": "Allowing any k instead of only those in pre, or comparing against the wrong target (must be (0,1,...,n-1))."
+  },
+  {
+    "name": "Minimum Jumps to Reach Home",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-jumps-to-reach-home",
+    "difficulty": "Medium",
+    "ask": "A bug at 0 wants to reach x on the number line; it can jump +a or -b, cannot land on forbidden positions or negatives, and cannot jump backward twice in a row. Return minimum jumps or -1.",
+    "concepts": ["state = (position, last move direction)", "bounded BFS", "consecutive-backward rule"],
+    "atlas": ["H5", "H3"],
+    "hints": [
+      "Position alone is insufficient because the legality of a backward jump depends on the previous move; encode state as (position, whether the last move was backward).",
+      "BFS over states with moves +a always allowed and -b only if the last move was not backward and the target is non-forbidden and non-negative; bound positions (e.g. up to 2*x or x+a) and mark visited at enqueue."
+    ],
+    "pitfall": "Forgetting the no-two-consecutive-backward-jumps rule in the state, or setting the position bound too small (misses valid paths) or too large (TLE)."
+  }
+]

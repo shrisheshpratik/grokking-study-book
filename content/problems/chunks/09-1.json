@@ -1,0 +1,418 @@
+[
+  {
+    "name": "Maximize Score of Numbers in Ranges",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-score-of-numbers-in-ranges",
+    "difficulty": "Medium",
+    "ask": "Given arrays start and d, the ith interval is [start[i], start[i]+d]; choose one integer from each interval to maximize the minimum absolute difference between any two chosen integers. n up to 1e5, values up to 1e9.",
+    "concepts": ["binary search on answer", "greedy feasibility", "maximize minimum"],
+    "atlas": ["B3"],
+    "hints": [
+      "The quantity being maximized is a gap between chosen numbers; test whether a target minimum gap is achievable instead of constructing it directly.",
+      "Feasibility is monotone: if minimum gap g works, any smaller g also works; greedily assign the smallest feasible value in each interval in sorted order."
+    ],
+    "pitfall": "Picking the largest feasible value instead of the smallest breaks the greedy feasibility proof and can report a gap as infeasible."
+  },
+  {
+    "name": "Find the Occurrence of First Almost Equal Substring",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-occurrence-of-first-almost-equal-substring",
+    "difficulty": "Hard",
+    "ask": "Given strings s and pattern, find the earliest starting index of a length-|pattern| substring of s that differs from pattern in at most one character; return -1 if none. s up to 1e5, pattern shorter.",
+    "concepts": ["binary search on index", "lower bound", "string matching"],
+    "atlas": ["B1"],
+    "hints": [
+      "The predicate 'an almost-equal substring exists at or before index i' flips from false to true once and stays true, so the first such index is a lower bound.",
+      "Discard the left half only when no almost-equal substring occurs in it; otherwise the answer lies at or left of mid."
+    ],
+    "pitfall": "A naive per-position Hamming check is O(|s||pattern|); precompute mismatches or hashes to keep each feasibility probe efficient."
+  },
+  {
+    "name": "Smallest Substring With Identical Characters II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-substring-with-identical-characters-ii",
+    "difficulty": "Hard",
+    "ask": "Given a binary string s of length up to 1e5 and numOps, you may flip at most numOps bits; minimize the length of the longest run of identical characters afterward.",
+    "concepts": ["binary search on answer", "sliding window", "minimize maximum"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search the candidate maximum run length L; a larger L is easier to achieve.",
+      "A candidate L is feasible iff the string can be made to have no run longer than L using at most numOps flips."
+    ],
+    "pitfall": "The feasibility check must count flips across the whole string under a global budget, not independently per run."
+  },
+  {
+    "name": "Smallest Substring With Identical Characters I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-substring-with-identical-characters-i",
+    "difficulty": "Hard",
+    "ask": "Given a binary string s of length up to 1000 and numOps, you may flip at most numOps bits; minimize the length of the longest run of identical characters afterward.",
+    "concepts": ["binary search on answer", "feasibility check", "minimize maximum"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search the candidate maximum run length; larger L is easier to achieve.",
+      "The predicate must be genuinely monotone in L or binary search returns wrong values."
+    ],
+    "pitfall": "An O(n^2) check may pass for small n, but the predicate must still count a global flip budget, not per-run flips."
+  },
+  {
+    "name": "Minimize the Maximum Edge Weight of Graph",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-the-maximum-edge-weight-of-graph",
+    "difficulty": "Medium",
+    "ask": "Given n nodes, directed weighted edges, and an out-degree threshold, select edges so node 0 is reachable from every node and out-degree <= threshold; minimize the maximum selected edge weight, or -1 if impossible.",
+    "concepts": ["binary search on answer", "graph reachability", "minimize maximum"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search candidate max weight W and test whether edges with weight <= W can satisfy reachability and the out-degree cap.",
+      "Feasibility is monotone in W: allowing heavier edges never hurts."
+    ],
+    "pitfall": "Forgetting to verify reachability of node 0 from every node (not just weak connectivity) and the per-node out-degree cap in the check."
+  },
+  {
+    "name": "Path Existence Queries in a Graph II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/path-existence-queries-in-a-graph-ii",
+    "difficulty": "Hard",
+    "ask": "Given array nums and maxDiff, build an undirected graph with an edge between i and j iff |nums[i]-nums[j]| <= maxDiff; answer each query with the minimum number of edges between u and v, or -1.",
+    "concepts": ["graph connectivity", "BFS layers", "value-based edges"],
+    "atlas": [],
+    "hints": [
+      "Edges depend only on value differences; sort nodes by value to find components and shortest paths efficiently.",
+      "Nodes with close values cluster, so the graph structure is determined by sorted value order, not arbitrary pairs."
+    ],
+    "pitfall": "Building all O(n^2) edges is too slow; exploit that connectivity only needs edges between value-neighbors within maxDiff."
+  },
+  {
+    "name": "Minimum Stability Factor of Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-stability-factor-of-array",
+    "difficulty": "Hard",
+    "ask": "Given array nums and maxC, a subarray is stable if its gcd is >1; you may change at most maxC elements to any positive integers; minimize the maximum length of a stable subarray.",
+    "concepts": ["binary search on answer", "gcd", "minimize maximum"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search candidate stability factor L and test whether some stable subarray of length at least L can be forced with <= maxC changes.",
+      "Feasibility is monotone in L: a smaller target length is easier."
+    ],
+    "pitfall": "The check must count minimal changes to make a window's gcd >1, not just test for any common factor."
+  },
+  {
+    "name": "Minimum K to Reduce Array Within Limit",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-k-to-reduce-array-within-limit",
+    "difficulty": "Medium",
+    "ask": "Given positive array nums, choose positive k; each operation decreases an element by k, eliminating it when <=0; need total operations <= k^2. Minimize k.",
+    "concepts": ["binary search on answer", "ceil division", "minimize k"],
+    "atlas": ["B3"],
+    "hints": [
+      "For candidate k, total operations are sum of ceil(nums[i]/k); the condition is total <= k^2.",
+      "Feasibility is monotone in k because operations decrease while the threshold k^2 grows; verify the predicate direction."
+    ],
+    "pitfall": "Because the threshold k^2 also grows with k, feasibility is not simply 'fewer ops'; check both sides before binary searching."
+  },
+  {
+    "name": "Count K-th Roots in a Range",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-k-th-roots-in-a-range",
+    "difficulty": "Medium",
+    "ask": "Given l, r, and k, count integers in [l,r] that can be written as n^k for some integer n >= 0. l,r up to 1e9, k up to 30.",
+    "concepts": ["integer root", "binary search bounds", "counting"],
+    "atlas": ["B1"],
+    "hints": [
+      "The count is floor(r^(1/k)) - ceil(l^(1/k)) + 1; find each integer root bound by binary search.",
+      "Binary search n such that n^k <= x to avoid floating-point error near perfect powers."
+    ],
+    "pitfall": "Floating-point kth roots can be off by one near perfect powers; use integer binary search or adjust with loops."
+  },
+  {
+    "name": "Maximum Total Value",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-total-value",
+    "difficulty": "Hard",
+    "ask": "Given value and decay arrays and m selections, selecting index i the kth time yields max(0, value[i]-k*decay[i]); maximize total value over at most m selections.",
+    "concepts": ["greedy selection", "priority queue", "diminishing returns"],
+    "atlas": [],
+    "hints": [
+      "Each index offers a decreasing sequence of gains; always take the largest currently available gain.",
+      "Use a max-heap of next gains; after taking an index's gain, push its next diminished gain."
+    ],
+    "pitfall": "Sorting original values ignores that repeats have lower gains; treat each potential selection as a separate candidate via the heap."
+  },
+  {
+    "name": "Maximum Gap Between Stations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-gap-between-stations",
+    "difficulty": "Medium",
+    "ask": "Given skill string of length n and station string of length m, assign each worker to a matching station with strictly increasing indices; maximize the largest gap between consecutive assigned stations.",
+    "concepts": ["greedy assignment", "maximize maximum gap", "matching"],
+    "atlas": [],
+    "hints": [
+      "Maximizing the maximum gap is not the same as minimizing it; feasibility must target 'some gap >= G'.",
+      "Process workers in order and assign each to the earliest matching station that keeps future feasibility."
+    ],
+    "pitfall": "A feasibility check for 'all gaps <= G' solves the wrong optimization; the predicate must reflect a gap of at least G."
+  },
+  {
+    "name": "Cutting Ribbons",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/cutting-ribbons",
+    "difficulty": "Medium",
+    "ask": "Given ribbon lengths and k, cut ribbons into positive integer segments; maximize segment length such that at least k equal-length segments can be obtained, else 0.",
+    "concepts": ["binary search on answer", "greedy counting", "maximize minimum"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search segment length L and count how many segments of length L each ribbon yields.",
+      "Feasibility is monotone: a smaller L yields at least as many segments."
+    ],
+    "pitfall": "Using 0 as a valid positive length, or mishandling the impossible case by not returning 0."
+  },
+  {
+    "name": "Maximum Count of Positive Integer and Negative Integer",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-count-of-positive-integer-and-negative-integer",
+    "difficulty": "Easy",
+    "ask": "Given a sorted nondecreasing array nums, return the larger of the count of positive integers and the count of negative integers; zero is neither.",
+    "concepts": ["binary search bounds", "lower/upper bound", "sorted array"],
+    "atlas": ["B1"],
+    "hints": [
+      "In a sorted array, negatives occupy a prefix and positives a suffix; find their boundaries with binary search.",
+      "Count negatives as lower_bound(0) and positives as n - upper_bound(0)."
+    ],
+    "pitfall": "Treating zero as positive or negative, or using a linear scan when binary search gives O(log n)."
+  },
+  {
+    "name": "Check If a Number Is Majority Element in a Sorted Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-a-number-is-majority-element-in-a-sorted-array",
+    "difficulty": "Easy",
+    "ask": "Given a sorted array nums and target, return true if target appears strictly more than nums.length/2 times.",
+    "concepts": ["binary search bounds", "first/last occurrence", "majority"],
+    "atlas": ["B1"],
+    "hints": [
+      "Find first and last positions of target via lower and upper bounds; majority iff last-first+1 > n/2.",
+      "The count of a value in sorted data is upper_bound - lower_bound."
+    ],
+    "pitfall": "Off-by-one in strict majority (must be > n/2, not >=) and confusing 0-based vs 1-based counts."
+  },
+  {
+    "name": "Find the Longest Valid Obstacle Course at Each Position",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-longest-valid-obstacle-course-at-each-position",
+    "difficulty": "Hard",
+    "ask": "Given obstacle heights, for each index i find the longest nondecreasing subsequence ending at i using indices <= i; return the array of lengths. n up to 1e5.",
+    "concepts": ["patience sorting", "binary search", "LIS variant"],
+    "atlas": ["B1"],
+    "hints": [
+      "Maintain the smallest possible tail value for each subsequence length; for each new obstacle, binary search the first tail greater than it.",
+      "Because heights must be nondecreasing, use upper_bound (bisect_right) so equal heights extend rather than replace."
+    ],
+    "pitfall": "Using bisect_left instead of bisect_right turns nondecreasing into strictly increasing and undercounts equal heights."
+  },
+  {
+    "name": "K-th Smallest Remaining Even Integer in Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/k-th-smallest-remaining-even-integer-in-subarrays",
+    "difficulty": "Hard",
+    "ask": "Given strictly increasing nums and queries [l,r,k], remove even values in nums[l..r] from all positive evens; return the kth smallest remaining positive even for each query.",
+    "concepts": ["binary search on answer", "counting", "inclusion-exclusion"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search candidate even value x; count removed evens <= x in the subarray via binary search on nums.",
+      "Feasibility: remaining evens up to x equals x/2 minus removed count; find smallest x with that >= k."
+    ],
+    "pitfall": "Forgetting that removed values are only those present in the subarray, and that the candidate must be an even integer."
+  },
+  {
+    "name": "Minimize Maximum Waiting Time at Synchronized Lights",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-maximum-waiting-time-at-synchronized-lights",
+    "difficulty": "Medium",
+    "ask": "Given period, light green durations, and arrival times, assign each vehicle to any light to minimize the maximum waiting time, where wait is 0 if arrival position < green else period - position.",
+    "concepts": ["binary search on answer", "assignment feasibility", "minimize maximum"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search waiting time W; a vehicle can use a light only if its wait under that light <= W.",
+      "Feasibility is monotone: a larger W allows more assignments."
+    ],
+    "pitfall": "Computing wait as (period - (t mod period)) mod period; when the arrival position is already green the wait is 0, not period."
+  },
+  {
+    "name": "Minimum Garden Perimeter to Collect Enough Apples",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-garden-perimeter-to-collect-enough-apples",
+    "difficulty": "Medium",
+    "ask": "Apple tree at (x,y) produces |x|+|y| apples; buy an axis-aligned square centered at origin; find minimum perimeter such that total apples on or inside the square >= neededApples.",
+    "concepts": ["binary search on side length", "closed-form sum", "minimize"],
+    "atlas": ["B3"],
+    "hints": [
+      "For a square of half-side s, total apples has a closed form; binary search s since total grows with s.",
+      "Feasibility is monotone: a larger square collects at least as many apples."
+    ],
+    "pitfall": "Off-by-one between half-side and full side; perimeter is 8*s for half-side s (square side 2s)."
+  },
+  {
+    "name": "Minimum Time to Complete Trips",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-to-complete-trips",
+    "difficulty": "Medium",
+    "ask": "Given trip durations per bus and totalTrips target, buses run trips back-to-back; find the minimum time for all buses to complete at least totalTrips trips.",
+    "concepts": ["binary search on answer", "greedy counting", "minimize time"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search time T; each bus completes floor(T/time[i]) trips by time T.",
+      "Feasibility is monotone: more time yields at least as many trips."
+    ],
+    "pitfall": "Using T/time[i] with integer division is correct for completed trips; do not round up, since a partial trip does not count."
+  },
+  {
+    "name": "Maximum Candies Allocated to K Children",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-candies-allocated-to-k-children",
+    "difficulty": "Medium",
+    "ask": "Given piles candies and k children, divide piles into subpiles; each child gets at most one subpile of equal size; maximize candies per child, or 0 if impossible.",
+    "concepts": ["binary search on answer", "greedy counting", "maximize minimum"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search candies per child c; each pile yields floor(candies[i]/c) subpiles.",
+      "Feasibility is monotone: a smaller c yields at least as many subpiles."
+    ],
+    "pitfall": "When c=0 the count is infinite; keep lower bound at 1 and handle the impossible case by returning 0."
+  },
+  {
+    "name": "Maximize the Minimum Powered City",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-the-minimum-powered-city",
+    "difficulty": "Hard",
+    "ask": "Given stations[i] power stations in city i, each covering distance r, and at most k additional stations to place, maximize the minimum power over all cities.",
+    "concepts": ["binary search on answer", "sliding window", "maximize minimum"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search minimum power P; greedily add stations as far right as possible while keeping each city's power >= P.",
+      "Feasibility is monotone: a smaller P is easier to achieve."
+    ],
+    "pitfall": "Adding stations greedily at the rightmost city that can still cover the deficient city; adding at the deficient city wastes coverage."
+  },
+  {
+    "name": "Minimum Time to Repair Cars",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-to-repair-cars",
+    "difficulty": "Medium",
+    "ask": "Given mechanic ranks where rank r repairs n cars in r*n^2 minutes, and cars total, all mechanics work simultaneously; find minimum time to repair all cars.",
+    "concepts": ["binary search on answer", "ceil sqrt", "minimize time"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search time T; a mechanic of rank r can repair floor(sqrt(T/r)) cars by time T.",
+      "Feasibility is monotone: more time lets each mechanic repair at least as many cars."
+    ],
+    "pitfall": "Solving r*n^2 <= T for n requires integer floor sqrt, not floating-point sqrt that may round up."
+  },
+  {
+    "name": "Maximum Number Whose Price Sum Is at Most K",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-whose-price-sum-is-at-most-k",
+    "difficulty": "Medium",
+    "ask": "Price of num counts set bits at 1-indexed positions from the right that are multiples of x; find the largest num such that the sum of prices from 1 to num <= k.",
+    "concepts": ["binary search on answer", "bit counting", "digit DP"],
+    "atlas": ["B3"],
+    "hints": [
+      "The cumulative price is monotone in num, so binary search the largest num with sum <= k.",
+      "Compute price sum up to num via bit-position counting rather than iterating."
+    ],
+    "pitfall": "Iterating 1..num is impossible for large k; derive counts of set bits per qualifying position in O(log num)."
+  },
+  {
+    "name": "Kth Smallest Amount With Single Denomination Combos",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/kth-smallest-amount-with-single-denomination-combos",
+    "difficulty": "Hard",
+    "ask": "Given coin denominations, an amount is valid if it is a positive multiple of at least one coin; return the kth smallest valid amount. k up to 2e9.",
+    "concepts": ["binary search on answer", "inclusion-exclusion", "counting"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search amount X; count valid amounts <= X using inclusion-exclusion over subsets of coins.",
+      "Feasibility is monotone: if at least k valid amounts are <= X, then larger X also works."
+    ],
+    "pitfall": "LCM of a subset can overflow; cap counts when LCM exceeds X, and handle up to 15 coins (2^15 subsets)."
+  },
+  {
+    "name": "Minimum Number of Seconds to Make Mountain Height Zero",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-seconds-to-make-mountain-height-zero",
+    "difficulty": "Medium",
+    "ask": "Given mountainHeight and workerTimes, worker i reducing height by x takes workerTimes[i]*(1+...+x) seconds; workers run in parallel; find minimum seconds to reduce height to 0.",
+    "concepts": ["binary search on answer", "greedy allocation", "minimize time"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search seconds T; for each worker, find the max height it can reduce within T via a quadratic solve.",
+      "Feasibility is monotone: more time lets workers reduce at least as much height."
+    ],
+    "pitfall": "Solving workerTimes[i]*x*(x+1)/2 <= T for x needs an integer quadratic root, not floating division that overestimates."
+  },
+  {
+    "name": "Minimum Time to Complete All Deliveries",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-to-complete-all-deliveries",
+    "difficulty": "Medium",
+    "ask": "Two drones with delivery counts d[0],d[1] and recharge every r[0],r[1] hours; at most one delivery per hour and none during recharge; find minimum hours to finish all.",
+    "concepts": ["binary search on answer", "simulation feasibility", "minimize time"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search hours T; check whether both drones with their recharge constraints can finish within T sharing one delivery slot per hour.",
+      "Feasibility is monotone: more hours never hurts."
+    ],
+    "pitfall": "A drone cannot deliver during its recharge hours; count available slots per drone and then enforce the shared one-per-hour limit."
+  },
+  {
+    "name": "Maximize the Minimum Game Score",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-the-minimum-game-score",
+    "difficulty": "Hard",
+    "ask": "Given points array and m moves, start at index -1, each move changes index by 1, each visit adds points[i] to gameScore[i]; maximize the minimum gameScore value.",
+    "concepts": ["binary search on answer", "greedy movement", "maximize minimum"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search target minimum score P; check whether a walk of <= m moves can give every index score >= P.",
+      "Feasibility is monotone: a smaller P is easier."
+    ],
+    "pitfall": "The walk must be contiguous (index changes by 1); the feasibility check must respect the path constraint, not just total points."
+  },
+  {
+    "name": "Find Time Required to Eliminate Bacterial Strains",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-time-required-to-eliminate-bacterial-strains",
+    "difficulty": "Hard",
+    "ask": "Given timeReq per strain and splitTime, one WBC can split into two in splitTime or eliminate a strain; find minimum time to eliminate all strains.",
+    "concepts": ["binary search on answer", "scheduling", "minimize time"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search time T; count how many strains can be eliminated by time T given optimal splitting.",
+      "Feasibility is monotone: more time allows more splits and eliminations."
+    ],
+    "pitfall": "Splitting and eliminating are mutually exclusive per WBC; the check must account for splitTime delays, not just count WBCs."
+  },
+  {
+    "name": "Random Pick with Weight",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/random-pick-with-weight",
+    "difficulty": "Medium",
+    "ask": "Given an array of weights, preprocess so each pick returns an index with probability proportional to its weight; classic approach uses prefix sums and binary search.",
+    "concepts": ["prefix sums", "binary search", "random sampling"],
+    "atlas": ["B1"],
+    "hints": [
+      "Build prefix sums of weights; a random value in [0,total) maps to an index via lower bound on prefix sums.",
+      "The selected index is the first position where prefix sum exceeds the random draw."
+    ],
+    "pitfall": "Off-by-one in the random range (should be [0,total), not (0,total]) and in the lower_bound comparison."
+  },
+  {
+    "name": "Minimum Speed to Arrive on Time",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-speed-to-arrive-on-time",
+    "difficulty": "Medium",
+    "ask": "Given hour available and dist array, trains depart only at integer hours, final ride has no wait; find minimum integer speed to arrive within hour, or -1.",
+    "concepts": ["binary search on answer", "ceil division", "minimize speed"],
+    "atlas": ["B3"],
+    "hints": [
+      "Binary search speed s; total time is sum of ceil(dist[i]/s) for all but the last ride plus dist[last]/s.",
+      "Feasibility is monotone: higher speed yields no more total time."
+    ],
+    "pitfall": "The last ride has no waiting; adding ceil to it overcounts. Also if n-1 > hour, impossible regardless of speed."
+  },
+  {
+    "name": "Find Smallest Letter Greater Than Target",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-smallest-letter-greater-than-target",
+    "difficulty": "Easy",
+    "ask": "Given a sorted array of letters with at least 2 distinct characters and a target letter, return the smallest letter strictly greater than target, wrapping to the first letter if none.",
+    "concepts": ["binary search", "lower bound", "wrap-around"],
+    "atlas": ["B1"],
+    "hints": [
+      "Binary search the first letter > target; if none, wrap to letters[0].",
+      "The answer is an upper bound with wrap-around handling."
+    ],
+    "pitfall": "When target >= all letters, return letters[0]; forgetting wrap-around returns undefined or -1."
+  },
+  {
+    "name": "Find Kth Bit in Nth Binary String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-kth-bit-in-nth-binary-string",
+    "difficulty": "Medium",
+    "ask": "Given n and k, S1=\"0\" and Si = S_{i-1}+\"1\"+reverse(invert(S_{i-1})); return the kth bit (1-indexed) of S_n.",
+    "concepts": ["recursion", "divide and conquer", "bit manipulation"],
+    "atlas": [],
+    "hints": [
+      "The middle of S_n is a '1' at position 2^(n-1); compare k to it to recurse into the left or mirrored right half.",
+      "The right half is the inverted reverse of the left, so map positions and flip the bit."
+    ],
+    "pitfall": "Mapping indices in the right half: position k maps to (len - k + 1) in the left half, and the bit is inverted."
+  }
+]

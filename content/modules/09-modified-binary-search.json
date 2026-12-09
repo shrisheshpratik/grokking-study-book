@@ -1,0 +1,78 @@
+{
+  "num": 9,
+  "id": "modified-binary-search",
+  "title": "Modified Binary Search",
+  "tagline": "Halving works on more than sorted indices: rotated arrays, peaks, partitions — and on the ANSWER itself via a monotone predicate.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["B1", "B2", "B3", "B4", "B5"],
+  "sections": [
+    {
+      "h": "The one invariant that generates every variant",
+      "md": "Binary search is not 'look at the middle of a sorted array'. It is: **maintain a range that provably contains the answer, and discard half of it with a proof each step.** Sortedness is just one way to get the proof. Others:\n\n- a monotone predicate over values (binary search on answer),\n- a unimodal shape (peaks/mountains),\n- one sorted half inside a rotated array,\n- a cross-inequality between two partitions (median of two arrays).\n\nWrite the invariant first ('answer ∈ [lo, hi]'), then the discard rule, then the loop. Off-by-one bugs disappear when hi's meaning (inclusive vs exclusive) is declared up front."
+    },
+    {
+      "h": "Bounds: lower, upper, and the loop shapes",
+      "md": "Two loop shapes, both correct if consistent:\n1. `lo, hi = 0, n` (hi exclusive), `while lo < hi`, `hi = mid` / `lo = mid+1` → converges to lower bound; answer may be n.\n2. `lo, hi = 0, n-1` (inclusive), `while lo <= hi`, `hi = mid-1` / `lo = mid+1` → track best-so-far for 'last position where predicate true'.\n\nLower bound = first i with a[i] ≥ x; upper bound = first i with a[i] > x. First/last occurrence = lower / upper−1. Count = upper−lower. Search-insert = lower bound. **Never use `(lo+hi)//2` folklore fears in Python** (ints unbounded); in fixed-width languages use lo+(hi−lo)//2.",
+      "viz": {
+        "type": "array",
+        "title": "Lower bound of 5 in [1,3,5,5,5,8]",
+        "height": 150,
+        "speed": 1400,
+        "frames": [
+          { "cells": [1, 3, 5, 5, 5, 8], "marks": { "lo": 0, "hi": 5 }, "hl": [3], "note": "mid=3, a[3]=5 ≥ 5 → hi=3 (mid might be the answer)." },
+          { "cells": [1, 3, 5, 5, 5, 8], "marks": { "lo": 0, "hi": 3 }, "hl": [1], "dim": [4, 5], "note": "mid=1, a[1]=3 < 5 → lo=2." },
+          { "cells": [1, 3, 5, 5, 5, 8], "marks": { "lo": 2, "hi": 3 }, "hl": [2], "dim": [0, 1, 4, 5], "note": "mid=2, a[2]=5 ≥ 5 → hi=2." },
+          { "cells": [1, 3, 5, 5, 5, 8], "ok": [2], "dim": [0, 1, 3, 4, 5], "note": "lo==hi==2 → <b>first 5 at index 2</b>. Upper bound would give 5; count = 3." }
+        ]
+      }
+    },
+    {
+      "h": "Rotated arrays: one half is always sorted",
+      "md": "At any mid, either [lo..mid] or [mid..hi] is sorted. Test with a[lo] ≤ a[mid]. If the left half is sorted and target lies in [a[lo], a[mid]) → keep left; else keep right. Mirror when the right half is sorted. For the MINIMUM: compare a[mid] with a[hi]: a[mid] > a[hi] ⇒ pivot right (lo=mid+1); else hi=mid (mid could be the min).\n\n**Duplicates** break the sorted-half test (a[lo]==a[mid]==a[hi] tells nothing): shrink hi by 1 in that case → worst O(n), average still log."
+    },
+    {
+      "h": "Binary search on the ANSWER (the crown jewel)",
+      "md": "When the question says 'minimize the maximum' / 'maximize the minimum' / 'smallest capacity/speed such that…', the answer is a number and feasibility is monotone. Binary search the value range; the predicate is a greedy simulation:\n\n- Koko: piles finished within h hours at speed s? Σ ceil(p/s) ≤ h.\n- Ship packages: days needed at capacity c ≤ D (greedy load until overflow).\n- Split array: can we split into ≤ k parts each sum ≤ s?\n- Aggressive cows / magnetic force: can we place k with min gap ≥ g? (greedy left-to-right).\n\nComplexity O(log(range) · n). The range bounds come from physics: [max(pile), sum(piles)] etc. — tight bounds save iterations and show judgment.",
+      "viz": {
+        "type": "array",
+        "title": "Search on answer: smallest feasible speed",
+        "height": 160,
+        "speed": 1500,
+        "frames": [
+          { "cells": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], "marks": { "lo": 0, "hi": 9 }, "hl": [4], "note": "speed range [1,10]; mid=5: feasible(5)=true → hi=5." },
+          { "cells": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], "marks": { "lo": 0, "hi": 4 }, "hl": [2], "dim": [5, 6, 7, 8, 9], "note": "mid=3: feasible(3)=false → lo=4." },
+          { "cells": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], "marks": { "lo": 3, "hi": 4 }, "hl": [3], "dim": [0, 1, 2, 5, 6, 7, 8, 9], "note": "mid=4: feasible(4)=true → hi=4." },
+          { "cells": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], "ok": [3], "dim": [0, 1, 2, 4, 5, 6, 7, 8, 9], "note": "lo==hi==4 → <b>minimum feasible speed = 4</b>. Predicate boundary found in log steps." }
+        ]
+      }
+    },
+    {
+      "h": "Peaks, mountains, and partition search",
+      "md": "- **Peak element**: compare a[mid] vs a[mid+1]; rising ⇒ a peak exists right; falling ⇒ left (mid included). Boundaries count as peaks (sentinel −∞).\n- **Mountain array**: find peak first, then binary search each monotone side.\n- **Single non-duplicate in pairs**: the first broken pair starts at an EVEN index; binary search on parity of the pair alignment.\n- **Median of two sorted arrays (B4)**: binary search the cut in the shorter array; validity = maxLeftA ≤ minRightB and maxLeftB ≤ minRightA; move the cut toward the violated inequality. O(log min(m,n)).\n\n:::idea Recognition\nIf you can write a yes/no checker whose answer flips exactly once as a parameter grows, you can binary search that parameter — even when nothing is sorted.\n:::"
+    }
+  ],
+  "template": {
+    "title": "Bounds / rotated / on-answer",
+    "src": "def lower_bound(a, x):\n    lo, hi = 0, len(a)\n    while lo < hi:\n        m = (lo + hi) // 2\n        if a[m] >= x: hi = m\n        else: lo = m + 1\n    return lo\n\ndef search_rotated(a, t):\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        m = (lo + hi) // 2\n        if a[m] == t: return m\n        if a[lo] <= a[m]:                 # left sorted\n            if a[lo] <= t < a[m]: hi = m - 1\n            else: lo = m + 1\n        else:                             # right sorted\n            if a[m] < t <= a[hi]: lo = m + 1\n            else: hi = m - 1\n    return -1\n\ndef min_feasible(L, R, ok):\n    lo, hi = L, R\n    while lo < hi:\n        m = (lo + hi) // 2\n        if ok(m): hi = m\n        else: lo = m + 1\n    return lo"
+  },
+  "complexity": [
+    ["Bounds / rotated (distinct)", "O(log n)", "O(1)"],
+    ["Rotated with duplicates", "O(n) worst", "O(1)"],
+    ["On answer", "O(log(range) · check)", "O(1) + check space"],
+    ["Median of two arrays", "O(log min(m,n))", "O(1)"]
+  ],
+  "pitfalls": [
+    "Mixing inclusive/exclusive hi conventions mid-loop.",
+    "hi = mid - 1 in lower-bound shape (skips the answer).",
+    "Rotated: wrong sorted-half test when a[lo] == a[mid] (duplicates).",
+    "On-answer: predicate not actually monotone (verify!); bounds too loose/wrong.",
+    "Peak: forgetting boundary peaks; mountain: searching the wrong side.",
+    "Median partition: off-by-one in left-size = (m+n+1)//2 and ±∞ sentinels at cuts 0/n."
+  ],
+  "selfTest": [
+    { "q": "State the universal binary-search invariant.", "a": "The answer lies in [lo, hi]; each iteration discards a half with a proof that it cannot contain the answer." },
+    { "q": "Why does 'minimize the maximum' suggest binary search on answer?", "a": "Feasibility of a candidate maximum is monotone (bigger capacity never hurts), so the boundary of the predicate is the optimum." },
+    { "q": "Rotated array with duplicates: why can worst case be O(n)?", "a": "a[lo]==a[mid]==a[hi] gives no information about which half is sorted; you can only shrink by one." }
+  ],
+  "problems": []
+}

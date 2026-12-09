@@ -1,0 +1,171 @@
+[
+  {
+    "name": "Falling Squares",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/falling-squares",
+    "difficulty": "Hard",
+    "ask": "Squares drop one by one onto a horizontal axis; after each drop report the global maximum stack height. A new square rests on the current maximum height over its (possibly overlapping) span, and touching edges do not stack (up to 1000 squares, coordinates up to 1e9).",
+    "concepts": ["range max + range add", "coordinate compression", "lazy propagation"],
+    "atlas": ["B11", "B10"],
+    "hints": [
+      "Each drop changes heights over one interval and you repeatedly need the max over that interval plus a global max; a prefix-only structure cannot express arbitrary intervals with range updates.",
+      "Compress all interval endpoints first, then a tree over intervals supports lazy range-add (height += delta across a span) and range-max query; push lazy before descending and apply the lazy directly to a max aggregate."
+    ],
+    "pitfall": "Mixing half-open interval endpoints, or forgetting to push lazy before a range-max query, leaves stale child maxima."
+  },
+  {
+    "name": "Longest Substring of One Repeating Character",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-substring-of-one-repeating-character",
+    "difficulty": "Hard",
+    "ask": "A string undergoes point character replacements (up to 1e5 of them); after each replacement report the length of the longest substring consisting of a single repeating character (string length up to 1e5).",
+    "concepts": ["point update", "run-length combine", "segment tree node"],
+    "atlas": ["B11"],
+    "hints": [
+      "You need a range aggregate (longest equal run) that survives point edits; recomputing from scratch per query is too slow, and the aggregate is not a simple sum.",
+      "Store per segment the best run inside it plus the run touching the left edge and the run touching the right edge (with their characters); merging two children combines boundary runs when their edge characters match."
+    ],
+    "pitfall": "Forgetting to join the left child's right-edge run with the right child's left-edge run when characters match, or storing only the best run."
+  },
+  {
+    "name": "Subarrays Distinct Element Sum of Squares II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/subarrays-distinct-element-sum-of-squares-ii",
+    "difficulty": "Hard",
+    "ask": "Given an array of up to 1e5 integers, return the sum of the squares of distinct counts over all subarrays, modulo 1e9+7.",
+    "concepts": ["distinct count per left endpoint", "lazy range add", "square aggregate"],
+    "atlas": ["B11"],
+    "hints": [
+      "Fix the right endpoint and maintain, for every possible left endpoint, the current distinct count; the answer is the sum of squares of those counts, updated as the right endpoint advances.",
+      "When a value reappears, its previous occurrence defines a range of left endpoints whose distinct count increases by 1; a tree over left endpoints can lazily add 1 to a range and maintain both count-sum and square-sum, since (c+1)^2 = c^2 + 2c + 1."
+    ],
+    "pitfall": "Updating square-sum as if distinct count were linear, or using the wrong range for the previous occurrence (it should be (prev, current], not [prev, current])."
+  },
+  {
+    "name": "Fruits Into Baskets III",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/fruits-into-baskets-iii",
+    "difficulty": "Medium",
+    "ask": "For fruits in order, place each into the leftmost unused basket whose capacity is at least the fruit's quantity; return how many fruits remain unplaced (n up to 1e5, values up to 1e9).",
+    "concepts": ["leftmost index with max >= x", "point update to zero", "tree descent"],
+    "atlas": ["B11"],
+    "hints": [
+      "Each fruit needs the first basket with capacity at least its quantity; scanning baskets per fruit is O(n^2), and a prefix structure cannot find the first satisfying position under updates.",
+      "Keep a tree over baskets storing the max capacity in each segment; to place a fruit descend choosing the left child whenever its max >= quantity, then mark that basket used by setting its leaf to 0 and recomputing maxes upward."
+    ],
+    "pitfall": "Subtracting the fruit quantity from a basket instead of zeroing it (a basket holds at most one fruit), or descending right when the left child already suffices."
+  },
+  {
+    "name": "Maximize Active Section with Trade II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-active-section-with-trade-ii",
+    "difficulty": "Hard",
+    "ask": "For each independent range query on a binary string, you may replace one strictly-internal run of 1s with 0s and one run of 0s with 1s inside the range; maximize the number of 1s (length up to 1e5).",
+    "concepts": ["run-length aggregates", "node merge", "boundary-aware query"],
+    "atlas": ["B11"],
+    "hints": [
+      "The best trade adds the longest 0-run inside the range and removes the shortest 1-run that is not touching the range boundary, so you need those run statistics for an arbitrary range.",
+      "A tree node stores total ones, longest 0-run, longest 1-run, and the length of the run touching each edge with its bit; merging children joins runs across the boundary, and a range query must handle runs touching the query edges specially."
+    ],
+    "pitfall": "Treating a 1-run touching the query boundary as removable (the trade requires it strictly inside), or joining boundary runs without checking the joining bits."
+  },
+  {
+    "name": "Minimum Deletions to Make Alternating Substring",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-deletions-to-make-alternating-substring",
+    "difficulty": "Hard",
+    "ask": "Point flips on an A/B string; for each range query report the minimum deletions to make that substring alternating (length and query count up to 1e5).",
+    "concepts": ["point update", "parity cost", "range combine"],
+    "atlas": ["B11"],
+    "hints": [
+      "An alternating string is determined by its starting parity; deletions remove offending adjacent equals, so a range's cost is its length minus its longest alternating subsequence, computable from run lengths.",
+      "Each node stores two costs: minimum deletions so the segment becomes alternating starting with 'A' versus starting with 'B'; merging adds children's costs and reconciles the parity at the join."
+    ],
+    "pitfall": "Mixing up which parity each child contributes at the join, or answering type-2 queries with 1-based indices without converting to 0-based."
+  },
+  {
+    "name": "Maximum Sum Queries",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-sum-queries",
+    "difficulty": "Hard",
+    "ask": "Given parallel arrays nums1 and nums2, answer queries (x, y): maximize nums1[j]+nums2[j] over indices j with nums1[j] >= x and nums2[j] >= y (n and queries up to 1e5).",
+    "concepts": ["2D dominance max", "offline sort by y", "compressed segment tree"],
+    "atlas": ["B11", "B10"],
+    "hints": [
+      "One threshold can be handled by sorting: process queries and points by decreasing nums2/y so the nums2 condition becomes 'already inserted'; the remaining nums1 condition is a range-max over compressed coordinates.",
+      "Compress nums1 values, then a tree over ranks stores the max sum among inserted points for each rank and supports suffix-max queries (nums1 >= x); insert a point by updating its rank with its sum if larger."
+    ],
+    "pitfall": "Querying a prefix instead of a suffix after compression (need nums1 >= x, i.e. ranks >= rank(x)), or mishandling points and queries with equal y."
+  },
+  {
+    "name": "Find X Value of Array II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-x-value-of-array-ii",
+    "difficulty": "Hard",
+    "ask": "Point updates persist; for each query, count subarrays starting at a given index whose product modulo k equals x (n up to 1e5, k up to 5, up to 2e4 queries).",
+    "concepts": ["small modulus k", "remainder transition matrix", "point update"],
+    "atlas": ["B11"],
+    "hints": [
+      "Since k <= 5, only remainders 0..k-1 matter; a segment can be summarized by how remainders transform when its elements are prepended, letting you query a suffix range.",
+      "Each node stores a k x k count matrix: number of ways a remainder entering the segment becomes each remainder exiting; merging composes matrices, and a range query from start_i to the end yields counts for each final remainder, including x."
+    ],
+    "pitfall": "Composing matrices in the wrong order (prepend vs append), or forgetting that a remainder of 0 absorbs all subsequent products."
+  },
+  {
+    "name": "Maximum Sum of Subsequence With Non-adjacent Elements",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-sum-of-subsequence-with-non-adjacent-elements",
+    "difficulty": "Hard",
+    "ask": "Point updates to an array; after each, compute the maximum sum of a subsequence with no adjacent elements (length and queries up to 5e4), with an empty subsequence allowed (sum 0).",
+    "concepts": ["house robber DP", "segment combine", "point update"],
+    "atlas": ["B11"],
+    "hints": [
+      "The classic house-rober DP is linear, but point updates require recomputing only affected segments; the DP transition is associative over segments.",
+      "Each node stores four values covering whether its leftmost and rightmost elements are selected, so two adjacent segments can be merged without selecting adjacent elements across the boundary; query the whole array and take the best of the four."
+    ],
+    "pitfall": "Merging two children by only adding their bests, which can select adjacent elements across the boundary, or mishandling negative values since the empty subsequence is allowed."
+  },
+  {
+    "name": "Maximum Increasing Triplet Value",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-increasing-triplet-value",
+    "difficulty": "Medium",
+    "ask": "In an array, find indices i < j < k with nums[i] < nums[j] < nums[k] maximizing nums[i] - nums[j] + nums[k] (length up to 1e5, at least one valid triplet exists).",
+    "concepts": ["value compression", "prefix min under condition", "suffix max"],
+    "atlas": ["B11", "B10"],
+    "hints": [
+      "For each middle index j, the best triplet uses the smallest valid nums[i] to its left and the largest valid nums[k] to its right; these are extremum queries over values, not just positions.",
+      "Compress values, then for each j query the minimum nums[i] among positions left of j with value < nums[j] and the maximum nums[k] among positions right of j with value > nums[j]; a tree over values can maintain these extrema while sweeping."
+    ],
+    "pitfall": "Using the global min/max without the value-order condition (nums[i] < nums[j] < nums[k]), or querying the wrong rank boundary after compression."
+  },
+  {
+    "name": "Jump Game IX",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/jump-game-ix",
+    "difficulty": "Medium",
+    "ask": "For each starting index, you may jump left to a smaller value or right to a larger value any number of times; return the maximum value reachable from each index (length up to 1e5).",
+    "concepts": ["reachability propagation", "value-indexed tree", "max reachable"],
+    "atlas": ["B11"],
+    "hints": [
+      "Reachability spreads through value comparisons, so processing indices in value order and propagating running extremes through a position-indexed structure avoids an O(n^2) graph traversal.",
+      "Use a tree over positions supporting range-max (or range-min): as you sweep values in increasing order, for each index combine reachable extremes from positions already processed, querying intervals of indices that satisfy the jump rule."
+    ],
+    "pitfall": "Treating jumps as only one direction, or marking an index reachable with a value that isn't actually attainable because an intermediate jump condition failed."
+  },
+  {
+    "name": "Total Score of Dungeon Runs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/total-score-of-dungeon-runs",
+    "difficulty": "Medium",
+    "ask": "Sum, over all starting rooms, the number of rooms where remaining health (starting hp minus cumulative damage, clamped at 0) is at least that room's requirement.",
+    "concepts": ["suffix cumulative damage", "threshold count", "prefix sums"],
+    "atlas": ["B11"],
+    "hints": [
+      "A run's health at room j is hp minus total damage from start to j (clamped at 0 once it hits zero); a room earns a point when that remaining health >= requirement[j], so you need, for each room, the set of starts whose suffix damage sum is small enough.",
+      "Precompute prefix sums of damage; a room j contributes for starts i where prefix[j+1]-prefix[i] <= hp-requirement[j] (and damage has not clamped to zero). A tree over prefix values can count such starts per room, treating the zero-health case separately."
+    ],
+    "pitfall": "Ignoring the clamping (health cannot go below 0), which changes later rooms' eligibility, or mishandling 0-based versus 1-based prefix sums."
+  },
+  {
+    "name": "Minimum Initial Strength to Defeat All Monsters",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-initial-strength-to-defeat-all-monsters",
+    "difficulty": "Medium",
+    "ask": "Monsters are defeated in order; boosts add strength over index ranges; strength decreases by each monster (clamped at 0). Find the minimum initial strength (arrays up to 1e5).",
+    "concepts": ["monotonic feasibility", "range-add boost", "prefix min"],
+    "atlas": ["B3", "B11"],
+    "hints": [
+      "Feasibility is monotonic in initial strength: if some initial strength works, any larger one works too, so binary-search the answer and check a candidate by simulation.",
+      "For a candidate, effective strength at index i is current strength plus total boost covering i; track the minimum prefix of (cumulative damage minus cumulative boost) to derive the required initial strength in O(n) after building a difference array for boosts."
+    ],
+    "pitfall": "Forgetting that strength is clamped at 0 after each monster (a deficit cannot be carried as negative), or applying boosts as point values instead of range sums."
+  }
+]

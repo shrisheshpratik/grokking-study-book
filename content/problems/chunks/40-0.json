@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Minimize Maximum Component Cost",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-maximum-component-cost",
+    "difficulty": "Medium",
+    "ask": "Given n vertices, up to 1e5 weighted undirected edges, and an integer k, you may delete edges so the graph splits into at most k connected components. Each component's cost is its heaviest remaining edge (0 if edgeless). Return the smallest possible maximum component cost. n up to 5e4, weights up to 1e6.",
+    "concepts": ["MST", "DSU", "minimax bottleneck", "edge sorting"],
+    "atlas": ["H12", "H8"],
+    "hints": [
+      "You keep a subset of edges forming at most k components while minimizing the heaviest kept edge — think about which edges are truly essential and in increasing weight order.",
+      "Sort edges by weight and union components with DSU; the weight at which the component count first reaches k is the answer — everything heavier is removed."
+    ],
+    "pitfall": "Stopping one union too early or too late (target is exactly k components, not k-1), or returning 0 when k is large enough to isolate every vertex without checking."
+  },
+  {
+    "name": "Min Cost to Connect All Points",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/min-cost-to-connect-all-points",
+    "difficulty": "Medium",
+    "ask": "Given up to 1000 distinct integer points on a 2D plane, connect all of them so there is exactly one simple path between any pair, minimizing total cost where an edge cost is the Manhattan distance between its endpoints. Return the minimum total cost.",
+    "concepts": ["MST", "Prim", "Manhattan distance", "dense graph"],
+    "atlas": ["H12", "H9"],
+    "hints": [
+      "All points must be connected with minimum total edge weight and no cycles — a spanning tree over a complete graph whose edge weights are Manhattan distances.",
+      "With n up to 1000 the complete graph has about 5e5 edges; a dense Prim scan at O(n^2) beats building and sorting all edges, tracking the cheapest crossing edge from the growing tree to each outside point."
+    ],
+    "pitfall": "Materializing all O(n^2) edges and running Kruskal when a dense Prim scan is cheaper; or forgetting the graph is complete and mishandling the implicit edge generation."
+  }
+]

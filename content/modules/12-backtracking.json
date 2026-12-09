@@ -1,0 +1,66 @@
+{
+  "num": 12,
+  "id": "backtracking",
+  "title": "Backtracking",
+  "tagline": "Choose → recurse → undo, with pruning and dedup: systematic exhaustive search that stays practical by killing dead branches early.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["D2", "D3", "D4", "D5", "D6", "D7", "D8"],
+  "sections": [
+    {
+      "h": "The template and its three obligations",
+      "md": "```python\ndef dfs(state):\n    if goal(state): record; return\n    for choice in choices(state):\n        if not feasible(state, choice): continue   # PRUNE\n        apply(state, choice)\n        dfs(next_state)\n        undo(state, choice)                        # RESTORE\n```\nObligations: (1) every recursive call moves toward a base case; (2) state is restored exactly (path, marks, counters); (3) pruning never removes a valid solution. Backtracking = DFS over an implicit decision tree; the tree's leaves are candidates, internal nodes are partial decisions.\n\nComplexity is the tree size: subsets 2^n, permutations n!, grid paths 4^L. Pruning and dedup shrink the tree, not the worst-case class — say so honestly."
+    },
+    {
+      "h": "Dedup: the sorted-skip rule everywhere",
+      "md": "Whenever candidates contain duplicates and results must be unique (Subsets II, Permutations II, Combination Sum II, 3Sum-style loops): **sort**, then skip equal candidates at the same depth:\n\n- start-loop style: `if i > start and a[i] == a[i-1]: continue`\n- used[] style: `if i > 0 and a[i] == a[i-1] and not used[i-1]: continue`\n\nBoth enforce 'copies are consumed left-to-right', keeping one canonical branch per multiset. The used[] variant's `not used[i-1]` means: the previous copy was NOT taken on this path, so taking this copy now would duplicate a sibling branch."
+    },
+    {
+      "h": "Constraint problems: O(1) conflict checks",
+      "md": "N-Queens: sets/bitmask for columns and the two diagonal families (r−c, r+c). Sudoku: row/col/box bitmasks; pick the MOST constrained empty cell first (MRV heuristic) to prune hard. Word Search: mark cell visited in place, restore on exit; Word Search II prunes with a trie (G9).\n\n**Bitmask N-Queens** is the elegant form: `avail = ~(cols | d1 | d2) & full`; each branch takes `bit = avail & -avail`, recurses with shifted diagonals. Counts solutions without building boards.",
+      "viz": {
+        "type": "grid",
+        "title": "N-Queens: attacked squares prune choices",
+        "height": 240,
+        "speed": 1600,
+        "frames": [
+          { "rows": [["Q", "·", "·", "·"], ["·", "·", "·", "·"], ["·", "·", "·", "·"], ["·", "·", "·", "·"]], "labels": [{ "t": "row 0: queen at col 0", "y": 14 }], "note": "Place Q at (0,0). Columns/diagonals now attacked." },
+          { "rows": [["Q", "x", "x", "x"], ["x", "x", "·", "·"], ["x", "·", "x", "·"], ["x", "·", "·", "x"]], "labels": [{ "t": "row 1: only cols 2,3 free", "y": 14 }], "note": "x = attacked. Row 1 choices pruned from 4 to 2." },
+          { "rows": [["Q", "x", "x", "x"], ["x", "x", "Q", "x"], ["x", "x", "x", "x"], ["x", "·", "x", "x"]], "labels": [{ "t": "row 2: no free cell → BACKTRACK", "y": 14 }], "note": "Dead end detected in O(1) per row via masks; undo row 1 choice." },
+          { "rows": [["Q", "x", "x", "x"], ["x", "x", "x", "Q"], ["x", "Q", "x", "x"], ["·", "x", "x", "x"]], "labels": [{ "t": "row 1 col 3 → row 2 col 1 works", "y": 14 }], "note": "Alternative branch survives; continue to row 3." }
+        ]
+      }
+    },
+    {
+      "h": "Partition and grid flavors",
+      "md": "- **Palindrome Partitioning**: at index i try every palindromic prefix (precompute table E5 for O(1) checks), recurse on the rest.\n- **Restore IP Addresses**: try 1–3 digit segments with value ≤ 255 and no leading zeros; exactly 4 segments at end.\n- **Word Search / path visiting**: visited marking + restore; prune when remaining letters can't fit.\n- **Combination Sum**: reuse → same start; no reuse → start+1; prune when sum exceeds target (sorted).\n- **Different Ways to Add Parentheses**: splits at operators; memoize by substring → interval DP (E6) in disguise.\n\n:::idea Restore is the contract\nEvery apply must have a matching undo on ALL exit paths (including early returns). Missing restores are the #1 backtracking bug and produce 'works on first call, wrong on second' symptoms.\n:::"
+    },
+    {
+      "h": "From backtracking to DP (and back)",
+      "md": "If the decision tree REPEATS states (same (index, remaining) reached via different orders), memoize → DP (D8/E). If only a count/optimum is asked, skip enumeration entirely. If all solutions are asked, backtracking is the answer and exponential cost is intended (check constraints: n ≤ 20-ish).\n\nInterview move: write the backtracking first (correct, clear), then say 'states repeat on (i, sum); adding a cache makes it O(n·target)' — that sentence is the DP upgrade path."
+    }
+  ],
+  "template": {
+    "title": "Generic + combination sum + queens masks",
+    "src": "def combination_sum(cands, target):\n    cands.sort()\n    res, path = [], []\n    def dfs(start, rem):\n        if rem == 0:\n            res.append(path[:]); return\n        for i in range(start, len(cands)):\n            if cands[i] > rem: break          # prune (sorted)\n            if i > start and cands[i] == cands[i-1]: continue\n            path.append(cands[i])\n            dfs(i + 1, rem - cands[i])        # i+1 = single use\n            path.pop()\n    dfs(0, target)\n    return res\n\ndef n_queens_count(n):\n    full = (1 << n) - 1\n    def dfs(cols, d1, d2):\n        if cols == full: return 1\n        avail = ~(cols | d1 | d2) & full\n        total = 0\n        while avail:\n            bit = avail & -avail\n            avail -= bit\n            total += dfs(cols | bit, (d1 | bit) << 1, (d2 | bit) >> 1)\n        return total\n    return dfs(0, 0, 0)"
+  },
+  "complexity": [
+    ["Subsets / combination families", "O(n · 2^n) output-bound", "O(n) stack"],
+    ["Permutations", "O(n · n!)", "O(n)"],
+    ["N-Queens / Sudoku", "exponential, pruned", "O(n) masks"],
+    ["Grid word search", "O(cells · 4^L)", "O(L)"]
+  ],
+  "pitfalls": [
+    "Missing undo on an early-return path.",
+    "Appending path by reference instead of a copy.",
+    "Dedup rule with i > 0 instead of i > start / wrong used[] condition.",
+    "Pruning that removes valid solutions (e.g., break on unsorted candidates).",
+    "Forgetting leading-zero / ≤255 checks in IP restore.",
+    "Enumerating when a count was asked (use DP)."
+  ],
+  "selfTest": [
+    { "q": "Why does the sorted-skip rule keep exactly one branch per multiset?", "a": "It forces equal copies to be chosen in left-to-right order; any branch violating that order is a duplicate of one that obeys it." },
+    { "q": "N-Queens: which three mask families give O(1) conflict checks?", "a": "Columns, diagonals r−c, diagonals r+c (or shifted bitmasks per row)." },
+    { "q": "When does backtracking become DP?", "a": "When distinct decision paths reach identical states and only count/optimum is needed — cache by state signature." }
+  ],
+  "problems": []
+}

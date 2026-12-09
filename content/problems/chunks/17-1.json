@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Remove All Ones With Row and Column Flips",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-all-ones-with-row-and-column-flips",
+    "difficulty": "Medium",
+    "ask": "Given an m×n binary matrix, you may flip any row or column (0↔1) any number of times. Decide whether it can be turned into an all-zero matrix. m,n up to 300.",
+    "concepts": ["binary matrix", "row/column flips", "parity invariant"],
+    "atlas": [],
+    "hints": ["Notice that flipping a row is forced once you decide the first row's fate; the real question is column consistency.", "Each row must be either identical to the first row or its bitwise complement; otherwise no sequence of flips works."],
+    "pitfall": "Forgetting that column flips are shared across rows, so a single inconsistent row makes the whole transformation impossible."
+  },
+  {
+    "name": "Count Artifacts That Can Be Extracted",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-artifacts-that-can-be-extracted",
+    "difficulty": "Medium",
+    "ask": "An n×n grid hides rectangular artifacts; given their bounding boxes and a list of excavated cells, count how many artifacts have every cell excavated. n up to 1000, up to 1e5 artifacts/digs.",
+    "concepts": ["grid coverage", "set lookup", "rectangle membership"],
+    "atlas": [],
+    "hints": ["Think of each dig as marking a cell; an artifact is extractable only when all cells in its rectangle are marked.", "Store excavated cells in a hash set and test each artifact's full cell range, or count digs per artifact."],
+    "pitfall": "Checking only the corners of an artifact's rectangle instead of every cell it occupies."
+  },
+  {
+    "name": "Spiral Matrix IV",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/spiral-matrix-iv",
+    "difficulty": "Medium",
+    "ask": "Given m,n and the head of a linked list, fill an m×n matrix in clockwise spiral order starting at (0,0); pad any leftover cells with -1. m×n up to 1e5.",
+    "concepts": ["spiral traversal", "boundary pointers", "linked list consumption"],
+    "atlas": [],
+    "hints": ["This is a spiral fill: walk the top row, right column, bottom row, left column, then shrink the four boundaries.", "Re-check bounds before each of the four walks to avoid double-emitting on single-row or single-column matrices."],
+    "pitfall": "Emitting the bottom row or left column again when the matrix has collapsed to one row or one column."
+  },
+  {
+    "name": "Match Alphanumerical Pattern in Matrix I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/match-alphanumerical-pattern-in-matrix-i",
+    "difficulty": "Medium",
+    "ask": "In an m×n integer board, find the top-left corner of the first r×c submatrix matching a character pattern: digits must match exactly, letters map to unique integers 0–999 consistently. Return [i,j] or empty.",
+    "concepts": ["submatrix matching", "bijective mapping", "pattern search"],
+    "atlas": [],
+    "hints": ["Try every possible top-left position; for each, build and verify a digit/letter mapping as you scan cells.", "A letter's first occurrence fixes its value; later occurrences must agree, and two letters can never share a value."],
+    "pitfall": "Accepting a mapping where two different letters map to the same integer."
+  },
+  {
+    "name": "Find the Minimum Area to Cover All Ones II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-minimum-area-to-cover-all-ones-ii",
+    "difficulty": "Hard",
+    "ask": "Given a binary grid up to 30×30 with at least three 1s, partition coverage into three non-overlapping axis-aligned rectangles (boundaries may touch) covering all 1s; minimize the sum of their areas.",
+    "concepts": ["rectangle partition", "DP over splits", "binary grid"],
+    "atlas": [],
+    "hints": ["The three rectangles are non-overlapping, so think of cutting the grid by horizontal or vertical lines into regions each handled by one rectangle.", "A rectangle's minimal area for a region is the bounding box of the 1s inside it; search over split positions."],
+    "pitfall": "Allowing rectangles to overlap in the search, or forgetting that a region with no 1s still needs no rectangle."
+  },
+  {
+    "name": "Total Characters in String After Transformations II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/total-characters-in-string-after-transformations-ii",
+    "difficulty": "Hard",
+    "ask": "Given string s (up to 1e5), t up to 1e9 transformations, and nums[26] (1–25), each character expands into nums[c-'a'] consecutive cyclic letters; return final length mod 1e9+7.",
+    "concepts": ["linear recurrence", "matrix exponentiation", "modular arithmetic"],
+    "atlas": [],
+    "hints": ["Only the count of each letter matters, not their order; track a 26-length count vector across transformations.", "Because t is huge, the per-step linear map must be exponentiated (fast matrix power) rather than applied t times."],
+    "pitfall": "Applying transformations one character at a time or simulating the string directly, which explodes in size."
+  },
+  {
+    "name": "Sort Matrix by Diagonals",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sort-matrix-by-diagonals",
+    "difficulty": "Medium",
+    "ask": "Given an n×n integer matrix, sort each diagonal: bottom-left triangle including the main diagonal non-increasing, top-right triangle excluding the main diagonal non-decreasing. n up to 10.",
+    "concepts": ["diagonal traversal", "in-place sorting", "direction split"],
+    "atlas": [],
+    "hints": ["Diagonals are identified by r-c (or r+c); group cells by that key, sort each group, then write back in the same diagonal order.", "The main diagonal belongs to the non-increasing group; everything strictly above it is non-decreasing."],
+    "pitfall": "Sorting all diagonals the same way, or misclassifying which side of the main diagonal a diagonal belongs to."
+  },
+  {
+    "name": "Execution of All Suffix Instructions Staying in a Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/execution-of-all-suffix-instructions-staying-in-a-grid",
+    "difficulty": "Medium",
+    "ask": "On an n×n grid, a robot starts at startPos and runs suffixes of instruction string s (L/R/U/D). For each start index i, count how many instructions execute before leaving the grid or finishing. Return per-i counts.",
+    "concepts": ["suffix simulation", "grid bounds", "reverse scan"],
+    "atlas": [],
+    "hints": ["Process start indices from last to first, maintaining the robot's position after the current suffix.", "If the first move of suffix i stays in bounds, its count is 1 plus the count for suffix i+1 from the new position; otherwise 0."],
+    "pitfall": "Re-simulating each suffix from scratch, giving O(m²) instead of one reverse pass."
+  },
+  {
+    "name": "Image Overlap",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/image-overlap",
+    "difficulty": "Medium",
+    "ask": "Given two n×n binary matrices (n≤30), translate one (no rotation) horizontally/vertically by any amount, erasing out-of-bounds cells; maximize the number of positions where both have 1.",
+    "concepts": ["translation", "coordinate differences", "frequency map"],
+    "atlas": [],
+    "hints": ["An overlap occurs for pairs of 1-cells whose relative offset matches; count how many 1-pairs share each offset.", "Collect coordinates of 1s in each image and tally (r1-r2, c1-c2) differences in a map."],
+    "pitfall": "Trying all O(n⁴) translations by brute force instead of grouping by offset."
+  },
+  {
+    "name": "Bomb Enemy",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/bomb-enemy",
+    "difficulty": "Medium",
+    "ask": "Given an m×n grid of 'W' (wall), 'E' (enemy), '0' (empty), place one bomb in an empty cell to destroy enemies in its row and column until walls; maximize destroyed enemies. m,n up to 500.",
+    "concepts": ["line of sight", "wall barriers", "row/column passes"],
+    "atlas": ["A18"],
+    "hints": ["Enemies are counted per contiguous segment between walls, not per whole row/column.", "Do one pass per row to assign each empty cell a row-enemy count, then one pass per column to add the column count and take the max."],
+    "pitfall": "Counting all enemies in a row/column ignoring walls that block the blast."
+  },
+  {
+    "name": "Find the Degree of Each Vertex",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-degree-of-each-vertex",
+    "difficulty": "Easy",
+    "ask": "Given an n×n symmetric 0/1 adjacency matrix (no self-loops) for an undirected graph, return the degree of each vertex. n≤100.",
+    "concepts": ["adjacency matrix", "row sum", "graph degree"],
+    "atlas": [],
+    "hints": ["In an adjacency matrix, the degree of vertex i is simply the sum of row i.", "Since the matrix is symmetric with zero diagonal, each edge is counted once per endpoint."],
+    "pitfall": "Double-counting edges by summing both the row and column, or including the diagonal."
+  },
+  {
+    "name": "Maximum Consistent Columns in a Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-consistent-columns-in-a-grid",
+    "difficulty": "Hard",
+    "ask": "Given an m×n integer matrix and a limit, select a subsequence of columns (in order) maximizing length such that in every row the absolute difference between consecutive selected columns' values is at most limit. m,n≤250.",
+    "concepts": ["column subsequence", "consistency constraint", "longest path/DAG"],
+    "atlas": ["H6"],
+    "hints": ["Two columns can be adjacent in the selection only if they are consistent across all rows; this defines a directed edge between column indices.", "The answer is the longest chain of columns where each step satisfies the per-row bound, solvable as longest path in a DAG."],
+    "pitfall": "Treating it as a simple longest increasing subsequence on a single row, ignoring the other rows' constraints."
+  },
+  {
+    "name": "Matrix Cells in Distance Order",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/matrix-cells-in-distance-order",
+    "difficulty": "Easy",
+    "ask": "Given rows, cols and a center (rCenter,cCenter), return all cell coordinates ordered by nondecreasing Manhattan distance from the center. rows,cols≤100.",
+    "concepts": ["Manhattan distance", "bucket sort by distance", "ordering"],
+    "atlas": [],
+    "hints": ["Manhattan distances range from 0 to rows+cols-2, so bucket cells by distance and emit buckets in increasing order.", "Ties within a distance may appear in any order, so no secondary sort is needed."],
+    "pitfall": "Sorting all cells with a general comparator when a counting/bucket pass is simpler and sufficient."
+  },
+  {
+    "name": "Create Grid With Exactly One Path",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/create-grid-with-exactly-one-path",
+    "difficulty": "Easy",
+    "ask": "Given m,n (≤25), construct an m×n grid of '.' and '#' such that there is exactly one valid right/down path from (0,0) to (m-1,n-1). Return any valid grid.",
+    "concepts": ["path counting", "grid construction", "obstacle placement"],
+    "atlas": ["E7"],
+    "hints": ["A single forced corridor from start to end yields exactly one path; block every cell that would create an alternative route.", "Make the first row and first column (or a staircase) the only open cells, with all other cells blocked."],
+    "pitfall": "Leaving an extra opening that creates a second distinct path, or blocking the start/end cell."
+  },
+  {
+    "name": "Create Grid With Exactly K Paths I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/create-grid-with-exactly-k-paths-i",
+    "difficulty": "Medium",
+    "ask": "Given m,n (≤10) and k (≤4), construct an m×n grid of '.'/'#' with exactly k distinct right/down paths from (0,0) to (m-1,n-1), or return empty if impossible.",
+    "concepts": ["path counting", "grid construction", "small k"],
+    "atlas": ["E7"],
+    "hints": ["With small k, you can shape a small open region whose path count equals k by combining a few independent choices.", "Count paths on a candidate grid with DP to verify it has exactly k before returning."],
+    "pitfall": "Returning a grid without verifying its path count, or assuming any k is achievable for given dimensions."
+  },
+  {
+    "name": "Check if Move is Legal",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-move-is-legal",
+    "difficulty": "Medium",
+    "ask": "On an 8×8 board of '.', 'W', 'B', given an empty target cell and a color, decide if placing that color creates at least one good line: 3+ cells in a straight direction with the new cell as an endpoint, the other endpoint the same color, and all between opposite color.",
+    "concepts": ["Othello/Reversi", "line scanning", "8 directions"],
+    "atlas": [],
+    "hints": ["For each of the 8 directions from the target cell, walk until you hit a wall/non-opposite cell and check the endpoint condition.", "A good line requires the first cell in that direction to be opposite color and the terminating cell to be your color."],
+    "pitfall": "Treating a line with an empty cell or same-color cell in the middle as valid."
+  }
+]

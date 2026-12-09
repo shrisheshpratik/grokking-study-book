@@ -1,0 +1,62 @@
+{
+  "num": 24,
+  "id": "knowing-what-to-track",
+  "title": "Knowing What to Track",
+  "tagline": "The meta-pattern: identify the MINIMUM state the question needs — a count, an index, a running extreme — and track exactly that.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["I3", "A16", "A17", "A18", "I6"],
+  "sections": [
+    {
+      "h": "State minimization as a design skill",
+      "md": "Many 'hard' problems are easy once you name the right running variable. The brute force tracks everything (all subarrays, all pairs); the insight tracks ONE aggregate that is sufficient:\n\n- Max subarray → best-ending-here (Kadane, A17).\n- Majority → candidate + surplus counter (Boyer–Moore, A16).\n- Stock profit → min-so-far + best profit.\n- Jump reach → farthest index.\n- Trapping water → left-max/right-max or two-pointer maxima (A18).\n- Product except self → left product pass + right running product (A18).\n\nAsk: 'what single number, updated in O(1), determines the answer for the prefix so far?' If none exists, ask for two (min AND max for product subarray), or a small map."
+    },
+    {
+      "h": "The tracking catalog",
+      "viz": {
+        "type": "table",
+        "title": "Kadane: two variables suffice for max subarray",
+        "height": 260,
+        "speed": 1500,
+        "frames": [
+          { "rows": [[-2, -2, -2]], "rowLabels": ["x=-2"], "colLabels": ["x", "best_end", "best"], "note": "best_end = max subarray sum ENDING here; best = global. Init with a[0], never 0." },
+          { "rows": [[-2, -2, -2], [1, 1, 1]], "rowLabels": ["x=-2", "x=1"], "colLabels": ["x", "best_end", "best"], "note": "x=1: max(1, -2+1)=1 → start fresh beats extending." },
+          { "rows": [[-2, -2, -2], [1, 1, 1], [-3, -2, 1], [4, 4, 4]], "rowLabels": ["x=-2", "x=1", "x=-3", "x=4"], "colLabels": ["x", "best_end", "best"], "note": "x=4 resets best_end to 4; global best follows." },
+          { "rows": [[-2, -2, -2], [1, 1, 1], [-3, -2, 1], [4, 4, 4], [-1, 3, 4], [2, 5, 5], [1, { "v": 6, "s": "ok" }, { "v": 6, "s": "ok" }]], "rowLabels": ["x=-2", "x=1", "x=-3", "x=4", "x=-1", "x=2", "x=1"], "colLabels": ["x", "best_end", "best"], "note": "The run [4,-1,2,1] sums to 6 — best_end carries it without storing the subarray." },
+          { "rows": [[-2, -2, -2], [1, 1, 1], [-3, -2, 1], [4, 4, 4], [-1, 3, 4], [2, 5, 5], [1, 6, 6], [-5, 1, 6], [4, 5, 6]], "rowLabels": ["x=-2", "x=1", "x=-3", "x=4", "x=-1", "x=2", "x=1", "x=-5", "x=4"], "colLabels": ["x", "best_end", "best"], "note": "<b>Answer 6.</b> O(n) time, O(1) space: the minimum sufficient state is exactly these two numbers." }
+        ]
+      },
+      "md": "| Question needs | Track | Update rule |\n|---|---|---|\n| best subarray sum | best_end, best | max(x, best_end+x) |\n| max product subarray | max_end, min_end | swap on negative |\n| majority > n/2 | cand, count | ±1, reset at 0 |\n| stock single transaction | min_price, profit | min/max |\n| reachability | farthest | max(farthest, i+a[i]) |\n| water trapped | lmax, rmax (or stack) | two-pointer maxima |\n| product except self | left[], right running | two passes |\n| duplicate within k | last index / window set | compare distance |\n| moving average / hits | deque of events | pop expired |\n| circular max subarray | total, min_end | total − min (edge: all neg) |\n\nEach row is a recognition trigger: match the question to the row, then the code is five lines."
+    },
+    {
+      "h": "Why two passes or two variables suffice",
+      "md": "When each position needs BOTH sides (product except self, candy, rain water), split into directional aggregates: pass 1 left-to-right, pass 2 right-to-left combining on the fly (often folding pass 2 into one running variable for O(1) space). The invariant: after pass 1, L[i] knows everything strictly left; pass 2 supplies the right.\n\nCandy: left-to-right ensures increasing runs; right-to-left fixes decreasing runs with max() — two local rules compose into the global minimum."
+    },
+    {
+      "h": "When tracking needs a structure, not a variable",
+      "md": "If the sufficient state is 'the k-th best so far' → heap (C1); 'the median' → two heaps (C3); 'the max in a sliding window' → monotonic deque (A9); 'counts of prefixes' → hash map (A11); 'last occurrence per key' → index map (I3). The skill is choosing the SMALLEST structure that preserves the answer — variable < deque/heap < map < full history.\n\n:::idea Interview phrasing\n'I only need to track X, because Y is determined by it' — that sentence is the optimization proof, and it is what separates pattern-knowers from memorizers.\n:::"
+    }
+  ],
+  "template": {
+    "title": "Kadane / majority / product-except-self",
+    "src": "def max_subarray(a):\n    best_end = best = a[0]\n    for x in a[1:]:\n        best_end = max(x, best_end + x)\n        best = max(best, best_end)\n    return best\n\ndef majority(a):\n    cand, count = None, 0\n    for x in a:\n        if count == 0: cand = x\n        count += 1 if x == cand else -1\n    return cand\n\ndef product_except_self(a):\n    n = len(a)\n    out = [1] * n\n    p = 1\n    for i in range(n):\n        out[i] = p; p *= a[i]\n    p = 1\n    for i in range(n - 1, -1, -1):\n        out[i] *= p; p *= a[i]\n    return out"
+  },
+  "complexity": [
+    ["Single-variable trackers", "O(n)", "O(1)"],
+    ["Two-pass trackers", "O(n)", "O(1)–O(n)"],
+    ["Structure-backed tracking", "O(n log n) / O(n)", "O(k)/O(n)"]
+  ],
+  "pitfalls": [
+    "Kadane initialized to 0 (fails all-negative arrays).",
+    "Max product: forgetting min_end (negatives flip).",
+    "Circular Kadane: all-negative case returns 0 via total−min.",
+    "Boyer–Moore: assuming guarantee without verification pass when not promised.",
+    "Candy: single pass (decreasing runs violated).",
+    "Tracking full history when a running aggregate suffices (space waste)."
+  ],
+  "selfTest": [
+    { "q": "Why does max-product subarray need TWO running variables?", "a": "A negative multiplier turns the smallest (most negative) product into the largest; max alone loses that candidate." },
+    { "q": "Boyer–Moore: what does the counter represent?", "a": "Surplus of the candidate over all other values in the scanned prefix (pairing-off cancellation)." },
+    { "q": "Product except self in O(1) extra space (output excluded): how?", "a": "Left products into output; then right-to-left running product multiplied in place." }
+  ],
+  "problems": []
+}

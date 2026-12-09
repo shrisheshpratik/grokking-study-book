@@ -1,0 +1,24 @@
+{
+  "rules": [
+    "**n ≤ 20** → exponential is legal: backtracking, subsets, bitmask DP.",
+    "**n ≤ 1,000–5,000** → O(n²) is legal: 2-D DP, all-pairs scans.",
+    "**n ≤ 10^5–10^6** → you need O(n log n) or O(n): sort+sweep, heaps, pointers, windows, prefix sums.",
+    "**Sorted input** → binary search, converging pointers, greedy pairing, duplicate adjacency.",
+    "**\"Contiguous subarray/substring\"** → sliding window, prefix sum, or Kadane.",
+    "**\"kth largest/smallest/frequent\"** → size-k heap or quickselect.",
+    "**\"All subsets/permutations/partitions\"** → backtracking or cascading.",
+    "**\"Count ways / min-max cost with choices\"** → DP: define state + transition.",
+    "**\"Fewest steps / shortest unweighted\"** → BFS; configurations as states → state-space BFS.",
+    "**\"Dependencies / ordering\"** → topological sort.",
+    "**\"Connectivity / groups / merges\"** → union-find, DFS or BFS.",
+    "**\"Prefix / autocomplete / dictionary\"** → trie.",
+    "**\"Stream / online / median\"** → heaps, two heaps, monotonic structures.",
+    "**\"In-place, O(1) space\"** → pointer rewiring, cyclic sort, XOR, two-pass scans.",
+    "**\"Next greater/smaller\"** → monotonic stack.",
+    "**\"Range queries + updates\"** → prefix sum (static), Fenwick, segment tree (dynamic).",
+    "**\"Overlapping time ranges\"** → sort + merge, sweep line, or heap.",
+    "**\"Minimize the maximum / maximize the minimum\"** → binary search on the answer.",
+    "**\"Grid islands/regions\"** → grid-as-graph DFS/BFS/union-find.",
+    "**\"Weighted shortest path\"** → Dijkstra; negative edges → Bellman–Ford; 0/1 weights → deque BFS."
+  ]
+}

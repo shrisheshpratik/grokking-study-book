@@ -1,0 +1,211 @@
+[
+ {
+  "name": "Happy Number",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/happy-number",
+  "difficulty": "Easy",
+  "ask": "Given n, repeatedly replace it with the sum of the squares of its decimal digits; decide whether the sequence eventually reaches 1 or enters a cycle. The O(1) space constraint rules out a visited set.",
+  "concepts": [
+   "functional graph",
+   "Floyd cycle detection",
+   "digit square sum"
+  ],
+  "atlas": [
+   "A4"
+  ],
+  "hints": [
+   "Each number maps deterministically to its next value, so repeated iteration forms a functional graph with a tail and possibly a cycle.",
+   "Use slow and fast iteration to detect the cycle; reaching 1 is the happy termination, while any other cycle means the number is unhappy."
+  ],
+  "pitfall": "Treating 0 as a valid terminal or assuming every unhappy loop passes through 4 can hide edge cases; verify the meeting point represents the real cycle."
+ },
+ {
+  "name": "Linked List Cycle",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/linked-list-cycle",
+  "difficulty": "Easy",
+  "ask": "Given the head of a singly linked list, decide whether any node is reachable again by following next pointers. The required O(1) auxiliary space rules out marking or hashing nodes.",
+  "concepts": [
+   "Floyd cycle detection",
+   "pointer chasing",
+   "linked list"
+  ],
+  "atlas": [
+   "A4"
+  ],
+  "hints": [
+   "A cycle makes the fast pointer catch up to the slow one; the shape to notice is repeated next-pointer traversal with two speeds.",
+   "If fast reaches null, there is no cycle; if the two pointers ever point to the same node, a cycle exists."
+  ],
+  "pitfall": "Moving fast two steps without checking the intermediate null pointer causes null dereferences on acyclic tails."
+ },
+ {
+  "name": "Middle of the Linked List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/middle-of-the-linked-list",
+  "difficulty": "Easy",
+  "ask": "Return the middle node of a singly linked list; if there are two middles, return the second. The goal is O(n) time and O(1) space.",
+  "concepts": [
+   "slow/fast pointers",
+   "midpoint",
+   "even-length convention"
+  ],
+  "atlas": [
+   "A5"
+  ],
+  "hints": [
+   "Advance one pointer twice as fast; when the faster one exhausts the list, the slower one has covered half the distance.",
+   "Decide the stopping condition before coding: for even length, the second middle is reached when fast becomes null, not when fast.next becomes null."
+  ],
+  "pitfall": "Using fast.next != null as the loop condition returns the first middle on even lists instead of the required second."
+ },
+ {
+  "name": "Circular Array Loop",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/circular-array-loop",
+  "difficulty": "Medium",
+  "ask": "Given a circular array of nonzero ints where each entry says how many steps to move (positive forward, negative backward, wrapping), determine whether a valid cycle exists with length greater than 1 and all moves in the same direction.",
+  "concepts": [
+   "functional graph",
+   "cycle validation",
+   "direction consistency"
+  ],
+  "atlas": [
+   "A4"
+  ],
+  "hints": [
+   "Each index maps to exactly one next index, so the array is a functional graph; a cycle may be valid or invalid based on direction and length.",
+   "While traversing, reject paths that change direction or close into a one-step self-loop; mark visited positions to avoid repeated work."
+  ],
+  "pitfall": "A single element pointing to itself counts as a cycle in naive traversal but is invalid because cycle length must exceed 1."
+ },
+ {
+  "name": "Find The Duplicate Number",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-duplicate-number",
+  "difficulty": "Medium",
+  "ask": "Given n+1 integers in [1,n] with at least one duplicate (possibly repeated many times), find a duplicate without modifying the array and using O(1) extra space.",
+  "concepts": [
+   "functional graph",
+   "Floyd cycle detection",
+   "value-as-index"
+  ],
+  "atlas": [
+   "A4"
+  ],
+  "hints": [
+   "Treat each value as a pointer to an index; the duplicate creates a node with multiple predecessors, forming a cycle in this implicit graph.",
+   "Detect the cycle with slow and fast pointers, then reset one pointer to the start and advance both one step to locate the entry, which is the duplicate."
+  ],
+  "pitfall": "Assuming the duplicate appears exactly twice breaks when one value repeats many times; the graph still has one cycle entry."
+ },
+ {
+  "name": "Palindrome Linked List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/palindrome-linked-list",
+  "difficulty": "Easy",
+  "ask": "Decide whether a singly linked list reads the same forward and backward, ideally in O(n) time and O(1) space.",
+  "concepts": [
+   "midpoint",
+   "in-place reversal",
+   "two-pointer compare"
+  ],
+  "atlas": [
+   "A5"
+  ],
+  "hints": [
+   "Find the middle, reverse the second half, then compare the first half with the reversed second half.",
+   "The comparison only needs to cover the shorter half; restoring the reversed portion afterward avoids mutating the caller's list."
+  ],
+  "pitfall": "Forgetting to restore the list, or mishandling odd length where the middle node is skipped, leaves the input altered or causes a mismatched comparison."
+ },
+ {
+  "name": "Linked List Cycle III",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/linked-list-cycle-iii",
+  "difficulty": "Medium",
+  "ask": "Given head, return the number of nodes in the cycle, or 0 if none. The solution should use O(1) extra space.",
+  "concepts": [
+   "cycle length",
+   "Floyd meeting point",
+   "pointer chasing"
+  ],
+  "atlas": [
+   "A4"
+  ],
+  "hints": [
+   "First establish whether a cycle exists; once pointers meet, the distance from the meeting point back to itself around the cycle is the length.",
+   "Keep one pointer fixed at the meeting node and advance another one step at a time until they meet again; count those steps."
+  ],
+  "pitfall": "Counting from the head or using the tail distance instead of traversing only the cycle produces lengths off by the tail size."
+ },
+ {
+  "name": "Linked List Cycle IV",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/linked-list-cycle-iv",
+  "difficulty": "Medium",
+  "ask": "Detect a cycle in a singly linked list and remove it in place while preserving node order; return head. The solution should use O(1) space.",
+  "concepts": [
+   "cycle entry",
+   "Floyd detection",
+   "pointer rewiring"
+  ],
+  "atlas": [
+   "A4"
+  ],
+  "hints": [
+   "Locate the cycle entry by resetting one pointer to head after detection and advancing both one step.",
+   "To break the cycle, find the node just before the entry along the cycle and set its next to null; traversal order stays intact."
+  ],
+  "pitfall": "Setting the meeting node's next to null, or any node other than the predecessor of entry, can drop part of the list or leave a smaller cycle."
+ },
+ {
+  "name": "Maximum Twin Sum of a Linked List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-twin-sum-of-a-linked-list",
+  "difficulty": "Medium",
+  "ask": "Given even n, pair node i with node n-1-i and return the maximum sum over all twin pairs. Aim for O(n) time and O(1) space.",
+  "concepts": [
+   "midpoint",
+   "in-place reversal",
+   "twin pairing"
+  ],
+  "atlas": [
+   "A5"
+  ],
+  "hints": [
+   "The twins are symmetric around the center; after finding the middle, reversing the second half makes each twin pair adjacent.",
+   "Walk both halves together, summing corresponding nodes, and track the maximum without storing all values."
+  ],
+  "pitfall": "Splitting at the wrong middle for even length pairs a node with itself or skips a pair, changing the maximum."
+ },
+ {
+  "name": "Split a Circular Linked List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/split-a-circular-linked-list",
+  "difficulty": "Medium",
+  "ask": "Split a circular singly linked list into two circular lists: first ceil(n/2) nodes in order, then the rest in order; return both heads. The solution should use O(1) space.",
+  "concepts": [
+   "circular list",
+   "midpoint",
+   "pointer rewiring"
+  ],
+  "atlas": [
+   "A5"
+  ],
+  "hints": [
+   "Find the middle of the circular sequence, then break the circle at two points to form two independent circular lists.",
+   "Because the list wraps, first convert the problem to a linear middle-finding step by temporarily treating the start as an end, then reconnect tails to heads."
+  ],
+  "pitfall": "Rewiring only one tail or forgetting to close the second list leaves one list still attached to the other."
+ },
+ {
+  "name": "Delete the Middle Node of a Linked List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/delete-the-middle-node-of-a-linked-list",
+  "difficulty": "Medium",
+  "ask": "Delete the node at index floor(n/2) (0-based) from a singly linked list and return head. The solution should run in O(n) time and O(1) space.",
+  "concepts": [
+   "midpoint",
+   "dummy head",
+   "deletion"
+  ],
+  "atlas": [
+   "A5"
+  ],
+  "hints": [
+   "Use slow and fast pointers to reach the node just before the middle, then bypass the middle with next.",
+   "A dummy head before the real head avoids special-casing deletion of the first node; keep slow one step behind the midpoint."
+  ],
+  "pitfall": "Deleting by value or advancing slow to the middle itself removes the wrong node when n is 1 or 2, and lacks a predecessor for head deletion."
+ }
+]

@@ -1,0 +1,782 @@
+[
+  {
+    "name": "Minimum Length of Anagram Concatenation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-length-of-anagram-concatenation",
+    "difficulty": "Medium",
+    "ask": "Given a string s formed by concatenating one or more anagrams of an unknown string t, return the minimum possible length of t. s has up to 10^5 lowercase letters.",
+    "concepts": ["frequency GCD", "anagram", "divisor"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: frequency counts of each letter, so the candidate length of t is a common divisor of all counts.",
+      "The minimum t length is the GCD of the per-letter frequencies; verify that s length is divisible by it."
+    ],
+    "pitfall": "Returning the smallest frequency instead of the GCD of all frequencies yields wrong minimums when counts share a larger common divisor."
+  },
+  {
+    "name": "Permutation Difference between Two Strings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/permutation-difference-between-two-strings",
+    "difficulty": "Easy",
+    "ask": "Given s with unique characters and t a permutation of s, return the sum of absolute index differences of each character between the two strings. s length up to 26.",
+    "concepts": ["position map", "absolute difference"],
+    "atlas": ["I1", "I3"],
+    "hints": [
+      "What must be stored for the future: the index of each character in s, keyed by character, so its position in t is compared in O(1).",
+      "Build a char-to-index map from s, then sum abs(map[c] - i) while scanning t."
+    ],
+    "pitfall": "Using character code arithmetic instead of positions, or forgetting the absolute value, gives signed or incorrect totals."
+  },
+  {
+    "name": "Better Compression of String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/better-compression-of-string",
+    "difficulty": "Medium",
+    "ask": "Given a compressed string where each character is followed by its frequency, produce a better compression: each distinct character once, in alphabetical order, followed by the sum of its frequencies. Compressed length up to 6*10^4.",
+    "concepts": ["frequency sum", "alphabetical order", "parsing"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: accumulated frequency per character, keyed by character, so duplicates across the input collapse into one total.",
+      "Parse character-digit runs, add to a per-character total, then emit characters in sorted order with their totals."
+    ],
+    "pitfall": "Treating multi-digit frequencies as single digits, or not merging repeated characters, corrupts the summed totals."
+  },
+  {
+    "name": "Find Occurrences of an Element in an Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-occurrences-of-an-element-in-an-array",
+    "difficulty": "Medium",
+    "ask": "Given nums, queries, and x, for each query return the index of the queries[i]-th occurrence of x in nums, or -1 if fewer exist. nums and queries up to 10^5.",
+    "concepts": ["occurrence list", "index lookup"],
+    "atlas": ["I3"],
+    "hints": [
+      "What must be stored for the future: the list of indices where x occurs, keyed by value, so the k-th occurrence is a direct lookup.",
+      "Precompute positions of x once; answer each query by indexing that list, returning -1 when out of range."
+    ],
+    "pitfall": "Scanning nums for every query is O(n*q); precomputing positions avoids repeated work."
+  },
+  {
+    "name": "Find the Number of Distinct Colors Among the Balls",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-number-of-distinct-colors-among-the-balls",
+    "difficulty": "Medium",
+    "ask": "Given limit and queries assigning colors to balls, after each query return the number of distinct colors among all balls, with reassignment replacing prior colors. Up to 10^5 queries.",
+    "concepts": ["color counts", "distinct tracking"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: how many balls currently have each color, keyed by color, plus each ball's current color, so distinct count updates in O(1).",
+      "On reassignment, decrement the old color's count and remove it from distinct tracking when it hits zero, then increment the new color."
+    ],
+    "pitfall": "Counting distinct colors by scanning all balls each query is O(limit) per query; maintain per-color counts instead."
+  },
+  {
+    "name": "Count Pairs That Form a Complete Day I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-pairs-that-form-a-complete-day-i",
+    "difficulty": "Easy",
+    "ask": "Given hours, count index pairs i<j where hours[i]+hours[j] is a multiple of 24. hours length up to 100.",
+    "concepts": ["modulo 24", "complement counting"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: counts of hours modulo 24 seen so far, keyed by remainder, so each new hour pairs with its complement remainder.",
+      "For remainder r, its partner is (24-r) mod 24; add count[partner] then increment count[r]."
+    ],
+    "pitfall": "Pairing r with 24-r without handling r=0 (partner 0) double-counts or misses zero-remainder pairs."
+  },
+  {
+    "name": "Delete Nodes From Linked List Present in Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/delete-nodes-from-linked-list-present-in-array",
+    "difficulty": "Medium",
+    "ask": "Given nums and a singly linked list head, remove all nodes whose value appears in nums and return the new head. Up to 10^5 nodes and unique nums.",
+    "concepts": ["value set", "linked list traversal"],
+    "atlas": ["I2"],
+    "hints": [
+      "What must be stored for the future: membership of values to delete in a set, so each node is tested in O(1).",
+      "Walk the list with a dummy head, unlinking nodes whose value is in the set while preserving the rest."
+    ],
+    "pitfall": "Deleting the head without a dummy sentinel, or not updating the previous pointer after deletion, corrupts the list."
+  },
+  {
+    "name": "Count Almost Equal Pairs I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-almost-equal-pairs-i",
+    "difficulty": "Medium",
+    "ask": "Given nums of up to 100 positive integers, count pairs i<j that are almost equal: equal after swapping at most one digit pair in at most one number, with leading-zero padding allowed. Values up to 10^6.",
+    "concepts": ["digit swap", "normalization", "pair counting"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: a canonical key per value (or its one-swap variants), so almost-equal values collapse into groups.",
+      "For each number generate itself plus all numbers reachable by one digit swap, then count pairs sharing a group."
+    ],
+    "pitfall": "Generating swaps for both numbers independently double-counts pairs; normalize by considering swaps in only one number."
+  },
+  {
+    "name": "Report Spam Message",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/report-spam-message",
+    "difficulty": "Medium",
+    "ask": "Given message words and bannedWords, return true if at least two words in message appear in bannedWords. Both arrays up to 10^5, words up to 15 chars.",
+    "concepts": ["banned set", "threshold count"],
+    "atlas": ["I2"],
+    "hints": [
+      "What must be stored for the future: banned words in a set, so each message word is tested in O(1).",
+      "Count message words present in the set and return true once the count reaches 2."
+    ],
+    "pitfall": "Counting duplicate banned occurrences or not early-exiting still works but wastes time; the threshold is on distinct message positions."
+  },
+  {
+    "name": "Minimum Total Operations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-total-operations",
+    "difficulty": "Easy",
+    "ask": "Given nums, in one operation add x to any prefix; return the minimum operations to make all elements equal. nums up to 10^5, values up to 10^9.",
+    "concepts": ["prefix differences", "operation count"],
+    "atlas": ["I3"],
+    "hints": [
+      "What must be stored for the future: the running difference between adjacent elements, so each positive increase requires a new operation.",
+      "The answer is the sum of positive adjacent differences, including the first element if positive relative to zero."
+    ],
+    "pitfall": "Counting every element change instead of only positive increases overcounts operations."
+  },
+  {
+    "name": "Rearrange K Substrings to Form Target String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rearrange-k-substrings-to-form-target-string",
+    "difficulty": "Medium",
+    "ask": "Given s and t of equal length divisible by k, split s into k equal substrings and decide whether they can be rearranged to form t. Lengths up to 2*10^5.",
+    "concepts": ["substring multiset", "anagram of blocks"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: counts of each k-length block of s, keyed by block string, so t's blocks are matched as a multiset.",
+      "Split both strings into k-length chunks and compare block frequency maps for equality."
+    ],
+    "pitfall": "Comparing sorted characters instead of fixed-size blocks ignores the required block boundaries."
+  },
+  {
+    "name": "Maximum Students on a Single Bench",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-students-on-a-single-bench",
+    "difficulty": "Easy",
+    "ask": "Given students as [student_id, bench_id] pairs, return the maximum number of unique students on any single bench, or 0 if empty. Up to 100 pairs.",
+    "concepts": ["per-bench set", "unique count"],
+    "atlas": ["I1", "I2"],
+    "hints": [
+      "What must be stored for the future: sets of student ids per bench, keyed by bench id, so unique counts are maintained.",
+      "Group students by bench using a set per bench, then take the maximum set size."
+    ],
+    "pitfall": "Counting raw pairs instead of unique students double-counts a student appearing twice on one bench."
+  },
+  {
+    "name": "Closest Equal Element Queries",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/closest-equal-element-queries",
+    "difficulty": "Medium",
+    "ask": "Given a circular array nums and queries, for each query index find the minimum circular distance to another index with the same value, or -1. nums up to 10^5.",
+    "concepts": ["position lists", "circular distance"],
+    "atlas": ["I3"],
+    "hints": [
+      "What must be stored for the future: sorted index lists per value, keyed by value, so nearest equal neighbors are found by binary search.",
+      "For each value's index list, for a query position find the predecessor and successor (with wraparound) and take the min circular gap."
+    ],
+    "pitfall": "Ignoring wraparound or using unsorted index lists yields incorrect nearest distances."
+  },
+  {
+    "name": "Maximum Unique Subarray Sum After Deletion",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-unique-subarray-sum-after-deletion",
+    "difficulty": "Easy",
+    "ask": "Given nums, you may delete any elements, then choose a contiguous subarray of the remainder with all unique elements; return its maximum sum. nums up to 100, values in [-100,100].",
+    "concepts": ["unique subarray", "max sum", "deletion"],
+    "atlas": ["I2"],
+    "hints": [
+      "What must be stored for the future: a set of values in the current window, so uniqueness is tested in O(1).",
+      "Since deletions are free, the best is the maximum-sum contiguous run of distinct values in the original array."
+    ],
+    "pitfall": "Assuming deletions allow arbitrary non-contiguous selection; the chosen subarray must remain contiguous after deletions."
+  },
+  {
+    "name": "Maximize Score After Pair Deletions",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-score-after-pair-deletions",
+    "difficulty": "Medium",
+    "ask": "Given nums, repeatedly delete either the first two, last two, or first and last elements, scoring the sum of deleted pair; return the maximum total score. nums up to 10^5.",
+    "concepts": ["DP", "pair deletion", "prefix sums"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: best scores for subranges, keyed by (l,r), so overlapping deletions are compared.",
+      "DP over intervals: dp[l][r] = max of the three deletion choices plus the best of the remaining middle."
+    ],
+    "pitfall": "Greedy deletion of the largest pair is not optimal because it affects which future pairs remain."
+  },
+  {
+    "name": "Find the Most Common Response",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-most-common-response",
+    "difficulty": "Medium",
+    "ask": "Given responses lists, count each response at most once per list; return the response appearing in the most lists, tie-broken lexicographically smallest. Up to 1000 lists.",
+    "concepts": ["per-list dedup", "global frequency"],
+    "atlas": ["I1", "I2"],
+    "hints": [
+      "What must be stored for the future: a set of responses per list for dedup, plus global counts keyed by response, so each list contributes at most one.",
+      "For each list, dedupe its responses with a set, then increment global counts for those unique responses."
+    ],
+    "pitfall": "Counting repeated responses within the same list inflates frequencies and breaks the at-most-once rule."
+  },
+  {
+    "name": "Minimum Steps to Convert String with Operations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-steps-to-convert-string-with-operations",
+    "difficulty": "Hard",
+    "ask": "Given equal-length word1 and word2, partition word1 into contiguous substrings; per substring you may replace, swap, or reverse (cost 1 each) to match word2. Return minimum total operations. Length up to 100.",
+    "concepts": ["partition DP", "anagram check", "operation cost"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: whether substrings are anagrams and their minimal edit cost, keyed by interval.",
+      "A substring can become its target with 0 ops if anagram, 1 if one replace/swap/reverse suffices; use DP over partitions."
+    ],
+    "pitfall": "Assuming each operation applies to the whole string rather than per-partition substrings changes the cost model."
+  },
+  {
+    "name": "Count Special Triplets",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-special-triplets",
+    "difficulty": "Medium",
+    "ask": "Given nums, count triplets i<j<k with nums[i]=2*nums[j] and nums[k]=2*nums[j]. nums up to 10^5, values up to 10^5.",
+    "concepts": ["middle pivot", "left/right counts"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: counts of values to the left and right of each pivot, keyed by value, so pairs are multiplied.",
+      "For each j as middle, multiply count_left[2*nums[j]] by count_right[2*nums[j]] and sum."
+    ],
+    "pitfall": "Using total counts without splitting by position counts pairs where indices are out of order."
+  },
+  {
+    "name": "Smallest Common Region",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-common-region",
+    "difficulty": "Medium",
+    "ask": "Given region containment lists and two regions, return the smallest region containing both. Up to 10^4 regions.",
+    "concepts": ["parent map", "ancestor path"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: the parent of each region, keyed by region, so ancestors of one region are collected.",
+      "Walk from region1 to the root collecting ancestors, then walk from region2 upward until hitting a collected ancestor."
+    ],
+    "pitfall": "Assuming direct containment only and not propagating indirect containment misses the true common ancestor."
+  },
+  {
+    "name": "Convert Number Words to Digits",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/convert-number-words-to-digits",
+    "difficulty": "Medium",
+    "ask": "Given a lowercase string, scan left to right identifying words 'zero'..'nine' and convert each to its digit, skipping non-matching fragments. Length up to 10^5.",
+    "concepts": ["word matching", "trie/map", "scan"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: a map from number words to digits, so each position checks the longest matching prefix.",
+      "At each index try matching the longest valid number word starting there; on match append the digit and advance."
+    ],
+    "pitfall": "Matching shorter words first (e.g., 'one' inside 'oneight') or not advancing past matches produces wrong digits."
+  },
+  {
+    "name": "Maximum Number of Matching Indices After Right Shifts",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-matching-indices-after-right-shifts",
+    "difficulty": "Medium",
+    "ask": "Given equal-length nums1 and nums2, you may right-shift nums1 any number of times; return the maximum number of indices i with nums1[i]==nums2[i]. Lengths up to 3000.",
+    "concepts": ["shift counting", "position map"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: for each value, lists of positions in nums2, so a value in nums1 at position i matches a shift determined by the difference.",
+      "For each i, for each occurrence j of nums1[i] in nums2, increment shift_count[(j-i) mod n]; answer is the max count."
+    ],
+    "pitfall": "Trying all n shifts naively is O(n^2) with high constant; counting by value positions achieves O(n^2) worst but with small work."
+  },
+  {
+    "name": "Digit Frequency Score",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/digit-frequency-score",
+    "difficulty": "Easy",
+    "ask": "Given positive integer n, compute the sum over distinct digits of digit * frequency. n up to 10^9.",
+    "concepts": ["digit frequency", "weighted sum"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: counts of each digit, keyed by digit, so each contributes digit*count once.",
+      "Count digits, then sum d*count[d] over distinct digits."
+    ],
+    "pitfall": "Summing digit*position instead of digit*frequency, or counting leading zeros, changes the score."
+  },
+  {
+    "name": "Unique Middle Element",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/unique-middle-element",
+    "difficulty": "Easy",
+    "ask": "Given an odd-length array, return true if the middle element appears exactly once. Length up to 100.",
+    "concepts": ["frequency", "middle check"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: frequency counts, so the middle value's count is checked in O(1).",
+      "Count occurrences; return count[middle]==1."
+    ],
+    "pitfall": "Checking uniqueness by scanning for duplicates of the middle only, without counting all occurrences, can miss a third occurrence."
+  },
+  {
+    "name": "Count Values With Equally Spaced Occurrences I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-values-with-equally-spaced-occurrences-i",
+    "difficulty": "Easy",
+    "ask": "Given nums up to 100, count distinct values that occur exactly 3 times at indices forming an arithmetic progression. Values up to 100.",
+    "concepts": ["index triples", "arithmetic progression"],
+    "atlas": ["I3"],
+    "hints": [
+      "What must be stored for the future: index lists per value, keyed by value, so the three occurrences are tested for equal spacing.",
+      "For each value with exactly 3 occurrences, check i2-i1 == i3-i2."
+    ],
+    "pitfall": "Counting values with 3 occurrences but not checking equal spacing, or requiring exactly 3 when more may exist."
+  },
+  {
+    "name": "Count Values With Equally Spaced Occurrences II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-values-with-equally-spaced-occurrences-ii",
+    "difficulty": "Medium",
+    "ask": "Given nums up to 10^5, count distinct values occurring at least 3 times whose occurrence indices form an arithmetic progression. Values up to 10^9.",
+    "concepts": ["index progression", "arithmetic sequence"],
+    "atlas": ["I3"],
+    "hints": [
+      "What must be stored for the future: index lists per value, keyed by value, so consecutive index gaps are compared.",
+      "For each value, check that all consecutive occurrence-index differences are equal."
+    ],
+    "pitfall": "Only checking first and last gaps instead of all consecutive gaps misses non-arithmetic sequences."
+  },
+  {
+    "name": "Sentence Similarity",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sentence-similarity",
+    "difficulty": "Easy",
+    "ask": "Given sentence1, sentence2, and similarPairs, return true if same length and each corresponding word pair is similar (equal or listed in either order). Similarity is not transitive. Up to 1000 words.",
+    "concepts": ["pair set", "symmetric similarity"],
+    "atlas": ["I2"],
+    "hints": [
+      "What must be stored for the future: similar pairs in a set keyed by (a,b) and (b,a), so membership is O(1).",
+      "Check lengths equal, then for each index test equality or membership of either ordered pair."
+    ],
+    "pitfall": "Treating similarity as transitive or storing only one direction of each pair rejects valid matches."
+  },
+  {
+    "name": "People Whose Favorite Companies Are Not a Subset",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/people-whose-favorite-companies-are-not-a-subset",
+    "difficulty": "Medium",
+    "ask": "Given favoriteCompanies lists, return indices of people whose list is not a subset of any other person's list. Up to 100 people, 500 companies each.",
+    "concepts": ["subset test", "set comparison"],
+    "atlas": ["I2"],
+    "hints": [
+      "What must be stored for the future: each person's companies as a set, so subset checks are O(size).",
+      "For each person, check whether their set is a subset of any other distinct person's set."
+    ],
+    "pitfall": "Comparing lists without converting to sets makes subset checks O(n*m) and error-prone with duplicates."
+  },
+  {
+    "name": "Sort Features by Popularity",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sort-features-by-popularity",
+    "difficulty": "Medium",
+    "ask": "Given unique features and responses (space-separated words), sort features by descending number of responses containing the feature as a whole word, stable on ties. Up to 10^4 features, 10^2 responses.",
+    "concepts": ["word counts", "stable sort"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: counts of responses containing each feature, keyed by feature, so sorting is by precomputed counts.",
+      "For each response, collect its unique words, then increment counts for matching features; stable sort features by -count."
+    ],
+    "pitfall": "Counting multiple occurrences within one response, or sorting unstably, violates the once-per-response and tie rules."
+  },
+  {
+    "name": "Check Whether Two Strings are Almost Equivalent",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-whether-two-strings-are-almost-equivalent",
+    "difficulty": "Easy",
+    "ask": "Given equal-length word1 and word2, return true if for every letter a-z the absolute frequency difference is at most 3. Length up to 100.",
+    "concepts": ["frequency difference", "alphabet array"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: frequency difference per letter, keyed by letter, so the max absolute difference is checked.",
+      "Count letters in word1 and subtract counts from word2, then verify all absolute differences ≤ 3."
+    ],
+    "pitfall": "Checking only letters present in one string misses letters present only in the other."
+  },
+  {
+    "name": "Most Popular Video Creator",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/most-popular-video-creator",
+    "difficulty": "Medium",
+    "ask": "Given creators, ids, and views, find creators with maximum total views; for each return its most viewed video id (lexicographically smallest on view ties). Return list of [creator,id].",
+    "concepts": ["aggregate views", "top creator", "best video"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: total views and best (views,id) per creator, keyed by creator, so aggregation is single pass.",
+      "Accumulate views per creator; track the video with max views, tie-broken by lexicographically smallest id."
+    ],
+    "pitfall": "Selecting any top video instead of lexicographically smallest on ties, or not including all tied top creators."
+  },
+  {
+    "name": "Check if All Characters Occur an Equal Number of Times",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-all-characters-occur-an-equal-number-of-times",
+    "difficulty": "Easy",
+    "ask": "Given s, return true if every distinct character occurs the same number of times. Length up to 1000.",
+    "concepts": ["frequency", "uniform count"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: counts per character, so distinct count values are compared.",
+      "Count characters, then check that all counts equal the first count."
+    ],
+    "pitfall": "Ignoring characters with zero count or comparing total length divisibility instead of per-char counts."
+  },
+  {
+    "name": "Count Distinct Integers After Reverse Operations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-distinct-integers-after-reverse-operations",
+    "difficulty": "Medium",
+    "ask": "Given nums, append the digit-reversal of each number to the array; return the number of distinct integers. Values up to 10^6.",
+    "concepts": ["digit reversal", "set dedup"],
+    "atlas": ["I2"],
+    "hints": [
+      "What must be stored for the future: the set of original and reversed values, so distinctness is automatic.",
+      "For each number add both it and its reversed form to a set; return the set size."
+    ],
+    "pitfall": "Reversing with leading zeros not stripped (e.g., 120 -> 021) produces string artifacts instead of integer 21."
+  },
+  {
+    "name": "Smallest Missing Integer Above Sequential Prefix Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-missing-integer-above-sequential-prefix-sum",
+    "difficulty": "Easy",
+    "ask": "Given nums, find the longest sequential prefix (each +1), sum it to S, then return the smallest integer ≥ S not present in nums. Length up to 50.",
+    "concepts": ["sequential prefix", "value set"],
+    "atlas": ["I2", "I3"],
+    "hints": [
+      "What must be stored for the future: presence of values in a set, so the first missing integer ≥ S is found by incrementing.",
+      "Compute S from the sequential prefix, then increment from S until a value not in the set is found."
+    ],
+    "pitfall": "Assuming the sequential prefix is the sorted array, or not starting the search at S."
+  },
+  {
+    "name": "Longest Subarray Divisible by K, Up to One Negation I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-subarray-divisible-by-k-up-to-one-negation-i",
+    "difficulty": "Medium",
+    "ask": "Given nums and k, you may negate at most one element in a contiguous subarray; return the maximum length whose sum is divisible by k. Length up to 1000.",
+    "concepts": ["prefix mod", "negation state"],
+    "atlas": ["A11", "I1"],
+    "hints": [
+      "What must be stored for the future: prefix remainders with and without a used negation, keyed by remainder, for longest subarray.",
+      "Track two prefix states (negation used or not); a subarray is divisible when remainders match under compatible states."
+    ],
+    "pitfall": "Only tracking one prefix state ignores the effect of the single allowed negation."
+  },
+  {
+    "name": "Shortest Uncommon Substring in an Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-uncommon-substring-in-an-array",
+    "difficulty": "Medium",
+    "ask": "Given arr of strings, for each string find the shortest substring not appearing in any other string; tie-break lexicographically smallest, empty if none. Up to 100 strings of length 20.",
+    "concepts": ["substring enumeration", "global set"],
+    "atlas": ["I2"],
+    "hints": [
+      "What must be stored for the future: all substrings of other strings in a set, so each candidate is tested in O(1).",
+      "For each string, enumerate substrings by increasing length and lexicographic order, returning the first not in the global set."
+    ],
+    "pitfall": "Including the string's own substrings in the global set causes every substring to be 'common'."
+  },
+  {
+    "name": "Maximum Difference Between Even and Odd Frequency I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-difference-between-even-and-odd-frequency-i",
+    "difficulty": "Easy",
+    "ask": "Given s, maximize (frequency of a char with odd count) - (frequency of a char with even count). s length up to 100, at least one odd and one even.",
+    "concepts": ["frequency parity", "max-min"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: frequencies per character, so odd-frequency and even-frequency groups are separated.",
+      "Take max frequency among odd-count chars minus min frequency among even-count chars."
+    ],
+    "pitfall": "Using max odd and max even (or min-min) instead of max odd minus min even."
+  },
+  {
+    "name": "Find Valid Pair of Adjacent Digits in String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-valid-pair-of-adjacent-digits-in-string",
+    "difficulty": "Easy",
+    "ask": "Given a digit string 1-9, a pair of adjacent unequal digits is valid if each digit's total count equals its numeric value. Return the first valid pair left to right, or empty. Length up to 100.",
+    "concepts": ["count validation", "adjacent scan"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: total counts per digit, so validity of the whole string is determined once.",
+      "First verify every digit's count equals its value; then scan for the first adjacent unequal pair."
+    ],
+    "pitfall": "Checking validity per pair instead of globally, or returning a pair before validating counts."
+  },
+  {
+    "name": "Majority Frequency Characters",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/majority-frequency-characters",
+    "difficulty": "Easy",
+    "ask": "Given s, group distinct characters by their frequency; choose the group with max size, tie-broken by largest frequency. Return its characters in any order. Length up to 100.",
+    "concepts": ["frequency grouping", "bucket by count"],
+    "atlas": ["I1", "C5"],
+    "hints": [
+      "What must be stored for the future: counts per character and groups keyed by frequency, so the largest group is selected.",
+      "Count characters, bucket characters by count, then pick the bucket with max size (largest count on tie)."
+    ],
+    "pitfall": "Tie-breaking by smallest frequency instead of largest, or returning counts instead of characters."
+  },
+  {
+    "name": "Unique Email Groups",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/unique-email-groups",
+    "difficulty": "Medium",
+    "ask": "Given emails, normalize each: lowercase, remove dots in local part, ignore after '+', preserve domain dots; return number of distinct normalized addresses. Up to 1000 emails.",
+    "concepts": ["normalization", "set dedup"],
+    "atlas": ["I2"],
+    "hints": [
+      "What must be stored for the future: normalized email strings in a set, so distinct addresses are counted automatically.",
+      "Split at '@', normalize local and domain per rules, rejoin, and insert into a set."
+    ],
+    "pitfall": "Applying dot-removal or '+' truncation to the domain part corrupts valid addresses."
+  },
+  {
+    "name": "Count Valid Word Occurrences",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-valid-word-occurrences",
+    "difficulty": "Medium",
+    "ask": "Concatenate chunks, split into words where joiner hyphens connect letters and other chars are separators; for each query return its exact word frequency. Up to 10^5 chunks.",
+    "concepts": ["tokenization", "frequency map"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: counts of normalized words, keyed by word, so queries are answered in O(1).",
+      "Build the full text, tokenize by the hyphen rule, count words, then answer queries from the map."
+    ],
+    "pitfall": "Treating every hyphen as a joiner or splitting on all non-letters loses valid hyphenated words."
+  },
+  {
+    "name": "Longest Balanced Substring I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-balanced-substring-i",
+    "difficulty": "Medium",
+    "ask": "Given s, find the longest substring where every distinct character has the same frequency. Length up to 1000.",
+    "concepts": ["substring frequencies", "balance check"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: frequency counts per substring, so balance is checked by comparing distinct counts.",
+      "Enumerate substrings and check that all non-zero frequencies are equal; track max length."
+    ],
+    "pitfall": "Checking only two characters or assuming balance means equal 0/1 counts misses multi-character balance."
+  },
+  {
+    "name": "Sum of Elements With Frequency Divisible by K",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-elements-with-frequency-divisible-by-k",
+    "difficulty": "Easy",
+    "ask": "Given nums and k, return the sum of elements whose frequency in nums is divisible by k. nums up to 100.",
+    "concepts": ["frequency", "divisibility"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: counts per value, so elements with frequency divisible by k are summed.",
+      "Count frequencies, then sum values v where count[v] % k == 0."
+    ],
+    "pitfall": "Summing each occurrence instead of each distinct value multiplies the contribution."
+  },
+  {
+    "name": "Minimum Distance Between Three Equal Elements I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-distance-between-three-equal-elements-i",
+    "difficulty": "Easy",
+    "ask": "Given nums up to 100, find minimum sum of pairwise distances among triplets i<j<k with equal values; return -1 if none.",
+    "concepts": ["triplet distance", "index triples"],
+    "atlas": ["I3"],
+    "hints": [
+      "What must be stored for the future: index lists per value, keyed by value, so triplets are enumerated from positions.",
+      "For each value with at least 3 occurrences, try consecutive triples in its index list to minimize distance."
+    ],
+    "pitfall": "Checking all triples instead of consecutive ones is unnecessary and may miss the minimum if not sorted."
+  },
+  {
+    "name": "Minimum Distance Between Three Equal Elements II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-distance-between-three-equal-elements-ii",
+    "difficulty": "Medium",
+    "ask": "Same as I but nums up to 10^5; find minimum distance among good triplets of equal values, or -1.",
+    "concepts": ["triplet distance", "sliding window"],
+    "atlas": ["I3"],
+    "hints": [
+      "What must be stored for the future: index lists per value, keyed by value, so only consecutive triples need checking.",
+      "For each value, the minimum-distance triplet is among consecutive indices in its sorted occurrence list."
+    ],
+    "pitfall": "Enumerating all triples is O(n^3); consecutive triples suffice because distance grows with index gaps."
+  },
+  {
+    "name": "Delayed Count of Equal Elements",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/delayed-count-of-equal-elements",
+    "difficulty": "Medium",
+    "ask": "Given nums and k, for each i count indices j with i+k<j<n and nums[j]==nums[i]. Return array ans. n up to 10^5.",
+    "concepts": ["suffix counts", "delayed equality"],
+    "atlas": ["I3"],
+    "hints": [
+      "What must be stored for the future: counts of each value to the right of position i+k, keyed by value, so ans[i] is a lookup.",
+      "Process from right to left, maintaining a frequency map of elements seen beyond the delay window."
+    ],
+    "pitfall": "Counting j≤i+k or not excluding the element itself includes invalid or self matches."
+  },
+  {
+    "name": "First Element with Unique Frequency",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/first-element-with-unique-frequency",
+    "difficulty": "Medium",
+    "ask": "Given nums, find the first element whose occurrence frequency is unique among all distinct values. Return -1 if none. n up to 10^5.",
+    "concepts": ["frequency of frequencies", "first occurrence"],
+    "atlas": ["I1", "I3"],
+    "hints": [
+      "What must be stored for the future: frequency of each value and frequency of those frequencies, keyed appropriately.",
+      "Compute counts, then frequency of counts; scan nums in order returning the first value whose count has frequency 1."
+    ],
+    "pitfall": "Returning any element with unique frequency instead of the first in original order."
+  },
+  {
+    "name": "Check Digitorial Permutation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-digitorial-permutation",
+    "difficulty": "Medium",
+    "ask": "Given n, determine whether some permutation of its digits (no leading zero) equals the sum of factorials of its digits. n up to 10^9.",
+    "concepts": ["digit factorial sum", "multiset equality"],
+    "atlas": ["I1", "I2"],
+    "hints": [
+      "What must be stored for the future: the multiset of digits of n and of the factorial sum, so equality is checked.",
+      "Compute S = sum factorial(digit), then compare sorted digits of S with sorted digits of n, ensuring no leading zero."
+    ],
+    "pitfall": "Allowing leading zeros in the permutation, or comparing values instead of digit multisets."
+  },
+  {
+    "name": "First Unique Even Element",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/first-unique-even-element",
+    "difficulty": "Easy",
+    "ask": "Given nums, find the first even element appearing exactly once; return -1 if none. Length up to 100.",
+    "concepts": ["frequency", "even filter", "first occurrence"],
+    "atlas": ["I1", "I3"],
+    "hints": [
+      "What must be stored for the future: counts per value, so elements with count 1 are identified in one pass.",
+      "Count frequencies, then scan nums returning the first even value with count 1."
+    ],
+    "pitfall": "Returning the first even element overall instead of the first with unique occurrence."
+  },
+  {
+    "name": "Maximum Points Activated with One Addition",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-points-activated-with-one-addition",
+    "difficulty": "Hard",
+    "ask": "Given distinct points, you may add one point; activating a point activates all points sharing x or y in a chain. Return max activated points including the new point. Up to 10^5 points.",
+    "concepts": ["connected components", "bipartite graph", "union-find"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: connected components of points linked by shared x or y, keyed by component id.",
+      "Model x and y as nodes; each point unions its x and y. Adding a point merges two components; max size is max component plus possibly merging two largest."
+    ],
+    "pitfall": "Counting only points sharing x or y with one added point misses chain reactions through other points."
+  },
+  {
+    "name": "Mirror Frequency Distance",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/mirror-frequency-distance",
+    "difficulty": "Medium",
+    "ask": "Given s of lowercase letters and digits, for each mirror pair (a-z, 0-9) sum absolute frequency differences across all pairs. Length up to 5*10^5.",
+    "concepts": ["mirror mapping", "frequency difference"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: counts per character, keyed by character, so mirror pairs are compared.",
+      "Count characters, then for each unique mirror pair add abs(count[c]-count[mirror(c)])."
+    ],
+    "pitfall": "Double-counting pairs by iterating all characters instead of unique mirror pairs."
+  },
+  {
+    "name": "Sort Vowels by Frequency",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sort-vowels-by-frequency",
+    "difficulty": "Medium",
+    "ask": "Given s, rearrange vowels in descending frequency order, preserving first-appearance order on ties; consonants stay. Length up to 10^5.",
+    "concepts": ["vowel frequency", "stable sort", "positions"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: counts and first-occurrence order of vowels, keyed by vowel, so sorted vowel sequence is built.",
+      "Count vowels, sort distinct vowels by (-count, firstIndex), then fill vowel positions with that ordered multiset."
+    ],
+    "pitfall": "Sorting vowels alphabetically or losing first-appearance tie order violates the stability rule."
+  },
+  {
+    "name": "Rearrange Array by Removing Distinct Values",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rearrange-array-by-removing-distinct-values",
+    "difficulty": "Easy",
+    "ask": "Given nums, repeatedly take all distinct values in ascending order, append to ans, and remove one occurrence each, until empty. Return ans. Length up to 100.",
+    "concepts": ["layered distinct", "frequency decrement"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: counts per value, so each round emits distinct values with positive remaining count.",
+      "While any count remains, collect values with count>0 in ascending order, append, and decrement each."
+    ],
+    "pitfall": "Sorting all elements once and deduping does not preserve the layered removal order."
+  },
+  {
+    "name": "Count Unhappy Friends",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-unhappy-friends",
+    "difficulty": "Medium",
+    "ask": "Given n friends, preference lists, and pairs, count friends x paired with y such that some u paired with v is preferred by both x over y and u over v. n up to 500.",
+    "concepts": ["preference rank", "pair dissatisfaction"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: rank of each friend in every preference list, keyed by (person,other), for O(1) preference comparison.",
+      "For each x, check if there exists u where rank[x][u] < rank[x][y] and rank[u][x] < rank[u][v]."
+    ],
+    "pitfall": "Comparing preference lists by linear search instead of precomputed ranks makes it O(n^3) or incorrect."
+  },
+  {
+    "name": "Match Substring After Replacement",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/match-substring-after-replacement",
+    "difficulty": "Hard",
+    "ask": "Given s, sub, and mappings old->new, decide whether sub can become a substring of s after replacing each sub char at most once using mappings. Lengths up to 5000.",
+    "concepts": ["sliding window", "mapping sets", "substring match"],
+    "atlas": ["I1", "I2"],
+    "hints": [
+      "What must be stored for the future: for each character in sub, the set of allowed replacements (including itself), keyed by position or char.",
+      "Slide a window over s; at each position check that every sub char either equals s char or has a mapping to it."
+    ],
+    "pitfall": "Applying a mapping more than once per character, or not allowing zero replacements, violates the at-most-once rule."
+  },
+  {
+    "name": "Ways Where Square of a Number Equals Product of Two",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/ways-where-square-of-a-number-equals-product-of-two",
+    "difficulty": "Medium",
+    "ask": "Given nums1 and nums2, count triplets where a square from one array equals the product of two elements from the other array (both orientations). Lengths up to 1000, values up to 10^5.",
+    "concepts": ["frequency map", "product counting"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: counts of values in each array, keyed by value, so product pairs are counted via lookup.",
+      "For each array as source of pairs, iterate pairs and increment answer by count of sqrt(product) in the other array if perfect square."
+    ],
+    "pitfall": "Double-counting when the same value appears in both roles, or not checking perfect-square products."
+  },
+  {
+    "name": "Count Pairs of Equal Substrings With Minimum Difference",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-pairs-of-equal-substrings-with-minimum-difference",
+    "difficulty": "Medium",
+    "ask": "Given two strings, count quadruples (i,j,a,b) where substrings match and j-a is minimized among all matches; return count achieving minimum. Lengths up to 2*10^5.",
+    "concepts": ["matching positions", "min j-a", "hashing"],
+    "atlas": ["I1", "I3"],
+    "hints": [
+      "What must be stored for the future: for each character, positions in both strings, so matching single-char substrings determine the minimum.",
+      "The minimum j-a over equal substrings occurs for length-1 substrings; count pairs of equal characters with minimal index difference."
+    ],
+    "pitfall": "Searching longer substrings when a length-1 match already achieves the global minimum."
+  },
+  {
+    "name": "Minimum Operations to Make Elements in Array Distinct",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-elements-in-array-distinct",
+    "difficulty": "Easy",
+    "ask": "Given nums, each operation removes the first 3 elements (or all remaining if fewer); return minimum operations to make all elements distinct. Empty array counts as distinct. Length up to 100.",
+    "concepts": ["frequency", "prefix removal"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: counts per value, so duplicates are detected and their positions drive removal.",
+      "Find the smallest prefix length to remove so the suffix has all distinct values; operations = ceil(prefix/3)."
+    ],
+    "pitfall": "Removing from the end or not removing in chunks of 3 miscounts operations."
+  },
+  {
+    "name": "Number of Pairs of Interchangeable Rectangles",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-pairs-of-interchangeable-rectangles",
+    "difficulty": "Medium",
+    "ask": "Given rectangles, count pairs with equal width/height ratio. Up to 10^5 rectangles, dimensions up to 10^5.",
+    "concepts": ["ratio normalization", "GCD key", "pair counting"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: counts of normalized ratios, keyed by reduced (w/g,h/g), so pairs are counted via combinations.",
+      "Reduce each ratio by GCD, count occurrences, then sum c*(c-1)/2."
+    ],
+    "pitfall": "Using floating-point ratios causes precision collisions; reduce by GCD for exact keys."
+  },
+  {
+    "name": "Count Array Pairs Divisible by K",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-array-pairs-divisible-by-k",
+    "difficulty": "Hard",
+    "ask": "Given nums and k, count pairs i<j such that nums[i]*nums[j] is divisible by k. n up to 10^5, values and k up to 10^5.",
+    "concepts": ["GCD with k", "remainder classes"],
+    "atlas": ["I1"],
+    "hints": [
+      "What must be stored for the future: counts of gcd(nums[i], k), keyed by gcd value, so divisibility is checked via complementary gcds.",
+      "For each distinct g=gcd(x,k), find g' such that g*g' divisible by k; pair counts across complementary classes."
+    ],
+    "pitfall": "Checking product divisibility directly is O(n^2); grouping by gcd with k reduces to O(k log k)."
+  },
+  {
+    "name": "Number of Single Divisor Triplets",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-single-divisor-triplets",
+    "difficulty": "Medium",
+    "ask": "Given nums, count distinct index triplets (i,j,k) pairwise distinct whose sum is divisible by exactly one of the three values. n up to 10^5, values up to 100.",
+    "concepts": ["frequency counts", "divisibility cases"],
+    "atlas": ["I1", "C5"],
+    "hints": [
+      "What must be stored for the future: counts per value, so triplet divisibility cases are aggregated by value combinations.",
+      "Group by value frequencies; enumerate value triples (with multiplicity handling) and test divisibility by exactly one."
+    ],
+    "pitfall": "Treating indices as distinct values without handling duplicate values and multiplicities miscounts."
+  }
+]

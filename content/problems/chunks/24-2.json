@@ -1,0 +1,602 @@
+[
+  {
+    "name": "Make Array Elements Equal to Zero",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/make-array-elements-equal-to-zero",
+    "difficulty": "Easy",
+    "ask": "Given an integer array, simulate a ball that bounces off positive cells (decrementing them and reversing direction) and passes through zeros; count starting positions and initial directions for which every element ends at zero.",
+    "concepts": ["simulation", "state tracking", "direction reversal"],
+    "atlas": [],
+    "hints": ["Try each zero as a start in both directions and simulate; n is small so brute force is fine.", "Track current index and direction; a run that never zeroes all cells or never terminates is invalid."],
+    "pitfall": "Mutating a shared array across trials corrupts later simulations; copy the array per trial."
+  },
+  {
+    "name": "Button with Longest Push Time",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/button-with-longest-push-time",
+    "difficulty": "Easy",
+    "ask": "Given button-press events sorted by time, compute each press's duration (the first uses its time; later ones use the gap to the previous press) and return the button index with the maximum duration, breaking ties by smallest index.",
+    "concepts": ["running last-seen", "max with tie-break", "O(n) scan"],
+    "atlas": ["I3"],
+    "hints": ["The duration of press i is time_i minus the previous event's time (or time_0 for the first); you only need the previous timestamp.", "Keep the button index whose duration is largest, updating on strictly greater durations to preserve the smallest index on ties."],
+    "pitfall": "Using time_i as the first press's duration instead of time_0, or updating the best on equal durations and losing the smaller index."
+  },
+  {
+    "name": "Transform Array by Parity",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/transform-array-by-parity",
+    "difficulty": "Easy",
+    "ask": "Replace every even integer in the array with 0 and every odd integer with 1, then sort the modified array in non-decreasing order and return it.",
+    "concepts": ["parity mapping", "in-place transform", "sorting"],
+    "atlas": [],
+    "hints": ["After replacement only 0s and 1s remain, so counting odds gives the split point.", "Sort the transformed values; with only two values you can just fill zeros then ones."],
+    "pitfall": "Sorting the original values before mapping parity changes the multiset of parities."
+  },
+  {
+    "name": "Sum of Good Numbers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-good-numbers",
+    "difficulty": "Easy",
+    "ask": "Given an array and k, an element is good if it exceeds the element k positions to its left (when in bounds) and k positions to its right (when in bounds); return the sum of all good elements.",
+    "concepts": ["neighbor comparison", "distance-k", "conditional sum"],
+    "atlas": [],
+    "hints": ["For each index check the two optional neighbors at distance k independently.", "An index near an edge only needs to satisfy the neighbor that exists."],
+    "pitfall": "Applying the condition when the neighbor index is out of bounds, reading garbage or crashing."
+  },
+  {
+    "name": "Find the Largest Almost Missing Integer",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-largest-almost-missing-integer",
+    "difficulty": "Easy",
+    "ask": "Given an array and window size k, an integer is almost missing if it occurs in exactly one contiguous subarray of size k; return the largest such integer or -1.",
+    "concepts": ["sliding window frequency", "occurrence count", "max tracking"],
+    "atlas": [],
+    "hints": ["Slide a window of size k and maintain a frequency map of values inside it; what matters is how many distinct windows contain each value.", "Count window-occurrences per value, then pick the largest value whose count is exactly 1."],
+    "pitfall": "Counting global occurrences instead of distinct-window occurrences, overcounting repeated values within one window."
+  },
+  {
+    "name": "Sum of Variable Length Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-variable-length-subarrays",
+    "difficulty": "Easy",
+    "ask": "For each index i, take the subarray from max(0, i - nums[i]) to i and sum its elements; return the total over all i.",
+    "concepts": ["variable-length subarray", "prefix sums", "range sum"],
+    "atlas": [],
+    "hints": ["Each index defines a left bound depending on its own value; the contribution is a suffix ending at i.", "A prefix-sum array turns each range sum into O(1), avoiding O(n^2) recomputation."],
+    "pitfall": "Off-by-one in the start index, using i - nums[i] without clamping to 0."
+  },
+  {
+    "name": "Reverse Degree of a String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-degree-of-a-string",
+    "difficulty": "Easy",
+    "ask": "For a lowercase string, sum over 1-based positions of position times reversed-alphabet rank, where 'z' maps to 1 and 'a' to 26.",
+    "concepts": ["character mapping", "weighted sum", "O(n) scan"],
+    "atlas": [],
+    "hints": ["Map 'a' to 26, 'b' to 25, ..., 'z' to 1 by computing 26 - (c - 'a').", "Multiply each mapped rank by its 1-based position and accumulate."],
+    "pitfall": "Using 0-based index or forward alphabet rank, which flips the weighting."
+  },
+  {
+    "name": "Maximum Product of Two Digits",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-product-of-two-digits",
+    "difficulty": "Easy",
+    "ask": "Given a positive integer n, return the maximum product of any two of its decimal digits.",
+    "concepts": ["digit extraction", "top-two tracking", "O(digits)"],
+    "atlas": [],
+    "hints": ["Extract digits one at a time and keep the two largest seen so far.", "With only ten possible digit values you can also count digit frequencies and pick the two largest present."],
+    "pitfall": "Using the same digit position twice, or mishandling numbers with a single distinct digit."
+  },
+  {
+    "name": "Earliest Time to Finish One Task",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/earliest-time-to-finish-one-task",
+    "difficulty": "Easy",
+    "ask": "Given tasks as [start, duration] pairs, return the minimum start plus duration over all tasks.",
+    "concepts": ["min reduction", "single pass", "O(n)"],
+    "atlas": [],
+    "hints": ["Each task's finish time is s_i + t_i; the answer is their minimum.", "Scan once tracking the smallest finish time seen."],
+    "pitfall": "Comparing durations alone instead of start plus duration."
+  },
+  {
+    "name": "Compute Alternating Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/compute-alternating-sum",
+    "difficulty": "Easy",
+    "ask": "Return the alternating sum of an array: add elements at even indices and subtract elements at odd indices.",
+    "concepts": ["index parity", "signed accumulation", "O(n)"],
+    "atlas": [],
+    "hints": ["Iterate with index parity: add when the index is even, subtract when odd.", "The sign can be derived from (-1)^i or a toggling flag."],
+    "pitfall": "Off-by-one parity if 1-based indexing is assumed, or starting the sign negative."
+  },
+  {
+    "name": "Count Dominant Indices",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-dominant-indices",
+    "difficulty": "Easy",
+    "ask": "An index i is dominant if nums[i] is strictly greater than the average of all elements to its right (and at least one such element exists); return the count.",
+    "concepts": ["suffix average", "right-to-left aggregate", "running sum"],
+    "atlas": ["A18"],
+    "hints": ["The average of the right side needs the sum and count of elements to the right of i; a right-to-left pass supplies both.", "Track running sum and count from the right, then test nums[i] > sum/count at each position."],
+    "pitfall": "Integer division of the average, or including nums[i] itself in the right-side sum."
+  },
+  {
+    "name": "Vowel-Consonant Score",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/vowel-consonant-score",
+    "difficulty": "Easy",
+    "ask": "Count vowels and consonants (letters only) in a string; return floor(v/c) if c is greater than 0, otherwise 0.",
+    "concepts": ["character classification", "guarded division", "O(n)"],
+    "atlas": [],
+    "hints": ["Iterate once tallying vowels and consonants; digits and spaces count as neither.", "Guard against division by zero when there are no consonants."],
+    "pitfall": "Counting digits or spaces as consonants, or dividing by zero when c is 0."
+  },
+  {
+    "name": "Maximum Equal Frequency",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-equal-frequency",
+    "difficulty": "Hard",
+    "ask": "Given an array of positive integers, find the maximum length of a prefix such that removing exactly one element makes every remaining value in that prefix occur the same number of times.",
+    "concepts": ["frequency map", "frequency-of-frequencies", "prefix validity"],
+    "atlas": [],
+    "hints": ["Process left to right maintaining value counts and a count of how many values have each count; check the deletion condition at each step.", "A prefix is valid if one value occurs once (delete it), or all but one value share count c while one value has count c+1 (delete one from that value)."],
+    "pitfall": "Checking only the final array instead of every prefix, or forgetting the single-element deletion."
+  },
+  {
+    "name": "Minimum Number of Frogs Croaking",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-frogs-croaking",
+    "difficulty": "Medium",
+    "ask": "Given an interleaving of 'croak' sequences produced by multiple frogs, return the minimum number of distinct frogs required, or -1 if the string is invalid.",
+    "concepts": ["state counts", "interleaving validation", "greedy tracking"],
+    "atlas": [],
+    "hints": ["Track how many frogs are at each stage (c, r, o, a); 'c' starts a new frog or reuses a finished one, and 'k' finishes one.", "The answer is the peak number of simultaneously active frogs; any out-of-order letter or leftover active frogs means invalid."],
+    "pitfall": "Not reusing frogs that have finished a croak, inflating the count, or accepting strings with unmatched letters."
+  },
+  {
+    "name": "Number of Sub-arrays With Odd Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-sub-arrays-with-odd-sum",
+    "difficulty": "Medium",
+    "ask": "Given an array of integers, return the total number of subarrays with an odd sum, modulo 10^9+7.",
+    "concepts": ["prefix parity", "count tracking", "modulo"],
+    "atlas": [],
+    "hints": ["Only the parity of the prefix sum matters; an odd subarray sum corresponds to two prefix parities differing.", "Track counts of even and odd prefix sums; each new prefix adds the count of the opposite parity."],
+    "pitfall": "Forgetting the empty prefix (parity even) with count 1, which misses subarrays starting at index 0."
+  },
+  {
+    "name": "Number of Good Ways to Split a String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-good-ways-to-split-a-string",
+    "difficulty": "Medium",
+    "ask": "Given a string, count split positions where the number of distinct characters in the left part equals that in the right part.",
+    "concepts": ["distinct counts both sides", "two-pass", "prefix/suffix sets"],
+    "atlas": ["A18"],
+    "hints": ["The left distinct count grows as you move right while the right distinct count shrinks; compute one in a forward pass and the other backward.", "Combine at each split index: valid when leftDistinct[i] equals rightDistinct[i+1]."],
+    "pitfall": "Updating the right distinct count before recording the split, or counting a character as removed too early."
+  },
+  {
+    "name": "Can Convert String in K Moves",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/can-convert-string-in-k-moves",
+    "difficulty": "Medium",
+    "ask": "Given two strings s and t and k, determine whether s can be transformed into t in at most k moves, where move i may shift an unused character forward cyclically by i positions or be skipped.",
+    "concepts": ["shift distance histogram", "greedy assignment", "cyclic alphabet"],
+    "atlas": [],
+    "hints": ["For each position compute the cyclic forward shift d = (t[j]-s[j]) mod 26 and group counts by d.", "A shift of distance d can be done at moves d, d+26, d+52, ...; assign the smallest available move at least d to each, treating skips freely."],
+    "pitfall": "Assuming any move can produce any distance, ignoring that move i shifts by exactly i."
+  },
+  {
+    "name": "Maximal Network Rank",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximal-network-rank",
+    "difficulty": "Medium",
+    "ask": "Given n cities and undirected roads, the network rank of a pair is the sum of their degrees minus 1 if they are directly connected; return the maximum over all distinct pairs.",
+    "concepts": ["degree counting", "pair evaluation", "O(n^2) or top-degrees"],
+    "atlas": [],
+    "hints": ["Compute each city's degree, then for every pair compute deg[a]+deg[b] minus 1 if an edge exists.", "Track the best pair score; an adjacency set makes the edge check O(1)."],
+    "pitfall": "Double-counting the shared road between the pair."
+  },
+  {
+    "name": "Ways to Make a Fair Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/ways-to-make-a-fair-array",
+    "difficulty": "Medium",
+    "ask": "Count indices whose removal leaves an array whose even-index sum equals its odd-index sum, accounting for the index shift after removal.",
+    "concepts": ["prefix sums by parity", "two-pass", "index shift"],
+    "atlas": ["A18"],
+    "hints": ["Removal shifts parity of everything to the right; combine a left prefix sum (same parity) with a right suffix sum (flipped parity).", "For removal at i, the left uses original parity and the right uses opposite parity; equality of the combined sums is the condition."],
+    "pitfall": "Using the same parity for the right side after removal, forgetting the shift."
+  },
+  {
+    "name": "Count Number of Homogenous Substrings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-number-of-homogenous-substrings",
+    "difficulty": "Medium",
+    "ask": "Given a string, return the total number of contiguous nonempty substrings in which all characters are identical, modulo 10^9+7.",
+    "concepts": ["run length", "combinatorics", "O(n)"],
+    "atlas": [],
+    "hints": ["A run of length L contributes L*(L+1)/2 homogenous substrings.", "Scan once tracking the current run length and add its contribution as it extends."],
+    "pitfall": "Counting each position as a new substring of length 1 only, missing longer runs, or overflow without modulo."
+  },
+  {
+    "name": "Minimum Number of People to Teach",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-people-to-teach",
+    "difficulty": "Medium",
+    "ask": "Given users' known languages and friendships, choose one language to teach to some users so every friend pair shares a language; return the minimum number taught.",
+    "concepts": ["graph components", "set intersection", "min over languages"],
+    "atlas": [],
+    "hints": ["For each language, count users in broken friendships (pairs sharing no language) who do not already know it; teach those.", "The answer is the minimum such count over all languages; friends already sharing a language are skipped."],
+    "pitfall": "Teaching a language to users in friendships that already share another language, or counting a user multiple times."
+  },
+  {
+    "name": "Sum of Beauty of All Substrings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-beauty-of-all-substrings",
+    "difficulty": "Medium",
+    "ask": "The beauty of a string is the difference between the maximum and minimum frequency among characters that appear in it; return the sum of beauties over all substrings.",
+    "concepts": ["substring enumeration", "frequency counts", "O(n^2 * alphabet)"],
+    "atlas": [],
+    "hints": ["Enumerate all substrings; for each, maintain a 26-count array updated incrementally as the right end extends.", "Beauty uses only characters with nonzero count; update max and min from the counts."],
+    "pitfall": "Including zero-count characters in the min, which would make min 0 and beauty equal to max."
+  },
+  {
+    "name": "Minimum Absolute Difference Queries",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-absolute-difference-queries",
+    "difficulty": "Medium",
+    "ask": "Given an array and queries [l, r], for each query find the minimum absolute difference between two elements with different values in that subarray, or -1 if all elements are identical.",
+    "concepts": ["range query", "value-limited", "prefix positions"],
+    "atlas": [],
+    "hints": ["Since values are 1..100, for each value store sorted positions; for a query gather values present and check adjacent values' nearest positions.", "Alternatively, precompute for each adjacent pair in sorted value order the minimum gap and answer queries by scanning values 1..100."],
+    "pitfall": "Assuming the minimum difference comes from array-adjacent indices rather than value-adjacent distinct values."
+  },
+  {
+    "name": "Sum of Beauty in the Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-beauty-in-the-array",
+    "difficulty": "Medium",
+    "ask": "For each interior index i, beauty is 2 if nums[i] is greater than all elements to its left and less than all to its right, else 1 if only its immediate neighbors are smaller and larger respectively, else 0; return the total.",
+    "concepts": ["prefix max", "suffix min", "two-pass"],
+    "atlas": ["A18"],
+    "hints": ["Precompute prefix maximums (max to the left of i) and suffix minimums (min to the right of i) in two passes.", "Then classify each index using those aggregates plus its immediate neighbors."],
+    "pitfall": "Using inclusive bounds so the element itself counts in its own left or right aggregate."
+  },
+  {
+    "name": "Plates Between Candles",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/plates-between-candles",
+    "difficulty": "Medium",
+    "ask": "Given a string of plates '*' and candles '|' and range queries, count plates that have at least one candle on each side within the query range.",
+    "concepts": ["prefix sums", "nearest candle", "range query"],
+    "atlas": [],
+    "hints": ["Precompute prefix counts of plates and the nearest candle to the left and right of each position.", "For a query, shrink the range to the first candle on the left and last candle on the right, then take the plate count difference."],
+    "pitfall": "Counting plates outside the innermost candles, or not handling ranges with fewer than two candles."
+  },
+  {
+    "name": "Watering Plants",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/watering-plants",
+    "difficulty": "Medium",
+    "ask": "Water plants left to right with a can of given capacity, refilling at the river when insufficient; return total steps.",
+    "concepts": ["simulation", "refill tracking", "running water"],
+    "atlas": [],
+    "hints": ["Track current water; if a plant needs more than remaining, add the trip to the river and back plus refill.", "Accumulate distance steps as you move; the river is at coordinate -1."],
+    "pitfall": "Forgetting the return trip to the river and back, or refilling when water is exactly enough."
+  },
+  {
+    "name": "Find Good Days to Rob the Bank",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-good-days-to-rob-the-bank",
+    "difficulty": "Medium",
+    "ask": "A day i is good if there are at least time days on both sides, guard counts are non-increasing for time days before i, and non-decreasing for time days after i; return all such days.",
+    "concepts": ["run lengths", "non-increasing/non-decreasing", "two-pass"],
+    "atlas": ["A18"],
+    "hints": ["Compute for each day the length of the non-increasing run ending there and the non-decreasing run starting there.", "A day is good when both run lengths are at least time and bounds allow."],
+    "pitfall": "Checking the whole window each day in O(n*time) instead of reusing run lengths, or mishandling the boundary condition."
+  },
+  {
+    "name": "Minimum Average Difference",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-average-difference",
+    "difficulty": "Medium",
+    "ask": "For each index i, compute the absolute difference between the floor-average of the first i+1 elements and the floor-average of the remaining elements; return the index with the minimum (smallest index on ties).",
+    "concepts": ["prefix sums", "suffix sums", "running totals"],
+    "atlas": ["A18"],
+    "hints": ["Track a running prefix sum; the suffix sum is total minus prefix; both averages use integer division.", "Handle the case where the right side is empty, whose average is 0."],
+    "pitfall": "Zero-side handling, or off-by-one in the split point."
+  },
+  {
+    "name": "Node With Highest Edge Score",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/node-with-highest-edge-score",
+    "difficulty": "Medium",
+    "ask": "Given a functional graph where each node i has one outgoing edge to edges[i], the edge score of a node is the sum of labels of nodes pointing to it; return the node with the highest score (smallest index on ties).",
+    "concepts": ["in-degree weighted sum", "accumulation", "argmax with tie"],
+    "atlas": [],
+    "hints": ["Accumulate into an array score[edges[i]] += i for each i.", "Then pick the index with the maximum score, preferring the smaller index on ties."],
+    "pitfall": "Adding edges[i] instead of i to the score, or updating best on equal scores and losing the smaller index."
+  },
+  {
+    "name": "Words Within Two Edits of Dictionary",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/words-within-two-edits-of-dictionary",
+    "difficulty": "Medium",
+    "ask": "Given two string arrays queries and dictionary of equal-length words, return all query words that can be turned into some dictionary word with at most 2 character replacements, preserving query order.",
+    "concepts": ["edit distance (<=2)", "brute force pairs", "O(q*d*L)"],
+    "atlas": [],
+    "hints": ["For each query, check every dictionary word and count differing positions; accept if at most 2.", "Early-exit once the difference count exceeds 2."],
+    "pitfall": "Allowing insertions or deletions instead of only replacements, or not preserving query order."
+  },
+  {
+    "name": "Minimum Penalty for a Shop",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-penalty-for-a-shop",
+    "difficulty": "Medium",
+    "ask": "Given a string of 'Y'/'N' hours, choose a closing hour j minimizing (N's before j) plus (Y's at or after j); return the earliest such j.",
+    "concepts": ["prefix/suffix counts", "penalty scan", "O(n)"],
+    "atlas": ["A18"],
+    "hints": ["Precompute prefix count of 'N' and suffix count of 'Y'; penalty at j is prefixN[j] + suffixY[j].", "Scan all j from 0 to n and pick the minimum penalty, then the smallest j."],
+    "pitfall": "Off-by-one in whether hour j is open or closed, or not considering j equal to n (close after all)."
+  },
+  {
+    "name": "Shortest Word Distance III",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-word-distance-iii",
+    "difficulty": "Medium",
+    "ask": "Given a word list and two (possibly equal) target words, return the minimum index distance between occurrences; when the words are equal, use two distinct indices.",
+    "concepts": ["last-seen indices", "index tracking", "same-word case"],
+    "atlas": ["I3"],
+    "hints": ["Track the most recent index for each target word; when either word appears, update the running minimum gap using the other's last index.", "When word1 equals word2, treat the previous occurrence of that word as the other's last index before updating."],
+    "pitfall": "Overwriting the last index before computing the gap, or not handling the equal-words case with distinct indices."
+  },
+  {
+    "name": "Perfect Rectangle",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/perfect-rectangle",
+    "difficulty": "Hard",
+    "ask": "Given axis-aligned rectangles, determine whether they tile a single rectangular region exactly with no gaps or overlaps.",
+    "concepts": ["corner parity", "area sum", "bounding box"],
+    "atlas": [],
+    "hints": ["The sum of small areas must equal the bounding box area; additionally, every corner point must appear an odd number of times only at the four outer corners.", "Use a set of corner points toggling each corner; valid iff only the four bounding-box corners remain."],
+    "pitfall": "Checking area alone, since overlaps can cancel, or not verifying the outer corners."
+  },
+  {
+    "name": "Student Attendance Record I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/student-attendance-record-i",
+    "difficulty": "Easy",
+    "ask": "Return true if an attendance string has fewer than 2 absences and no 3 consecutive lates.",
+    "concepts": ["count tracking", "run length", "O(n)"],
+    "atlas": [],
+    "hints": ["Count 'A's and track the current run of consecutive 'L's.", "Fail if the A-count reaches 2 or the L-run reaches 3."],
+    "pitfall": "Resetting the L-run on 'P' but not on 'A', or counting absences after a late run."
+  },
+  {
+    "name": "Valid Tic-Tac-Toe State",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/valid-tic-tac-toe-state",
+    "difficulty": "Medium",
+    "ask": "Given a 3x3 board, decide whether it could arise during a valid game where X goes first and the game stops on a win.",
+    "concepts": ["count validation", "win consistency", "rule checking"],
+    "atlas": [],
+    "hints": ["Count X and O: X count must equal O count or be one more.", "If X has a winning line, X count must be O count plus 1 and O must not also have a winning line; symmetrically for O."],
+    "pitfall": "Allowing both players to have winning lines, or a win with the wrong move count."
+  },
+  {
+    "name": "Decoded String at Index",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/decoded-string-at-index",
+    "difficulty": "Medium",
+    "ask": "Given an encoded string where digits repeat the current tape, return the k-th character (1-indexed) of the decoded result without materializing it.",
+    "concepts": ["running length", "backward reduction", "O(n)"],
+    "atlas": [],
+    "hints": ["First compute the total decoded length by scanning; if a digit would push length past k, you can stop growing.", "Then walk backward: if the current char is a digit, reduce k modulo the length before the repeat; if a letter, check if k lands on it."],
+    "pitfall": "Materializing the decoded string, which can be exponentially large, or reducing k incorrectly when stepping back over a repeat."
+  },
+  {
+    "name": "Partition Array into Disjoint Intervals",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/partition-array-into-disjoint-intervals",
+    "difficulty": "Medium",
+    "ask": "Partition an array into two contiguous nonempty parts such that every left element is at most every right element, with the smallest possible left length; return that length.",
+    "concepts": ["running max left", "suffix min right", "partition point"],
+    "atlas": [],
+    "hints": ["Track the maximum of the left part as you extend it; ensure it does not exceed the minimum of the remaining right part.", "A common approach uses running max of the prefix; the partition point is where running max is at most the suffix min for all later positions."],
+    "pitfall": "Only checking the immediate next element instead of the whole right part's minimum."
+  },
+  {
+    "name": "Minimum Domino Rotations For Equal Row",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-domino-rotations-for-equal-row",
+    "difficulty": "Medium",
+    "ask": "Given top and bottom domino values, find the minimum rotations to make all tops (or all bottoms) equal, or -1 if impossible.",
+    "concepts": ["candidate values", "rotation count", "feasibility check"],
+    "atlas": [],
+    "hints": ["Only the values on the first domino (top[0] or bottom[0]) can possibly fill an entire row.", "For each candidate, check it appears on every domino and count swaps needed for top and bottom separately."],
+    "pitfall": "Trying all 6 values instead of just the two on the first domino, or counting rotations for a row that already has the value."
+  },
+  {
+    "name": "Binary String With Substrings Representing 1 To N",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/binary-string-with-substrings-representing-1-to-n",
+    "difficulty": "Medium",
+    "ask": "Given a binary string s and a positive integer n, return true if the binary representation of every integer from 1 through n appears as a contiguous substring of s.",
+    "concepts": ["substring search", "binary conversion", "O(n * |s|)"],
+    "atlas": [],
+    "hints": ["For each i from 1 to n, check whether bin(i) is a substring of s.", "Since s length is at most 1000, a simple contains check per i is acceptable; note n can be large but s bounds it."],
+    "pitfall": "Iterating n up to 1e9 naively without capping by s length, or mishandling the '0b' prefix."
+  },
+  {
+    "name": "Compare Strings by Frequency of the Smallest Character",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/compare-strings-by-frequency-of-the-smallest-character",
+    "difficulty": "Medium",
+    "ask": "For each query string, count how many words have a strictly greater f-value, where f(s) is the frequency of the lexicographically smallest character in s.",
+    "concepts": ["frequency of min char", "counting/sorting", "O((q+w)*L)"],
+    "atlas": [],
+    "hints": ["Compute f for each word and each query; then for each query count words with f(word) greater than f(query).", "Sort the word f-values and binary search for speed, or just compare directly given small sizes."],
+    "pitfall": "Comparing the smallest character itself instead of its frequency, or counting equal f-values."
+  },
+  {
+    "name": "Shortest Distance to Target Color",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-distance-to-target-color",
+    "difficulty": "Medium",
+    "ask": "Given a color array (values 1..3) and queries [index, color], return the minimum distance from that index to any element of that color, or -1.",
+    "concepts": ["nearest occurrence", "two-pass prefix/suffix", "per-color lists"],
+    "atlas": ["A18"],
+    "hints": ["For each color, store sorted positions; answer a query by binary searching the nearest position to i.", "Alternatively, run two passes (left-to-right and right-to-left) to compute the nearest same-color index on each side, then take the min."],
+    "pitfall": "Returning -1 only when the color is absent globally but missing per-query absence, or using unsorted positions."
+  },
+  {
+    "name": "Cells with Odd Values in a Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/cells-with-odd-values-in-a-matrix",
+    "difficulty": "Easy",
+    "ask": "Starting from an m x n zero matrix, for each [r, c] increment row r and column c; return the number of cells with odd final values.",
+    "concepts": ["row/column parity", "difference counts", "O(m+n+indices)"],
+    "atlas": [],
+    "hints": ["A cell (i, j) is odd iff rowFlip[i] XOR colFlip[j] is odd; count rows and columns with odd flip counts.", "The answer is oddRows*(n-oddCols) + (m-oddRows)*oddCols."],
+    "pitfall": "Simulating the full matrix unnecessarily or miscounting parity; or incrementing both row and column double-counting."
+  },
+  {
+    "name": "Replace Elements with Greatest Element on Right Side",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/replace-elements-with-greatest-element-on-right-side",
+    "difficulty": "Easy",
+    "ask": "Replace each element with the greatest element to its right, and the last element with -1.",
+    "concepts": ["suffix running max", "right-to-left pass", "in-place"],
+    "atlas": [],
+    "hints": ["Scan from right to left, keeping the maximum seen so far; write it into the current position before updating the max.", "Save the current value before overwriting so it can still contribute to the running max."],
+    "pitfall": "Overwriting the element before reading it for the running max, losing its value."
+  },
+  {
+    "name": "Remove Palindromic Subsequences",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-palindromic-subsequences",
+    "difficulty": "Easy",
+    "ask": "Given a string of only 'a' and 'b', find the minimum operations to delete it where each operation removes a palindromic subsequence.",
+    "concepts": ["palindrome check", "subsequence removal", "case analysis"],
+    "atlas": [],
+    "hints": ["If the string is already a palindrome, one operation suffices; if nonempty, two operations always suffice (remove all 'a's then all 'b's).", "An empty string needs 0 operations."],
+    "pitfall": "Treating it as substring deletion, which would be harder, instead of subsequence deletion."
+  },
+  {
+    "name": "Number of Times Binary String Is Prefix-Aligned",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-times-binary-string-is-prefix-aligned",
+    "difficulty": "Medium",
+    "ask": "Starting from all zeros, flip positions given by flips[0..i]; count steps where indices 1..i are all 1 and the rest 0.",
+    "concepts": ["running max index", "prefix alignment", "O(n)"],
+    "atlas": [],
+    "hints": ["Track the maximum flipped index so far; the string is prefix-aligned at step i iff that max equals i.", "No need to maintain the actual string."],
+    "pitfall": "Checking the whole prefix each step in O(n^2), or comparing max to i+1 with 0-based indexing."
+  },
+  {
+    "name": "Construct K Palindrome Strings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/construct-k-palindrome-strings",
+    "difficulty": "Medium",
+    "ask": "Given s and k, return whether all characters of s can be partitioned into k palindromic strings.",
+    "concepts": ["odd-frequency count", "palindrome construction", "O(n)"],
+    "atlas": [],
+    "hints": ["A palindrome can contain at most one character with odd frequency.", "Feasible iff the number of characters with odd frequency is at most k and k is at most len(s)."],
+    "pitfall": "Ignoring the upper bound k <= len(s), or counting odd-frequency characters incorrectly."
+  },
+  {
+    "name": "Perform String Shifts",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/perform-string-shifts",
+    "difficulty": "Easy",
+    "ask": "Apply a list of left/right shifts to a string and return the resulting string.",
+    "concepts": ["net shift", "modular rotation", "O(n + shifts)"],
+    "atlas": [],
+    "hints": ["Combine all shifts into a net rotation: left shifts subtract, right shifts add, modulo length.", "Apply the net rotation once instead of shifting repeatedly."],
+    "pitfall": "Doing each shift on the whole string with the wrong direction sign, or not reducing modulo length."
+  },
+  {
+    "name": "Check If All 1's Are at Least Length K Places Away",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-all-1s-are-at-least-length-k-places-away",
+    "difficulty": "Easy",
+    "ask": "Given a binary array and k, return true if every pair of 1s is separated by at least k zeros (index distance at least k+1).",
+    "concepts": ["last-seen index", "gap check", "O(n)"],
+    "atlas": ["I3"],
+    "hints": ["Track the index of the last seen 1; when a new 1 appears, check i - last > k.", "Initialize last to a sufficiently negative value so the first 1 always passes."],
+    "pitfall": "Using >= k instead of > k, or forgetting to update last only on 1s."
+  },
+  {
+    "name": "Number of Students Doing Homework at a Given Time",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-students-doing-homework-at-a-given-time",
+    "difficulty": "Easy",
+    "ask": "Given start and end times per student and a query time, count students whose interval contains the query time.",
+    "concepts": ["interval containment", "linear scan", "O(n)"],
+    "atlas": [],
+    "hints": ["Iterate once counting students where startTime[i] <= queryTime <= endTime[i].", "No sorting needed given small constraints; for many queries consider a difference array."],
+    "pitfall": "Using strict inequalities, excluding students who start or end exactly at queryTime."
+  },
+  {
+    "name": "Maximum Product of Two Elements in an Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-product-of-two-elements-in-an-array",
+    "difficulty": "Easy",
+    "ask": "Choose two distinct indices and maximize (nums[i]-1)*(nums[j]-1).",
+    "concepts": ["top-two tracking", "O(n)"],
+    "atlas": [],
+    "hints": ["Track the two largest values in one pass; the answer uses them.", "Since all values are at least 1, the two largest give the maximum product."],
+    "pitfall": "Using the same element twice, or tracking largest and smallest by mistake."
+  },
+  {
+    "name": "Find Longest Awesome Substring",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-longest-awesome-substring",
+    "difficulty": "Hard",
+    "ask": "Given a digit string, find the longest substring that can be rearranged into a palindrome.",
+    "concepts": ["bitmask parity", "prefix XOR", "first occurrence map"],
+    "atlas": ["I3"],
+    "hints": ["A substring is rearrangeable into a palindrome iff at most one digit has odd frequency; encode parity as a 10-bit mask.", "XOR prefix masks; a substring mask is the XOR of two prefixes. Track the first occurrence of each mask and also masks differing by one bit."],
+    "pitfall": "Only checking exact mask equality, missing the one-odd-digit case, or not storing first occurrences for maximum length."
+  },
+  {
+    "name": "Number of Students Unable to Eat Lunch",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-students-unable-to-eat-lunch",
+    "difficulty": "Easy",
+    "ask": "Students queue and sandwiches stack; a student takes the top sandwich if it matches their preference else goes to the back; return how many cannot eat.",
+    "concepts": ["queue simulation", "count tracking", "termination"],
+    "atlas": [],
+    "hints": ["Simulate with a queue and a pointer into the sandwich stack; if the front does not match, move them to the back.", "Stop when no remaining student wants the top sandwich; the count of leftovers is the answer."],
+    "pitfall": "Infinite loop if termination is not detected, or counting students who already ate."
+  },
+  {
+    "name": "Number Of Rectangles That Can Form The Largest Square",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-rectangles-that-can-form-the-largest-square",
+    "difficulty": "Easy",
+    "ask": "Given rectangles, the largest square side from a rectangle is min(l, w); return how many rectangles can produce a square of that maximum side length.",
+    "concepts": ["min dimension", "max tracking", "count"],
+    "atlas": [],
+    "hints": ["Compute min(l_i, w_i) for each rectangle, find the maximum, then count rectangles achieving it.", "A single pass tracking both the max and its count suffices."],
+    "pitfall": "Using max(l, w) instead of min, or counting rectangles with side length equal to max before finding max."
+  },
+  {
+    "name": "Minimum Changes To Make Alternating Binary String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-changes-to-make-alternating-binary-string",
+    "difficulty": "Easy",
+    "ask": "Given a binary string, find the minimum flips to make it alternating, with no equal adjacent characters.",
+    "concepts": ["pattern comparison", "two candidates", "O(n)"],
+    "atlas": [],
+    "hints": ["There are only two valid alternating patterns: starting with '0' or starting with '1'.", "Count mismatches against each pattern and return the smaller."],
+    "pitfall": "Returning the count for only one pattern, or flipping in place and corrupting the other comparison."
+  },
+  {
+    "name": "Check if Binary String Has at Most One Segment of Ones",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-binary-string-has-at-most-one-segment-of-ones",
+    "difficulty": "Easy",
+    "ask": "Given a binary string starting with '1', return true if all 1s form a single contiguous segment.",
+    "concepts": ["segment count", "transition detection", "O(n)"],
+    "atlas": [],
+    "hints": ["Count transitions from '0' to '1'; at most one segment means at most one such transition given the string starts with 1.", "Alternatively, check that no '0' appears after a '1' followed by another '1'... simpler: count '01' occurrences."],
+    "pitfall": "Not using the guarantee that s[0] is '1', or counting '10' transitions instead."
+  },
+  {
+    "name": "Find Nearest Point That Has the Same X or Y Coordinate",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-nearest-point-that-has-the-same-x-or-y-coordinate",
+    "difficulty": "Easy",
+    "ask": "Given current (x, y) and a list of points, return the index of the valid point (same x or y) with smallest Manhattan distance, tie-breaking by smallest index, or -1.",
+    "concepts": ["Manhattan distance", "validity filter", "argmin with tie"],
+    "atlas": [],
+    "hints": ["Iterate points; for valid ones compute Manhattan distance and track the best (distance, index).", "Update best only on strictly smaller distance to keep the smallest index on ties."],
+    "pitfall": "Updating on equal distance and losing the smaller index, or including invalid points."
+  },
+  {
+    "name": "Minimum Distance to the Target Element",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-distance-to-the-target-element",
+    "difficulty": "Easy",
+    "ask": "Given an array, target, and start index, return the minimum |i - start| over indices i where nums[i] equals target.",
+    "concepts": ["target positions", "distance minimization", "O(n)"],
+    "atlas": [],
+    "hints": ["Scan all indices; for matches compute |i - start| and keep the minimum.", "Since target is guaranteed present, no empty case."],
+    "pitfall": "Returning the index instead of the distance, or only checking one direction."
+  },
+  {
+    "name": "Longer Contiguous Segments of Ones than Zeros",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longer-contiguous-segments-of-ones-than-zeros",
+    "difficulty": "Easy",
+    "ask": "Return true if the longest contiguous run of 1s is strictly longer than the longest contiguous run of 0s.",
+    "concepts": ["run length tracking", "max run", "O(n)"],
+    "atlas": [],
+    "hints": ["Scan once tracking current run character and length; update the best run for each character.", "Compare the two best run lengths at the end."],
+    "pitfall": "Resetting the run on any change but not updating the best before reset, or treating equal lengths as true."
+  },
+  {
+    "name": "Maximum Product Difference Between Two Pairs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-product-difference-between-two-pairs",
+    "difficulty": "Easy",
+    "ask": "Choose 4 distinct indices to maximize (a*b) - (c*d); return that maximum.",
+    "concepts": ["top/bottom tracking", "O(n)"],
+    "atlas": [],
+    "hints": ["The maximum product difference uses the two largest and two smallest values: (max1*max2) - (min1*min2).", "Track the top two and bottom two in a single pass."],
+    "pitfall": "Sorting and picking adjacent pairs, or mishandling distinctness."
+  },
+  {
+    "name": "Maximum Number of Words Found in Sentences",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-words-found-in-sentences",
+    "difficulty": "Easy",
+    "ask": "Given an array of sentences, return the maximum word count among them, where words are separated by single spaces.",
+    "concepts": ["string splitting", "max tracking", "O(total length)"],
+    "atlas": [],
+    "hints": ["For each sentence, count spaces plus 1 (or split); track the maximum.", "No need to store all words."],
+    "pitfall": "Counting spaces incorrectly for single-word sentences (0 spaces means 1 word), or mishandling trailing or leading spaces."
+  }
+]

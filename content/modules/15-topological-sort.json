@@ -1,0 +1,58 @@
+{
+  "num": 15,
+  "id": "topological-sort",
+  "title": "Topological Sort",
+  "tagline": "Order a DAG by dependencies: Kahn's peeling or DFS post-order; a leftover node means a cycle, and layers mean parallelism.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["H7", "H2", "E12"],
+  "sections": [
+    {
+      "h": "The idea: free nodes first",
+      "md": "A topological order lists every node after all its prerequisites. Two equivalent algorithms:\n\n- **Kahn (BFS peeling)**: compute in-degrees; queue all zero-in-degree nodes; pop, emit, decrement neighbors; newly-zero nodes join. If emitted count < V → cycle.\n- **DFS post-order**: finish times reversed give a topological order; a back edge (into a GREY node) detects a cycle.\n\nKahn is usually preferable in interviews: the queue is explicit, cycle detection is a count check, and **the number of peeling rounds = minimum parallel steps** (Parallel Courses).",
+      "viz": {
+        "type": "graph",
+        "title": "Kahn peeling: courses 0..4",
+        "height": 220,
+        "speed": 1500,
+        "frames": [
+          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "hl", "lbl": "indeg 0", "lc": "cy" }, { "id": 1, "x": 100, "y": 150, "v": 1, "s": "hl", "lbl": "indeg 0", "lc": "cy" }, { "id": 2, "x": 300, "y": 60, "v": 2, "lbl": "indeg 1" }, { "id": 3, "x": 300, "y": 150, "v": 3, "lbl": "indeg 2" }, { "id": 4, "x": 500, "y": 105, "v": 4, "lbl": "indeg 1" }], "edges": [[0, 2], [1, 3], [2, 3], [2, 4]], "labels": [{ "t": "queue = [0, 1]", "y": 200 }], "note": "Round 1: only 0 and 1 are free." },
+          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "ok" }, { "id": 1, "x": 100, "y": 150, "v": 1, "s": "ok" }, { "id": 2, "x": 300, "y": 60, "v": 2, "s": "hl", "lbl": "indeg 0 now", "lc": "cy" }, { "id": 3, "x": 300, "y": 150, "v": 3, "lbl": "indeg 1" }, { "id": 4, "x": 500, "y": 105, "v": 4, "lbl": "indeg 1" }], "edges": [[0, 2, "hl"], [1, 3, "hl"], [2, 3], [2, 4]], "labels": [{ "t": "emitted 0,1 → queue = [2]", "y": 200 }], "note": "Round 2: 2 becomes free." },
+          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "ok" }, { "id": 1, "x": 100, "y": 150, "v": 1, "s": "ok" }, { "id": 2, "x": 300, "y": 60, "v": 2, "s": "ok" }, { "id": 3, "x": 300, "y": 150, "v": 3, "s": "hl", "lbl": "indeg 0", "lc": "cy" }, { "id": 4, "x": 500, "y": 105, "v": 4, "s": "hl", "lbl": "indeg 0", "lc": "cy" }], "edges": [[0, 2, "hl"], [1, 3, "hl"], [2, 3, "hl"], [2, 4, "hl"]], "labels": [{ "t": "emitted 2 → queue = [3, 4]; order 0,1,2,3,4", "y": 200 }], "note": "Round 3: 3 and 4 free together → 3 parallel rounds total." }
+        ]
+      }
+    },
+    {
+      "h": "Building the graph is half the problem",
+      "md": "- **Course Schedule**: edges prereq → course; cycle check = can-finish.\n- **Alien Dictionary**: compare ADJACENT words; first differing char gives an edge; if word2 is a prefix of word1 → invalid immediately. Letters with no relations still appear (in-degree 0).\n- **Sequence Reconstruction**: topological order must be UNIQUE → queue size always exactly 1; also verify the given sequence is a valid order.\n- **Sort Items by Groups**: two-level topo (groups DAG + items DAG within groups).\n- **Build order / task sequencing**: same skeleton, different edge source.\n\n:::trap Direction matters\nEdge u→v means 'u before v'. In-degree counts prerequisites. Reversing edges silently produces reverse orders that still 'look plausible' on examples.\n:::"
+    },
+    {
+      "h": "Cycle detection: directed vs undirected",
+      "md": "Directed: Kahn leftover count, or DFS three-color (edge into GREY = cycle). Undirected: visited neighbor ≠ parent = cycle; or union-find (edge joining same root = cycle). Course Schedule is DIRECTED — using the undirected parent rule gives wrong answers.\n\nMinimum Height Trees is topo-peeling on an undirected tree: peel leaves layer by layer; last 1–2 nodes are the centers — a beautiful reuse of Kahn's shape."
+    },
+    {
+      "h": "Topological order as a DP substrate",
+      "md": "Once you have a DAG order, longest/shortest weighted paths and count-of-paths become one-pass DP (E12): process in topo order, relax edges. Parallel Courses II (min semesters with k-per-term) is topo + bitmask/greedy selection per layer. Recognize 'order + optimize' ⇒ topo first, DP second."
+    }
+  ],
+  "template": {
+    "title": "Kahn + cycle check + layers",
+    "src": "from collections import deque, defaultdict\ndef topo(n, edges):\n    adj = defaultdict(list); indeg = [0] * n\n    for u, v in edges:\n        adj[u].append(v); indeg[v] += 1\n    q = deque(i for i in range(n) if indeg[i] == 0)\n    order = []\n    while q:\n        u = q.popleft(); order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0: q.append(v)\n    return order if len(order) == n else []\n\ndef parallel_rounds(n, edges):\n    adj = defaultdict(list); indeg = [0] * n\n    for u, v in edges:\n        adj[u].append(v); indeg[v] += 1\n    q = deque(i for i in range(n) if indeg[i] == 0)\n    rounds = 0\n    while q:\n        rounds += 1\n        for _ in range(len(q)):          # snapshot = one layer\n            u = q.popleft()\n            for v in adj[u]:\n                indeg[v] -= 1\n                if indeg[v] == 0: q.append(v)\n    return rounds"
+  },
+  "complexity": [
+    ["Kahn / DFS topo", "O(V + E)", "O(V + E)"],
+    ["Layers / parallel rounds", "O(V + E)", "O(V)"]
+  ],
+  "pitfalls": [
+    "Edge direction reversed (prereq → course, not course → prereq).",
+    "Alien dictionary: missing the prefix-invalid case; missing isolated letters.",
+    "Undirected cycle rule applied to a directed graph.",
+    "Unique-order check: forgetting queue-size-1 invariant.",
+    "Counting rounds by nodes instead of queue snapshots."
+  ],
+  "selfTest": [
+    { "q": "How does Kahn detect a cycle?", "a": "Nodes in a cycle never reach in-degree 0; emitted count < V proves a cycle exists." },
+    { "q": "Alien Dictionary: what edge does 'wrt' vs 'wrf' give, and what invalidates 'abc' before 'ab'?", "a": "t→f from first difference; a longer word preceding its own prefix is invalid (no ordering can fix it)." },
+    { "q": "Parallel Courses = what quantity of the Kahn run?", "a": "Number of peeling layers (queue snapshots), since each layer can run concurrently." }
+  ],
+  "problems": []
+}

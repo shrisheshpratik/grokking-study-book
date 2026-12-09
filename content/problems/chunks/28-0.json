@@ -1,0 +1,602 @@
+[
+  {
+    "name": "Minimum Area Rectangle",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-area-rectangle",
+    "difficulty": "Medium",
+    "ask": "Given up to 500 unique lattice points with coordinates up to 1000, find the smallest area of an axis-aligned rectangle whose four corners are all in the set, or 0 if none exists.",
+    "concepts": ["geometry", "axis-aligned", "point set"],
+    "atlas": ["J8"],
+    "hints": ["Think in terms of pairs of points that could be opposite corners; for such a pair to make a rectangle, what two other points must already exist?", "For each pair with distinct x and y, the other two corners are determined—check them in a hash set of points and track the minimal product of side lengths."],
+    "pitfall": "Treating degenerate pairs (equal x or y) as corners, or an O(n^3) scan that times out on 500 points—use set lookups."
+  },
+  {
+    "name": "Maximum Area Rectangle With Point Constraints I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-area-rectangle-with-point-constraints-i",
+    "difficulty": "Medium",
+    "ask": "Given up to 10 unique points, find the largest axis-aligned rectangle whose four corners are among them and whose interior and border contain no other given points; return -1 if impossible.",
+    "concepts": ["geometry", "axis-aligned", "empty rectangle"],
+    "atlas": ["J8"],
+    "hints": ["With only 10 points you can afford to try every choice of two points as opposite corners; what extra condition must hold beyond the other corners existing?", "For a candidate corner pair, verify all four corners are present and that no given point lies strictly inside or on the rectangle's border."],
+    "pitfall": "Forgetting the 'no other points inside or on border' condition, or assuming corner order is given—points may be in any order."
+  },
+  {
+    "name": "Reverse Integer",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-integer",
+    "difficulty": "Medium",
+    "ask": "Reverse the decimal digits of a 32-bit signed integer and return 0 if the result falls outside the 32-bit signed range, without using 64-bit storage.",
+    "concepts": ["number tricks", "overflow", "digit manipulation"],
+    "atlas": ["J9"],
+    "hints": ["Build the reversed value digit by digit from the least significant digit; what overflow check must happen before each multiply-by-10?", "Compare the accumulated result against INT_MAX/10 before multiplying, and handle the sign separately or via modulo arithmetic."],
+    "pitfall": "Checking overflow after the multiply (too late in fixed-width types) or mishandling negative numbers and trailing zeros."
+  },
+  {
+    "name": "Minimum Number of Lines to Cover Points",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-lines-to-cover-points",
+    "difficulty": "Medium",
+    "ask": "Given up to 10 unique integer points, find the minimum number of straight lines needed so every point lies on at least one line.",
+    "concepts": ["geometry", "lines", "set cover"],
+    "atlas": ["J8"],
+    "hints": ["A line is determined by any two points; with at most 10 points you can enumerate all distinct lines and the subset of points each covers.", "This is a small set-cover: try removing one line's points and recurse, or brute-force all partitions since n is tiny."],
+    "pitfall": "Treating vertical lines (infinite slope) as a special case that crashes a slope-based hash, or forgetting a single point still needs its own line."
+  },
+  {
+    "name": "Minimize Manhattan Distances",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-manhattan-distances",
+    "difficulty": "Hard",
+    "ask": "Given up to 1000 points, remove exactly one point so that the maximum Manhattan distance between any remaining pair is as small as possible; return that minimized maximum.",
+    "concepts": ["manhattan distance", "extremal points", "transform"],
+    "atlas": ["J8"],
+    "hints": ["The maximum Manhattan distance between a set of points is governed by only a few extreme points under the (x+y, x-y) transform; which points matter?", "The farthest pair's distance equals max over four sign combinations of (max - min) of (±x ± y); after removing one point, recompute extremes excluding each candidate cheaply."],
+    "pitfall": "Recomputing all pairs after each removal (O(n^3)) instead of tracking the top few extremes, or forgetting that removing a non-extreme point cannot help."
+  },
+  {
+    "name": "Convex Polygon",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/convex-polygon",
+    "difficulty": "Medium",
+    "ask": "Given the vertices of a simple polygon in order, decide whether it is convex (all turns have the same sign).",
+    "concepts": ["geometry", "cross product", "convexity"],
+    "atlas": ["J8"],
+    "hints": ["Convexity is about turn direction at each vertex; how do you compute a turn from three consecutive points?", "Use the cross product (b-a) x (c-a); all non-zero cross products must share the same sign (allowing collinear edges per problem statement)."],
+    "pitfall": "Allowing a sign change when an edge is collinear, or using floating slopes that lose exactness—use integer cross products."
+  },
+  {
+    "name": "Check If It Is a Straight Line",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-it-is-a-straight-line",
+    "difficulty": "Easy",
+    "ask": "Given up to 1000 distinct points, determine whether they all lie on a single straight line.",
+    "concepts": ["geometry", "collinearity", "cross product"],
+    "atlas": ["J8"],
+    "hints": ["Two points define a line; how do you test a third point against it without division?", "Check that the cross product between (p1-p0) and (pi-p0) is zero for every point; handle the degenerate first-two-points-equal case (not possible here)."],
+    "pitfall": "Computing slope as a float and dividing by zero for vertical lines, or comparing slopes with floating-point equality."
+  },
+  {
+    "name": "Minimum Cuts to Divide a Circle",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cuts-to-divide-a-circle",
+    "difficulty": "Easy",
+    "ask": "Given n, find the minimum number of straight cuts (through the center or from edge to center) needed to split a circle into n equal slices.",
+    "concepts": ["math", "parity", "circle"],
+    "atlas": ["J9"],
+    "hints": ["A cut through the center creates two slices at once; a cut from edge to center creates one. How does parity of n change the answer?", "If n is 1, zero cuts; if n is even, n/2 center-to-center cuts suffice; if n is odd, you need n cuts from edge to center."],
+    "pitfall": "Assuming every slice needs its own cut (overcounting even n) or returning 0 for n=1 incorrectly handled."
+  },
+  {
+    "name": "Valid Square",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/valid-square",
+    "difficulty": "Medium",
+    "ask": "Given four points in any order, determine whether they form a square with four equal positive sides and four right angles.",
+    "concepts": ["geometry", "distances", "square"],
+    "atlas": ["J8"],
+    "hints": ["A square has a characteristic multiset of pairwise distances: four equal sides and two equal diagonals. What must be true about the smallest distance?", "Compute all six squared distances; there must be exactly two distinct positive values, with the smaller appearing four times and the larger twice, and 2*small == large."],
+    "pitfall": "Using floating sqrt (precision) instead of squared distances, or accepting four equal sides without checking the diagonal ratio (a rhombus)."
+  },
+  {
+    "name": "Rectangle Overlap",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rectangle-overlap",
+    "difficulty": "Easy",
+    "ask": "Given two axis-aligned rectangles, return whether their intersection has positive area (edge/corner touching does not count).",
+    "concepts": ["geometry", "interval overlap", "axis-aligned"],
+    "atlas": ["J8"],
+    "hints": ["Overlap in 2D requires overlap on both axes independently; when do two 1D intervals fail to overlap?", "Rectangles overlap iff max(x1a,x1b) < min(x2a,x2b) and the same strict inequality holds for y; touching edges give equality, hence false."],
+    "pitfall": "Using <= instead of < (counts edge touching as overlap) or mixing up bottom-left vs top-right corners."
+  },
+  {
+    "name": "Minimum Time Visiting All Points",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-visiting-all-points",
+    "difficulty": "Easy",
+    "ask": "Given an ordered list of points, find the minimum time to visit them in order, where one second allows a unit move horizontally, vertically, or diagonally.",
+    "concepts": ["geometry", "chebyshev distance", "greedy"],
+    "atlas": ["J8"],
+    "hints": ["For a single step between two points, diagonal moves cover both axes at once; what is the bottleneck axis?", "Time between (x1,y1) and (x2,y2) is max(|dx|, |dy|) (Chebyshev distance); sum over consecutive pairs."],
+    "pitfall": "Using Manhattan distance (ignoring diagonals) or visiting points out of the required order."
+  },
+  {
+    "name": "Rectangle Area",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rectangle-area",
+    "difficulty": "Medium",
+    "ask": "Given two axis-aligned rectangles that may overlap, compute the total area covered by their union.",
+    "concepts": ["geometry", "inclusion-exclusion", "overlap"],
+    "atlas": ["J8", "J7"],
+    "hints": ["Union area = area1 + area2 - overlap; how do you compute the overlap of two axis-aligned rectangles?", "Overlap width = max(0, min(x2a,x2b)-max(x1a,x1b)) and similarly for height; multiply, then subtract from the sum of areas."],
+    "pitfall": "Forgetting to clamp overlap to zero when rectangles are disjoint, or integer overflow in languages with fixed width (use 64-bit)."
+  },
+  {
+    "name": "Queries on Number of Points Inside a Circle",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/queries-on-number-of-points-inside-a-circle",
+    "difficulty": "Medium",
+    "ask": "Given up to 100 points (possibly duplicated) and up to 100 circle queries, for each query count points lying inside or on the circle.",
+    "concepts": ["geometry", "circle", "distance"],
+    "atlas": ["J8"],
+    "hints": ["Each query is independent; what inequality tests whether a point is inside or on a circle?", "Count points with (x-xc)^2 + (y-yc)^2 <= r^2, using squared distances to avoid floating point."],
+    "pitfall": "Using floating-point sqrt and epsilon comparisons, or forgetting that boundary points count."
+  },
+  {
+    "name": "Max Points on a Line",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/max-points-on-a-line",
+    "difficulty": "Hard",
+    "ask": "Given up to 300 unique points, find the maximum number of points that lie on the same straight line.",
+    "concepts": ["geometry", "slope", "hash map"],
+    "atlas": ["J8"],
+    "hints": ["Fix one point as an anchor and group the others by their slope relative to it; what representation of slope avoids floats?", "Reduce dy/dx by gcd and normalize the sign so the pair is canonical; also handle vertical lines and duplicate points (none here). The answer is 1 + max group size."],
+    "pitfall": "Using floating-point slopes (precision/collisions) or failing to normalize the sign of the reduced fraction."
+  },
+  {
+    "name": "Maximum Number of Visible Points",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-visible-points",
+    "difficulty": "Hard",
+    "ask": "From a fixed location with a given angular field of view (initially facing east), find the maximum number of points visible after an optimal rotation.",
+    "concepts": ["geometry", "angles", "sliding window"],
+    "atlas": ["J8"],
+    "hints": ["Convert each point's relative position to an angle; points coinciding with the location are always visible. How do you handle the wraparound past 360 degrees?", "Sort angles, duplicate them shifted by +360, then use a sliding window of width 'angle' to find the max count; add the coincident points to every window."],
+    "pitfall": "Forgetting to duplicate angles for wraparound, or mishandling points exactly at the location (they should always count)."
+  },
+  {
+    "name": "Detonate the Maximum Bombs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/detonate-the-maximum-bombs",
+    "difficulty": "Medium",
+    "ask": "Given bombs with positions and radii, detonating one triggers all bombs whose centers lie within range (chain reaction); find the maximum total detonated from one initial bomb.",
+    "concepts": ["graph", "DFS", "geometry"],
+    "atlas": ["J8"],
+    "hints": ["Build a directed edge from bomb A to bomb B if B's center is within A's radius (distance squared <= radius squared). Then what is the per-start cost?", "For each starting bomb, run DFS/BFS following outgoing edges and count reachable bombs; take the maximum. Points on the boundary count."],
+    "pitfall": "Using Euclidean distance with sqrt (precision) instead of squared comparison, or building an undirected graph (detonation is directional)."
+  },
+  {
+    "name": "Self Crossing",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/self-crossing",
+    "difficulty": "Hard",
+    "ask": "Given step lengths moving north, west, south, east repeating, determine whether the polyline ever crosses itself.",
+    "concepts": ["geometry", "spiral", "case analysis"],
+    "atlas": ["J8"],
+    "hints": ["Only the last few segments can cause a crossing in this spiral pattern; classify crossings into a few local cases involving the current and previous 3-5 lengths.", "Check three cases: (1) current crosses the segment 3 back, (2) current is collinear/overlapping with segment 3 back, (3) current crosses segment 4 back when segment 5 is long enough. Use length comparisons."],
+    "pitfall": "Simulating the whole path with a segment-intersection set (O(n^2) and boundary headaches) instead of the O(n) local case analysis."
+  },
+  {
+    "name": "Erect the Fence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/erect-the-fence",
+    "difficulty": "Hard",
+    "ask": "Given up to 300 tree positions, return the points lying on the boundary of their convex hull (shortest enclosing fence).",
+    "concepts": ["convex hull", "monotone chain", "geometry"],
+    "atlas": ["J8"],
+    "hints": ["This is the convex hull of a point set; the fence must include collinear points on edges, not just vertices. How does that affect the cross-product pop condition?", "Sort points, build lower and upper chains with monotone chain, using <= 0 (or >=) to pop so collinear points on edges are kept; deduplicate and handle n <= 2."],
+    "pitfall": "Using strict cross-product pops that drop collinear boundary points, or forgetting to remove the duplicated endpoints between chains."
+  },
+  {
+    "name": "Nth Magical Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/nth-magical-number",
+    "difficulty": "Hard",
+    "ask": "Given n, a, b, return the nth positive integer divisible by a or b, modulo 1e9+7.",
+    "concepts": ["math", "binary search", "lcm"],
+    "atlas": ["J5", "J6"],
+    "hints": ["Count of magical numbers <= X is floor(X/a)+floor(X/b)-floor(X/lcm(a,b)); this count is monotonic in X. What search finds the smallest X with count >= n?", "Binary search X in [min(a,b), n*min(a,b)] using the inclusion-exclusion count; take lcm = a*b/gcd(a,b), and reduce modulo only at the end."],
+    "pitfall": "Overflow when computing lcm as a*b before dividing by gcd, or binary searching too small an upper bound."
+  },
+  {
+    "name": "Add Strings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/add-strings",
+    "difficulty": "Easy",
+    "ask": "Add two non-negative integers given as decimal strings (up to 1000 digits) and return the sum as a string, without converting to a big integer.",
+    "concepts": ["string", "big number", "carry"],
+    "atlas": [],
+    "hints": ["Process both strings from the least significant digit with a carry; how do you align lengths?", "Pad conceptually by using indices from the end of each string, add digit values plus carry, prepend the result digit, and handle a final carry."],
+    "pitfall": "Building the result by appending and forgetting to reverse, or mishandling the final carry into a new most-significant digit."
+  },
+  {
+    "name": "Perfect Squares",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/perfect-squares",
+    "difficulty": "Medium",
+    "ask": "Given n up to 10000, return the least number of perfect square numbers that sum to n.",
+    "concepts": ["DP", "unbounded knapsack", "math"],
+    "atlas": ["E2", "J9"],
+    "hints": ["This is an unbounded coin-change style problem where coins are perfect squares; what is the state and transition?", "Let dp[i] = min squares summing to i; dp[i] = min over squares s<=i of dp[i-s]+1, with dp[0]=0. Iterate i upward so squares can reuse."],
+    "pitfall": "Using a greedy largest-square-first (fails, e.g., 12 = 4+4+4 not 9+1+1+1) or iterating the sum downward (0/1 instead of unbounded)."
+  },
+  {
+    "name": "Palindrome Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/palindrome-number",
+    "difficulty": "Easy",
+    "ask": "Given a 32-bit signed integer, return whether its decimal representation is a palindrome (negative numbers are not).",
+    "concepts": ["number tricks", "palindrome", "reversal"],
+    "atlas": ["J9"],
+    "hints": ["A palindrome reads the same both ways; what simple transformation can test this without string conversion?", "Reverse half the digits and compare with the other half, or reject negatives and trailing-zero cases (except 0) first."],
+    "pitfall": "Overflow when reversing the whole number in fixed-width types, or treating negative signs as part of the palindrome."
+  },
+  {
+    "name": "Fibonacci Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/fibonacci-number",
+    "difficulty": "Easy",
+    "ask": "Compute F(n) for 0 <= n <= 30 given F(0)=0, F(1)=1, F(n)=F(n-1)+F(n-2).",
+    "concepts": ["recurrence", "fast doubling", "math"],
+    "atlas": ["J9"],
+    "hints": ["The naive recursion branches exponentially; what linear or logarithmic method computes it?", "Iterate two variables (a,b) from 0 to n, or use fast doubling for O(log n); verify base cases n=0 and n=1."],
+    "pitfall": "Exponential recursive calls without memoization, or off-by-one in the loop bounds for small n."
+  },
+  {
+    "name": "Integer to English Words",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/integer-to-english-words",
+    "difficulty": "Hard",
+    "ask": "Convert a non-negative integer up to 2^31-1 into its English words representation.",
+    "concepts": ["math", "string", "recursion"],
+    "atlas": ["J9"],
+    "hints": ["Numbers group into chunks of three digits (thousands, millions, billions); how do you convert a 0-999 chunk?", "Recursively handle each 3-digit group with arrays for ones/teens/tens, append the appropriate scale word, and trim extra spaces; special-case 0 and 1000 boundaries."],
+    "pitfall": "Mishandling teens (11-19) and tens combinations, or leaving trailing spaces / 'Zero' for non-zero inputs."
+  },
+  {
+    "name": "Add Two Numbers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/add-two-numbers",
+    "difficulty": "Medium",
+    "ask": "Add two non-negative integers stored as reversed digit linked lists and return the sum as a reversed digit linked list.",
+    "concepts": ["linked list", "big number", "carry"],
+    "atlas": [],
+    "hints": ["Walk both lists in parallel carrying a sum; what happens when one list is shorter?", "Add corresponding digits plus carry, create a new node with sum % 10, propagate carry = sum // 10, and append remaining nodes; handle a final carry."],
+    "pitfall": "Stopping when both lists end but a carry remains, or mutating the input lists."
+  },
+  {
+    "name": "Plus One",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/plus-one",
+    "difficulty": "Easy",
+    "ask": "Given a non-negative integer as a most-significant-first digit array, add one and return the updated digit array.",
+    "concepts": ["array", "carry", "digits"],
+    "atlas": [],
+    "hints": ["Add one at the least significant digit and propagate carry leftward; when does the array grow?", "Start from the last digit, set it to (d+1)%10 with carry, move left while carry and digit becomes 9; if carry remains, prepend 1."],
+    "pitfall": "Forgetting the carry propagation through a run of 9s (e.g., 999 -> 1000) or mutating without handling the new leading digit."
+  },
+  {
+    "name": "Confusing Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/confusing-number",
+    "difficulty": "Easy",
+    "ask": "Determine whether rotating an integer 180 degrees yields a valid but different number, where only 0,1,6,8,9 are rotatable.",
+    "concepts": ["number tricks", "rotation", "mapping"],
+    "atlas": ["J9"],
+    "hints": ["Rotate digit by digit and build the reversed rotated value; which digits make the number invalid?", "Map 0->0,1->1,6->9,8->8,9->6; if any other digit appears return false; compare the rotated value to the original and require inequality."],
+    "pitfall": "Ignoring leading zeros in the rotated result (treat 8000 as 8) or returning true when rotated equals original."
+  },
+  {
+    "name": "Nim Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/nim-game",
+    "difficulty": "Easy",
+    "ask": "In a single-heap Nim where each move removes 1-3 stones and the last remover wins, decide whether the first player can force a win for n stones.",
+    "concepts": ["game theory", "modular", "Nim"],
+    "atlas": ["J9"],
+    "hints": ["Find the losing positions by small cases; what pattern do multiples of 4 form?", "Positions where n % 4 == 0 are losing (whatever you take, opponent restores the multiple of 4); otherwise first player wins."],
+    "pitfall": "Generalizing to multi-heap Nim (XOR of heaps) incorrectly, or off-by-one in the modulus (max take + 1)."
+  },
+  {
+    "name": "Bulb Switcher",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/bulb-switcher",
+    "difficulty": "Medium",
+    "ask": "After n rounds toggling every i-th bulb in round i, return how many of n bulbs remain on.",
+    "concepts": ["number theory", "divisors", "perfect squares"],
+    "atlas": ["J9"],
+    "hints": ["A bulb toggles once per divisor of its index; when is the toggle count odd?", "Only perfect squares have an odd number of divisors, so bulbs at square indices end on; answer is floor(sqrt(n))."],
+    "pitfall": "Simulating all rounds (O(n^2) or worse) for large n, or counting bulbs 0-indexed vs 1-indexed."
+  },
+  {
+    "name": "Water and Jug Problem",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/water-and-jug-problem",
+    "difficulty": "Medium",
+    "ask": "Given two jugs of capacities x and y and an infinite water supply, decide whether the total water can ever equal target using fill, empty, and pour operations.",
+    "concepts": ["number theory", "gcd", "bezout"],
+    "atlas": ["J5"],
+    "hints": ["Reachable total amounts are multiples of gcd(x,y) by Bezout's identity; what additional bounds apply?", "Return target <= x+y and target % gcd(x,y) == 0; gcd via Euclid. Handle target == 0 trivially true."],
+    "pitfall": "Forgetting the target <= x+y bound, or using gcd of 0 incorrectly when x or y is zero."
+  },
+  {
+    "name": "Poor Pigs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/poor-pigs",
+    "difficulty": "Hard",
+    "ask": "Find the minimum number of pigs needed to identify one poisonous bucket among `buckets` within `minutesToTest`, given `minutesToDie` per round.",
+    "concepts": ["math", "information theory", "logarithm"],
+    "atlas": ["J9"],
+    "hints": ["Each pig in each round has (minutesToTest/minutesToDie + 1) possible outcomes (die in round r or survive); how many buckets can k pigs distinguish?", "Let t = minutesToTest // minutesToDie + 1 (states per pig); need t^pigs >= buckets, so pigs = ceil(log(buckets)/log(t)); handle buckets=1 (0 pigs)."],
+    "pitfall": "Using natural log without ceiling, or off-by-one in the number of rounds (include the survival outcome)."
+  },
+  {
+    "name": "Add to Array-Form of Integer",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/add-to-array-form-of-integer",
+    "difficulty": "Easy",
+    "ask": "Add an integer k to a number given as a most-significant-first digit array and return the result as a digit array.",
+    "concepts": ["array", "big number", "carry"],
+    "atlas": [],
+    "hints": ["Add k into the least significant digits with carry; you can process k digit by digit from the right.", "Start from the last element, add k % 10 plus carry, store sum % 10, divide k by 10; propagate remaining carry leftward and prepend if needed."],
+    "pitfall": "Assuming k has at most as many digits as the array, or forgetting a final carry prepend."
+  },
+  {
+    "name": "Greatest Common Divisor of Strings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/greatest-common-divisor-of-strings",
+    "difficulty": "Easy",
+    "ask": "Given two strings, return the largest string that divides both (i.e., both are concatenations of copies of it), or empty string.",
+    "concepts": ["string", "gcd", "divisibility"],
+    "atlas": ["J5"],
+    "hints": ["If a common divisor string exists, its length must divide both lengths; what length is the natural candidate?", "Candidate length = gcd(len(str1), len(str2)); check that str1+str2 == str2+str1 (periodicity), then return the prefix of that length, else empty."],
+    "pitfall": "Returning a prefix without verifying concatenation equality (e.g., 'ABAB' vs 'ABBA'), or computing gcd of lengths incorrectly."
+  },
+  {
+    "name": "Count Substrings with Only One Distinct Letter",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-substrings-with-only-one-distinct-letter",
+    "difficulty": "Easy",
+    "ask": "Given a string, count substrings that consist of a single repeated letter.",
+    "concepts": ["string", "runs", "combinatorics"],
+    "atlas": ["J7"],
+    "hints": ["Group consecutive identical characters into runs; how many single-letter substrings does a run of length L contribute?", "For each maximal run of length L, add L*(L+1)/2; sum over runs."],
+    "pitfall": "Counting per starting position with O(n^2) (fine here but unnecessary) or missing that substrings must be contiguous."
+  },
+  {
+    "name": "Equal Rational Numbers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/equal-rational-numbers",
+    "difficulty": "Hard",
+    "ask": "Given two strings representing non-negative rationals (possibly with a parenthesized repeating part), determine whether they denote the same number.",
+    "concepts": ["math", "rational", "repeating decimal"],
+    "atlas": ["J6"],
+    "hints": ["A repeating decimal is a rational number; the challenge is canonicalizing the repeating tail. How can you compare two rationals exactly?", "Parse integer, non-repeating, and repeating parts; convert to a fraction (repeating part forms a geometric series), then compare cross products a*d == b*c using big integers."],
+    "pitfall": "Floating-point comparison, or mishandling the repeating part's length when the non-repeating part is empty."
+  },
+  {
+    "name": "Adding Two Negabinary Numbers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/adding-two-negabinary-numbers",
+    "difficulty": "Medium",
+    "ask": "Add two numbers given as most-significant-first arrays of 0/1 in base -2 and return the sum in the same format without leading zeros.",
+    "concepts": ["base conversion", "negabinary", "carry"],
+    "atlas": ["J6"],
+    "hints": ["Addition in base -2 carries differently: a column sum of 2 (or 3) produces a carry of -1 to the next higher place. Process from least significant digit.", "Work from the right: total = a+b+carry; append total % 2 (in {0,1}); carry = -(total // 2) for base -2; strip leading zeros, keep [0] if empty."],
+    "pitfall": "Using ordinary binary carry (+1) instead of the negabinary carry (-1), or forgetting to reverse and strip leading zeros."
+  },
+  {
+    "name": "Power of Three",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/power-of-three",
+    "difficulty": "Easy",
+    "ask": "Given an integer n (possibly negative), determine whether it is a power of three.",
+    "concepts": ["math", "power", "divisibility"],
+    "atlas": ["J6", "J9"],
+    "hints": ["Repeatedly divide by 3 while divisible; what loop-free trick uses the largest power of three fitting in 32 bits?", "Either loop dividing by 3, or check n > 0 and 1162261467 % n == 0 (since 3^19 is the largest 32-bit power of 3)."],
+    "pitfall": "Accepting n <= 0 or using floating log (precision) instead of integer checks."
+  },
+  {
+    "name": "Base 7",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/base-7",
+    "difficulty": "Easy",
+    "ask": "Convert a signed integer to its base-7 string representation.",
+    "concepts": ["base conversion", "math", "string"],
+    "atlas": ["J9"],
+    "hints": ["Repeatedly take num % 7 and divide by 7; how do you handle the sign and zero?", "Handle 0 explicitly; record remainders from least significant to most, reverse, and prepend '-' if the input was negative."],
+    "pitfall": "Producing an empty string for 0, or mishandling negatives by converting the sign into a digit."
+  },
+  {
+    "name": "Sum of k-Mirror Numbers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-k-mirror-numbers",
+    "difficulty": "Hard",
+    "ask": "Given k (2-9) and n, return the sum of the n smallest positive integers that are palindromic in both base 10 and base k.",
+    "concepts": ["math", "palindrome", "base conversion"],
+    "atlas": ["J9"],
+    "hints": ["You need the n smallest such numbers; generate palindromes in increasing order rather than scanning all integers. How can you enumerate palindromes by length?", "Generate base-10 palindromes in increasing order (by half-length), test base-k palindrome, collect until n, summing them; bounds are small (n <= 30)."],
+    "pitfall": "Scanning integers naively (slow for large values) or generating palindromes out of order, missing smaller ones."
+  },
+  {
+    "name": "Sum of Squares of Special Elements",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-squares-of-special-elements",
+    "difficulty": "Easy",
+    "ask": "In a 1-indexed array of length n, sum the squares of elements whose index divides n evenly.",
+    "concepts": ["array", "divisibility", "math"],
+    "atlas": [],
+    "hints": ["An element is special when i divides n (n % i == 0); iterate indices 1..n checking divisibility.", "Loop i from 1 to n, if n % i == 0 add nums[i-1]^2; O(n) is fine for n <= 50."],
+    "pitfall": "Using 0-indexed divisibility (i divides n vs (i+1) divides n), or squaring with overflow in fixed-width types."
+  },
+  {
+    "name": "Add Digits",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/add-digits",
+    "difficulty": "Easy",
+    "ask": "Repeatedly sum the digits of a non-negative integer until a single digit remains; return it (O(1) possible).",
+    "concepts": ["number tricks", "digital root", "mod 9"],
+    "atlas": ["J9"],
+    "hints": ["The result is the digital root; what is its relation to the number modulo 9?", "If n == 0 return 0; otherwise (n - 1) % 9 + 1. This follows because digit sums preserve value mod 9."],
+    "pitfall": "Returning 0 for multiples of 9 (should be 9) or looping without the O(1) closed form when asked."
+  },
+  {
+    "name": "Count Primes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-primes",
+    "difficulty": "Medium",
+    "ask": "Given n, return the count of prime numbers strictly less than n (n up to 5e6).",
+    "concepts": ["sieve", "primes", "number theory"],
+    "atlas": ["J4"],
+    "hints": ["A sieve marks composites; from which multiple should you start marking for each prime?", "Use Sieve of Eratosthenes marking from p*p upward in steps of p; count unmarked entries below n. O(n log log n) time, O(n) space."],
+    "pitfall": "Marking from 2*p (correct but slower) or off-by-one in the upper bound (strictly less than n)."
+  },
+  {
+    "name": "Pow(x, n)",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/powx-n",
+    "difficulty": "Medium",
+    "ask": "Implement x^n for real x and integer n (n can be very large and negative), returning a value within 1e-4 of the true result.",
+    "concepts": ["fast power", "binary exponentiation", "modular"],
+    "atlas": ["J6"],
+    "hints": ["Naive multiplication is O(n); exponentiation by squaring is O(log n). How do you handle negative n?", "If n < 0, compute 1/pow(x, -n) (careful with n = -2^31 overflow—use long or negate as 64-bit); square x and halve n each step, multiplying result when the bit is set."],
+    "pitfall": "Overflow when negating INT_MIN, or not reducing intermediate products (less critical for doubles but important for modular variants)."
+  },
+  {
+    "name": "Find the Winner of the Circular Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-winner-of-the-circular-game",
+    "difficulty": "Medium",
+    "ask": "n friends sit in a circle; repeatedly count k friends and remove the landed one, starting after it, until one remains. Return the survivor's label.",
+    "concepts": ["Josephus", "recurrence", "math"],
+    "atlas": ["J9"],
+    "hints": ["This is the Josephus problem with step k; can you derive a recurrence on the survivor's 0-based position?", "Let f(1)=0 and f(i) = (f(i-1)+k) % i for i from 2 to n; convert to 1-based by adding 1. O(n) time."],
+    "pitfall": "Using k without modulo (positions grow unbounded) or off-by-one in the recurrence's indexing."
+  },
+  {
+    "name": "Build Array from Permutation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/build-array-from-permutation",
+    "difficulty": "Easy",
+    "ask": "Given a 0-based permutation nums, build ans where ans[i] = nums[nums[i]].",
+    "concepts": ["array", "permutation", "indexing"],
+    "atlas": [],
+    "hints": ["Each answer element is a double lookup; can you do it in-place without losing original values?", "Simplest: new array with ans[i]=nums[nums[i]]. In-place trick: store combined value nums[i] += n*(nums[nums[i]]%n), then divide by n."],
+    "pitfall": "In-place encoding without modulo extraction (corrupts values) or assuming nums is not a valid permutation."
+  },
+  {
+    "name": "Excel Sheet Column Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/excel-sheet-column-number",
+    "difficulty": "Easy",
+    "ask": "Convert an Excel column title (bijective base-26, A=1..Z=26) to its column number.",
+    "concepts": ["base conversion", "bijective", "math"],
+    "atlas": ["J9"],
+    "hints": ["This is base 26 but with no zero digit; how does that change the usual divmod conversion?", "Accumulate result = result*26 + (char - 'A' + 1) for each character left to right."],
+    "pitfall": "Treating it as standard base-26 with A=0 (off by one), or overflowing on long titles (max 7 chars fits in int)."
+  },
+  {
+    "name": "The kth Factor of n",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/the-kth-factor-of-n",
+    "difficulty": "Medium",
+    "ask": "Given n and k, return the kth factor of n in ascending order, or -1 if n has fewer than k factors.",
+    "concepts": ["divisors", "math", "factorization"],
+    "atlas": ["J9"],
+    "hints": ["Factors come in pairs (i, n/i); how can you collect them in ascending order efficiently?", "Iterate i from 1 to sqrt(n); collect i when n%i==0 and n/i when different; sort the collected factors and pick index k-1 (or use two lists for ascending order)."],
+    "pitfall": "Adding the paired factor twice when i == n/i (perfect square), or not sorting before indexing."
+  },
+  {
+    "name": "Perfect Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/perfect-number",
+    "difficulty": "Easy",
+    "ask": "Determine whether a positive integer equals the sum of its proper divisors.",
+    "concepts": ["divisors", "math", "perfect number"],
+    "atlas": ["J9"],
+    "hints": ["Sum proper divisors by iterating up to sqrt(n); each divisor i pairs with n/i. What must you exclude?", "Add i and n/i for each i <= sqrt(n) with n%i==0, taking care not to double-count sqrt(n) and to exclude n itself; compare sum to n."],
+    "pitfall": "Including n in the divisor sum, or double-counting the square root divisor."
+  },
+  {
+    "name": "Nth Digit",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/nth-digit",
+    "difficulty": "Medium",
+    "ask": "In the infinite string formed by concatenating 1,2,3,..., find the digit at 1-based position n (n up to 2^31-1).",
+    "concepts": ["math", "digit blocks", "binary search"],
+    "atlas": ["J9"],
+    "hints": ["Numbers group by digit length: 1-digit (9), 2-digit (90), 3-digit (900), ...; which block contains position n?", "Subtract block sizes (9*10^(d-1)*d) until n fits in the d-digit block; then the target number is start + (n-1)//d and the digit is its ((n-1)%d)-th digit."],
+    "pitfall": "Off-by-one in block boundaries or digit indexing, especially at block edges like position 9/10."
+  },
+  {
+    "name": "Rotate Function",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rotate-function",
+    "difficulty": "Medium",
+    "ask": "For array nums of length n, F(k) = sum i*nums[(i+k)%n]; return the maximum F(k) over all rotations k.",
+    "concepts": ["math", "rotation", "prefix sums"],
+    "atlas": ["J9"],
+    "hints": ["Rotating by one shifts every term's index; how does F(k+1) relate to F(k)?", "Derive F(k+1) = F(k) + n*nums[n-1-k] - sum(nums) (or equivalent); compute F(0) once then update in O(1) per rotation, taking the max."],
+    "pitfall": "Recomputing each F(k) in O(n) (O(n^2) total) or getting the shift formula's sign wrong."
+  },
+  {
+    "name": "Optimal Division",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/optimal-division",
+    "difficulty": "Medium",
+    "ask": "Given positive integers, place parentheses in a/b/c/... to maximize its value, returning the optimal expression string.",
+    "concepts": ["math", "greedy", "division"],
+    "atlas": ["J9"],
+    "hints": ["To maximize a/(b/c/...), you want the denominator as small as possible; what arrangement minimizes b/c/d/...?", "For n>=2 the maximum is a/(b/c/d/...) = a*c*d*.../b, i.e., a/(b/(c/d/...)); format as 'a/(b/c/d/...)' for n>2, or 'a/b' for n=2."],
+    "pitfall": "Trying DP over all parenthesizations (unnecessary) or emitting redundant parentheses."
+  },
+  {
+    "name": "Complex Number Multiplication",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/complex-number-multiplication",
+    "difficulty": "Medium",
+    "ask": "Multiply two complex numbers given as 'a+bi' strings and return the product in the same format.",
+    "concepts": ["math", "complex numbers", "parsing"],
+    "atlas": ["J6"],
+    "hints": ["Parse real and imaginary parts; recall (a+bi)(c+di) = (ac - bd) + (ad+bc)i.", "Split each string on '+' and 'i', convert to ints, compute real = a*c - b*d and imag = a*d + b*c, format as '{real}+{imag}i'."],
+    "pitfall": "Mishandling negative imaginary parts in parsing, or formatting with a space."
+  },
+  {
+    "name": "Super Pow",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/super-pow",
+    "difficulty": "Medium",
+    "ask": "Compute a^b mod 1337 where b is given as an array of digits (up to 2000 digits).",
+    "concepts": ["modular", "fast power", "digit processing"],
+    "atlas": ["J6"],
+    "hints": ["Process the exponent digit by digit: a^(10*q + r) = (a^q)^10 * a^r mod m. What modular identity helps?", "Maintain result = 1; for each digit d of b: result = powmod(result, 10, 1337) * powmod(a, d, 1337) % 1337; reduce a mod 1337 first."],
+    "pitfall": "Computing a^b as a big integer (impossible) or not reducing modulo 1337 between steps."
+  },
+  {
+    "name": "Sum of All Odd Length Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-all-odd-length-subarrays",
+    "difficulty": "Easy",
+    "ask": "Given an array, return the sum of all contiguous subarrays of odd length.",
+    "concepts": ["array", "contribution counting", "math"],
+    "atlas": ["J7"],
+    "hints": ["Instead of enumerating subarrays, count how many odd-length subarrays include each element.", "For element i, number of odd-length subarrays containing it = ((i+1)*(n-i)+1)//2 (or derive via left/right odd counts); multiply by arr[i] and sum."],
+    "pitfall": "O(n^3) enumeration (acceptable for n<=100 but not general) or miscounting the number of odd lengths."
+  },
+  {
+    "name": "Most Visited Sector in  a Circular Track",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/most-visited-sector-in-a-circular-track",
+    "difficulty": "Easy",
+    "ask": "On a circular track with n sectors, given checkpoints visited in clockwise order, return the most frequently visited sectors sorted ascending.",
+    "concepts": ["array", "circular", "counting"],
+    "atlas": [],
+    "hints": ["A sector is visited on each clockwise traversal between checkpoints; how many full loops occur?", "If the last checkpoint >= first, sectors in [first, last] get +1 plus full loops*1; otherwise wrap: [first,n] and [1,last] get +1 plus full loops. Add counts from full loops."],
+    "pitfall": "Simulating step by step for large n (too slow) or mishandling wraparound when last < first."
+  },
+  {
+    "name": "Thousand Separator",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/thousand-separator",
+    "difficulty": "Easy",
+    "ask": "Insert a '.' as thousand separator every 3 digits from the right in a non-negative integer and return the string.",
+    "concepts": ["string", "formatting", "math"],
+    "atlas": [],
+    "hints": ["Build the result from the least significant digit, inserting a separator every 3 digits.", "Convert to string, iterate from the end, append chars, insert '.' after every 3rd digit (but not at the front), then reverse."],
+    "pitfall": "Inserting a separator at the very front, or using locale-specific separators."
+  },
+  {
+    "name": "Count Odd Numbers in an Interval Range",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-odd-numbers-in-an-interval-range",
+    "difficulty": "Easy",
+    "ask": "Given low and high, return the count of odd numbers in [low, high].",
+    "concepts": ["math", "counting", "parity"],
+    "atlas": ["J7"],
+    "hints": ["How many odds are in [1, x]? Use that to get the range count.", "Odds in [1,x] = (x+1)//2; answer = odds(high) - odds(low-1). Or (high-low)//2 + (high%2 or low%2)."],
+    "pitfall": "Off-by-one at boundaries, especially when both endpoints are even/odd."
+  },
+  {
+    "name": "Decompress Run-Length Encoded List",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/decompress-run-length-encoded-list",
+    "difficulty": "Easy",
+    "ask": "Given pairs [freq, val], produce freq copies of val in order.",
+    "concepts": ["array", "simulation", "decoding"],
+    "atlas": [],
+    "hints": ["Iterate pairs; for each, extend the result by freq copies of val.", "Loop i from 0 to len(nums)-1 step 2; result.extend([nums[i+1]]*nums[i]). Straightforward O(total output)."],
+    "pitfall": "Indexing pairs as (val, freq) instead of (freq, val), or excessive memory for large freq (constraints keep it small)."
+  },
+  {
+    "name": "Maximum 69 Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-69-number",
+    "difficulty": "Easy",
+    "ask": "Given a number made only of 6 and 9, change at most one digit to maximize it.",
+    "concepts": ["math", "greedy", "digits"],
+    "atlas": ["J9"],
+    "hints": ["Changing a 6 to 9 helps only in the most significant position; changing 9 to 6 never helps for maximization.", "Find the leftmost '6' in the string and change it to '9'; if none, return as is."],
+    "pitfall": "Changing the rightmost 6 instead of the leftmost, or changing a 9 to 6."
+  },
+  {
+    "name": "Distribute Candies to People",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/distribute-candies-to-people",
+    "difficulty": "Easy",
+    "ask": "Distribute candies in increasing rounds (1,2,...,num_people, then num_people+1,...) until exhausted; return totals per person.",
+    "concepts": ["simulation", "math", "array"],
+    "atlas": [],
+    "hints": ["Simulate rounds while candies remain, giving min(required, remaining) to each person; or derive full rounds mathematically.", "Simplest: loop person index and amount, give min(amount, remaining), subtract, increment amount; O(sqrt(candies)) rounds is fine for 1e9."],
+    "pitfall": "Infinite loop when not decrementing remaining, or off-by-one in the amount after completing a full round."
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "num": 6,
+  "id": "two-heaps",
+  "title": "Two Heaps",
+  "tagline": "Split the data into a lower max-heap and an upper min-heap; the median lives at the roots, maintained in O(log n) per insert.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["C3", "C1", "C4"],
+  "sections": [
+    {
+      "h": "The idea: keep the middle accessible",
+      "md": "A sorted structure gives O(1) median but O(n) inserts; an unsorted bag gives O(1) inserts but O(n) median. Two heaps split the difference: **lo** (max-heap) holds the smaller half, **hi** (min-heap) the larger half. The median is a root (or the average of two roots), and each insert only disturbs O(log n) structure.\n\nTwo invariants do all the work:\n1. **Order**: every element of lo ≤ every element of hi.\n2. **Balance**: len(lo) − len(hi) ∈ {0, 1} (lo holds the extra when odd)."
+    },
+    {
+      "h": "The insert route that preserves order",
+      "md": "Naively pushing x into the 'correct' heap by comparing to a root can break order when x belongs between the roots. The safe route: **push into lo, then move lo's root into hi, then rebalance sizes** (if hi grew bigger, move its root back to lo). Routing through the opposite heap guarantees the order invariant because the transferred element is an extreme of its source.\n\nMedian: odd → −lo[0]; even → (−lo[0] + hi[0]) / 2.",
+      "viz": {
+        "type": "tree",
+        "title": "Two heaps: insert 5 into {2,3} | {7,9}",
+        "height": 240,
+        "speed": 1600,
+        "frames": [
+          { "nodes": [{ "id": "l0", "x": 200, "y": 60, "v": 3, "s": "hl", "lbl": "lo root (max)", "lc": "cy" }, { "id": "l1", "x": 120, "y": 130, "v": 2 }, { "id": "h0", "x": 560, "y": 60, "v": 7, "s": "hl2", "lbl": "hi root (min)", "lc": "vi" }, { "id": "h1", "x": 640, "y": 130, "v": 9 }], "edges": [["l0", "l1"], ["h0", "h1"]], "labels": [{ "t": "lo = {2,3}   hi = {7,9}   median = (3+7)/2 = 5", "y": 200 }], "note": "Balanced, order holds: max(lo)=3 ≤ min(hi)=7." },
+          { "nodes": [{ "id": "l0", "x": 200, "y": 60, "v": 5, "s": "hl", "lbl": "push 5 into lo", "lc": "cy" }, { "id": "l1", "x": 120, "y": 130, "v": 2 }, { "id": "l2", "x": 280, "y": 130, "v": 3 }, { "id": "h0", "x": 560, "y": 60, "v": 7, "s": "hl2" }, { "id": "h1", "x": 640, "y": 130, "v": 9 }], "edges": [["l0", "l1"], ["l0", "l2"], ["h0", "h1"]], "labels": [{ "t": "step 1: heappush(lo, -5)", "y": 200 }], "note": "lo = {2,3,5}; sizes 3 vs 2 — order still fine but we always route onward." },
+          { "nodes": [{ "id": "l0", "x": 200, "y": 60, "v": 3, "s": "hl" }, { "id": "l1", "x": 120, "y": 130, "v": 2 }, { "id": "h0", "x": 560, "y": 60, "v": 5, "s": "ok", "lbl": "lo's root 5 moved to hi", "lc": "gr" }, { "id": "h1", "x": 640, "y": 130, "v": 9 }, { "id": "h2", "x": 480, "y": 130, "v": 7 }], "edges": [["l0", "l1"], ["h0", "h1"], ["h0", "h2"]], "labels": [{ "t": "step 2: hi.push(lo.pop()) → hi = {5,7,9}", "y": 200 }], "note": "Order invariant preserved by construction: 5 was lo's MAX." },
+          { "nodes": [{ "id": "l0", "x": 200, "y": 60, "v": 5, "s": "ok", "lbl": "rebalance: hi's root back to lo", "lc": "gr" }, { "id": "l1", "x": 120, "y": 130, "v": 2 }, { "id": "l2", "x": 280, "y": 130, "v": 3 }, { "id": "h0", "x": 560, "y": 60, "v": 7, "s": "hl2" }, { "id": "h1", "x": 640, "y": 130, "v": 9 }], "edges": [["l0", "l1"], ["l0", "l2"], ["h0", "h1"]], "labels": [{ "t": "step 3: hi bigger → lo.push(hi.pop()); median = 5", "y": 200 }], "note": "lo={2,3,5}, hi={7,9}. Balance 3/2 ✓ order ✓. <b>Median = lo root = 5.</b>" }
+        ]
+      }
+    },
+    {
+      "h": "Sliding window median: lazy deletion",
+      "md": "Removing an arbitrary element from a heap is O(n). Trick: **mark it deleted in a hash map and prune lazily** — when a root surfaces that is marked, pop it and decrement the mark. Keep a balance counter of 'effective' sizes (not raw heap lengths) to decide rebalancing. Each element is pushed once and popped once → O(n log n) overall for the window slide.\n\nAlternative: an ordered multiset (SortedList) with index arithmetic — simpler code, same asymptotics, if the library is allowed."
+    },
+    {
+      "h": "Where two heaps shows up disguised",
+      "md": "- **Find Median from Data Stream** — the canonical form.\n- **Sliding Window Median** — lazy deletion variant.\n- **IPO** — choose up to k projects: min-heap by capital unlocks projects; max-heap by profit picks the best unlocked; repeat k times (two heaps with different keys, C4 flavor).\n- **Median of two sorted arrays** is NOT two heaps — it is binary search on partition (B4); recognize the difference (static vs streaming).\n\n:::idea Trigger\n'Median' + 'stream / online / sliding' ⇒ two heaps. 'Median' + 'two static sorted arrays' ⇒ B4.\n:::"
+    }
+  ],
+  "template": {
+    "title": "Streaming median + lazy deletion sketch",
+    "src": "import heapq\nclass MedianFinder:\n    def __init__(self):\n        self.lo, self.hi = [], []      # lo negated\n    def add(self, x):\n        heapq.heappush(self.lo, -x)\n        heapq.heappush(self.hi, -heapq.heappop(self.lo))\n        if len(self.hi) > len(self.lo):\n            heapq.heappush(self.lo, -heapq.heappop(self.hi))\n    def median(self):\n        if len(self.lo) > len(self.hi):\n            return -self.lo[0]\n        return (-self.lo[0] + self.hi[0]) / 2\n\n# lazy deletion: delayed[x] += 1 on window exit;\n# prune(heap): while heap and delayed[peek] > 0: pop & decrement;\n# rebalance using EFFECTIVE sizes, then prune roots before reading median."
+  },
+  "complexity": [
+    ["Insert", "O(log n)", "O(n) total"],
+    ["Median query", "O(1)", "—"],
+    ["Sliding window median", "O(n log n) total", "O(n)"]
+  ],
+  "pitfalls": [
+    "Pushing directly into the 'correct' heap by root comparison — breaks order invariant.",
+    "Forgetting Python heaps are min-heaps: negate lo.",
+    "Rebalancing on raw heap lengths when lazy deletion is active (use effective sizes).",
+    "Reading a root without pruning delayed deletions first.",
+    "Even-case median: average of BOTH roots, not lo root.",
+    "Confusing streaming median (two heaps) with static two-array median (B4)."
+  ],
+  "selfTest": [
+    { "q": "Why route every insert through lo then hi?", "a": "The transferred element is an extreme of its source heap, so order (all lo ≤ all hi) is preserved by construction; direct placement can violate it when x falls between the roots." },
+    { "q": "Sliding window median: why is lazy deletion still O(n log n)?", "a": "Each element is pushed once and popped at most once; pruning work is charged to the element's single pop." },
+    { "q": "IPO: what does each heap key on?", "a": "Min-heap on capital (unlock affordable projects), max-heap on profit (pick best unlocked); k rounds." }
+  ],
+  "problems": []
+}

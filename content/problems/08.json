@@ -1,0 +1,563 @@
+[
+ {
+  "name": "Kth Largest Element in a Stream",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/kth-largest-element-in-a-stream",
+  "difficulty": "Easy",
+  "ask": "Design a class initialized with k and an initial list of scores that, on each add(val), returns the kth largest score seen so far (duplicates count). Scores arrive online, so the structure must support incremental inserts and queries.",
+  "concepts": [
+   "online top-k",
+   "min-heap of size k",
+   "kth largest"
+  ],
+  "atlas": [
+   "C1"
+  ],
+  "hints": [
+   "A stream with repeated 'kth largest so far' queries suggests keeping only an elite subset rather than all scores.",
+   "The root of a size-k min-heap is the weakest elite member; a new score enters only by beating that root, and that root is the answer."
+  ],
+  "pitfall": "Using a max-heap instead of a min-heap, or forgetting to seed the heap with the initial nums before answering adds."
+ },
+ {
+  "name": "Reorganize String",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/reorganize-string",
+  "difficulty": "Medium",
+  "ask": "Given a string, rearrange its characters so no two adjacent characters are equal; return any valid rearrangement, or an empty string if impossible.",
+  "concepts": [
+   "frequency greedy",
+   "max-heap cooling",
+   "adjacency constraint"
+  ],
+  "atlas": [
+   "C4"
+  ],
+  "hints": [
+   "When the constraint is 'never repeat the previous pick', think of always taking the most frequent remaining item and cooling the last used.",
+   "Keep a max-heap of (count, char); after emitting a char decrement and hold it out for one step so it cannot repeat."
+  ],
+  "pitfall": "Forgetting to re-push the cooled character after the next emission, or not checking that max frequency exceeds (n+1)/2."
+ },
+ {
+  "name": "K Closest Points to Origin",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/k-closest-points-to-origin",
+  "difficulty": "Medium",
+  "ask": "Given an array of points and k, return the k points closest to the origin in any order; n up to 1000, coordinates up to 1e4. Distance is Euclidean but comparisons can use squared distance.",
+  "concepts": [
+   "top-k by distance",
+   "max-heap of size k",
+   "squared distance"
+  ],
+  "atlas": [
+   "C1"
+  ],
+  "hints": [
+   "You only need the k smallest by distance, not a full sort; squared distances preserve order and avoid sqrt.",
+   "For k smallest keep a max-heap of size k keyed by squared distance so the farthest elite point is evicted."
+  ],
+  "pitfall": "Computing sqrt for comparisons (float noise) or assuming a required output order."
+ },
+ {
+  "name": "Top K Frequent Elements",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/top-k-frequent-elements",
+  "difficulty": "Medium",
+  "ask": "Given an integer array, return the k elements with the highest frequency; duplicates count as separate occurrences. The answer may be in any order.",
+  "concepts": [
+   "count then select",
+   "hash map",
+   "bucket by count"
+  ],
+  "atlas": [
+   "C1",
+   "C5"
+  ],
+  "hints": [
+   "Split into counting (hash) then selection; frequencies are bounded by n, enabling linear bucketing.",
+   "Bucket[i] holds values with exact count i; read buckets from n downward until k values are collected."
+  ],
+  "pitfall": "Tie handling/order assumptions, or O(n log n) full sort when buckets give O(n)."
+ },
+ {
+  "name": "Kth Largest Element in an Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/kth-largest-element-in-an-array",
+  "difficulty": "Medium",
+  "ask": "Given an integer array nums and k, return the kth largest element (duplicates count, not distinct values). The array is given offline and may be mutated.",
+  "concepts": [
+   "offline top-k",
+   "size-k heap",
+   "quickselect"
+  ],
+  "atlas": [
+   "C1",
+   "B6"
+  ],
+  "hints": [
+   "Decide by constraints: streaming or immutable favors a size-k heap; mutable and time-critical favors partitioning.",
+   "If partitioning, the pivot lands at its final index; recurse only into the side containing k."
+  ],
+  "pitfall": "Off-by-one between kth largest and (n-k)th smallest, or worst-case quickselect on sorted input without a randomized pivot."
+ },
+ {
+  "name": "Maximal Score After Applying K Operations",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximal-score-after-applying-k-operations",
+  "difficulty": "Medium",
+  "ask": "Given nums and k, repeat exactly k times: pick an index, add its value to the score, then replace it with ceil(value/3). Maximize the total score; n, k up to 1000.",
+  "concepts": [
+   "greedy max selection",
+   "max-heap",
+   "repeated replace"
+  ],
+  "atlas": [
+   "C1"
+  ],
+  "hints": [
+   "Each operation's best choice is the current largest element because future values only shrink.",
+   "Maintain a max-heap; pop the max, add to score, push ceil(max/3)."
+  ],
+  "pitfall": "Using a min-heap or sorting once instead of re-evaluating after each replacement."
+ },
+ {
+  "name": "Find the Kth Largest Integer in the Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-kth-largest-integer-in-the-array",
+  "difficulty": "Medium",
+  "ask": "Given an array of digit strings (no leading zeros) and k, return the string of the kth largest integer; duplicate integers are distinct entities. n up to 1000, length up to 100.",
+  "concepts": [
+   "string numeric compare",
+   "top-k by value",
+   "length then lexicographic"
+  ],
+  "atlas": [
+   "C1"
+  ],
+  "hints": [
+   "Compare as integers without big integers by length first, then lexicographically; keep a size-k structure over these keys.",
+   "For k largest, evict the weakest elite under the (length, string) ordering."
+  ],
+  "pitfall": "Comparing strings lexicographically without a length check (e.g. '9' > '10'), or converting to int and overflowing."
+ },
+ {
+  "name": "Third Maximum Number",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/third-maximum-number",
+  "difficulty": "Easy",
+  "ask": "Given an integer array, return the third distinct maximum element; if there are fewer than three distinct elements, return the maximum instead. n up to 1000.",
+  "concepts": [
+   "top-3 distinct",
+   "single pass tracking",
+   "distinctness"
+  ],
+  "atlas": [
+   "C1"
+  ],
+  "hints": [
+   "Only three slots matter; track the top three distinct values in one pass with careful updates.",
+   "When a new value beats a slot, shift lower slots down and avoid duplicates."
+  ],
+  "pitfall": "Counting duplicates as distinct maxima, or using a min-int sentinel that collides with valid values."
+ },
+ {
+  "name": "Find Subsequence of Length K with the Largest Sum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-subsequence-of-length-k-with-the-largest-sum",
+  "difficulty": "Easy",
+  "ask": "Given nums and k, choose a subsequence (order preserved) of length k with the largest possible sum; n up to 1000. Return the subsequence.",
+  "concepts": [
+   "select k largest by value",
+   "preserve original order",
+   "heap or sort"
+  ],
+  "atlas": [
+   "C1",
+   "B8"
+  ],
+  "hints": [
+   "The chosen elements are the k largest values; their relative order must match the original array.",
+   "Find the k largest values (heap/select), then emit them in original order."
+  ],
+  "pitfall": "Sorting values and losing original order, or picking the k largest but outputting them sorted."
+ },
+ {
+  "name": "Minimum Cost to Hire K Workers",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-hire-k-workers",
+  "difficulty": "Hard",
+  "ask": "Given quality and wage arrays and k, hire exactly k workers with proportional pay and wage constraints; minimize total cost; n up to 1000.",
+  "concepts": [
+   "sort by wage/quality ratio",
+   "min-heap on quality",
+   "greedy exchange"
+  ],
+  "atlas": [
+   "C1",
+   "C4"
+  ],
+  "hints": [
+   "Fix the worker with the highest wage/quality ratio as the pay-rate anchor; all others must be paid at least that rate.",
+   "Process workers sorted by ratio; maintain a min-heap of qualities for the selected group to evict the smallest quality when size exceeds k."
+  ],
+  "pitfall": "Forgetting to sort by ratio before heap selection, or multiplying cost by the wrong anchor quality."
+ },
+ {
+  "name": "Smallest Range Covering Elements from K Lists",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-range-covering-elements-from-k-lists",
+  "difficulty": "Hard",
+  "ask": "Given k sorted lists, find the smallest range [a,b] containing at least one element from each list; tie-break by smaller a. k up to 100, lengths up to 50.",
+  "concepts": [
+   "k-way merge",
+   "min-heap",
+   "sliding range"
+  ],
+  "atlas": [
+   "C2"
+  ],
+  "hints": [
+   "Treat each list as a sorted stream; a heap of current heads gives the global minimum at each step.",
+   "Track the current max among heads; range is [popped min, current max]; advance the list that contributed the min."
+  ],
+  "pitfall": "Not tracking the running max (only popped min), or stopping early before all lists are exhausted."
+ },
+ {
+  "name": "Maximum Performance of a Team",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-performance-of-a-team",
+  "difficulty": "Hard",
+  "ask": "Given speed and efficiency arrays and k, choose at most k engineers; performance = sum of speeds times minimum efficiency; return modulo 1e9+7; n up to 1000.",
+  "concepts": [
+   "sort by efficiency",
+   "min-heap on speed",
+   "exchange greedy"
+  ],
+  "atlas": [
+   "C1",
+   "C4"
+  ],
+  "hints": [
+   "Sort engineers by efficiency descending so the current engineer sets the minimum efficiency.",
+   "Maintain a min-heap of speeds for selected members; evict the smallest speed when exceeding k."
+  ],
+  "pitfall": "Sorting ascending (wrong min) or taking modulo only at the end incorrectly."
+ },
+ {
+  "name": "K Maximum Sum Combinations From Two Arrays",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/k-maximum-sum-combinations-from-two-arrays",
+  "difficulty": "Hard",
+  "ask": "Given two size-n arrays and k, return the k largest sums arr1[i]+arr2[j] in non-increasing order; n up to 1000, k up to n.",
+  "concepts": [
+   "max-heap of pairs",
+   "visited set",
+   "lazy expansion"
+  ],
+  "atlas": [
+   "C1"
+  ],
+  "hints": [
+   "Start with the largest sum (max of arr1 + max of arr2) and expand by replacing one index.",
+   "Use a max-heap and a visited set of index pairs to avoid duplicates; pop k times."
+  ],
+  "pitfall": "Pushing all n^2 pairs (memory/time), or missing the visited set causing duplicates."
+ },
+ {
+  "name": "K Empty Slots",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/k-empty-slots",
+  "difficulty": "Hard",
+  "ask": "Given a permutation bulbs where day i+1 turns on position bulbs[i], and k, find the earliest day on which two on bulbs have exactly k off bulbs between them; return -1 if none. n up to 1000.",
+  "concepts": [
+   "binary search on day",
+   "monotonic feasibility",
+   "sliding window"
+  ],
+  "atlas": [
+   "B3"
+  ],
+  "hints": [
+   "The answer (day) is monotonic: if a valid pair exists by day D, it exists by any later day.",
+   "Binary search the day; feasibility checks if any two on-bulbs have exactly k off between them by that day."
+  ],
+  "pitfall": "Linear scan without monotonic reasoning, or off-by-one in 'k off between' (positions differ by k+1)."
+ },
+ {
+  "name": "Find the K-Sum of an Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-k-sum-of-an-array",
+  "difficulty": "Hard",
+  "ask": "Given nums and positive k, find the kth largest sum among all subsequence sums (empty subsequence sum 0, duplicates counted separately); n up to 1000, k up to min(1000, 2^n).",
+  "concepts": [
+   "max-heap of states",
+   "subsequence sums",
+   "lazy generation"
+  ],
+  "atlas": [
+   "C1",
+   "B6"
+  ],
+  "hints": [
+   "Subsequence sums form a lattice; generate largest sums lazily rather than all 2^n.",
+   "Use a max-heap of (sum, index) states with a visited set to expand next candidates."
+  ],
+  "pitfall": "Generating all 2^n sums (infeasible), or mishandling the empty subsequence and duplicates."
+ },
+ {
+  "name": "Maximum Product After K Increments",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-product-after-k-increments",
+  "difficulty": "Medium",
+  "ask": "Given non-negative nums and k, increment elements by 1 up to k times total to maximize the product; return product mod 1e9+7. n, k up to 1000.",
+  "concepts": [
+   "greedy smallest increment",
+   "min-heap",
+   "modulo last"
+  ],
+  "atlas": [
+   "C1"
+  ],
+  "hints": [
+   "To maximize product, each increment should go to the currently smallest element (exchange argument).",
+   "Maintain a min-heap; pop min, increment, push back; apply modulo only at the final product."
+  ],
+  "pitfall": "Applying modulo during comparisons (breaks greedy), or incrementing the largest element."
+ },
+ {
+  "name": "Least Number of Unique Integers after K Removals",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/least-number-of-unique-integers-after-k-removals",
+  "difficulty": "Medium",
+  "ask": "Given arr and k, remove exactly k elements to minimize the number of distinct integers remaining; n up to 1000.",
+  "concepts": [
+   "frequency count",
+   "greedy remove rarest",
+   "bucket/sort"
+  ],
+  "atlas": [
+   "C5"
+  ],
+  "hints": [
+   "Removing a whole value requires removing its occurrences; to reduce distinct count, eliminate values with smallest counts first.",
+   "Count frequencies, sort ascending, remove values until k is exhausted."
+  ],
+  "pitfall": "Removing from largest frequencies first, or not handling k exceeding total count."
+ },
+ {
+  "name": "Final Array State After K Multiplication Operations I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/final-array-state-after-k-multiplication-operations-i",
+  "difficulty": "Easy",
+  "ask": "Given nums, k, and multiplier, repeat k times: find the minimum element (first occurrence on tie) and replace it with x*multiplier; return final array. n up to 100, k up to 10.",
+  "concepts": [
+   "repeated min selection",
+   "min-heap or linear scan",
+   "tie by index"
+  ],
+  "atlas": [
+   "C1"
+  ],
+  "hints": [
+   "Each step picks the current minimum; small constraints allow a linear scan but a heap generalizes.",
+   "On ties choose the first occurrence—preserve index ordering in selection."
+  ],
+  "pitfall": "Choosing any min occurrence (wrong final state) or using a max-heap."
+ },
+ {
+  "name": "Find X-Sum of All K-Long Subarrays I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-x-sum-of-all-k-long-subarrays-i",
+  "difficulty": "Easy",
+  "ask": "Given nums, k, and x, for each sliding window of length k compute the x-sum: count frequencies, pick top x by frequency (tie: greater value preferred), sum all occurrences of chosen; n up to 50.",
+  "concepts": [
+   "sliding window frequency",
+   "top-x selection",
+   "tie-break inversion"
+  ],
+  "atlas": [
+   "C1",
+   "C5"
+  ],
+  "hints": [
+   "Frequency is bounded by k; for each window count then select top x with the tie-break greater value.",
+   "When frequencies tie, the larger value wins—sort/select accordingly."
+  ],
+  "pitfall": "Tie-break direction reversed, or recomputing from scratch inefficiently (acceptable for n up to 50)."
+ },
+ {
+  "name": "Reduce Array Size to The Half",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/reduce-array-size-to-the-half",
+  "difficulty": "Medium",
+  "ask": "Given an even-length array, you may remove all occurrences of chosen values; find the minimum number of distinct values to remove so at least half the array is removed. n up to 1e5.",
+  "concepts": [
+   "frequency count",
+   "greedy remove most frequent",
+   "bucket/sort"
+  ],
+  "atlas": [
+   "C5"
+  ],
+  "hints": [
+   "To remove many elements with few values, remove values with the highest frequencies first.",
+   "Count frequencies, sort descending, accumulate until removed count reaches n/2."
+  ],
+  "pitfall": "Removing least frequent first (more values), or off-by-one on the half threshold."
+ },
+ {
+  "name": "Find Kth Largest XOR Coordinate Value",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-kth-largest-xor-coordinate-value",
+  "difficulty": "Medium",
+  "ask": "Given an m x n matrix and k, the XOR coordinate value of cell (a,b) is the XOR of all matrix[i][j] with 0<=i<=a, 0<=j<=b; return the kth largest among all m*n values. m,n up to 1000.",
+  "concepts": [
+   "2D prefix XOR",
+   "top-k selection",
+   "collect then select"
+  ],
+  "atlas": [
+   "B6",
+   "C1"
+  ],
+  "hints": [
+   "First compute all coordinate XOR values via 2D prefix XOR; then select the kth largest without a full sort.",
+   "Quickselect or a size-k heap avoids O(mn log mn) when mn is up to 1e6."
+  ],
+  "pitfall": "Computing XOR per cell naively in O(mn*m*n), or excessive memory for all values."
+ },
+ {
+  "name": "Reward Top K Students",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/reward-top-k-students",
+  "difficulty": "Medium",
+  "ask": "Given positive/negative feedback words, reports, student ids, and k, score each student (+3 per positive word, -1 per negative) and return top k ids sorted descending by score, tie smaller id first.",
+  "concepts": [
+   "scoring + top-k",
+   "tie-break by id",
+   "heap comparator"
+  ],
+  "atlas": [
+   "C1"
+  ],
+  "hints": [
+   "Compute each student's score, then select top k with the tie-break that smaller id ranks higher.",
+   "In a min-heap of size k, evict by (score, -id) so lower score or larger id leaves first."
+  ],
+  "pitfall": "Tie-break direction wrong (larger id first), or not aggregating word counts correctly."
+ },
+ {
+  "name": "Maximize Sum of At Most K Distinct Elements",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-sum-of-at-most-k-distinct-elements",
+  "difficulty": "Easy",
+  "ask": "Given nums and k, choose at most k distinct elements to maximize their sum; return the selected elements sorted in strictly descending order. n up to 100.",
+  "concepts": [
+   "distinct top-k",
+   "sort descending",
+   "at most k"
+  ],
+  "atlas": [
+   "C1"
+  ],
+  "hints": [
+   "Distinct values only; pick the largest distinct values up to k.",
+   "Sort unique values descending and take the first min(k, distinct count)."
+  ],
+  "pitfall": "Including duplicates, or returning unsorted/ascending order."
+ },
+ {
+  "name": "K-th Nearest Obstacle Queries",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/k-th-nearest-obstacle-queries",
+  "difficulty": "Medium",
+  "ask": "Online: obstacles are placed one query at a time; after each, return the Manhattan distance of the kth nearest obstacle to the origin, or -1 if fewer than k exist. Up to 2e5 queries.",
+  "concepts": [
+   "streaming top-k",
+   "max-heap of size k",
+   "Manhattan distance"
+  ],
+  "atlas": [
+   "C1"
+  ],
+  "hints": [
+   "Maintain the k nearest obstacles seen so far; the answer is the farthest among them.",
+   "Use a max-heap of size k keyed by Manhattan distance; when full, a new obstacle enters only if closer than the root."
+  ],
+  "pitfall": "Using a min-heap (tracks nearest, not kth) or O(n log n) per query."
+ },
+ {
+  "name": "Maximize Y-Sum With a Triplet of Distinct X-Values",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-y-sum-with-a-triplet-of-distinct-x-values",
+  "difficulty": "Medium",
+  "ask": "Given x and y arrays of length n, pick three indices with pairwise distinct x values to maximize y[i]+y[j]+y[k]; return -1 if impossible. n up to 1e5.",
+  "concepts": [
+   "top-3 per distinct x",
+   "greedy selection",
+   "distinct constraint"
+  ],
+  "atlas": [
+   "C1"
+  ],
+  "hints": [
+   "Only the largest y for each distinct x matters; collapse to best (and maybe second/third best) per x.",
+   "Collect top 3 y-values across distinct x values and sum them."
+  ],
+  "pitfall": "Picking the same x twice, or not handling fewer than 3 distinct x values."
+ },
+ {
+  "name": "Maximum Star Sum of a Graph",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-star-sum-of-a-graph",
+  "difficulty": "Medium",
+  "ask": "Given node values, edges, and k, a star is a center plus at most k neighbors; star sum is center value plus included neighbor values. Return the maximum star sum. n up to 1e5.",
+  "concepts": [
+   "per-node top-k neighbors",
+   "greedy positive selection",
+   "graph adjacency"
+  ],
+  "atlas": [
+   "C1"
+  ],
+  "hints": [
+   "For each center, only positive-valued neighbors can increase the sum; pick the top k by value.",
+   "Sort each adjacency list descending and sum the top positive k plus the center."
+  ],
+  "pitfall": "Including negative neighbors (reduces sum), or not capping at k."
+ },
+ {
+  "name": "Maximum Subsequence Score",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-subsequence-score",
+  "difficulty": "Medium",
+  "ask": "Given nums1, nums2 of length n and k, choose k indices; score = sum of chosen nums1 times minimum of chosen nums2. Maximize the score. n up to 1e5.",
+  "concepts": [
+   "sort by nums2",
+   "min-heap on nums1",
+   "exchange greedy"
+  ],
+  "atlas": [
+   "C1",
+   "C4"
+  ],
+  "hints": [
+   "Sort indices by nums2 descending so the current pick sets the minimum nums2.",
+   "Maintain a min-heap of nums1 for selected indices; evict the smallest nums1 when size exceeds k; track best sum times min."
+  ],
+  "pitfall": "Not updating the running sum when evicting from the heap, or sorting ascending."
+ },
+ {
+  "name": "Sum of Largest Prime Substrings",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-largest-prime-substrings",
+  "difficulty": "Medium",
+  "ask": "Given a digit string of length up to 10, find all unique primes formable from contiguous substrings; return the sum of the 3 largest (or all if fewer); return 0 if none.",
+  "concepts": [
+   "substring enumeration",
+   "primality",
+   "top-3 selection"
+  ],
+  "atlas": [
+   "C1"
+  ],
+  "hints": [
+   "Enumerate all substrings, dedupe primes, then take the top 3 by value.",
+   "Use a set for uniqueness; select the 3 largest (heap or sort)."
+  ],
+  "pitfall": "Leading zeros in substrings (invalid integer), or counting duplicates."
+ },
+ {
+  "name": "Maximum Sum With at Most K Elements",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-sum-with-at-most-k-elements",
+  "difficulty": "Medium",
+  "ask": "Given an n x m grid, limits per row, and k, select at most k elements such that row i contributes at most limits[i]; maximize the sum. n,m up to 500.",
+  "concepts": [
+   "per-row top limits",
+   "global top-k",
+   "greedy selection"
+  ],
+  "atlas": [
+   "C1",
+   "C5"
+  ],
+  "hints": [
+   "For each row, only its largest up to limits[i] elements can ever be chosen; then pick the global top k.",
+   "Flatten candidate values from row tops and select the k largest."
+  ],
+  "pitfall": "Not limiting per row before global selection, or exceeding row limits."
+ }
+]

@@ -1,0 +1,665 @@
+[
+ {
+  "name": "Level Order Traversal of Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-tree-level-order-traversal",
+  "difficulty": "Medium",
+  "ask": "Given the root of a binary tree, return its node values grouped by level, each level as a list from left to right. An empty tree yields an empty list. Up to 10^4 nodes.",
+  "concepts": [
+   "BFS level order",
+   "Queue snapshot",
+   "Level boundaries",
+   "O(n) time"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "The answer is organized by depth — which traversal naturally visits nodes in depth order?",
+   "Process exactly the number of nodes currently in the queue at the start of each round; those are one level, and their children form the next round."
+  ],
+  "pitfall": "Appending children while iterating the same list without a level-size snapshot merges levels together."
+ },
+ {
+  "name": "Binary Tree Zigzag Level Order Traversal",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-tree-zigzag-level-order-traversal",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree root, return level-order values but alternate the direction per level: left-to-right on even levels, right-to-left on odd levels. Constraints up to ~2000 nodes.",
+  "concepts": [
+   "Zigzag BFS",
+   "Level snapshot",
+   "Alternating reverse",
+   "O(n)"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "This is ordinary level order with one twist on output ordering — which level's list gets reversed?",
+   "Capture each level as a plain list, then reverse every other level; reversing during traversal risks mixing directions."
+  ],
+  "pitfall": "Reversing in place mid-level or reversing the wrong parity of levels."
+ },
+ {
+  "name": "Populating Next Right Pointers in Each Node",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/populating-next-right-pointers-in-each-node",
+  "difficulty": "Medium",
+  "ask": "In a perfect binary tree where every node has left/right and a next pointer, connect each node's next to its right sibling on the same level; the rightmost node of each level points to null. O(1) extra space preferred.",
+  "concepts": [
+   "Next pointers",
+   "Perfect tree",
+   "Level linking",
+   "O(1) space"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "Within a level, each node's right child's next is the left child of the node's next — can you link children using already-established parent links?",
+   "Process level by level using the next pointers of the current level to walk horizontally instead of a queue."
+  ],
+  "pitfall": "Using a queue costs O(w) space and misses the O(1)-space intent; mishandling the last node's next (must be null)."
+ },
+ {
+  "name": "Vertical Order Traversal of a Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/vertical-order-traversal-of-a-binary-tree",
+  "difficulty": "Hard",
+  "ask": "Given a binary tree root, group node values into columns by horizontal position (root col 0, left -1, right +1), output columns left-to-right, top-to-bottom within a column, and left-to-right for ties in row and column. Up to 100 nodes.",
+  "concepts": [
+   "Column map",
+   "Row/col coordinates",
+   "Tie-break by value",
+   "BFS/DFS"
+  ],
+  "atlas": [
+   "G6"
+  ],
+  "hints": [
+   "Each node carries a (row, col) coordinate; the output ordering is by col then row then value — what data structure groups by col while preserving row order?",
+   "BFS naturally yields top-to-bottom within a column; sort entries in each column by row, then value, for ties."
+  ],
+  "pitfall": "Forgetting the value tie-break when two nodes share row and column, or sorting columns as strings."
+ },
+ {
+  "name": "Symmetric Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/symmetric-tree",
+  "difficulty": "Easy",
+  "ask": "Given the root of a binary tree, decide whether it is a mirror of itself (symmetric around its center). Up to 100 nodes.",
+  "concepts": [
+   "Mirror check",
+   "Pair comparison",
+   "Level symmetry",
+   "BFS/DFS"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "Symmetry is about pairs of nodes in mirror positions — which two positions are mirrors of each other?",
+   "BFS with two queues (or one queue of pairs) comparing outer and inner children at each level works; leaves must match in structure too."
+  ],
+  "pitfall": "Checking only values without structure, or treating a single-child node as symmetric with its mirror."
+ },
+ {
+  "name": "Word Ladder",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/word-ladder",
+  "difficulty": "Hard",
+  "ask": "Given beginWord, endWord, and a dictionary wordList, return the minimum number of single-character mutations to transform beginWord into endWord, where each intermediate word must be in wordList. If impossible, return 0.",
+  "concepts": [
+   "BFS shortest path",
+   "Word graph",
+   "Character mutation",
+   "Unweighted graph"
+  ],
+  "atlas": [
+   "H5"
+  ],
+  "hints": [
+   "Each word is a node and an edge connects words differing by one letter; the answer is the shortest path length in this unweighted graph.",
+   "Generate neighbors by changing each position to every letter, or pre-group words by wildcard patterns, and stop as soon as endWord is reached."
+  ],
+  "pitfall": "DFS/backtracking finds a path but not the shortest; not removing visited words can blow up exponentially."
+ },
+ {
+  "name": "Connect All Siblings of a Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/connect-all-siblings-of-a-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Given a perfect binary tree where each node has an extra next pointer, connect every node to the next node left-to-right on its level, with the level's rightmost node pointing to the first node of the next level and the final level's rightmost pointing to null. Up to 500 nodes.",
+  "concepts": [
+   "Next pointers",
+   "Cross-level linking",
+   "Perfect tree",
+   "BFS levels"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "The rightmost node of a level links to the first node of the next level, not null — track the first node of each newly discovered level.",
+   "A per-level snapshot plus a prev pointer links siblings; the first popped of the next level is the cross-level target."
+  ],
+  "pitfall": "Setting the rightmost node's next to null instead of the next level's first node, or losing the next-level head."
+ },
+ {
+  "name": "Two Sum IV - Input is a BST",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/two-sum-iv-input-is-a-bst",
+  "difficulty": "Easy",
+  "ask": "Given the root of a BST and an integer k, determine whether two distinct nodes have values summing to k. The tree has up to 10^3 nodes; values and k within stated ranges.",
+  "concepts": [
+   "BST two-sum",
+   "Inorder + two pointers",
+   "HashSet BFS",
+   "O(n)"
+  ],
+  "atlas": [
+   "G4"
+  ],
+  "hints": [
+   "BST inorder is sorted — how does that reduce two-sum to a two-pointer scan?",
+   "Alternatively BFS/DFS collecting values into a set and checking k - val for each node visited."
+  ],
+  "pitfall": "Using the same node twice when 2*val == k, or assuming distinctness without checking."
+ },
+ {
+  "name": "Find Minimum Diameter After Merging Two Trees",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-minimum-diameter-after-merging-two-trees",
+  "difficulty": "Hard",
+  "ask": "Given two undirected trees with n and m nodes (up to 10^5 each) as edge lists, connect one node from each with a single edge and return the smallest possible diameter of the merged tree. Diameter is the longest path between any two nodes.",
+  "concepts": [
+   "Tree diameter",
+   "Longest paths",
+   "Merging trees",
+   "Centers"
+  ],
+  "atlas": [
+   "G5"
+  ],
+  "hints": [
+   "The merged diameter is either one tree's diameter, the other's, or a path through the new edge combining half-diameters (radii) of both.",
+   "Compute each tree's diameter and center radius; the best bridge joins the two centers."
+  ],
+  "pitfall": "Bridging arbitrary nodes instead of centers, or off-by-one in radius (ceil(diameter/2))."
+ },
+ {
+  "name": "Closest Node to Path in Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/closest-node-to-path-in-tree",
+  "difficulty": "Hard",
+  "ask": "Given a tree of n nodes (up to 1000) as edges and m queries each [start, end, node], for each query find the node on the path from start to end that is closest (fewest edges) to node; tie-break by smallest index.",
+  "concepts": [
+   "Tree path queries",
+   "LCA",
+   "Distance on tree",
+   "BFS/DFS"
+  ],
+  "atlas": [
+   "G7"
+  ],
+  "hints": [
+   "The closest point on a path to an external node relates to the path's endpoints and their LCAs with that node.",
+   "Precompute parent/depth (and LCA) so each query's candidate reduces to a few path endpoints or LCA-related nodes."
+  ],
+  "pitfall": "Checking every node on the path per query (O(n) each) may TLE for large inputs; ignoring the tie-break by smallest index."
+ },
+ {
+  "name": "Frog Position After T Seconds",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/frog-position-after-t-seconds",
+  "difficulty": "Hard",
+  "ask": "A frog starts at node 1 of an undirected tree and each second moves uniformly at random to an unvisited neighbor, staying put when stuck. Given t seconds and a target node, return the probability the frog is on target (within 1e-5).",
+  "concepts": [
+   "Tree probability",
+   "DFS/BFS traversal",
+   "Uniform branching",
+   "Time budget"
+  ],
+  "atlas": [
+   "G5"
+  ],
+  "hints": [
+   "The frog never revisits, so its path is a simple path down the tree; probability compounds by branching factor at each step.",
+   "Track the frog's position distribution by depth/time; when t exceeds the path length to a leaf it stays there, so probabilities freeze."
+  ],
+  "pitfall": "Treating the frog as performing a random walk with revisits, or not handling the 'stay when stuck' case after reaching a leaf early."
+ },
+ {
+  "name": "Average of Levels in Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/average-of-levels-in-binary-tree",
+  "difficulty": "Easy",
+  "ask": "Given a binary tree root, return the average value of nodes on each level as an array, accurate within 1e-5. Up to 10^4 nodes.",
+  "concepts": [
+   "Level averages",
+   "BFS snapshot",
+   "Per-level sum/count",
+   "O(n)"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "Each level's average is its sum divided by its count — both are easy to accumulate per snapshot.",
+   "Use the queue snapshot to know exactly which nodes belong to the current level before computing."
+  ],
+  "pitfall": "Integer division truncating the average, or dividing by the wrong (cumulative) count."
+ },
+ {
+  "name": "Open the Lock",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/open-the-lock",
+  "difficulty": "Medium",
+  "ask": "A 4-wheel lock starts at '0000'; each move rotates one wheel one step (wrapping). Given deadends and a target, return the minimum moves to reach target avoiding deadends, or -1 if impossible.",
+  "concepts": [
+   "BFS shortest path",
+   "State space",
+   "Deadends",
+   "8 neighbors per state"
+  ],
+  "atlas": [
+   "H5"
+  ],
+  "hints": [
+   "Each 4-digit string is a state with up to 8 neighbors; unweighted shortest path means BFS from '0000'.",
+   "Treat deadends as visited/blocked from the start; check target equality when popping or enqueuing."
+  ],
+  "pitfall": "Not marking deadends visited initially, or using DFS and returning a non-minimal path."
+ },
+ {
+  "name": "Shortest Distance from All Buildings",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-distance-from-all-buildings",
+  "difficulty": "Hard",
+  "ask": "Given an m x n grid (up to 50x50) with empty land (0), buildings (1), and obstacles (2), place one house on empty land minimizing the sum of shortest path distances to all buildings; return that minimum or -1 if no cell reaches all.",
+  "concepts": [
+   "Multi-source BFS",
+   "Grid shortest paths",
+   "Reachability count",
+   "Obstacle handling"
+  ],
+  "atlas": [
+   "H3",
+   "H6"
+  ],
+  "hints": [
+   "Distance from a cell to all buildings equals the sum of distances from each building to that cell — reverse the BFS direction.",
+   "Run BFS from each building, accumulating distances and a reachability counter per empty cell; only cells reached by every building are candidates."
+  ],
+  "pitfall": "BFS from each empty cell (O(cells * buildings)) instead of from buildings, or not tracking which cells reach all buildings."
+ },
+ {
+  "name": "Binary Tree Vertical Order Traversal",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-tree-vertical-order-traversal",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree root, return node values column by column from left to right, top to bottom within each column; nodes sharing row and column appear left to right. Up to 100 nodes.",
+  "concepts": [
+   "Vertical order",
+   "Column grouping",
+   "BFS row order",
+   "Left-to-right ties"
+  ],
+  "atlas": [
+   "G6"
+  ],
+  "hints": [
+   "Columns are determined by horizontal offset; BFS gives top-to-bottom and left-to-right ordering for free.",
+   "Group nodes by column in a map keyed by offset, using BFS order so ties resolve left-to-right without extra sorting."
+  ],
+  "pitfall": "Using DFS without preserving top-to-bottom order within a column, or sorting columns lexicographically."
+ },
+ {
+  "name": "Minimum Depth of Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-depth-of-binary-tree",
+  "difficulty": "Easy",
+  "ask": "Given a binary tree root, return the number of nodes along the shortest path from root to the nearest leaf (a node with no children). Empty tree returns 0.",
+  "concepts": [
+   "BFS shortest depth",
+   "Leaf termination",
+   "Level snapshot",
+   "O(n)"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "The first leaf encountered in BFS is at minimum depth — but a node with one child is not a leaf.",
+   "Stop expanding as soon as a popped node has no children; do not stop at a missing child."
+  ],
+  "pitfall": "Returning depth at the first null child or one-child node, or using DFS max-depth logic."
+ },
+ {
+  "name": "Maximum Width of Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-width-of-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree root, compute the maximum width over all levels, where width counts positions from the leftmost to rightmost non-null node inclusive, treating missing middle nodes as positions. Up to 3000 nodes.",
+  "concepts": [
+   "Heap indexing",
+   "Width as index span",
+   "Level snapshot",
+   "Null gaps"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "Assign each node a heap-style index (left=2i, right=2i+1) within its level; the level's width is last index minus first index plus one.",
+   "Normalize indices per level (subtract the level's first index) to avoid overflow in languages with fixed-width integers."
+  ],
+  "pitfall": "Counting only non-null nodes (ignores gaps), or letting indices overflow without per-level normalization."
+ },
+ {
+  "name": "Cousins in Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/cousins-in-binary-tree",
+  "difficulty": "Easy",
+  "ask": "Given a binary tree root and distinct values x, y, return true if the nodes with those values are at the same depth but have different parents. Both values are guaranteed to exist.",
+  "concepts": [
+   "Depth & parent",
+   "BFS levels",
+   "Cousin check",
+   "O(n)"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "Cousins share a depth but not a parent — what two facts must you record per node during BFS?",
+   "Record each node's depth and parent while traversing; compare the two target nodes' records."
+  ],
+  "pitfall": "Checking only same depth without verifying different parents (siblings would pass)."
+ },
+ {
+  "name": "Populating Next Right Pointers in Each Node II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/populating-next-right-pointers-in-each-node-ii",
+  "difficulty": "Medium",
+  "ask": "Given a (not necessarily perfect) binary tree with next pointers, populate each node's next to its right sibling on the same level, or null if none. Use only constant extra space (recursion stack doesn't count). Up to 6000 nodes.",
+  "concepts": [
+   "Next pointers",
+   "Imperfect tree",
+   "Constant space",
+   "Level linking"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "Without a perfect tree you cannot assume child existence; link children using the next pointers established at the parent level.",
+   "Walk the current level via next pointers, and build the next level's links with a dummy head and a tail pointer."
+  ],
+  "pitfall": "Assuming children exist (perfect-tree logic) and skipping null checks, or using O(n) queue space."
+ },
+ {
+  "name": "Find Largest Value in Each Tree Row",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-largest-value-in-each-tree-row",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree root, return an array where index i is the maximum node value on level i (root is level 0); empty tree returns empty array. Up to 10^4 nodes.",
+  "concepts": [
+   "Level max",
+   "BFS snapshot",
+   "Per-level aggregate",
+   "O(n)"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "Within each level snapshot, track the running maximum of node values.",
+   "The snapshot boundary tells you when a level ends so you can push its max and reset."
+  ],
+  "pitfall": "Pushing a max before the level ends, or initializing the max to 0 when values can be negative."
+ },
+ {
+  "name": "All Nodes Distance K in Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/all-nodes-distance-k-in-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree root, a target node value, and k, return the values of all nodes exactly k edges away from the target, in any order. Up to 500 nodes; values unique.",
+  "concepts": [
+   "Tree as graph",
+   "BFS from target",
+   "Parent pointers",
+   "Distance k"
+  ],
+  "atlas": [
+   "G2",
+   "G7"
+  ],
+  "hints": [
+   "Nodes can be reached upward via parents as well as downward via children — the tree is an undirected graph from the target's perspective.",
+   "Build parent pointers (or DFS from target treating parent as a neighbor), then BFS k levels, avoiding revisiting."
+  ],
+  "pitfall": "Only searching downward (misses ancestors/siblings reachable via parent), or not marking visited and looping."
+ },
+ {
+  "name": "Amount of Time for Binary Tree to Be Infected",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/amount-of-time-for-binary-tree-to-be-infected",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree with unique values and a start value, infection spreads each minute from every infected node to its parent and children. Return the minutes needed to infect the whole tree. Up to 10^5 nodes.",
+  "concepts": [
+   "Tree infection",
+   "Graph BFS",
+   "Parent pointers",
+   "Minutes = levels"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "Infection spreads one edge per minute in all directions — the total time is the BFS depth from the start in the undirected tree.",
+   "Convert the tree to an adjacency list (children + parent) and BFS, counting levels until all nodes are visited."
+  ],
+  "pitfall": "Searching only downward, or computing height from start without accounting for spread through the root to other branches."
+ },
+ {
+  "name": "Closest Leaf in a Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/closest-leaf-in-a-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree with unique values and a value k, return the value of a leaf closest (fewest edges) to the node containing k; any leaf on a tie is acceptable. Up to 1000 nodes.",
+  "concepts": [
+   "Closest leaf",
+   "Tree as graph",
+   "BFS from target",
+   "Leaf check"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "The closest leaf may be reached by going up to an ancestor then down a different branch — search in all directions.",
+   "BFS from the target node over children and parent, stopping at the first leaf encountered."
+  ],
+  "pitfall": "Only descending from the target (misses leaves in sibling subtrees), or treating a node with one child as a leaf."
+ },
+ {
+  "name": "Cousins in Binary Tree II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/cousins-in-binary-tree-ii",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree root, replace each node's value with the sum of all its cousins' values (same depth, different parent); nodes with no cousins become 0. Return the modified root. Up to 10^5 nodes.",
+  "concepts": [
+   "Cousin sum",
+   "Level aggregates",
+   "Parent grouping",
+   "Two-pass BFS"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "A node's cousin sum equals (level sum) minus (its parent's children sum) — can you compute both per level?",
+   "First pass records per-level total and per-parent child-sum; second pass assigns each node levelTotal - parentChildSum."
+  ],
+  "pitfall": "Subtracting only the sibling instead of all same-parent nodes, or overwriting values before computing sums."
+ },
+ {
+  "name": "Deepest Leaves Sum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/deepest-leaves-sum",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree root, return the sum of values of the leaves at the maximum depth. Up to 10^4 nodes.",
+  "concepts": [
+   "Deepest leaves",
+   "BFS last level",
+   "Level snapshot",
+   "O(n)"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "The deepest level in BFS is the last non-empty snapshot — sum its nodes (which are all leaves if it's the last level? not always — check leaf status).",
+   "Track the sum of the current level; after BFS ends, the last recorded sum is the answer (last level's nodes)."
+  ],
+  "pitfall": "Assuming the last level contains only leaves without verifying, or summing all nodes of the last level when some have children (impossible if it's truly the last level)."
+ },
+ {
+  "name": "Find the Level of Tree with Minimum Sum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-level-of-tree-with-minimum-sum",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree root (level 1 root), return the smallest level number whose node-value sum is minimal; ties broken by smallest level. Up to 10^5 nodes.",
+  "concepts": [
+   "Level sums",
+   "Minimum sum level",
+   "Tie-break",
+   "BFS"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "Compute each level's sum during BFS and keep the best (min sum, then min level).",
+   "Initialize best to the first level so ties favor the earlier (smaller) level."
+  ],
+  "pitfall": "Updating best on <= instead of < flips tie-breaking to the later level."
+ },
+ {
+  "name": "Maximum Level Sum of a Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-level-sum-of-a-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree root (level 1 root), return the smallest level whose node-value sum is maximal. Up to 10^4 nodes; values may be negative.",
+  "concepts": [
+   "Level sums",
+   "Maximum sum level",
+   "Tie-break",
+   "BFS"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "Same as min-sum level but maximizing; ties broken by the smaller level number.",
+   "Initialize best sum to negative infinity (not 0) since level sums can be negative."
+  ],
+  "pitfall": "Initializing best sum to 0 causes wrong answers when all level sums are negative."
+ },
+ {
+  "name": "Kth Largest Sum in a Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/kth-largest-sum-in-a-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree root and k, return the kth largest level sum (levels with equal sums count separately); if fewer than k levels exist, return -1. Up to 10^5 nodes.",
+  "concepts": [
+   "Level sums",
+   "Kth largest",
+   "Heap/sort",
+   "BFS"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "Collect all level sums, then find the kth largest — sorting or a min-heap of size k.",
+   "Distinct levels with equal sums are distinct entries, so do not deduplicate."
+  ],
+  "pitfall": "Deduplicating equal sums, or returning -1 only when nodes < k instead of levels < k."
+ },
+ {
+  "name": "Zigzag Level Sum of Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/zigzag-level-sum-of-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree root, for each level compute a zigzag sum: on odd levels (1-indexed) sum left children of nodes scanned left-to-right until a node lacks a left child; on even levels sum right children scanned right-to-left until a node lacks a right child. Return the list per level.",
+  "concepts": [
+   "Zigzag sum",
+   "Level traversal",
+   "Stop condition",
+   "BFS"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "The stop condition is per-node: missing required child ends that level's accumulation early.",
+   "Follow the specified scan direction and child requirement exactly; do not sum all children."
+  ],
+  "pitfall": "Summing all children instead of only the specified side, or ignoring the early-stop rule."
+ },
+ {
+  "name": "Find Bottom Left Tree Value",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-bottom-left-tree-value",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree root, return the leftmost value in the deepest level. Up to 10^4 nodes.",
+  "concepts": [
+   "Bottom-left value",
+   "Last level first node",
+   "BFS/DFS",
+   "O(n)"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "The deepest level's leftmost node is the first node of the last BFS level (if scanning left-to-right).",
+   "BFS level by level, keeping the first value of each level; the last level's first value is the answer."
+  ],
+  "pitfall": "Using DFS that picks a leftmost path not necessarily the deepest leftmost node."
+ },
+ {
+  "name": "Median of a Binary Search Tree Level",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/median-of-a-binary-search-tree-level",
+  "difficulty": "Medium",
+  "ask": "Given a BST root and a level (0-indexed root), return the median of values at that level; if even count, return the larger middle value; if no nodes, return -1. Up to 2*10^5 nodes.",
+  "concepts": [
+   "Level extraction",
+   "Median",
+   "BST level",
+   "Sorting"
+  ],
+  "atlas": [
+   "G2",
+   "G4"
+  ],
+  "hints": [
+   "Extract the requested level via BFS, sort its values, then pick the middle (upper middle on even count).",
+   "If the level doesn't exist (beyond tree height), return -1."
+  ],
+  "pitfall": "0-indexed vs 1-indexed level confusion, or picking the lower middle on even counts."
+ },
+ {
+  "name": "Check Completeness of a Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/check-completeness-of-a-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree root, determine whether it is complete: every level except possibly the last is full, and last-level nodes are as far left as possible. Up to 100 nodes.",
+  "concepts": [
+   "Completeness check",
+   "BFS null detection",
+   "Left-packed",
+   "O(n)"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "In a complete tree, once a null child appears during BFS, no non-null node may follow.",
+   "BFS including nulls; after the first null, any subsequent non-null means not complete."
+  ],
+  "pitfall": "Stopping BFS at nulls and missing a non-null later, or not enqueuing nulls to detect gaps."
+ },
+ {
+  "name": "Even Odd Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/even-odd-tree",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree root (level 0 root), it is Even-Odd if even levels have odd values strictly increasing left-to-right and odd levels have even values strictly decreasing left-to-right. Return true/false. Up to 10^5 nodes.",
+  "concepts": [
+   "Level parity rules",
+   "Monotonic check",
+   "BFS snapshot",
+   "O(n)"
+  ],
+  "atlas": [
+   "G2"
+  ],
+  "hints": [
+   "Each level has a parity-dependent value parity and monotonic direction — check both per snapshot.",
+   "Within a level, verify each value's parity matches the level parity and the sequence is strictly increasing (even levels) or decreasing (odd levels)."
+  ],
+  "pitfall": "Checking parity of values without monotonic order, or reversing the increasing/decreasing rule per level parity."
+ }
+]

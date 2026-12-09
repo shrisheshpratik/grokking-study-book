@@ -1,0 +1,452 @@
+{
+ "id": "F",
+ "name": "Greedy Techniques",
+ "blurb": "Locally optimal choices that provably stay globally optimal. Know the classic greedies by heart; for new ones, sketch the exchange argument.",
+ "patterns": [
+  {
+   "id": "F1",
+   "name": "Interval scheduling greedy",
+   "trigger": "max non-overlapping intervals; minimum arrows to burst balloons; erase overlap intervals",
+   "modules": [
+    "greedy",
+    "intervals"
+   ],
+   "complexity": [
+    "O(n log n) time",
+    "O(1) space"
+   ],
+   "classics": [
+    "Non-overlapping Intervals",
+    "Minimum Number of Arrows to Burst Balloons",
+    "Maximum Length of Pair Chain"
+   ],
+   "md": "Sort by **END** and always keep the interval that finishes earliest — it leaves maximal room for the rest. Arrows: sort by end, shoot at the first end, skip all balloons it pops. Exchange argument: swapping any optimal's first choice for the earliest-finishing one never reduces the count.\n\n**Invariant:** kept intervals are disjoint and the last kept end is minimal among all solutions of that size.",
+   "boils": "The question secretly asks how many time blocks you can fit without any two clashing. Always picking the block that finishes earliest is provably safe, because finishing earliest leaves the most room for everything after. After sorting by finish time, one straight pass is enough; no need to try every combination.",
+   "story": "Like booking the earliest-ending meeting first: it leaves the most room for everything after.",
+   "when": [
+    "You are given a list of time blocks, each with a start and an end, and you want the most blocks with no overlap.",
+    "Always sort by when things finish (end time), not when they start — that is the key rule.",
+    "You can explain why it is optimal with a swap idea: replace any first pick with the earliest-finishing one and nothing gets worse.",
+    "Classics: non-overlapping intervals, bursting balloons with fewest arrows, longest pair chain."
+   ],
+   "looks": [
+    "Given a list of intervals, find the maximum number of non-overlapping ones.",
+    "Minimum arrows to burst all balloons.",
+    "Find the longest chain of pairs where each comes after the previous."
+   ],
+   "examples": [
+    {
+     "title": "Non-overlapping Intervals",
+     "difficulty": "Medium",
+     "ask": "Given a list of intervals, find the minimum number of intervals to remove so that the rest do not overlap.",
+     "walk": [
+      "Sort intervals by their end time, so the one that finishes earliest comes first.",
+      "Keep the first interval; it finishes earliest and leaves the most room after it.",
+      "For each next interval, keep it only if it starts at or after the last kept end; otherwise it overlaps and must go.",
+      "Count kept intervals; removed equals total minus kept.",
+      "Why safe: swapping the earliest-finishing interval into any optimal solution never reduces how many fit after it (exchange idea)."
+     ],
+     "code": "def eraseOverlapIntervals(intervals):\n    if not intervals:\n        return 0\n    intervals.sort(key=lambda x: x[1])\n    kept = 0\n    end = float(\"-inf\")\n    for s, e in intervals:\n        if s >= end:\n            kept += 1\n            end = e\n    return len(intervals) - kept",
+     "complexity": "O(n log n) time, O(1) space",
+     "why": "This family keeps the interval that finishes earliest, leaving maximal room for everything after."
+    },
+    {
+     "title": "Minimum Number of Arrows to Burst Balloons",
+     "difficulty": "Medium",
+     "ask": "Given balloons as intervals on a line, find the minimum arrows needed so every balloon is burst.",
+     "walk": [
+      "Sort balloons by their right end.",
+      "Shoot the first arrow at the end of the first balloon; it bursts all balloons covering that point.",
+      "Skip every balloon already burst; when one starts past the arrow, shoot a new arrow at its end.",
+      "Each arrow is placed as far right as possible, popping the most balloons.",
+      "Why safe: placing the arrow at the earliest end never bursts fewer balloons than any other point in that group (exchange idea)."
+     ],
+     "code": "def findMinArrowShots(points):\n    if not points:\n        return 0\n    points.sort(key=lambda x: x[1])\n    arrows = 1\n    pos = points[0][1]\n    for s, e in points[1:]:\n        if s > pos:\n            arrows += 1\n            pos = e\n    return arrows",
+     "complexity": "O(n log n) time, O(1) space",
+     "why": "Arrows is the same greedy: sort by end, shoot at the first end, skip what it pops."
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "name": "Reachability greedy",
+   "trigger": "jump game I/II; gas station",
+   "modules": [
+    "greedy"
+   ],
+   "complexity": [
+    "O(n) time",
+    "O(1) space"
+   ],
+   "classics": [
+    "Jump Game I/II",
+    "Gas Station"
+   ],
+   "md": "Jump I: track farthest reachable index; fail if i exceeds it. Jump II: BFS-in-disguise — when i passes the current layer's end, increment jumps and extend to the farthest seen. Gas station: if total gas ≥ total cost a start exists; the candidate start resets whenever the running tank goes negative.\n\n**Invariant:** farthest = max reach from any index ≤ i; tank = surplus since candidate start.",
+   "boils": "Can you reach the last spot, and how few jumps does it take? You never need to try every path: just keep the farthest spot you can reach so far. For a gas-station loop, total gas must be at least total cost, or no start works. One straight pass decides it.",
+   "story": "Like walking stepping stones where each stone tells you how far you can leap next — you only need to know the farthest stone reachable.",
+   "when": [
+    "You have an array where each position tells your maximum jump length, and you are asked to reach the end or use the fewest jumps.",
+    "You need one straight pass with no backtracking.",
+    "For a gas-station loop: total gas must be at least total cost, and you reset the candidate start whenever the running tank goes negative.",
+    "Classics: Jump Game I/II and Gas Station."
+   ],
+   "looks": [
+    "Given an array where each position is your max jump, can you reach the last index?",
+    "Minimum number of jumps to reach the end.",
+    "Find a starting gas station so you can complete the circuit."
+   ],
+   "examples": [
+    {
+     "title": "Jump Game II",
+     "difficulty": "Medium",
+     "ask": "Given an array where each value is your max jump length, find the minimum jumps to reach the last index.",
+     "walk": [
+      "Track the farthest index reachable so far.",
+      "When the loop index reaches the end of the current jump layer, you must jump; increment the jump count.",
+      "Extend the layer end to the farthest seen before jumping.",
+      "Stop before the last index since no jump is needed there.",
+      "Why safe: reaching as far as possible in each layer never needs more jumps than any other choice (exchange idea)."
+     ],
+     "code": "def jump(nums):\n    jumps = 0\n    cur_end = 0\n    farthest = 0\n    for i in range(len(nums) - 1):\n        farthest = max(farthest, i + nums[i])\n        if i == cur_end:\n            jumps += 1\n            cur_end = farthest\n    return jumps",
+     "complexity": "O(n) time, O(1) space",
+     "why": "This family tracks farthest reach in one pass; jumps happen only at layer boundaries."
+    },
+    {
+     "title": "Gas Station",
+     "difficulty": "Medium",
+     "ask": "Given gas and cost arrays around a circuit, find the starting station index that lets you complete the loop, or -1.",
+     "walk": [
+      "If total gas is less than total cost, no start works; return -1.",
+      "Scan stations keeping a running tank of surplus since the candidate start.",
+      "When the tank goes negative, the candidate and all before it cannot be the start; reset candidate to the next station and tank to 0.",
+      "The surviving candidate is the answer.",
+      "Why safe: a prefix with negative surplus can never be part of a valid start, so discarding it loses nothing (exchange idea)."
+     ],
+     "code": "def canCompleteCircuit(gas, cost):\n    if sum(gas) < sum(cost):\n        return -1\n    tank = 0\n    start = 0\n    for i in range(len(gas)):\n        tank += gas[i] - cost[i]\n        if tank < 0:\n            start = i + 1\n            tank = 0\n    return start",
+     "complexity": "O(n) time, O(1) space",
+     "why": "Total gas vs total cost decides feasibility; the candidate resets when the running tank goes negative."
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "name": "Exchange-argument greedy",
+   "trigger": "assign cookies; boats to save people; two-city scheduling; advantage shuffle",
+   "modules": [
+    "greedy",
+    "sort-and-search"
+   ],
+   "complexity": [
+    "O(n log n) time",
+    "O(1) space"
+   ],
+   "classics": [
+    "Assign Cookies",
+    "Boats to Save People",
+    "Two City Scheduling",
+    "Advantage Shuffle"
+   ],
+   "md": "Sort both sides; pair smallest-with-smallest-that-fits (cookies) or lightest-with-heaviest (boats). Proof template: take an optimal solution, swap its first pair to the greedy pair, show the swap never worsens feasibility/count → greedy is optimal. Two-city: sort by cost difference, send the first half to the cheaper-relative city.\n\n**Invariant:** after each greedy pair, the remaining subproblem has the same form.",
+   "boils": "The question secretly asks how to pair items from two groups under a rule so the total is best. Trying every pairing is far too slow. Sort both groups, then pair smallest with smallest that fits (or lightest with heaviest); swapping this first pair into any best answer never makes it worse. One pass after sorting finishes it.",
+   "story": "Like handing out cookies: give the smallest cookie that still satisfies the smallest child — no need to try every assignment.",
+   "when": [
+    "You have two groups to pair under a fit or compare rule, and sorting both sides is allowed.",
+    "You can show that swapping the first pair into a best answer never lowers how many fit or whether it still works.",
+    "After each pair, the remaining problem has the same form.",
+    "Classics: Assign Cookies, Boats to Save People, Two City Scheduling, Advantage Shuffle."
+   ],
+   "looks": [
+    "Assign cookies to children with greed factors.",
+    "Minimum boats to save people with a weight limit.",
+    "Minimize cost to send people to two cities.",
+    "Advantage shuffle to beat an opponent."
+   ],
+   "examples": [
+    {
+     "title": "Assign Cookies",
+     "difficulty": "Easy",
+     "ask": "Given children's greed factors and cookie sizes, find the maximum number of children who get a cookie at least as big as their greed.",
+     "walk": [
+      "Sort both children and cookies ascending.",
+      "Give the smallest cookie that still satisfies the current smallest unsatisfied child.",
+      "If a cookie is too small, skip it; if it fits, move to the next child.",
+      "Count satisfied children.",
+      "Why safe: using the smallest fitting cookie for the smallest child leaves bigger cookies for greedier children (exchange idea)."
+     ],
+     "code": "def findContentChildren(g, s):\n    g.sort()\n    s.sort()\n    i = j = 0\n    while i < len(g) and j < len(s):\n        if s[j] >= g[i]:\n            i += 1\n        j += 1\n    return i",
+     "complexity": "O(n log n) time, O(1) space",
+     "why": "This family sorts both sides and pairs smallest-with-smallest-that-fits."
+    },
+    {
+     "title": "Boats to Save People",
+     "difficulty": "Medium",
+     "ask": "Given people's weights and a boat limit, find the minimum boats needed, where each boat carries at most two people.",
+     "walk": [
+      "Sort people by weight.",
+      "Pair the lightest with the heaviest: if they fit together, both go; otherwise the heaviest goes alone.",
+      "Move pointers inward and count each boat.",
+      "Why safe: pairing the heaviest with the lightest either saves a boat or leaves a lighter partner for later, never worse (exchange idea)."
+     ],
+     "code": "def numRescueBoats(people, limit):\n    people.sort()\n    i, j = 0, len(people) - 1\n    boats = 0\n    while i <= j:\n        if people[i] + people[j] <= limit:\n            i += 1\n        j -= 1\n        boats += 1\n    return boats",
+     "complexity": "O(n log n) time, O(1) space",
+     "why": "This family pairs lightest with heaviest to minimize boat count."
+    }
+   ]
+  },
+  {
+   "id": "F4",
+   "name": "Sort-based greedy",
+   "trigger": "minimum platforms/meeting rooms; queue reconstruction by height; minimum deletions for validity",
+   "modules": [
+    "greedy",
+    "intervals"
+   ],
+   "complexity": [
+    "O(n log n) time",
+    "O(n) space"
+   ],
+   "classics": [
+    "Meeting Rooms I/II",
+    "Queue Reconstruction by Height",
+    "Minimum Deletions to Make Character Frequencies Unique",
+    "Reduce Array Size to Half"
+   ],
+   "md": "The sort key encodes the greedy order: start times for concurrency, (−height, k) for queue insertion, descending frequency for deletion targets. After sorting, a single scan with a small invariant (counter, set of used frequencies, inserted list) finishes.\n\n**Invariant:** processing in sorted order means each decision only constrains the future, never the past.",
+   "boils": "The question secretly asks you to schedule, rebuild, or delete items under a rule. The trick is that the sort order itself encodes the best processing order, so one scan after sorting finishes it. Sorting by the wrong key is the trap: the answer then comes out wrong.",
+   "story": "Like lining people up by height then inserting each into their spot — the order you process them makes the single scan work.",
+   "when": [
+    "A sort key clearly sets the processing order, such as start times, negative height, or frequency.",
+    "After sorting, one scan with a small running value (counter, used set, inserted list) finishes.",
+    "Each decision only affects what comes later, never what came before.",
+    "Classics: Meeting Rooms, Queue Reconstruction by Height, Minimum Deletions to Make Frequencies Unique."
+   ],
+   "looks": [
+    "Minimum meeting rooms needed for given intervals.",
+    "Reconstruct a queue from height and count pairs.",
+    "Minimum deletions to make character frequencies unique."
+   ],
+   "examples": [
+    {
+     "title": "Meeting Rooms II",
+     "difficulty": "Medium",
+     "ask": "Given meeting intervals, find the minimum number of conference rooms required.",
+     "walk": [
+      "Sort meetings by start time.",
+      "Use a min-heap of end times of ongoing meetings.",
+      "For each meeting, free any room whose meeting ended at or before its start, then add its end time.",
+      "The heap size is the rooms needed.",
+      "Why safe: reusing the earliest-freeing room never increases the count (exchange idea)."
+     ],
+     "code": "import heapq\ndef minMeetingRooms(intervals):\n    if not intervals:\n        return 0\n    intervals.sort(key=lambda x: x[0])\n    heap = []\n    for s, e in intervals:\n        if heap and heap[0] <= s:\n            heapq.heapreplace(heap, e)\n        else:\n            heapq.heappush(heap, e)\n    return len(heap)",
+     "complexity": "O(n log n) time, O(n) space",
+     "why": "This family sorts by start time and scans once with a small invariant (room count)."
+    },
+    {
+     "title": "Queue Reconstruction by Height",
+     "difficulty": "Medium",
+     "ask": "Given people as (height, count of taller-or-equal in front), reconstruct the queue.",
+     "walk": [
+      "Sort by height descending, then by k ascending.",
+      "Insert each person at index k in the result list.",
+      "Taller people are already placed, so k counts only them.",
+      "Why safe: inserting in height order means each placement only constrains taller people already fixed (exchange idea)."
+     ],
+     "code": "def reconstructQueue(people):\n    people.sort(key=lambda x: (-x[0], x[1]))\n    res = []\n    for p in people:\n        res.insert(p[1], p)\n    return res",
+     "complexity": "O(n^2) time, O(n) space",
+     "why": "This family's sort key encodes the greedy order; one scan after sorting finishes."
+    }
+   ]
+  },
+  {
+   "id": "F5",
+   "name": "Huffman / optimal merge",
+   "trigger": "minimum cost to connect ropes/sticks; optimal file merge; minimum cost to cut a stick (interval DP cousin)",
+   "modules": [
+    "greedy",
+    "two-heaps"
+   ],
+   "complexity": [
+    "O(n log n) time",
+    "O(n) space"
+   ],
+   "classics": [
+    "Minimum Cost to Connect Sticks",
+    "Optimal File Merge Patterns",
+    "Huffman Coding"
+   ],
+   "md": "Always merge the two SMALLEST available items (min-heap); their sum re-enters the heap. Deep items get merged fewer times — the greedy keeps big weights shallow. Note: cutting a stick in given ORDER is interval DP (E6), not Huffman — order constraints kill the greedy.\n\n**Invariant:** heap holds current piece sizes; total cost = Σ internal node weights of the merge tree.",
+   "boils": "The question secretly asks how to combine items into one at the smallest total cost. Always merge the two smallest piles, so bigger piles get merged fewer times. This fails when the merge order is fixed — then it needs a table of saved answers instead.",
+   "story": "Like always tying together the two shortest ropes first: short ropes get tied many times, so keep them for the last merges.",
+   "when": [
+    "You combine items with costs, and total cost equals the sum of merge costs, with no fixed order constraint.",
+    "Use a smallest-first picker (a heap) of current piece sizes.",
+    "Classics: Connect Sticks, Optimal File Merge, Huffman Coding.",
+    "Not for cutting a stick in a given order — that needs a table of saved answers."
+   ],
+   "looks": [
+    "Minimum cost to connect sticks.",
+    "Minimum cost to merge files.",
+    "Huffman coding total cost."
+   ],
+   "examples": [
+    {
+     "title": "Minimum Cost to Connect Sticks",
+     "difficulty": "Medium",
+     "ask": "Given stick lengths, connect them into one stick with minimum total cost, where connecting two sticks costs their sum.",
+     "walk": [
+      "Put all lengths in a min-heap.",
+      "Repeatedly pop the two smallest, add their sum to the cost, and push the sum back.",
+      "Stop when one stick remains.",
+      "Why safe: merging the two smallest keeps larger sums from being added many times (exchange idea)."
+     ],
+     "code": "import heapq\ndef connectSticks(sticks):\n    heapq.heapify(sticks)\n    cost = 0\n    while len(sticks) > 1:\n        a = heapq.heappop(sticks)\n        b = heapq.heappop(sticks)\n        s = a + b\n        cost += s\n        heapq.heappush(sticks, s)\n    return cost",
+     "complexity": "O(n log n) time, O(n) space",
+     "why": "This family always merges the two smallest; deep items get merged fewer times."
+    },
+    {
+     "title": "Huffman Coding",
+     "difficulty": "Medium",
+     "ask": "Given character frequencies, find the minimum total bits to encode all characters with prefix codes.",
+     "walk": [
+      "Put all frequencies in a min-heap.",
+      "Repeatedly merge the two smallest frequencies and add their sum back to the heap.",
+      "Accumulate each merged sum into the total cost.",
+      "Why safe: merging the two smallest keeps larger weights shallow in the tree (exchange idea)."
+     ],
+     "code": "import heapq\ndef huffmanCost(freqs):\n    heapq.heapify(freqs)\n    total = 0\n    while len(freqs) > 1:\n        a = heapq.heappop(freqs)\n        b = heapq.heappop(freqs)\n        s = a + b\n        total += s\n        heapq.heappush(freqs, s)\n    return total",
+     "complexity": "O(n log n) time, O(n) space",
+     "why": "Huffman is the same merge-smallest greedy; big weights stay shallow."
+    }
+   ]
+  },
+  {
+   "id": "F6",
+   "name": "Greedy + heap hybrid",
+   "trigger": "reorganize string; furthest building (bricks/ladders); course schedule III",
+   "modules": [
+    "greedy",
+    "top-k"
+   ],
+   "complexity": [
+    "O(n log n) time",
+    "O(n) space"
+   ],
+   "classics": [
+    "Reorganize String",
+    "Furthest Building You Can Reach",
+    "Course Schedule III",
+    "Task Scheduler"
+   ],
+   "md": "Greedy order with a regret heap: keep the most frequent char on top (reorganize), or keep chosen climbs and evict the brick-expensive one when bricks run out (furthest building — ladders should cover the biggest gaps). The heap supplies the 'undo the worst past choice' move that pure greedy lacks.\n\n**Invariant:** kept set is optimal for the processed prefix; evictions exchange equal-or-worse for better.",
+   "boils": "The question secretly asks you to schedule or arrange items under a limit where an always-best choice can later be regretted. Keep a smallest-or-largest picker (a heap) of past choices so you can undo the worst one when resources run out. Always-best alone is the trap here.",
+   "story": "Like building a bridge and, when bricks run out, swapping a past small gap for a bigger one you now need bricks for — the picker remembers what to undo.",
+   "when": [
+    "A best-order exists, but a past choice may need to be undone later.",
+    "A picker (a heap) tracks the worst kept item so it can be removed.",
+    "The kept set stays best for the processed part; swaps exchange equal-or-worse for better.",
+    "Classics: Reorganize String, Furthest Building, Course Schedule III, Task Scheduler."
+   ],
+   "looks": [
+    "Rearrange a string so no two adjacent chars are the same.",
+    "Furthest building reachable with bricks and ladders.",
+    "Maximum number of courses you can take given deadlines."
+   ],
+   "examples": [
+    {
+     "title": "Furthest Building You Can Reach",
+     "difficulty": "Medium",
+     "ask": "Given building heights and counts of bricks and ladders, find the furthest building you can reach.",
+     "walk": [
+      "Walk buildings; for each climb, try using bricks first and remember it.",
+      "When bricks run out, swap: replace the biggest brick climb with a ladder and reuse those bricks.",
+      "A min-heap tracks brick climbs so the biggest can be evicted.",
+      "If no swap helps, stop.",
+      "Why safe: ladders should cover the biggest gaps, and swapping never reduces reach (exchange idea)."
+     ],
+     "code": "import heapq\ndef furthestBuilding(heights, bricks, ladders):\n    heap = []\n    for i in range(len(heights) - 1):\n        diff = heights[i+1] - heights[i]\n        if diff <= 0:\n            continue\n        heapq.heappush(heap, diff)\n        if len(heap) > ladders:\n            bricks -= heapq.heappop(heap)\n        if bricks < 0:\n            return i\n    return len(heights) - 1",
+     "complexity": "O(n log n) time, O(n) space",
+     "why": "This family keeps chosen climbs and evicts the brick-expensive one when bricks run out."
+    },
+    {
+     "title": "Course Schedule III",
+     "difficulty": "Hard",
+     "ask": "Given courses with duration and last day, find the maximum number of courses you can take.",
+     "walk": [
+      "Sort courses by last day.",
+      "Take each course; add its duration to a max-heap of taken durations.",
+      "If total time exceeds the last day, drop the longest course taken.",
+      "Why safe: dropping the longest past course frees the most time while keeping count (exchange idea)."
+     ],
+     "code": "import heapq\ndef scheduleCourse(courses):\n    courses.sort(key=lambda x: x[1])\n    heap = []\n    time = 0\n    for dur, last in courses:\n        heapq.heappush(heap, -dur)\n        time += dur\n        if time > last:\n            time += heapq.heappop(heap)\n    return len(heap)",
+     "complexity": "O(n log n) time, O(n) space",
+     "why": "This family uses a heap to undo the worst past choice when a deadline is missed."
+    }
+   ]
+  },
+  {
+   "id": "F7",
+   "name": "Greedy construction / invariant",
+   "trigger": "partition labels; monotone increasing digits; remove k digits; smallest subsequence of distinct characters",
+   "modules": [
+    "greedy",
+    "monotonic-stack"
+   ],
+   "complexity": [
+    "O(n) time",
+    "O(alphabet) space"
+   ],
+   "classics": [
+    "Partition Labels",
+    "Monotone Increasing Digits",
+    "Remove K Digits",
+    "Smallest Subsequence of Distinct Characters"
+   ],
+   "md": "Build the answer left-to-right maintaining a feasibility invariant: partition labels extends the current segment to the last occurrence of every char inside it; remove-k-digits / smallest-subsequence use a monotonic stack with a 'remaining quota' check so deletions never exhaust needed characters.\n\n**Invariant:** the built prefix can still be completed to a valid optimal answer.",
+   "boils": "The question secretly asks you to build the answer from left to right while keeping it completable. Each step keeps a safety rule: a segment reaches the last occurrence of every letter inside it, and deletions check that enough characters remain. Deleting without that check is the trap.",
+   "story": "Like painting a fence segment: extend it until every color inside has been fully covered, then cut.",
+   "when": [
+    "You build the answer from left to right with a safety rule that keeps it completable.",
+    "Partition: extend the current part to the last occurrence of every letter inside it.",
+    "Remove-k or smallest-subsequence: use a stack that pops larger earlier digits only while enough characters remain.",
+    "The built prefix can still be completed to a best answer.",
+    "Classics: Partition Labels, Remove K Digits, Smallest Subsequence of Distinct Characters."
+   ],
+   "looks": [
+    "Partition a string into as many parts as possible so each letter appears in one part.",
+    "Remove k digits to make the smallest number.",
+    "Smallest subsequence of distinct characters."
+   ],
+   "examples": [
+    {
+     "title": "Partition Labels",
+     "difficulty": "Medium",
+     "ask": "Partition a string into as many parts as possible so each letter appears in only one part; return part sizes.",
+     "walk": [
+      "Record the last occurrence index of every character.",
+      "Scan left to right, extending the current part's end to the last occurrence of each char seen.",
+      "When the scan index reaches the part end, cut and start a new part.",
+      "Why safe: extending to the last occurrence guarantees no letter leaks across parts (invariant)."
+     ],
+     "code": "def partitionLabels(s):\n    last = {c: i for i, c in enumerate(s)}\n    res = []\n    start = end = 0\n    for i, c in enumerate(s):\n        end = max(end, last[c])\n        if i == end:\n            res.append(end - start + 1)\n            start = i + 1\n    return res",
+     "complexity": "O(n) time, O(alphabet) space",
+     "why": "This family builds parts by extending to the last occurrence of every char inside."
+    },
+    {
+     "title": "Remove K Digits",
+     "difficulty": "Medium",
+     "ask": "Given a number as a string and k, remove k digits to form the smallest possible number.",
+     "walk": [
+      "Use a stack; for each digit, pop larger previous digits while removals remain.",
+      "Always keep at least enough digits for the rest of the string.",
+      "Strip leading zeros and handle the empty result.",
+      "Why safe: removing a larger digit before a smaller one never makes the number bigger (monotonic invariant)."
+     ],
+     "code": "def removeKdigits(num, k):\n    stack = []\n    for d in num:\n        while k and stack and stack[-1] > d:\n            stack.pop()\n            k -= 1\n        stack.append(d)\n    while k:\n        stack.pop()\n        k -= 1\n    res = \"\".join(stack).lstrip(\"0\")\n    return res if res else \"0\"",
+     "complexity": "O(n) time, O(n) space",
+     "why": "This family uses a monotonic stack with a remaining-quota check so deletions never exhaust needed digits."
+    }
+   ]
+  }
+ ]
+}

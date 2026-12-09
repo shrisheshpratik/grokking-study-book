@@ -1,0 +1,77 @@
+{
+  "num": 1,
+  "id": "two-pointers",
+  "title": "Two Pointers",
+  "tagline": "Two indices, one invariant, linear time: replace nested loops over pairs with a single coordinated walk.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["A1", "A2", "A3", "B8"],
+  "sections": [
+    {
+      "h": "The idea: discard provably useless candidates",
+      "md": "A brute-force pair scan examines n² pairs. Two pointers works when the data has **order** (sorted values, or positional symmetry) that lets each comparison eliminate an entire row or column of that pair matrix. You keep two indices and a rule for which one moves; because each move discards candidates forever, the total number of moves is O(n).\n\nThe pattern has three flavors, and recognizing which one applies is the whole skill:\n\n1. **Converging** — pointers at opposite ends moving inward (pair sums in sorted arrays, palindrome checks, container area).\n2. **Same-direction (read/write)** — a fast scanner and a slow writer building an output prefix in place (dedupe, move zeroes, remove element).\n3. **Partitioning** — three regions maintained by boundary pointers (Dutch flag, quicksort partition)."
+    },
+    {
+      "h": "Converging pointers: why the move rule is safe",
+      "md": "Sorted array, target sum. At `(l, r)` with sum too small: for the fixed `l`, every partner left of `r` gives an even smaller sum — so `l` can never pair with anything in the remaining range to reach the target. Discard `l` (l++). Symmetrically for sum too large. Each step removes one index from consideration **with a proof**, which is exactly what you should say out loud in an interview.\n\nWatch it find 6 in `[-3, 1, 2, 4, 7]`:",
+      "viz": {
+        "type": "array",
+        "title": "Converging pointers: pair sum = 6",
+        "height": 150,
+        "speed": 1500,
+        "frames": [
+          { "cells": [-3, 1, 2, 4, 7], "marks": { "L": 0, "R": 4 }, "hl": [0, 4], "note": "sum = -3 + 7 = 4 &lt; 6. With L fixed, any smaller R is worse → L must move." },
+          { "cells": [-3, 1, 2, 4, 7], "marks": { "L": 1, "R": 4 }, "hl": [1, 4], "dim": [0], "note": "sum = 1 + 7 = 8 &gt; 6. With R fixed, any larger L is worse → R must move." },
+          { "cells": [-3, 1, 2, 4, 7], "marks": { "L": 1, "R": 3 }, "hl": [1, 3], "dim": [0, 4], "note": "sum = 1 + 4 = 5 &lt; 6 → L moves." },
+          { "cells": [-3, 1, 2, 4, 7], "marks": { "L": 2, "R": 3 }, "ok": [2, 3], "dim": [0, 1, 4], "note": "<b>sum = 2 + 4 = 6 ✓</b> Four comparisons replaced 10 pairs." }
+        ]
+      }
+    },
+    {
+      "h": "Same-direction pointers: the output-prefix invariant",
+      "md": "For in-place filtering, `write` marks the end of the finished output and `read` scans. The invariant: **a[:write] is exactly the correct answer for the scanned prefix**. Because write ≤ read always, overwriting never destroys unread data.\n\nDedupe of a sorted array keeps an element when it differs from the last kept one (`a[w-1]`), not from the previous raw element — a subtle but crucial distinction when runs are longer than 2.",
+      "viz": {
+        "type": "array",
+        "title": "Read/write dedupe of [1,1,2,2,3]",
+        "height": 150,
+        "speed": 1400,
+        "frames": [
+          { "cells": [1, 1, 2, 2, 3], "marks": { "read": 0, "write": 0 }, "hl": [0], "note": "First element always kept: a[0]=1, write→1." },
+          { "cells": [1, 1, 2, 2, 3], "marks": { "read": 1, "write": 1 }, "dim": [1], "note": "a[1]==a[w-1]=1 → skip (write stays)." },
+          { "cells": [1, 2, 2, 2, 3], "marks": { "read": 2, "write": 2 }, "hl": [1], "note": "a[2]=2 ≠ 1 → write a[1]=2, write→2." },
+          { "cells": [1, 2, 2, 2, 3], "marks": { "read": 3, "write": 2 }, "dim": [2, 3], "note": "a[3]==a[w-1]=2 → skip." },
+          { "cells": [1, 2, 3, 2, 3], "marks": { "read": 4, "write": 3 }, "ok": [0, 1, 2], "note": "a[4]=3 ≠ 2 → write a[2]=3. Result length 3; tail beyond write is garbage." }
+        ]
+      }
+    },
+    {
+      "h": "Partitioning & the Dutch flag",
+      "md": "Three-way partition maintains `[0,low)=0s`, `[low,mid)=1s`, `(high,n)=2s`, unknown in between. The one rule people get wrong: after swapping a 2 to `high`, **mid does not advance** — the value swapped in from high is unexamined and must be classified next iteration. After swapping a 0 to `low`, both advance (the value from low was already classified as 1).\n\nThis is also the engine of 3-way quicksort (handles many duplicates in O(n)) and of 'sort colors'-style interview questions."
+    },
+    {
+      "h": "When two pointers is the WRONG tool",
+      "md": ":::trap Unsorted + need indices\nTwo Sum on an unsorted array asking for original indices: sorting destroys indices. Use a hash map (I1) instead. Converging pointers needs sorted values or a symmetric structure.\n:::\n:::trap No monotone decision rule\nIf neither 'sum too small → move left' nor its mirror is provably safe (e.g., unsorted, or a non-monotone objective), the discard argument collapses and pointers give wrong answers. Container With Most Water works because moving the shorter line is the only move that can increase area — prove the rule before trusting it.\n:::\n- 3Sum/4Sum: outer fixed loops + inner converging pointers; **skip duplicate values at every level** or the answer set explodes with repeats.\n- Palindrome check with at most one deletion: on mismatch, try skipping left OR right (two sub-checks) — still O(n)."
+    }
+  ],
+  "template": {
+    "title": "The three skeletons",
+    "src": "# converging (sorted pair sum)\nl, r = 0, len(a) - 1\nwhile l < r:\n    s = a[l] + a[r]\n    if s == target: return (l, r)\n    if s < target: l += 1\n    else: r -= 1\n\n# read/write (in-place filter)\nw = 0\nfor r in range(len(a)):\n    if keep(a[r], a, w):\n        a[w] = a[r]; w += 1\nreturn w\n\n# dutch flag\nlow = mid = 0; high = len(a) - 1\nwhile mid <= high:\n    if a[mid] == 0:\n        a[low], a[mid] = a[mid], a[low]; low += 1; mid += 1\n    elif a[mid] == 1:\n        mid += 1\n    else:\n        a[mid], a[high] = a[high], a[mid]; high -= 1"
+  },
+  "complexity": [
+    ["Converging / read-write / flag", "O(n)", "O(1)"],
+    ["3Sum (sort + fixed loop + pointers)", "O(n²)", "O(1) extra (sort O(n))"],
+    ["Palindrome with one deletion", "O(n)", "O(1)"]
+  ],
+  "pitfalls": [
+    "Using `l <= r` instead of `l < r` for pair problems — pairs an element with itself.",
+    "Dedupe comparing to `a[r-1]` (raw previous) instead of `a[w-1]` (last kept).",
+    "Dutch flag advancing mid after swapping with high.",
+    "Forgetting duplicate-skipping in 3Sum/4Sum outer and inner loops.",
+    "Applying converging pointers to unsorted data because 'it worked on the example'."
+  ],
+  "selfTest": [
+    { "q": "Why does converging two pointers examine only O(n) of the n² pairs without missing a valid one?", "a": "Each move discards an index together with a proof that no remaining partner can satisfy the objective with it (sortedness gives the monotone rule). Discarded candidates are provably useless, so nothing valid is lost." },
+    { "q": "In read/write filtering, why is overwriting safe?", "a": "write ≤ read always holds: the writer only touches positions the reader has already consumed, and a[:write] is the finished output prefix." },
+    { "q": "Two Sum unsorted, return indices — pointers or hash?", "a": "Hash map one-pass (I1). Sorting would destroy the original indices; converging pointers requires sorted values." }
+  ],
+  "problems": []
+}

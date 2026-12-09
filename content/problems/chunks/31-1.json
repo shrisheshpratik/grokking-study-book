@@ -1,0 +1,212 @@
+[
+  {
+    "name": "Count Submatrices With Equal Frequency of X and Y",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-submatrices-with-equal-frequency-of-x-and-y",
+    "difficulty": "Medium",
+    "ask": "Given a grid of 'X', 'Y', and '.', count submatrices that include cell (0,0), contain at least one 'X', and have equal counts of 'X' and 'Y'.",
+    "concepts": ["2-D prefix sum", "inclusion-exclusion", "frequency balance"],
+    "atlas": ["A11"],
+    "hints": ["A submatrix aggregate condition on a 2-D grid suggests a 2-D prefix sum; encode each cell as a signed value for 'X' vs 'Y'.", "Compute rectangle aggregates via four-corner inclusion-exclusion, iterate candidate bottom-right corners, and check both the balance and the at-least-one-X condition."],
+    "pitfall": "Forgetting the 'includes top-left cell' constraint or dropping the overlap term in 2-D inclusion-exclusion."
+  },
+  {
+    "name": "Construct Product Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/construct-product-matrix",
+    "difficulty": "Medium",
+    "ask": "Given an n x m integer grid, build a same-size matrix where each entry is the product of all grid elements except that one, modulo 12345. Return it.",
+    "concepts": ["prefix/suffix products", "two-pass scan", "modular arithmetic"],
+    "atlas": ["A18"],
+    "hints": ["Each cell needs the product of everything except itself; split that into contributions from two passes along rows/columns.", "Keep a running product in each direction and combine so the cell's own value is never included, applying modulo at each multiplication."],
+    "pitfall": "Multiplying in the cell's own value, or skipping modulo on intermediate products and overflowing."
+  },
+  {
+    "name": "XOR After Range Multiplication Queries II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/xor-after-range-multiplication-queries-ii",
+    "difficulty": "Hard",
+    "ask": "Given an array and queries [l, r, k, v], multiply by v every index in [l, r] whose offset from l is a multiple of k; after all queries return the XOR of all elements.",
+    "concepts": ["strided range updates", "difference arrays", "modular multiplication"],
+    "atlas": ["A12"],
+    "hints": ["A strided update touches indices l, l+k, l+2k, ...; group updates by step k and use a difference-style array per residue class.", "For large k brute force is cheap; for small k aggregate multipliers per residue then apply in one pass."],
+    "pitfall": "Applying updates one index at a time for small k causing TLE, or mishandling modular overflow when combining multipliers."
+  },
+  {
+    "name": "Maximum Sum Score of Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-sum-score-of-array",
+    "difficulty": "Medium",
+    "ask": "For each index i, the score is the maximum of the sum of the first i+1 elements and the sum of the last n-i elements; return the maximum score over all indices, with negatives allowed.",
+    "concepts": ["prefix sum", "suffix sum", "running extremes"],
+    "atlas": ["A11", "A18"],
+    "hints": ["The two quantities are a prefix aggregate and a suffix aggregate; precompute both so each index is O(1).", "Negatives mean you cannot drop prefixes; keep full running sums, take the per-index max, then the global max."],
+    "pitfall": "Confusing the 'last n-i elements' indexing or recomputing suffix sums inside the loop causing O(n^2)."
+  },
+  {
+    "name": "Number of Substrings With Fixed Ratio",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-substrings-with-fixed-ratio",
+    "difficulty": "Medium",
+    "ask": "Given a binary string and coprime num1, num2, count non-empty substrings where the ratio of 0s to 1s equals num1 to num2.",
+    "concepts": ["prefix transformation", "hash map counting", "ratio equality"],
+    "atlas": ["A11"],
+    "hints": ["Cross-multiply the ratio into a linear condition on counts of 0s and 1s, then encode each character as a signed contribution.", "Equal transformed prefix values imply a valid substring; count frequencies and add matches."],
+    "pitfall": "Using floating ratios instead of cross-multiplication, and forgetting to seed the map with the empty prefix."
+  },
+  {
+    "name": "Count the Number of Beautiful Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-number-of-beautiful-subarrays",
+    "difficulty": "Medium",
+    "ask": "Count contiguous non-empty subarrays that can be turned all zero by repeatedly subtracting 2^k from two elements sharing bit k.",
+    "concepts": ["prefix XOR", "hash map frequency", "parity condition"],
+    "atlas": ["A11"],
+    "hints": ["The operation pairs equal bits; a subarray is reducible iff every bit appears an even number of times across it.", "That parity condition is exactly the subarray XOR being 0; sweep prefix XORs and count equal values."],
+    "pitfall": "Assuming sum-based prefix sums apply; this needs XOR prefixes and {0:1} initialization."
+  },
+  {
+    "name": "Count Beautiful Substrings II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-beautiful-substrings-ii",
+    "difficulty": "Hard",
+    "ask": "Given string s and k, count non-empty substrings where vowels equal consonants and (vowels * consonants) is divisible by k.",
+    "concepts": ["prefix difference", "divisibility constraint", "grouped counting"],
+    "atlas": ["A11"],
+    "hints": ["Equal vowels and consonants means the running difference of vowel-minus-consonant counts matches between endpoints.", "The product divisibility adds a condition on the vowel count itself; group endpoints by the difference and filter by the modular constraint."],
+    "pitfall": "Ignoring the product divisibility or counting pairs with zero vowels."
+  },
+  {
+    "name": "Count of Interesting Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-of-interesting-subarrays",
+    "difficulty": "Medium",
+    "ask": "Given nums, modulo, and k, count subarrays where the number of elements with nums[i] % modulo == k is itself congruent to k mod modulo.",
+    "concepts": ["indicator prefix", "modular equality", "remainder normalization"],
+    "atlas": ["A11"],
+    "hints": ["Replace each element by 1 if it satisfies the divisibility test else 0; then the condition becomes a modular sum equality.", "Sweep prefix sums modulo modulo and count earlier prefixes whose remainder differs by k, normalizing negatives."],
+    "pitfall": "Forgetting to normalize negative remainders, or mishandling k relative to modulo (constraint ensures k < modulo)."
+  },
+  {
+    "name": "Shift Distance Between Two Strings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shift-distance-between-two-strings",
+    "difficulty": "Medium",
+    "ask": "Given equal-length strings s and t and per-character next/previous shift costs, compute the minimum total cost to transform s into t using cyclic shifts.",
+    "concepts": ["cyclic prefix sums", "directed cycle shortest path", "per-position cost"],
+    "atlas": ["A11"],
+    "hints": ["Each position is independent; solve a shortest path on a 26-cycle with asymmetric edge costs.", "Prefix sums of edge weights around the cycle let you compare clockwise vs counter-clockwise routes in O(1) per character."],
+    "pitfall": "Assuming symmetric costs or always choosing the shorter cyclic distance; costs differ by direction and current letter."
+  },
+  {
+    "name": "Maximum Good Subarray Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-good-subarray-sum",
+    "difficulty": "Medium",
+    "ask": "Given nums and k, find the maximum sum of a subarray whose first and last elements differ in absolute value by exactly k; return 0 if none exists.",
+    "concepts": ["value-keyed prefix best", "endpoint condition", "max subarray sum"],
+    "atlas": ["A11"],
+    "hints": ["The good condition fixes the relationship between endpoints; for each right endpoint consider left endpoints whose value is first +/- k.", "Track the best (minimum) prefix sum seen for each distinct value so the max subarray ending here is O(1)."],
+    "pitfall": "Storing the latest instead of the minimum prefix per value, or mishandling length-1 subarrays."
+  },
+  {
+    "name": "Maximum Subarray Sum With Length Divisible by K",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-subarray-sum-with-length-divisible-by-k",
+    "difficulty": "Medium",
+    "ask": "Given nums and k, return the maximum sum of a non-empty subarray whose length is divisible by k.",
+    "concepts": ["residue grouping", "prefix minimum", "divisible length"],
+    "atlas": ["A11"],
+    "hints": ["A subarray length divisible by k means its endpoints have the same index residue modulo k.", "Group prefix sums by index mod k and keep the minimum prefix in each group to maximize the difference."],
+    "pitfall": "Including the empty prefix incorrectly or not requiring non-empty subarray (length at least k)."
+  },
+  {
+    "name": "Maximum Number of Subsequences After One Inserting",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-subsequences-after-one-inserting",
+    "difficulty": "Medium",
+    "ask": "Given an uppercase string, insert at most one uppercase letter anywhere to maximize the number of subsequences equal to 'LCT'.",
+    "concepts": ["prefix counts", "insertion gain", "subsequence counting"],
+    "atlas": ["A11"],
+    "hints": ["Count 'L', 'LC', and 'LCT' subsequences in one left-to-right pass; inserting a letter can upgrade counts at its position.", "Evaluate the gain of inserting each of L/C/T at each gap using prefix/suffix counts rather than trying all strings."],
+    "pitfall": "Brute-forcing 26 insertions times positions, or double-counting subsequences that use the inserted character multiple times."
+  },
+  {
+    "name": "Minimum Time to Visit All Houses",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-to-visit-all-houses",
+    "difficulty": "Medium",
+    "ask": "Houses 0..n-1 lie on a circle with given clockwise and counter-clockwise edge times; visit a given query sequence, choosing direction each hop to minimize total time.",
+    "concepts": ["circular prefix sums", "bidirectional distances", "range queries"],
+    "atlas": ["A11"],
+    "hints": ["Precompute clockwise cumulative distances around the circle; counter-clockwise distance is total minus clockwise.", "For each hop choose the smaller of the two arc lengths using the prefix sums."],
+    "pitfall": "Off-by-one in modular indices or using a total circumference that excludes the last edge."
+  },
+  {
+    "name": "Stable Subarrays With Equal Boundary and Interior Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/stable-subarrays-with-equal-boundary-and-interior-sum",
+    "difficulty": "Medium",
+    "ask": "Count subarrays of length at least 3 where the first and last elements are equal and the sum of the strictly interior elements equals that boundary value.",
+    "concepts": ["boundary equality", "prefix sum interior", "value-keyed positions"],
+    "atlas": ["A11"],
+    "hints": ["The interior sum is a range sum expressible via prefix sums; the boundary equality groups candidates by value.", "For each value, pair its occurrences and check the prefix-sum condition, avoiding O(n^2) by hashing prefix values."],
+    "pitfall": "Including subarrays shorter than 3 or off-by-one in the interior range (l+1 to r-1)."
+  },
+  {
+    "name": "Maximum Score of a Split",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-score-of-a-split",
+    "difficulty": "Medium",
+    "ask": "Split the array at i into prefix [0..i] and suffix [i+1..n-1]; score = sum(prefix) - min(suffix); maximize over valid i.",
+    "concepts": ["prefix sum", "suffix minimum", "split scoring"],
+    "atlas": ["A11", "A18"],
+    "hints": ["The score needs a left aggregate and a right aggregate; compute prefix sums left-to-right and suffix minima right-to-left.", "Combine in one pass over split points; ensure the suffix is non-empty (i < n-1)."],
+    "pitfall": "Allowing an empty suffix or using suffix maximum instead of minimum."
+  },
+  {
+    "name": "Count Distinct Subarrays Divisible by K in Sorted Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-distinct-subarrays-divisible-by-k-in-sorted-array",
+    "difficulty": "Hard",
+    "ask": "Given a non-decreasing array and k, count distinct contiguous subarrays (by value sequence) whose element sum is divisible by k.",
+    "concepts": ["prefix remainder", "distinct value sequences", "sorted-array dedup"],
+    "atlas": ["A11"],
+    "hints": ["Divisibility by k is a prefix-remainder equality; distinctness by values needs care with runs of equal numbers.", "Use the sorted order to skip duplicate subarrays by fixing start positions at run boundaries."],
+    "pitfall": "Counting duplicate-value subarrays multiple times, or mishandling remainders for negative sums (values here are positive)."
+  },
+  {
+    "name": "Count Subarrays With Even Odd Ratio II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-subarrays-with-even-odd-ratio-ii",
+    "difficulty": "Hard",
+    "ask": "Given nums, a, and b, count subarrays with at least one odd and even_count / odd_count <= a / b.",
+    "concepts": ["prefix imbalance", "inequality counting", "parity constraint"],
+    "atlas": ["A11"],
+    "hints": ["Cross-multiply to b*even_count <= a*odd_count; express both counts via prefix sums into a single inequality between endpoints.", "The 'at least one odd' condition must be enforced separately; count valid endpoint pairs with an ordered structure such as Fenwick or merge sort."],
+    "pitfall": "Dropping the at-least-one-odd condition or reversing the inequality direction."
+  },
+  {
+    "name": "Minimum Operations to Make Array Modulo Alternating II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-array-modulo-alternating-ii",
+    "difficulty": "Hard",
+    "ask": "Given nums and k, make even indices congruent mod k to one value and odd indices to another distinct value, minimizing +/-1 operations.",
+    "concepts": ["residue cost tables", "distinct pair selection", "modular distance"],
+    "atlas": ["A11"],
+    "hints": ["For each residue r, the cost to convert a position to r mod k is the modular distance; aggregate costs per parity and residue.", "Choose the best residue for even positions and the best distinct residue for odd positions; handle the tie when the same residue is best for both."],
+    "pitfall": "Picking the same residue for both parities, or computing modular distance as simple absolute difference."
+  },
+  {
+    "name": "Minimum Operations to Make All Grid Elements Equal",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-all-grid-elements-equal",
+    "difficulty": "Hard",
+    "ask": "Given an m x n grid and k, you may increment any k x k submatrix by 1; find the minimum operations to make all elements equal.",
+    "concepts": ["2-D difference array", "range increment", "feasibility"],
+    "atlas": ["A12"],
+    "hints": ["A 2-D difference array turns a k x k increment into O(1) updates; reconstruct operation counts with a 2-D prefix pass.", "Process cells in row-major order, deciding needed increments from the current deficit; if a needed increment is negative the case is infeasible."],
+    "pitfall": "Processing in an order that ignores the 2-D prefix dependency, or forgetting operations only add (no decrements)."
+  },
+  {
+    "name": "Maximum Pulse Value After One Subarray Rotation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-pulse-value-after-one-subarray-rotation",
+    "difficulty": "Medium",
+    "ask": "Pulse alternates + - + - ...; you may left-rotate one subarray by one position; maximize the resulting pulse value.",
+    "concepts": ["alternating prefix sums", "rotation delta", "single operation"],
+    "atlas": ["A11"],
+    "hints": ["The pulse is a weighted sum with alternating signs; express the change from a rotation as a function of boundary prefix sums.", "Try all (l, r) efficiently using prefix sums of the alternating weights rather than simulating rotations."],
+    "pitfall": "Simulating each rotation in O(n) leading to O(n^2), or sign errors in the alternating weights."
+  },
+  {
+    "name": "Split Array With Minimum Difference",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/split-array-with-minimum-difference",
+    "difficulty": "Medium",
+    "ask": "Split the array where the left part is strictly increasing and the right part is strictly decreasing; minimize the absolute difference of their sums, or -1 if none.",
+    "concepts": ["prefix sums", "monotonic boundaries", "valid split enumeration"],
+    "atlas": ["A11"],
+    "hints": ["Precompute the longest increasing prefix and longest decreasing suffix to know which split indices are valid in O(1).", "For each valid split compute |prefixSum[i] - suffixSum[i+1]| using prefix sums and take the minimum."],
+    "pitfall": "Off-by-one in split index ranges or marking a split valid when either side has length 0."
+  }
+]

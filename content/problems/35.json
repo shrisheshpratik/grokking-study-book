@@ -1,0 +1,303 @@
+[
+ {
+  "name": "Find Eventual Safe States",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-eventual-safe-states",
+  "difficulty": "Medium",
+  "ask": "Given a directed graph where graph[i] lists the nodes reachable from i, return all nodes from which every path eventually ends at a terminal node with no outgoing edges, sorted ascending. Self-loops are allowed and n can be up to 10^4.",
+  "concepts": [
+   "directed graph",
+   "terminal nodes",
+   "cycle reachability",
+   "DFS colors"
+  ],
+  "atlas": [
+   "H2"
+  ],
+  "hints": [
+   "A node is unsafe exactly when it can reach a cycle; think about which starting nodes can never terminate.",
+   "Color nodes white/grey/black along the current recursion path; an edge into a grey node signals a cycle, and any node that can reach such a cycle is unsafe."
+  ],
+  "pitfall": "Marking a node safe before all descendants are resolved, or applying the undirected parent rule to a directed graph."
+ },
+ {
+  "name": "Minimize Malware Spread II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-malware-spread-ii",
+  "difficulty": "Hard",
+  "ask": "Given an undirected network as an adjacency matrix and a set of initially infected nodes, remove exactly one initially infected node along with all its incident edges to minimize total infections. Return that node, breaking ties by smallest index.",
+  "concepts": [
+   "undirected graph",
+   "component spread",
+   "node removal",
+   "infection count"
+  ],
+  "atlas": [
+   "H2"
+  ],
+  "hints": [
+   "Infection fills entire connected components, so a node matters only if it is the sole initially infected node in its component.",
+   "Removing a node deletes edges and can split components; recompute reachability from the remaining initial nodes and compare saved counts."
+  ],
+  "pitfall": "Ignoring that removal splits components, or choosing by component size without checking whether multiple initial nodes share it."
+ },
+ {
+  "name": "Numbers With Same Consecutive Differences",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/numbers-with-same-consecutive-differences",
+  "difficulty": "Medium",
+  "ask": "Given integers n and k, return all n-digit integers with no leading zeros whose consecutive digits all have absolute difference k, in any order.",
+  "concepts": [
+   "DFS enumeration",
+   "digit backtracking",
+   "implicit graph",
+   "pruning"
+  ],
+  "atlas": [
+   "H2"
+  ],
+  "hints": [
+   "Build the number digit by digit; from the current last digit the next digit is forced to last plus or minus k when in range.",
+   "DFS over positions with undo, pruning branches where the next digit leaves 0-9 or creates a leading zero."
+  ],
+  "pitfall": "Allowing a leading zero, or double-counting the same branch when k is 0."
+ },
+ {
+  "name": "All Paths from Source Lead to Destination",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/all-paths-from-source-lead-to-destination",
+  "difficulty": "Medium",
+  "ask": "Given a directed graph plus a source and destination, determine whether every path starting at source ends at destination, where destination has no outgoing edges and no cycle is reachable from source.",
+  "concepts": [
+   "directed graph",
+   "path termination",
+   "cycle reachability",
+   "DFS states"
+  ],
+  "atlas": [
+   "H2"
+  ],
+  "hints": [
+   "Track three states per node: unvisited, visiting, done; a node is good only if all outgoing paths end at destination.",
+   "An edge into a visiting node means a cycle reachable from source, which makes the answer false."
+  ],
+  "pitfall": "Returning true when source has no outgoing path, or when destination still has outgoing edges."
+ },
+ {
+  "name": "Flower Planting With No Adjacent",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/flower-planting-with-no-adjacent",
+  "difficulty": "Medium",
+  "ask": "Given n gardens and bidirectional paths where each garden has at most 3 paths, assign one of 4 flower types per garden so adjacent gardens differ, returning any valid assignment.",
+  "concepts": [
+   "undirected graph",
+   "graph coloring",
+   "greedy 4-color",
+   "bounded degree"
+  ],
+  "atlas": [
+   "H2"
+  ],
+  "hints": [
+   "With maximum degree 3, a greedy assignment always has a free color among four at each garden.",
+   "Process gardens in any order and pick the smallest color not used by already-colored neighbors."
+  ],
+  "pitfall": "Assuming a 2-coloring check suffices, or backtracking when a simple greedy pass is guaranteed to succeed."
+ },
+ {
+  "name": "Reachable Nodes With Restrictions",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/reachable-nodes-with-restrictions",
+  "difficulty": "Medium",
+  "ask": "Given an undirected tree of n nodes and a set of restricted nodes, return how many nodes are reachable from node 0 without visiting any restricted node. Node 0 is guaranteed not restricted.",
+  "concepts": [
+   "tree traversal",
+   "restricted nodes",
+   "DFS/BFS",
+   "blocked subtrees"
+  ],
+  "atlas": [
+   "H2"
+  ],
+  "hints": [
+   "Skip restricted nodes entirely while traversing; blocking a node also blocks everything beyond it.",
+   "A simple DFS or BFS from 0 that refuses to enter restricted nodes counts the reachable component."
+  ],
+  "pitfall": "Counting restricted nodes, or forgetting that a blocked node cuts off its entire subtree."
+ },
+ {
+  "name": "Disconnect Path in a Binary Matrix by at Most One Flip",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/disconnect-path-in-a-binary-matrix-by-at-most-one-flip",
+  "difficulty": "Medium",
+  "ask": "Given an m by n binary grid where moves go only right or down through 1-cells, determine whether flipping at most one 1-cell (not the two corners) to 0 can break every path from top-left to bottom-right.",
+  "concepts": [
+   "grid DAG",
+   "critical cell",
+   "path bottleneck",
+   "articulation-like"
+  ],
+  "atlas": [
+   "H6",
+   "H14"
+  ],
+  "hints": [
+   "If no path exists initially the answer is already true; otherwise look for a cell whose removal disconnects all paths.",
+   "In this right/down DAG a cell is critical if every path passes through it; find a bottleneck rather than a single-path cell."
+  ],
+  "pitfall": "Treating the grid as 4-directional, or flipping a cell that lies on only one of several paths."
+ },
+ {
+  "name": "Count the Number of Complete Components",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-number-of-complete-components",
+  "difficulty": "Medium",
+  "ask": "Given an undirected graph, count the connected components in which every pair of vertices is directly connected by an edge.",
+  "concepts": [
+   "connected components",
+   "clique check",
+   "DFS",
+   "edge count"
+  ],
+  "atlas": [
+   "H2"
+  ],
+  "hints": [
+   "A component of size s is complete iff it has exactly s*(s-1)/2 edges.",
+   "DFS to label components, then compare each component's internal edge count against the complete-graph formula."
+  ],
+  "pitfall": "Checking only that each node's degree is s-1 without ensuring edges stay inside the component."
+ },
+ {
+  "name": "Count Visited Nodes in a Directed Graph",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-visited-nodes-in-a-directed-graph",
+  "difficulty": "Hard",
+  "ask": "Given a functional directed graph where each node has exactly one outgoing edge and no self-loops, return for each start node the number of distinct nodes visited before a node repeats.",
+  "concepts": [
+   "functional graph",
+   "cycle detection",
+   "memoization",
+   "path length"
+  ],
+  "atlas": [
+   "H2"
+  ],
+  "hints": [
+   "Every component is a cycle with trees feeding into it, so nodes on the same cycle share the same count.",
+   "Detect the cycle, then propagate cycle length back along tree edges while memoizing per-node answers."
+  ],
+  "pitfall": "Recomputing from scratch for each start node, or mishandling the tail length before the cycle."
+ },
+ {
+  "name": "Remove Methods From Project",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/remove-methods-from-project",
+  "difficulty": "Medium",
+  "ask": "Given directed method invocations and a suspicious method k (plus everything it directly or indirectly invokes), remove all suspicious methods only if no non-suspicious method invokes any suspicious one; otherwise keep all methods.",
+  "concepts": [
+   "directed graph",
+   "reachability closure",
+   "boundary edges",
+   "conditional removal"
+  ],
+  "atlas": [
+   "H2"
+  ],
+  "hints": [
+   "The suspicious set is k plus all nodes reachable from k along invocation edges.",
+   "Removal is allowed only when no edge crosses from outside the suspicious set into it."
+  ],
+  "pitfall": "Removing based solely on reachability without checking incoming edges from non-suspicious methods."
+ },
+ {
+  "name": "Apply Substitutions",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/apply-substitutions",
+  "difficulty": "Medium",
+  "ask": "Given replacement rules where a value may contain placeholders referencing other keys, and a text concatenating all placeholders, fully substitute placeholders in text and nested values until none remain.",
+  "concepts": [
+   "dependency graph",
+   "DFS substitution",
+   "cycle detection",
+   "memoization"
+  ],
+  "atlas": [
+   "H2"
+  ],
+  "hints": [
+   "Each key depends on the keys its value references, so substitution is a DFS that must terminate; detect cycles.",
+   "Memoize fully expanded values; a key whose expansion is on the current path indicates a cyclic rule."
+  ],
+  "pitfall": "Substituting in arbitrary order causing infinite loops on cyclic rules, or skipping memoization leading to exponential blowup."
+ },
+ {
+  "name": "Unit Conversion I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/unit-conversion-i",
+  "difficulty": "Medium",
+  "ask": "Given n-1 directed conversions forming a tree rooted at unit 0, where each conversion turns one source unit into a target unit with a factor usable only forward, return for each unit how many units you get from 1 unit of type 0.",
+  "concepts": [
+   "tree DFS",
+   "conversion factors",
+   "directed edges",
+   "product of weights"
+  ],
+  "atlas": [
+   "H2"
+  ],
+  "hints": [
+   "The conversions form a tree rooted at 0, so a DFS multiplying factors along edges gives each unit's value.",
+   "Build adjacency from source to target and propagate the accumulated product."
+  ],
+  "pitfall": "Multiplying in the wrong direction or assuming edges are bidirectional when only forward conversions are valid."
+ },
+ {
+  "name": "Pythagorean Distance Nodes in a Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/pythagorean-distance-nodes-in-a-tree",
+  "difficulty": "Medium",
+  "ask": "Given an unweighted undirected tree and three distinct nodes x, y, z, count nodes u whose distances to x, y, z (sorted nondecreasingly) satisfy the Pythagorean condition.",
+  "concepts": [
+   "tree distances",
+   "multi-source BFS",
+   "Pythagorean check",
+   "three anchors"
+  ],
+  "atlas": [
+   "H2"
+  ],
+  "hints": [
+   "Compute the distance from every node to each of x, y, and z with three BFS or DFS passes.",
+   "For each node sort the three distances and test d1^2 + d2^2 == d3^2."
+  ],
+  "pitfall": "Sorting the distances incorrectly or testing the squared sum without identifying the largest distance."
+ },
+ {
+  "name": "Escape a Large Maze",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/escape-a-large-maze",
+  "difficulty": "Hard",
+  "ask": "Given a 10^6 by 10^6 grid with at most 200 blocked cells, a source and a target, decide whether target is reachable from source moving in four cardinal directions.",
+  "concepts": [
+   "implicit grid",
+   "huge grid",
+   "blocked cells",
+   "early termination"
+  ],
+  "atlas": [
+   "H6"
+  ],
+  "hints": [
+   "The grid is huge but blocked cells are few, so a region is effectively unbounded once it contains more than blocked.length+1 cells.",
+   "BFS from source capping visited count at blocked.length+1; if exceeded, the region is unbounded, then verify target reachability separately."
+  ],
+  "pitfall": "Allocating a 10^6 by 10^6 visited array, or forgetting to check target reachability when the source region is bounded."
+ },
+ {
+  "name": "Unit Conversion II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/unit-conversion-ii",
+  "difficulty": "Medium",
+  "ask": "Given the same conversion tree as Unit Conversion I plus queries (unitA, unitB), return for each query the number of units of unitB equivalent to one unit of unitA modulo 10^9+7 using modular inverse.",
+  "concepts": [
+   "tree DFS",
+   "modular arithmetic",
+   "modular inverse",
+   "path queries"
+  ],
+  "atlas": [
+   "H2"
+  ],
+  "hints": [
+   "Precompute each unit's value relative to unit 0; a query is val[unitB] divided by val[unitA] modulo MOD.",
+   "Use Fermat's little theorem for the modular inverse since MOD is prime."
+  ],
+  "pitfall": "Dividing directly instead of multiplying by the modular inverse, or overflowing before taking mod."
+ }
+]

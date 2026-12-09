@@ -1,0 +1,60 @@
+{
+  "num": 21,
+  "id": "tree-bfs",
+  "title": "Tree Breadth-First Search",
+  "tagline": "The queue snapshot IS the level: every level-order variant is one loop plus what you record per level.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["G2", "G6", "G3"],
+  "sections": [
+    {
+      "h": "The level-boundary trick",
+      "viz": {
+        "type": "tree",
+        "title": "BFS snapshots: the queue IS the level",
+        "height": 230,
+        "speed": 1500,
+        "frames": [
+          { "nodes": [{ "id": "r", "x": 380, "y": 40, "v": 1, "s": "hl" }, { "id": "a", "x": 240, "y": 110, "v": 2 }, { "id": "b", "x": 520, "y": 110, "v": 3 }, { "id": "c", "x": 160, "y": 180, "v": 4 }, { "id": "d", "x": 320, "y": 180, "v": 5 }, { "id": "e", "x": 600, "y": 180, "v": 6 }], "edges": [["r", "a"], ["r", "b"], ["a", "c"], ["a", "d"], ["b", "e"]], "labels": [{ "t": "queue = [1]; snapshot size 1", "y": 215 }], "note": "Level 0: process exactly len(queue) nodes." },
+          { "nodes": [{ "id": "r", "x": 380, "y": 40, "v": 1, "s": "ok" }, { "id": "a", "x": 240, "y": 110, "v": 2, "s": "hl" }, { "id": "b", "x": 520, "y": 110, "v": 3, "s": "hl" }, { "id": "c", "x": 160, "y": 180, "v": 4 }, { "id": "d", "x": 320, "y": 180, "v": 5 }, { "id": "e", "x": 600, "y": 180, "v": 6 }], "edges": [["r", "a", "hl"], ["r", "b", "hl"], ["a", "c"], ["a", "d"], ["b", "e"]], "labels": [{ "t": "queue = [2,3]; snapshot size 2", "y": 215 }], "note": "Children appended during level 0 form exactly level 1." },
+          { "nodes": [{ "id": "r", "x": 380, "y": 40, "v": 1, "s": "ok" }, { "id": "a", "x": 240, "y": 110, "v": 2, "s": "ok" }, { "id": "b", "x": 520, "y": 110, "v": 3, "s": "ok" }, { "id": "c", "x": 160, "y": 180, "v": 4, "s": "hl" }, { "id": "d", "x": 320, "y": 180, "v": 5, "s": "hl" }, { "id": "e", "x": 600, "y": 180, "v": 6, "s": "hl" }], "edges": [["r", "a"], ["r", "b"], ["a", "c", "hl"], ["a", "d", "hl"], ["b", "e", "hl"]], "labels": [{ "t": "queue = [4,5,6]; right view = 1,3,6", "y": 215 }], "note": "Level 2. Last node of each snapshot = right side view; first leaf snapshot = min depth." }
+        ]
+      },
+      "md": "```python\nq = deque([root])\nwhile q:\n    for _ in range(len(q)):      # snapshot = exactly this level\n        node = q.popleft()\n        record(node)\n        if node.left: q.append(node.left)\n        if node.right: q.append(node.right)\n```\nAt loop start the queue holds precisely the current level (children appended during the loop belong to the next snapshot). This single invariant generates: level lists, zigzag (reverse alternate levels), right/left view (last/first of snapshot), averages, max per level, min depth (first leaf encountered), connect-next pointers (link within snapshot).\n\n**Minimum depth stops at the first LEAF** (node with no children), not the first missing child — a node with one child is not a leaf."
+    },
+    {
+      "h": "Views, columns, and boundaries",
+      "md": "- **Right side view**: last node of each level (BFS) or DFS preferring right with depth-first-seen map.\n- **Vertical order**: assign (row, col) with col−1 left / col+1 right; group by col; sort by row then value (G6). BFS gives row order naturally.\n- **Top/bottom view**: first/last seen per column in BFS order.\n- **Boundary**: left spine (excluding leaf) + leaves + reversed right spine; dedup corners.\n- **Populating next pointers**: within each snapshot link node.next to the next popped; perfect-tree variant can do O(1) space using established next links."
+    },
+    {
+      "h": "BFS vs DFS: choose by what you need",
+      "md": "BFS wins when the answer is level-structured or shortest-depth (min depth, level averages, views, width). DFS wins for path/subtree aggregates and when memory is tight on wide trees (BFS queue holds the widest level, O(w); DFS stack holds O(h)).\n\nMaximum width of binary tree: index nodes as heap positions (2i, 2i+1) per level; width = last−first+1 of the snapshot (normalize per level to avoid overflow in fixed-width languages).\n\n:::trap Width with nulls\nLeetCode 662 counts null gaps between existing nodes — heap indexing handles it; a plain count of non-null nodes does not.\n:::"
+    },
+    {
+      "h": "Level-order construction and serialization",
+      "md": "Deserialize level-order (LeetCode format): queue of parents; consume tokens pairwise for left/right; nulls consume a slot but enqueue nothing. Serialize BFS with null markers likewise. Connect-next across levels (II) uses the same snapshot loop with a prev pointer per level.\n\nCousins / same-depth checks: record (depth, parent) during BFS; cousins = same depth, different parents."
+    }
+  ],
+  "template": {
+    "title": "Level order / zigzag / right view / min depth",
+    "src": "from collections import deque\ndef level_order(root):\n    if not root: return []\n    out, q = [], deque([root])\n    while q:\n        level = []\n        for _ in range(len(q)):\n            n = q.popleft()\n            level.append(n.val)\n            if n.left: q.append(n.left)\n            if n.right: q.append(n.right)\n        out.append(level)\n    return out\n\ndef zigzag(root):\n    out = level_order(root)\n    return [lv if i % 2 == 0 else lv[::-1] for i, lv in enumerate(out)]\n\ndef right_view(root):\n    if not root: return []\n    out, q = [], deque([root])\n    while q:\n        for i in range(len(q)):\n            n = q.popleft()\n            if i == 0: out.append(n.val)   # first of snapshot from right-preferring order\n            if n.right: q.append(n.right)\n            if n.left: q.append(n.left)\n    return out\n\ndef min_depth(root):\n    if not root: return 0\n    q = deque([(root, 1)])\n    while q:\n        n, d = q.popleft()\n        if not n.left and not n.right: return d\n        if n.left: q.append((n.left, d + 1))\n        if n.right: q.append((n.right, d + 1))"
+  },
+  "complexity": [
+    ["Level order / views / min depth", "O(n)", "O(w) queue"],
+    ["Vertical order", "O(n log n)", "O(n)"],
+    ["Width (heap indices)", "O(n)", "O(w)"]
+  ],
+  "pitfalls": [
+    "Iterating q directly while appending (level boundaries blur) — use len(q) snapshot.",
+    "Min depth stopping at first null child instead of first leaf.",
+    "Right view via DFS without depth-seen map (left nodes overwrite).",
+    "Width counting non-null nodes instead of index span.",
+    "Vertical order tie-break forgetting value sort.",
+    "Using list.pop(0) (O(n)) for the queue."
+  ],
+  "selfTest": [
+    { "q": "Why does len(q) at loop start equal the current level size?", "a": "All nodes of the previous level were popped last round; only their children (current level) were appended — nothing else enters mid-round." },
+    { "q": "Minimum depth: why is a one-child node not a stopping point?", "a": "Depth is defined to a LEAF (no children); stopping early at a missing child would report a path that doesn't end at a leaf." },
+    { "q": "Maximum width with null gaps: what indexing makes it trivial?", "a": "Heap-style indices (left=2i, right=2i+1); width = last−first+1 within each level snapshot." }
+  ],
+  "problems": []
+}

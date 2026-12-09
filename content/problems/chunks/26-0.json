@@ -1,0 +1,202 @@
+[
+  {
+    "name": "Snapshot Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/snapshot-array",
+    "difficulty": "Medium",
+    "ask": "Support point updates and versioned reads: snap() freezes a version id, set(i, val) writes the current version, and get(i, snap_id) returns the value as of that snapshot, roughly O(1) set/snap and O(log snapshots) get.",
+    "concepts": ["versioned array", "append-only history", "binary search", "point update"],
+    "atlas": ["I8"],
+    "hints": ["Which operation's cost is the bottleneck—random get across versions or recording a write?", "Store per-index (snap_id, value) lists; set appends, get binary-searches the last snap <= query. Never mutate past entries."],
+    "pitfall": "Mutating a stored past value instead of appending a new (snap_id, value) entry corrupts every earlier snapshot."
+  },
+  {
+    "name": "Time-Based Key-Value Store",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/time-based-key-value-store",
+    "difficulty": "Medium",
+    "ask": "Store (timestamp, value) pairs per key with strictly increasing timestamps; set writes, and get(key, timestamp) returns the value with the largest timestamp <= query (or empty).",
+    "concepts": ["timestamped KV", "binary search", "per-key sorted log"],
+    "atlas": ["I6", "I8"],
+    "hints": ["The query is 'latest value no later than t'—what ordering primitive makes that O(log n)?", "Keep each key's history sorted by timestamp and bisect_right-1; timestamps are monotonic so appends stay sorted."],
+    "pitfall": "Returning the first timestamp >= query instead of the last <= query, or assuming get's timestamp exists exactly."
+  },
+  {
+    "name": "Implement LRU Cache",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/lru-cache",
+    "difficulty": "Medium",
+    "ask": "Design get/put both O(1) with capacity eviction of the least-recently-used key on overflow; get promotes recency.",
+    "concepts": ["LRU eviction", "hash map + DLL", "O(1) move-to-front"],
+    "atlas": ["I4"],
+    "hints": ["Which two primitives give O(1) lookup and O(1) recency update/eviction?", "Hash map key->node plus a doubly linked list in recency order; update both on every get/put and evict the tail."],
+    "pitfall": "Updating the value but forgetting to move the node to the front, or evicting the head instead of the tail."
+  },
+  {
+    "name": "Insert Delete GetRandom O(1)",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/insert-delete-getrandom-o1",
+    "difficulty": "Medium",
+    "ask": "Support insert, remove, and uniform getRandom all in O(1) average, allowing duplicates.",
+    "concepts": ["randomized set", "array + index map", "swap-delete"],
+    "atlas": ["I5"],
+    "hints": ["Random pick needs array indexing; O(1) delete from an array is impossible unless you swap with the last element first.", "Maintain value->index; delete swaps target with last, fixes moved element's index, pops. Duplicates need value->set of indices."],
+    "pitfall": "Popping the target index directly (O(n)) or forgetting to update the swapped element's map entry."
+  },
+  {
+    "name": "Min Stack",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/min-stack",
+    "difficulty": "Medium",
+    "ask": "Stack with push/pop/top plus getMin, all O(1), where min reflects the current stack contents.",
+    "concepts": ["auxiliary min stack", "stack invariant", "O(1) min"],
+    "atlas": [],
+    "hints": ["The min only changes on push/pop—what cheap structure can track the running minimum alongside the main stack?", "Pair each pushed value with the current min (or keep a parallel min-stack pushed only when a new min appears); pop both together."],
+    "pitfall": "Pushing to min-stack on every push (wastes space) or popping min-stack only when popped value equals top without handling duplicates."
+  },
+  {
+    "name": "Range Module",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/range-module",
+    "difficulty": "Hard",
+    "ask": "Track half-open intervals [l, r) under addRange (merge overlaps), removeRange (carve out), and queryRange (full coverage), efficiently.",
+    "concepts": ["interval set", "merge/split", "ordered map"],
+    "atlas": [],
+    "hints": ["Overlaps force merging; removals force splitting—what ordered structure makes find-neighbor O(log n)?", "Keep disjoint intervals in an ordered map keyed by start; add merges neighbors, remove splits at boundaries, query checks one covering interval."],
+    "pitfall": "Treating intervals as closed, or mutating an interval in place so overlaps leave stale entries."
+  },
+  {
+    "name": "Shortest Word Distance II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-word-distance-ii",
+    "difficulty": "Medium",
+    "ask": "Preprocess a word array once, then answer many shortest-distance queries between two distinct words in O(words) or better per query.",
+    "concepts": ["precomputed positions", "two-pointer merge", "last-seen tracking"],
+    "atlas": [],
+    "hints": ["Repeated queries suggest precomputing per-word index lists; distance between two words is a merge of two sorted lists.", "Store positions per word; for a query, two-pointer scan the two lists taking min adjacent gap."],
+    "pitfall": "Re-scanning the whole array per query (O(n) each, TLE at 1000 queries) or mishandling duplicate occurrences."
+  },
+  {
+    "name": "LFU Cache",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/lfu-cache",
+    "difficulty": "Hard",
+    "ask": "O(1) get/put with capacity eviction of least-frequently-used key, tie-broken by least-recently-used.",
+    "concepts": ["LFU eviction", "freq buckets", "min_freq pointer"],
+    "atlas": ["I4"],
+    "hints": ["Frequency adds a second ordering dimension; how do you jump between frequency levels in O(1)?", "Hash key->(value, freq) plus freq->doubly linked list of keys, with a min_freq pointer; move keys between buckets on access."],
+    "pitfall": "Forgetting to reset min_freq to 1 on a new insert, or not maintaining recency order inside each freq bucket for tie-break."
+  },
+  {
+    "name": "Moving Average from Data Stream",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/moving-average-from-data-stream",
+    "difficulty": "Easy",
+    "ask": "Window size fixed; next(val) returns the average of the last size values, O(1) amortized.",
+    "concepts": ["sliding window", "deque/queue", "running sum"],
+    "atlas": ["I6"],
+    "hints": ["Only the last size values matter—what cheap state tracks the window and its sum?", "Keep a queue (or circular buffer) of the last size values and a running sum; subtract the evicted value on overflow."],
+    "pitfall": "Dividing by the number of values seen instead of min(count, size), or not evicting the oldest value."
+  },
+  {
+    "name": "Two Sum III - Data structure design",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/two-sum-iii-data-structure-design",
+    "difficulty": "Easy",
+    "ask": "Stream of adds plus find(value): return whether any two stored numbers sum to value, trading add/find costs.",
+    "concepts": ["hash map counts", "two-sum lookup", "add/find tradeoff"],
+    "atlas": [],
+    "hints": ["find is the expensive op if you store a list; what storage makes find O(n) or better while add stays O(1)?", "Store counts in a hash map; find iterates distinct keys checking value-key exists (handle the key==value case via count>=2)."],
+    "pitfall": "Counting key==value as a pair when it appears only once, or mutating during iteration."
+  },
+  {
+    "name": "Range Sum Query - Immutable",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/range-sum-query-immutable",
+    "difficulty": "Easy",
+    "ask": "Immutable array with many sumRange(i, j) queries; preprocess for O(1) per query.",
+    "concepts": ["prefix sums", "immutable array", "O(1) range query"],
+    "atlas": [],
+    "hints": ["Repeated range sums over an immutable array suggest a precomputed aggregate—what prefix lets sum(i..j) be one subtraction?", "Build prefix sums where pref[k]=sum of first k; answer = pref[j+1]-pref[i]."],
+    "pitfall": "Off-by-one in prefix indexing (using pref[j]-pref[i] instead of pref[j+1]-pref[i])."
+  },
+  {
+    "name": "Design HashSet",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/design-hashset",
+    "difficulty": "Easy",
+    "ask": "Implement add/contains/remove without built-in hash tables, handling collisions.",
+    "concepts": ["hash set", "chaining/open addressing", "collision handling"],
+    "atlas": [],
+    "hints": ["No built-in hash table allowed—what primitive array plus collision strategy gives O(1) average?", "Use an array of buckets (chaining) or a bitset over the key range; hash key to bucket and scan only that bucket."],
+    "pitfall": "Assuming keys are unique per bucket without handling collisions, or using a hash that doesn't cover the key range."
+  },
+  {
+    "name": "Max Stack",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/max-stack",
+    "difficulty": "Hard",
+    "ask": "Stack with push/pop/top plus peekMax and popMax (remove the topmost maximum), all efficient.",
+    "concepts": ["max stack", "auxiliary max tracking", "popMax removal"],
+    "atlas": [],
+    "hints": ["peekMax is easy with a running max; popMax must remove an interior element—what structure supports that?", "Keep a doubly linked list plus a max-stack of node references (or a TreeMap of value->stack of nodes); popMax removes the topmost max node in O(1) amortized."],
+    "pitfall": "popMax removing the first max instead of the topmost one, or leaving stale max-stack entries."
+  },
+  {
+    "name": "Stream of Characters",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/stream-of-characters",
+    "difficulty": "Hard",
+    "ask": "After each streamed character, report whether any suffix of the stream equals a word in a given list.",
+    "concepts": ["trie", "reversed words", "suffix matching"],
+    "atlas": [],
+    "hints": ["Suffix of stream = prefix of reversed stream; what structure matches prefixes efficiently?", "Insert reversed words into a trie; on each query walk from the current char backwards up to max word length, checking trie nodes for terminal marks."],
+    "pitfall": "Checking all suffixes naively (O(L*W) per query) or not bounding the backward walk by max word length."
+  },
+  {
+    "name": "All O`one Data Structures",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/all-oone-data-structure",
+    "difficulty": "Hard",
+    "ask": "Track string key counts with inc/dec and O(1) getMaxKey/getMinKey, including removal at zero.",
+    "concepts": ["frequency buckets", "doubly linked buckets", "O(1) min/max"],
+    "atlas": [],
+    "hints": ["getMax/getMin in O(1) needs the extremes always at hand—how do buckets stay ordered by count?", "Doubly linked list of frequency buckets (each with a set of keys) plus key->bucket pointer; inc/dec move keys between adjacent buckets, creating/removing buckets as needed."],
+    "pitfall": "Updating a bucket's key set but not fixing bucket links, or returning stale extremes after a bucket empties."
+  },
+  {
+    "name": "Finding MK Average",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/finding-mk-average",
+    "difficulty": "Hard",
+    "ask": "Stream of ints; calculateMKAverage returns floor of the middle m-2k values after dropping k smallest and k largest of the last m (or -1 if fewer than m).",
+    "concepts": ["sliding window", "ordered multiset", "rank queries"],
+    "atlas": ["I6"],
+    "hints": ["Dropping k extremes of the last m needs order statistics over a sliding window—what structure gives rank in O(log n)?", "Maintain the last m in an ordered multiset (or two heaps/buckets) with running sum; on each add evict oldest; query sums the middle after removing extremes."],
+    "pitfall": "Not evicting the oldest element when the window slides, or dropping extremes from the wrong end."
+  },
+  {
+    "name": "Queries on a Permutation With Key",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/queries-on-a-permutation-with-key",
+    "difficulty": "Medium",
+    "ask": "Given queries over 1..m, return each query's index then move that value to the front; repeat.",
+    "concepts": ["move-to-front", "position tracking", "Fenwick/linked list"],
+    "atlas": [],
+    "hints": ["Naive array move is O(m) per query; what tracks positions and supports 'move to front' faster?", "Use a Fenwick tree over slots (query prefix sum for position, update to mark moved) or a balanced structure; m<=1000 allows O(m) but aim for O(log m)."],
+    "pitfall": "Updating positions of all shifted elements incorrectly, or 0/1-index confusion in position returns."
+  },
+  {
+    "name": "Design Hit Counter",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/design-hit-counter",
+    "difficulty": "Medium",
+    "ask": "Record hits at timestamps; getHits(t) returns hits in [t-299, t], with monotonic timestamps.",
+    "concepts": ["sliding window", "deque of timestamps", "expired eviction"],
+    "atlas": ["I6"],
+    "hints": ["The window is the last 300 seconds—what structure evicts old events in O(1) amortized?", "Keep a deque of hit timestamps; getHits pops from front while timestamp <= t-300, then returns deque size (or prefix sums for counts)."],
+    "pitfall": "Using t-300 instead of t-299 boundary, or not handling multiple hits per timestamp."
+  },
+  {
+    "name": "Design Twitter",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/design-twitter",
+    "difficulty": "Medium",
+    "ask": "Post tweets, follow/unfollow, and return the 10 most recent tweets in a user's feed (self + followees), newest first.",
+    "concepts": ["fan-out on read", "merge k sorted lists", "heap of recents"],
+    "atlas": [],
+    "hints": ["Feed = merge of each followed user's recent tweets; what selects top 10 without scanning all?", "Store per-user tweet lists newest-first; merge the heads of followed users with a max-heap by timestamp, popping 10."],
+    "pitfall": "Sorting all tweets globally (O(n log n) per feed) or not deduplicating self-follow."
+  },
+  {
+    "name": "Zigzag Iterator",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/zigzag-iterator",
+    "difficulty": "Medium",
+    "ask": "Iterate two arrays by alternating; when one empties, drain the other; support next/hasNext.",
+    "concepts": ["iterator composition", "round-robin", "lazy lookahead"],
+    "atlas": ["I7"],
+    "hints": ["Alternating needs to skip exhausted lists—what small state tracks which list is next?", "Keep indices/queues for both arrays and a turn flag; next pulls from the current non-empty list and advances; hasNext checks either has remaining."],
+    "pitfall": "hasNext consuming an element, or not handling the case where one array is empty from the start."
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "name": "Task Scheduler II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/task-scheduler-ii",
+    "difficulty": "Medium",
+    "ask": "Given an ordered list of task types and a minimum gap of `space` days between repeats of the same type, you may execute one task or rest per day; return the minimum days to finish all tasks. Up to 1e5 tasks, types up to 1e9.",
+    "concepts": ["last-seen index", "greedy scheduling", "hash map"],
+    "atlas": ["I3"],
+    "hints": ["For each task type, store the last day it was executed so you can compute how many idle days the gap still demands.", "The day counter advances only when the current day is too close to the last occurrence; otherwise tasks run back-to-back."],
+    "pitfall": "Forgetting to advance the day counter past idle days, or indexing task types directly when values reach 1e9."
+  },
+  {
+    "name": "Count Number of Bad Pairs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-number-of-bad-pairs",
+    "difficulty": "Medium",
+    "ask": "Given an array nums, count index pairs i < j where j - i differs from nums[j] - nums[i]. Length up to 1e5, values up to 1e9.",
+    "concepts": ["transformed key", "hash map counting", "complement counting"],
+    "atlas": ["I1"],
+    "hints": ["A pair is GOOD when i - nums[i] equals j - nums[j]; count good pairs by grouping on that transformed key, then subtract from total pairs.", "The key collapses the two-index condition into a single comparable value."],
+    "pitfall": "Counting bad pairs with a double loop is O(n^2); also mishandling the large pair total (use 64-bit)."
+  },
+  {
+    "name": "Count Pairs That Form a Complete Day II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-pairs-that-form-a-complete-day-ii",
+    "difficulty": "Medium",
+    "ask": "Given an hours array, count index pairs i < j whose sum is an exact multiple of 24. Up to 5e5 entries, values up to 1e9.",
+    "concepts": ["modulo bucketing", "hash map counting", "pair counting"],
+    "atlas": ["I1"],
+    "hints": ["Reduce each duration modulo 24; a pair sums to a multiple of 24 when their residues add to 0 or 24.", "Group by residue and multiply counts of complementary residues, halving the self-complement cases (residues 0 and 12)."],
+    "pitfall": "Double-counting pairs by iterating both residues without halving the 0 and 12 buckets."
+  },
+  {
+    "name": "Number of Subarrays With AND Value of K",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-subarrays-with-and-value-of-k",
+    "difficulty": "Hard",
+    "ask": "Given an array nums and an integer k, count contiguous non-empty subarrays whose bitwise AND of all elements equals k. Length up to 1e5, values up to 1e9.",
+    "concepts": ["running AND set", "bitwise monotonicity", "hash set"],
+    "atlas": ["I2"],
+    "hints": ["AND only loses bits as a subarray grows, so the set of distinct AND values ending at each position stays small; track that set.", "Count how many of those running values equal k at each step rather than enumerating subarrays."],
+    "pitfall": "Assuming the number of distinct running ANDs is large; it is bounded by bit count, so the set stays small."
+  },
+  {
+    "name": "Find the Number of Good Pairs II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-number-of-good-pairs-ii",
+    "difficulty": "Medium",
+    "ask": "Given nums1 of length n, nums2 of length m, and k, count pairs (i, j) where nums1[i] is divisible by nums2[j] * k. n, m up to 1e5, values up to 1e6, k up to 1e3.",
+    "concepts": ["frequency map", "divisibility", "hash map counting"],
+    "atlas": ["I1"],
+    "hints": ["Build a frequency map of nums2 values, then for each nums1 value count how many nums2 values divide it after scaling by k.", "Iterating multiples of k * nums2[j] over the value range beats scanning all pairs."],
+    "pitfall": "Nested loops over both arrays are O(nm); also forgetting that nums2[j] * k may exceed nums1[i]."
+  },
+  {
+    "name": "Count Special Subsequences",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-special-subsequences",
+    "difficulty": "Medium",
+    "ask": "Given a positive array nums (length 7..1000), count quadruplets p < q < r < s with gaps greater than 1 between consecutive indices and nums[p] * nums[r] == nums[q] * nums[s].",
+    "concepts": ["ratio grouping", "hash map", "quadruplet counting"],
+    "atlas": ["I1"],
+    "hints": ["Rearrange to nums[p] / nums[q] == nums[s] / nums[r]; group pairs by their reduced ratio so matching pairs combine.", "Respect the gap constraints by only pairing pairs whose index ranges do not overlap."],
+    "pitfall": "Ignoring the greater-than-1 index gaps, which invalidates quadruplets sharing adjacent positions."
+  },
+  {
+    "name": "Count Caesar Cipher Pairs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-caesar-cipher-pairs",
+    "difficulty": "Medium",
+    "ask": "Given an array of equal-length lowercase strings, count pairs i < j where one string is obtained by cyclically shifting every character of the other by the same amount. Total n * m <= 1e5.",
+    "concepts": ["canonical signature", "cyclic shift", "hash map grouping"],
+    "atlas": ["I1"],
+    "hints": ["A word's similarity class is captured by the tuple of consecutive character differences modulo 26, independent of the starting letter.", "Group words by that difference tuple and count pairs within each group."],
+    "pitfall": "Including the first character in the key, which splits a similarity class into 26 groups."
+  },
+  {
+    "name": "Naming a Company",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/naming-a-company",
+    "difficulty": "Hard",
+    "ask": "Given unique lowercase idea strings (length <= 10), count distinct valid company names formed by swapping first characters of two ideas, where both resulting words are absent from the original list. Up to 5e4 ideas.",
+    "concepts": ["suffix grouping", "set existence", "combinatorial counting"],
+    "atlas": ["I1", "I2"],
+    "hints": ["Group ideas by their suffix (everything after the first character) and record which first letters occur for each suffix.", "For two distinct first letters, a suffix contributes only if swapping produces words not already present; check existence against the full word set."],
+    "pitfall": "Forgetting that swapped words must be absent from the ORIGINAL set, not just from the suffix group."
+  },
+  {
+    "name": "Maximum Number of Balloons",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-balloons",
+    "difficulty": "Easy",
+    "ask": "Given a lowercase string text (length up to 1e4), return the maximum number of times the word \"balloon\" can be formed using each character at most once.",
+    "concepts": ["frequency count", "min ratio", "hash map"],
+    "atlas": ["I1"],
+    "hints": ["Count character frequencies, then the answer is limited by the scarcest required letter, with 'l' and 'o' each needed twice.", "Divide the counts of 'l' and 'o' by 2 before taking the minimum."],
+    "pitfall": "Forgetting that 'l' and 'o' appear twice in \"balloon\", halving their effective count."
+  },
+  {
+    "name": "Minimum Seconds to Equalize a Circular Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-seconds-to-equalize-a-circular-array",
+    "difficulty": "Medium",
+    "ask": "Given a circular array nums of length up to 1e5, each second every element may become itself or a neighbor's value; return the minimum seconds to make all elements equal.",
+    "concepts": ["gap analysis", "grouping by value", "circular distance"],
+    "atlas": ["I1"],
+    "hints": ["For a target value, the time is governed by the largest circular gap between consecutive occurrences of that value.", "The answer is the minimum over all values of half the largest gap (rounded up)."],
+    "pitfall": "Treating the array as linear and missing the wrap-around gap between last and first occurrence."
+  },
+  {
+    "name": "Lonely Pixel II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/lonely-pixel-ii",
+    "difficulty": "Medium",
+    "ask": "Given an m x n grid of 'W'/'B' and a target, count black pixels whose row and column each have exactly target blacks and whose column's black rows are all identical to its row. m, n <= 200.",
+    "concepts": ["row signatures", "frequency counts", "hash map grouping"],
+    "atlas": ["I1"],
+    "hints": ["Represent each row as a string signature and count how many rows share each signature.", "A black pixel qualifies only if its row has target blacks, its column has target blacks, and the signature's row count equals target."],
+    "pitfall": "Checking row identity by comparing full rows each time instead of grouping by signature."
+  },
+  {
+    "name": "Number of Pairs of Strings That Concatenate to Target",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-pairs-of-strings-that-concatenate-to-target",
+    "difficulty": "Medium",
+    "ask": "Given digit strings nums and a digit string target, count index pairs i != j such that nums[i] + nums[j] equals target. Up to 100 strings, lengths up to 100.",
+    "concepts": ["prefix/suffix split", "hash map counting", "string concatenation"],
+    "atlas": ["I1"],
+    "hints": ["Each valid pair splits target into a prefix matching one string and a suffix matching the other; enumerate possible split points.", "Use a frequency map of the strings to count complements, subtracting self-pairs when a string equals both halves."],
+    "pitfall": "Counting a string paired with itself when the two halves of target are equal."
+  },
+  {
+    "name": "Detect Squares",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/detect-squares",
+    "difficulty": "Medium",
+    "ask": "Design a structure over a stream of 2D points (duplicates distinct) supporting add(point) and count(point), returning the number of axis-aligned squares of positive area formed with the query point. Up to 3000 total calls, coordinates up to 1000.",
+    "concepts": ["point multiplicity map", "axis-aligned square", "hash map design"],
+    "atlas": ["I1"],
+    "hints": ["Store point multiplicities in a map; for a query point, iterate candidate points sharing its x or y to determine the other two corners.", "For each candidate on the same row, the square's side length fixes the other two corners; multiply their multiplicities."],
+    "pitfall": "Forgetting that duplicate points count as distinct instances, so multiplicities must be tracked."
+  },
+  {
+    "name": "First Letter to Appear Twice",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/first-letter-to-appear-twice",
+    "difficulty": "Easy",
+    "ask": "Given a lowercase string s (length 2..100) guaranteed to contain a repeated letter, return the first character whose second occurrence has the smallest index.",
+    "concepts": ["seen set", "first repeat", "hash set existence"],
+    "atlas": ["I2"],
+    "hints": ["Scan left to right keeping a set of seen letters; the first letter already in the set is the answer.", "Because you return on first repeat, no counts or indices are needed."],
+    "pitfall": "Returning the letter with the smallest first occurrence instead of the smallest second occurrence."
+  },
+  {
+    "name": "Find X Value of Array I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-x-value-of-array-i",
+    "difficulty": "Medium",
+    "ask": "Given nums and k (k <= 5), for each x in 0..k-1 count distinct subarrays (contiguous after trimming prefix/suffix) whose element product mod k equals x. Length up to 1e5.",
+    "concepts": ["remainder DP", "reachable set", "hash map counting"],
+    "atlas": ["I1"],
+    "hints": ["Track, for each position, a map from product-mod-k remainder to count of subarrays ending there with that remainder.", "Extend each subarray by the current element and start a new subarray at the current element."],
+    "pitfall": "Multiplying full products before taking mod k, which overflows and loses the small-state benefit."
+  },
+  {
+    "name": "Intervals Between Identical Elements",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/intervals-between-identical-elements",
+    "difficulty": "Medium",
+    "ask": "Given arr of size up to 1e5, return an array where entry i is the sum of |i - j| over all j != i with arr[j] == arr[i] (0 if none).",
+    "concepts": ["group by value", "prefix sums of indices", "hash map"],
+    "atlas": ["I1"],
+    "hints": ["Group indices by value; within each group use prefix sums to compute each element's sum of distances to all others in O(1).", "For an index at position t in its group, sum distances = (t * value - prefix[t]) + (suffix - (size - t - 1) * value)."],
+    "pitfall": "O(n^2) per group by summing all pairs; also integer overflow in the total."
+  },
+  {
+    "name": "Sum of Distances",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-distances",
+    "difficulty": "Medium",
+    "ask": "Given nums (length up to 1e5), return array arr where arr[i] is the sum of |i - j| over j with nums[j] == nums[i], j != i (0 if none). Same problem as Intervals Between Identical Elements.",
+    "concepts": ["group by value", "prefix sums of indices", "hash map"],
+    "atlas": ["I1"],
+    "hints": ["Group indices by value; within each group use prefix sums to compute each element's sum of distances to all others in O(1).", "For an index at position t in its group, sum distances = (t * value - prefix[t]) + (suffix - (size - t - 1) * value)."],
+    "pitfall": "O(n^2) per group by summing all pairs; also integer overflow in the total."
+  },
+  {
+    "name": "Two-Letter Card Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/two-letter-card-game",
+    "difficulty": "Medium",
+    "ask": "Given two-character cards and a character x, repeatedly remove two compatible cards (both have x at the same index, other characters differ) and return the maximum number of turns. Up to 1e5 cards.",
+    "concepts": ["frequency counting", "greedy pairing", "hash map"],
+    "atlas": ["I1"],
+    "hints": ["Partition cards by whether x is at index 0 or index 1; within each partition, cards are compatible when their other characters differ.", "The maximum pairings come from matching the two most frequent other-characters greedily."],
+    "pitfall": "Pairing cards with the same other character, which violates compatibility."
+  },
+  {
+    "name": "Create Binary Tree From Descriptions",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/create-binary-tree-from-descriptions",
+    "difficulty": "Medium",
+    "ask": "Given descriptions [parent, child, isLeft] for a valid binary tree (up to 1e4 rows), construct and return the root node.",
+    "concepts": ["node map", "child set", "tree construction"],
+    "atlas": ["I1", "I2"],
+    "hints": ["Map each value to its node and attach children according to isLeft; track all child values in a set.", "The root is the only parent value not present in the child set."],
+    "pitfall": "Assuming the first description's parent is the root; the root must be found via the child set."
+  },
+  {
+    "name": "Linked List Components",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/linked-list-components",
+    "difficulty": "Medium",
+    "ask": "Given head of a singly linked list with unique values and a subset nums, count maximal consecutive runs of nodes whose values are in nums. Up to 1e4 nodes.",
+    "concepts": ["membership set", "run counting", "linked list traversal"],
+    "atlas": ["I2"],
+    "hints": ["Put nums in a set for O(1) membership; traverse the list counting transitions from outside the set to inside.", "A new component starts exactly when a node is in nums but its predecessor is not."],
+    "pitfall": "Counting each in-set node as a component instead of counting transitions into runs."
+  },
+  {
+    "name": "Remove Duplicates From an Unsorted Linked List",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-duplicates-from-an-unsorted-linked-list",
+    "difficulty": "Medium",
+    "ask": "Given head of a linked list (1..1e5 nodes, values 1..1e5), delete every node whose value occurs more than once, preserving order of the remaining unique nodes.",
+    "concepts": ["frequency count", "two-pass rebuild", "hash map"],
+    "atlas": ["I1"],
+    "hints": ["First pass counts value occurrences with a hash map; second pass rebuilds the list keeping only nodes with count 1.", "Rewire in place using a dummy head so deletion does not lose the rest of the list."],
+    "pitfall": "Deleting duplicates in one pass without knowing future occurrences, which keeps the first of a duplicate pair."
+  }
+]

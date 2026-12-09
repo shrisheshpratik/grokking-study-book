@@ -1,0 +1,252 @@
+[
+  {
+    "name": "Distribute Candies Among Children II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/distribute-candies-among-children-ii",
+    "difficulty": "Medium",
+    "ask": "Given n candies and 3 children, count the ways to split them so each child gets at most limit candies, with n and limit up to 1e6.",
+    "concepts": ["stars and bars", "inclusion-exclusion", "combinatorics"],
+    "atlas": ["J7", "J6"],
+    "hints": ["Count nonnegative triples (a,b,c) with sum n and each ≤ limit by inclusion-exclusion over the 'exceeds limit' condition.", "Start with unrestricted stars-and-bars C(n+2,2), subtract cases where one child gets ≥ limit+1, then add back pairwise overlaps."],
+    "pitfall": "Forgetting to add back double-exceed cases, or letting binomial terms with negative tops contribute instead of zero."
+  },
+  {
+    "name": "Distribute Candies Among Children III",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/distribute-candies-among-children-iii",
+    "difficulty": "Hard",
+    "ask": "Same candy distribution count as II, but n and limit can be up to 1e8, so the answer must be a constant-time closed form.",
+    "concepts": ["closed form", "inclusion-exclusion", "large bounds"],
+    "atlas": ["J7", "J6"],
+    "hints": ["With only 3 children the inclusion-exclusion has a fixed small number of terms, no loops required.", "Compute C(n+2,2) - 3*C(n-limit+1,2) + 3*C(n-2*limit-1,2) - C(n-3*limit-2,2), treating C(a,2) as 0 when a < 2."],
+    "pitfall": "Negative binomial tops must yield zero, and intermediate products can overflow in fixed-width languages."
+  },
+  {
+    "name": "Alice and Bob Playing Flower Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/alice-and-bob-playing-flower-game",
+    "difficulty": "Medium",
+    "ask": "Count pairs (x,y) with 1≤x≤n, 1≤y≤m such that Alice wins optimal play, where players alternately take one flower from either side and the last taker wins.",
+    "concepts": ["game theory", "parity", "counting pairs"],
+    "atlas": ["J7"],
+    "hints": ["Each move removes exactly one flower, so the winner is determined purely by the parity of x+y.", "Alice wins exactly when x+y is odd; count pairs with opposite parity from the odd/even counts in [1,n] and [1,m]."],
+    "pitfall": "Overcomplicating the strategy; off-by-one when counting odd integers in a range."
+  },
+  {
+    "name": "Find the Largest Area of Square Inside Two Rectangles",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-largest-area-of-square-inside-two-rectangles",
+    "difficulty": "Medium",
+    "ask": "Given n axis-aligned rectangles, return the maximum area of a square that fits entirely inside the intersection of at least two rectangles, or 0 if none intersect.",
+    "concepts": ["rectangle intersection", "geometry", "pairwise scan"],
+    "atlas": ["J8"],
+    "hints": ["For a pair, intersection width is min(rights)-max(lefts) and height is min(tops)-max(bottoms); square side is the smaller of the two if positive.", "Maximize over all pairs; O(n^2) is acceptable for n up to 1000."],
+    "pitfall": "Using union instead of intersection, or allowing a square side larger than one intersection dimension."
+  },
+  {
+    "name": "Find the Maximum Factor Score of Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-maximum-factor-score-of-array",
+    "difficulty": "Medium",
+    "ask": "Given an array, its factor score is gcd(all)*lcm(all); you may remove at most one element to maximize this score (empty array scores 0).",
+    "concepts": ["prefix/suffix GCD", "LCM", "remove one element"],
+    "atlas": ["J5"],
+    "hints": ["Precompute prefix and suffix GCD and LCM so removing index i combines the prefix up to i-1 with the suffix after i+1.", "Compute lcm(a,b) as a/gcd(a,b)*b to avoid giant intermediates; include the 'remove none' case."],
+    "pitfall": "Multiplying a*b before dividing by gcd (overflow/huge ints), or forgetting the no-removal option."
+  },
+  {
+    "name": "Maximum Sized Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-sized-array",
+    "difficulty": "Medium",
+    "ask": "Given s, find the largest n such that the sum of all entries A[i][j][k]=i*(j OR k) in an n x n x n array (0-indexed) does not exceed s.",
+    "concepts": ["bitwise OR", "bit counting", "binary search"],
+    "atlas": ["J3", "J9"],
+    "hints": ["Factor the total: sum over i times sum over (j,k) of (j OR k); for bit b, count pairs where that bit is set in j OR k.", "For bit b that count is n^2 minus (numbers in [0,n-1] with bit b clear)^2; binary search n since the sum is monotonic."],
+    "pitfall": "Overflow in fixed-width languages, or an off-by-one in the binary search upper bound."
+  },
+  {
+    "name": "Minimum Operations to Make Array Elements Zero",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-array-elements-zero",
+    "difficulty": "Hard",
+    "ask": "For each query [l,r], build the consecutive array; one operation divides two distinct positive elements by 4 (floor) simultaneously; return the sum over queries of minimum operations to zero all.",
+    "concepts": ["operation count", "division steps", "ceil of half"],
+    "atlas": ["J9"],
+    "hints": ["Each value x needs d(x) floor-divisions by 4 to reach 0; one operation advances two elements one step each.", "Total operations per query is ceil(sum_{x=l}^r d(x) / 2); precompute a prefix sum of d(x) for O(1) queries."],
+    "pitfall": "Treating the answer as the raw sum of d(x) (ignoring pairing), or mishandling d(0)."
+  },
+  {
+    "name": "Split Array by Prime Indices",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/split-array-by-prime-indices",
+    "difficulty": "Medium",
+    "ask": "Split nums into elements at prime indices and elements at non-prime indices; return the absolute difference of their sums (0 and 1 are not prime).",
+    "concepts": ["sieve", "prime indices", "prefix sums"],
+    "atlas": ["J4"],
+    "hints": ["Sieve primes up to len(nums)-1 once, then accumulate sums according to whether each index is prime.", "Handle small lengths where index 1 or 0 are the only indices."],
+    "pitfall": "Treating 1 as prime, or sizing the sieve one short."
+  },
+  {
+    "name": "Remove Zeros in Decimal Representation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-zeros-in-decimal-representation",
+    "difficulty": "Easy",
+    "ask": "Given a positive integer n up to 1e15, delete every '0' digit from its decimal form and return the resulting integer.",
+    "concepts": ["digit manipulation", "number construction"],
+    "atlas": ["J9"],
+    "hints": ["Scan digits and append nonzero ones to a running result, or extract digits with mod 10 and rebuild in reverse.", "Since n is positive, at least one nonzero digit remains, so the result is well-defined."],
+    "pitfall": "Rebuilding digits in the wrong order, or mishandling place values."
+  },
+  {
+    "name": "Concatenate Non-Zero Digits and Multiply by Sum I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/concatenate-non-zero-digits-and-multiply-by-sum-i",
+    "difficulty": "Easy",
+    "ask": "Given n (0 allowed), form x by concatenating its nonzero digits in order (0 if none), let sum be the digit sum of x, and return x*sum.",
+    "concepts": ["digit extraction", "concatenation", "digit sum"],
+    "atlas": ["J9"],
+    "hints": ["Walk digits left-to-right, updating x = x*10 + d for nonzero d while accumulating the sum.", "n=0 gives x=0 and sum=0, so the product is 0."],
+    "pitfall": "Including zero digits in x or in the sum, or mishandling n=0."
+  },
+  {
+    "name": "Last Remaining Integer After Alternating Deletions",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/last-remaining-integer-after-alternating-deletions",
+    "difficulty": "Hard",
+    "ask": "Starting with 1..n, repeatedly delete every second element alternating left-to-right then right-to-left until one remains; return it (n up to 1e15).",
+    "concepts": ["Josephus-like", "simulation by size", "recurrence"],
+    "atlas": ["J9"],
+    "hints": ["Track remaining count, step size, and the current head; each pass roughly halves the list and flips direction.", "When deleting from the right, adjust the head based on the parity of the count; when from the left, advance the head by the step."],
+    "pitfall": "Simulating the full list for large n, or mishandling direction/parity in the head update."
+  },
+  {
+    "name": "Sum of GCD of Formed Pairs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-gcd-of-formed-pairs",
+    "difficulty": "Medium",
+    "ask": "Build prefixGcd[i] = gcd(nums[i], max(nums[0..i])), sort it, pair the j-th from the start with the j-th from the end for j < floor(n/2), and return the sum of each pair's gcd.",
+    "concepts": ["prefix GCD", "running max", "pairing"],
+    "atlas": ["J5"],
+    "hints": ["Scan once maintaining a running maximum and gcd; gcd is associative, so prefixGcd[i] = gcd(previous gcd, nums[i]) with the max updated.", "After sorting, pair symmetric positions and leave the middle element unpaired when n is odd."],
+    "pitfall": "Using a global max instead of the prefix max, or pairing incorrectly for odd n."
+  },
+  {
+    "name": "Count Commas in Range II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-commas-in-range-ii",
+    "difficulty": "Medium",
+    "ask": "Given n up to 1e15, return the total number of commas used when writing all integers from 1 to n in standard 3-digit grouping.",
+    "concepts": ["digit grouping", "counting by length"],
+    "atlas": ["J9"],
+    "hints": ["Numbers with d digits contribute 0 commas for d≤3 and floor((d-1)/3) commas otherwise; count how many numbers have each digit length.", "Handle the partial top block for the highest digit length using n's prefix value."],
+    "pitfall": "Forgetting the partial top range, or miscounting commas for the 4-digit boundary."
+  },
+  {
+    "name": "Minimum Cost to Split into Ones II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-split-into-ones-ii",
+    "difficulty": "Medium",
+    "ask": "Given n, repeatedly split an integer x>1 into a+b with cost a*b until all values are 1; return the minimum total cost.",
+    "concepts": ["splitting cost", "invariant", "closed form"],
+    "atlas": ["J9"],
+    "hints": ["The total cost is invariant under split order: each pair of original units is separated exactly once, giving n*(n-1)/2.", "Verify small cases: n=1 -> 0, n=2 -> 1, n=3 -> 3."],
+    "pitfall": "Attempting DP over splits instead of using the O(1) invariant formula."
+  },
+  {
+    "name": "Find Minimum Log Transportation Cost",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-minimum-log-transportation-cost",
+    "difficulty": "Easy",
+    "ask": "Given two log lengths n and m and a max transportable length k, cut each log into pieces of length at most k, where splitting L into a+b costs a*b; minimize total cost.",
+    "concepts": ["cost identity", "maximize squares", "greedy cuts"],
+    "atlas": ["J9", "J7"],
+    "hints": ["Splitting L into pieces p_i costs (L^2 - sum p_i^2)/2, so minimize cost by maximizing sum of squares subject to p_i ≤ k.", "Make pieces as unequal as allowed (as many k's as possible plus one remainder) for each log independently, then sum."],
+    "pitfall": "Cutting into equal pieces (not cost-optimal), or forgetting to handle both logs."
+  },
+  {
+    "name": "Number of Days Between Two Dates",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-days-between-two-dates",
+    "difficulty": "Easy",
+    "ask": "Given two date strings between years 1971 and 2100, return the total number of days between them.",
+    "concepts": ["date arithmetic", "leap years", "day count"],
+    "atlas": ["J9"],
+    "hints": ["Convert each date to a day count since an epoch using the leap-year rule (divisible by 4, not by 100 unless by 400).", "Return the absolute difference of the two day counts."],
+    "pitfall": "Leap-year rule mistakes or off-by-one in month day offsets."
+  },
+  {
+    "name": "Count Good Integers on a Grid Path",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-good-integers-on-a-grid-path",
+    "difficulty": "Hard",
+    "ask": "Count integers x in [l,r] whose 16-digit zero-padded form, placed row-major in a 4x4 grid, has nondecreasing digits along the given D/R path from (0,0) to (3,3).",
+    "concepts": ["digit DP", "path constraints", "range counting"],
+    "atlas": ["E11", "J7"],
+    "hints": ["Digit DP over 16 positions with state: path position, tight bounds, and the last visited digit (must stay nondecreasing).", "Compute Count(r) - Count(l-1); treat leading zeros as part of the 16-digit padding."],
+    "pitfall": "Ignoring leading zeros as digits, or assuming path order matches numeric order."
+  },
+  {
+    "name": "Sum of Decoded Numbers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-decoded-numbers",
+    "difficulty": "Medium",
+    "ask": "Each nums[i] encodes width w (last digit) and a prefix split into x (first w digits) and y (rest); decoded value is x^y; return the sum modulo 1e9+7.",
+    "concepts": ["modular exponentiation", "parsing", "mod sum"],
+    "atlas": ["J6"],
+    "hints": ["Parse width from the last digit, split the prefix accordingly, then compute pow(x,y,MOD) and accumulate mod MOD.", "x and y can be up to 1e9, so use fast exponentiation rather than direct power."],
+    "pitfall": "Splitting the prefix with the wrong width, or computing x**y directly."
+  },
+  {
+    "name": "Convert the Temperature",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/convert-the-temperature",
+    "difficulty": "Easy",
+    "ask": "Given a nonnegative Celsius value, return [Kelvin, Fahrenheit] using Kelvin = celsius + 273.15 and Fahrenheit = celsius*1.8 + 32.",
+    "concepts": ["unit conversion", "floating point"],
+    "atlas": ["J9"],
+    "hints": ["Apply the given formulas directly and return the array in the order Kelvin then Fahrenheit.", "Use floating-point arithmetic; no rounding is specified."],
+    "pitfall": "Swapping the output order, or using integer division."
+  },
+  {
+    "name": "Find Palindrome With Fixed Length",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-palindrome-with-fixed-length",
+    "difficulty": "Medium",
+    "ask": "Given queries and intLength, return the k-th smallest positive palindrome with exactly intLength digits (or -1 if none exists).",
+    "concepts": ["palindrome construction", "half enumeration"],
+    "atlas": ["J7", "J9"],
+    "hints": ["A palindrome of length L is determined by its first ceil(L/2) digits; enumerate half values in increasing order.", "Map the k-th to half = 10^(half-1) + (k-1), mirror appropriately, and return -1 when the half range is exhausted."],
+    "pitfall": "Off-by-one in half length for odd vs even lengths, or missing the existence check."
+  },
+  {
+    "name": "Sorted GCD Pair Queries",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sorted-gcd-pair-queries",
+    "difficulty": "Hard",
+    "ask": "Given nums, form all pair gcds, sort them ascending, and answer each query by returning the value at that index.",
+    "concepts": ["gcd frequency", "divisor counting", "prefix sums"],
+    "atlas": ["J4", "J5"],
+    "hints": ["Count how many pairs have gcd exactly d using divisor inclusion over value frequencies, then build a sorted multiset via cumulative counts.", "With up to ~5e9 pairs, never materialize them; answer queries by binary search on cumulative counts."],
+    "pitfall": "Materializing all pairs, or mishandling duplicate values and cumulative indexing."
+  },
+  {
+    "name": "Airplane Seat Assignment Probability",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/airplane-seat-assignment-probability",
+    "difficulty": "Medium",
+    "ask": "n passengers board n seats; the first picks a random seat and later passengers take their seat if free else a random free seat; return the probability the last passenger gets their own seat.",
+    "concepts": ["probability", "symmetry", "closed form"],
+    "atlas": ["E13"],
+    "hints": ["By symmetry only the first and last passenger matter; the probability is 1/2 for n>1 and 1 for n=1.", "Alternatively derive recurrence P(n)=1/n*1 + (n-2)/n*P(n-1) with P(1)=1, P(2)=1/2."],
+    "pitfall": "Returning 0.5 for n=1, or floating-point precision issues."
+  },
+  {
+    "name": "Angles of a Triangle",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/angles-of-a-triangle",
+    "difficulty": "Medium",
+    "ask": "Given 3 side lengths, return the three internal angles in degrees sorted nondecreasing, or an empty array if they cannot form a triangle with positive area.",
+    "concepts": ["law of cosines", "triangle inequality", "geometry"],
+    "atlas": ["J8"],
+    "hints": ["Check the triangle inequality (sum of any two sides > third); then angle = acos((b^2+c^2-a^2)/(2bc)) converted to degrees.", "Sort the three resulting angles before returning."],
+    "pitfall": "Floating-point domain errors in acos from rounding, or accepting a degenerate triangle."
+  },
+  {
+    "name": "Largest Triangle Area",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/largest-triangle-area",
+    "difficulty": "Easy",
+    "ask": "Given up to 50 distinct points, return the maximum area of a triangle formed by any 3 of them.",
+    "concepts": ["shoelace", "brute force triples"],
+    "atlas": ["J8"],
+    "hints": ["Try all O(n^3) triples; area = 0.5*abs(cross product) using integer arithmetic.", "Compare doubled areas to avoid fractions and keep the maximum."],
+    "pitfall": "Using floating division early causing precision loss, or mishandling the minimal n=3 case."
+  },
+  {
+    "name": "Count the Number of Houses at a Certain Distance II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-number-of-houses-at-a-certain-distance-ii",
+    "difficulty": "Hard",
+    "ask": "n houses form a path 1..n plus an extra edge between houses x and y; return, for each k from 1 to n, the number of ordered pairs of distinct houses at shortest distance exactly k.",
+    "concepts": ["graph distances", "shortcut edge", "counting pairs"],
+    "atlas": ["J7", "J9"],
+    "hints": ["Compute shortest distances exploiting the single shortcut: distances are either along the path or via the x-y edge, so each pair's distance is a min of a few path lengths.", "Count ordered pairs (both directions) and exclude distance 0."],
+    "pitfall": "Assuming n is small enough for all-pairs BFS, or forgetting ordered (directed) pairs."
+  }
+]

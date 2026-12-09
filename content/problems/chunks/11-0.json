@@ -1,0 +1,782 @@
+[
+  {
+    "name": "Jump Game I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/jump-game",
+    "difficulty": "Medium",
+    "ask": "Given an array nums where nums[i] is the max jump length from index i, decide whether you can reach the last index starting from index 0. Each step may land on any index within the current jump's range.",
+    "concepts": ["reachability greedy", "farthest index", "greedy choice property"],
+    "atlas": ["F2"],
+    "hints": [
+      "Reachability is monotone: if you can reach index i, you can reach everything before it, so track the farthest index reachable so far.",
+      "Scan left to right; if the current index exceeds the farthest reachable index, you are stuck; otherwise extend the farthest reach with i + nums[i]."
+    ],
+    "pitfall": "Treating this as a shortest-path or BFS problem is unnecessary and can TLE; the greedy only needs the farthest reach, not per-index distances."
+  },
+  {
+    "name": "Boats to Save People",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/boats-to-save-people",
+    "difficulty": "Medium",
+    "ask": "Given people weights and a boat limit, each boat carries at most two people whose combined weight does not exceed the limit. Return the minimum number of boats needed to carry everyone.",
+    "concepts": ["two-pointer greedy", "lightest-with-heaviest", "exchange argument"],
+    "atlas": ["F3"],
+    "hints": [
+      "Sort weights; pairing the lightest with the heaviest that still fits is the classic exchange-argument pairing, leaving the maximal remaining capacity.",
+      "After pairing, both pointers move inward on a fit, and only the heavy pointer moves when the pair would exceed the limit."
+    ],
+    "pitfall": "Pairing arbitrary adjacent sorted weights instead of lightest-with-heaviest misses cheaper pairings and inflates the boat count."
+  },
+  {
+    "name": "Gas Stations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/gas-station",
+    "difficulty": "Medium",
+    "ask": "Given gas[i] and cost[i] around a circular route, find the starting station index from which a car with unlimited tank can complete the circuit, or -1 if none exists. The car consumes cost[i] to travel from station i to i+1.",
+    "concepts": ["surplus greedy", "circular scan", "candidate reset"],
+    "atlas": ["F2", "A18"],
+    "hints": [
+      "If total gas is less than total cost, no start works; otherwise a valid start exists and can be found by scanning with a running tank.",
+      "Whenever the running tank goes negative, discard the prefix up to the current index as a start candidate and reset the tank to zero."
+    ],
+    "pitfall": "Returning a candidate without first verifying total gas >= total cost, or resetting tank to zero incorrectly, yields a false start."
+  },
+  {
+    "name": "Two City Scheduling",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/two-city-scheduling",
+    "difficulty": "Medium",
+    "ask": "Given costs[i] = [aCost, bCost] for inviting person i to city A or B, invite exactly n/2 people to each city at minimum total cost.",
+    "concepts": ["exchange argument", "cost difference sort", "balanced split"],
+    "atlas": ["F3"],
+    "hints": [
+      "Reframe each person's contribution as a base cost plus a difference; sorting by that difference reveals who benefits most from being sent to one city.",
+      "Send the first half of the sorted order to the city where their relative cost is smaller and the rest to the other city."
+    ],
+    "pitfall": "Sorting by absolute cost to one city instead of by the cost difference breaks the exchange argument and the balanced split."
+  },
+  {
+    "name": "Minimum Number of Refueling Stops",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-refueling-stops",
+    "difficulty": "Hard",
+    "ask": "A car travels target miles starting with startFuel; stations at positions with fuel amounts. You may refuel at any passed station. Return the minimum refueling stops to reach target, or -1 if impossible.",
+    "concepts": ["greedy with max-heap", "regret eviction", "reachability scan"],
+    "atlas": ["F6"],
+    "hints": [
+      "Drive as far as possible; when you cannot reach the next station or target, retroactively refuel at the largest fuel amount among stations already passed.",
+      "A max-heap of passed station fuels supplies the regret move; each pop is one stop and extends your current reachable distance."
+    ],
+    "pitfall": "Refueling at the nearest station instead of the largest passed fuel, or not re-checking reachability after each heap pop, gives a non-minimal or infeasible count."
+  },
+  {
+    "name": "Largest Palindromic Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/largest-palindromic-number",
+    "difficulty": "Medium",
+    "ask": "Given a digit string, reorder some or all digits into the largest possible palindromic number with no leading zeros, using at least one digit.",
+    "concepts": ["digit frequency", "greedy construction", "palindrome symmetry"],
+    "atlas": ["F7"],
+    "hints": [
+      "Count digit frequencies; the largest palindrome places the biggest available digit as often as possible in the outer pairs.",
+      "One odd-count digit (or a zero pair promoted) can occupy the middle; strip leading zeros from the half and handle the all-zero case."
+    ],
+    "pitfall": "Allowing a leading zero in the constructed half, or forgetting that the middle digit must come from a leftover odd count, produces invalid palindromes."
+  },
+  {
+    "name": "Jump Game II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/jump-game-ii",
+    "difficulty": "Medium",
+    "ask": "Given nums where nums[i] is the max jump from i, find the minimum jumps to reach the last index; reaching it is guaranteed possible.",
+    "concepts": ["BFS layers", "farthest reach", "greedy levels"],
+    "atlas": ["F2"],
+    "hints": [
+      "Think of reachable indices as BFS levels: all indices reachable in j jumps form a layer; the next layer extends to the farthest index seen within the current layer.",
+      "When the scan index passes the current layer's end, increment the jump count and set the layer end to the farthest reach accumulated so far."
+    ],
+    "pitfall": "Incrementing jumps at the wrong boundary, or updating the layer end before processing the current index's reach, off-by-ones the answer."
+  },
+  {
+    "name": "Number of Steps to Reduce a Binary Number to One",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-steps-to-reduce-a-binary-number-to-one",
+    "difficulty": "Medium",
+    "ask": "Given a binary string, reduce it to 1 by dividing by 2 when even or adding 1 when odd; return the number of steps. The input always reaches 1.",
+    "concepts": ["binary string simulation", "carry propagation", "greedy reduction"],
+    "atlas": ["F7"],
+    "hints": [
+      "Work from the least significant bit: an even number divides cleanly, while an odd number's +1 propagates a carry through trailing ones.",
+      "Count operations directly on the string, handling the carry so that long inputs do not require big-integer arithmetic."
+    ],
+    "pitfall": "Converting to a native integer overflows for length-500 inputs; simulate the carry on the string instead."
+  },
+  {
+    "name": "Rearranging Fruits",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rearranging-fruits",
+    "difficulty": "Hard",
+    "ask": "Given two equal-length arrays of fruit costs, make both arrays contain the same multiset of costs by swapping one element between baskets at cost min(a,b). Return the minimum total cost, or -1 if impossible.",
+    "concepts": ["frequency matching", "exchange pairing", "global minimum"],
+    "atlas": ["F3"],
+    "hints": [
+      "If combined frequencies of any cost are odd, it is impossible; otherwise only the excess items in each basket must move.",
+      "Sort the items that must move and pair cheapest with most expensive, comparing direct swap cost against routing both through the global minimum fruit."
+    ],
+    "pitfall": "Always swapping directly without considering the global-minimum intermediary can overpay when a cheap fruit exists to mediate."
+  },
+  {
+    "name": "Maximum Swap",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-swap",
+    "difficulty": "Medium",
+    "ask": "Given a non-negative integer, swap at most two digits once to form the largest possible number.",
+    "concepts": ["digit scan", "best swap candidate", "greedy selection"],
+    "atlas": ["F7"],
+    "hints": [
+      "For each position, the best digit to swap in is the largest digit occurring later; process from left to right to find the first position that can improve.",
+      "Track the last occurrence of each digit so the swap uses the rightmost occurrence of the best digit, preserving lower positions."
+    ],
+    "pitfall": "Swapping at the first difference instead of the leftmost improvable position, or using the first rather than last occurrence of the max digit, can reduce the result."
+  },
+  {
+    "name": "Can Place Flowers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/can-place-flowers",
+    "difficulty": "Easy",
+    "ask": "Given a flowerbed of 0/1 plots with no adjacent flowers, determine whether n new flowers can be planted without creating adjacent flowers.",
+    "concepts": ["greedy scan", "local feasibility", "adjacency invariant"],
+    "atlas": ["F7"],
+    "hints": [
+      "A plot can be planted greedily whenever both neighbors are empty; planting as early as possible never hurts because it only removes future options that are dominated.",
+      "Scan once, planting when flowerbed[i-1], flowerbed[i], and flowerbed[i+1] are all 0, then mark the plot planted."
+    ],
+    "pitfall": "Checking only immediate neighbors without handling boundaries, or deferring planting, can undercount; greedy earliest planting is optimal here."
+  },
+  {
+    "name": "Largest Odd Number in String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/largest-odd-number-in-string",
+    "difficulty": "Easy",
+    "ask": "Given a digit string with no leading zeros, find the largest odd-valued integer that can be formed as a non-empty contiguous substring.",
+    "concepts": ["suffix scan", "parity", "substring selection"],
+    "atlas": ["F7"],
+    "hints": [
+      "A number is odd iff its last digit is odd; to maximize value keep the longest prefix ending at an odd digit.",
+      "Scan from the right for the first odd digit; the substring from the start to that position is the answer."
+    ],
+    "pitfall": "Trimming leading zeros or choosing a shorter odd suffix reduces the value; the first odd digit from the right defines the maximal prefix."
+  },
+  {
+    "name": "Assign Cookies",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/assign-cookies",
+    "difficulty": "Easy",
+    "ask": "Given children's greed factors and cookie sizes, assign at most one cookie per child to maximize the number of satisfied children, where a cookie satisfies a child if its size is at least the greed factor.",
+    "concepts": ["exchange pairing", "sort both sides", "smallest-fit"],
+    "atlas": ["F3"],
+    "hints": [
+      "Sort both arrays; greedily give the smallest cookie that still satisfies the least greedy remaining child.",
+      "The exchange argument shows that swapping a satisfied pairing to a smaller fitting cookie never reduces the count of satisfied children."
+    ],
+    "pitfall": "Matching largest cookies to largest greed factors, or not advancing the child pointer on a failed fit, wastes cookies or loops."
+  },
+  {
+    "name": "Candy",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/candy",
+    "difficulty": "Hard",
+    "ask": "Given children's ratings in a line, give each child at least one candy and more candies than each neighbor with a higher rating; minimize total candies.",
+    "concepts": ["two-pass greedy", "left-to-right and right-to-left", "neighbor constraints"],
+    "atlas": ["A18", "F7"],
+    "hints": [
+      "Each position needs information from both sides, so make one pass left-to-right for left neighbors and another right-to-left for right neighbors.",
+      "Take the maximum of the two passes at each position so both neighbor constraints are satisfied with minimal candy."
+    ],
+    "pitfall": "Doing only one pass leaves one neighbor constraint unsatisfied; forgetting to initialize every child with one candy also breaks the minimum."
+  },
+  {
+    "name": "Minimum Replacements to Sort the Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-replacements-to-sort-the-array",
+    "difficulty": "Hard",
+    "ask": "You may replace any element with two positive integers summing to it; find the minimum replacements to make the array non-decreasing.",
+    "concepts": ["right-to-left greedy", "splitting into chunks", "exchange argument"],
+    "atlas": ["F7"],
+    "hints": [
+      "Process from right to left; each element must be no larger than the next element's value, splitting it into equal-ish chunks if needed.",
+      "The number of chunks for value v bounded by limit L is ceil(v/L); the cost is chunks-1, and the new effective value becomes floor(v/chunks)."
+    ],
+    "pitfall": "Splitting into uneven chunks or processing left-to-right can require more operations than the optimal equal split."
+  },
+  {
+    "name": "Sort an Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sort-an-array",
+    "difficulty": "Medium",
+    "ask": "Sort an integer array in ascending order in O(n log n) time with minimal extra space, implementing the algorithm yourself without built-ins.",
+    "concepts": ["comparison sort", "divide and conquer", "in-place partitioning"],
+    "atlas": ["F4"],
+    "hints": [
+      "A comparison-based sort with O(n log n) worst case, such as merge sort or heap sort, satisfies the constraints; quicksort is average O(n log n).",
+      "Minimize auxiliary space by preferring in-place partitioning or bottom-up merging."
+    ],
+    "pitfall": "Using a built-in sort violates the requirement; a naive O(n^2) sort TLEs on the upper bounds."
+  },
+  {
+    "name": "Text Justification",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/text-justification",
+    "difficulty": "Hard",
+    "ask": "Pack words into lines of exactly maxWidth using a greedy fit-as-many-as-possible rule, distributing extra spaces evenly (leftmost gaps first) for all but the last line, which is left-justified.",
+    "concepts": ["greedy line packing", "space distribution", "construction"],
+    "atlas": ["F7"],
+    "hints": [
+      "Greedily take as many words as fit on each line; then compute the total spaces and distribute them across the gaps.",
+      "Leftmost gaps receive the extra spaces when division is uneven; single-word and last lines are left-justified with single spaces."
+    ],
+    "pitfall": "Forgetting to left-justify the last line or miscounting trailing spaces when a line has one word breaks the exact-width requirement."
+  },
+  {
+    "name": "Best Time to Buy and Sell Stock II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/best-time-to-buy-and-sell-stock-ii",
+    "difficulty": "Medium",
+    "ask": "Given daily prices, maximize profit with unlimited transactions, never holding more than one share, selling before buying again, and allowing same-day sell-then-buy.",
+    "concepts": ["greedy profit capture", "positive differences", "unlimited transactions"],
+    "atlas": ["F7"],
+    "hints": [
+      "Every upward price movement can be captured independently because transactions can be chained on adjacent days.",
+      "Sum all positive day-to-day price differences; equivalently, buy at each local minimum and sell at each local maximum."
+    ],
+    "pitfall": "Trying to find global minima/maxima instead of summing every positive difference misses multi-peak profits."
+  },
+  {
+    "name": "Wildcard Matching",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/wildcard-matching",
+    "difficulty": "Hard",
+    "ask": "Determine whether a pattern with '?' (one char) and '*' (any sequence) matches the entire input string s.",
+    "concepts": ["string matching", "DP or greedy backtracking", "star handling"],
+    "atlas": ["E3"],
+    "hints": [
+      "A '*' can match any substring; greedily try to match it minimally and backtrack its end position when later characters fail.",
+      "Track the last star position and the matched prefix length so mismatches can retry by extending the star's match."
+    ],
+    "pitfall": "Greedy minimal matching without backtracking fails when a star must consume more characters to make the rest match."
+  },
+  {
+    "name": "Remove K Digits",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-k-digits",
+    "difficulty": "Medium",
+    "ask": "Remove exactly k digits from a numeric string so the remaining digits form the smallest possible number.",
+    "concepts": ["monotonic stack", "greedy deletion", "remaining quota"],
+    "atlas": ["F7"],
+    "hints": [
+      "Build the result with a stack; remove a previous digit when the new digit is smaller and removals remain.",
+      "Ensure enough digits remain to delete k total, and strip leading zeros from the final result."
+    ],
+    "pitfall": "Deleting without checking the remaining quota can exhaust needed digits; forgetting leading-zero stripping yields invalid numbers."
+  },
+  {
+    "name": "Largest Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/largest-number",
+    "difficulty": "Medium",
+    "ask": "Rearrange a list of non-negative integers into the largest possible number and return it as a string.",
+    "concepts": ["custom comparator", "sort-based greedy", "concatenation order"],
+    "atlas": ["F4"],
+    "hints": [
+      "Sort by a comparator that prefers the order whose concatenation is larger, comparing a+b versus b+a.",
+      "Handle the all-zero case by returning '0' instead of a string of zeros."
+    ],
+    "pitfall": "Sorting numerically or lexicographically gives the wrong order; the comparator must be on string concatenation."
+  },
+  {
+    "name": "Strong Password Checker",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/strong-password-checker",
+    "difficulty": "Hard",
+    "ask": "Given a password, find the minimum insert/delete/replace steps to make it length 6-20, contain lowercase, uppercase, and digit, and have no three identical consecutive characters.",
+    "concepts": ["constraint balancing", "greedy repair", "repeat runs"],
+    "atlas": ["F7"],
+    "hints": [
+      "Count missing character types and group consecutive repeats; deletions help both length and repeat problems.",
+      "Handle length too short, too long, and just right differently, using replacements to fix both missing types and repeats."
+    ],
+    "pitfall": "Treating deletions, replacements, and insertions as independent can overcount; one operation can fix multiple constraints."
+  },
+  {
+    "name": "Maximum Points After Enemy Battles",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-points-after-enemy-battles",
+    "difficulty": "Medium",
+    "ask": "Given enemy energies and initial energy, gain 1 point by spending energy to defeat an enemy, or absorb a defeated enemy's energy (costing 1 point) to increase energy. Maximize points.",
+    "concepts": ["two-phase greedy", "sort energies", "point-energy tradeoff"],
+    "atlas": ["F3"],
+    "hints": [
+      "Defeat the cheapest enemies first to accumulate points, then use points to absorb the largest energies when stuck.",
+      "Sort energies ascending; spend on the smallest until no more can be defeated, then absorb the largest remaining to continue."
+    ],
+    "pitfall": "Absorbing small energies or defeating large enemies first wastes the point-energy tradeoff and lowers the total points."
+  },
+  {
+    "name": "Integer to Roman",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/integer-to-roman",
+    "difficulty": "Medium",
+    "ask": "Convert an integer to its Roman numeral representation using the standard subtractive forms.",
+    "concepts": ["greedy subtraction", "symbol table", "subtractive forms"],
+    "atlas": ["F7"],
+    "hints": [
+      "Repeatedly subtract the largest symbol value that fits, appending the corresponding symbol, including subtractive pairs like IV and IX.",
+      "A table of values including 900, 400, 90, 40, 9, 4 lets a simple greedy loop handle all cases."
+    ],
+    "pitfall": "Handling 4 and 9 as special cases inline without the subtractive table leads to repeated-symbol errors like IIII."
+  },
+  {
+    "name": "Minimum Adjacent Swaps to Make a Valid Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-adjacent-swaps-to-make-a-valid-array",
+    "difficulty": "Medium",
+    "ask": "Using adjacent swaps, move the smallest element to the leftmost position and the largest to the rightmost position; return the minimum swaps required.",
+    "concepts": ["index targeting", "swap counting", "overlap adjustment"],
+    "atlas": ["F7"],
+    "hints": [
+      "Find the first occurrence of the minimum and the last occurrence of the maximum; their target indices are 0 and n-1.",
+      "If the min index lies after the max index, one swap position overlaps, so subtract one from the total."
+    ],
+    "pitfall": "Using the last min or first max, or not adjusting for overlap when min is to the right of max, miscounts swaps."
+  },
+  {
+    "name": "Special Binary String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/special-binary-string",
+    "difficulty": "Hard",
+    "ask": "Given a special binary string (balanced with nonnegative prefix sums), swap consecutive non-empty special substrings to make the lexicographically largest string.",
+    "concepts": ["recursive decomposition", "lexicographic greedy", "special substrings"],
+    "atlas": ["F7"],
+    "hints": [
+      "Decompose into top-level special substrings; recursively optimize each, then sort them in descending order.",
+      "Wrapping each optimized piece as 1 + inner + 0 keeps it special while allowing reordering of siblings."
+    ],
+    "pitfall": "Sorting without recursively optimizing inner pieces, or mishandling nesting, yields a suboptimal lexicographic result."
+  },
+  {
+    "name": "Maximize Distance to Closest Person",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-distance-to-closest-person",
+    "difficulty": "Medium",
+    "ask": "Given a row of seats with some occupied, choose an empty seat for Alex to maximize the distance to the nearest occupied seat.",
+    "concepts": ["gap analysis", "endpoint vs interior", "linear scan"],
+    "atlas": ["F7"],
+    "hints": [
+      "Interior gaps of length L give a best distance of (L+1)//2; leading and trailing gaps give their full length.",
+      "Scan for runs of zeros between ones and take the maximum over interior half-gaps and end gaps."
+    ],
+    "pitfall": "Treating end gaps like interior gaps (halving them) underestimates the distance at the ends."
+  },
+  {
+    "name": "Minimum Number of Taps to Open to Water a Garden",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-taps-to-open-to-water-a-garden",
+    "difficulty": "Hard",
+    "ask": "Given tap positions 0..n with ranges, find the minimum taps to open so their intervals cover [0,n], or -1 if impossible.",
+    "concepts": ["interval covering", "farthest reach", "greedy jump"],
+    "atlas": ["F2"],
+    "hints": [
+      "Convert each tap to an interval [i-range, i+range], then greedily cover from 0 by choosing the tap that reaches farthest among those starting at or before the current point.",
+      "This mirrors jump game: track current coverage end and the farthest reach; when the scan passes the current end, increment taps."
+    ],
+    "pitfall": "Sorting taps by position but not considering all taps whose start <= current end misses the farthest-reaching candidate."
+  },
+  {
+    "name": "Valid Parenthesis String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/valid-parenthesis-string",
+    "difficulty": "Medium",
+    "ask": "Given a string of '(', ')', and '*', where '*' can be '(', ')', or empty, determine whether the string can be valid.",
+    "concepts": ["range of open counts", "greedy feasibility", "star flexibility"],
+    "atlas": ["F7"],
+    "hints": [
+      "Track the possible range [low, high] of unmatched open parentheses after each character.",
+      "On '(', increment both; on ')', decrement both (clamped at 0); on '*', decrement low and increment high; if high < 0, invalid; if low < 0 set low = 0."
+    ],
+    "pitfall": "Tracking a single count instead of a range cannot represent the star's branching possibilities and gives false negatives."
+  },
+  {
+    "name": "Minimum Number of Swaps to Make the String Balanced",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-swaps-to-make-the-string-balanced",
+    "difficulty": "Medium",
+    "ask": "Given a string of '[' and ']' with equal counts, find the minimum swaps of any two characters to make it a balanced bracket string.",
+    "concepts": ["unmatched suffix", "swap pairing", "greedy counting"],
+    "atlas": ["F7"],
+    "hints": [
+      "Count unmatched closing brackets as you scan; each swap can fix two unmatched closings.",
+      "The answer is (unmatched + 1) / 2 using integer division."
+    ],
+    "pitfall": "Counting all swaps as fixing one bracket, or mishandling the case where unmatched is zero, doubles or misreports the answer."
+  },
+  {
+    "name": "Maximum Units on a Truck",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-units-on-a-truck",
+    "difficulty": "Easy",
+    "ask": "Given box types [count, unitsPerBox] and a truck capacity in boxes, maximize total units loaded by choosing up to the capacity across types.",
+    "concepts": ["fractional knapsack", "sort by unit value", "greedy take"],
+    "atlas": ["F4"],
+    "hints": [
+      "Sort box types by units per box descending and greedily take as many as possible from the richest type first.",
+      "Each type can be partially taken, so the greedy by value density is optimal."
+    ],
+    "pitfall": "Sorting by count or by total units instead of units per box yields a suboptimal load."
+  },
+  {
+    "name": "Increasing Triplet Subsequence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/increasing-triplet-subsequence",
+    "difficulty": "Medium",
+    "ask": "Determine whether there exist indices i < j < k with nums[i] < nums[j] < nums[k], in O(n) time and O(1) space.",
+    "concepts": ["LIS of length 3", "two-variable greedy", "running minima"],
+    "atlas": ["E4"],
+    "hints": [
+      "Maintain the smallest value seen (first) and the smallest value that can be a middle (second); update them greedily.",
+      "When a value larger than second appears, a valid triplet exists."
+    ],
+    "pitfall": "Requiring first and second to come from specific positions breaks the greedy; they are running minima, not fixed indices."
+  },
+  {
+    "name": "Wiggle Subsequence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/wiggle-subsequence",
+    "difficulty": "Medium",
+    "ask": "Given an array, return the length of the longest subsequence whose consecutive differences strictly alternate in sign.",
+    "concepts": ["peak-valley counting", "greedy subsequence", "difference signs"],
+    "atlas": ["F7"],
+    "hints": [
+      "Count sign changes in the sequence of differences, ignoring zeros and consecutive same-sign changes.",
+      "Each maximal run of increasing or decreasing values contributes at most one wiggle edge."
+    ],
+    "pitfall": "Counting every local extremum including plateaus or not collapsing consecutive same-direction moves overcounts."
+  },
+  {
+    "name": "Score After Flipping Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/score-after-flipping-matrix",
+    "difficulty": "Medium",
+    "ask": "Given a binary matrix whose rows are binary numbers, flip any rows or columns to maximize the sum of row values.",
+    "concepts": ["MSB priority", "row then column flips", "greedy construction"],
+    "atlas": ["F7"],
+    "hints": [
+      "Ensure the most significant bit of every row is 1 by flipping rows; then for each column decide by majority whether flipping increases the score.",
+      "After fixing the first column, columns are independent because flipping a column toggles one bit per row."
+    ],
+    "pitfall": "Flipping columns before ensuring the MSB is 1, or treating columns as coupled, misses the optimal independent choices."
+  },
+  {
+    "name": "1-bit and 2-bit Characters",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/1-bit-and-2-bit-characters",
+    "difficulty": "Easy",
+    "ask": "Given a binary array ending in 0 where 0 is a 1-bit char and 10/11 are 2-bit chars, determine whether the final character is a 1-bit character.",
+    "concepts": ["greedy scan", "bit-length decoding", "terminal check"],
+    "atlas": ["F7"],
+    "hints": [
+      "Scan left to right: a 0 advances one step, a 1 advances two steps.",
+      "The final character is 1-bit iff the scan lands exactly on the last index."
+    ],
+    "pitfall": "Counting 1s and using parity instead of simulating the variable-length decoding misclassifies sequences like 110."
+  },
+  {
+    "name": "DI String Match",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/di-string-match",
+    "difficulty": "Easy",
+    "ask": "Given a string of 'I' and 'D', construct any permutation of 0..n satisfying the adjacent comparisons, where 'I' means increasing and 'D' means decreasing.",
+    "concepts": ["two-pointer construction", "greedy assignment", "range shrinking"],
+    "atlas": ["A1"],
+    "hints": [
+      "Use two pointers at the extremes of the unused range; assign the smallest remaining on 'I' and the largest on 'D'.",
+      "Each assignment consumes one extreme, so the constructed permutation stays valid by construction."
+    ],
+    "pitfall": "Assigning arbitrary unused values without the extreme rule can violate a later 'I' or 'D' constraint."
+  },
+  {
+    "name": "Maximize Sum Of Array After K Negations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-sum-of-array-after-k-negations",
+    "difficulty": "Easy",
+    "ask": "You may flip the sign of any element exactly k times (reusing indices). Maximize the resulting array sum.",
+    "concepts": ["sort and negate", "smallest magnitude", "parity of k"],
+    "atlas": ["F4"],
+    "hints": [
+      "Negate the most negative values first by sorting ascending; if k remains, apply the leftover flips to the smallest absolute value.",
+      "If leftover k is even, signs cancel; if odd, the smallest magnitude element ends negative."
+    ],
+    "pitfall": "Flipping arbitrary elements or not accounting for leftover parity can reduce the sum."
+  },
+  {
+    "name": "Non-decreasing Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/non-decreasing-array",
+    "difficulty": "Medium",
+    "ask": "Determine whether an array can become non-decreasing by modifying at most one element.",
+    "concepts": ["single modification", "greedy repair", "constraint check"],
+    "atlas": ["F7"],
+    "hints": [
+      "On a descent nums[i] > nums[i+1], try lowering nums[i] to nums[i-1] or raising nums[i+1] to nums[i], choosing the option that keeps future feasibility.",
+      "Count modifications; more than one descent that cannot be fixed this way means false."
+    ],
+    "pitfall": "Always modifying nums[i] instead of sometimes nums[i+1] can create a new descent later."
+  },
+  {
+    "name": "Maximum Length of Pair Chain",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-length-of-pair-chain",
+    "difficulty": "Medium",
+    "ask": "Given pairs [left,right], form the longest chain where a pair follows another only if its left is greater than the previous right; pairs may be used in any order.",
+    "concepts": ["interval scheduling", "sort by end", "greedy keep"],
+    "atlas": ["F1"],
+    "hints": [
+      "Sort by right endpoint and greedily keep the pair with the smallest end that starts after the last kept end.",
+      "The earliest finish leaves maximum room for the rest, which is the exchange argument for interval scheduling."
+    ],
+    "pitfall": "Sorting by left endpoint or by length instead of by right endpoint breaks the greedy optimality."
+  },
+  {
+    "name": "Beautiful Arrangement II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/beautiful-arrangement-ii",
+    "difficulty": "Medium",
+    "ask": "Construct a permutation of 1..n whose adjacent absolute differences contain exactly k distinct values.",
+    "concepts": ["construction", "interleaving extremes", "distinct differences"],
+    "atlas": ["F7"],
+    "hints": [
+      "Interleave the smallest and largest remaining values to create k distinct large differences, then append the rest in order.",
+      "The first k+1 elements produce differences n-1, 1, n-2, 2, ...; the remaining elements add only difference 1."
+    ],
+    "pitfall": "Appending remaining elements before exhausting the k distinct differences collapses the distinct count."
+  },
+  {
+    "name": "Monotone Increasing Digits",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/monotone-increasing-digits",
+    "difficulty": "Medium",
+    "ask": "Given n, return the largest integer <= n whose digits are non-decreasing from left to right.",
+    "concepts": ["digit greedy", "monotone invariant", "borrow and flatten"],
+    "atlas": ["F7"],
+    "hints": [
+      "Scan for the first position where a digit exceeds the next; decrement the previous digit and set all following digits to 9.",
+      "Repeat the scan after each adjustment so earlier positions are corrected when a borrow propagates."
+    ],
+    "pitfall": "Only adjusting the first descent without propagating the borrow and flattening the tail yields a non-maximal or invalid result."
+  },
+  {
+    "name": "Set Intersection Size At Least Two",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/set-intersection-size-at-least-two",
+    "difficulty": "Hard",
+    "ask": "Given intervals, find the minimum set of integers such that every interval contains at least two of them.",
+    "concepts": ["interval greedy", "sort by end", "two-point selection"],
+    "atlas": ["F1"],
+    "hints": [
+      "Sort by right endpoint; for each interval, add the largest integers not yet in the set that lie within it until it has two.",
+      "Adding the largest possible points maximizes their usefulness for later intervals."
+    ],
+    "pitfall": "Adding arbitrary or smallest points instead of the largest possible reduces reuse across later intervals."
+  },
+  {
+    "name": "Array of Doubled Pairs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/array-of-doubled-pairs",
+    "difficulty": "Medium",
+    "ask": "Determine whether an even-length array can be reordered so that arr[2i+1] = 2*arr[2i] for all i.",
+    "concepts": ["frequency matching", "greedy pairing", "zero handling"],
+    "atlas": ["F3"],
+    "hints": [
+      "Sort by absolute value and greedily pair each value with its double, consuming frequencies.",
+      "Handle zeros specially since 2*0 = 0; zeros must occur in even counts."
+    ],
+    "pitfall": "Pairing without sorting by absolute value, or ignoring zero parity, can falsely succeed or fail."
+  },
+  {
+    "name": "Pancake Sorting",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/pancake-sorting",
+    "difficulty": "Medium",
+    "ask": "Sort an array using prefix reversals (pancake flips), returning the sequence of k values.",
+    "concepts": ["prefix reversal", "greedy placement", "construction"],
+    "atlas": ["F7"],
+    "hints": [
+      "Bring the largest unsorted element to the front with one flip, then flip it into its final position.",
+      "Repeat for decreasing sizes; each element needs at most two flips."
+    ],
+    "pitfall": "Flipping to front without then flipping to position, or not shrinking the considered prefix, leaves elements misplaced."
+  },
+  {
+    "name": "String Without AAA or BBB",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/string-without-aaa-or-bbb",
+    "difficulty": "Medium",
+    "ask": "Given counts a and b, construct any string with exactly a 'a's and b 'b's containing no 'aaa' or 'bbb'.",
+    "concepts": ["greedy chunking", "majority first", "run-length control"],
+    "atlas": ["F7"],
+    "hints": [
+      "Always append up to two of the more frequent remaining character, then one of the other, to avoid triples.",
+      "Continue until both counts are exhausted; the guaranteed feasibility ensures this terminates."
+    ],
+    "pitfall": "Appending three of the same character, or not switching to the minority character, creates a forbidden triple."
+  },
+  {
+    "name": "Broken Calculator",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/broken-calculator",
+    "difficulty": "Medium",
+    "ask": "Starting from startValue, reach target using multiply-by-2 and subtract-1; find the minimum operations.",
+    "concepts": ["reverse greedy", "divide by 2", "operation inversion"],
+    "atlas": ["F7"],
+    "hints": [
+      "Work backwards from target to start: if target is even and larger, divide by 2; otherwise add 1.",
+      "When target <= start, only subtractions remain, so add start - target."
+    ],
+    "pitfall": "Simulating forward multiply/subtract branches exponentially; reverse operations make the greedy deterministic."
+  },
+  {
+    "name": "Video Stitching",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/video-stitching",
+    "difficulty": "Medium",
+    "ask": "Given clips [start,end] and a target time, find the minimum clips to cover [0,time] continuously, or -1 if impossible.",
+    "concepts": ["interval covering", "farthest reach", "greedy jump"],
+    "atlas": ["F2"],
+    "hints": [
+      "Sort clips by start and greedily extend coverage using the clip that reaches farthest among those starting at or before the current end.",
+      "When no clip can extend coverage, return -1; otherwise increment the count at each extension."
+    ],
+    "pitfall": "Choosing the first clip that reaches the current point instead of the farthest-reaching one can require more clips."
+  },
+  {
+    "name": "Largest Values From Labels",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/largest-values-from-labels",
+    "difficulty": "Medium",
+    "ask": "Choose at most numWanted items with at most useLimit per label to maximize the sum of values.",
+    "concepts": ["sort by value", "label quotas", "greedy take"],
+    "atlas": ["F4"],
+    "hints": [
+      "Sort items by value descending and take each if its label quota remains.",
+      "Stop once numWanted items are taken; the greedy by value is optimal given per-label caps."
+    ],
+    "pitfall": "Sorting by label or value alone, or not tracking per-label counts, violates the constraints."
+  },
+  {
+    "name": "Longest Chunked Palindrome Decomposition",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-chunked-palindrome-decomposition",
+    "difficulty": "Hard",
+    "ask": "Partition a string into the maximum number of chunks such that the sequence of chunks is a palindrome (chunk i equals chunk k-i+1).",
+    "concepts": ["greedy chunk matching", "two-pointer strings", "maximal chunks"],
+    "atlas": ["F7"],
+    "hints": [
+      "Greedily match the shortest possible prefix with the corresponding suffix; each match forms two chunks.",
+      "Recurse on the middle; if no non-empty match exists, the remainder is a single middle chunk."
+    ],
+    "pitfall": "Matching the longest instead of shortest prefix can reduce the total chunk count."
+  },
+  {
+    "name": "Minimum Number of Arrows to Burst Balloons",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-arrows-to-burst-balloons",
+    "difficulty": "Medium",
+    "ask": "Given balloons as intervals [x_start, x_end], shoot vertical arrows that burst all balloons covering that x; return the minimum arrows needed.",
+    "concepts": ["interval scheduling", "sort by end", "greedy arrow placement"],
+    "atlas": ["F1"],
+    "hints": [
+      "Sort by end coordinate; shoot an arrow at the first balloon's end and skip all balloons it bursts.",
+      "The earliest end is the optimal shot position because it pops the maximal set of overlapping balloons."
+    ],
+    "pitfall": "Sorting by start or shooting at midpoints instead of ends increases the arrow count."
+  },
+  {
+    "name": "Minimum Increment to Make Array Unique",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-increment-to-make-array-unique",
+    "difficulty": "Medium",
+    "ask": "You may increment any element by 1; find the minimum increments so all values become distinct.",
+    "concepts": ["sort and adjust", "greedy uniqueness", "running maximum"],
+    "atlas": ["F4"],
+    "hints": [
+      "Sort the array; for each element, raise it to at least previous+1 when needed.",
+      "Accumulate the difference between the required value and the original value."
+    ],
+    "pitfall": "Incrementing to a value not tied to the sorted predecessor can overshoot and increase the total."
+  },
+  {
+    "name": "Zero Array Transformation III",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/zero-array-transformation-iii",
+    "difficulty": "Medium",
+    "ask": "Given nums and range queries usable at most once, remove as many queries as possible while still being able to reduce every element to zero.",
+    "concepts": ["difference array", "greedy query removal", "heap of ranges"],
+    "atlas": ["A12", "F6"],
+    "hints": [
+      "Use a difference array to track remaining required decrements; process positions left to right.",
+      "At each position, activate queries starting there and use a max-heap of right endpoints to choose which queries to keep for the current demand."
+    ],
+    "pitfall": "Removing queries without ensuring remaining capacity covers each index, or choosing queries with earliest end, can make zeroing impossible."
+  },
+  {
+    "name": "Minimum Moves to Convert String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-moves-to-convert-string",
+    "difficulty": "Easy",
+    "ask": "In one move, convert 3 consecutive characters to 'O'; find the minimum moves to make all characters 'O'.",
+    "concepts": ["greedy scan", "triple conversion", "skip ahead"],
+    "atlas": ["F7"],
+    "hints": [
+      "Scan left to right; whenever an 'X' is found, convert the triple starting there and advance three positions.",
+      "This greedy is optimal because converting earlier covers the leftmost problem without harming future coverage."
+    ],
+    "pitfall": "Converting triples that start later or overlapping unnecessarily can increase the move count."
+  },
+  {
+    "name": "Minimum Amount of Time to Fill Cups",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-amount-of-time-to-fill-cups",
+    "difficulty": "Easy",
+    "ask": "Given counts of cold, warm, and hot cups, each second fill either two different types or one of any type; minimize seconds to fill all.",
+    "concepts": ["greedy pairing", "max vs sum", "parallel filling"],
+    "atlas": ["F7"],
+    "hints": [
+      "Pair the two largest remaining types each second when possible; otherwise fill one.",
+      "The answer is max of the largest count and ceil(total/2), capturing the bottleneck."
+    ],
+    "pitfall": "Always filling one cup per second ignores the parallel option and overcounts."
+  },
+  {
+    "name": "Maximum Difference by Remapping a Digit",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-difference-by-remapping-a-digit",
+    "difficulty": "Easy",
+    "ask": "Remap all occurrences of one digit to another (independently for max and min) and return the difference between the maximum and minimum obtainable numbers.",
+    "concepts": ["digit remapping", "greedy extremal", "leading zero allowed"],
+    "atlas": ["F7"],
+    "hints": [
+      "For the maximum, remap the first digit that is not 9 to 9; for the minimum, remap the first digit to 0 (or 1 if it is the leading digit).",
+      "Remapping must apply to all occurrences of the chosen digit."
+    ],
+    "pitfall": "Remapping the leading digit to 0 creates an invalid leading zero; the minimum must keep the first digit nonzero."
+  },
+  {
+    "name": "Distribute Money to Maximum Children",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/distribute-money-to-maximum-children",
+    "difficulty": "Easy",
+    "ask": "Distribute all money among children with each getting at least 1, none getting exactly 4, maximizing the number who get exactly 8.",
+    "concepts": ["greedy distribution", "constraint handling", "edge cases"],
+    "atlas": ["F7"],
+    "hints": [
+      "Give 8 to as many children as possible, then adjust the remainder among the rest without creating a 4.",
+      "Handle small remainders by redistributing one 8 into 7+1 or 5+3 to avoid a forbidden 4."
+    ],
+    "pitfall": "Ignoring the no-4 constraint or the all-money-must-be-distributed rule yields invalid distributions."
+  },
+  {
+    "name": "Split With Minimum Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/split-with-minimum-sum",
+    "difficulty": "Easy",
+    "ask": "Split all digits of a number into two numbers (permutation of digits) to minimize their sum.",
+    "concepts": ["digit sorting", "interleaving", "greedy pairing"],
+    "atlas": ["F4"],
+    "hints": [
+      "Sort digits ascending and alternately assign them to the two numbers to balance place values.",
+      "Leading zeros are allowed, so small digits can occupy high places without penalty."
+    ],
+    "pitfall": "Assigning digits greedily to the smaller current number without sorting can place large digits in high positions."
+  },
+  {
+    "name": "K Items With the Maximum Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/k-items-with-the-maximum-sum",
+    "difficulty": "Easy",
+    "ask": "Select exactly k items from a bag of 1s, 0s, and -1s to maximize the sum.",
+    "concepts": ["greedy selection", "value ordering", "count limits"],
+    "atlas": ["F4"],
+    "hints": [
+      "Take 1s first, then 0s, then -1s, up to k items.",
+      "The maximum sum is min(k, ones) - max(0, k - ones - zeros)."
+    ],
+    "pitfall": "Selecting -1s before exhausting 0s reduces the sum unnecessarily."
+  },
+  {
+    "name": "Maximum Sum With Exactly K Elements",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-sum-with-exactly-k-elements",
+    "difficulty": "Easy",
+    "ask": "Exactly k times, pick an element, add it to score, remove it, and insert value+1; maximize total score.",
+    "concepts": ["greedy max pick", "increment and reinsert", "heap or sort"],
+    "atlas": ["F4"],
+    "hints": [
+      "Always pick the current maximum; after picking m, reinsert m+1.",
+      "A max-heap efficiently supports repeated extraction and insertion."
+    ],
+    "pitfall": "Picking a non-maximum early wastes the increment opportunity and lowers the total."
+  },
+  {
+    "name": "Total Distance Traveled",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/total-distance-traveled",
+    "difficulty": "Easy",
+    "ask": "A truck uses main tank fuel (10 km/liter) and transfers 1 liter from an additional tank for every 5 liters used from main; return total distance until main empties.",
+    "concepts": ["simulation", "fuel transfer rule", "greedy consumption"],
+    "atlas": ["F7"],
+    "hints": [
+      "Simulate consumption in 5-liter chunks, transferring 1 liter each chunk while the additional tank has fuel.",
+      "After the additional tank empties, the remaining main tank fuel travels 10 km per liter."
+    ],
+    "pitfall": "Transferring fuel in the wrong increment or not stopping when the additional tank is empty miscounts distance."
+  }
+]

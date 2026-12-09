@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Max Sum of Rectangle No Larger Than K",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/max-sum-of-rectangle-no-larger-than-k",
+    "difficulty": "Hard",
+    "ask": "Given an m×n integer matrix and a target k, find the largest sum of any axis-aligned rectangular submatrix whose sum is at most k. At least one such rectangle is guaranteed to exist.",
+    "concepts": ["2D→1D column compression", "prefix sums", "ordered set ceiling query", "Fenwick alternative"],
+    "atlas": ["B9", "B10", "B12"],
+    "hints": [
+      "The 2D rectangle reduces to many 1D 'max subarray sum ≤ k' problems; in 1D, for each right endpoint you need the smallest earlier prefix sum that is ≥ current − k, which is a dynamic order query rather than a hash lookup.",
+      "Keep the set of prefix sums sorted and query its ceiling of (currentPrefix − k); the candidate sum is currentPrefix − that ceiling. Seed the set with 0, and skip the endpoint when no ceiling exists."
+    ],
+    "pitfall": "Forgetting to seed the prefix-sum set with 0, or claiming the insert is O(log n) while using bisect+insort on a list; also a naive O(n⁴) enumeration TLEs even though n ≤ 100."
+  },
+  {
+    "name": "Closest Room",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/closest-room",
+    "difficulty": "Hard",
+    "ask": "A hotel has n rooms, each with a distinct id and a size. Answer k queries, each asking for the room id closest to a preferred id among rooms whose size is at least a minimum, returning −1 if none qualify.",
+    "concepts": ["offline sort by size threshold", "ordered set of ids", "predecessor/successor", "tie-break smallest id"],
+    "atlas": ["B9"],
+    "hints": [
+      "Queries filter by a size threshold and then ask for the closest id: sort rooms and queries by size so the eligible set only grows, and maintain eligible ids in a sorted structure for predecessor/successor lookups.",
+      "Process queries in decreasing minSize, insert rooms with size ≥ threshold into an ordered set of ids, then for each preferred id take the floor and ceiling and compare absolute differences, breaking ties toward the smaller id."
+    ],
+    "pitfall": "Returning the first match without tie-breaking to the smaller id, querying before all eligible rooms are inserted, or failing to return −1 for an empty eligible set."
+  },
+  {
+    "name": "Minimum Pair Removal to Sort Array II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-pair-removal-to-sort-array-ii",
+    "difficulty": "Hard",
+    "ask": "Given an array, repeatedly replace the adjacent pair with the smallest sum (leftmost on ties) by their sum until the array is nondecreasing, and return the number of merges performed.",
+    "concepts": ["ordered set of adjacent pairs by sum", "doubly linked list", "inversion count", "lazy deletion"],
+    "atlas": ["B9"],
+    "hints": [
+      "The merge choice depends on current sums of adjacent pairs, which change after each merge, so you need a dynamic structure that extracts the minimum pair and updates its two neighbors in logarithmic time rather than re-scanning.",
+      "Maintain a linked list of surviving elements and an ordered set keyed by (sum, index) of adjacent pairs; after merging, remove the two old pairs, insert the new pair formed with each neighbor, and track remaining adjacent inversions to stop exactly when sorted."
+    ],
+    "pitfall": "Stale entries left in the set after a merge (lazy deletion needed), an off-by-one in the inversion counter that stops early or never reaches zero, and forgetting to encode the leftmost-tie rule in the key ordering."
+  },
+  {
+    "name": "Shortest Distance After Road Addition Queries II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-distance-after-road-addition-queries-ii",
+    "difficulty": "Hard",
+    "ask": "Given n cities in a line with edges i→i+1 and a stream of queries adding shortcut edges u→v (u<v), after each query output the shortest path length from city 0 to city n−1.",
+    "concepts": ["ordered set of unremoved nodes", "shortcut savings", "amortized deletions", "monotonic answer"],
+    "atlas": ["B9"],
+    "hints": [
+      "The base path has length n−1; a shortcut u→v can only help if it spans intermediate nodes still on the current shortest path, so recognize this as maintaining a dynamic set of still-relevant intermediate nodes rather than re-running Dijkstra per query.",
+      "Keep an ordered set of intermediate cities not yet bypassed; for a query (u,v), walk successors of u below v, delete each and add its saved unit to a running total, since each city is deleted at most once."
+    ],
+    "pitfall": "Deleting nodes outside (u,v) or re-adding them, and forgetting that the answer is n−1 minus total savings and never increases, so a query with no new deletions must still return the previous answer."
+  }
+]

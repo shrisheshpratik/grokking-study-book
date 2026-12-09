@@ -1,0 +1,602 @@
+[
+  {
+    "name": "Binary Search",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/binary-search",
+    "difficulty": "Easy",
+    "ask": "Given a sorted array of unique integers and a target, return its index or -1. Length up to 10^3, values within ±10^4, O(log n) expected.",
+    "concepts": ["lower bound", "halving indices", "inclusive/exclusive hi"],
+    "atlas": ["B1"],
+    "hints": ["The array is already sorted, so which half can be discarded once you compare the middle to the target?", "Maintain that the answer lies in [lo, hi]; decide up front whether hi is inclusive or exclusive and keep the update consistent."],
+    "pitfall": "Mixing hi = mid and hi = mid - 1 conventions, or using lo <= hi with hi = mid - 1 style updates that skip the answer."
+  },
+  {
+    "name": "Search in Rotated Sorted Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/search-in-rotated-sorted-array",
+    "difficulty": "Medium",
+    "ask": "Search for a target in an array that was sorted then rotated at an unknown pivot, with distinct values. Return its index or -1 in O(log n).",
+    "concepts": ["rotated sorted array", "one sorted half", "pivot unknown"],
+    "atlas": ["B2"],
+    "hints": ["At any midpoint, at least one of the two halves is fully sorted; can you tell which by comparing a[lo] with a[mid]?", "Check whether the target falls inside that sorted half's value range; if yes keep it, otherwise keep the other half."],
+    "pitfall": "Assuming the left half is always sorted, or mishandling the boundary case where target equals a[mid] or a[lo]."
+  },
+  {
+    "name": "First Bad Version",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/first-bad-version",
+    "difficulty": "Easy",
+    "ask": "Versions 1..n are monotone: once a version is bad every later one is bad. Given isBadVersion(version), find the first bad version minimizing API calls, with n up to 10^5.",
+    "concepts": ["monotone predicate", "lower bound", "API minimization"],
+    "atlas": ["B1"],
+    "hints": ["The predicate 'is this version bad?' flips from false to true exactly once as the version grows; what does that imply for halving?", "Keep the invariant that the first bad version is in [lo, hi]; move hi to mid when mid is bad, else lo to mid+1."],
+    "pitfall": "Returning mid on the first bad hit without confirming it is the first, or using hi = mid - 1 and skipping the boundary."
+  },
+  {
+    "name": "Find K Closest Elements",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-k-closest-elements",
+    "difficulty": "Medium",
+    "ask": "Given a sorted array, an integer x, and k, return the k elements closest to x (ties broken toward smaller values). Solve in O(log n + k).",
+    "concepts": ["lower bound", "insertion point", "two-pointer window"],
+    "atlas": ["B1"],
+    "hints": ["Binary search for where x would be inserted, then expand a window of size k around that point comparing distances.", "The crossover index is the lower bound of x; once found, the k closest form a contiguous slice you can shrink from either end."],
+    "pitfall": "Expanding independently on both sides without comparing distances, or mishandling the case where x is below the first or above the last element."
+  },
+  {
+    "name": "Single Element in a Sorted Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/single-element-in-a-sorted-array",
+    "difficulty": "Medium",
+    "ask": "A sorted array contains pairs of equal values except for one unique element. Find that single element in O(log n) time and O(1) space.",
+    "concepts": ["pair parity", "unimodal break", "binary search on index"],
+    "atlas": ["B5"],
+    "hints": ["Before the single element, pairs occupy (even, odd) indices; after it they shift to (odd, even). Where does that alignment first break?", "Binary search on whether a[mid] equals its pair partner; the side where pairing is intact cannot contain the single element."],
+    "pitfall": "Checking a[mid] == a[mid+1] without considering whether mid is even or odd, leading to wrong-half discards."
+  },
+  {
+    "name": "Split Array Largest Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/split-array-largest-sum",
+    "difficulty": "Hard",
+    "ask": "Split an array of non-negative integers into k contiguous subarrays to minimize the largest subarray sum. n up to 10^3, k up to n.",
+    "concepts": ["minimize maximum", "monotone feasibility", "greedy split count"],
+    "atlas": ["B3"],
+    "hints": ["The answer is a capacity value; if a capacity c works, any larger capacity also works. What does 'works' mean here?", "Feasibility check: greedily accumulate elements until adding the next would exceed c, then start a new part; count parts and compare to k."],
+    "pitfall": "Setting the lower bound below max(nums) or the upper bound below sum(nums), or off-by-one in the greedy part counter."
+  },
+  {
+    "name": "The K Weakest Rows in a Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/the-k-weakest-rows-in-a-matrix",
+    "difficulty": "Easy",
+    "ask": "A binary matrix has all 1s before all 0s in each row. Return the k row indices ordered from weakest (fewest soldiers) to strongest, breaking ties by smaller index. m, n up to 100.",
+    "concepts": ["count of 1s", "lower bound per row", "sorting by key"],
+    "atlas": ["B1"],
+    "hints": ["Each row is sorted, so the number of soldiers is a lower/upper bound problem; can you avoid scanning the whole row?", "Binary search the first 0 in each row to get soldier count, then sort rows by (count, index)."],
+    "pitfall": "Counting soldiers with a linear scan when n is large, or sorting only by count and losing the index tie-break."
+  },
+  {
+    "name": "Maximum Value at a Given Index in a Bounded Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-value-at-a-given-index-in-a-bounded-array",
+    "difficulty": "Medium",
+    "ask": "Build an array of length n with positive ints, adjacent values differing by at most 1, sum at most maxSum, maximizing nums[index]. Return that maximum value.",
+    "concepts": ["maximize a value", "monotone feasibility", "triangular sums"],
+    "atlas": ["B3"],
+    "hints": ["If a peak value v at index is feasible, is v-1 also feasible? Binary search v and check feasibility with a closed-form sum.", "Feasibility of v: sum the decreasing ramp on each side of index, clamped to 1, and compare to maxSum."],
+    "pitfall": "Computing ramp sums without clamping to the minimum value 1, causing negative contributions."
+  },
+  {
+    "name": "Search in Rotated Sorted Array II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/search-in-rotated-sorted-array-ii",
+    "difficulty": "Medium",
+    "ask": "Search for a target in a rotated sorted array that may contain duplicates. Return true if present, minimizing operations; n up to 1000.",
+    "concepts": ["rotated array", "duplicates", "ambiguous half"],
+    "atlas": ["B2"],
+    "hints": ["Duplicates can make a[lo] == a[mid] == a[hi], giving no information about which half is sorted; what is the safe move then?", "When ambiguous, shrink hi by one; otherwise use the distinct-values rotated search logic."],
+    "pitfall": "Applying the distinct-values sorted-half test unchanged when endpoints equal mid, causing infinite loops or wrong answers."
+  },
+  {
+    "name": "Count Pairs Whose Sum is Less than Target",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-pairs-whose-sum-is-less-than-target",
+    "difficulty": "Easy",
+    "ask": "Given an array and a target, count index pairs (i, j) with i < j whose sum is strictly less than target. n up to 50.",
+    "concepts": ["pair counting", "sorted two pointers", "binary search per element"],
+    "atlas": ["B1"],
+    "hints": ["After sorting, for each element the valid partners form a prefix; how do you find its end quickly?", "Binary search the largest index whose value is less than target - nums[i], or use two converging pointers."],
+    "pitfall": "Counting a pair twice or including i >= j when using binary search without adjusting bounds."
+  },
+  {
+    "name": "Find Minimum in Rotated Sorted Array II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-minimum-in-rotated-sorted-array-ii",
+    "difficulty": "Hard",
+    "ask": "Find the minimum element of a sorted array that was rotated and may contain duplicates. Aim for the fewest operations.",
+    "concepts": ["rotated array", "duplicate ambiguity", "min pivot"],
+    "atlas": ["B2"],
+    "hints": ["Compare a[mid] with a[hi]: if a[mid] > a[hi] the pivot (minimum) is to the right; if equal, you cannot tell which side.", "In the equal case shrink hi by one; otherwise discard the half that cannot contain the minimum."],
+    "pitfall": "Using a[mid] < a[hi] as the only test and mishandling the equal case, causing O(n) worst or wrong min."
+  },
+  {
+    "name": "Maximum Running Time of N Computers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-running-time-of-n-computers",
+    "difficulty": "Hard",
+    "ask": "Given n computers and battery minute counts, run all n simultaneously as long as possible, swapping batteries freely. Return the maximum minutes.",
+    "concepts": ["maximize minimum time", "monotone feasibility", "battery pooling"],
+    "atlas": ["B3"],
+    "hints": ["If t minutes is achievable, is any smaller t achievable? Binary search t and check feasibility.", "Feasibility of t: total battery minutes must cover n*t, and no single battery can be split to exceed t per computer; sum min(battery, t) >= n*t."],
+    "pitfall": "Checking only total sum >= n*t without the per-battery cap min(battery, t), overestimating feasibility."
+  },
+  {
+    "name": "Minimize Max Distance to Gas Station",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-max-distance-to-gas-station",
+    "difficulty": "Hard",
+    "ask": "Given sorted existing station positions and k new stations you may place anywhere, minimize the maximum gap between adjacent stations. Answer within 1e-6.",
+    "concepts": ["minimize maximum gap", "continuous answer", "greedy placement count"],
+    "atlas": ["B3"],
+    "hints": ["Binary search the penalty distance d; for a given d, how many new stations are needed to break every gap?", "Feasibility: for each gap, need ceil(gap/d)-1 new stations; sum them and compare to k."],
+    "pitfall": "Using integer binary search on a continuous answer, or ceil(gap/d) instead of ceil(gap/d)-1."
+  },
+  {
+    "name": "Divide Chocolate",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/divide-chocolate",
+    "difficulty": "Hard",
+    "ask": "Cut a chocolate bar into k+1 contiguous pieces; you keep the piece with minimum total sweetness. Maximize the sweetness of the piece you receive.",
+    "concepts": ["maximize minimum", "monotone feasibility", "greedy cut count"],
+    "atlas": ["B3"],
+    "hints": ["If a minimum piece sweetness s is achievable, is s-1 achievable? Binary search s.", "Feasibility of s: greedily cut whenever the running sum reaches s; need at least k+1 pieces."],
+    "pitfall": "Requiring exactly k cuts instead of at least k cuts, or resetting the running sum incorrectly at cut boundaries."
+  },
+  {
+    "name": "Split Array Into Two Arrays to Minimize Sum Difference",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/split-array-into-two-arrays-to-minimize-sum-difference",
+    "difficulty": "Hard",
+    "ask": "Given 2n integers, partition into two subarrays of size n minimizing the absolute sum difference. n up to 15.",
+    "concepts": ["meet in the middle", "subset sums", "minimize difference"],
+    "atlas": [],
+    "hints": ["n is small (≤15) per half, so enumerate subset sums of each half and pair them.", "Sort one half's subset sums and binary search the complement needed to balance the total."],
+    "pitfall": "Enumerating all 2^(2n) subsets instead of splitting into two halves of n."
+  },
+  {
+    "name": "Number of Flowers in Full Bloom",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-flowers-in-full-bloom",
+    "difficulty": "Hard",
+    "ask": "Given flower bloom intervals [start, end] and arrival times, return for each person how many flowers are in bloom. Up to 10^3 flowers and people.",
+    "concepts": ["interval counting", "sorted events", "binary search per query"],
+    "atlas": ["B1"],
+    "hints": ["For a person arriving at time t, count flowers with start ≤ t and end ≥ t; these are two independent sorted counts.", "Sort starts and ends, then use upper/lower bounds to count each side for every query."],
+    "pitfall": "Using end < t instead of end < t (off by one on inclusive end) when counting ended flowers."
+  },
+  {
+    "name": "Koko Eating Bananas",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/koko-eating-bananas",
+    "difficulty": "Medium",
+    "ask": "Koko eats bananas at speed k (bananas/hour, one pile per hour, partial piles finish the hour). Find the minimum k to finish all piles within h hours.",
+    "concepts": ["minimize speed", "monotone feasibility", "ceiling sum"],
+    "atlas": ["B3"],
+    "hints": ["If speed s finishes in time, any faster speed also finishes. Binary search s over [1, max(piles)].", "Feasibility: sum ceil(pile / s) over piles and compare to h."],
+    "pitfall": "Using floor instead of ceiling for partial piles, or setting the upper bound too low (must be max pile)."
+  },
+  {
+    "name": "Search Insert Position",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/search-insert-position",
+    "difficulty": "Easy",
+    "ask": "Given a sorted distinct array and a target, return its index if present, otherwise the index where it should be inserted to keep sorted order. O(log n).",
+    "concepts": ["lower bound", "insertion index", "binary search"],
+    "atlas": ["B1"],
+    "hints": ["This is exactly the lower bound: the first index where a[i] >= target.", "Binary search with hi exclusive converges to that index even when target is absent."],
+    "pitfall": "Returning -1 when absent instead of the insertion index, or off-by-one in the lower-bound update."
+  },
+  {
+    "name": "Find Peak Element",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-peak-element",
+    "difficulty": "Medium",
+    "ask": "Find any index that is strictly greater than its neighbors in an array with virtual -∞ boundaries; adjacent values are distinct. Must run in O(log n).",
+    "concepts": ["peak element", "unimodal", "compare with neighbor"],
+    "atlas": ["B5"],
+    "hints": ["Compare a[mid] with a[mid+1]: if rising, a peak exists to the right; if falling, mid or left contains a peak.", "Virtual boundaries mean the first and last elements can be peaks, so never exclude an endpoint prematurely."],
+    "pitfall": "Forgetting that boundaries count as peaks, or comparing a[mid] with a[mid-1] inconsistently."
+  },
+  {
+    "name": "Find First and Last Position of Element in Sorted Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-first-and-last-position-of-element-in-sorted-array",
+    "difficulty": "Medium",
+    "ask": "In a sorted (possibly duplicate) array, find the first and last index of a target, or [-1,-1] if absent. Must be O(log n).",
+    "concepts": ["lower bound", "upper bound", "first/last occurrence"],
+    "atlas": ["B1"],
+    "hints": ["First occurrence is the lower bound (first index with a[i] >= target); last is upper bound minus one.", "Run two binary searches: one with >= and one with >, then check that the value actually equals target."],
+    "pitfall": "Assuming target exists before computing bounds, or returning upper bound instead of upper bound - 1."
+  },
+  {
+    "name": "Kth Smallest Product of Two Sorted Arrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/kth-smallest-product-of-two-sorted-arrays",
+    "difficulty": "Hard",
+    "ask": "Given two sorted arrays (possibly negative), return the kth smallest product among all pairs, 1-indexed.",
+    "concepts": ["binary search on value", "count products <= mid", "negative handling"],
+    "atlas": ["B3"],
+    "hints": ["Binary search the product value; for a candidate m, count how many pairs have product <= m.", "Counting must split by sign of nums1 elements because the inequality direction flips for negatives."],
+    "pitfall": "Counting products with a simple two-pointer that ignores sign flips, or overflow in product bounds."
+  },
+  {
+    "name": "Sqrt(x)",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sqrtx",
+    "difficulty": "Easy",
+    "ask": "Compute floor(sqrt(x)) for a non-negative integer x without using built-in exponentiation. x up to 2^31-1.",
+    "concepts": ["integer square root", "binary search", "overflow-safe mid"],
+    "atlas": ["B1"],
+    "hints": ["The square root is monotone in x; binary search the integer m such that m^2 <= x < (m+1)^2.", "Use mid = lo + (hi - lo) // 2 and compare mid*mid with x to avoid overflow in fixed-width languages."],
+    "pitfall": "Using (lo+hi)//2 with overflow, or returning mid when mid*mid == x without narrowing to the floor."
+  },
+  {
+    "name": "Reaching Points",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reaching-points",
+    "difficulty": "Hard",
+    "ask": "Determine if (sx, sy) can reach (tx, ty) using moves (x, x+y) or (x+y, y). All coordinates up to 10^9.",
+    "concepts": ["reverse Euclidean", "modulo reduction", "reachability"],
+    "atlas": [],
+    "hints": ["Work backwards from (tx, ty): the previous point must be (tx - ty, ty) or (tx, ty - tx).", "When one coordinate is much larger, reduce by modulo instead of repeated subtraction to stay O(log)."],
+    "pitfall": "Forward search explodes exponentially; backward without modulo times out on large coordinates."
+  },
+  {
+    "name": "Kth Missing Positive Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/kth-missing-positive-number",
+    "difficulty": "Easy",
+    "ask": "Given a strictly increasing array of positive integers, return the kth positive integer missing from it.",
+    "concepts": ["missing count", "binary search on index", "monotone count"],
+    "atlas": ["B1"],
+    "hints": ["The number of missing values up to index i is arr[i] - (i+1), which is monotone; binary search the first index where missing >= k.", "The answer is then arr[lo] - (missing_count - k) or k + lo if lo is out of range."],
+    "pitfall": "Returning arr[mid] directly instead of adjusting by how many are missing, or mishandling k beyond the last element."
+  },
+  {
+    "name": "Find the Smallest Divisor Given a Threshold",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-smallest-divisor-given-a-threshold",
+    "difficulty": "Medium",
+    "ask": "Choose a positive divisor d so that the sum of ceil(nums[i]/d) is at most threshold. Return the smallest such d.",
+    "concepts": ["minimize divisor", "monotone feasibility", "ceiling sum"],
+    "atlas": ["B3"],
+    "hints": ["Larger divisor means smaller sum, so feasibility is monotone; binary search d.", "Feasibility of d: sum ceil(nums[i]/d) <= threshold; bounds [1, max(nums)]."],
+    "pitfall": "Setting the upper bound to sum(nums) instead of max(nums), or using integer division instead of ceiling."
+  },
+  {
+    "name": "Search a 2D Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/search-a-2d-matrix",
+    "difficulty": "Medium",
+    "ask": "A matrix where each row is sorted and the first element of each row exceeds the last of the previous. Determine whether target exists. O(log(mn)).",
+    "concepts": ["2D to 1D index", "binary search", "row-major order"],
+    "atlas": ["B1"],
+    "hints": ["The matrix is effectively a sorted 1D array in row-major order; map mid to row = mid // n, col = mid % n.", "Binary search directly over [0, m*n) using that mapping."],
+    "pitfall": "Binary searching rows then columns separately and mishandling the transition between rows."
+  },
+  {
+    "name": "Zero Array Transformation II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/zero-array-transformation-ii",
+    "difficulty": "Medium",
+    "ask": "Given nums and range-decrement operations, find the minimum k such that applying the first k operations can zero out the array; -1 if impossible.",
+    "concepts": ["minimize operations", "monotone feasibility", "difference array"],
+    "atlas": ["B3"],
+    "hints": ["If k operations suffice, k+1 also suffice, so binary search k and check feasibility.", "Feasibility check uses a difference array to apply range decrements and verify all entries reach zero."],
+    "pitfall": "Checking feasibility by simulating operations naively O(k*n), or forgetting that each index's decrement can vary per operation."
+  },
+  {
+    "name": "House Robber IV",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/house-robber-iv",
+    "difficulty": "Medium",
+    "ask": "Rob at least k non-adjacent houses; minimize the maximum amount stolen from any single robbed house.",
+    "concepts": ["minimize maximum", "monotone feasibility", "greedy selection"],
+    "atlas": ["B3"],
+    "hints": ["If capability c lets you rob ≥ k houses (only those ≤ c, non-adjacent), then any larger c also works.", "Feasibility: greedily pick non-adjacent houses with value ≤ c and count; compare to k."],
+    "pitfall": "Counting adjacent-eligible houses without the non-adjacency constraint, or greedy picking that skips a better option."
+  },
+  {
+    "name": "Longest Duplicate Substring",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-duplicate-substring",
+    "difficulty": "Hard",
+    "ask": "Return the longest substring that occurs at least twice in s (occurrences may overlap); any one if tied. s length up to 3*10^4.",
+    "concepts": ["binary search on length", "rolling hash", "duplicate detection"],
+    "atlas": ["B1"],
+    "hints": ["If a duplicate of length L exists, one of length L-1 exists; binary search the maximum L and check existence.", "Existence check uses rolling hash (Rabin-Karp) to find a repeated hash in O(n)."],
+    "pitfall": "Binary searching without a monotone property proof, or hash collisions causing false positives without verification."
+  },
+  {
+    "name": "Minimum Limit of Balls in a Bag",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-limit-of-balls-in-a-bag",
+    "difficulty": "Medium",
+    "ask": "Split bags (at most maxOperations splits) to minimize the maximum balls in any bag. Return that minimum penalty.",
+    "concepts": ["minimize maximum", "monotone feasibility", "operation count"],
+    "atlas": ["B3"],
+    "hints": ["If penalty p is achievable, any larger p is too; binary search p.", "Feasibility of p: for each bag with x balls, need ceil(x/p)-1 splits; sum and compare to maxOperations."],
+    "pitfall": "Using floor(x/p) instead of ceil(x/p)-1, or allowing empty bags."
+  },
+  {
+    "name": "Arranging Coins",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/arranging-coins",
+    "difficulty": "Easy",
+    "ask": "Given n coins, form a staircase where row i has i coins. Return the number of complete rows.",
+    "concepts": ["triangular number", "binary search", "math formula"],
+    "atlas": ["B1"],
+    "hints": ["Rows complete means k(k+1)/2 <= n; find the largest k satisfying this.", "Binary search k in [1, n] using the triangular sum, or solve the quadratic directly."],
+    "pitfall": "Integer overflow in k*(k+1) in fixed-width languages, or off-by-one on the complete-row boundary."
+  },
+  {
+    "name": "H-Index II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/h-index-ii",
+    "difficulty": "Medium",
+    "ask": "Given citations sorted ascending, return the h-index: the largest h such that at least h papers have at least h citations.",
+    "concepts": ["h-index", "sorted array", "binary search"],
+    "atlas": ["B1"],
+    "hints": ["For a candidate position i, h = n - i; it is valid if citations[i] >= n - i. Where does that first hold?", "Binary search the smallest i with citations[i] >= n - i; h = n - i (or 0 if none)."],
+    "pitfall": "Using the unsorted h-index counting approach, or binary searching h directly without mapping to index."
+  },
+  {
+    "name": "Heaters",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/heaters",
+    "difficulty": "Medium",
+    "ask": "Given house and heater positions, find the minimum radius so every house is within radius of some heater.",
+    "concepts": ["nearest heater", "binary search", "sorted positions"],
+    "atlas": ["B1"],
+    "hints": ["For each house, the nearest heater distance is found by binary search in the sorted heater array.", "The answer is the maximum over houses of that nearest distance."],
+    "pitfall": "Forgetting to sort heaters, or computing max over gaps instead of over per-house nearest distances."
+  },
+  {
+    "name": "Capacity To Ship Packages Within D Days",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/capacity-to-ship-packages-within-d-days",
+    "difficulty": "Medium",
+    "ask": "Ship packages in given order over at most D days; minimize the ship capacity such that each day's load does not exceed it.",
+    "concepts": ["minimize capacity", "monotone feasibility", "greedy loading"],
+    "atlas": ["B3"],
+    "hints": ["If capacity c works, any larger capacity works; binary search c.", "Feasibility: greedily add packages to the current day until overflow, then start a new day; count days <= D."],
+    "pitfall": "Setting the lower bound below max(weights), or counting a new day before checking overflow."
+  },
+  {
+    "name": "Minimum Number of Days to Make m Bouquets",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-days-to-make-m-bouquets",
+    "difficulty": "Medium",
+    "ask": "Given bloom days, make m bouquets of k adjacent flowers. Return the earliest day this is possible, or -1.",
+    "concepts": ["minimize day", "monotone feasibility", "adjacent grouping"],
+    "atlas": ["B3"],
+    "hints": ["If day d allows m bouquets, any later day does too; binary search d.", "Feasibility: scan for runs of k consecutive bloomed flowers, form bouquets greedily, count >= m."],
+    "pitfall": "Reusing a flower across bouquets, or not resetting the run counter after forming one."
+  },
+  {
+    "name": "Valid Perfect Square",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/valid-perfect-square",
+    "difficulty": "Easy",
+    "ask": "Determine whether a positive integer is a perfect square without using built-in square root.",
+    "concepts": ["perfect square", "binary search", "integer root"],
+    "atlas": ["B1"],
+    "hints": ["Binary search x in [1, num] for a value with x*x == num.", "Use mid*mid comparisons; narrow by whether mid*mid is less or greater than num."],
+    "pitfall": "Overflow when computing mid*mid in fixed-width languages; use 64-bit or division-based comparison."
+  },
+  {
+    "name": "Peak Index in a Mountain Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/peak-index-in-a-mountain-array",
+    "difficulty": "Medium",
+    "ask": "A mountain array strictly increases then strictly decreases. Return the index of its peak in O(log n).",
+    "concepts": ["mountain array", "peak", "unimodal search"],
+    "atlas": ["B5"],
+    "hints": ["Compare a[mid] with a[mid+1]: if increasing, the peak is to the right; if decreasing, to the left (mid included).", "The peak is the first index where a[mid] > a[mid+1]."],
+    "pitfall": "Comparing a[mid] with a[mid-1] inconsistently, or excluding the peak by using mid-1 on the rising side."
+  },
+  {
+    "name": "Ugly Number III",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/ugly-number-iii",
+    "difficulty": "Medium",
+    "ask": "Return the nth positive integer divisible by a, b, or c. Values up to 10^9.",
+    "concepts": ["nth ugly number", "binary search on value", "inclusion-exclusion"],
+    "atlas": ["B3"],
+    "hints": ["The count of ugly numbers <= X is monotone in X; binary search X such that count(X) >= n.", "Count using inclusion-exclusion over a, b, c and their pairwise/triple LCMs."],
+    "pitfall": "Overflow in LCM computation, or binary searching the answer range with too small an upper bound."
+  },
+  {
+    "name": "Path With Minimum Effort",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/path-with-minimum-effort",
+    "difficulty": "Medium",
+    "ask": "In a height grid, find a path from top-left to bottom-right minimizing the maximum absolute height difference between adjacent cells.",
+    "concepts": ["minimize maximum edge", "monotone feasibility", "BFS/DFS threshold"],
+    "atlas": ["B3"],
+    "hints": ["If effort E allows a path, any larger E does too; binary search E and check connectivity.", "Feasibility: BFS/DFS using only edges with height difference <= E."],
+    "pitfall": "Binary searching without a connectivity check, or using Dijkstra when a simpler threshold BFS suffices (or vice versa)."
+  },
+  {
+    "name": "Minimum Absolute Sum Difference",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-absolute-sum-difference",
+    "difficulty": "Medium",
+    "ask": "You may replace at most one element of nums1 with another value from nums1 to minimize sum |nums1[i]-nums2[i]|. Return modulo 10^9+7.",
+    "concepts": ["binary search replacement", "sorted copy", "max reduction"],
+    "atlas": ["B1"],
+    "hints": ["For each position, the best replacement is the nums1 value closest to nums2[i]; find it via binary search in a sorted copy of nums1.", "Track the maximum reduction achievable and subtract it from the original sum."],
+    "pitfall": "Forgetting the 'at most one' replacement (must allow zero), or not taking modulo only at the end."
+  },
+  {
+    "name": "Find a Peak Element II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-a-peak-element-ii",
+    "difficulty": "Medium",
+    "ask": "In an m x n matrix with no equal adjacent cells and a -1 border, find any cell strictly greater than all four neighbors. Return its coordinates.",
+    "concepts": ["2D peak", "divide and conquer", "column maxima"],
+    "atlas": ["B5"],
+    "hints": ["Find the maximum in a middle column; if it is a peak return it, else move toward the larger neighbor column.", "The larger neighbor guarantees a peak exists on that side."],
+    "pitfall": "Checking all four neighbors without first reducing to a column, leading to O(mn) instead of O(m log n)."
+  },
+  {
+    "name": "Minimize Maximum of Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-maximum-of-array",
+    "difficulty": "Medium",
+    "ask": "You may move 1 from nums[i] to nums[i-1]. Minimize the maximum element after any number of operations.",
+    "concepts": ["minimize maximum", "prefix averaging", "monotone property"],
+    "atlas": ["B3"],
+    "hints": ["The answer is a value M; check whether the prefix sums allow redistributing so no element exceeds M.", "Feasibility of M: for each prefix, sum(nums[0..i]) <= M*(i+1); otherwise M is too small."],
+    "pitfall": "Binary searching M without the prefix-sum feasibility, or allowing values to go negative."
+  },
+  {
+    "name": "Minimize the Maximum Difference of Pairs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-the-maximum-difference-of-pairs",
+    "difficulty": "Medium",
+    "ask": "Pair up indices (each used at most once) to minimize the maximum absolute difference among p pairs.",
+    "concepts": ["minimize maximum pair diff", "monotone feasibility", "sorted greedy pairing"],
+    "atlas": ["B3"],
+    "hints": ["If max diff D is feasible, any larger D is; binary search D.", "Feasibility: sort, then greedily pair adjacent elements with diff <= D from the left; count >= p."],
+    "pitfall": "Pairing non-adjacent elements in the greedy check, or not sorting first."
+  },
+  {
+    "name": "Maximum Tastiness of Candy Basket",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-tastiness-of-candy-basket",
+    "difficulty": "Medium",
+    "ask": "Choose k candies from priced list; tastiness is the min pairwise price difference. Maximize tastiness.",
+    "concepts": ["maximize minimum gap", "monotone feasibility", "sorted greedy"],
+    "atlas": ["B3"],
+    "hints": ["If tastiness t is achievable, any smaller t is; binary search t.", "Feasibility: sort prices, greedily pick the next candy at least t away; count >= k."],
+    "pitfall": "Not sorting prices, or requiring exact count k instead of at least k."
+  },
+  {
+    "name": "Minimize the Maximum of Two Arrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-the-maximum-of-two-arrays",
+    "difficulty": "Medium",
+    "ask": "Fill two disjoint arrays with distinct positive integers avoiding multiples of given divisors, with required unique counts. Minimize the overall maximum value.",
+    "concepts": ["minimize maximum value", "monotone feasibility", "counting non-multiples"],
+    "atlas": ["B3"],
+    "hints": ["If maximum M is feasible, any larger M is; binary search M.", "Feasibility counts numbers <= M not divisible by divisor1/divisor2 and checks disjointness constraints."],
+    "pitfall": "Ignoring the disjointness between the two arrays, or counting multiples incorrectly with LCM."
+  },
+  {
+    "name": "Preimage Size of Factorial Zeroes Function",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/preimage-size-of-factorial-zeroes-function",
+    "difficulty": "Hard",
+    "ask": "Given k, count how many non-negative x have exactly k trailing zeroes in x!.",
+    "concepts": ["trailing zeroes", "binary search", "count preimage"],
+    "atlas": ["B1"],
+    "hints": ["Trailing zeroes f(x) is non-decreasing; find the range of x with f(x)=k via binary search for first and last.", "The count is last - first + 1 (0 if f never equals k)."],
+    "pitfall": "Assuming f is strictly increasing; it has plateaus, so the preimage size can be 0 or 5."
+  },
+  {
+    "name": "Missing Element in Sorted Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/missing-element-in-sorted-array",
+    "difficulty": "Medium",
+    "ask": "Given a sorted strictly increasing array of unique positive ints and k, return the kth missing number starting from nums[0].",
+    "concepts": ["missing numbers", "binary search on index", "monotone count"],
+    "atlas": ["B1"],
+    "hints": ["Missing count up to index i is nums[i] - nums[0] - i, monotone in i; binary search the largest i with count < k.", "Answer = nums[lo] + (k - missing_count_at_lo)."],
+    "pitfall": "Using nums[i] - i without subtracting nums[0], or off-by-one when k exceeds all missing values."
+  },
+  {
+    "name": "Fixed Point",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/fixed-point",
+    "difficulty": "Easy",
+    "ask": "In a sorted distinct array, return the smallest index i such that arr[i] == i, or -1.",
+    "concepts": ["fixed point", "binary search", "monotone index relation"],
+    "atlas": ["B1"],
+    "hints": ["Since values are distinct and sorted, arr[i] - i is non-decreasing; binary search where it crosses 0.", "If arr[mid] < mid, the fixed point must be to the right; if arr[mid] > mid, to the left."],
+    "pitfall": "Returning any fixed point instead of the smallest, or mishandling negative values in arr."
+  },
+  {
+    "name": "Minimum Operations to Make a Subsequence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-a-subsequence",
+    "difficulty": "Hard",
+    "ask": "Given distinct target and arr, you may insert elements into arr. Find the minimum insertions so target becomes a subsequence of arr.",
+    "concepts": ["LIS", "binary search", "minimum insertions"],
+    "atlas": ["B1"],
+    "hints": ["Minimum insertions = len(target) - (longest subsequence of target already in arr in order).", "Map target values to indices, extract those present in arr in order, then find LIS with patience sorting + binary search."],
+    "pitfall": "Computing LIS with O(n^2) DP and timing out, or mishandling duplicate values in arr."
+  },
+  {
+    "name": "Building Boxes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/building-boxes",
+    "difficulty": "Hard",
+    "ask": "Place n unit cubes in a corner with stacking rules. Return the minimum number of boxes that must touch the floor.",
+    "concepts": ["tetrahedral layers", "binary search on floor count", "capacity formula"],
+    "atlas": ["B1"],
+    "hints": ["The maximum boxes supported by f floor boxes is a known cubic formula; binary search f such that capacity(f) >= n.", "Capacity of f floor boxes grows roughly as f(f+1)(f+2)/6; adjust for the corner arrangement."],
+    "pitfall": "Using a linear search over f up to 10^9, or an incorrect capacity formula for corner stacking."
+  },
+  {
+    "name": "Maximum Number of Removable Characters",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-removable-characters",
+    "difficulty": "Medium",
+    "ask": "Given s, p (p subsequence of s), and removable indices, find the maximum k such that after removing the first k removable indices p remains a subsequence.",
+    "concepts": ["maximize removals", "monotone feasibility", "subsequence check"],
+    "atlas": ["B3"],
+    "hints": ["If removing k indices keeps p a subsequence, removing fewer also does; binary search k.", "Feasibility: mark removed indices and check p is still a subsequence of s in O(|s|)."],
+    "pitfall": "Checking subsequence with set membership instead of ordered two-pointer, or off-by-one in k range."
+  },
+  {
+    "name": "Kth Smallest Subarray Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/kth-smallest-subarray-sum",
+    "difficulty": "Medium",
+    "ask": "Given positive array and k, return the kth smallest sum among all contiguous subarrays.",
+    "concepts": ["kth smallest sum", "binary search on value", "sliding window count"],
+    "atlas": ["B3"],
+    "hints": ["Count of subarrays with sum <= X is monotone; binary search X such that count(X) >= k.", "Count subarrays with sum <= X using a sliding window in O(n)."],
+    "pitfall": "Binary searching without monotonic count, or counting subarrays with negative values incorrectly."
+  },
+  {
+    "name": "Minimum Time For K Virus Variants to Spread",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-for-k-virus-variants-to-spread",
+    "difficulty": "Hard",
+    "ask": "K virus variants spread on a grid; find the minimum day by which their combined covered area reaches a target size.",
+    "concepts": ["minimize time", "monotone feasibility", "Manhattan spread"],
+    "atlas": ["B3"],
+    "hints": ["If time t covers enough cells, any larger t does too; binary search t.", "Feasibility counts cells within Manhattan distance t of at least one variant, handling overlaps."],
+    "pitfall": "Double-counting cells covered by multiple variants, or using Euclidean instead of Manhattan distance."
+  },
+  {
+    "name": "Minimized Maximum of Products Distributed to Any Store",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimized-maximum-of-products-distributed-to-any-store",
+    "difficulty": "Medium",
+    "ask": "Distribute product quantities among n stores (at most one product type per store) to minimize the maximum products in any store.",
+    "concepts": ["minimize maximum load", "monotone feasibility", "ceil division"],
+    "atlas": ["B3"],
+    "hints": ["If max load x is feasible, any larger x is; binary search x.", "Feasibility: for each product, need ceil(quantity/x) stores; sum stores <= n."],
+    "pitfall": "Using floor instead of ceil for store count, or forgetting a store may receive zero."
+  },
+  {
+    "name": "Maximum Number of Tasks You Can Assign",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-tasks-you-can-assign",
+    "difficulty": "Hard",
+    "ask": "Assign workers to tasks (worker strength, optional pill boost) to maximize the number of completed tasks.",
+    "concepts": ["maximize count", "monotone feasibility", "greedy matching"],
+    "atlas": ["B3"],
+    "hints": ["If t tasks can be completed, t-1 can too; binary search t.", "Feasibility: sort tasks/workers, greedily assign strongest workers to hardest tasks among the t smallest, using pills only when needed."],
+    "pitfall": "Greedy assignment without sorting, or using pills suboptimally."
+  },
+  {
+    "name": "Minimum Time to Activate String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-to-activate-string",
+    "difficulty": "Medium",
+    "ask": "Characters are replaced by '*' over time; find the earliest second when the number of substrings containing a '*' reaches k.",
+    "concepts": ["minimize time", "monotone feasibility", "substring counting"],
+    "atlas": ["B3"],
+    "hints": ["If time t activates the string, any later time does too; binary search t.", "Feasibility counts valid substrings (those containing at least one '*') via total minus all-non-star substrings."],
+    "pitfall": "Counting valid substrings by scanning all O(n^2) substrings instead of using run lengths."
+  },
+  {
+    "name": "Median of a Row Wise Sorted Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/median-of-a-row-wise-sorted-matrix",
+    "difficulty": "Medium",
+    "ask": "Given an m x n matrix with each row sorted (m, n odd), return the median element.",
+    "concepts": ["median", "binary search on value", "count <= mid"],
+    "atlas": ["B1"],
+    "hints": ["Binary search the value v such that count of elements <= v is at least (mn+1)/2.", "Count elements <= v per row with binary search (upper bound); sum and compare to half."],
+    "pitfall": "Binary searching over indices instead of values, or using count < instead of count <=."
+  },
+  {
+    "name": "Minimum Time to Eat All Grains",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-to-eat-all-grains",
+    "difficulty": "Hard",
+    "ask": "Hens and grains on a line; hens move 1 unit/sec. Find the minimum time for all grains to be eaten.",
+    "concepts": ["minimize time", "monotone feasibility", "greedy assignment"],
+    "atlas": ["B3"],
+    "hints": ["If time t lets all grains be eaten, any larger t does too; binary search t.", "Feasibility: greedily assign grains to nearest available hens within t, checking coverage."],
+    "pitfall": "Assigning grains to hens without considering order, or using a non-monotone feasibility."
+  },
+  {
+    "name": "Minimum Operations to Make Numbers Non-positive",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-numbers-non-positive",
+    "difficulty": "Hard",
+    "ask": "Each operation decreases one element by x and all others by y (x > y). Find minimum operations to make all elements <= 0.",
+    "concepts": ["minimize operations", "monotone feasibility", "per-element counts"],
+    "atlas": ["B3"],
+    "hints": ["If t operations suffice, t+1 do too; binary search t.", "Feasibility: for each element, the number of times it must be the 'x' target is derived from t and its value; check the sum fits."],
+    "pitfall": "Assuming every element needs the same number of direct hits, or mishandling the y-decrement accumulation."
+  },
+  {
+    "name": "Earliest Second to Mark Indices I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/earliest-second-to-mark-indices-i",
+    "difficulty": "Medium",
+    "ask": "Each second you may decrement an index, mark an index whose value is 0, or do nothing. Find the earliest second all indices are marked.",
+    "concepts": ["minimize time", "monotone feasibility", "marking schedule"],
+    "atlas": ["B3"],
+    "hints": ["If time t allows marking all indices, any later t does too; binary search t.", "Feasibility: simulate greedily, prioritizing marking when an index hits zero."],
+    "pitfall": "Binary searching without a correct feasibility simulation, or ignoring the per-second single-action constraint."
+  }
+]

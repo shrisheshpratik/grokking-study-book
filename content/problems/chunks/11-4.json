@@ -1,0 +1,1091 @@
+[
+  {
+    "name": "Lexicographically Largest String From the Box I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/lexicographically-largest-string-from-the-box-i",
+    "difficulty": "Medium",
+    "ask": "Given a string word and an integer numFriends, split word into numFriends nonempty contiguous pieces; return the lexicographically largest piece that can appear among all valid splits.",
+    "concepts": [
+      "lexicographic order",
+      "splitting",
+      "greedy construction"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "The best piece must start at some character; to maximize lexicographically, its first character should be as large as possible while still leaving room for the other pieces.",
+      "If a chosen start can move right to a larger-or-equal character and still leave enough characters before it for the remaining pieces, the new piece is no smaller."
+    ],
+    "pitfall": "Forgetting the numFriends=1 case where the whole word is the only piece."
+  },
+  {
+    "name": "Lexicographically Smallest Permutation Above Target",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/lexicographically-smallest-permutation-above-target",
+    "difficulty": "Medium",
+    "ask": "Given two equal-length strings s and target, return the lexicographically smallest permutation of s that is strictly greater than target, or an empty string if none exists.",
+    "concepts": [
+      "permutation",
+      "lexicographic",
+      "greedy construction"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "Scan from the right for the first position where a larger unused character can be placed while the suffix can still be rearranged.",
+      "After fixing that position, fill the remaining positions in ascending order to keep the result minimal."
+    ],
+    "pitfall": "Not decrementing character counts for duplicates, causing invalid permutations."
+  },
+  {
+    "name": "Smallest Palindromic Permutation Greater Than Target",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-palindromic-permutation-greater-than-target",
+    "difficulty": "Hard",
+    "ask": "Given two equal-length strings s and target, return the lexicographically smallest palindromic permutation of s that is strictly greater than target, or an empty string if none exists.",
+    "concepts": [
+      "palindrome",
+      "permutation",
+      "greedy construction"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "A palindrome is determined by its first half, so enumerate candidate first halves in increasing order and check feasibility against the multiset of s.",
+      "Ensure the candidate exceeds target and respects the middle-character parity requirement for odd lengths."
+    ],
+    "pitfall": "Forgetting the parity constraint on the middle character for odd-length palindromes."
+  },
+  {
+    "name": "Maximum Nesting Depth of Two Valid Parentheses Strings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-nesting-depth-of-two-valid-parentheses-strings",
+    "difficulty": "Medium",
+    "ask": "Given a valid parentheses string seq, partition its characters into two disjoint subsequences A and B, both valid parentheses strings, minimizing max(depth(A), depth(B)).",
+    "concepts": [
+      "parentheses",
+      "partition",
+      "depth balancing"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "Depth changes as you scan; assigning characters to the two groups by parity of their current depth keeps both groups valid.",
+      "This halves the maximum depth; the invariant is that each group remains a valid parentheses prefix throughout."
+    ],
+    "pitfall": "Assigning by index instead of depth parity can break validity of one group."
+  },
+  {
+    "name": "Minimize Product Sum of Two Arrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-product-sum-of-two-arrays",
+    "difficulty": "Medium",
+    "ask": "Given two equal-length integer arrays nums1 and nums2, permute nums1 to minimize the sum of nums1[i] * nums2[i].",
+    "concepts": [
+      "rearrangement inequality",
+      "sorting"
+    ],
+    "atlas": [
+      "F3"
+    ],
+    "hints": [
+      "To minimize paired products, sort one array ascending and the other descending.",
+      "Exchange argument: any inversion with larger paired with larger can be swapped without increasing the sum."
+    ],
+    "pitfall": "Sorting both arrays in the same direction maximizes rather than minimizes the sum."
+  },
+  {
+    "name": "Maximize Sum of Squares of Digits",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-sum-of-squares-of-digits",
+    "difficulty": "Medium",
+    "ask": "Given num and sum, return a num-digit positive integer (no leading zeros) whose digits sum to sum and whose sum of squared digits is maximum; among ties return the largest, or empty if impossible.",
+    "concepts": [
+      "digit construction",
+      "greedy"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "Squares favor concentrating digit sum into 9s; build from the least significant side.",
+      "After maximizing squares, keep the leading digit nonzero and break ties toward the largest number."
+    ],
+    "pitfall": "Allowing a leading zero, which would reduce the digit count."
+  },
+  {
+    "name": "Maximum Sum of Three Numbers Divisible by Three",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-sum-of-three-numbers-divisible-by-three",
+    "difficulty": "Medium",
+    "ask": "Given an integer array nums, find the maximum sum of three distinct elements whose sum is divisible by 3, or 0 if none exists.",
+    "concepts": [
+      "modulo classes",
+      "selection"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Group elements by remainder mod 3; valid triples are (0,0,0), (1,1,1), (2,2,2), or (0,1,2).",
+      "Within each group only the largest elements matter; picking smaller ones never helps."
+    ],
+    "pitfall": "Forgetting to ensure the three chosen elements are distinct indices."
+  },
+  {
+    "name": "Minimum Lights to Illuminate a Road",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-lights-to-illuminate-a-road",
+    "difficulty": "Medium",
+    "ask": "Given an array lights where lights[i] is a radius, you may add radius-1 lights at any positions; return the minimum additions so every position 0..n-1 is illuminated.",
+    "concepts": [
+      "greedy covering",
+      "intervals"
+    ],
+    "atlas": [
+      "F1"
+    ],
+    "hints": [
+      "Scan left to right; whenever the current position is uncovered, place a new light as far right as possible while still covering it.",
+      "This greedy leaves maximal coverage to the right, and an exchange argument proves optimality."
+    ],
+    "pitfall": "Off-by-one errors in the radius-1 coverage range of newly installed lights."
+  },
+  {
+    "name": "Maximize Points After Choosing K Tasks",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-points-after-choosing-k-tasks",
+    "difficulty": "Medium",
+    "ask": "Given arrays technique1 and technique2 of length n and integer k, each task uses exactly one technique with at least k using technique 1; maximize total points.",
+    "concepts": [
+      "greedy selection",
+      "sorting gains"
+    ],
+    "atlas": [
+      "F3"
+    ],
+    "hints": [
+      "Start all tasks on technique 2, then switch the k tasks whose gain (technique1 - technique2) is largest.",
+      "After satisfying k, switch any remaining tasks with positive gain."
+    ],
+    "pitfall": "Forgetting the k=0 case still requires choosing the better technique per task."
+  },
+  {
+    "name": "Maximum Value of an Alternating Sequence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-value-of-an-alternating-sequence",
+    "difficulty": "Medium",
+    "ask": "Given n, s, m, build a0=s with odd indices adding m and even indices (>=2) subtracting 1; return the maximum value in the sequence.",
+    "concepts": [
+      "closed form",
+      "arithmetic"
+    ],
+    "atlas": [],
+    "hints": [
+      "The sequence alternates +m and -1, so its peaks occur right after +m steps; compute the peak values directly.",
+      "The maximum is the largest value among these peaks and the starting value."
+    ],
+    "pitfall": "Misindexing parity (0-based vs 1-based) when identifying odd positions."
+  },
+  {
+    "name": "Check if a Parentheses String Can Be Valid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-a-parentheses-string-can-be-valid",
+    "difficulty": "Medium",
+    "ask": "Given a parentheses string s and a binary locked string, locked characters are fixed and unlocked ones can become '(' or ')'; return whether s can be made valid.",
+    "concepts": [
+      "parentheses",
+      "balance range",
+      "greedy"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "Track the possible range of open counts; unlocked characters widen the range by +/-1.",
+      "Validity requires the final range to contain 0 with nonnegative minimum, plus even length."
+    ],
+    "pitfall": "Ignoring parity: an odd-length string can never be valid."
+  },
+  {
+    "name": "Earliest Second to Mark Indices II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/earliest-second-to-mark-indices-ii",
+    "difficulty": "Hard",
+    "ask": "Given nums and changeIndices of length m, each second you may decrement an index, zero changeIndices[s], or mark a zero index; return the earliest second all indices can be marked, or -1.",
+    "concepts": [
+      "binary search",
+      "greedy feasibility"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Binary search on the second T; feasibility asks whether all indices can be marked by T.",
+      "For each index use its last change before T to zero it, and schedule decrements in spare seconds."
+    ],
+    "pitfall": "Using the first instead of the last occurrence of an index in changeIndices."
+  },
+  {
+    "name": "Maximum Number of Weeks for Which You Can Work",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-weeks-for-which-you-can-work",
+    "difficulty": "Medium",
+    "ask": "Given project milestone counts, you complete one milestone per week and cannot work the same project in consecutive weeks; return the maximum weeks possible.",
+    "concepts": [
+      "greedy scheduling",
+      "bottleneck"
+    ],
+    "atlas": [
+      "F3"
+    ],
+    "hints": [
+      "The largest project is the bottleneck; if it exceeds the sum of the rest plus one, the answer is 2*sum_rest+1.",
+      "Otherwise all milestones can be interleaved, so the answer is the total."
+    ],
+    "pitfall": "Overflow when summing large milestone counts; use 64-bit integers."
+  },
+  {
+    "name": "Maximum Matrix Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-matrix-sum",
+    "difficulty": "Medium",
+    "ask": "Given an n x n matrix, you may repeatedly multiply two adjacent cells by -1; return the maximum possible total sum of all elements.",
+    "concepts": [
+      "parity invariant",
+      "sign flips"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "Flipping an adjacent pair preserves the parity of the number of negative values.",
+      "If the negative count is odd, one negative must remain; choose the cell with smallest absolute value."
+    ],
+    "pitfall": "Forgetting that a zero makes it possible to make all values nonnegative."
+  },
+  {
+    "name": "Subsequence of Size K With the Largest Even Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/subsequence-of-size-k-with-the-largest-even-sum",
+    "difficulty": "Medium",
+    "ask": "Given an integer array nums and integer k, return the maximum possible even sum of any k-length subsequence, or -1 if none exists.",
+    "concepts": [
+      "greedy selection",
+      "parity"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Sort descending and take the top k; if the sum is odd, swap one chosen odd with the next unchosen even or vice versa.",
+      "Among possible swaps choose the one with the smallest loss in sum to fix parity."
+    ],
+    "pitfall": "Returning -1 when a parity-fixing swap actually exists."
+  },
+  {
+    "name": "Removing Minimum Number of Magic Beans",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/removing-minimum-number-of-magic-beans",
+    "difficulty": "Medium",
+    "ask": "Given bags of magic beans, remove beans so every nonempty bag has the same count; return the minimum total removed.",
+    "concepts": [
+      "sorting",
+      "prefix sums",
+      "threshold"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Sort the bags; try each distinct value as the target equal count, removing smaller bags entirely and trimming larger ones.",
+      "Cost is prefix removed plus sum over larger bags of (value - target); take the minimum, including target 0."
+    ],
+    "pitfall": "Forgetting that a bag may be emptied completely."
+  },
+  {
+    "name": "Minimum Health to Beat Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-health-to-beat-game",
+    "difficulty": "Medium",
+    "ask": "Given damage per level and armor usable once (reducing one level's damage), return the minimum initial health to keep health strictly positive throughout.",
+    "concepts": [
+      "greedy armor placement",
+      "prefix sum"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "Armor saves min(armor, damage[i]); use it where damage is largest.",
+      "Minimum health is 1 plus total damage minus the best possible save."
+    ],
+    "pitfall": "Forgetting health must stay strictly greater than 0, requiring the +1."
+  },
+  {
+    "name": "Maximize Number of Subsequences in a String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-number-of-subsequences-in-a-string",
+    "difficulty": "Medium",
+    "ask": "Given text and a 2-character pattern, insert one character (pattern[0] or pattern[1]) anywhere once to maximize how many times pattern appears as a subsequence.",
+    "concepts": [
+      "prefix/suffix counts",
+      "greedy insertion"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "Count first-character occurrences before each position and second-character occurrences after.",
+      "Inserting pattern[0] at position i adds the suffix count of pattern[1]; inserting pattern[1] adds the prefix count of pattern[0]."
+    ],
+    "pitfall": "Forgetting to add the base number of subsequences already present."
+  },
+  {
+    "name": "Append K Integers With Minimal Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/append-k-integers-with-minimal-sum",
+    "difficulty": "Medium",
+    "ask": "Given an array nums and integer k, append k distinct positive integers not in nums so their sum is minimized; return that sum.",
+    "concepts": [
+      "greedy smallest",
+      "missing numbers"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Greedily append the smallest positive integers not already present.",
+      "Walk sorted nums filling gaps; for large k extend beyond the maximum value."
+    ],
+    "pitfall": "Not deduplicating nums before scanning for missing values."
+  },
+  {
+    "name": "Maximum Total Importance of Roads",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-total-importance-of-roads",
+    "difficulty": "Medium",
+    "ask": "Given n cities and a list of roads, assign each city a unique value 1..n to maximize the total importance of all roads (sum of endpoint values).",
+    "concepts": [
+      "degree sorting",
+      "greedy assignment"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Assign the largest values to the cities with the highest degree.",
+      "Sort degrees descending, pair with values n down to 1, and sum degree*value."
+    ],
+    "pitfall": "Values must form a permutation of 1..n, not arbitrary integers."
+  },
+  {
+    "name": "Maximum Total Beauty of the Gardens",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-total-beauty-of-the-gardens",
+    "difficulty": "Hard",
+    "ask": "Given flower counts per garden, newFlowers to distribute, and target/full/partial parameters, maximize beauty = complete*full + min incomplete*partial (0 if none incomplete).",
+    "concepts": [
+      "binary search",
+      "greedy distribution"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Binary search how many gardens become complete, spending flowers to raise the smallest to target first.",
+      "Distribute leftover flowers among incomplete gardens to maximize their minimum."
+    ],
+    "pitfall": "When all gardens are complete, the second beauty term contributes 0."
+  },
+  {
+    "name": "Minimum Sum of Squared Difference",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-sum-of-squared-difference",
+    "difficulty": "Medium",
+    "ask": "Given nums1, nums2 and budgets k1, k2, you may adjust elements by 1 within budgets; minimize the sum of squared differences.",
+    "concepts": [
+      "greedy reduction",
+      "marginal cost",
+      "heap"
+    ],
+    "atlas": [
+      "F6"
+    ],
+    "hints": [
+      "Each unit reduces a squared difference by 2*d-1 for current difference d; apply reductions greedily to the largest differences.",
+      "Use a max-heap of differences and a combined budget of k1+k2 operations."
+    ],
+    "pitfall": "Treating k1 and k2 separately instead of as one combined reduction budget."
+  },
+  {
+    "name": "Minimum Cost to Make Array Equal",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-make-array-equal",
+    "difficulty": "Hard",
+    "ask": "Given nums and per-index cost per unit change, return the minimum total cost to make all elements equal.",
+    "concepts": [
+      "weighted median",
+      "sorting",
+      "prefix sums"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Cost is a convex piecewise-linear function of the target; the optimum is the weighted median.",
+      "Sort by value and use prefix sums of cost to evaluate candidate targets efficiently."
+    ],
+    "pitfall": "Assuming the target must be an input value without considering weighted median."
+  },
+  {
+    "name": "Minimum Money Required Before Transactions",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-money-required-before-transactions",
+    "difficulty": "Hard",
+    "ask": "Given transactions [cost_i, cashback_i] that must all be completed in some order, return the minimum initial money needed.",
+    "concepts": [
+      "greedy ordering",
+      "exchange argument"
+    ],
+    "atlas": [
+      "F3"
+    ],
+    "hints": [
+      "Do transactions with cashback >= cost first sorted by cost ascending, then losses sorted by cashback descending.",
+      "Track running money and take the maximum deficit as the answer."
+    ],
+    "pitfall": "Sorting loss transactions by cost instead of cashback descending."
+  },
+  {
+    "name": "Minimum Addition to Make Integer Beautiful",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-addition-to-make-integer-beautiful",
+    "difficulty": "Medium",
+    "ask": "Given n and target, return the minimum nonnegative x such that n+x has digit sum <= target.",
+    "concepts": [
+      "digit construction",
+      "greedy carry"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "Process digits from the right; when the prefix digit sum exceeds target, carry into the next digit and zero lower digits.",
+      "This yields the smallest number >= n with digit sum <= target."
+    ],
+    "pitfall": "Not cascading carries when multiple digits exceed the target."
+  },
+  {
+    "name": "Minimum Operations to Make Array Equal II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-array-equal-ii",
+    "difficulty": "Medium",
+    "ask": "Given nums1, nums2 and k, an operation increments one element of nums1 by k and decrements another by k; return the minimum operations to make the arrays equal, or -1.",
+    "concepts": [
+      "difference divisibility",
+      "greedy pairing"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Necessary conditions: each difference must be divisible by k and the total difference must be 0.",
+      "When k=0 the arrays must already be equal; otherwise the answer is the sum of positive differences divided by k."
+    ],
+    "pitfall": "Forgetting the k=0 special case."
+  },
+  {
+    "name": "Minimum Total Cost to Make Arrays Unequal",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-total-cost-to-make-arrays-unequal",
+    "difficulty": "Hard",
+    "ask": "Given nums1 and nums2, you may swap elements of nums1 at cost i+j; return the minimum total cost so nums1[i] != nums2[i] for all i, or -1.",
+    "concepts": [
+      "greedy swap",
+      "cost sorting"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "If any value occurs too often, satisfying the condition may be impossible.",
+      "Fix positions where values match by swapping with the cheapest available index holding a different value."
+    ],
+    "pitfall": "Ignoring the impossibility check when one value dominates the array."
+  },
+  {
+    "name": "Maximum Number of Integers to Choose From a Range II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-integers-to-choose-from-a-range-ii",
+    "difficulty": "Medium",
+    "ask": "Given banned, n, and maxSum, choose the maximum number of distinct integers in [1,n] not banned with total sum <= maxSum.",
+    "concepts": [
+      "greedy smallest",
+      "prefix sums"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Choose the smallest available integers greedily to maximize count under the sum cap.",
+      "Use banned as a set and iterate efficiently over ranges for large n."
+    ],
+    "pitfall": "Looping 1..n directly when n can be up to 1e9."
+  },
+  {
+    "name": "Find Score of an Array After Marking All Elements",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-score-of-an-array-after-marking-all-elements",
+    "difficulty": "Medium",
+    "ask": "Starting with score 0, repeatedly pick the smallest unmarked element (ties by smallest index), add it to score, and mark it plus its neighbors; return the final score.",
+    "concepts": [
+      "greedy priority",
+      "simulation",
+      "heap"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Use a min-heap of (value, index) and skip entries already marked when popped.",
+      "Mark neighbors at selection time so they cannot be chosen later."
+    ],
+    "pitfall": "Not skipping stale heap entries, leading to double counting."
+  },
+  {
+    "name": "Maximum Strength of a Group",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-strength-of-a-group",
+    "difficulty": "Medium",
+    "ask": "Given scores that may be negative, choose a nonempty group maximizing the product of its elements.",
+    "concepts": [
+      "greedy selection",
+      "parity of negatives"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "If the number of negative values is odd, drop the negative with smallest absolute value; zeros are only useful if all else is negative.",
+      "Include all nonzero elements except possibly one negative; handle the all-negative odd case by excluding the smallest magnitude."
+    ],
+    "pitfall": "Forgetting the nonempty requirement when all elements are negative."
+  },
+  {
+    "name": "Minimum Cost to Make All Characters Equal",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-make-all-characters-equal",
+    "difficulty": "Medium",
+    "ask": "Given a binary string, prefix inversion costs i+1 and suffix inversion costs n-i; return the minimum total cost to make all characters equal.",
+    "concepts": [
+      "greedy transitions",
+      "cost minimization"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "Compare the cost of making all 0s versus all 1s; operations can target transitions between runs.",
+      "Each boundary between differing adjacent characters contributes a cost based on its position."
+    ],
+    "pitfall": "Only considering one target character instead of both 0 and 1."
+  },
+  {
+    "name": "Largest Element in an Array after Merge Operations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/largest-element-in-an-array-after-merge-operations",
+    "difficulty": "Medium",
+    "ask": "Given positive integers, you may merge nums[i] into nums[i+1] when nums[i] <= nums[i+1], replacing with their sum; return the largest element achievable.",
+    "concepts": [
+      "greedy merge",
+      "prefix sums"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "Merge from the left while current <= next to grow a running sum.",
+      "The answer is the maximum accumulated sum over valid merge chains; you may also choose not to merge."
+    ],
+    "pitfall": "Assuming you must merge whenever possible, which may skip a better chain."
+  },
+  {
+    "name": "Maximum Elegance of a K-Length Subsequence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-elegance-of-a-k-length-subsequence",
+    "difficulty": "Hard",
+    "ask": "Given items [profit, category], choose exactly k to maximize total_profit + distinct_categories^2.",
+    "concepts": [
+      "greedy with replacement",
+      "heap"
+    ],
+    "atlas": [
+      "F6"
+    ],
+    "hints": [
+      "Sort by profit descending and greedily take the top k, tracking the first occurrence per category.",
+      "Replace duplicate-category items with the best unused distinct-category item when it improves distinct^2."
+    ],
+    "pitfall": "Ignoring that subsequence order does not affect value, so sorting by profit is valid."
+  },
+  {
+    "name": "Smallest Number With Given Digit Product",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-number-with-given-digit-product",
+    "difficulty": "Medium",
+    "ask": "Given positive integer n, return the smallest positive integer whose digit product equals n, or -1 if impossible.",
+    "concepts": [
+      "factorization",
+      "greedy digits"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "Factor n into digits 9 down to 2 greedily to minimize length.",
+      "If a prime factor greater than 9 remains, it is impossible; build digits descending then reverse for the smallest number."
+    ],
+    "pitfall": "Returning 0 or empty for n=1 instead of \"1\"."
+  },
+  {
+    "name": "Maximum Linear Stock Score",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-linear-stock-score",
+    "difficulty": "Medium",
+    "ask": "Given prices, a selection is linear if price differences equal index differences; return the maximum sum of prices over a linear selection.",
+    "concepts": [
+      "group by difference",
+      "greedy per group"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Linear means prices[i_j] - prices[i_{j-1}] = i_j - i_{j-1}, so group indices by price - index.",
+      "Within each group all prices can be taken since they are increasing with indices."
+    ],
+    "pitfall": "Forgetting that a single element is always a valid linear selection."
+  },
+  {
+    "name": "Minimum Equal Sum of Two Arrays After Replacing Zeros",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-equal-sum-of-two-arrays-after-replacing-zeros",
+    "difficulty": "Medium",
+    "ask": "Given two arrays with zeros, replace each zero with a positive integer so the sums become equal; return the minimum equal sum, or -1.",
+    "concepts": [
+      "greedy minimal fill",
+      "sum balancing"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "Each zero contributes at least 1, so compute minimal sums with zeros as 1.",
+      "If one array has no zeros and its sum is smaller than the other's minimal sum, it is impossible."
+    ],
+    "pitfall": "Not accounting for arrays that have no zeros."
+  },
+  {
+    "name": "Separate Black and White Balls",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/separate-black-and-white-balls",
+    "difficulty": "Medium",
+    "ask": "Given a binary string where 1 is black and 0 is white, adjacent swaps are allowed; return the minimum swaps to move all black balls right and white balls left.",
+    "concepts": [
+      "inversion count",
+      "greedy"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Each 1 must cross the 0s to its right; the answer is the number of such inversions.",
+      "Compute via a running count of zeros encountered from the right, or prefix sums."
+    ],
+    "pitfall": "Using 32-bit integers for large inversion counts."
+  },
+  {
+    "name": "Find Polygon With the Largest Perimeter",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-polygon-with-the-largest-perimeter",
+    "difficulty": "Medium",
+    "ask": "Given side lengths, choose a subset forming a valid polygon (longest side strictly less than sum of the rest) with maximum perimeter, or -1.",
+    "concepts": [
+      "sorting",
+      "greedy largest valid"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Sort ascending; try the largest element as the last side and check if the sum of the rest exceeds it.",
+      "If invalid, drop the largest and try the next; the first valid suffix gives the answer."
+    ],
+    "pitfall": "Assuming any three largest sides form a valid polygon."
+  },
+  {
+    "name": "Minimum Moves to Pick K Ones",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-moves-to-pick-k-ones",
+    "difficulty": "Hard",
+    "ask": "Given a binary array, k, and maxChanges (zero->one conversions), Alice collects k ones starting from a chosen index using conversions and adjacent swaps; return the minimum moves.",
+    "concepts": [
+      "greedy collection",
+      "sliding window"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "For each possible aliceIndex, the cost is to gather k nearest ones, using conversions when needed.",
+      "Use a sliding window over positions of ones and count conversions needed."
+    ],
+    "pitfall": "Ignoring the maxChanges budget when counting conversions."
+  },
+  {
+    "name": "Minimum Operations to Make Array Equal to Target",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-array-equal-to-target",
+    "difficulty": "Hard",
+    "ask": "Given nums and target of equal length, an operation increments or decrements a contiguous subarray by 1; return the minimum operations to transform nums into target.",
+    "concepts": [
+      "difference array",
+      "greedy"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Work on the difference d[i]=target[i]-nums[i]; a range operation changes two entries of the prefix difference.",
+      "The answer is the sum of positive entries in the prefix differences of d."
+    ],
+    "pitfall": "Forgetting to take absolute values correctly in the prefix-difference sum."
+  },
+  {
+    "name": "Maximum Array Hopping Score II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-array-hopping-score-ii",
+    "difficulty": "Medium",
+    "ask": "Given nums, start at index 0 and jump forward to any j>i with score (j-i)*nums[j]; reach the last index maximizing total score.",
+    "concepts": [
+      "dynamic programming",
+      "DAG longest path"
+    ],
+    "atlas": [
+      "E12"
+    ],
+    "hints": [
+      "dp[j] = max over i<j of dp[i] + (j-i)*nums[j].",
+      "Optimize the inner max with a data structure to avoid O(n^2)."
+    ],
+    "pitfall": "Assuming a greedy jump to the locally largest (j-i)*nums[j] is optimal."
+  },
+  {
+    "name": "Minimum Cost for Cutting Cake II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-for-cutting-cake-ii",
+    "difficulty": "Hard",
+    "ask": "Given an m x n cake and horizontal/vertical cut costs, cut along lines into 1x1 pieces minimizing total cost, where each cut cost is multiplied by the number of pieces it crosses.",
+    "concepts": [
+      "greedy cut order",
+      "sorting"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Always make the most expensive cut first, when it crosses the fewest pieces.",
+      "Sort horizontal and vertical cuts descending and merge by cost, multiplying by the current perpendicular segment count."
+    ],
+    "pitfall": "Multiplying by the wrong segment count at cut time."
+  },
+  {
+    "name": "Minimum Amount of Damage Dealt to Bob",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-amount-of-damage-dealt-to-bob",
+    "difficulty": "Hard",
+    "ask": "Given enemies with health and damage, Bob reduces one enemy's health by power each second and all survivors deal damage; return the minimum total damage before all are defeated.",
+    "concepts": [
+      "greedy ordering",
+      "ratio sorting"
+    ],
+    "atlas": [
+      "F3"
+    ],
+    "hints": [
+      "Kill enemies with the highest damage per kill-turn first.",
+      "Sort by turns-to-kill (ceil(health/power)) relative to damage to prioritize efficient kills."
+    ],
+    "pitfall": "Sorting by health alone instead of damage per turn."
+  },
+  {
+    "name": "Reach End of Array With Max Score",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reach-end-of-array-with-max-score",
+    "difficulty": "Medium",
+    "ask": "Given nums, start at index 0 and jump forward to any j>i with score (j-i)*nums[i]; reach the last index maximizing total score.",
+    "concepts": [
+      "dynamic programming",
+      "DAG longest path"
+    ],
+    "atlas": [
+      "E12"
+    ],
+    "hints": [
+      "dp[j] = max over i<j of dp[i] + (j-i)*nums[i].",
+      "Rearrange to separate i and j terms and optimize with a suitable structure."
+    ],
+    "pitfall": "Greedy jumps are not optimal for this score function."
+  },
+  {
+    "name": "Maximize the Total Height of Unique Towers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-the-total-height-of-unique-towers",
+    "difficulty": "Medium",
+    "ask": "Given maximumHeight per tower, assign unique positive heights not exceeding each maximum to maximize the total height, or -1 if impossible.",
+    "concepts": [
+      "greedy sorting",
+      "unique assignment"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Sort maximum heights descending and assign each the largest unused value <= its maximum.",
+      "Processing largest first ensures feasibility and maximizes the sum."
+    ],
+    "pitfall": "Returning -1 only at the end instead of when no positive unused value remains."
+  },
+  {
+    "name": "Smallest Divisible Digit Product II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-divisible-digit-product-ii",
+    "difficulty": "Hard",
+    "ask": "Given num as a string and t, return the smallest integer >= num with no zero digits whose digit product is divisible by t, or -1.",
+    "concepts": [
+      "digit DP",
+      "greedy carry",
+      "factorization"
+    ],
+    "atlas": [
+      "E11"
+    ],
+    "hints": [
+      "Factor t into primes; digits must collectively cover those primes.",
+      "Increase from the right greedily to satisfy divisibility with minimal value."
+    ],
+    "pitfall": "Allowing zero digits in the result."
+  },
+  {
+    "name": "Eat Pizzas!",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/eat-pizzas",
+    "difficulty": "Medium",
+    "ask": "Given n pizzas (multiple of 4), each day eat 4; odd days gain the max of the four and even days gain the second max; maximize total weight gained.",
+    "concepts": [
+      "sorting",
+      "greedy pairing"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Sort descending and assign the largest to odd-day maxima and the next to even-day second maxima.",
+      "The two smallest in each group of four are effectively wasted as the lower values."
+    ],
+    "pitfall": "Not sorting descending before assigning days."
+  },
+  {
+    "name": "Maximize Profit from Task Assignment",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-profit-from-task-assignment",
+    "difficulty": "Medium",
+    "ask": "Given workers with skill levels and tasks requiring exact skill with profit, plus one extra worker who can do any task, maximize total profit.",
+    "concepts": [
+      "greedy matching",
+      "sorting"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "For each skill, match workers to that skill's tasks choosing the highest-profit tasks first.",
+      "The extra worker takes the best remaining task overall."
+    ],
+    "pitfall": "Letting a worker complete more than one task."
+  },
+  {
+    "name": "Permutations IV",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/permutations-iv",
+    "difficulty": "Hard",
+    "ask": "Given n and k, return the kth lexicographically sorted alternating permutation of 1..n (adjacent elements have different parity), or empty if fewer than k exist.",
+    "concepts": [
+      "combinatorics",
+      "greedy construction"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "Count alternating permutations starting with each possible first value using factorials.",
+      "Build the answer left to right, choosing the smallest valid next value with enough remaining permutations."
+    ],
+    "pitfall": "Not using big integers for k up to 1e15."
+  },
+  {
+    "name": "Maximum Median Sum of Subsequences of Size 3",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-median-sum-of-subsequences-of-size-3",
+    "difficulty": "Medium",
+    "ask": "Given an array whose length is a multiple of 3, repeatedly take 3 elements and remove them; maximize the sum of the medians.",
+    "concepts": [
+      "sorting",
+      "greedy pairing"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Sort ascending; form triples (small, median, large) using the largest as max and smallest as min.",
+      "The medians come from the middle portion of the sorted array."
+    ],
+    "pitfall": "Pairing largest with largest, which wastes large values as medians."
+  },
+  {
+    "name": "Maximum Total from Optimal Activation Order",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-total-from-optimal-activation-order",
+    "difficulty": "Medium",
+    "ask": "Given value and limit arrays, activating an element adds its value and deactivates any element whose limit <= active count; maximize total value over an optimal order.",
+    "concepts": [
+      "greedy scheduling",
+      "sorting by limit",
+      "heap"
+    ],
+    "atlas": [
+      "F6"
+    ],
+    "hints": [
+      "Sort by limit; activate in increasing limit, keeping high values and dropping when a limit is exceeded.",
+      "Use a max-heap of activated values to decide which to remove."
+    ],
+    "pitfall": "Removing the wrong element (e.g., smallest instead of largest) when over limit."
+  },
+  {
+    "name": "Minimum Operations to Transform Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-transform-array",
+    "difficulty": "Medium",
+    "ask": "Given nums1 of length n and nums2 of length n+1, an operation changes a nums1 element by 1 or appends a copy of one; return the minimum operations to make nums1 equal nums2.",
+    "concepts": [
+      "greedy matching",
+      "sorting"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "One appended copy means one source element can serve two targets; sort both arrays.",
+      "Match sources to targets minimizing adjustment cost with dynamic programming."
+    ],
+    "pitfall": "Forgetting the append operation creates a duplicate of an existing value."
+  },
+  {
+    "name": "Maximum Total Sum with Threshold Constraints",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-total-sum-with-threshold-constraints",
+    "difficulty": "Medium",
+    "ask": "Given nums and threshold arrays, at each step choose an unvisited index with threshold[i] <= step, add nums[i], and advance; maximize total sum.",
+    "concepts": [
+      "greedy by threshold",
+      "max-heap"
+    ],
+    "atlas": [
+      "F6"
+    ],
+    "hints": [
+      "At each step, among eligible unvisited items pick the one with the largest num.",
+      "Use a max-heap of eligible items as the step increases."
+    ],
+    "pitfall": "Terminating early when no item is eligible at a step."
+  },
+  {
+    "name": "Minimum Moves to Balance Circular Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-moves-to-balance-circular-array",
+    "difficulty": "Medium",
+    "ask": "Given a circular array balance, move 1 unit between adjacent indices per move; return the minimum moves to make all elements >= 0, or -1 if impossible.",
+    "concepts": [
+      "greedy flow",
+      "circular"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "With at most one negative, transfer surplus along the shorter arc to that position.",
+      "If the total sum is negative, it is impossible."
+    ],
+    "pitfall": "Assuming multiple negatives when the input guarantees at most one."
+  },
+  {
+    "name": "Maximum Score After Binary Swaps",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-score-after-binary-swaps",
+    "difficulty": "Medium",
+    "ask": "Given nums and binary s, you may swap adjacent 0/1 (0 left of 1); maximize the sum of nums[i] where s[i] is 1.",
+    "concepts": [
+      "greedy matching",
+      "prefix sums"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Ones can move left through zeros, so assign each one to the best available position to its left.",
+      "Process ones from right to left and pick the largest available nums value in range."
+    ],
+    "pitfall": "Assuming the number of ones can change; it is fixed."
+  },
+  {
+    "name": "Minimum Cost to Acquire Required Items",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-acquire-required-items",
+    "difficulty": "Medium",
+    "ask": "Given costs for type-1, type-2, and combined items plus required amounts need1 and need2, return the minimum total cost.",
+    "concepts": [
+      "greedy comparison",
+      "min of options"
+    ],
+    "atlas": [
+      "F3"
+    ],
+    "hints": [
+      "If the combined item is cheaper than buying both separately, use it for min(need1, need2).",
+      "Fill the remaining requirement with the cheaper single-type items."
+    ],
+    "pitfall": "Buying combined items even when they are more expensive than singles."
+  },
+  {
+    "name": "Minimum Increase to Maximize Special Indices",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-increase-to-maximize-special-indices",
+    "difficulty": "Medium",
+    "ask": "Given an array, an index is special if it is a strict local maximum; you may increment elements by 1; return the minimum operations to achieve the maximum possible number of special indices.",
+    "concepts": [
+      "greedy construction",
+      "local peaks"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "The maximum number of special indices is floor((n-1)/2), achieved at alternating positions 1,3,5,...",
+      "For each target peak raise it to max(neighbors)+1 with minimal increments; spaced peaks are independent."
+    ],
+    "pitfall": "Allowing adjacent special indices, which is impossible."
+  },
+  {
+    "name": "Minimize Array Sum Using Divisible Replacements",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-array-sum-using-divisible-replacements",
+    "difficulty": "Medium",
+    "ask": "Given an array, you may replace nums[a] with nums[b] when nums[a] % nums[b] == 0; return the minimum possible sum.",
+    "concepts": [
+      "greedy reduction",
+      "divisibility"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "Each element can be reduced to a divisor present in the array; choose the smallest reachable divisor.",
+      "If 1 is present, every element can become 1."
+    ],
+    "pitfall": "Not chaining reductions to reach the smallest divisor."
+  },
+  {
+    "name": "Minimum Operations to Make Array Non Decreasing",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-array-non-decreasing",
+    "difficulty": "Medium",
+    "ask": "Given an array, an operation adds a positive x to a contiguous subarray; return the minimum total x to make the array non-decreasing.",
+    "concepts": [
+      "greedy difference",
+      "prefix"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Whenever nums[i] < nums[i-1], raise the suffix starting at i by the difference.",
+      "The answer is the sum of these positive suffix raises."
+    ],
+    "pitfall": "Counting each element's raise separately instead of combining suffix operations."
+  },
+  {
+    "name": "Maximum Total Value of Covered Indices",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-total-value-of-covered-indices",
+    "difficulty": "Medium",
+    "ask": "Given nums and binary s with tokens at s[i]='1', each token may stay or shift left one index with at most one token per index; return the maximum sum of covered nums[j].",
+    "concepts": [
+      "greedy assignment",
+      "matching"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Process positions from right to left, assigning each token to itself if free else to its left neighbor.",
+      "Greedy from the right avoids conflicts and maximizes coverage."
+    ],
+    "pitfall": "Allowing two tokens to occupy the same index."
+  }
+]

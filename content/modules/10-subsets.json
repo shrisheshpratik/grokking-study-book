@@ -1,0 +1,61 @@
+{
+  "num": 10,
+  "id": "subsets",
+  "title": "Subsets",
+  "tagline": "The power set in three styles — cascading, take/skip backtracking, and bitmask — with dedup rules that keep duplicates out without a set.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["D1", "D2", "D3", "J2"],
+  "sections": [
+    {
+      "h": "Three generators, one output",
+      "md": "All subsets of n elements = 2^n sets; emitting them costs O(n·2^n) inherently (output size). Three styles:\n\n1. **Cascading (iterative)**: start [[]]; for each x, append x-copies of every existing subset. Doubles each round.\n2. **Backtracking (take/skip or start-loop)**: DFS decides inclusion per element; path is the current subset; record at every node (not just leaves).\n3. **Bitmask**: for mask in 0..2^n−1, subset = elements whose bit is set. Cleanest for n ≤ 20 and for subset-DP later (E9).\n\nChoose cascading for simplicity, backtracking when you must PRUNE (sum constraints, duplicates), bitmask when subsets feed a DP."
+    },
+    {
+      "h": "The start-index loop and the dedup rule",
+      "md": "Backtracking subsets use a start index so elements are chosen in increasing index order (each subset once). With DUPLICATES in the input: sort, then at the same recursion depth skip a value equal to the previous candidate:\n\n```python\nfor i in range(start, n):\n    if i > start and a[i] == a[i-1]:\n        continue\n```\nWhy it works: duplicate branches differ only in WHICH copy was taken first; forcing copies to be taken in left-to-right order keeps exactly one representative. Note `i > start` (same depth), NOT `i > 0` — deeper levels may legitimately reuse the value after an earlier copy was taken on the path.",
+      "viz": {
+        "type": "tree",
+        "title": "Subsets of [1,2,2]: dedup at equal-depth siblings",
+        "height": 250,
+        "speed": 1600,
+        "frames": [
+          { "nodes": [{ "id": "r", "x": 380, "y": 40, "v": "[]", "s": "hl" }], "edges": [], "note": "Root records the empty subset." },
+          { "nodes": [{ "id": "r", "x": 380, "y": 40, "v": "[]" }, { "id": "a", "x": 180, "y": 110, "v": "[1]", "s": "hl" }, { "id": "b", "x": 380, "y": 110, "v": "[2]", "s": "hl" }, { "id": "c", "x": 580, "y": 110, "v": "[2']", "s": "bad", "lbl": "skipped: same depth, same value", "lc": "rd" }], "edges": [["r", "a"], ["r", "b"], ["r", "c"]], "note": "Depth-1 siblings: second '2' skipped (i > start and equal)." },
+          { "nodes": [{ "id": "r", "x": 380, "y": 40, "v": "[]" }, { "id": "a", "x": 180, "y": 110, "v": "[1]" }, { "id": "b", "x": 380, "y": 110, "v": "[2]" }, { "id": "c", "x": 580, "y": 110, "v": "[2']", "s": "dim" }, { "id": "ab", "x": 120, "y": 190, "v": "[1,2]", "s": "hl" }, { "id": "ab2", "x": 250, "y": 190, "v": "[1,2']", "s": "bad", "lbl": "skipped", "lc": "rd" }, { "id": "bb", "x": 380, "y": 190, "v": "[2,2']", "s": "ok", "lbl": "allowed: deeper level", "lc": "gr" }], "edges": [["r", "a"], ["r", "b"], ["r", "c"], ["a", "ab"], ["a", "ab2"], ["b", "bb"]], "note": "Under [1]: second 2 skipped. Under [2]: taking the other 2 is a DEEPER choice → allowed ([2,2])." },
+          { "nodes": [{ "id": "r", "x": 380, "y": 40, "v": "[]", "s": "ok" }, { "id": "a", "x": 180, "y": 110, "v": "[1]", "s": "ok" }, { "id": "b", "x": 380, "y": 110, "v": "[2]", "s": "ok" }, { "id": "ab", "x": 120, "y": 190, "v": "[1,2]", "s": "ok" }, { "id": "bb", "x": 380, "y": 190, "v": "[2,2]", "s": "ok" }, { "id": "abb", "x": 120, "y": 240, "v": "[1,2,2]", "s": "ok" }], "edges": [["r", "a"], ["r", "b"], ["a", "ab"], ["b", "bb"], ["ab", "abb"]], "note": "Final: [], [1], [2], [1,2], [2,2], [1,2,2] — 6 distinct, no set needed." }
+        ]
+      }
+    },
+    {
+      "h": "Combinations, permutation cousins, and bitmask enumeration",
+      "md": "- **Combinations (n choose k)**: same start-loop, record only at depth k; prune when remaining elements < needed.\n- **Permutations**: order matters → used[] or swap style (D3), not start-index.\n- **Bitmask enumeration**: `for mask in range(1<<n)`; and submask loops `sub=(sub-1)&mask` for subset-DP (E9/J2).\n- **Letter combinations / cascading with choices**: each position contributes a set of options — cascading generalizes to product-of-choices.\n\n:::trap Count vs list\nIf only the NUMBER of subsets with a property is asked, do NOT enumerate: DP (E1/E2) or combinatorics. Enumeration is for 'return all'.\n:::"
+    },
+    {
+      "h": "Pruning and complexity honesty",
+      "md": "Backtracking subsets with a sum bound: sort candidates; break the loop when the running sum exceeds the target (all later candidates are larger). This turns exponential into 'exponential only where necessary'. State the complexity honestly: O(n·2^n) output-bound; pruning improves constants/average, not the worst-case class.\n\nSpace: path O(n), recursion O(n), output O(n·2^n). Iterative cascading uses O(n·2^n) working memory — mention the trade-off."
+    }
+  ],
+  "template": {
+    "title": "Cascading / backtracking+dedup / bitmask",
+    "src": "def subsets_cascade(a):\n    res = [[]]\n    for x in a:\n        res += [s + [x] for s in res]\n    return res\n\ndef subsets_dedup(a):\n    a.sort()\n    res, path = [], []\n    def dfs(start):\n        res.append(path[:])\n        for i in range(start, len(a)):\n            if i > start and a[i] == a[i-1]:\n                continue\n            path.append(a[i])\n            dfs(i + 1)\n            path.pop()\n    dfs(0)\n    return res\n\ndef subsets_bits(a):\n    n = len(a)\n    return [[a[i] for i in range(n) if m >> i & 1]\n            for m in range(1 << n)]"
+  },
+  "complexity": [
+    ["All subsets (any style)", "O(n · 2^n)", "O(n · 2^n) output"],
+    ["With sum pruning", "output-bound, better average", "O(n) stack"],
+    ["Bitmask enumeration", "O(n · 2^n)", "O(n) per mask"]
+  ],
+  "pitfalls": [
+    "Dedup condition i > 0 instead of i > start (kills valid deeper repeats).",
+    "Recording subsets only at leaves (misses intermediate subsets).",
+    "Forgetting path.pop() (backtracking restore) or appending path by reference.",
+    "Using start-index style for permutations (order matters → used[]/swap).",
+    "Enumerating when only a count is asked.",
+    "Unsorted input with the dedup rule (rule requires sorted equals adjacency)."
+  ],
+  "selfTest": [
+    { "q": "Why does 'i > start and a[i]==a[i-1]' remove exactly the duplicate branches?", "a": "Equal-valued siblings at one depth represent choosing copy #2 before copy #1; forbidding that keeps one canonical order per multiset, while deeper reuse remains legal." },
+    { "q": "Cascading invariant after processing i elements?", "a": "res holds exactly all 2^i subsets of the first i elements." },
+    { "q": "When is bitmask style preferable?", "a": "n ≤ 20 and subsets feed further computation (subset DP, submask sums), or when an iterative, index-arithmetic formulation is clearer." }
+  ],
+  "problems": []
+}

@@ -1,0 +1,710 @@
+[
+ {
+  "name": "Redundant Connection",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/redundant-connection",
+  "difficulty": "Medium",
+  "ask": "Given an undirected graph that started as a tree on n labeled nodes plus exactly one extra edge, return the edge (last in input order if multiple) whose removal restores a valid tree; edges are pairs of node labels.",
+  "concepts": [
+   "DSU",
+   "cycle edge",
+   "undirected graph"
+  ],
+  "atlas": [
+   "H8",
+   "H2"
+  ],
+  "hints": [
+   "Which edge, when added, would connect two vertices already in the same component?",
+   "Process edges in given order; the first edge whose endpoints already share a root is the redundant one."
+  ],
+  "pitfall": "Using recursive find on deep chains can hit recursion limits; use iterative path halving."
+ },
+ {
+  "name": "Number of Islands",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-islands",
+  "difficulty": "Medium",
+  "ask": "Given an m x n binary grid where 1 is land and 0 is water, count the number of 4-directionally connected islands; the grid may be modified in place.",
+  "concepts": [
+   "grid components",
+   "DSU or DFS",
+   "4-neighbor"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Each land cell is a node; adjacency is horizontal/vertical; islands are connected components.",
+   "Union each land cell with its right and down land neighbors, then count distinct roots."
+  ],
+  "pitfall": "Forgetting to skip water cells or counting a single cell as multiple components."
+ },
+ {
+  "name": "Most Stones Removed with Same Row or Column",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/most-stones-removed-with-same-row-or-column",
+  "difficulty": "Medium",
+  "ask": "Given stones at integer coordinates, you may remove a stone if another stone shares its row or column; return the maximum number of stones removable so that at least one stone remains per connected group.",
+  "concepts": [
+   "DSU",
+   "row/col grouping",
+   "connected components"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Stones sharing a row or column belong to one group; removals can clear all but one per group.",
+   "Union stones by their row index and column index (offset columns), then answer is n minus number of groups."
+  ],
+  "pitfall": "Mapping row and column indices into the same id space without an offset, causing collisions."
+ },
+ {
+  "name": "Longest Consecutive Sequence",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-consecutive-sequence",
+  "difficulty": "Medium",
+  "ask": "Given an unsorted array of integers, return the length of the longest run of consecutive values; the array may contain duplicates and values can be negative.",
+  "concepts": [
+   "DSU",
+   "consecutive values",
+   "hash set"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Two numbers are in the same chain if they differ by one; component size is run length.",
+   "Union x with x+1/x-1 when present, or use a hash set and expand each run's endpoints."
+  ],
+  "pitfall": "Sorting first is O(n log n) and misses the O(n) requirement; DSU without rank degenerates."
+ },
+ {
+  "name": "Last Day Where You Can Still Cross",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/last-day-where-you-can-still-cross",
+  "difficulty": "Hard",
+  "ask": "Given a grid that floods one cell per day from a list, find the last day you can still walk from the top row to the bottom row moving through unflooded land cells (4-directional).",
+  "concepts": [
+   "DSU",
+   "reverse time",
+   "grid connectivity"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Flooding only adds water; connectivity only shrinks forward but grows backward.",
+   "Process days in reverse, adding land cells back and unioning with neighbors; first day top and bottom connect is the answer."
+  ],
+  "pitfall": "Binary searching days and rebuilding the grid each check is O(n log n) BFS; reverse DSU is cleaner but needs virtual top/bottom nodes."
+ },
+ {
+  "name": "Regions Cut by Slashes",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/regions-cut-by-slashes",
+  "difficulty": "Medium",
+  "ask": "Given an n x n grid of characters (' ', '/', '\\'), count the number of regions the slashes divide the square into, treating each cell as split into four triangles.",
+  "concepts": [
+   "DSU",
+   "cell subdivision",
+   "cycle regions"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Split each cell into four triangles and union the ones a slash does not separate.",
+   "Count regions as the number of distinct roots after unioning triangles across cell boundaries."
+  ],
+  "pitfall": "Mishandling backslash escaping or unioning the wrong triangle pairs per slash type."
+ },
+ {
+  "name": "Accounts Merge",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/accounts-merge",
+  "difficulty": "Medium",
+  "ask": "Given accounts where each has a name followed by emails, merge accounts sharing at least one email (same name required implicitly), and output one row per person with name plus sorted unique emails.",
+  "concepts": [
+   "DSU",
+   "email grouping",
+   "sorted output"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Emails are the identities; an account links all its emails into one set.",
+   "Union emails within each account, then group emails by root and sort within each group."
+  ],
+  "pitfall": "Forgetting to map emails to integer ids or dropping the account name when grouping."
+ },
+ {
+  "name": "Minimize Malware Spread",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-malware-spread",
+  "difficulty": "Hard",
+  "ask": "Given an adjacency matrix of a network and an initial list of infected nodes, removing one node from the initial list can save its whole component if that component has no other infected node; return the node to remove to minimize final spread (smallest index on tie).",
+  "concepts": [
+   "DSU",
+   "component sizes",
+   "single-source infection"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "A component with exactly one initially infected node is fully saveable by removing that node.",
+   "Compute component sizes and infected counts per component; pick the largest saveable component's infected node."
+  ],
+  "pitfall": "Removing a node from a component with multiple infected nodes saves nothing."
+ },
+ {
+  "name": "Evaluate Division",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/evaluate-division",
+  "difficulty": "Medium",
+  "ask": "Given equations a/b = value and queries c/d, return each query's value or -1.0 if it cannot be determined; variables are strings and equations are directed ratios.",
+  "concepts": [
+   "weighted DSU",
+   "ratio edges",
+   "path product"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "An equation a/b = v means a and b are connected with a multiplicative weight.",
+   "Use weighted DSU storing each node's ratio to its root; query is ratio of roots if same component."
+  ],
+  "pitfall": "Using unweighted DSU and losing the ratio, or mishandling division by zero / unknown variables."
+ },
+ {
+  "name": "Find if Path Exists in Graph",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-if-path-exists-in-graph",
+  "difficulty": "Easy",
+  "ask": "Given n labeled vertices 0..n-1 and a list of undirected edges, determine whether a path exists from a source vertex to a destination vertex.",
+  "concepts": [
+   "DSU",
+   "connectivity query",
+   "undirected graph"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Connectivity in an undirected graph is an equivalence relation; same component means reachable.",
+   "Union all edges, then check if source and destination have the same root."
+  ],
+  "pitfall": "Assuming directed reachability or forgetting isolated vertices as singleton components."
+ },
+ {
+  "name": "The Skyline Problem",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/the-skyline-problem",
+  "difficulty": "Hard",
+  "ask": "Given buildings as [left, right, height] rectangles on flat ground, return the skyline outline as a list of [x, height] points where height changes, ending at height 0.",
+  "concepts": [
+   "sweep line",
+   "priority queue",
+   "skyline"
+  ],
+  "atlas": [
+   "A20"
+  ],
+  "hints": [
+   "Events are building starts and ends; the active set's max height defines the current skyline.",
+   "Sweep left to right, adding heights on start and removing on end, recording changes when the max changes."
+  ],
+  "pitfall": "Removing a height from a multiset incorrectly or missing the final drop to zero."
+ },
+ {
+  "name": "Similar String Groups",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/similar-string-groups",
+  "difficulty": "Hard",
+  "ask": "Given strings that are all anagrams of each other, two are similar if identical or differ by swapping at most two characters; count the number of similarity groups where similarity is transitive via chains.",
+  "concepts": [
+   "DSU",
+   "similarity graph",
+   "transitive groups"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Similarity is an edge; groups are connected components of this similarity graph.",
+   "Union strings that are similar (or similar to at least one other), then count distinct roots."
+  ],
+  "pitfall": "Checking all pairs is O(n^2 * L); optimize similarity check but avoid assuming direct similarity to every member."
+ },
+ {
+  "name": "Optimize Water Distribution in a Village",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/optimize-water-distribution-in-a-village",
+  "difficulty": "Hard",
+  "ask": "Given well costs per house and pipe costs between houses, supply water to every house at minimum total cost; wells and pipes are both optional edges in a connected network.",
+  "concepts": [
+   "MST",
+   "virtual source node",
+   "Kruskal"
+  ],
+  "atlas": [
+   "H8",
+   "H12"
+  ],
+  "hints": [
+   "A well is an edge from a virtual source node to a house with the well cost.",
+   "Sort all edges (pipes plus virtual well edges) and add with DSU until all houses connect."
+  ],
+  "pitfall": "Treating wells and pipes as separate problems instead of one MST with a virtual node."
+ },
+ {
+  "name": "Number of Islands II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-islands-ii",
+  "difficulty": "Hard",
+  "ask": "Starting from an all-water m x n grid, process add-land operations at given positions and return the island count after each operation.",
+  "concepts": [
+   "DSU",
+   "online land addition",
+   "incremental count"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Each new land cell may merge with up to four land neighbors; track count as unions succeed.",
+   "Use a DSU over flattened cell indices and a visited set; decrement count on each successful union with a neighbor."
+  ],
+  "pitfall": "Double-counting duplicate positions or forgetting to mark a cell as land before unioning."
+ },
+ {
+  "name": "Largest Component Size by Common Factor",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/largest-component-size-by-common-factor",
+  "difficulty": "Hard",
+  "ask": "Given unique positive integers, build a graph connecting two numbers if they share a factor > 1, and return the size of the largest connected component.",
+  "concepts": [
+   "DSU",
+   "prime factor grouping",
+   "component size"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Numbers sharing a prime factor are connected; union numbers via their prime factors.",
+   "Map each prime to a representative number and union; the largest component size is the answer."
+  ],
+  "pitfall": "Unioning numbers directly is O(n^2); factor each number and union by prime instead."
+ },
+ {
+  "name": "Power Grid Maintenance",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/power-grid-maintenance",
+  "difficulty": "Medium",
+  "ask": "Given stations connected by an undirected network, process queries: type 1 returns x if online else the smallest online station in x's original component (or -1); type 2 takes station x offline permanently.",
+  "concepts": [
+   "DSU components",
+   "offline queries",
+   "min online"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Components are fixed by the original graph; only online/offline status changes.",
+   "Union once to label components, then per component maintain a sorted set of online stations for type-1 min queries."
+  ],
+  "pitfall": "Recomputing components per query or using DSU to handle deletions (DSU doesn't support deletion)."
+ },
+ {
+  "name": "Number of Operations to Make Network Connected",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-operations-to-make-network-connected",
+  "difficulty": "Medium",
+  "ask": "Given n computers and a list of cables, you may move a cable between any pair; return the minimum moves to connect all computers, or -1 if there are fewer than n-1 cables.",
+  "concepts": [
+   "DSU",
+   "components count",
+   "redundant cables"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Each successful union reduces components by one; extra cables within a component are movable.",
+   "If cables < n-1 return -1; otherwise answer is (number of components - 1)."
+  ],
+  "pitfall": "Counting components without first unioning all edges, or ignoring the cable-count impossibility check."
+ },
+ {
+  "name": "Find Latest Group of Size M",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-latest-group-of-size-m",
+  "difficulty": "Medium",
+  "ask": "Given a permutation arr of 1..n, bits at positions arr[i-1] turn to 1 one at a time; a group is a maximal contiguous run of 1s. Return the last step at which some group has length exactly m, or -1.",
+  "concepts": [
+   "DSU",
+   "interval merging",
+   "group sizes"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Turning a 0 to 1 merges with any adjacent 1-runs; track run sizes.",
+   "Union the new position with left/right neighbors if they are 1, updating a size count; check when any component has size m."
+  ],
+  "pitfall": "Using a boolean array and scanning all runs each step instead of maintaining sizes."
+ },
+ {
+  "name": "Sentence Similarity II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sentence-similarity-ii",
+  "difficulty": "Medium",
+  "ask": "Given two sentences and a list of similar word pairs (transitive, symmetric, reflexive), determine whether the sentences have equal length and each corresponding word is similar.",
+  "concepts": [
+   "DSU",
+   "equivalence classes",
+   "word similarity"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Similarity is an equivalence relation, so words fall into disjoint sets.",
+   "Union all similar pairs, then verify same length and same root for each word pair (a word is similar to itself)."
+  ],
+  "pitfall": "Treating similarity as non-transitive like Sentence Similarity I."
+ },
+ {
+  "name": "The Earliest Moment When Everyone Become Friends",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/the-earliest-moment-when-everyone-become-friends",
+  "difficulty": "Medium",
+  "ask": "Given timestamped friendship logs among n people where friendship is symmetric and transitive, return the earliest timestamp at which all n people are in one connected group, or -1.",
+  "concepts": [
+   "DSU",
+   "timestamped unions",
+   "full connectivity"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Sort logs by timestamp, then union people; the moment components drop to one is the answer.",
+   "Track component count; return the timestamp of the union that makes count 1."
+  ],
+  "pitfall": "Not sorting by timestamp or returning the last union instead of the one that first connects everyone."
+ },
+ {
+  "name": "Minimize Hamming Distance After Swap Operations",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-hamming-distance-after-swap-operations",
+  "difficulty": "Medium",
+  "ask": "Given source and target arrays and allowed index swaps (unlimited, transitive), return the minimum Hamming distance achievable by swapping source elements.",
+  "concepts": [
+   "DSU",
+   "index components",
+   "frequency matching"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Allowed swaps define connected components of indices; values can move freely within a component.",
+   "For each component, compare multiset of source values to target values; unmatched counts contribute to distance."
+  ],
+  "pitfall": "Swapping values across components or counting positions instead of value frequencies."
+ },
+ {
+  "name": "GCD Sort of an Array",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/gcd-sort-of-an-array",
+  "difficulty": "Hard",
+  "ask": "Given an array, you may swap elements at indices i and j if gcd(nums[i], nums[j]) > 1; determine whether the array can be sorted ascending.",
+  "concepts": [
+   "DSU",
+   "gcd connectivity",
+   "sortability check"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Indices whose values share a factor > 1 can exchange values freely.",
+   "Union indices by common prime factors, then check each value can reach its sorted position's component."
+  ],
+  "pitfall": "Unioning values instead of indices, or checking gcd between all pairs O(n^2)."
+ },
+ {
+  "name": "Amount of New Area Painted Each Day",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/amount-of-new-area-painted-each-day",
+  "difficulty": "Hard",
+  "ask": "Given daily paint intervals [start, end], return how much new (unpainted) length is painted each day; previously painted portions are not repainted.",
+  "concepts": [
+   "DSU",
+   "interval painting",
+   "next unpainted pointer"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "After painting a unit, it should point to the next unpainted unit to skip it later.",
+   "Use DSU where each painted position's parent points to the next unpainted position; count newly painted units."
+  ],
+  "pitfall": "Iterating every unit in large intervals causing O(range) blowup without union skipping."
+ },
+ {
+  "name": "Minimum Time for K Connected Components",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-for-k-connected-components",
+  "difficulty": "Medium",
+  "ask": "Given n nodes and edges each removed at a given time, starting with all edges present, find the earliest time the graph has at least k connected components.",
+  "concepts": [
+   "DSU",
+   "reverse time",
+   "edge removals"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Edges only disappear forward; components only grow, so reverse the process.",
+   "Sort edges by removal time descending, add them back with DSU, and find when components drop to k."
+  ],
+  "pitfall": "Processing removals forward and trying to split components (DSU cannot split)."
+ },
+ {
+  "name": "Minimum Score of a Path Between Two Cities",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-score-of-a-path-between-two-cities",
+  "difficulty": "Medium",
+  "ask": "Given n cities and bidirectional roads with lengths, the score of a path is the minimum road length along it; return the minimum possible score from city 1 to city n (revisiting allowed).",
+  "concepts": [
+   "DSU",
+   "component min edge",
+   "connectivity"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "If 1 and n are connected, any edge in their component can be included in some walk.",
+   "The answer is the minimum edge weight among all edges in the component containing 1 and n."
+  ],
+  "pitfall": "Running Dijkstra for shortest path instead of recognizing the minimax walk property."
+ },
+ {
+  "name": "Minimum Cost Walk in Weighted Graph",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-walk-in-weighted-graph",
+  "difficulty": "Hard",
+  "ask": "Given an undirected weighted graph and queries (s, t), the cost of a walk is the bitwise AND of traversed edge weights; return the minimum cost walk from s to t (or -1), allowing revisits.",
+  "concepts": [
+   "DSU",
+   "bitwise AND",
+   "component closure"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Within a connected component you can traverse cycles to AND in more edges, only reducing cost.",
+   "Answer is the AND of all edge weights in s's component if s and t connect, else -1."
+  ],
+  "pitfall": "Assuming simple paths; revisits let you include every edge of the component."
+ },
+ {
+  "name": "Count Connected Components in LCM Graph",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-connected-components-in-lcm-graph",
+  "difficulty": "Hard",
+  "ask": "Given unique positive integers and a threshold, connect two numbers if their lcm <= threshold; return the number of connected components.",
+  "concepts": [
+   "DSU",
+   "LCM edges",
+   "divisor grouping"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Edges depend on lcm; enumerating all pairs is too slow for large n.",
+   "Group numbers by shared divisors/multiples up to threshold and union those groups."
+  ],
+  "pitfall": "O(n^2) pair checks or ignoring that lcm can overflow."
+ },
+ {
+  "name": "Properties Graph",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/properties-graph",
+  "difficulty": "Medium",
+  "ask": "Given n property arrays and threshold k, connect two vertices if their arrays share at least k distinct values; return the number of connected components.",
+  "concepts": [
+   "DSU",
+   "shared values",
+   "component count"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "An edge exists based on intersection size >= k between two property sets.",
+   "Union vertices sharing enough values (or union via value buckets), then count roots."
+  ],
+  "pitfall": "O(n^2 * m) pairwise comparisons without pruning or using value-to-vertices maps."
+ },
+ {
+  "name": "Incremental Even-Weighted Cycle Queries",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/incremental-even-weighted-cycle-queries",
+  "difficulty": "Hard",
+  "ask": "Starting from an empty graph on n vertices, add edges (weight 0/1) one by one; an edge is added only if it does not create an odd-weight cycle. Return how many edges are added.",
+  "concepts": [
+   "bipartite DSU",
+   "parity",
+   "odd cycle"
+  ],
+  "atlas": [
+   "H8",
+   "H2"
+  ],
+  "hints": [
+   "A graph is bipartite iff it has no odd cycle; weights encode parity of path sums.",
+   "Use DSU with parity (weighted by mod 2); add edge only if endpoints have compatible parity."
+  ],
+  "pitfall": "Ignoring that weight 0 vs 1 flips parity requirements, or using unweighted DSU."
+ },
+ {
+  "name": "Remove Maximum Edges to Keep Graph Fully Traversable",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/remove-maximum-edges-to-keep-graph-fully-traversable",
+  "difficulty": "Hard",
+  "ask": "Given n nodes and typed edges (Alice-only, Bob-only, both), remove as many edges as possible while keeping the graph fully traversable for both Alice and Bob.",
+  "concepts": [
+   "DSU",
+   "two agents",
+   "type-3 priority"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Type-3 edges serve both; use them first to connect components for both DSUs.",
+   "Process type 3 before types 1/2, unioning in both DSUs when possible; count removals."
+  ],
+  "pitfall": "Processing type-1/2 before type-3, wasting shared edges."
+ },
+ {
+  "name": "Count Unreachable Pairs of Nodes in an Undirected Graph",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-unreachable-pairs-of-nodes-in-an-undirected-graph",
+  "difficulty": "Medium",
+  "ask": "Given n nodes and undirected edges, return the number of distinct node pairs with no path between them.",
+  "concepts": [
+   "DSU",
+   "component sizes",
+   "pair counting"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Unreachable pairs are pairs in different components.",
+   "Compute component sizes via DSU, then sum size_i * (n - size_i) / 2 over components."
+  ],
+  "pitfall": "Double counting pairs or using n*(n-1)/2 minus reachable without component sizes."
+ },
+ {
+  "name": "Maximize Alternating Sum Using Swaps",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-alternating-sum-using-swaps",
+  "difficulty": "Hard",
+  "ask": "Given an array and allowed index swaps (transitive), maximize the alternating sum sum_{i} (-1)^i nums[i] after any number of swaps.",
+  "concepts": [
+   "DSU",
+   "index components",
+   "greedy placement"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Swappable indices form components; values can be permuted freely within each.",
+   "Within each component, assign larger values to even positions and smaller to odd positions."
+  ],
+  "pitfall": "Sorting globally instead of per component, violating swap constraints."
+ },
+ {
+  "name": "Redundant Connection II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/redundant-connection-ii",
+  "difficulty": "Hard",
+  "ask": "A rooted tree on n nodes gained one extra directed edge; given all n directed edges, return the edge to remove so the result is a valid rooted tree (last in input if multiple).",
+  "concepts": [
+   "DSU",
+   "directed cycle",
+   "in-degree 2"
+  ],
+  "atlas": [
+   "H8",
+   "H2"
+  ],
+  "hints": [
+   "The extra edge either creates a node with in-degree 2 or a directed cycle (or both).",
+   "Candidate edges are the second incoming edge to any in-degree-2 node plus cycle edges; test removals."
+  ],
+  "pitfall": "Applying the undirected redundant-connection DSU directly to the directed case."
+ },
+ {
+  "name": "Groups of Strings",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/groups-of-strings",
+  "difficulty": "Hard",
+  "ask": "Given strings of distinct lowercase letters, two are connected if one can become the other by at most one add/delete/replace; return [number of groups, max group size].",
+  "concepts": [
+   "DSU",
+   "edit distance 1",
+   "bitmask"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Connectivity is edit distance <= 1; groups are connected components.",
+   "Represent each string as a bitmask of letters and union strings differing by one letter (add/delete/replace)."
+  ],
+  "pitfall": "O(n^2 * L) pairwise checks without bitmask neighbor enumeration."
+ },
+ {
+  "name": "Minimum Cost to Repair Edges to Traverse a Graph",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-repair-edges-to-traverse-a-graph",
+  "difficulty": "Medium",
+  "ask": "Given n nodes, repairable edges with costs, and a budget of at most k edges, find the minimum money C such that node 0 can reach node n-1 using only edges with cost <= C and at most k edges; return -1 if impossible.",
+  "concepts": [
+   "binary search",
+   "BFS layers",
+   "threshold cost"
+  ],
+  "atlas": [
+   "B3",
+   "H3"
+  ],
+  "hints": [
+   "For a fixed C, only edges with cost <= C are usable; check reachability within k edges.",
+   "Binary search on C and BFS with a depth limit k for each candidate."
+  ],
+  "pitfall": "Ignoring the at-most-k-edges constraint or binary searching without monotonic feasibility."
+ },
+ {
+  "name": "Maximum Segment Sum After Removals",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-segment-sum-after-removals",
+  "difficulty": "Hard",
+  "ask": "Given an array nums and removal queries, after each removal mark that index removed and report the maximum sum of a contiguous segment of non-removed elements (0 if none).",
+  "concepts": [
+   "DSU",
+   "reverse additions",
+   "segment sums"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Removals only shrink segments; process in reverse to turn removals into additions.",
+   "Reverse the queries, union added positions with neighbors, and track component sums; reverse the answers."
+  ],
+  "pitfall": "Trying to split segments on removal (DSU cannot split) instead of reversing."
+ },
+ {
+  "name": "Check for Contradictions in Equations",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/check-for-contradictions-in-equations",
+  "difficulty": "Hard",
+  "ask": "Given equations A_i / B_i = value_i, return true if any two equations contradict each other (same variables imply different ratios).",
+  "concepts": [
+   "weighted DSU",
+   "equation consistency",
+   "ratio check"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Equalities create connected components with relative ratios; a contradiction is a conflicting ratio within one component.",
+   "Union all equations with weights, then verify no equation conflicts with the stored ratio."
+  ],
+  "pitfall": "Using unweighted DSU and ignoring the numeric values, or mishandling transitive ratios."
+ }
+]

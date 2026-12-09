@@ -1,0 +1,62 @@
+{
+  "num": 30,
+  "id": "monotonic-stack",
+  "title": "Monotonic Stack",
+  "tagline": "A stack kept in value order resolves 'next greater/smaller' for a whole suffix in O(1) amortized — each index pushes and pops once.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["A10", "A9", "E14"],
+  "sections": [
+    {
+      "h": "The waiting-room invariant",
+      "md": "The stack holds indices whose answer (next greater, say) has NOT appeared yet, in **decreasing value order**. When a new value x arrives, every waiting index with value < x has just found its answer = x; pop them all and record. Then push i.\n\nWhy decreasing order is forced: if a smaller value sat above a larger one, the larger would already have been resolved when the smaller arrived — contradiction. The invariant is self-maintaining.\n\nAmortized O(n): each index enters once, leaves once. The inner while is not quadratic (Foundations → amortized)."
+    },
+    {
+      "h": "The four directions and circular variants",
+      "md": "| Want | Stack order | Pop condition |\n|---|---|---|\n| next greater | decreasing | a[top] < x |\n| next smaller | increasing | a[top] > x |\n| previous greater | decreasing, scan right→left | same |\n| previous smaller | increasing, right→left | same |\n\nCircular (Next Greater II): iterate 2n steps with i % n, push only in first pass (or push indices modulo and clear answers carefully). Leftovers after the scan have answer −1 (or wrap value).\n\n**Strict vs non-strict**: use `<` vs `<=` depending on whether equal values count as 'greater' — duplicates change which index gets resolved; read the question."
+    },
+    {
+      "h": "Histogram, rain water, and rectangle sums",
+      "md": "- **Largest Rectangle in Histogram**: increasing stack of indices; on pop, height = a[popped], width = i − stack.top − 1 (the new top is the previous smaller). Sentinel 0 at both ends flushes the stack.\n- **Trapping Rain Water**: decreasing stack; on pop, water layer = (min(a[i], a[newtop]) − a[popped]) × width; or two-pointer maxima (A18) / prefix-max arrays.\n- **Maximal Rectangle**: per-row histogram heights + histogram routine.\n- **Sum of Subarray Minimums**: increasing stack counting contributions as (left span × right span) per element, with tie-breaking to avoid double count.\n\nThese are all 'resolve waiting elements when a boundary arrives' — the same skeleton with different payload arithmetic.",
+      "viz": {
+        "type": "stack",
+        "title": "Next greater on [2,1,3,2]: waiting room",
+        "height": 240,
+        "speed": 1400,
+        "frames": [
+          { "cells": ["2@0"], "hl": [0], "note": "i=0: push 0. Waiting: {2}." },
+          { "cells": ["2@0", "1@1"], "hl": [1], "note": "i=1: 1 < 2 → push 1 (decreasing order kept)." },
+          { "cells": ["3@2"], "ok": [0], "labels": [{ "at": 0, "t": "1 and 2 resolved → 3", "c": "gr" }], "note": "i=2: x=3 pops 1 (ans 3) and 2 (ans 3); push 2." },
+          { "cells": ["3@2", "2@3"], "hl": [1], "note": "i=3: 2 < 3 → push 3." },
+          { "cells": [], "labels": [{ "at": 0, "t": "leftovers 3,2 → answer −1", "c": "am" }], "note": "End: unresolved indices get −1. Answers: [3,3,−1,−1]. 4 pushes, 4 pops." }
+        ]
+      }
+    },
+    {
+      "h": "Monotonic deque: the window cousin",
+      "md": "Sliding Window Maximum (A9) keeps a DEQUE of indices, decreasing values, dropping out-of-window fronts. Same dominance argument: a newer, larger element makes older smaller ones useless forever. Jump Game VI / Constrained Subsequence Sum use the deque to optimize a DP transition over a window (E14): dp[i] = a[i] + max(dp[i−k..i−1]) in O(1) amortized.\n\n:::idea Trigger\n'next/previous greater/smaller', 'largest rectangle', 'water trapped', 'sum of subarray mins', 'window max', 'DP over sliding window' ⇒ monotonic stack/deque.\n:::"
+    }
+  ],
+  "template": {
+    "title": "Next greater / histogram / window max",
+    "src": "def next_greater(a):\n    res = [-1] * len(a); st = []\n    for i, x in enumerate(a):\n        while st and a[st[-1]] < x:\n            res[st.pop()] = x\n        st.append(i)\n    return res\n\ndef largest_rectangle(h):\n    h = [0] + h + [0]\n    st = []; best = 0\n    for i, x in enumerate(h):\n        while st and h[st[-1]] > x:\n            height = h[st.pop()]\n            width = i - st[-1] - 1\n            best = max(best, height * width)\n        st.append(i)\n    return best\n\nfrom collections import deque\ndef window_max(a, k):\n    dq = deque(); out = []\n    for i, x in enumerate(a):\n        while dq and a[dq[-1]] <= x: dq.pop()\n        dq.append(i)\n        if dq[0] <= i - k: dq.popleft()\n        if i >= k - 1: out.append(a[dq[0]])\n    return out"
+  },
+  "complexity": [
+    ["Next/prev greater/smaller", "O(n)", "O(n)"],
+    ["Histogram / rain / maximal rectangle", "O(n) / O(mn)", "O(n)"],
+    ["Window max / DP deque", "O(n)", "O(k)"]
+  ],
+  "pitfalls": [
+    "Stack order reversed for the question direction.",
+    "Histogram width using i − popped instead of i − newtop − 1.",
+    "Missing sentinels → leftover stack never flushed.",
+    "Circular variant double-counting answers in second pass.",
+    "Strict/non-strict inequality mismatch with duplicate semantics.",
+    "Deque: forgetting front expiry check."
+  ],
+  "selfTest": [
+    { "q": "Why must the waiting stack be decreasing for next-greater?", "a": "If a smaller value were above a larger, the larger would have been popped when the smaller arrived — the invariant is enforced by the pop rule itself." },
+    { "q": "Histogram: what is the width when index p pops at i?", "a": "i − st[-1] − 1: the new top is the previous smaller element, so the rectangle spans strictly between them." },
+    { "q": "Why is the inner while amortized O(n)?", "a": "Each index is pushed once and popped at most once across the entire scan." }
+  ],
+  "problems": []
+}

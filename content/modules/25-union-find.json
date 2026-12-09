@@ -1,0 +1,60 @@
+{
+  "num": 25,
+  "id": "union-find",
+  "title": "Union Find",
+  "tagline": "Disjoint Set Union: near-constant-time merge and same-set queries with path compression + union by rank.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["H8", "H12", "H2"],
+  "sections": [
+    {
+      "h": "The structure and its two optimizations",
+      "md": "parent[] forest; find(x) walks to root; union(a,b) links roots. Naive trees degenerate to chains; two fixes give ~O(α(n)) amortized:\n\n1. **Path compression** (or halving): during find, point nodes at grandparent/root — flattens future walks.\n2. **Union by rank/size**: attach shallower/smaller tree under deeper/larger — keeps height logarithmic.\n\nWith both, m operations cost O(m·α(n)) — effectively constant. State it as 'near O(1) amortized' in interviews."
+    },
+    {
+      "h": "What DSU answers (and what it doesn't)",
+      "md": "Answers: same-component? merge components; count components; detect cycle edge (union returns False when roots equal); component sizes/identities; connectivity under ONLINE edge additions.\n\nDoes NOT answer: paths, distances, deletions of edges (offline reverse-time tricks exist), directed reachability. If the question needs a path or shortest distance, use BFS/DFS/Dijkstra instead.\n\n**Redundant Connection**: the first edge whose union fails IS the answer (undirected). Directed variant needs extra care (in-degree 2 node / cycle detection)."
+    },
+    {
+      "h": "The classic reductions",
+      "md": "- **Number of Provinces / Connected Components**: union matrix edges; count roots.\n- **Accounts Merge**: union emails sharing an account; group by root; sort names/emails within group.\n- **Satisfiability of Equality Equations**: union all '=' pairs; then every '!=' must cross roots.\n- **Smallest String With Swaps**: union swappable index pairs; sort characters within each component; place back.\n- **Number of Islands II**: online land additions; union with neighbors; track count.\n- **Kruskal MST (H12)**: sort edges; union if different roots; stop at V−1.\n- **Graph Valid Tree**: n−1 edges + all unions succeed + single root.\n\n:::idea Trigger\n'Merge groups / same group? / connectivity as edges arrive / accounts / swaps / equations' ⇒ DSU. Static one-shot connectivity ⇒ DFS is equally fine.\n:::",
+      "viz": {
+        "type": "graph",
+        "title": "Union by rank + path compression",
+        "height": 220,
+        "speed": 1500,
+        "frames": [
+          { "nodes": [{ "id": 0, "x": 120, "y": 50, "v": 0 }, { "id": 1, "x": 120, "y": 130, "v": 1 }, { "id": 2, "x": 320, "y": 50, "v": 2 }, { "id": 3, "x": 320, "y": 130, "v": 3 }, { "id": 4, "x": 520, "y": 50, "v": 4 }], "edges": [[0, 1], [2, 3]], "labels": [{ "t": "sets {0,1}, {2,3}, {4}", "y": 195 }], "note": "Three components; roots 0, 2, 4." },
+          { "nodes": [{ "id": 0, "x": 120, "y": 50, "v": 0, "s": "hl" }, { "id": 1, "x": 120, "y": 130, "v": 1 }, { "id": 2, "x": 320, "y": 50, "v": 2, "s": "hl" }, { "id": 3, "x": 320, "y": 130, "v": 3 }, { "id": 4, "x": 520, "y": 50, "v": 4 }], "edges": [[0, 1], [2, 3], [0, 2, "hl"]], "labels": [{ "t": "union(1,3): roots 0,2 equal rank → 2 under 0", "y": 195 }], "note": "Rank tie broken arbitrarily; height grows by 1 only on ties." },
+          { "nodes": [{ "id": 0, "x": 120, "y": 50, "v": 0, "s": "ok" }, { "id": 1, "x": 60, "y": 130, "v": 1 }, { "id": 2, "x": 180, "y": 130, "v": 2 }, { "id": 3, "x": 320, "y": 130, "v": 3, "s": "hl", "lbl": "find(3) compresses", "lc": "cy" }, { "id": 4, "x": 520, "y": 50, "v": 4 }], "edges": [[0, 1], [0, 2], [2, 3], [0, 3, "hl"]], "labels": [{ "t": "find(3): 3→2→0; compression points 3 at 0", "y": 195 }], "note": "Future find(3) is one step. Amortized ~O(1)." }
+        ]
+      }
+    },
+    {
+      "h": "Implementation hygiene",
+      "md": "- Iterative find with halving avoids recursion limits on huge n.\n- Size array enables 'component size' queries and weighted DSU variants.\n- 0-based vs 1-based indexing: pick once.\n- Count components as n − successful unions.\n- For string/coordinate elements, map to ids via dict first (compression of identities).\n- Weighted DSU (offsets to root) handles 'difference constraints' / equations with values — awareness level."
+    }
+  ],
+  "template": {
+    "title": "DSU + accounts-merge skeleton",
+    "src": "class DSU:\n    def __init__(self, n):\n        self.p = list(range(n)); self.r = [0] * n; self.count = n\n    def find(self, x):\n        while self.p[x] != x:\n            self.p[x] = self.p[self.p[x]]\n            x = self.p[x]\n        return x\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb: return False\n        if self.r[ra] < self.r[rb]: ra, rb = rb, ra\n        self.p[rb] = ra\n        if self.r[ra] == self.r[rb]: self.r[ra] += 1\n        self.count -= 1\n        return True\n\nfrom collections import defaultdict\ndef accounts_merge(accounts):\n    email_id, id_email = {}, {}\n    dsu = DSU(0)\n    def nid(e):\n        if e not in email_id:\n            email_id[e] = len(email_id)\n            id_email[email_id[e]] = e\n            dsu.p.append(email_id[e]); dsu.r.append(0); dsu.count += 1\n        return email_id[e]\n    for acc in accounts:\n        first = nid(acc[1])\n        for e in acc[2:]:\n            dsu.union(first, nid(e))\n    groups = defaultdict(list)\n    for e, i in email_id.items():\n        groups[dsu.find(i)].append(e)\n    return [[accounts_name] + sorted(v) for v in groups.values()]  # name lookup omitted for brevity"
+  },
+  "complexity": [
+    ["m union/find ops", "O(m · α(n))", "O(n)"],
+    ["Kruskal with DSU", "O(E log E)", "O(V)"],
+    ["Accounts merge", "O(N · α + sorting)", "O(N)"]
+  ],
+  "pitfalls": [
+    "Recursive find on deep trees (recursion limit) — use halving loop.",
+    "Union without rank/size (chain degeneration).",
+    "Counting components by scanning roots each query (O(n) per query).",
+    "Using DSU for path/distance questions.",
+    "Forgetting to map non-integer identities to ids.",
+    "Redundant Connection directed variant treated as undirected."
+  ],
+  "selfTest": [
+    { "q": "What do compression and rank each prevent?", "a": "Compression flattens existing paths (future finds cheap); rank prevents tall trees at union time (height ≤ log n)." },
+    { "q": "Redundant Connection: which edge is the answer?", "a": "The first edge whose endpoints already share a root — union returns False." },
+    { "q": "Smallest String With Swaps: why DSU then sort?", "a": "Swappable indices form components; any permutation within a component is reachable, so sorted chars per component is optimal." }
+  ],
+  "problems": []
+}

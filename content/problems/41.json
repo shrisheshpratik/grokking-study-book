@@ -1,0 +1,136 @@
+[
+ {
+  "name": "Number Of Ways To Reconstruct A Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-ways-to-reconstruct-a-tree",
+  "difficulty": "Hard",
+  "ask": "Given pairs of nodes that are ancestor/descendant in a rooted tree, determine how many valid rooted trees exist, reporting 0, 1, or 2 (capped). A valid tree must contain all nodes, respect every given ancestry pair, and leave unpaired node pairs incomparable.",
+  "concepts": [
+   "ancestor relationships",
+   "tree validity",
+   "counting (capped at 2)"
+  ],
+  "atlas": [
+   "H13"
+  ],
+  "hints": [
+   "Each node's possible parent is any node that is an ancestor of all of its descendants in the given pairs; count candidates.",
+   "The count exceeds 1 only when a node has multiple candidate parents with no ancestor-descendant relation between them; cap at 2 as soon as it does."
+  ],
+  "pitfall": "Pairs encode transitive ancestry, not direct parent links, so intermediate nodes may be missing from the input."
+ },
+ {
+  "name": "Minimum Degree of a Connected Trio in a Graph",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-degree-of-a-connected-trio-in-a-graph",
+  "difficulty": "Hard",
+  "ask": "In an undirected graph, find a 3-clique (connected trio) minimizing the number of edges incident to at least one of its three vertices that are not internal to the trio; return -1 if no trio exists.",
+  "concepts": [
+   "triangles / 3-cliques",
+   "degree counting",
+   "dense graph enumeration"
+  ],
+  "atlas": [
+   "H14"
+  ],
+  "hints": [
+   "A connected trio is just a triangle; enumerate triangles efficiently using adjacency sets and a degree-based ordering.",
+   "For a triangle, sum the three vertex degrees and subtract 6, since each of the three internal edges is counted twice."
+  ],
+  "pitfall": "Forgetting that each internal edge contributes 2 to the degree sum, leading to double-counted external degree."
+ },
+ {
+  "name": "Maximum Employees to Be Invited to a Meeting",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-employees-to-be-invited-to-a-meeting",
+  "difficulty": "Hard",
+  "ask": "Each of n employees has exactly one favorite; seat a subset around a round table so every invited employee sits next to their favorite, and maximize the number invited.",
+  "concepts": [
+   "functional graph",
+   "cycles",
+   "round-table seating"
+  ],
+  "atlas": [
+   "H13"
+  ],
+  "hints": [
+   "Model favorites as a functional graph where each node points to one favorite; invited groups must form cycles, possibly with chains feeding into 2-cycles.",
+   "Cycles of length at least 3 can only include their own members, while 2-cycles can absorb chains hanging off both endpoints."
+  ],
+  "pitfall": "Treating every cycle like a 2-cycle and incorrectly attaching chains to cycles of length 3 or more."
+ },
+ {
+  "name": "Valid Arrangement of Pairs",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/valid-arrangement-of-pairs",
+  "difficulty": "Hard",
+  "ask": "Given directed pairs [start, end], arrange all of them so that for every consecutive pair the previous end equals the next start; a valid arrangement is guaranteed to exist, and any valid one may be returned.",
+  "concepts": [
+   "Eulerian path",
+   "Hierholzer",
+   "degree balance"
+  ],
+  "atlas": [
+   "H15"
+  ],
+  "hints": [
+   "Each given pair is a directed edge; chaining them end-to-start is exactly tracing a path that uses every edge once.",
+   "Use degree balance to find the start (out-degree one greater than in-degree), consume edges by popping from adjacency, record nodes on exit, then reverse."
+  ],
+  "pitfall": "Appending nodes on entry instead of exit scrambles the Euler path; also handle nodes with no outgoing edges."
+ },
+ {
+  "name": "Maximum Score of a Node Sequence",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-score-of-a-node-sequence",
+  "difficulty": "Hard",
+  "ask": "In an undirected graph with node scores, find four distinct nodes a-b-c-d with edges between consecutive nodes maximizing the sum of their scores; return -1 if no such sequence exists.",
+  "concepts": [
+   "4-node path",
+   "top-neighbor pruning",
+   "score maximization"
+  ],
+  "atlas": [
+   "H14"
+  ],
+  "hints": [
+   "Fix the middle edge (b, c); the best a is the highest-scoring neighbor of b excluding c, and the best d is the highest-scoring neighbor of c excluding b.",
+   "Precompute each node's top few neighbor scores so scanning middle edges stays linear in the number of edges."
+  ],
+  "pitfall": "Forgetting distinctness: the chosen a or d may coincide with the other middle node or with each other."
+ },
+ {
+  "name": "Find Champion II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-champion-ii",
+  "difficulty": "Medium",
+  "ask": "In a tournament where edges u to v mean u is stronger than v, return the unique team that no other team is stronger than, or -1 if there is no unique such champion.",
+  "concepts": [
+   "indegree",
+   "DAG",
+   "unique source"
+  ],
+  "atlas": [
+   "H13"
+  ],
+  "hints": [
+   "A champion is a node with in-degree 0 in the strength graph; uniqueness requires exactly one such node.",
+   "Because strength is transitive and antisymmetric, count in-degrees and return -1 whenever more than one node has in-degree 0."
+  ],
+  "pitfall": "Assuming the graph is connected; multiple in-degree-0 nodes mean no unique champion even if some are unreachable."
+ },
+ {
+  "name": "Maximum Hamming Distances",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-hamming-distances",
+  "difficulty": "Hard",
+  "ask": "Given an array of m-bit integers, for each element output the maximum Hamming distance between it and any element of the array.",
+  "concepts": [
+   "bitmask",
+   "SOS DP",
+   "complement matching"
+  ],
+  "atlas": [
+   "J2",
+   "J3"
+  ],
+  "hints": [
+   "Max Hamming distance from x equals m minus the minimum popcount of (x XOR y) over all y; equivalently find the closest array element to the bitwise complement of x.",
+   "With m at most 17, precompute presence and use subset (SOS) DP to answer nearest-present-mask queries for complements."
+  ],
+  "pitfall": "Brute force over all pairs is O(n^2) and too slow for n up to 2^m; precompute presence and DP instead."
+ }
+]

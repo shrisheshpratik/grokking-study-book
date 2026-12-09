@@ -1,0 +1,602 @@
+[
+  {
+    "name": "Palindrome Permutation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/palindrome-permutation",
+    "difficulty": "Easy",
+    "ask": "Given a string, decide whether its characters can be rearranged into a palindrome. Constraints: length up to about 10^3, lowercase letters.",
+    "concepts": ["frequency map", "parity count", "palindrome condition"],
+    "atlas": ["I1"],
+    "hints": ["What minimum running state determines whether the prefix can still become a palindrome?", "Track how many characters have an odd count; at most one odd is allowed."],
+    "pitfall": "Counting distinct characters instead of tracking odd/even parity of counts."
+  },
+  {
+    "name": "Valid Anagram",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/valid-anagram",
+    "difficulty": "Easy",
+    "ask": "Given two strings s and t, return true if t is an anagram of s (same multiset of characters). Constraints: lengths up to 10^3, lowercase letters.",
+    "concepts": ["frequency map", "multiset equality", "early length check"],
+    "atlas": ["I1"],
+    "hints": ["What single aggregate per character tells you if two prefixes match?", "Track character counts for one string and decrement for the other; all zeros means anagram."],
+    "pitfall": "Forgetting to check equal lengths before comparing counts."
+  },
+  {
+    "name": "Design Tic-Tac-Toe",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/design-tic-tac-toe",
+    "difficulty": "Medium",
+    "ask": "Design a tic-tac-toe game that supports placing a mark and checking whether a player has won, with O(1) per move. Board size n up to about 10^2.",
+    "concepts": ["row/col counters", "diagonal counters", "O(1) win check"],
+    "atlas": ["I1"],
+    "hints": ["What minimum running state determines a win after each move?", "Track per-row, per-column, and two diagonal counts for each player; a count reaching n means a win."],
+    "pitfall": "Scanning the whole board after every move instead of updating counters."
+  },
+  {
+    "name": "Group Anagrams",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/group-anagrams",
+    "difficulty": "Medium",
+    "ask": "Given an array of strings, group the anagrams together. Constraints: total characters up to 10^4, lowercase letters.",
+    "concepts": ["canonical signature", "hash map grouping", "sorted key"],
+    "atlas": ["I1"],
+    "hints": ["What key makes two strings collide iff they are anagrams?", "Track a map from a canonical signature (sorted string or count tuple) to the list of words."],
+    "pitfall": "Using the original string as the map key instead of its signature."
+  },
+  {
+    "name": "Maximum Frequency Stack",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-frequency-stack",
+    "difficulty": "Hard",
+    "ask": "Design a stack supporting push and pop where pop removes and returns the most frequent element, breaking ties by most recently pushed. Constraints: up to 10^4 operations.",
+    "concepts": ["frequency map", "stacks by frequency", "O(1) pop"],
+    "atlas": ["I1"],
+    "hints": ["What minimum state makes pop O(1) for the most frequent element?", "Track each value's count and a stack of values per frequency level; pop from the highest nonempty level."],
+    "pitfall": "Popping by recomputing the max frequency each time."
+  },
+  {
+    "name": "First Unique Character in a String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/first-unique-character-in-a-string",
+    "difficulty": "Easy",
+    "ask": "Given a string, find the index of the first character that appears exactly once, or -1 if none. Constraints: length up to 10^5, lowercase letters.",
+    "concepts": ["frequency count", "first occurrence index", "two-pass"],
+    "atlas": ["I1", "I3"],
+    "hints": ["What tracked value lets you know a character is unique without rescanning?", "Track counts in one pass and the first index per character; return the smallest index with count 1."],
+    "pitfall": "Returning the first character with count 1 by scanning positions but forgetting to store first occurrence."
+  },
+  {
+    "name": "Find All Anagrams in a String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-all-anagrams-in-a-string",
+    "difficulty": "Medium",
+    "ask": "Given strings s and p, return all start indices in s where a substring is an anagram of p. Constraints: lengths up to 10^4.",
+    "concepts": ["sliding window", "frequency map", "matched count"],
+    "atlas": ["A8", "I1"],
+    "hints": ["What window invariant tells you the current substring is an anagram of p?", "Track a frequency delta between window and p; a zero delta (or matched count) means an anagram."],
+    "pitfall": "Recomputing the full frequency map for every window position."
+  },
+  {
+    "name": "Longest Palindrome by Concatenating Two-Letter Words",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-palindrome-by-concatenating-two-letter-words",
+    "difficulty": "Medium",
+    "ask": "Given an array of two-letter words, form the longest palindrome by concatenating a subset (each word at most once) and return its length. Constraints: up to 10^3 words.",
+    "concepts": ["pair counts", "mirror words", "center word"],
+    "atlas": ["I1"],
+    "hints": ["What tracked counts of word pairs determine the palindrome length?", "Track counts of each two-letter word; pair mirrors, and allow one self-mirror word as the center."],
+    "pitfall": "Forgetting that a self-reverse word can occupy the middle only once."
+  },
+  {
+    "name": "Ransom Note",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/ransom-note",
+    "difficulty": "Easy",
+    "ask": "Given ransom_note and magazine, return true if ransom_note can be built from magazine letters, each used at most once. Constraints: lengths up to 10^3, lowercase letters.",
+    "concepts": ["frequency count", "multiset subset", "early exit"],
+    "atlas": ["I1"],
+    "hints": ["What tracked state decides if the note is still constructible?", "Track magazine letter counts and decrement as you consume note letters; any negative means impossible."],
+    "pitfall": "Checking membership instead of remaining counts for repeated letters."
+  },
+  {
+    "name": "Minimum Number of Pushes to Type Word II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-pushes-to-type-word-ii",
+    "difficulty": "Medium",
+    "ask": "Given a word, remap letters to keypad keys (any mapping) to minimize total pushes, where a key's nth letter costs n pushes. Constraints: length up to 10^3, lowercase letters.",
+    "concepts": ["frequency sort", "greedy assignment", "push cost"],
+    "atlas": ["I1"],
+    "hints": ["What tracked aggregate per letter determines the optimal assignment?", "Track letter frequencies, sort descending, and assign the most frequent letters to the cheapest push positions."],
+    "pitfall": "Assigning letters to keys without sorting by frequency first."
+  },
+  {
+    "name": "Rank Teams by Votes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rank-teams-by-votes",
+    "difficulty": "Medium",
+    "ask": "Given votes ranking all teams, sort teams by first-place votes, then second-place, etc., breaking final ties alphabetically. Constraints: up to 1000 voters, up to 26 teams.",
+    "concepts": ["position counts", "lexicographic tie-break", "custom comparator"],
+    "atlas": ["I1"],
+    "hints": ["What per-team tracked vector makes the ranking deterministic?", "Track, for each team, a count per rank position; compare vectors lexicographically, then by name."],
+    "pitfall": "Comparing only first-place votes and ignoring later positions."
+  },
+  {
+    "name": "Pairs of Songs With Total Durations Divisible by 60",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/pairs-of-songs-with-total-durations-divisible-by-60",
+    "difficulty": "Medium",
+    "ask": "Given song durations, count pairs (i < j) whose sum is divisible by 60. Constraints: up to 10^3 songs, durations up to 500.",
+    "concepts": ["modulo buckets", "complement counts", "pair counting"],
+    "atlas": ["I1"],
+    "hints": ["What tracked state lets you count valid pairs in one pass?", "Track counts of durations mod 60; for each song add the count of its complement (60 - r) mod 60."],
+    "pitfall": "Double-counting pairs by not enforcing i < j or mishandling remainder 0 and 30."
+  },
+  {
+    "name": "Count Anagrams",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-anagrams",
+    "difficulty": "Hard",
+    "ask": "Given a space-separated string, count distinct anagrams of the whole string modulo 10^9+7, where each word may be permuted independently. Constraints: length up to 10^3.",
+    "concepts": ["multinomial counting", "word-level anagrams", "modular arithmetic"],
+    "atlas": ["I1"],
+    "hints": ["What tracked counts per word determine the total anagram count?", "Track letter frequencies per word; multiply factorials of word lengths divided by repeated-letter factorials."],
+    "pitfall": "Treating the whole string as one anagram instead of per-word permutations."
+  },
+  {
+    "name": "Divide Array Into Increasing Sequences",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/divide-array-into-increasing-sequences",
+    "difficulty": "Hard",
+    "ask": "Given a sorted array and k, determine whether it can be partitioned into disjoint increasing subsequences each of length at least k. Constraints: length up to 10^3.",
+    "concepts": ["frequency threshold", "greedy partition", "consecutive duplicates"],
+    "atlas": ["I1"],
+    "hints": ["What tracked count makes the partition impossible?", "Track how many times each value appears; if any value occurs more than n/k times, partitioning is impossible."],
+    "pitfall": "Ignoring that equal values cannot share an increasing subsequence."
+  },
+  {
+    "name": "Max Consecutive Ones",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/max-consecutive-ones",
+    "difficulty": "Easy",
+    "ask": "Given a binary array, return the maximum number of consecutive 1s. Constraints: length up to 10^3.",
+    "concepts": ["running streak", "reset on zero", "max update"],
+    "atlas": ["I1"],
+    "hints": ["What single running value tracks the current streak?", "Track the current run of 1s, resetting to 0 on a 0, and keep the global maximum."],
+    "pitfall": "Resetting the global max or not resetting the current streak on 0."
+  },
+  {
+    "name": "Count and Say",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-and-say",
+    "difficulty": "Medium",
+    "ask": "Given n, return the nth string in the count-and-say sequence starting with \"1\". Constraints: 1 <= n <= 30.",
+    "concepts": ["run-length encoding", "string generation", "iterative build"],
+    "atlas": [],
+    "hints": ["What tracked run length produces the next term?", "Scan the previous string tracking the current run's character and length, then emit count followed by character."],
+    "pitfall": "Reading digits individually instead of grouping consecutive identical characters."
+  },
+  {
+    "name": "Find Words That Can Be Formed by Characters",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-words-that-can-be-formed-by-characters",
+    "difficulty": "Easy",
+    "ask": "Given words and chars, return the sum of lengths of words that can be formed using chars at most once each. Constraints: up to 10^3 words, lengths up to 10^2.",
+    "concepts": ["frequency map", "subset check", "length sum"],
+    "atlas": ["I1"],
+    "hints": ["What tracked state decides if a word is formable?", "Track chars' frequencies; a word is good if every letter's count in it is <= chars' count."],
+    "pitfall": "Reusing characters across multiple words instead of checking each word independently."
+  },
+  {
+    "name": "Check if One String Swap Can Make Strings Equal",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-one-string-swap-can-make-strings-equal",
+    "difficulty": "Easy",
+    "ask": "Given equal-length strings s1 and s2, return true if at most one swap in one string makes them equal. Constraints: length up to 10^2.",
+    "concepts": ["mismatch tracking", "swap condition", "identical strings"],
+    "atlas": [],
+    "hints": ["What tracked mismatches determine whether one swap suffices?", "Track positions where characters differ; zero mismatches needs a duplicate character, two mismatches need cross-equality."],
+    "pitfall": "Allowing a swap when strings differ in more than two positions."
+  },
+  {
+    "name": "Find Pivot Index",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-pivot-index",
+    "difficulty": "Easy",
+    "ask": "Given an array, return the leftmost index where the sum of elements strictly left equals the sum strictly right. Constraints: length up to 10^4, values in [-1000, 1000].",
+    "concepts": ["prefix sum", "running left sum", "total sum"],
+    "atlas": ["A11"],
+    "hints": ["What tracked running sum makes the check O(1) per index?", "Track the left sum and use total minus left minus current to get the right sum."],
+    "pitfall": "Using total sum without subtracting the current element for the right side."
+  },
+  {
+    "name": "Sort Array by Increasing Frequency",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sort-array-by-increasing-frequency",
+    "difficulty": "Easy",
+    "ask": "Given an array, sort values by increasing frequency, breaking ties by decreasing value. Constraints: length up to 10^2, values in [-100, 100].",
+    "concepts": ["frequency map", "custom sort key", "tie-breaking"],
+    "atlas": ["I1"],
+    "hints": ["What tracked per-value count drives the sort key?", "Track frequencies, then sort by (frequency asc, value desc)."],
+    "pitfall": "Sorting values ascending for ties instead of descending."
+  },
+  {
+    "name": "Concatenation of Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/concatenation-of-array",
+    "difficulty": "Easy",
+    "ask": "Given an array nums of length n, return an array of length 2n where the second half equals nums. Constraints: 1 <= n <= 10^3.",
+    "concepts": ["array doubling", "index mapping", "O(n) build"],
+    "atlas": [],
+    "hints": ["What tracked index maps each output slot to its source?", "For index i, output[i] = nums[i % n]."],
+    "pitfall": "Allocating incorrectly or off-by-one in the doubled index."
+  },
+  {
+    "name": "Zigzag Conversion",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/zigzag-conversion",
+    "difficulty": "Medium",
+    "ask": "Given a string and numRows, write characters in a zigzag across rows and read row by row. Constraints: length up to 10^3, numRows up to 10^3.",
+    "concepts": ["row buckets", "zigzag direction", "period cycle"],
+    "atlas": [],
+    "hints": ["What tracked row index and direction produce the zigzag?", "Track the current row and a direction flag, flipping at top and bottom rows."],
+    "pitfall": "Mishandling the single-row case or direction flips."
+  },
+  {
+    "name": "Zero Array Transformation I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/zero-array-transformation-i",
+    "difficulty": "Medium",
+    "ask": "Given nums and queries [l, r], each query lets you decrement any subset in that range by 1; return true if all elements can become 0. Constraints: up to 10^5 length and queries.",
+    "concepts": ["difference array", "prefix coverage", "per-index requirement"],
+    "atlas": ["A12"],
+    "hints": ["What tracked coverage count per index decides feasibility?", "Track how many queries cover each index via a difference array; feasible iff coverage[i] >= nums[i] for all i."],
+    "pitfall": "Assuming queries can be applied in any order without checking per-index coverage."
+  },
+  {
+    "name": "Count Binary Substrings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-binary-substrings",
+    "difficulty": "Easy",
+    "ask": "Given a binary string, count substrings with equal 0s and 1s where all same bits are contiguous. Constraints: length up to 10^5.",
+    "concepts": ["run lengths", "adjacent runs", "min of runs"],
+    "atlas": ["I1"],
+    "hints": ["What tracked run length yields valid substrings?", "Track consecutive run lengths; each adjacent pair contributes min(prev_run, curr_run) valid substrings."],
+    "pitfall": "Counting interleaved patterns that violate the contiguous grouping condition."
+  },
+  {
+    "name": "Find the Celebrity",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-celebrity",
+    "difficulty": "Medium",
+    "ask": "Given n people and a knows(a,b) relation, find the celebrity who is known by everyone and knows nobody, or -1. Constraints: 2 <= n <= 100, within 3n knows calls.",
+    "concepts": ["candidate elimination", "single pass", "verification pass"],
+    "atlas": [],
+    "hints": ["What tracked candidate survives an elimination pass?", "Track one candidate; if candidate knows i, replace candidate with i; then verify the final candidate against all."],
+    "pitfall": "Skipping the verification pass after elimination."
+  },
+  {
+    "name": "Minimum Operations to Write the Letter Y on a Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-write-the-letter-y-on-a-grid",
+    "difficulty": "Medium",
+    "ask": "Given an odd n x n grid with values 0/1/2, make Y cells one value and non-Y cells another with minimum changes. Constraints: n odd, 3 <= n.",
+    "concepts": ["region counting", "value frequency", "min changes"],
+    "atlas": ["I1"],
+    "hints": ["What tracked counts per region and value determine the cost?", "Track counts of each value in Y cells and non-Y cells; try each valid pair of distinct values and minimize changes."],
+    "pitfall": "Forgetting the Y and non-Y values must be different."
+  },
+  {
+    "name": "Fruits Into Baskets II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/fruits-into-baskets-ii",
+    "difficulty": "Easy",
+    "ask": "Given fruits and baskets arrays, place each fruit in the leftmost available basket with enough capacity; return unplaced count. Constraints: n up to 10^2.",
+    "concepts": ["greedy assignment", "availability tracking", "leftmost basket"],
+    "atlas": [],
+    "hints": ["What tracked availability state implements the leftmost rule?", "Track which baskets are used; for each fruit scan left to right for the first unused basket with sufficient capacity."],
+    "pitfall": "Reusing a basket or not marking it unavailable after placement."
+  },
+  {
+    "name": "Number of Good Pairs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-good-pairs",
+    "difficulty": "Easy",
+    "ask": "Given an array, count pairs (i < j) with nums[i] == nums[j]. Constraints: length up to 10^2, values up to 10^2.",
+    "concepts": ["frequency count", "pair combinations", "running count"],
+    "atlas": ["I1"],
+    "hints": ["What tracked count per value turns pairs into O(n)?", "Track how many times each value has appeared; each new occurrence adds that count to the answer."],
+    "pitfall": "Counting ordered pairs (i, j) and (j, i) instead of i < j."
+  },
+  {
+    "name": "Maximum Product of Three Numbers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-product-of-three-numbers",
+    "difficulty": "Easy",
+    "ask": "Given an array, return the largest product of any three elements. Constraints: length up to 10^4, values in [-1000, 1000].",
+    "concepts": ["top 3 / bottom 2", "negative pairs", "extreme tracking"],
+    "atlas": [],
+    "hints": ["What tracked extremes determine the max product of three?", "Track the three largest and two smallest values; answer is max(top3 product, bottom2*top1)."],
+    "pitfall": "Tracking only the three largest and missing two large negatives."
+  },
+  {
+    "name": "Shortest Unsorted Continuous Subarray",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-unsorted-continuous-subarray",
+    "difficulty": "Medium",
+    "ask": "Given an array, return the length of the shortest contiguous subarray whose sorting makes the whole array sorted. Constraints: length up to 10^4.",
+    "concepts": ["running min/max", "out-of-order bounds", "two-pass scan"],
+    "atlas": ["A18"],
+    "hints": ["What tracked running extreme locates the unsorted window?", "Track min/max from the right/left to find the leftmost and rightmost out-of-order positions."],
+    "pitfall": "Sorting a copy and comparing, which is O(n log n) and misses the O(n) follow-up."
+  },
+  {
+    "name": "Bitwise ORs of Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/bitwise-ors-of-subarrays",
+    "difficulty": "Medium",
+    "ask": "Given an array, return the number of distinct bitwise OR results over all nonempty contiguous subarrays. Constraints: length up to 5*10^4, values up to 10^9.",
+    "concepts": ["running OR set", "prefix ORs", "distinct count"],
+    "atlas": ["I1"],
+    "hints": ["What tracked set of OR values stays small per position?", "Track the set of OR values ending at the current index; each step ORs with current value and deduplicates."],
+    "pitfall": "Enumerating all subarrays explicitly, which is O(n^2)."
+  },
+  {
+    "name": "Count Hills and Valleys in an Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-hills-and-valleys-in-an-array",
+    "difficulty": "Easy",
+    "ask": "Given an array, count hills and valleys where consecutive equal values count as one. Constraints: length up to 10^3.",
+    "concepts": ["nearest non-equal neighbors", "plateau handling", "single count"],
+    "atlas": ["I3"],
+    "hints": ["What tracked previous non-equal value decides a hill/valley?", "Track the last value different from the current run; compare with the next different value."],
+    "pitfall": "Counting each index in a plateau as a separate hill or valley."
+  },
+  {
+    "name": "Defanging an IP Address",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/defanging-an-ip-address",
+    "difficulty": "Easy",
+    "ask": "Given a valid IPv4 address, replace every '.' with '[.]'. Constraints: valid IPv4 input.",
+    "concepts": ["string transform", "character replacement", "linear scan"],
+    "atlas": [],
+    "hints": ["What tracked output builder produces the result?", "Scan characters, appending '[.]' for dots and the character otherwise."],
+    "pitfall": "Mutating the string in place in a language where strings are immutable."
+  },
+  {
+    "name": "Time Needed to Buy Tickets",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/time-needed-to-buy-tickets",
+    "difficulty": "Easy",
+    "ask": "Given ticket counts and index k, return seconds until person k finishes buying, processing the queue in rounds. Constraints: n up to 10^2, counts up to 10^2.",
+    "concepts": ["queue simulation", "round counting", "early stop"],
+    "atlas": [],
+    "hints": ["What tracked remaining count decides when person k is done?", "Simulate rounds; each round person k buys one and others buy one if they still need tickets, stopping when k's count hits 0."],
+    "pitfall": "Continuing simulation after person k has finished."
+  },
+  {
+    "name": "Monotonic Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/monotonic-array",
+    "difficulty": "Easy",
+    "ask": "Return true if the array is either entirely non-decreasing or non-increasing. Constraints: length up to 10^5.",
+    "concepts": ["direction flag", "single pass", "early violation"],
+    "atlas": [],
+    "hints": ["What tracked direction state detects a violation?", "Track whether the array is increasing, decreasing, or unknown; a conflicting adjacent pair makes it non-monotonic."],
+    "pitfall": "Treating equal adjacent elements as a direction change."
+  },
+  {
+    "name": "Fizz Buzz",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/fizz-buzz",
+    "difficulty": "Easy",
+    "ask": "Given n, return strings 1..n where multiples of 3 are \"Fizz\", 5 are \"Buzz\", and both are \"FizzBuzz\". Constraints: 1 <= n <= 10^4.",
+    "concepts": ["modulo rules", "string building", "linear scan"],
+    "atlas": [],
+    "hints": ["What tracked divisibility flags build each entry?", "For each i, check divisibility by 3 and 5 and append the corresponding label."],
+    "pitfall": "Checking 3 and 5 separately without handling the both case first."
+  },
+  {
+    "name": "License Key Formatting",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/license-key-formatting",
+    "difficulty": "Easy",
+    "ask": "Given a license key string and k, remove dashes, uppercase, and regroup into chunks of k from the right. Constraints: length up to 10^5.",
+    "concepts": ["right-to-left grouping", "dash removal", "uppercase"],
+    "atlas": [],
+    "hints": ["What tracked group size produces correct grouping from the right?", "Process characters right to left, inserting a dash after every k characters."],
+    "pitfall": "Grouping left to right, leaving a wrong-sized first group."
+  },
+  {
+    "name": "Robot Return to Origin",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/robot-return-to-origin",
+    "difficulty": "Easy",
+    "ask": "Given moves U/D/L/R, return true if the robot returns to the origin. Constraints: length up to 2*10^4.",
+    "concepts": ["coordinate tracking", "net displacement", "origin check"],
+    "atlas": [],
+    "hints": ["What tracked coordinates determine the final position?", "Track x and y offsets; return true if both are zero at the end."],
+    "pitfall": "Counting moves instead of net displacement."
+  },
+  {
+    "name": "Majority Element II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/majority-element-ii",
+    "difficulty": "Medium",
+    "ask": "Given an array, return all elements appearing more than n/3 times. Constraints: length up to 5*10^4, values up to 10^9.",
+    "concepts": ["Boyer-Moore majority", "two candidates", "verification pass"],
+    "atlas": ["A16"],
+    "hints": ["What minimum tracked candidates can exceed n/3?", "Track two candidates with counters, canceling on mismatches; verify both in a second pass."],
+    "pitfall": "Assuming candidates are valid without the verification pass."
+  },
+  {
+    "name": "Array Nesting",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/array-nesting",
+    "difficulty": "Medium",
+    "ask": "Given a permutation 0..n-1, return the longest chain length following indices i -> nums[i] -> ... until a duplicate. Constraints: length up to 10^5.",
+    "concepts": ["visited set", "cycle detection", "max chain"],
+    "atlas": ["I2"],
+    "hints": ["What tracked visited state avoids recomputing chains?", "Track visited indices; for each unvisited index follow the chain, marking visited, and keep the max length."],
+    "pitfall": "Recomputing chains for indices already visited."
+  },
+  {
+    "name": "Magical String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/magical-string",
+    "difficulty": "Medium",
+    "ask": "Given n, return how many times '1' appears in the first n characters of the self-generating magical string. Constraints: 1 <= n <= 10^5.",
+    "concepts": ["self-generating sequence", "run lengths", "two pointers"],
+    "atlas": [],
+    "hints": ["What tracked read/write pointers generate the string?", "Track a read pointer over the sequence and a write pointer appending run lengths, alternating 1 and 2."],
+    "pitfall": "Generating the entire infinite string instead of stopping at n."
+  },
+  {
+    "name": "Rearrange Spaces Between Words",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rearrange-spaces-between-words",
+    "difficulty": "Easy",
+    "ask": "Given text with words and spaces, redistribute spaces evenly between words with leftovers at the end. Constraints: length up to 10^2.",
+    "concepts": ["space counting", "word extraction", "even distribution"],
+    "atlas": [],
+    "hints": ["What tracked counts determine spacing?", "Track total spaces and word count; divide spaces by gaps, remainder goes to the end."],
+    "pitfall": "Forgetting the single-word case where all spaces go to the end."
+  },
+  {
+    "name": "Three Consecutive Odds",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/three-consecutive-odds",
+    "difficulty": "Easy",
+    "ask": "Given an array, return true if it contains three consecutive odd numbers. Constraints: length up to 10^3.",
+    "concepts": ["running streak", "odd check", "threshold"],
+    "atlas": ["I1"],
+    "hints": ["What tracked streak of odds decides the answer?", "Track the current run of consecutive odd numbers; return true when it reaches 3."],
+    "pitfall": "Resetting the streak incorrectly on even numbers."
+  },
+  {
+    "name": "Shuffle String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shuffle-string",
+    "difficulty": "Easy",
+    "ask": "Given string s and indices array, place s[i] at position indices[i] and return the result. Constraints: length up to 10^2.",
+    "concepts": ["index placement", "direct assignment", "O(n)"],
+    "atlas": [],
+    "hints": ["What tracked destination array builds the shuffled string?", "Allocate an output array and set out[indices[i]] = s[i] for each i."],
+    "pitfall": "Writing in place and overwriting characters before they are used."
+  },
+  {
+    "name": "Reformat The String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reformat-the-string",
+    "difficulty": "Easy",
+    "ask": "Given an alphanumeric string, reorder so no two adjacent characters share the same type (letter/digit), or return empty. Constraints: length up to 500.",
+    "concepts": ["type counts", "interleaving", "feasibility check"],
+    "atlas": [],
+    "hints": ["What tracked counts determine feasibility and ordering?", "Track counts of letters and digits; if counts differ by more than 1 it is impossible; interleave larger group first."],
+    "pitfall": "Starting with the smaller group when counts differ."
+  },
+  {
+    "name": "Maximum Score After Splitting a String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-score-after-splitting-a-string",
+    "difficulty": "Easy",
+    "ask": "Given a binary string, split into nonempty left and right; score = zeros in left + ones in right. Return max score. Constraints: length up to 500.",
+    "concepts": ["prefix counts", "running zeros", "suffix ones"],
+    "atlas": ["A11"],
+    "hints": ["What tracked running counts score each split in O(1)?", "Track zeros in the left prefix and ones in the right suffix, updating both as the split moves."],
+    "pitfall": "Forgetting both substrings must be non-empty."
+  },
+  {
+    "name": "Consecutive Characters",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/consecutive-characters",
+    "difficulty": "Easy",
+    "ask": "Given a string, return the maximum length of a substring containing only one unique character. Constraints: length up to 500.",
+    "concepts": ["running streak", "max run", "single character"],
+    "atlas": ["I1"],
+    "hints": ["What tracked streak length finds the power?", "Track the current run of identical characters, resetting on change, and keep the max."],
+    "pitfall": "Not resetting the streak when the character changes."
+  },
+  {
+    "name": "Distance Between Bus Stops",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/distance-between-bus-stops",
+    "difficulty": "Easy",
+    "ask": "Given circular bus distances and start/destination, return the shortest clockwise or counterclockwise distance. Constraints: n up to 10^4.",
+    "concepts": ["prefix sum", "circular distance", "min of two ways"],
+    "atlas": ["A11"],
+    "hints": ["What tracked prefix sum gives one direction's distance?", "Track prefix sums of distances; one direction is prefix[dest]-prefix[start], the other is total minus that."],
+    "pitfall": "Assuming start < destination or mishandling wrap-around."
+  },
+  {
+    "name": "Buddy Strings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/buddy-strings",
+    "difficulty": "Easy",
+    "ask": "Given s and goal, return true if swapping two distinct indices in s yields goal. Constraints: length up to 2*10^4, lowercase letters.",
+    "concepts": ["mismatch positions", "duplicate character", "swap check"],
+    "atlas": [],
+    "hints": ["What tracked mismatches and duplicates decide buddy-ness?", "Track mismatched positions; with zero mismatches need a duplicate char, with two need cross-equality."],
+    "pitfall": "Allowing a swap of the same index (i must differ from j)."
+  },
+  {
+    "name": "Number of Lines To Write String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-lines-to-write-string",
+    "difficulty": "Easy",
+    "ask": "Given letter widths and a string, write line by line with capacity 100, returning lines used and final line width. Constraints: width 2-10, length up to 10^3.",
+    "concepts": ["running width", "line break", "capacity check"],
+    "atlas": [],
+    "hints": ["What tracked current width decides when to break?", "Track the current line width; when adding a char exceeds 100, start a new line with that char."],
+    "pitfall": "Splitting a character across lines instead of moving it whole."
+  },
+  {
+    "name": "Goat Latin",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/goat-latin",
+    "difficulty": "Easy",
+    "ask": "Convert a sentence to Goat Latin: vowel words append \"ma\", consonant words move first letter then \"ma\", then append a's by word index. Constraints: length up to 150.",
+    "concepts": ["word transform", "vowel check", "index suffix"],
+    "atlas": [],
+    "hints": ["What tracked word index controls the suffix length?", "Track the 1-based word position and append that many 'a's after \"ma\"."],
+    "pitfall": "Forgetting to handle uppercase vowels."
+  },
+  {
+    "name": "Largest Number At Least Twice of Others",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/largest-number-at-least-twice-of-others",
+    "difficulty": "Easy",
+    "ask": "Given an array with a unique largest element, return its index if it is at least twice every other, else -1. Constraints: length up to 50.",
+    "concepts": ["max and second max", "twice condition", "single pass"],
+    "atlas": [],
+    "hints": ["What tracked largest and second largest decide the condition?", "Track the largest and second largest values in one pass, then check largest >= 2*second."],
+    "pitfall": "Comparing the largest to the sum or average instead of twice each element."
+  },
+  {
+    "name": "Teemo Attacking",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/teemo-attacking",
+    "difficulty": "Easy",
+    "ask": "Given sorted attack times and duration, return total poisoned seconds where overlapping attacks reset the timer. Constraints: up to 10^4 attacks.",
+    "concepts": ["interval merging", "last end time", "overlap reset"],
+    "atlas": ["I3"],
+    "hints": ["What tracked last poison end avoids double counting?", "Track the end of the current poison interval; add min(duration, next_time - current_start) for each attack."],
+    "pitfall": "Adding full duration for every attack without clipping overlaps."
+  },
+  {
+    "name": "Longest Uncommon Subsequence I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-uncommon-subsequence-i",
+    "difficulty": "Easy",
+    "ask": "Given two strings, return the length of the longest subsequence of one that is not a subsequence of the other, or -1. Constraints: lengths up to 100.",
+    "concepts": ["string equality", "whole string", "subsequence"],
+    "atlas": [],
+    "hints": ["What tracked condition makes the whole longer string uncommon?", "If the strings differ, the longer string itself is an uncommon subsequence; otherwise -1."],
+    "pitfall": "Searching for a proper subsequence when the whole string suffices."
+  },
+  {
+    "name": "Kids With the Greatest Number of Candies",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/kids-with-the-greatest-number-of-candies",
+    "difficulty": "Easy",
+    "ask": "Given candies per kid and extraCandies, return for each kid whether they can reach the greatest count after receiving all extra. Constraints: n up to 10^2.",
+    "concepts": ["max tracking", "per-kid check", "boolean result"],
+    "atlas": [],
+    "hints": ["What tracked maximum makes each check O(1)?", "Track the current maximum candies; a kid qualifies if candies[i] + extra >= max."],
+    "pitfall": "Giving extra to only one kid instead of checking each independently."
+  },
+  {
+    "name": "Shortest Palindrome",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-palindrome",
+    "difficulty": "Hard",
+    "ask": "Given s, prepend the fewest characters to make it a palindrome. Constraints: length up to 5*10^4, lowercase letters.",
+    "concepts": ["longest palindromic prefix", "KMP failure", "prepend mirror"],
+    "atlas": [],
+    "hints": ["What tracked prefix length determines how many chars to prepend?", "Track the longest palindromic prefix; prepend the reverse of the remaining suffix."],
+    "pitfall": "Checking all prefixes naively instead of using KMP or hashing."
+  },
+  {
+    "name": "Unique Length-3 Palindromic Subsequences",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/unique-length-3-palindromic-subsequences",
+    "difficulty": "Medium",
+    "ask": "Given a string, count distinct palindromic subsequences of length 3. Constraints: length up to 10^5, lowercase letters.",
+    "concepts": ["first/last occurrence", "middle set", "unique triples"],
+    "atlas": ["I2"],
+    "hints": ["What tracked first and last positions per outer letter determine valid middles?", "For each letter, track its first and last occurrence; count distinct middle letters between them."],
+    "pitfall": "Counting duplicate triples multiple times."
+  },
+  {
+    "name": "Maximum Population Year",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-population-year",
+    "difficulty": "Easy",
+    "ask": "Given birth/death year logs, return the earliest year with maximum population (alive in [birth, death)). Constraints: up to 100 people, years 1950-2050.",
+    "concepts": ["difference array", "prefix population", "earliest max"],
+    "atlas": ["A12"],
+    "hints": ["What tracked difference counts compute yearly population?", "Track +1 at birth and -1 at death, then prefix-sum to find the earliest max."],
+    "pitfall": "Counting a person as alive in their death year."
+  },
+  {
+    "name": "Sign of the Product of an Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sign-of-the-product-of-an-array",
+    "difficulty": "Easy",
+    "ask": "Given an array, return 1, -1, or 0 for the sign of the product of all elements. Constraints: length up to 10^3, values in [-100, 100].",
+    "concepts": ["zero detection", "negative parity", "no big product"],
+    "atlas": [],
+    "hints": ["What tracked sign and zero flag avoid overflow?", "Track whether any element is zero and the parity of negative count."],
+    "pitfall": "Multiplying all elements and risking overflow or zero sign."
+  },
+  {
+    "name": "Robot Bounded In Circle",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/robot-bounded-in-circle",
+    "difficulty": "Medium",
+    "ask": "Given instructions G/L/R repeated forever, return true if the robot stays bounded in a circle. Constraints: length up to 100.",
+    "concepts": ["state tracking", "direction vector", "bounded condition"],
+    "atlas": [],
+    "hints": ["What tracked position and direction after one cycle decide boundedness?", "Track position and facing direction; bounded if final position is origin or final direction is not north."],
+    "pitfall": "Simulating many cycles instead of using the one-cycle condition."
+  }
+]

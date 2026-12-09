@@ -1,0 +1,427 @@
+[
+ {
+  "name": "Reverse Linked List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-linked-list",
+  "difficulty": "Easy",
+  "ask": "Given the head of a singly linked list, reverse the order of its nodes in place and return the new head, using only O(1) extra space.",
+  "concepts": [
+   "linked list",
+   "reversal",
+   "in-place",
+   "O(1) space"
+  ],
+  "atlas": [
+   "A14"
+  ],
+  "hints": [
+   "Walk the list once while keeping track of the node you came from and the node you are heading to.",
+   "Before overwriting a node's next pointer, save that next pointer first; the reversed prefix and the untouched suffix must never lose contact."
+  ],
+  "pitfall": "Overwriting cur.next before saving it orphans the rest of the list."
+ },
+ {
+  "name": "Reverse Nodes in k-Group",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-nodes-in-k-group",
+  "difficulty": "Hard",
+  "ask": "Given a singly linked list and integer k, reverse each contiguous block of k nodes in place, leaving any trailing group with fewer than k nodes untouched, in O(1) extra space.",
+  "concepts": [
+   "k-group reversal",
+   "sublist reversal",
+   "in-place"
+  ],
+  "atlas": [
+   "A14"
+  ],
+  "hints": [
+   "Treat each full k-block as a sublist reversal, then stitch the reversed block back into its neighbors.",
+   "Count k nodes ahead first; if fewer than k remain, stop. The block's original first node becomes its tail after reversal."
+  ],
+  "pitfall": "Reversing a partial trailing group or forgetting to reconnect the block's new head and tail to the surrounding list."
+ },
+ {
+  "name": "Reverse Linked List II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-linked-list-ii",
+  "difficulty": "Medium",
+  "ask": "Given a singly linked list and positions left and right (1-indexed), reverse only the nodes from position left to right in place and return the head, using O(1) extra space.",
+  "concepts": [
+   "sublist reversal",
+   "boundary reconnect",
+   "in-place"
+  ],
+  "atlas": [
+   "A14"
+  ],
+  "hints": [
+   "Walk to the node just before the segment, then run the standard reversal only within that window.",
+   "After reversal the segment's original head becomes its tail: reconnect the predecessor to the new head and the new tail to the node after the segment."
+  ],
+  "pitfall": "Forgetting to link the predecessor and successor around the reversed segment, or an off-by-one locating the start."
+ },
+ {
+  "name": "Reorder List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/reorder-list",
+  "difficulty": "Medium",
+  "ask": "Given the head of a singly linked list, reorder it so the first node is followed by the last, then the second by the second-last, and so on, in place with O(1) extra space.",
+  "concepts": [
+   "split",
+   "reverse",
+   "alternate merge",
+   "in-place"
+  ],
+  "atlas": [
+   "A15",
+   "A14",
+   "A5"
+  ],
+  "hints": [
+   "Break the problem into finding the middle, flipping the second half, then weaving the two halves together.",
+   "Split with a fast/slow pair, reverse the second half, then alternately splice nodes from each half; sever the middle boundary so the halves do not form a cycle."
+  ],
+  "pitfall": "Not cutting the link between the two halves before merging, creating a cycle, or mishandling an odd-length list."
+ },
+ {
+  "name": "Swapping Nodes in a Linked List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/swapping-nodes-in-a-linked-list",
+  "difficulty": "Medium",
+  "ask": "Given a singly linked list and integer k, swap the kth node from the beginning with the kth node from the end, in place with O(1) extra space.",
+  "concepts": [
+   "kth from end",
+   "fast/slow offset",
+   "in-place"
+  ],
+  "atlas": [
+   "A5"
+  ],
+  "hints": [
+   "The kth-from-end node is found by giving one pointer a k-step head start before walking both together.",
+   "Advance fast k steps first, then move slow and fast in lockstep until fast reaches the end; slow then points at the target."
+  ],
+  "pitfall": "Off-by-one in the head start so slow lands on the wrong node, or not handling k larger than the list length."
+ },
+ {
+  "name": "Reverse Nodes In Even Length Groups",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-nodes-in-even-length-groups",
+  "difficulty": "Medium",
+  "ask": "Given a singly linked list whose nodes are grouped into sizes 1, 2, 3, ... in order, reverse in place only those groups that contain an even number of nodes, returning the head with O(1) extra space.",
+  "concepts": [
+   "group reversal",
+   "parity check",
+   "in-place"
+  ],
+  "atlas": [
+   "A14"
+  ],
+  "hints": [
+   "Walk groups of increasing size, counting nodes; reverse a group only when its actual (possibly truncated last) size is even.",
+   "Track the node before each group so you can reverse the segment and reconnect both boundaries; a short final group may have fewer than the nominal size."
+  ],
+  "pitfall": "Using the nominal group size instead of the actual remaining node count to decide even/odd, reversing a partial group incorrectly."
+ },
+ {
+  "name": "Swap Nodes in Pairs",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/swap-nodes-in-pairs",
+  "difficulty": "Medium",
+  "ask": "Given a singly linked list, swap every two adjacent nodes in place and return the head, using O(1) extra space.",
+  "concepts": [
+   "pairwise reversal",
+   "dummy head",
+   "in-place"
+  ],
+  "atlas": [
+   "A14"
+  ],
+  "hints": [
+   "This is reversal in chunks of two; a dummy head before the first node keeps the first pair's rewiring uniform with the rest.",
+   "Save the node after each pair before rewiring, and advance past the pair once its two nodes are swapped."
+  ],
+  "pitfall": "Losing the node after the pair before swapping, or returning the original head instead of the new head after the first swap."
+ },
+ {
+  "name": "Split Linked List in Parts",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/split-linked-list-in-parts",
+  "difficulty": "Medium",
+  "ask": "Given the head of a singly linked list and integer k, split it into k consecutive parts whose sizes differ by at most one (earlier parts larger when uneven), with empty parts as null, in O(n) time and O(1) extra space.",
+  "concepts": [
+   "split",
+   "counting",
+   "in-place cuts"
+  ],
+  "atlas": [
+   "A15"
+  ],
+  "hints": [
+   "First count total nodes to compute each part's base size and how many parts get an extra node.",
+   "Walk once, cutting links between parts; the remainder sizes distribute the extra node to the earliest parts."
+  ],
+  "pitfall": "Cutting a part's tail link incorrectly so parts overlap or a part's next pointer dangles."
+ },
+ {
+  "name": "Remove Linked List Elements",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/remove-linked-list-elements",
+  "difficulty": "Easy",
+  "ask": "Given the head of a singly linked list and value k, remove all nodes whose value equals k in place and return the head, using O(1) extra space.",
+  "concepts": [
+   "deletion",
+   "dummy head",
+   "in-place"
+  ],
+  "atlas": [
+   "A2"
+  ],
+  "hints": [
+   "A dummy head before the real head makes deleting the first node no different from deleting any other.",
+   "Keep a pointer to the previous kept node; advance and unlink whenever the current node matches the target value."
+  ],
+  "pitfall": "Deleting the head without a dummy/sentinel, or advancing the previous pointer after a deletion instead of re-checking the next node."
+ },
+ {
+  "name": "Delete N Nodes After M Nodes of a Linked List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/delete-n-nodes-after-m-nodes-of-a-linked-list",
+  "difficulty": "Easy",
+  "ask": "Given a singly linked list and integers m and n, repeatedly keep m nodes then delete the next n nodes in place until the end, returning the head with O(1) extra space.",
+  "concepts": [
+   "skip-and-delete",
+   "in-place",
+   "O(1) space"
+  ],
+  "atlas": [
+   "A2"
+  ],
+  "hints": [
+   "Walk m nodes keeping them, then walk n nodes unlinking them, repeating until the list ends.",
+   "Save the node just before the deleted block so you can bridge its next pointer over the removed nodes."
+  ],
+  "pitfall": "Not bridging the keeper's next over the deleted block, or running past the end during the delete walk."
+ },
+ {
+  "name": "Remove Duplicates from Sorted List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/remove-duplicates-from-sorted-list",
+  "difficulty": "Easy",
+  "ask": "Given the head of a sorted singly linked list, remove duplicate values in place so each value appears once, returning the head with O(1) extra space.",
+  "concepts": [
+   "dedupe",
+   "sorted list",
+   "in-place"
+  ],
+  "atlas": [
+   "A2"
+  ],
+  "hints": [
+   "Because the list is sorted, duplicates are adjacent; decide keep/skip by comparing each node to its predecessor.",
+   "When current matches previous, bypass current by linking previous.next to current.next; otherwise advance previous."
+  ],
+  "pitfall": "Advancing the previous pointer after a deletion instead of re-examining, or assuming unsorted input."
+ },
+ {
+  "name": "Insert into a Sorted Circular Linked List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/insert-into-a-sorted-circular-linked-list",
+  "difficulty": "Medium",
+  "ask": "Given a node in a sorted circular singly linked list and a value, insert the value so the list stays sorted and circular, in place with O(1) extra space; handle an empty list.",
+  "concepts": [
+   "circular list",
+   "insertion",
+   "in-place"
+  ],
+  "atlas": [
+   "A15"
+  ],
+  "hints": [
+   "In a circular sorted list the insertion point is where the order wraps from largest back to smallest, or between two nodes in normal order.",
+   "Handle the empty list and the all-equal edge cases; walk until you find the wrap point, then splice the new node in."
+  ],
+  "pitfall": "Terminating the walk on null (infinite loop on a ring) or mishandling insertion at the wrap-around point."
+ },
+ {
+  "name": "Odd Even Linked List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/odd-even-linked-list",
+  "difficulty": "Medium",
+  "ask": "Given a singly linked list, group all nodes at odd indices followed by all nodes at even indices, preserving relative order within each group, in place with O(1) extra space.",
+  "concepts": [
+   "odd/even weave",
+   "two tails",
+   "in-place"
+  ],
+  "atlas": [
+   "A15"
+  ],
+  "hints": [
+   "Maintain two chains, one for odd-indexed nodes and one for even-indexed nodes, then join them.",
+   "Advance by twos, appending each node to its chain's tail; finally connect the odd tail to the even head and terminate the even tail."
+  ],
+  "pitfall": "Losing the even head before joining, or not null-terminating the even tail (creates a cycle)."
+ },
+ {
+  "name": "Rotate List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/rotate-list",
+  "difficulty": "Medium",
+  "ask": "Given a singly linked list and non-negative k, rotate the list to the right by k positions in place, returning the head with O(1) extra space.",
+  "concepts": [
+   "rotation",
+   "length",
+   "ring cut",
+   "in-place"
+  ],
+  "atlas": [
+   "A5"
+  ],
+  "hints": [
+   "Reduce k modulo the length, then make the list circular and cut it at the new tail position.",
+   "Find the new tail at position length-k-1, set its next as the new head, and break the ring there."
+  ],
+  "pitfall": "Not reducing k modulo length (huge k), or off-by-one in locating the new tail."
+ },
+ {
+  "name": "Partition List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/partition-list",
+  "difficulty": "Medium",
+  "ask": "Given a singly linked list and value x, move all nodes with value less than x before all nodes with value >= x, preserving relative order in each group, in place with O(1) extra space.",
+  "concepts": [
+   "partition",
+   "two chains",
+   "in-place"
+  ],
+  "atlas": [
+   "A15"
+  ],
+  "hints": [
+   "Build two separate chains, one for nodes below x and one for the rest, then concatenate them.",
+   "Use two dummy heads and tails; append each node to the appropriate chain, then join less-than tail to greater-or-equal head and terminate."
+  ],
+  "pitfall": "Forgetting to terminate the second chain (dangling tail creates a cycle) or not preserving relative order."
+ },
+ {
+  "name": "Merge In Between Linked Lists",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/merge-in-between-linked-lists",
+  "difficulty": "Medium",
+  "ask": "Given two singly linked lists and indices a and b, remove list1's nodes from index a through b inclusive, then splice list2 into that gap in place, returning the head with O(1) extra space.",
+  "concepts": [
+   "splice",
+   "index walk",
+   "in-place"
+  ],
+  "atlas": [
+   "A15"
+  ],
+  "hints": [
+   "Walk list1 to the node just before index a and to the node at index b, then bridge across list2.",
+   "Connect the pre-segment node to list2's head and list2's tail to the post-segment node."
+  ],
+  "pitfall": "Off-by-one in reaching the a-th and b-th nodes, or not linking list2's tail to the remainder."
+ },
+ {
+  "name": "Insertion Sort List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/insertion-sort-list",
+  "difficulty": "Medium",
+  "ask": "Given the head of a singly linked list, sort it in place using insertion sort and return the head, using O(1) extra space beyond the list.",
+  "concepts": [
+   "insertion sort",
+   "sorted prefix",
+   "in-place"
+  ],
+  "atlas": [
+   "A15"
+  ],
+  "hints": [
+   "Grow a sorted prefix by repeatedly taking the next unsorted node and inserting it into its correct position within the sorted part.",
+   "A dummy head before the sorted prefix simplifies inserting at the front; unlink the node from its old spot before inserting."
+  ],
+  "pitfall": "Forgetting to unlink the moved node from its original position, or losing the unsorted remainder pointer."
+ },
+ {
+  "name": "Plus One Linked List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/plus-one-linked-list",
+  "difficulty": "Medium",
+  "ask": "Given a singly linked list representing a non-negative integer (most significant digit at head), increment it by one in place and return the head, using O(1) extra space.",
+  "concepts": [
+   "carry propagation",
+   "in-place",
+   "linked list arithmetic"
+  ],
+  "atlas": [
+   "A14"
+  ],
+  "hints": [
+   "Carry propagates from the least significant digit (tail) leftward; find where the carry stops.",
+   "Reverse the list to process from the tail, or locate the last non-9 digit and flip trailing 9s to 0s."
+  ],
+  "pitfall": "Mishandling an all-9s number (needs a new leading 1) or not resetting trailing 9s to 0."
+ },
+ {
+  "name": "Sort Linked List Already Sorted Using Absolute Values",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sort-linked-list-already-sorted-using-absolute-values",
+  "difficulty": "Medium",
+  "ask": "Given a singly linked list sorted by absolute value, rearrange it in place into non-decreasing order by actual value, using O(1) extra space.",
+  "concepts": [
+   "absolute-value sort",
+   "split negatives",
+   "merge",
+   "in-place"
+  ],
+  "atlas": [
+   "A15"
+  ],
+  "hints": [
+   "Negative values appear in reverse order among the absolute-sorted list; split negatives and positives into two chains and merge.",
+   "Collect negative nodes in reverse (they are already reverse-sorted), then merge with the positive chain."
+  ],
+  "pitfall": "Assuming negatives are already sorted ascending, or not handling an all-positive or all-negative list."
+ },
+ {
+  "name": "Merge Nodes in Between Zeros",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/merge-nodes-in-between-zeros",
+  "difficulty": "Medium",
+  "ask": "Given a linked list beginning and ending with 0, with non-zero values between consecutive zeros, replace each zero-delimited segment by a single node holding its sum, in place with O(1) extra space.",
+  "concepts": [
+   "segment sum",
+   "in-place compaction",
+   "O(1) space"
+  ],
+  "atlas": [
+   "A15"
+  ],
+  "hints": [
+   "Walk segments between zeros, accumulating the sum into the first node of the segment, then bypass the zeros.",
+   "Keep a pointer to the current segment's head node and advance, adding values; link the previous segment's tail to the new head."
+  ],
+  "pitfall": "Not removing the zero delimiters or accumulating into the wrong node, leaving stray zeros."
+ },
+ {
+  "name": "Insert Greatest Common Divisors in Linked List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/insert-greatest-common-divisors-in-linked-list",
+  "difficulty": "Medium",
+  "ask": "Given a singly linked list of positive integers, insert a new node between every adjacent pair whose value is the GCD of that pair, in place with O(1) extra space.",
+  "concepts": [
+   "insertion",
+   "GCD",
+   "in-place"
+  ],
+  "atlas": [
+   "A15"
+  ],
+  "hints": [
+   "Walk adjacent pairs and splice a new node between them, advancing past the inserted node.",
+   "Compute GCD of the current pair, create the node, wire it in, then move to the node after the inserted one."
+  ],
+  "pitfall": "Advancing into the just-inserted node causing an infinite loop, or not handling a single-node list."
+ },
+ {
+  "name": "Copy List with Random Pointer",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/copy-list-with-random-pointer",
+  "difficulty": "Medium",
+  "ask": "Given a linked list where each node has a next and a random pointer, construct a deep copy with entirely new nodes preserving both pointers, using O(1) extra space beyond the copy.",
+  "concepts": [
+   "deep copy",
+   "interleaving",
+   "random pointer",
+   "in-place"
+  ],
+  "atlas": [
+   "A15"
+  ],
+  "hints": [
+   "Consider weaving copied nodes into the original list so each original node's copy is reachable in O(1), then split them apart.",
+   "After interleaving, set each copy's random pointer via the original's random; then separate the two lists by rewiring next pointers."
+  ],
+  "pitfall": "Leaving the copy's pointers referencing original nodes, or not restoring the original list's structure if required."
+ }
+]

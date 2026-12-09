@@ -1,0 +1,68 @@
+{
+  "num": 28,
+  "id": "math-geometry",
+  "title": "Math and Geometry",
+  "tagline": "Number structure and geometric primitives collapse brute force into formulas: sieves, gcd, modular arithmetic, combinatorics, and cross products.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["J4", "J5", "J6", "J7", "J8", "J9", "J10"],
+  "sections": [
+    {
+      "h": "Number theory core",
+      "viz": {
+        "type": "grid",
+        "title": "Sieve of Eratosthenes on 0..15",
+        "height": 240,
+        "speed": 1600,
+        "frames": [
+          { "rows": [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14, 15]], "labels": [{ "t": "all unmarked", "y": 14 }], "note": "0 and 1 are not prime." },
+          { "rows": [[{ "v": 0, "s": "bad" }, { "v": 1, "s": "bad" }, 2, 3], [{ "v": 4, "s": "bad" }, 5, { "v": 6, "s": "bad" }, 7], [{ "v": 8, "s": "bad" }, 9, { "v": 10, "s": "bad" }, 11], [{ "v": 12, "s": "bad" }, 13, { "v": 14, "s": "bad" }, 15]], "labels": [{ "t": "p=2: mark multiples from 4", "y": 14 }], "note": "Mark 4,6,8,10,12,14 (start at p², step p)." },
+          { "rows": [[{ "v": 0, "s": "bad" }, { "v": 1, "s": "bad" }, 2, 3], [{ "v": 4, "s": "bad" }, 5, { "v": 6, "s": "bad" }, 7], [{ "v": 8, "s": "bad" }, { "v": 9, "s": "bad" }, { "v": 10, "s": "bad" }, 11], [{ "v": 12, "s": "bad" }, 13, { "v": 14, "s": "bad" }, { "v": 15, "s": "bad" }]], "labels": [{ "t": "p=3: mark 9, 15 (6,12 already)", "y": 14 }], "note": "Next unmarked p=3; mark from 9." },
+          { "rows": [[{ "v": 0, "s": "bad" }, { "v": 1, "s": "bad" }, { "v": 2, "s": "ok" }, { "v": 3, "s": "ok" }], [{ "v": 4, "s": "bad" }, { "v": 5, "s": "ok" }, { "v": 6, "s": "bad" }, { "v": 7, "s": "ok" }], [{ "v": 8, "s": "bad" }, { "v": 9, "s": "bad" }, { "v": 10, "s": "bad" }, { "v": 11, "s": "ok" }], [{ "v": 12, "s": "bad" }, { "v": 13, "s": "ok" }, { "v": 14, "s": "bad" }, { "v": 15, "s": "bad" }]], "labels": [{ "t": "p=4 marked → stop (p² > 15)", "y": 14 }], "note": "Unmarked = primes: 2,3,5,7,11,13. O(n log log n)." }
+        ]
+      },
+      "md": "- **Sieve of Eratosthenes**: mark multiples from p²; O(n log log n). Smallest-prime-factor variant → O(log n) factorization queries.\n- **GCD/Euclid**: gcd(a,b)=gcd(b,a%b); water-jug measurability ⇔ target % gcd == 0 (Bézout); gcd of strings = candidate length gcd, verify by concatenation.\n- **Modular arithmetic**: binary exponentiation O(log e); Fermat inverse a^(p−2) mod prime p; nCr via fact/invfact; normalize negatives ((x%p)+p)%p.\n- **Fast recurrences**: matrix power / fast doubling Fibonacci O(log n).\n- **Divisor parity**: only perfect squares have odd divisor counts (bulb switcher).\n- **Overflow discipline**: check before multiply (reverse integer), use // bounds."
+    },
+    {
+      "h": "Combinatorics and counting",
+      "md": "- Grid paths = C(m+n−2, m−1); Catalan C_n = Σ C_i C_{n−1−i} (BSTs, parenthesizations, triangulations).\n- Complement counting: 'at least one' = total − none.\n- Inclusion–exclusion for overlapping forbidden properties.\n- Pigeonhole: n+1 items in n boxes ⇒ repeat (duplicate number, Floyd view).\n- Stars and bars / multinomial for distribution counts (awareness).\n- Probability DP when choices are random (E13): knight probability, soup servings, new 21 game."
+    },
+    {
+      "h": "Geometry primitives",
+      "md": "- **Shoelace area**: ½|Σ x_i y_{i+1} − x_{i+1} y_i|.\n- **Cross product / orientation**: sign of (b−a)×(c−a) = turn direction; convex polygon check; segment intersection tests.\n- **Rectangle overlap**: max(0, min(rights)−max(lefts)) × same for y; union = A+B−overlap.\n- **Convex hull (monotone chain)**: sort points; build lower/upper popping non-CCW turns; O(n log n).\n- **Point in polygon**: ray casting parity or winding (awareness).\n- **Closest pair**: divide-conquer O(n log n) or sweep with ordered set (awareness).\n- **Distance order / matrix cells**: Manhattan distance rings or sort by |r−r0|+|c−c0|.\n\nInteger arithmetic whenever possible: cross products and shoelace stay exact; avoid floats until the final division."
+    },
+    {
+      "h": "String math: rolling hash and KMP awareness",
+      "md": "Rabin–Karp: window hash = Σ c_i B^{k−1−i} mod M; slide O(1); verify on hash match. Longest duplicate substring = binary search length + rolling-hash set (J10). Repeated DNA = fixed-width rolling hash set. KMP failure function gives deterministic O(n+m) substring search — know its meaning (longest proper prefix that is also suffix) even if you reach for rolling hash or built-in find.\n\nPalindrome math: Manacher O(n) longest palindromic substring (awareness); expand-around-center O(n²) is the interview default."
+    },
+    {
+      "h": "Game theory and misc tricks",
+      "md": "- **Nim / subtraction games**: losing positions are multiples of (max_take+1); Bash game n % 4 == 0.\n- **Stone game DP**: interval DP with score difference (E6), not parity tricks except special cases.\n- **Happy number / cycles**: Floyd or seen set (A4).\n- **Fraction to recurring decimal**: long division with remainder→position map; cycle starts at first repeated remainder.\n- **Excel column / base conversions**: repeated divmod; bijective base-26 (no zero digit) off-by-one.\n\n:::idea Trigger\n'count primes / divisibility / mod 1e9+7 / arrangements / area / orientation / rectangle overlap / digits of numbers' ⇒ this module's toolbox. Verify formulas on n=0,1,2 before trusting.\n:::"
+    }
+  ],
+  "template": {
+    "title": "Sieve / powmod / shoelace / hull",
+    "src": "def count_primes(n):\n    if n < 3: return 0\n    sieve = bytearray([1]) * n\n    sieve[0] = sieve[1] = 0\n    for p in range(2, int(n ** 0.5) + 1):\n        if sieve[p]:\n            sieve[p*p:n:p] = bytearray(len(sieve[p*p:n:p]))\n    return sum(sieve)\n\ndef powmod(a, e, m):\n    r = 1; a %= m\n    while e:\n        if e & 1: r = r * a % m\n        a = a * a % m\n        e >>= 1\n    return r\n\ndef shoelace(pts):\n    s = 0\n    for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):\n        s += x1 * y2 - x2 * y1\n    return abs(s) / 2\n\ndef cross(o, a, b):\n    return (a[0]-o[0])*(b[1]-o[1]) - (a[1]-o[1])*(b[0]-o[0])\n\ndef hull(pts):\n    pts = sorted(set(pts))\n    if len(pts) <= 2: return pts\n    lo = []\n    for p in pts:\n        while len(lo) >= 2 and cross(lo[-2], lo[-1], p) <= 0: lo.pop()\n        lo.append(p)\n    up = []\n    for p in reversed(pts):\n        while len(up) >= 2 and cross(up[-2], up[-1], p) <= 0: up.pop()\n        up.append(p)\n    return lo[:-1] + up[:-1]"
+  },
+  "complexity": [
+    ["Sieve", "O(n log log n)", "O(n)"],
+    ["powmod / gcd", "O(log e) / log min(a,b)", "O(1)"],
+    ["Shoelace / orientation", "O(n)", "O(1)"],
+    ["Hull / closest pair", "O(n log n)", "O(n)"],
+    ["Rolling hash search", "O(n+m) avg", "O(n)"]
+  ],
+  "pitfalls": [
+    "Sieve marking from 2p instead of p² (still correct but slower) or missing p*p overflow in fixed-width.",
+    "Negative mod results in divisibility/shift problems.",
+    "Fermat inverse with non-prime modulus.",
+    "Shoelace: forgetting abs or the ½; open polygon (must close ring).",
+    "Hull: collinear handling (<= vs <) changes inclusion of edge points.",
+    "Float geometry when integer cross products suffice.",
+    "Reverse integer overflow checked after multiply."
+  ],
+  "selfTest": [
+    { "q": "Water and Jug: exact feasibility condition?", "a": "target ≤ a+b and target % gcd(a,b) == 0 (Bézout: reachable amounts are multiples of gcd)." },
+    { "q": "Why is bulb-switcher answer floor(sqrt(n))?", "a": "A bulb toggles once per divisor; only perfect squares have an odd divisor count, ending ON." },
+    { "q": "Monotone chain hull: what does the cross-product pop enforce?", "a": "Only counter-clockwise turns remain, i.e., convexity; popping clockwise/collinear keeps the outer boundary." }
+  ],
+  "problems": []
+}

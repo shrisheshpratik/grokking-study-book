@@ -1,0 +1,213 @@
+[
+ {
+  "name": "Missing Number",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/missing-number",
+  "difficulty": "Easy",
+  "ask": "Given an array of n distinct integers drawn from 0..n with exactly one missing, return that missing number. Aim for O(n) time and O(1) extra space; the array may be treated as read-only or mutable depending on the approach.",
+  "concepts": [
+   "Cyclic sort",
+   "Index as hash",
+   "XOR/sum alternative",
+   "O(1) space"
+  ],
+  "atlas": [
+   "A13",
+   "J1"
+  ],
+  "hints": [
+   "The values are exactly the indices 0..n with one gap — what does a value 'know' about where it belongs?",
+   "After placing each value at its home index, the first index whose stored value differs from the index is the missing number (or n if all match)."
+  ],
+  "pitfall": "Using cyclic placement on a read-only array, or forgetting the case where every 0..n-1 is present so the answer is n."
+ },
+ {
+  "name": "First Missing Positive",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/first-missing-positive",
+  "difficulty": "Hard",
+  "ask": "Given an unsorted integer array, find the smallest positive integer not present. Values may be negative or out of range; O(n) time and O(1) extra space are expected.",
+  "concepts": [
+   "Cyclic sort",
+   "First missing positive",
+   "In-place hashing"
+  ],
+  "atlas": [
+   "A13"
+  ],
+  "hints": [
+   "Only values in 1..n have a 'home' slot; everything else is noise that must be parked without crashing the placement loop.",
+   "After placement, the first index i where nums[i] != i+1 reveals i+1 as the answer; if all match, it is n+1."
+  ],
+  "pitfall": "Swapping without the duplicate guard (nums[i] != nums[j]) can infinite-loop when the home slot already holds the same value."
+ },
+ {
+  "name": "Find the Corrupt Pair",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-corrupt-pair",
+  "difficulty": "Medium",
+  "ask": "An array originally held 1..n but one value was duplicated and another is missing; return [duplicate, missing]. O(n) time and O(1) space.",
+  "concepts": [
+   "Cyclic sort",
+   "Corrupt pair",
+   "Mismatch scan"
+  ],
+  "atlas": [
+   "A13"
+  ],
+  "hints": [
+   "One slot ends up holding a value that doesn't match its index — that stored value is the duplicate and its index+1 is the missing one.",
+   "Placement stops when a slot is correct or holds an out-of-range/duplicate value; then a single mismatch scan identifies both numbers."
+  ],
+  "pitfall": "Assuming exactly one mismatch without handling the duplicate-guard case can skip the corrupted slot."
+ },
+ {
+  "name": "Find the First K Missing Positive Numbers",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-first-k-missing-positive-numbers",
+  "difficulty": "Easy",
+  "ask": "Given an unsorted array of integers (with negatives and zeros) and an integer k, return the first k missing positive integers in ascending order; if fewer than k are missing below the max, extend with consecutive integers past the max.",
+  "concepts": [
+   "Cyclic sort",
+   "First k missing",
+   "In-place hashing"
+  ],
+  "atlas": [
+   "A13"
+  ],
+  "hints": [
+   "Only 1..n matter for in-range homes; park out-of-range values, then read mismatches to collect missing positives.",
+   "After placement, each index i with nums[i] != i+1 contributes i+1 as a missing number; collect up to k, then extend past the largest value if needed."
+  ],
+  "pitfall": "Forgetting to extend with consecutive integers beyond the array max when fewer than k missing positives exist below it."
+ },
+ {
+  "name": "Sort Array By Parity II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sort-array-by-parity-ii",
+  "difficulty": "Easy",
+  "ask": "Given an even-length array with exactly half even and half odd values, rearrange so evens occupy even indices and odds occupy odd indices; any valid arrangement is accepted. n is at most 1000.",
+  "concepts": [
+   "Two pointers",
+   "In-place partition",
+   "Parity"
+  ],
+  "atlas": [
+   "A2"
+  ],
+  "hints": [
+   "Two positions are 'wrong' at once when an even sits on an odd index and an odd sits on an even index — a single swap fixes both.",
+   "Advance two same-direction pointers over even and odd index lanes, swapping only when both point at misplaced values."
+  ],
+  "pitfall": "Advancing a pointer after a swap that didn't fix the other lane, or assuming a single pass over all indices suffices without tracking both lanes."
+ },
+ {
+  "name": "Cyclic Sort",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/cyclic-sort",
+  "difficulty": "Easy",
+  "ask": "Given an array of n distinct integers each in [1,n], sort it in place in O(n) time using O(1) extra space.",
+  "concepts": [
+   "Cyclic sort",
+   "Index as hash",
+   "In-place sort"
+  ],
+  "atlas": [
+   "A13"
+  ],
+  "hints": [
+   "Each value v has a fixed home at index v-1; swapping a misplaced value home never disturbs already-home values.",
+   "After sending a value home, do not advance the current index — the swapped-in value is still unexamined."
+  ],
+  "pitfall": "Advancing the index after a swap leaves the newly arrived value unsorted."
+ },
+ {
+  "name": "Set Mismatch",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/set-mismatch",
+  "difficulty": "Easy",
+  "ask": "An array that originally contained 1..n has one duplicate and one missing value; return [duplicate, missing]. n is at most 10^4.",
+  "concepts": [
+   "Cyclic sort",
+   "Set mismatch",
+   "Mismatch scan"
+  ],
+  "atlas": [
+   "A13"
+  ],
+  "hints": [
+   "After placement, exactly one slot holds a value that doesn't equal its index+1 — that value is the duplicate.",
+   "The index of that slot (plus one) is the missing number."
+  ],
+  "pitfall": "Returning [missing, duplicate] in the wrong order, or mishandling the duplicate guard that prevents infinite swaps."
+ },
+ {
+  "name": "Smallest Absent Positive Greater Than Average",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-absent-positive-greater-than-average",
+  "difficulty": "Easy",
+  "ask": "Given an integer array, find the smallest positive integer not in the array that is strictly greater than the average of all elements. n is at most 100, values in [-100,100].",
+  "concepts": [
+   "Cyclic sort",
+   "First missing positive",
+   "Average constraint"
+  ],
+  "atlas": [
+   "A13"
+  ],
+  "hints": [
+   "The average sets a lower bound: candidates below it are disqualified even if absent.",
+   "Place in-range values at their homes, then scan upward from the average to find the first absent positive."
+  ],
+  "pitfall": "Scanning from 1 instead of from just above the average, or forgetting that the answer must be strictly greater than the average."
+ },
+ {
+  "name": "Sort Array by Moving Items to Empty Space",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sort-array-by-moving-items-to-empty-space",
+  "difficulty": "Hard",
+  "ask": "An array of distinct integers 0..n-1 where 0 is an empty space; you may swap any element into the empty space. The array is sorted when 1..n-1 ascend with 0 at either end. Return the minimum swaps. n is at most 10^5.",
+  "concepts": [
+   "Permutation cycles",
+   "Empty slot",
+   "Minimum swaps"
+  ],
+  "atlas": [
+   "A13"
+  ],
+  "hints": [
+   "Think of each value's target position as a node in a permutation graph; moving the empty space lets you resolve a cycle.",
+   "A cycle of length L needs L+1 swaps if the empty space isn't already in it, or L-1 if it is."
+  ],
+  "pitfall": "Counting each element's displacement independently instead of decomposing into cycles, or mishandling the empty slot's role as a wild card."
+ },
+ {
+  "name": "Minimum Operations to Sort a Permutation",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-sort-a-permutation",
+  "difficulty": "Medium",
+  "ask": "Given a permutation of 0..n-1, you may cyclically shift left by one or reverse the whole array. Return the minimum operations to sort ascending, or -1 if impossible. n is at most 10^5.",
+  "concepts": [
+   "Permutation",
+   "BFS/shortest path",
+   "Cyclic shift + reverse"
+  ],
+  "atlas": [
+   "A13"
+  ],
+  "hints": [
+   "The two operations generate a small group; check whether the target is reachable before searching.",
+   "Model states as permutations and BFS over the two moves, or exploit the structure of cyclic shifts and reversals."
+  ],
+  "pitfall": "Assuming it is always sortable — some permutations may be unreachable, so return -1 when needed."
+ },
+ {
+  "name": "Minimum Swaps to Sort by Digit Sum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-swaps-to-sort-by-digit-sum",
+  "difficulty": "Medium",
+  "ask": "Given distinct positive integers, sort by ascending digit sum (ties broken by value). Return the minimum swaps to achieve that order. n is at most 10^5, values up to 10^9.",
+  "concepts": [
+   "Minimum swaps",
+   "Permutation cycles",
+   "Custom comparator"
+  ],
+  "atlas": [
+   "A13"
+  ],
+  "hints": [
+   "Compute the target position of each element under the digit-sum ordering, then count cycles in the resulting permutation.",
+   "Minimum swaps to transform one permutation into another equals n minus the number of cycles."
+  ],
+  "pitfall": "Swapping elements in place while still computing target positions, or using an unstable sort that breaks tie-breaking by value."
+ }
+]

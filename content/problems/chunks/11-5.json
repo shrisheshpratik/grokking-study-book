@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Maximize Happiness of Selected Children",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-happiness-of-selected-children",
+    "difficulty": "Medium",
+    "ask": "Given an array happiness of length n (up to 2e5) and k (1..n), select k children one per turn; each pick reduces all remaining children's happiness by 1 (floor 0). Maximize the sum of the k selected values.",
+    "concepts": ["sort descending", "clamped decay", "exchange greedy"],
+    "atlas": ["F4", "F7"],
+    "hints": ["The decay is uniform, so only the rank of each value matters relative to how many picks precede it.", "Picking the largest remaining value first can be swapped into any optimal sequence without lowering the total."],
+    "pitfall": "Forgetting to clamp decayed happiness at zero inflates the answer for large k."
+  },
+  {
+    "name": "Smallest Negated Permutation That Sums to Target",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-negated-permutation-that-sums-to-target",
+    "difficulty": "Medium",
+    "ask": "Given n (up to 1e5) and target (up to 1e10 in magnitude), assign a sign to each value 1..n so the signed sum equals target, returning the lexicographically smallest such array or [] if impossible.",
+    "concepts": ["sign assignment", "feasibility range", "lexicographic greedy"],
+    "atlas": ["F7", "F4"],
+    "hints": ["Early positions dominate lexicographic order, so try making each early value negative whenever the suffix can still hit target.", "Flipping value i changes the total by 2i; reachability depends on parity and the remaining achievable sum range."],
+    "pitfall": "Assuming every target within [-sum,sum] is reachable ignores the parity requirement between sum and target."
+  },
+  {
+    "name": "Elevator Requests II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/elevator-requests-ii",
+    "difficulty": "Hard",
+    "ask": "An elevator starts at floor start in a building of n floors and must visit all distinct requested floors, moving one floor per second; minimize the sum of first-arrival times (0 if start is requested). Up to 1500 requests.",
+    "concepts": ["sorted sweep", "single reversal", "prefix sums"],
+    "atlas": ["F3", "F4"],
+    "hints": ["On a line, an optimal route never alternates directions more than once; sort requests and try each split between the two sides of start.", "For a fixed split point, prefix sums of sorted positions yield all arrival times in O(1)."],
+    "pitfall": "Visiting requests in input order or by pure nearest-neighbor can be suboptimal; enumerate the reversal point."
+  },
+  {
+    "name": "Maximum Alternating Sum of Squares",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-alternating-sum-of-squares",
+    "difficulty": "Medium",
+    "ask": "Given an array nums (length up to 1e5), rearrange it to maximize the sum of squares at even indices minus the sum of squares at odd indices.",
+    "concepts": ["rearrangement inequality", "absolute values", "sort descending"],
+    "atlas": ["F4"],
+    "hints": ["Squares erase signs, so only magnitudes matter and the largest magnitudes should occupy even positions.", "After sorting magnitudes descending, placing them in even slots is optimal by an exchange argument."],
+    "pitfall": "Sorting signed values instead of magnitudes breaks the optimal pairing."
+  },
+  {
+    "name": "Maximum Calories Burnt from Jumps",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-calories-burnt-from-jumps",
+    "difficulty": "Medium",
+    "ask": "Starting on the ground at height 0, visit every object height exactly once in any order; jumping from u to v burns (u-v)^2. Maximize total calories. n up to 1e5.",
+    "concepts": ["extreme pairing", "sorted interleave", "exchange greedy"],
+    "atlas": ["F4", "F3"],
+    "hints": ["Squared distance rewards large gaps, so arrange heights so consecutive jumps are between opposite extremes of the sorted list.", "An alternating small-large-small-large order after sorting maximizes the sum of squared adjacent differences."],
+    "pitfall": "A simple ascending or descending order minimizes gaps and yields a much smaller total."
+  },
+  {
+    "name": "Minimum Total Price After Applying Discounts",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-total-price-after-applying-discounts",
+    "difficulty": "Medium",
+    "ask": "Given prices and percentage discounts, apply at most one discount per item and use each discount at most once; minimize the total price. Up to 1000 items and discounts.",
+    "concepts": ["rearrangement inequality", "sort both", "percentage assignment"],
+    "atlas": ["F3"],
+    "hints": ["A larger discount saves more on a larger base price, so match discounts to prices by rank.", "Sort prices and discounts in the same order and pair correspondingly; justify by swapping a larger discount onto a smaller price."],
+    "pitfall": "Applying discounts in arbitrary order or to the cheapest items misses the optimal pairing."
+  },
+  {
+    "name": "Remove Digit From Number to Maximize Result",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-digit-from-number-to-maximize-result",
+    "difficulty": "Easy",
+    "ask": "Given a digit string of length up to 100 and a digit that occurs at least once, remove exactly one occurrence of that digit to maximize the resulting number.",
+    "concepts": ["left-to-right scan", "first descent", "last occurrence fallback"],
+    "atlas": ["F7", "F4"],
+    "hints": ["Removing a digit helps only if a larger digit follows it, so scan for the first such position.", "If no digit is followed by a larger one, the number is non-increasing and removing the last occurrence is best."],
+    "pitfall": "Always removing the first occurrence can leave a smaller leading digit than removing a later descent."
+  },
+  {
+    "name": "Rearrange String to Avoid Character Pair",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rearrange-string-to-avoid-character-pair",
+    "difficulty": "Easy",
+    "ask": "Given a string s and two distinct letters x and y, rearrange the characters of s so that every occurrence of y appears before every occurrence of x. Length up to 100.",
+    "concepts": ["stable partition", "relative order constraint", "linear scan"],
+    "atlas": ["F4"],
+    "hints": ["Only the relative order of x and y matters; all other characters are unconstrained.", "Emit all y's first, then the remaining characters (including x's), preserving their original relative order."],
+    "pitfall": "Placing x's before y's or dropping characters violates the requirement or changes the length."
+  },
+  {
+    "name": "Smallest K-Length Subsequence With Letter Occurrences",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-k-length-subsequence-with-letter-occurrences",
+    "difficulty": "Hard",
+    "ask": "Given a string s (up to 5e4), integer k, a letter, and repetition, return the lexicographically smallest subsequence of length k that contains the letter at least repetition times.",
+    "concepts": ["monotonic stack", "remaining quota", "feasibility check"],
+    "atlas": ["F7"],
+    "hints": ["Build the answer with a monotonic stack, popping a larger top only when enough characters remain to still reach length k and the letter quota.", "Track how many times the required letter has been used and how many remain in the suffix."],
+    "pitfall": "Popping without checking the remaining quota can make it impossible to include enough required letters."
+  }
+]

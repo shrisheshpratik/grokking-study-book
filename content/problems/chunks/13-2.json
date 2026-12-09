@@ -1,0 +1,602 @@
+[
+  {
+    "name": "Count the Number of Square-Free Subsets",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-number-of-square-free-subsets",
+    "difficulty": "Medium",
+    "ask": "Given an array nums of values up to 30, count non-empty subsets (by index) whose element product is square-free, modulo 1e9+7. n can be up to 1000.",
+    "concepts": ["bitmask over 10 primes", "dp[mask] = count", "0/1 per value"],
+    "atlas": ["E9"],
+    "hints": ["A number is square-free iff no prime appears twice in its factorization; only primes up to 30 matter.", "State is a 10-bit mask of used primes; group identical values and multiply counts."],
+    "pitfall": "Treating duplicate values as indistinguishable and dividing by factorials; indices make subsets distinct, so counts multiply per occurrence."
+  },
+  {
+    "name": "Find the Substring With Maximum Cost",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-substring-with-maximum-cost",
+    "difficulty": "Medium",
+    "ask": "Given string s and per-character values (default alphabet position), find the maximum cost over all substrings (empty costs 0). Length up to 1e5.",
+    "concepts": ["Kadane running sum", "dp[i] = best ending at i", "empty allowed (floor 0)"],
+    "atlas": ["E14"],
+    "hints": ["A substring is contiguous; the best ending at position i either extends or restarts.", "Allow an empty prefix so a single negative character can be skipped."],
+    "pitfall": "Forgetting the empty substring option and returning a negative value when all characters are negative."
+  },
+  {
+    "name": "Number of Subarrays With LCM Equal to K",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-subarrays-with-lcm-equal-to-k",
+    "difficulty": "Medium",
+    "ask": "Given nums and k (both <= 1000), count contiguous non-empty subarrays whose LCM equals k.",
+    "concepts": ["running LCM per start", "LCM exceeds k early exit", "O(n^2) with pruning"],
+    "atlas": [],
+    "hints": ["LCM only grows; once it exceeds k or stops dividing k, extend no further from that start.", "For each left endpoint, walk right updating lcm = lcm(lcm, nums[j])."],
+    "pitfall": "Computing LCM without capping, causing huge integers and slow comparisons; break when lcm > k."
+  },
+  {
+    "name": "Min Max Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/min-max-game",
+    "difficulty": "Easy",
+    "ask": "Given an array whose length is a power of two, repeatedly replace adjacent pairs by min on even positions and max on odd positions until one value remains. Return it.",
+    "concepts": ["level-by-level reduction", "parity of level", "O(n log n)"],
+    "atlas": [],
+    "hints": ["The operation is deterministic; simulate each level halving the array.", "Track whether the current level uses min or max by its parity."],
+    "pitfall": "Mis-indexing the new array (using i vs 2*i) or toggling min/max at the wrong level."
+  },
+  {
+    "name": "Minimum Cost to Reach Every Position",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-reach-every-position",
+    "difficulty": "Easy",
+    "ask": "Given cost array, to reach position i you may pick any j <= i and pay cost[j]. Return the minimum cost for each position i.",
+    "concepts": ["prefix minimum", "ans[i] = min(cost[0..i])", "O(n)"],
+    "atlas": [],
+    "hints": ["The cheapest way to reach i is the cheapest cost among indices 0..i.", "Maintain a running minimum as you scan left to right."],
+    "pitfall": "Overcomplicating with DP transitions when a simple running minimum suffices."
+  },
+  {
+    "name": "Count Number of Teams",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-number-of-teams",
+    "difficulty": "Medium",
+    "ask": "Given distinct ratings, count triples i < j < k that are either strictly increasing or strictly decreasing.",
+    "concepts": ["left/right smaller-greater counts", "O(n^2) or O(n log n)", "two directions"],
+    "atlas": [],
+    "hints": ["For each middle soldier, count valid left partners and right partners, then multiply.", "Both increasing and decreasing teams are symmetric; handle both."],
+    "pitfall": "Double counting by also iterating endpoints; fix the middle index only."
+  },
+  {
+    "name": "Find Triangular Sum of an Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-triangular-sum-of-an-array",
+    "difficulty": "Medium",
+    "ask": "Given single-digit array, repeatedly replace adjacent pairs by (a+b) mod 10 shrinking length by 1 until one value remains. Return it.",
+    "concepts": ["level reduction", "mod 10", "O(n^2)"],
+    "atlas": [],
+    "hints": ["Simulate each level: newNums[i] = (nums[i]+nums[i+1]) % 10.", "Stop when one element remains."],
+    "pitfall": "Mutating the array in place while reading it, corrupting the level."
+  },
+  {
+    "name": "Unique Binary Search Trees",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/unique-binary-search-trees",
+    "difficulty": "Medium",
+    "ask": "Given n, return the number of structurally unique BSTs storing values 1..n (n <= 19).",
+    "concepts": ["Catalan: C_n = sum C_i*C_{n-1-i}", "dp[0]=1", "O(n^2)"],
+    "atlas": ["E15"],
+    "hints": ["Pick each value as root; left and right subtrees are independent smaller BST counts.", "Recognize the Catalan split shape."],
+    "pitfall": "Confusing counting trees with generating them; the count fits in a 64-bit integer for n <= 19."
+  },
+  {
+    "name": "Paint House II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/paint-house-ii",
+    "difficulty": "Hard",
+    "ask": "n houses, k colors, cost matrix; no adjacent houses share a color. Minimize total painting cost.",
+    "concepts": ["dp[i][c] = min cost thru house i color c", "track two smallest prev", "O(n*k)"],
+    "atlas": ["E8"],
+    "hints": ["State = best cost ending at house i in color c; transition takes min over different colors.", "Keep the two smallest previous costs to avoid O(k^2)."],
+    "pitfall": "Forgetting the adjacency constraint and allowing same color next door, or O(n*k^2) TLE."
+  },
+  {
+    "name": "Paint House",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/paint-house",
+    "difficulty": "Medium",
+    "ask": "n houses, 3 colors (red/blue/green); adjacent houses differ. Minimize total cost given an n x 3 cost matrix.",
+    "concepts": ["dp[i][c] = min cost thru house i", "3-state machine", "O(n)"],
+    "atlas": ["E8"],
+    "hints": ["Three states (one per color); each day take min of the other two.", "Update all three simultaneously from previous row."],
+    "pitfall": "Updating in place so a color reuses its own new value within the same house."
+  },
+  {
+    "name": "Best Time to Buy and Sell Stock with Cooldown",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/best-time-to-buy-and-sell-stock-with-cooldown",
+    "difficulty": "Medium",
+    "ask": "Unlimited transactions with a 1-day cooldown after selling. Maximize profit from price array.",
+    "concepts": ["states: hold/free/cooldown", "simultaneous update", "O(n)"],
+    "atlas": ["E8"],
+    "hints": ["Define hold, free (can buy), cooldown states and legal next-day transitions.", "Update all state variables from previous day's values together."],
+    "pitfall": "Buying on the day immediately after a sale, violating cooldown."
+  },
+  {
+    "name": "Sentence Screen Fitting",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sentence-screen-fitting",
+    "difficulty": "Medium",
+    "ask": "Given sentence words and screen rows x cols, count how many complete sentences fit when words wrap in order and the sentence repeats.",
+    "concepts": ["greedy row filling", "next-start index per position", "O(rows) with memo"],
+    "atlas": [],
+    "hints": ["For each row, place as many words as fit; track the index into the flattened repeated sentence.", "Memoize (sentence index) -> (next index, words consumed) to skip repeated work."],
+    "pitfall": "Recomputing word placement per row leading to O(rows*cols) TLE; memoize the jump."
+  },
+  {
+    "name": "Student Attendance Record II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/student-attendance-record-ii",
+    "difficulty": "Hard",
+    "ask": "Count attendance strings of length n with fewer than 2 absences and no 3 consecutive lates, modulo 1e9+7.",
+    "concepts": ["state: (absences, late streak)", "dp over days", "O(n)"],
+    "atlas": ["E8"],
+    "hints": ["State tracks absences used (0/1) and current late run (0/1/2).", "Transitions append P, A (if absences<2), or L (if late run<2)."],
+    "pitfall": "Allowing 3 consecutive L's by not capping the late streak at 2."
+  },
+  {
+    "name": "Longest Line of Consecutive One in Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-line-of-consecutive-one-in-matrix",
+    "difficulty": "Medium",
+    "ask": "Given binary matrix, find the longest line of consecutive 1s in any of four directions (horizontal, vertical, two diagonals).",
+    "concepts": ["DP per cell per direction", "dp[r][c][dir]", "O(m*n)"],
+    "atlas": [],
+    "hints": ["For each cell with 1, extend the run from its predecessor in that direction.", "Four directions; take the global max run length."],
+    "pitfall": "Checking all four directions naively per cell causing O((mn)^2); use incremental runs."
+  },
+  {
+    "name": "Non-negative Integers without Consecutive Ones",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/non-negative-integers-without-consecutive-ones",
+    "difficulty": "Hard",
+    "ask": "Given n up to 1e9, count integers in [0, n] whose binary representation has no consecutive 1s.",
+    "concepts": ["digit DP on bits", "(pos, tight, prev_one, started)", "Count(n) - 0"],
+    "atlas": ["E11"],
+    "hints": ["Build the binary representation bit by bit; tight restricts to n's prefix.", "State includes whether the previous bit was 1 to forbid consecutive ones."],
+    "pitfall": "Forgetting the tight flag or counting 0 incorrectly; handle leading zeros as 'not started'."
+  },
+  {
+    "name": "K Inverse Pairs Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/k-inverse-pairs-array",
+    "difficulty": "Hard",
+    "ask": "Count permutations of 1..n with exactly k inverse pairs, modulo 1e9+7 (n,k <= 1000).",
+    "concepts": ["dp[i][j] = permutations of 1..i with j inversions", "sliding window", "O(n*k)"],
+    "atlas": ["E14"],
+    "hints": ["Insert value i into a permutation of 1..i-1; it can create 0..i-1 new inversions.", "Use a running sum to update dp[i][j] in O(1) per cell."],
+    "pitfall": "O(n^2*k) by recomputing the window each cell; maintain the sliding sum."
+  },
+  {
+    "name": "Unique Substrings in Wraparound String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/unique-substrings-in-wraparound-string",
+    "difficulty": "Medium",
+    "ask": "Given s, count distinct non-empty substrings of s that also occur in the infinite wraparound alphabet string.",
+    "concepts": ["max run length per ending char", "sum of run lengths", "O(n)"],
+    "atlas": [],
+    "hints": ["Only contiguous increasing (mod 26) runs in s matter; each ending char contributes its best run length.", "For each char, keep the longest run ending there."],
+    "pitfall": "Counting duplicate substrings multiple times instead of taking max run per ending character."
+  },
+  {
+    "name": "4 Keys Keyboard",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/4-keys-keyboard",
+    "difficulty": "Medium",
+    "ask": "With keys A, Ctrl-A, Ctrl-C, Ctrl-V, maximize number of A's on screen in at most n key presses.",
+    "concepts": ["dp[i] = max A's with i presses", "last paste block size", "O(n^2)"],
+    "atlas": ["E14"],
+    "hints": ["The optimal sequence ends with a block of pastes; try each possible Ctrl-A/C/V start.", "dp[i] = max(dp[j]*(i-j-2)+... ) over j."],
+    "pitfall": "Only considering paste counts that are powers or fixed; enumerate the copy point."
+  },
+  {
+    "name": "Coin Path",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/coin-path",
+    "difficulty": "Hard",
+    "ask": "Given coins array and maxJump, find the lexicographically smallest minimum-cost path of 1-based indices from index 1 to the last (cost coins[j]; -1 cells blocked).",
+    "concepts": ["dp[i] = min cost to reach i", "reconstruct lexicographically smallest", "O(n*maxJump)"],
+    "atlas": ["E12"],
+    "hints": ["dp[i] = coins[i] + min(dp[j]) for j in [i-maxJump, i-1] with coins[j]!=-1.", "Reconstruct by choosing the smallest index among optimal predecessors."],
+    "pitfall": "Reconstructing any optimal path instead of the lexicographically smallest; scan predecessors in increasing index."
+  },
+  {
+    "name": "Maximum Vacation Days",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-vacation-days",
+    "difficulty": "Hard",
+    "ask": "n cities, k weeks; flights matrix and days[i][week]. Start city 0 week 0; each week fly or stay. Maximize vacation days.",
+    "concepts": ["dp[week][city]", "transition via flights or stay", "O(k*n^2)"],
+    "atlas": ["E8"],
+    "hints": ["State = best days through week w ending in city c.", "Transition from any city reachable by flight (or same city) last week."],
+    "pitfall": "Forgetting you can stay (self-loop) or requiring a flight each week."
+  },
+  {
+    "name": "Minimum Swaps To Make Sequences Increasing",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-swaps-to-make-sequences-increasing",
+    "difficulty": "Hard",
+    "ask": "Two equal-length arrays; you may swap values at the same index. Min swaps so both become strictly increasing.",
+    "concepts": ["dp[i][0/1] = min swaps thru i not swapped/swapped", "O(n)"],
+    "atlas": ["E8"],
+    "hints": ["Two states per index: whether position i was swapped.", "Transitions depend on whether the order holds with/without swaps."],
+    "pitfall": "Assuming swaps are independent; the decision at i depends on i-1's swap state."
+  },
+  {
+    "name": "Super Egg Drop",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/super-egg-drop",
+    "difficulty": "Hard",
+    "ask": "k eggs, n floors; find minimum worst-case moves to determine the critical floor f.",
+    "concepts": ["dp[moves][eggs] = max floors", "invert the DP", "O(k*n) or O(k*n log n)"],
+    "atlas": ["E6"],
+    "hints": ["Instead of moves for (eggs, floors), compute max floors solvable in m moves with e eggs.", "Binary search or 2D DP over moves."],
+    "pitfall": "Direct dp[eggs][floors] with O(k*n^2) TLE; invert to moves dimension."
+  },
+  {
+    "name": "Valid Permutations for DI Sequence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/valid-permutations-for-di-sequence",
+    "difficulty": "Hard",
+    "ask": "Given a string of I/D of length n, count permutations of 0..n satisfying the increase/decrease constraints, mod 1e9+7.",
+    "concepts": ["dp[i][j] = ways using first i+1 numbers ending with rank j", "O(n^2)"],
+    "atlas": ["E14"],
+    "hints": ["Process positions; state is the rank of the last placed value among used numbers.", "I extends by appending a larger new value; D by inserting appropriately."],
+    "pitfall": "Tracking actual values instead of relative ranks, blowing up state space."
+  },
+  {
+    "name": "Numbers At Most N Given Digit Set",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/numbers-at-most-n-given-digit-set",
+    "difficulty": "Hard",
+    "ask": "Given sorted unique digits (1-9) and n, count positive integers <= n formed using only those digits (reuse allowed).",
+    "concepts": ["digit DP / combinatorial count", "shorter lengths free", "tight prefix"],
+    "atlas": ["E11"],
+    "hints": ["Count numbers with fewer digits freely; for equal length, walk n's digits with tight flag.", "At first digit smaller than n's, remaining positions are free."],
+    "pitfall": "Forgetting that leading digit cannot be 0 and that digits are from the given set only."
+  },
+  {
+    "name": "Number of Music Playlists",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-music-playlists",
+    "difficulty": "Hard",
+    "ask": "n songs, playlist length goal; every song played at least once; a song replays only after k other songs. Count playlists mod 1e9+7.",
+    "concepts": ["dp[i][j] = playlists of i songs using j distinct", "add new or replay", "O(goal*n)"],
+    "atlas": ["E8"],
+    "hints": ["State = (positions filled, distinct songs used); transitions add a new song or replay an eligible old one.", "Replay count = j - k when j > k."],
+    "pitfall": "Allowing a replay before k other songs have played."
+  },
+  {
+    "name": "Knight Dialer",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/knight-dialer",
+    "difficulty": "Medium",
+    "ask": "Count distinct phone numbers of length n dialed by a knight moving on a phone keypad, starting anywhere, mod 1e9+7.",
+    "concepts": ["dp[step][key]", "knight moves adjacency", "O(n*10)"],
+    "atlas": ["E8"],
+    "hints": ["State = number of ways to end at each key after t moves.", "Transition sums ways from predecessor keys reachable by a knight move."],
+    "pitfall": "Including * and # as landing keys; they are invalid."
+  },
+  {
+    "name": "Delete Columns to Make Sorted III",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/delete-columns-to-make-sorted-iii",
+    "difficulty": "Hard",
+    "ask": "Given n equal-length strings, delete minimum columns so every remaining string is non-decreasing. Return min deletions.",
+    "concepts": ["keep max columns forming an increasing subsequence across all rows", "LIS on columns", "O(m*n^2)"],
+    "atlas": ["E4"],
+    "hints": ["Keeping a subset of columns is valid iff for every row, kept columns are non-decreasing.", "Find the longest valid kept-column subsequence; answer = total - that."],
+    "pitfall": "Doing LIS on a single row; validity requires all rows simultaneously."
+  },
+  {
+    "name": "Tallest Billboard",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/tallest-billboard",
+    "difficulty": "Hard",
+    "ask": "Given rod lengths, choose two disjoint subsets with equal sum to build two supports of equal height; maximize that height.",
+    "concepts": ["dp[diff] = max height with support diff", "0/1 per rod", "O(n*sum)"],
+    "atlas": ["E1"],
+    "hints": ["Track the difference between the two support heights as state.", "Each rod can go to left, right, or neither; update difference accordingly."],
+    "pitfall": "Using subset-sum equality without tracking which rods are used; disjointness is handled by per-rod choice."
+  },
+  {
+    "name": "Least Operators to Express Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/least-operators-to-express-number",
+    "difficulty": "Hard",
+    "ask": "Using only operand x and operators +,-,*,/ (no parens), find minimum operators to evaluate to target (x>=2, target up to 2e8).",
+    "concepts": ["memo on target", "express via powers of x", "cost of quotient/remainder"],
+    "atlas": ["E14"],
+    "hints": ["Any target can be built from a high power of x plus/minus a remainder.", "Memoize min ops for a given remaining value."],
+    "pitfall": "Trying BFS over expressions; the state space is large, use the power-of-x decomposition."
+  },
+  {
+    "name": "Minimum Cost to Merge Stones",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-merge-stones",
+    "difficulty": "Hard",
+    "ask": "Merge exactly k consecutive piles per operation (cost = sum), minimize cost to one pile; return -1 if impossible.",
+    "concepts": ["interval DP: dp[l][r][m]", "merge k piles", "O(n^3*k)"],
+    "atlas": ["E6"],
+    "hints": ["State = min cost to reduce [l,r] into m piles.", "Combine two adjacent groups whose pile counts sum appropriately."],
+    "pitfall": "Forgetting impossibility condition (n-1) mod (k-1) != 0."
+  },
+  {
+    "name": "Longest Repeating Substring",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-repeating-substring",
+    "difficulty": "Medium",
+    "ask": "Given s (length <= 2000), return the length of the longest substring appearing at least twice.",
+    "concepts": ["binary search length + rolling hash", "or suffix automaton", "O(n log n)"],
+    "atlas": [],
+    "hints": ["Binary search on length; check if any substring of that length repeats via hashing.", "Alternatively build a suffix structure."],
+    "pitfall": "O(n^2) substring comparison TLE for n=2000; use hashing or suffix array."
+  },
+  {
+    "name": "Campus Bikes II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/campus-bikes-ii",
+    "difficulty": "Medium",
+    "ask": "n workers, m bikes (n <= m <= 10); assign each worker a unique bike minimizing sum of Manhattan distances.",
+    "concepts": ["bitmask over bikes", "dp[mask] = min cost for first popcount workers", "O(2^m * n)"],
+    "atlas": ["E9"],
+    "hints": ["State = which bikes are used; the number of set bits tells which worker is next.", "Transition assigns the next worker each unused bike."],
+    "pitfall": "Indexing worker by mask size incorrectly when bikes are skipped."
+  },
+  {
+    "name": "Stone Game II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/stone-game-ii",
+    "difficulty": "Medium",
+    "ask": "Piles in a row; on a turn take 1..2M piles, M becomes max(M, X). Maximize Alice's total stones.",
+    "concepts": ["dp[i][M] = max stones from i", "suffix sums", "O(n^3) or O(n^2)"],
+    "atlas": ["E6"],
+    "hints": ["State = (index, M); value = max over X of taken sum + (suffix - dp[i+X][max(M,X)]).", "Use suffix sums for taken ranges."],
+    "pitfall": "Forgetting the opponent minimizes your remainder, i.e., subtract their optimal."
+  },
+  {
+    "name": "Dice Roll Simulation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/dice-roll-simulation",
+    "difficulty": "Hard",
+    "ask": "Count sequences of n dice rolls (faces 1-6) where face i+1 appears at most rollMax[i] consecutively, mod 1e9+7.",
+    "concepts": ["dp[i][face][run]", "or dp[i][face] with transitions", "O(n*6*maxRun)"],
+    "atlas": ["E8"],
+    "hints": ["State tracks current face and current consecutive run length.", "Transition either extends the run (if under cap) or switches face."],
+    "pitfall": "Counting sequences where a run exceeds its cap due to missing the cap check."
+  },
+  {
+    "name": "Palindrome Removal",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/palindrome-removal",
+    "difficulty": "Hard",
+    "ask": "Given array, each operation removes a palindromic subarray (remaining parts concatenate). Min operations to empty the array.",
+    "concepts": ["interval DP", "dp[l][r]", "palindrome subarray removal"],
+    "atlas": ["E6"],
+    "hints": ["dp[l][r] = min removals for subarray; if endpoints equal, can merge removals.", "Try removing a palindrome prefix or combine equal ends."],
+    "pitfall": "Treating it as substring palindrome DP; removal concatenates, enabling non-contiguous merges."
+  },
+  {
+    "name": "Handshakes That Don't Cross",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/handshakes-that-dont-cross",
+    "difficulty": "Hard",
+    "ask": "n people around a circle (n even); count non-crossing perfect handshake pairings, mod 1e9+7.",
+    "concepts": ["Catalan-like DP", "dp[n] = sum dp[i]*dp[n-2-i]", "O(n^2)"],
+    "atlas": ["E15"],
+    "hints": ["Fix one person's partner; the chord splits the circle into two independent groups.", "Multiply counts of the two sides and sum over partner choices."],
+    "pitfall": "Using standard Catalan C_{n/2} without the circular pairing structure (it actually matches, but verify)."
+  },
+  {
+    "name": "Minimum Falling Path Sum II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-falling-path-sum-ii",
+    "difficulty": "Hard",
+    "ask": "n x n grid; pick one per row, adjacent rows must differ in column. Minimize sum.",
+    "concepts": ["dp[row][col]", "track two smallest prev columns", "O(n^2)"],
+    "atlas": ["E7"],
+    "hints": ["dp[r][c] = grid[r][c] + min(dp[r-1][c'] for c' != c).", "Keep the smallest and second smallest of previous row to get the min excluding c in O(1)."],
+    "pitfall": "O(n^3) by scanning all columns each cell; use the two-smallest trick."
+  },
+  {
+    "name": "Minimum Difficulty of a Job Schedule",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-difficulty-of-a-job-schedule",
+    "difficulty": "Hard",
+    "ask": "Schedule jobs in given order over d days, at least one per day; day difficulty = max job that day. Minimize total.",
+    "concepts": ["dp[i][d] = min difficulty for first i jobs in d days", "O(n^2*d)"],
+    "atlas": ["E6"],
+    "hints": ["dp[i][d] = min over split point j of dp[j][d-1] + max(jobs[j..i-1]).", "Precompute range max or update incrementally."],
+    "pitfall": "Allowing jobs to be reordered; they must stay in given order."
+  },
+  {
+    "name": "Count All Valid Pickup and Delivery Options",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-all-valid-pickup-and-delivery-options",
+    "difficulty": "Hard",
+    "ask": "n orders, each has pickup then delivery. Count valid sequences of all 2n events where delivery_i follows pickup_i, mod 1e9+7.",
+    "concepts": ["incremental insertion", "dp[n] = dp[n-1]*...", "O(n)"],
+    "atlas": ["E14"],
+    "hints": ["Insert the nth pickup/delivery pair into a valid sequence of 2(n-1) events.", "Count valid insertion slots for pickup and delivery."],
+    "pitfall": "Counting permutations without the pickup-before-delivery constraint."
+  },
+  {
+    "name": "Jump Game V",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/jump-game-v",
+    "difficulty": "Hard",
+    "ask": "Given arr and d, from i jump to j within distance d if arr[i] > arr[j] and all between are lower. Max number of indices visitable starting anywhere.",
+    "concepts": ["dp[i] = 1 + max dp[j] over valid jumps", "process by decreasing height", "O(n*d)"],
+    "atlas": ["E12"],
+    "hints": ["Since you can only jump to strictly lower values, process indices in decreasing value order.", "dp[i] = 1 + max dp[j] for valid jumps from i."],
+    "pitfall": "DFS with memo without sorting by value can hit cycles? Values strictly decrease so DAG; but ensure monotonic processing."
+  },
+  {
+    "name": "Number of Ways to Paint N × 3 Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-ways-to-paint-n--3-grid",
+    "difficulty": "Hard",
+    "ask": "n x 3 grid, 3 colors, adjacent cells (edge-sharing) differ. Count colorings mod 1e9+7.",
+    "concepts": ["column pattern states (12 valid)", "transition between columns", "O(n)"],
+    "atlas": ["E8"],
+    "hints": ["Enumerate valid colorings of a single column (all 3 cells distinct) = 12 patterns.", "Transition between column patterns requires horizontal neighbors differ."],
+    "pitfall": "Allowing horizontal same-color adjacency between columns."
+  },
+  {
+    "name": "Stone Game III",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/stone-game-iii",
+    "difficulty": "Hard",
+    "ask": "Players take 1, 2, or 3 piles from the front; score is sum taken. Determine winner (Alice/Bob/Tie) with optimal play.",
+    "concepts": ["dp[i] = best score diff from i", "suffix sums", "O(n)"],
+    "atlas": ["E6"],
+    "hints": ["dp[i] = max over take 1/2/3 of (sum taken - dp[i+take]).", "Compute from the right using suffix sums."],
+    "pitfall": "Returning the raw score instead of the difference; compare dp[0] to 0."
+  },
+  {
+    "name": "Restore The Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/restore-the-array",
+    "difficulty": "Hard",
+    "ask": "String s formed by concatenating array values in [1,k] without separators. Count ways to restore the array mod 1e9+7.",
+    "concepts": ["dp[i] = ways to parse prefix i", "try lengths 1..len(k)", "O(n * len(k))"],
+    "atlas": ["E14"],
+    "hints": ["dp[i] sums dp[i-L] for valid chunks of length L (1..digits of k) that form a number <= k.", "Handle leading zeros (invalid chunks)."],
+    "pitfall": "Allowing chunks with leading zeros or values exceeding k."
+  },
+  {
+    "name": "Form Largest Integer With Digits That Add up to Target",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/form-largest-integer-with-digits-that-add-up-to-target",
+    "difficulty": "Hard",
+    "ask": "Given cost[1..9] and target, form the largest integer (as string) whose digit costs sum to target; return \"0\" if impossible.",
+    "concepts": ["unbounded knapsack on cost", "maximize digit count then lexicographic", "O(9*target)"],
+    "atlas": ["E2"],
+    "hints": ["dp[t] = max number of digits to reach cost t; then greedily pick largest digit that keeps feasibility.", "Unbounded: each digit reusable."],
+    "pitfall": "Maximizing numeric value by digit count alone without preferring larger digits on ties."
+  },
+  {
+    "name": "Max Dot Product of Two Subsequences",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/max-dot-product-of-two-subsequences",
+    "difficulty": "Hard",
+    "ask": "Given two arrays, find max dot product of non-empty subsequences of equal length.",
+    "concepts": ["dp[i][j] = best using prefixes", "match or skip", "O(m*n)"],
+    "atlas": ["E3"],
+    "hints": ["dp[i][j] = max(dp[i-1][j], dp[i][j-1], dp[i-1][j-1] + a[i-1]*b[j-1], a[i-1]*b[j-1]).", "Force non-empty by initializing to -inf."],
+    "pitfall": "Allowing empty subsequence yielding 0 when all products are negative."
+  },
+  {
+    "name": "Stone Game IV",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/stone-game-iv",
+    "difficulty": "Hard",
+    "ask": "n stones; a move removes a positive square number. Alice first. Return true if Alice wins under optimal play.",
+    "concepts": ["dp[n] win/lose", "try square moves", "O(n*sqrt(n))"],
+    "atlas": ["E14"],
+    "hints": ["dp[i] = True if exists square s <= i with dp[i-s] False.", "A position is losing iff all moves lead to winning positions."],
+    "pitfall": "Confusing 'cannot move' (lose) with score comparison; this is normal-play impartial game."
+  },
+  {
+    "name": "Minimum Number of Days to Eat N Oranges",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-days-to-eat-n-oranges",
+    "difficulty": "Hard",
+    "ask": "n oranges; each day eat 1, or if divisible by 2 eat n/2, or if divisible by 3 eat 2n/3. Min days to eat all.",
+    "concepts": ["memoized recursion on n", "branch on divisibility", "O(log n) states"],
+    "atlas": ["E14"],
+    "hints": ["Memoize f(n) = 1 + min(f(n-1), f(n/2) if divisible, f(n/3) if divisible).", "The number of distinct visited states is small due to division."],
+    "pitfall": "Naive DP up to n (2e9) is impossible; use memoized recursion."
+  },
+  {
+    "name": "Stone Game V",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/stone-game-v",
+    "difficulty": "Hard",
+    "ask": "Stones in a row; Alice splits into left/right; Bob discards the heavier side; Alice scores the lighter side's sum and continues with it. Maximize Alice's score.",
+    "concepts": ["interval DP", "prefix sums", "try split point"],
+    "atlas": ["E6"],
+    "hints": ["dp[l][r] = max over split k of (lighter sum + dp of lighter side).", "Use prefix sums for side sums."],
+    "pitfall": "Allowing the heavier side to continue; only the lighter side remains."
+  },
+  {
+    "name": "Maximum Length of Subarray With Positive Product",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-length-of-subarray-with-positive-product",
+    "difficulty": "Medium",
+    "ask": "Given array (with zeros/negatives), find max length of contiguous subarray with strictly positive product.",
+    "concepts": ["track pos/neg run lengths", "reset on zero", "O(n)"],
+    "atlas": ["E8"],
+    "hints": ["Maintain lengths of longest positive-product and negative-product subarrays ending here.", "A negative flips signs; zero resets both."],
+    "pitfall": "Resetting only on zero but not handling sign flips, or counting zero product as positive."
+  },
+  {
+    "name": "Number of Ways to Reorder Array to Get Same BST",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-ways-to-reorder-array-to-get-same-bst",
+    "difficulty": "Hard",
+    "ask": "Given insertion order of distinct values into a BST, count permutations producing the same BST, mod 1e9+7.",
+    "concepts": ["tree DP + multinomial", "left/right subtree sizes", "O(n^2) or O(n log n)"],
+    "atlas": ["E10"],
+    "hints": ["The root must be first; remaining elements split into left/right subtrees which can interleave arbitrarily.", "Multiply by C(size_left+size_right, size_left) and recurse."],
+    "pitfall": "Forgetting the interleaving factor between left and right subtree insertions."
+  },
+  {
+    "name": "Count All Possible Routes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-all-possible-routes",
+    "difficulty": "Hard",
+    "ask": "Given city coordinates, start, finish, fuel; count routes (visiting cities multiple times) from start to finish within fuel, mod 1e9+7.",
+    "concepts": ["memo (city, fuel)", "try all next cities", "O(n^2 * fuel)"],
+    "atlas": ["E14"],
+    "hints": ["State = (current city, remaining fuel); transition to any other city if affordable.", "Memoize; fuel decreases by Manhattan distance."],
+    "pitfall": "Counting routes that exceed fuel or forgetting that start/finish can be revisited."
+  },
+  {
+    "name": "Number of Sets of K Non-Overlapping Line Segments",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-sets-of-k-non-overlapping-line-segments",
+    "difficulty": "Medium",
+    "ask": "n points 0..n-1 on a line; count ways to draw k non-overlapping segments (positive length, may share endpoints), mod 1e9+7.",
+    "concepts": ["dp[i][j] = ways using first i points, j segments", "O(n*k)"],
+    "atlas": ["E14"],
+    "hints": ["State = (points considered, segments placed); decide whether point i-1 is an endpoint.", "Transitions add a segment ending at i or skip."],
+    "pitfall": "Treating shared endpoints as overlapping; sharing an endpoint is allowed."
+  },
+  {
+    "name": "Count Substrings That Differ by One Character",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-substrings-that-differ-by-one-character",
+    "difficulty": "Medium",
+    "ask": "Given strings s and t, count pairs of equal-length substrings (one from s, one from t) that differ in exactly one position.",
+    "concepts": ["center expansion around mismatch", "O(|s|*|t|)", "count by mismatch position"],
+    "atlas": [],
+    "hints": ["For each possible mismatch position pair, extend left/right while characters match.", "Count matching prefix/suffix runs on both sides."],
+    "pitfall": "Counting pairs that differ in zero or more than one position."
+  },
+  {
+    "name": "Maximize Grid Happiness",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-grid-happiness",
+    "difficulty": "Hard",
+    "ask": "m x n grid; place up to given counts of introverts/extroverts (or empty) to maximize total happiness with neighbor effects.",
+    "concepts": ["profile DP over columns", "state = last column types", "O(m * 3^n * 3^n)"],
+    "atlas": ["E9"],
+    "hints": ["Process cell by cell; state is the type of each cell in the previous column (profile).", "Transitions place introvert/extrovert/empty and add neighbor happiness."],
+    "pitfall": "Not accounting for both horizontal and vertical neighbor contributions when placing."
+  },
+  {
+    "name": "Distribute Repeating Integers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/distribute-repeating-integers",
+    "difficulty": "Hard",
+    "ask": "Given nums (repetitions) and customer quantities, each customer must receive identical values; each nums element used at most once. Can all be satisfied?",
+    "concepts": ["bitmask over customers", "count available values >= qty", "O(2^m * unique)"],
+    "atlas": ["E9"],
+    "hints": ["State = subset of customers satisfied; transition picks an unused value and assigns it to a subset of remaining customers whose quantities sum <= count.", "m <= 10 so bitmask is fine."],
+    "pitfall": "Treating identical values as distinct and overcounting assignments; group by value."
+  },
+  {
+    "name": "Minimum Number of Removals to Make Mountain Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-removals-to-make-mountain-array",
+    "difficulty": "Hard",
+    "ask": "Given nums, remove minimum elements so the result is a mountain array (strictly up then strictly down, length >= 3).",
+    "concepts": ["LIS from left and right", "peak index", "O(n log n) or O(n^2)"],
+    "atlas": ["E4"],
+    "hints": ["For each possible peak, combine increasing length from left and decreasing from right.", "Answer = n - max over peaks of (inc[i] + dec[i] - 1)."],
+    "pitfall": "Allowing the peak to be an endpoint or non-strict inequalities."
+  },
+  {
+    "name": "Maximum Height by Stacking Cuboids",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-height-by-stacking-cuboids",
+    "difficulty": "Hard",
+    "ask": "n cuboids (rotatable); stack subset where each lower has all dimensions >= upper. Maximize total height.",
+    "concepts": ["sort dimensions, then LIS/DP chain", "dp[i] = max height ending at i", "O(n^2)"],
+    "atlas": ["E12"],
+    "hints": ["Normalize each cuboid by sorting its dimensions; sort cuboids; then DP over longest chain by all three dimensions.", "A cuboid can be used multiple times? No—use each at most once."],
+    "pitfall": "Forgetting rotations or allowing a cuboid to be reused multiple times."
+  },
+  {
+    "name": "Delivering Boxes from Storage to Ports",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/delivering-boxes-from-storage-to-ports",
+    "difficulty": "Hard",
+    "ask": "Boxes in order with port and weight; ship batches (maxBoxes, maxWeight), each trip delivers a contiguous batch to ports then returns. Minimize trips.",
+    "concepts": ["dp[i] = min trips for first i boxes", "batch feasibility", "O(n * maxBoxes)"],
+    "atlas": ["E14"],
+    "hints": ["dp[i] = 1 + min(dp[j]) over j where boxes[j..i-1] fit in one trip.", "A trip cost depends on distinct ports in the batch."],
+    "pitfall": "Ignoring that delivery order within a trip is fixed and port changes cost."
+  },
+  {
+    "name": "Stone Game VIII",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/stone-game-viii",
+    "difficulty": "Hard",
+    "ask": "Stones in a row; a move takes x>1 leftmost stones, scores their sum, and replaces them with one stone of that sum. Alice maximizes score difference. Return it.",
+    "concepts": ["prefix sums", "dp[i] = best diff from i stones", "O(n)"],
+    "atlas": ["E6"],
+    "hints": ["Let prefix sums; dp[i] = max over j>i of (prefix[j] - dp[j]).", "Compute from right to left keeping running max."],
+    "pitfall": "Off-by-one in prefix sums or allowing x=1 (must be >1)."
+  },
+  {
+    "name": "Minimum XOR Sum of Two Arrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-xor-sum-of-two-arrays",
+    "difficulty": "Hard",
+    "ask": "Given two arrays of length n (n <= 14), rearrange nums2 to minimize sum of nums1[i] XOR nums2[i].",
+    "concepts": ["bitmask DP over nums2", "dp[mask] = min cost assigning first popcount of nums1", "O(2^n * n)"],
+    "atlas": ["E9"],
+    "hints": ["State = which nums2 elements are used; popcount = next nums1 index.", "Transition tries each unused nums2 for the current nums1."],
+    "pitfall": "n up to 14 makes 2^n feasible; larger would require Hungarian, but don't over-engineer."
+  }
+]

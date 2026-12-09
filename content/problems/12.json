@@ -1,0 +1,1165 @@
+[
+  {
+    "name": "N-Queens II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/n-queens-ii",
+    "difficulty": "Hard",
+    "ask": "Given an n x n chessboard, count distinct placements of n queens so no two share a row, column, or diagonal. n is at most 9, so only the count is requested (not the boards).",
+    "concepts": [
+      "constraint satisfaction",
+      "bitmask pruning",
+      "count vs enumerate"
+    ],
+    "atlas": [
+      "D5"
+    ],
+    "hints": [
+      "Each row gets exactly one queen: decide which column per row, and track attacked columns/diagonals.",
+      "Use bitmasks (columns plus the two diagonal families r-c and r+c) so each placement check is O(1)."
+    ],
+    "pitfall": "Forgetting to undo a bitmask update or shifting diagonals in the wrong direction corrupts the conflict state."
+  },
+  {
+    "name": "Word Search",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/word-search",
+    "difficulty": "Medium",
+    "ask": "Given an m x n letter grid and a word, return true if the word can be formed by a path of horizontally/vertically adjacent cells, each used at most once. Grid and word are small (m,n <= 6, word length <= 15).",
+    "concepts": [
+      "grid DFS",
+      "visit-once path",
+      "restore state"
+    ],
+    "atlas": [
+      "D6"
+    ],
+    "hints": [
+      "This is a grid path search where each step must not reuse a cell; the decision tree branches up to four ways per letter.",
+      "Mark the current cell visited in place and unmark it on every exit path, including early failures."
+    ],
+    "pitfall": "Forgetting to restore the cell's original letter after a dead-end branch makes later searches fail."
+  },
+  {
+    "name": "House Robber III",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/house-robber-iii",
+    "difficulty": "Medium",
+    "ask": "Given a binary tree of house values, choose a subset of nodes with no two adjacent (parent-child) to maximize total stolen value. Return that maximum.",
+    "concepts": [
+      "tree DP",
+      "rob/skip states",
+      "post-order DFS"
+    ],
+    "atlas": [
+      "E10"
+    ],
+    "hints": [
+      "A node's best value depends on whether it is robbed or skipped, and those depend on children's states.",
+      "Return a pair from each subtree (robbed, not-robbed) so the parent can combine them in O(1)."
+    ],
+    "pitfall": "Computing children's values before combining, or mixing robbed/not-robbed cases, double counts or misses a node."
+  },
+  {
+    "name": "Restore IP Addresses",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/restore-ip-addresses",
+    "difficulty": "Medium",
+    "ask": "Given a digit string s (length 4-12), insert exactly three dots to form all valid IPv4 addresses: four segments, each 0-255, with no leading zeros unless the segment is '0'.",
+    "concepts": [
+      "partition backtracking",
+      "segment validity",
+      "restore state"
+    ],
+    "atlas": [
+      "D7"
+    ],
+    "hints": [
+      "At each position try a 1, 2, or 3 digit next segment and validate value and leading-zero rule before recursing on the remainder.",
+      "Exactly four segments must consume the whole string; prune when remaining length cannot fit the remaining segments."
+    ],
+    "pitfall": "Allowing segments like '01' or values above 255, or forgetting the exactly-four-segments termination."
+  },
+  {
+    "name": "Flood Fill",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/flood-fill",
+    "difficulty": "Easy",
+    "ask": "Given a pixel grid, a start cell (sr,sc), and a target color, recolor the start cell and all 4-connected cells sharing the start cell's original color. If the start already has the target color, return unchanged.",
+    "concepts": [
+      "grid DFS/BFS",
+      "connected component",
+      "visited marking"
+    ],
+    "atlas": [
+      "D6"
+    ],
+    "hints": [
+      "This is connected-component traversal: spread only to neighbors whose color equals the original start color.",
+      "Record the original color first; do not compare against the already-changed target color."
+    ],
+    "pitfall": "Comparing neighbors to the target color instead of the original color causes infinite loops or no fill."
+  },
+  {
+    "name": "Minimum Moves to Spread Stones Over Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-moves-to-spread-stones-over-grid",
+    "difficulty": "Medium",
+    "ask": "Given a 3x3 grid whose cells hold stones (total 9), return the minimum number of single-stone moves (between side-adjacent cells) so every cell ends with exactly one stone.",
+    "concepts": [
+      "shortest assignment",
+      "cost search",
+      "small fixed board"
+    ],
+    "atlas": [
+      "D6"
+    ],
+    "hints": [
+      "The board is only 3x3 with total 9 stones; model it as moving stones along adjacency paths to target cells.",
+      "Try BFS/IDA* over board states, or min-cost matching between surplus and deficit cells using Manhattan distances."
+    ],
+    "pitfall": "Treating each stone move as independent ignores that moves interact; also stone count must total 9 or no solution exists."
+  },
+  {
+    "name": "Sudoku Solver",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sudoku-solver",
+    "difficulty": "Hard",
+    "ask": "Complete a 9x9 Sudoku board so each row, column, and 3x3 box contains digits 1-9 without repetition. The input is guaranteed to have exactly one solution.",
+    "concepts": [
+      "constraint satisfaction",
+      "row/col/box masks",
+      "MRV pruning"
+    ],
+    "atlas": [
+      "D5"
+    ],
+    "hints": [
+      "Place one digit per empty cell; maintain row, column, and box bitmasks for O(1) legality checks.",
+      "Choose the most constrained empty cell (fewest legal digits) first to prune heavily."
+    ],
+    "pitfall": "Updating a mask without restoring it on backtrack, or checking legality only by row/column and forgetting the box."
+  },
+  {
+    "name": "Matchsticks to Square",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/matchsticks-to-square",
+    "difficulty": "Medium",
+    "ask": "Given up to 15 matchstick lengths, decide if all can be partitioned into four groups with equal total length (each stick used once).",
+    "concepts": [
+      "partition into k subsets",
+      "bitmask DP",
+      "backtracking"
+    ],
+    "atlas": [
+      "E9"
+    ],
+    "hints": [
+      "Total length must be divisible by 4; then assign each stick to one of four sides, pruning when a side exceeds target/4.",
+      "State can be the set of used sticks plus current side sums; memoize on (mask, side index) for DP."
+    ],
+    "pitfall": "Not sorting descending or pruning late blows up the search; also missing the divisibility-by-4 early check."
+  },
+  {
+    "name": "Binary Watch",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/binary-watch",
+    "difficulty": "Easy",
+    "ask": "A binary watch has 4 hour LEDs (0-11) and 6 minute LEDs (0-59). Given how many LEDs are on, return all possible 'H:MM' times (hours no leading zero, minutes two digits).",
+    "concepts": [
+      "combinations",
+      "bit counting",
+      "formatting"
+    ],
+    "atlas": [
+      "D2"
+    ],
+    "hints": [
+      "Choose which of the 10 LEDs are on so their weighted sum forms a valid hour and minute.",
+      "Iterate all 2^10 subsets or combinations of positions; validate hour < 12 and minute < 60."
+    ],
+    "pitfall": "Formatting minutes as one digit, or accepting hour 0 with a leading zero like '01:00'."
+  },
+  {
+    "name": "Optimal Account Balancing",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/optimal-account-balancing",
+    "difficulty": "Hard",
+    "ask": "Given up to 10 transactions between people, return the minimum number of transactions needed to settle all debts. People are identified by ids 0-10, amounts up to 100.",
+    "concepts": [
+      "debt settlement",
+      "DFS with pruning",
+      "state of balances"
+    ],
+    "atlas": [
+      "D8"
+    ],
+    "hints": [
+      "Collapse transactions into net balances per person; then DFS over people, settling each debtor against creditors.",
+      "Prune by trying each distinct creditor amount once and skipping zero balances."
+    ],
+    "pitfall": "Treating original transactions as immutable instead of netting balances, or not skipping equal creditor amounts."
+  },
+  {
+    "name": "Split a String Into the Max Number of Unique Substrings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/split-a-string-into-the-max-number-of-unique-substrings",
+    "difficulty": "Medium",
+    "ask": "Given a string s of length up to 16 (lowercase), split it into the maximum number of distinct nonempty substrings whose concatenation is s.",
+    "concepts": [
+      "partition backtracking",
+      "uniqueness set",
+      "maximize count"
+    ],
+    "atlas": [
+      "D7"
+    ],
+    "hints": [
+      "At each split point try every possible prefix substring and recurse on the rest, tracking used substrings in a set.",
+      "Undo the set insertion on backtrack; try longer prefixes only when shorter ones fail to improve."
+    ],
+    "pitfall": "Appending the path by reference, or not removing a substring from the used set on backtrack."
+  },
+  {
+    "name": "Binary Tree Paths",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/binary-tree-paths",
+    "difficulty": "Easy",
+    "ask": "Given a binary tree, return all root-to-leaf paths as strings of node values separated by '->'. A leaf has no children.",
+    "concepts": [
+      "tree DFS",
+      "path accumulation",
+      "string building"
+    ],
+    "atlas": [
+      "D6"
+    ],
+    "hints": [
+      "DFS from root, appending each visited node to the current path; record the path at a leaf.",
+      "Build the string on the way down or join the path list at the leaf; restore the last element on backtrack."
+    ],
+    "pitfall": "Recording the path at null nodes or mutating a shared list without copying at the leaf."
+  },
+  {
+    "name": "All Paths From Source to Target",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/all-paths-from-source-to-target",
+    "difficulty": "Medium",
+    "ask": "Given a DAG of up to 15 nodes as an adjacency list, return all paths from node 0 to node n-1. No cycles or self-loops exist.",
+    "concepts": [
+      "DAG path enumeration",
+      "DFS",
+      "path copy"
+    ],
+    "atlas": [
+      "D6"
+    ],
+    "hints": [
+      "DFS from node 0; because the graph is acyclic, no visited set is needed, but track the current path.",
+      "Append a copy of the path when reaching the target; pop the node on backtrack."
+    ],
+    "pitfall": "Adding a visited set (unnecessary in a DAG) can incorrectly block valid paths, or forgetting to copy the path."
+  },
+  {
+    "name": "Remove Invalid Parentheses",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-invalid-parentheses",
+    "difficulty": "Hard",
+    "ask": "Given a string with letters and parentheses (length up to 25, at most 20 parens), remove the minimum number of invalid parentheses and return all distinct valid resulting strings.",
+    "concepts": [
+      "partition/backtracking",
+      "min removals",
+      "dedup results"
+    ],
+    "atlas": [
+      "D7"
+    ],
+    "hints": [
+      "First count minimum removals needed (excess '(' and ')'); then backtrack removing exactly that many, trying each position.",
+      "Skip duplicate removal positions and identical consecutive characters to avoid duplicate results."
+    ],
+    "pitfall": "Generating strings with more removals than necessary, or not deduplicating results, causing duplicates."
+  },
+  {
+    "name": "Unique Paths III",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/unique-paths-iii",
+    "difficulty": "Hard",
+    "ask": "Given a grid with one start (1), one end (2), walkable cells (0), and obstacles (-1), count paths from start to end that visit every walkable cell exactly once.",
+    "concepts": [
+      "Hamiltonian grid path",
+      "DFS",
+      "visit-once"
+    ],
+    "atlas": [
+      "D6"
+    ],
+    "hints": [
+      "Count empty cells; DFS from start decrementing a remaining-empty counter, and accept only when reaching end with zero remaining.",
+      "Mark cells visited in place and restore on backtrack."
+    ],
+    "pitfall": "Not counting the start/end in the total cells, or forgetting to restore the cell marker."
+  },
+  {
+    "name": "N-Queens",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/n-queens",
+    "difficulty": "Hard",
+    "ask": "Place n queens on an n x n board so none attack each other, and return every distinct arrangement as a list of row strings ('Q'/'.'), n <= 9.",
+    "concepts": [
+      "constraint satisfaction",
+      "board construction",
+      "backtracking"
+    ],
+    "atlas": [
+      "D5"
+    ],
+    "hints": [
+      "One queen per row: for each row try each column, check conflicts against prior rows, build the row string at the leaf.",
+      "Track occupied columns and both diagonal offsets for O(1) conflict checks."
+    ],
+    "pitfall": "Recording the board by reference instead of copying, or building row strings with the wrong column index."
+  },
+  {
+    "name": "Combinations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/combinations",
+    "difficulty": "Medium",
+    "ask": "Given n and k (1 <= k <= n <= 20), return all combinations of k numbers chosen from 1..n. Order within a combination does not matter.",
+    "concepts": [
+      "combinations",
+      "start-index loop",
+      "backtracking"
+    ],
+    "atlas": [
+      "D2"
+    ],
+    "hints": [
+      "Loop candidate values from a start index upward; recurse with start+1 to keep combinations unordered.",
+      "Record a copy of the current path whenever its length reaches k."
+    ],
+    "pitfall": "Starting the inner loop at 0 instead of start, producing duplicate permutations of the same combination."
+  },
+  {
+    "name": "Word Ladder II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/word-ladder-ii",
+    "difficulty": "Hard",
+    "ask": "Given beginWord, endWord, and a word list, return all shortest transformation sequences changing one letter at a time through dictionary words. Sum of all shortest sequences <= 10^5.",
+    "concepts": [
+      "BFS levels",
+      "DFS path reconstruction",
+      "shortest paths"
+    ],
+    "atlas": [
+      "D6"
+    ],
+    "hints": [
+      "BFS to build distance levels from beginWord; then DFS from endWord backward only along edges that decrease distance by one.",
+      "Track visited per level to avoid exponential blowup; collect paths when reaching beginWord."
+    ],
+    "pitfall": "DFS without level distances explores non-shortest paths; not deduplicating neighbors causes exponential blowup."
+  },
+  {
+    "name": "Flip Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/flip-game",
+    "difficulty": "Easy",
+    "ask": "Given a string of '+' and '-', return all possible states after flipping exactly one '++' into '--'. Return empty list if no move exists.",
+    "concepts": [
+      "move generation",
+      "string scan",
+      "enumeration"
+    ],
+    "atlas": [
+      "D2"
+    ],
+    "hints": [
+      "Scan for every occurrence of '++' and replace that pair; each occurrence yields one distinct resulting state.",
+      "Use a list/set to collect results; duplicates only arise from identical inputs."
+    ],
+    "pitfall": "Mutating the original string in place instead of building a new string per move."
+  },
+  {
+    "name": "Additive Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/additive-number",
+    "difficulty": "Medium",
+    "ask": "Given a digit string (length up to 35), determine if it can be partitioned into an additive sequence of at least three numbers where each (after the first two) is the sum of the two preceding, with no leading zeros.",
+    "concepts": [
+      "partition backtracking",
+      "numeric parsing",
+      "leading zeros"
+    ],
+    "atlas": [
+      "D7"
+    ],
+    "hints": [
+      "Try all possible first two numbers (lengths) as the seed pair, then greedily/DFS check the rest sums match.",
+      "Enforce no leading zeros and 32-bit range; the third number's length is determined by the sum."
+    ],
+    "pitfall": "Allowing leading zeros like '01', or not bounding numbers to 32-bit signed range."
+  },
+  {
+    "name": "Combination Sum II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/combination-sum-ii",
+    "difficulty": "Medium",
+    "ask": "Given candidates (each usable at most once) and a target, return all unique combinations summing to target. Candidates may contain duplicates; results must be unique.",
+    "concepts": [
+      "combination sum",
+      "single use",
+      "sorted-skip dedup"
+    ],
+    "atlas": [
+      "D2",
+      "D4"
+    ],
+    "hints": [
+      "Sort candidates; recurse with start+1 (single use); skip equal values at the same depth using i > start.",
+      "Prune when the candidate exceeds the remaining target (requires sorting)."
+    ],
+    "pitfall": "Using i > 0 instead of i > start in the dedup check, or reusing the same index."
+  },
+  {
+    "name": "Largest Time for Given Digits",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/largest-time-for-given-digits",
+    "difficulty": "Medium",
+    "ask": "Given 4 digits, return the latest valid 24-hour time 'HH:MM' using all four exactly once, or empty string if none.",
+    "concepts": [
+      "permutation",
+      "validity check",
+      "maximization"
+    ],
+    "atlas": [
+      "D3"
+    ],
+    "hints": [
+      "Try permutations of the 4 digits into H1 H2 : M1 M2; validate hour < 24 and minute < 60.",
+      "Track the maximum valid total minutes; format with two digits."
+    ],
+    "pitfall": "Not trying all permutations due to duplicate digits, or formatting without leading zeros."
+  },
+  {
+    "name": "Count Good Triplets",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-good-triplets",
+    "difficulty": "Easy",
+    "ask": "Given array arr and thresholds a,b,c, count index triples i<j<k such that |arr[i]-arr[j]| <= a, |arr[j]-arr[k]| <= b, and |arr[i]-arr[k]| <= c.",
+    "concepts": [
+      "triple enumeration",
+      "index ordering",
+      "threshold checks"
+    ],
+    "atlas": [
+      "D2"
+    ],
+    "hints": [
+      "n <= 100, so O(n^3) triple loop is fine; enforce i<j<k and all three difference constraints.",
+      "No backtracking needed; just enumerate and count."
+    ],
+    "pitfall": "Forgetting the i<j<k strict ordering or using <= where strict is required."
+  },
+  {
+    "name": "Beautiful Arrangement",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/beautiful-arrangement",
+    "difficulty": "Medium",
+    "ask": "Given n (<=15), count permutations of 1..n such that for every position i, either perm[i] divisible by i or i divisible by perm[i].",
+    "concepts": [
+      "permutation backtracking",
+      "divisibility constraint",
+      "counting"
+    ],
+    "atlas": [
+      "D3"
+    ],
+    "hints": [
+      "Place numbers 1..n into positions 1..n; at each step try any unused number satisfying the divisibility rule.",
+      "Track used numbers with a bitmask; n<=15 keeps 2^15 states feasible."
+    ],
+    "pitfall": "Indexing positions from 0 while checking divisibility by 1-based i, or not masking used numbers."
+  },
+  {
+    "name": "Partition to K Equal Sum Subsets",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/partition-to-k-equal-sum-subsets",
+    "difficulty": "Medium",
+    "ask": "Given nums (length <=16) and k, return true if nums can be partitioned into k nonempty subsets with equal sum.",
+    "concepts": [
+      "k-way partition",
+      "bitmask DP",
+      "backtracking"
+    ],
+    "atlas": [
+      "D7",
+      "E9"
+    ],
+    "hints": [
+      "Total must be divisible by k; target = total/k. Backtrack assigning each number to a bucket, pruning when a bucket exceeds target.",
+      "Memoize on (mask, current bucket sum) or use bitmask DP over used elements."
+    ],
+    "pitfall": "Not pruning when a bucket exceeds target, or reordering identical buckets causing duplicate work."
+  },
+  {
+    "name": "Ambiguous Coordinates",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/ambiguous-coordinates",
+    "difficulty": "Medium",
+    "ask": "Given a string s (digits only, length 4-12) representing a coordinate pair with all punctuation removed, return all valid '(x, y)' strings with optional decimal points and no invalid leading/trailing zeros.",
+    "concepts": [
+      "partition backtracking",
+      "decimal insertion",
+      "validity rules"
+    ],
+    "atlas": [
+      "D7"
+    ],
+    "hints": [
+      "Split s into two nonempty parts for x and y; for each part generate all valid decimal placements.",
+      "Validate leading zeros and trailing zeros after decimal; combine valid x and y forms."
+    ],
+    "pitfall": "Allowing '00', '01', or decimals ending in trailing zeros like '1.0'."
+  },
+  {
+    "name": "Split Array into Fibonacci Sequence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/split-array-into-fibonacci-sequence",
+    "difficulty": "Medium",
+    "ask": "Given a digit string (length up to 200), split it into a sequence of at least 3 integers such that each is the sum of the two previous, no leading zeros (except 0), and each fits in 32-bit signed range. Return any valid sequence or empty.",
+    "concepts": [
+      "partition backtracking",
+      "Fibonacci constraint",
+      "32-bit bounds"
+    ],
+    "atlas": [
+      "D7"
+    ],
+    "hints": [
+      "The first two numbers determine the rest; try their lengths, then verify subsequent numbers match the sum.",
+      "Enforce no leading zeros, 32-bit upper bound, and that the whole string is consumed."
+    ],
+    "pitfall": "Not checking leading zeros for '0'-prefixed numbers, or overflowing 32-bit range."
+  },
+  {
+    "name": "24 Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/24-game",
+    "difficulty": "Hard",
+    "ask": "Given 4 cards (1-9), determine if they can be combined with +,-,*,/ and parentheses (real division) to evaluate to 24, using each card exactly once.",
+    "concepts": [
+      "expression search",
+      "pairwise combine",
+      "backtracking"
+    ],
+    "atlas": [
+      "E6"
+    ],
+    "hints": [
+      "Repeatedly pick two numbers, replace them with one result of each operation, and recurse on the smaller list.",
+      "Use a tolerance for floating point equality with 24; try both a-b and b-a for subtraction/division."
+    ],
+    "pitfall": "Integer division instead of real division, or not considering both orderings of operands."
+  },
+  {
+    "name": "Unique 3-Digit Even Numbers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/unique-3-digit-even-numbers",
+    "difficulty": "Easy",
+    "ask": "Given a digit array (length 3-10), count distinct 3-digit even numbers that can be formed using elements at most as many times as they appear, with no leading zero.",
+    "concepts": [
+      "permutation counting",
+      "distinctness",
+      "parity"
+    ],
+    "atlas": [
+      "D3"
+    ],
+    "hints": [
+      "Enumerate ordered triples of indices (or values) with first != 0 and last even; deduplicate via a set of formed numbers.",
+      "Small input allows O(n^3) enumeration."
+    ],
+    "pitfall": "Counting duplicate-valued triples multiple times instead of distinct numbers."
+  },
+  {
+    "name": "Closest Dessert Cost",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/closest-dessert-cost",
+    "difficulty": "Medium",
+    "ask": "Choose exactly one base cost and 0,1,or 2 servings of each topping to get a total cost closest to target (ties -> lower cost). Up to 10 bases and 10 toppings.",
+    "concepts": [
+      "combination search",
+      "closest sum",
+      "backtracking"
+    ],
+    "atlas": [
+      "D4"
+    ],
+    "hints": [
+      "For each base, DFS over toppings choosing 0/1/2 servings, tracking the closest sum to target.",
+      "Prune when current sum already exceeds target and cannot improve? Keep best distance."
+    ],
+    "pitfall": "Forgetting the 'exactly one base' rule, or not handling the tie-break toward lower cost."
+  },
+  {
+    "name": "Next Greater Numerically Balanced Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/next-greater-numerically-balanced-number",
+    "difficulty": "Medium",
+    "ask": "A number is numerically balanced if every digit d present occurs exactly d times. Given n (<= 10^6), return the smallest balanced integer strictly greater than n.",
+    "concepts": [
+      "digit constraints",
+      "backtracking generation",
+      "search"
+    ],
+    "atlas": [
+      "E11"
+    ],
+    "hints": [
+      "Generate candidate balanced numbers (up to 7 digits) by choosing counts per digit equal to the digit, then find the smallest > n.",
+      "Or backtrack building the number digit by digit with a frequency budget."
+    ],
+    "pitfall": "Not ensuring the digit's count equals its value, or missing multi-digit balanced numbers."
+  },
+  {
+    "name": "Maximum Points in an Archery Competition",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-points-in-an-archery-competition",
+    "difficulty": "Medium",
+    "ask": "Bob has numArrows arrows and 12 sections 0-11; he scores section k only if he shoots strictly more than Alice there. Return arrow counts maximizing Bob's total points.",
+    "concepts": [
+      "allocation search",
+      "maximization",
+      "backtracking"
+    ],
+    "atlas": [
+      "D5"
+    ],
+    "hints": [
+      "Decide per section (high to low) whether Bob beats Alice by one more arrow, spending arrows greedily on high-value sections.",
+      "Backtrack over sections when arrows are insufficient; maximize points then lexicographic? Return any max."
+    ],
+    "pitfall": "Spending arrows on low-value sections first, or not leaving leftover arrows in section 0."
+  },
+  {
+    "name": "Fair Distribution of Cookies",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/fair-distribution-of-cookies",
+    "difficulty": "Medium",
+    "ask": "Distribute up to 8 cookie bags among k children (each bag whole) to minimize the maximum total any child gets.",
+    "concepts": [
+      "k-way partition",
+      "minimize max",
+      "backtracking"
+    ],
+    "atlas": [
+      "E9"
+    ],
+    "hints": [
+      "Assign each bag to a child; prune when a child's current total already >= best found.",
+      "Sort bags descending and try children with equal current totals only once to dedup."
+    ],
+    "pitfall": "Not pruning on the current best, or exploring symmetric children repeatedly."
+  },
+  {
+    "name": "Maximum Rows Covered by Columns",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-rows-covered-by-columns",
+    "difficulty": "Medium",
+    "ask": "Given a binary matrix (m,n <=12) and numSelect, choose exactly numSelect columns to maximize the number of rows whose all 1s lie among chosen columns.",
+    "concepts": [
+      "subset selection",
+      "bitmask",
+      "maximization"
+    ],
+    "atlas": [
+      "E9"
+    ],
+    "hints": [
+      "Represent each row's 1-columns as a bitmask; a row is covered if (rowMask & ~selectedMask)==0.",
+      "Try combinations of columns (or DP over masks) and count covered rows."
+    ],
+    "pitfall": "Choosing fewer than numSelect columns, or miscomputing coverage when a row has no 1s (always covered)."
+  },
+  {
+    "name": "The Number of Beautiful Subsets",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/the-number-of-beautiful-subsets",
+    "difficulty": "Medium",
+    "ask": "Given nums (length <=18) and k, count nonempty subsets with no pair whose absolute difference equals k.",
+    "concepts": [
+      "subset enumeration",
+      "conflict constraint",
+      "counting"
+    ],
+    "atlas": [
+      "D2"
+    ],
+    "hints": [
+      "Backtrack over sorted nums; at each element include it only if nums[i]-k is not already chosen.",
+      "Use a frequency map or set of chosen values for O(1) conflict checks."
+    ],
+    "pitfall": "Counting the empty subset, or not handling duplicate indices (subsets distinct by index)."
+  },
+  {
+    "name": "Palindrome Partitioning",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/palindrome-partitioning",
+    "difficulty": "Medium",
+    "ask": "Given a string s (length <=16), return all ways to partition it so every substring is a palindrome.",
+    "concepts": [
+      "partition backtracking",
+      "palindrome check",
+      "enumeration"
+    ],
+    "atlas": [
+      "D7",
+      "E5"
+    ],
+    "hints": [
+      "At index i, try every j>=i where s[i..j] is a palindrome, recurse on j+1.",
+      "Precompute a palindrome table for O(1) checks; record the partition when reaching the end."
+    ],
+    "pitfall": "Appending substrings by reference or not copying the partition list at the leaf."
+  },
+  {
+    "name": "Palindrome Permutation II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/palindrome-permutation-ii",
+    "difficulty": "Medium",
+    "ask": "Given a string s (length <=16), return all distinct palindromic permutations of its characters, or empty list if none possible.",
+    "concepts": [
+      "permutation",
+      "palindrome feasibility",
+      "half-string"
+    ],
+    "atlas": [
+      "D3"
+    ],
+    "hints": [
+      "A palindrome needs at most one odd-frequency character; build half the string and mirror it (with middle if odd count).",
+      "Generate distinct permutations of the half string, then form the full palindrome."
+    ],
+    "pitfall": "Not deduplicating permutations when characters repeat, or mishandling the middle character."
+  },
+  {
+    "name": "Cracking the Safe",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/cracking-the-safe",
+    "difficulty": "Hard",
+    "ask": "A safe password is n digits from 0..k-1; entering digits checks the last n. Return a shortest string guaranteed to contain every n-digit password as a suffix substring (n<=4, k<=10).",
+    "concepts": [
+      "de Bruijn sequence",
+      "Eulerian path",
+      "backtracking"
+    ],
+    "atlas": [
+      "D6"
+    ],
+    "hints": [
+      "Model as a directed graph of (n-1)-digit states with edges labeled by digits; an Eulerian circuit gives the shortest sequence.",
+      "DFS over states, appending edge labels, and reverse the collected labels at the end."
+    ],
+    "pitfall": "Building the sequence in the wrong order, or not including all k^n passwords."
+  },
+  {
+    "name": "Confusing Number II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/confusing-number-ii",
+    "difficulty": "Hard",
+    "ask": "Count integers from 1 to n (n <= 10^9) that are confusing: rotating 180 degrees yields a different valid number (0/1/8, 6<->9; other digits invalid).",
+    "concepts": [
+      "digit DP",
+      "rotation validity",
+      "counting"
+    ],
+    "atlas": [
+      "E11"
+    ],
+    "hints": [
+      "Generate valid rotated digits via DFS/backtracking up to 10^9, counting those differing from original.",
+      "Or digit DP over length with state tracking whether the number is already less than n."
+    ],
+    "pitfall": "Counting numbers with invalid digits, or not excluding those equal to their rotation."
+  },
+  {
+    "name": "Construct the Lexicographically Largest Valid Sequence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/construct-the-lexicographically-largest-valid-sequence",
+    "difficulty": "Medium",
+    "ask": "Given n (<=20), construct the lexicographically largest sequence of length 2n-1 where 1 appears once, each i (2..n) appears twice, and the two copies of i are exactly i apart.",
+    "concepts": [
+      "backtracking",
+      "placement constraint",
+      "lexicographic"
+    ],
+    "atlas": [
+      "D5"
+    ],
+    "hints": [
+      "Fill positions left to right; at each empty slot try the largest unused value whose second slot is free and in bounds.",
+      "Backtrack by clearing both slots when a branch fails."
+    ],
+    "pitfall": "Trying smallest first (gives lexicographically smallest), or not clearing the second slot on backtrack."
+  },
+  {
+    "name": "Splitting a String Into Descending Consecutive Values",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/splitting-a-string-into-descending-consecutive-values",
+    "difficulty": "Medium",
+    "ask": "Given a digit string (length <=20), determine if it can be split into at least 2 substrings whose numeric values strictly decrease by 1 each step.",
+    "concepts": [
+      "partition backtracking",
+      "descending sequence",
+      "parsing"
+    ],
+    "atlas": [
+      "D7"
+    ],
+    "hints": [
+      "The first number's length determines the rest; try each possible first length, then check subsequent numbers are prev-1.",
+      "Enforce no leading zeros and that the entire string is consumed."
+    ],
+    "pitfall": "Allowing leading zeros, or not ensuring at least two substrings."
+  },
+  {
+    "name": "Count Number of Maximum Bitwise-OR Subsets",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-number-of-maximum-bitwise-or-subsets",
+    "difficulty": "Medium",
+    "ask": "Given nums (length <=16), find the maximum possible bitwise OR of any subset, and count nonempty subsets achieving it.",
+    "concepts": [
+      "subset enumeration",
+      "bitwise OR",
+      "counting"
+    ],
+    "atlas": [
+      "D2"
+    ],
+    "hints": [
+      "First compute the OR of all elements (the maximum possible), then count subsets whose OR equals that value.",
+      "Backtrack over elements tracking current OR; count when reaching the end with target OR."
+    ],
+    "pitfall": "Counting the empty subset, or stopping early before confirming max OR."
+  },
+  {
+    "name": "Number of Valid Move Combinations On Chessboard",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-valid-move-combinations-on-chessboard",
+    "difficulty": "Hard",
+    "ask": "Given pieces (rook/queen/bishop) on an 8x8 board, count combinations of destination squares (including staying) such that no two pieces' paths collide in time.",
+    "concepts": [
+      "move combination",
+      "collision check",
+      "backtracking"
+    ],
+    "atlas": [
+      "D5"
+    ],
+    "hints": [
+      "Each piece independently chooses a destination along its movement directions; check pairwise collision constraints (same line and timing).",
+      "Backtrack over pieces, pruning when a new move collides with already chosen moves."
+    ],
+    "pitfall": "Ignoring that pieces stop at destinations and timing matters for collisions."
+  },
+  {
+    "name": "Balanced K-Factor Decomposition",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/balanced-k-factor-decomposition",
+    "difficulty": "Medium",
+    "ask": "Given n and k, decompose n into k positive integers whose product is n, minimizing max-min difference. Return them sorted (n<=10^5, k<=5, k less than number of divisors).",
+    "concepts": [
+      "factor decomposition",
+      "backtracking",
+      "minimize range"
+    ],
+    "atlas": [
+      "D5"
+    ],
+    "hints": [
+      "DFS over divisors: at each step choose a factor >= previous that divides the remaining product; track best range.",
+      "Try factors in increasing order and prune when current range already exceeds best."
+    ],
+    "pitfall": "Not requiring nondecreasing factors (causing duplicate decompositions) or not pruning."
+  },
+  {
+    "name": "Closest Fair Integer",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/closest-fair-integer",
+    "difficulty": "Medium",
+    "ask": "Given n (<=10^9), return the smallest 'fair' integer >= n, where fair means count of even digits equals count of odd digits.",
+    "concepts": [
+      "digit property",
+      "search/backtracking",
+      "next value"
+    ],
+    "atlas": [
+      "E11"
+    ],
+    "hints": [
+      "Increment n and check fairness, or generate fair numbers by length via backtracking over digit positions.",
+      "Ensure equal counts of even and odd digits; handle odd lengths (no fair number of odd length? actually counts equal requires even length)."
+    ],
+    "pitfall": "Checking n itself without >=, or mishandling zero as even."
+  },
+  {
+    "name": "Find the Punishment Number of an Integer",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-punishment-number-of-an-integer",
+    "difficulty": "Medium",
+    "ask": "Given n (<=1000), sum i^2 over i in 1..n such that the decimal string of i^2 can be partitioned into contiguous substrings summing to i.",
+    "concepts": [
+      "partition check",
+      "backtracking",
+      "summation"
+    ],
+    "atlas": [
+      "D7"
+    ],
+    "hints": [
+      "For each i, check if i^2's string can be partitioned into parts summing to i via DFS over split positions.",
+      "Sum qualifying i^2 values."
+    ],
+    "pitfall": "Not allowing multi-digit partition pieces, or leading zeros in pieces."
+  },
+  {
+    "name": "Generate Binary Strings Without Adjacent Zeros",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/generate-binary-strings-without-adjacent-zeros",
+    "difficulty": "Medium",
+    "ask": "Given n (<=18), return all binary strings of length n with no two adjacent zeros.",
+    "concepts": [
+      "string generation",
+      "adjacency constraint",
+      "backtracking"
+    ],
+    "atlas": [
+      "D5"
+    ],
+    "hints": [
+      "Build character by character; if the last char is '0', the next cannot be '0'.",
+      "Record complete strings at length n."
+    ],
+    "pitfall": "Forgetting to handle n=1, or appending the same list reference."
+  },
+  {
+    "name": "Next Closest Time",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/next-closest-time",
+    "difficulty": "Medium",
+    "ask": "Given a valid time 'HH:MM', form the next closest valid time reusing its digits (unlimited reuse). If none later today, return the earliest valid time next day.",
+    "concepts": [
+      "digit reuse",
+      "time validity",
+      "next value"
+    ],
+    "atlas": [
+      "D3"
+    ],
+    "hints": [
+      "Try all 4-digit combinations from the given digits (with repetition) and keep the smallest valid time strictly greater than current.",
+      "Fall back to the minimum valid time if none is later."
+    ],
+    "pitfall": "Not allowing digit reuse, or mishandling wrap-around to the next day."
+  },
+  {
+    "name": "Generalized Abbreviation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/generalized-abbreviation",
+    "difficulty": "Medium",
+    "ask": "Given a word (length <=15), return all generalized abbreviations formed by replacing disjoint non-adjacent substrings with their lengths.",
+    "concepts": [
+      "subset selection",
+      "abbreviation generation",
+      "backtracking"
+    ],
+    "atlas": [
+      "D2"
+    ],
+    "hints": [
+      "Decide for each position whether it is part of a run being abbreviated or a kept letter; group consecutive abbreviated positions into one number.",
+      "Backtrack over positions with state for current run length."
+    ],
+    "pitfall": "Producing adjacent abbreviations (invalid) or trailing zero-length abbreviations."
+  },
+  {
+    "name": "Android Unlock Patterns",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/android-unlock-patterns",
+    "difficulty": "Medium",
+    "ask": "On a 3x3 grid (buttons 1-9), count valid unlock patterns of length between m and n, where a move is valid unless it jumps over an unvisited intermediate button.",
+    "concepts": [
+      "constraint satisfaction",
+      "jump rules",
+      "counting"
+    ],
+    "atlas": [
+      "D5"
+    ],
+    "hints": [
+      "DFS over button sequences; a move between two buttons is invalid if an intermediate button lies on the segment and hasn't been visited.",
+      "Use a visited mask and a precomputed jump table."
+    ],
+    "pitfall": "Forgetting the intermediate-button rule for non-adjacent moves like 1->3 (jump 2) or 1->9 (jump 5)."
+  },
+  {
+    "name": "Output Contest Matches",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/output-contest-matches",
+    "difficulty": "Medium",
+    "ask": "Given n=2^x teams ranked 1..n, repeatedly pair strongest with weakest until one match remains, and return the match structure string.",
+    "concepts": [
+      "tournament pairing",
+      "iterative construction",
+      "string formatting"
+    ],
+    "atlas": [
+      "D5"
+    ],
+    "hints": [
+      "Simulate rounds: pair first with last, second with second-last, etc., then recurse on the winners' labels.",
+      "Build the bracket string recursively or with a queue."
+    ],
+    "pitfall": "Pairing in the wrong order or not preserving the '(strongest,weakest)' format."
+  },
+  {
+    "name": "Longest Concatenated String With Unique Characters",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-concatenated-string-with-unique-characters",
+    "difficulty": "Medium",
+    "ask": "Given up to 16 strings, form a string by concatenating a subsequence with all unique characters; return the maximum possible length.",
+    "concepts": [
+      "subset selection",
+      "unique chars",
+      "bitmask"
+    ],
+    "atlas": [
+      "D2"
+    ],
+    "hints": [
+      "Skip strings with internal duplicates; backtrack including/excluding each, combining only when char sets are disjoint.",
+      "Represent char sets as 26-bit masks for O(1) disjointness checks."
+    ],
+    "pitfall": "Including a string with duplicate characters, or combining overlapping char sets."
+  },
+  {
+    "name": "Path with Maximum Gold",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/path-with-maximum-gold",
+    "difficulty": "Medium",
+    "ask": "Given a grid (m,n<=15, at most 25 gold cells), collect gold by moving 4-directionally, cannot revisit a cell or enter 0-gold cells, starting/stopping anywhere. Maximize total gold.",
+    "concepts": [
+      "grid DFS",
+      "path maximization",
+      "visit-once"
+    ],
+    "atlas": [
+      "D6"
+    ],
+    "hints": [
+      "Try starting from every gold cell; DFS collecting gold, marking visited, and tracking the best sum.",
+      "Prune by current best; restore the cell on backtrack."
+    ],
+    "pitfall": "Not trying every starting gold cell, or forgetting to restore grid value on backtrack."
+  },
+  {
+    "name": "Find Array Given Subset Sums",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-array-given-subset-sums",
+    "difficulty": "Hard",
+    "ask": "Given n (<=15) and an array of all 2^n subset sums (unordered) of an unknown array, recover the original array (any valid answer).",
+    "concepts": [
+      "subset sums",
+      "backtracking",
+      "multiset reconstruction"
+    ],
+    "atlas": [
+      "D2"
+    ],
+    "hints": [
+      "The smallest positive sum is an element; remove it and split sums into those including it and not, then recurse.",
+      "Use a multiset/counter to remove sums efficiently."
+    ],
+    "pitfall": "Not handling zeros/negatives, or assuming sorted input without sorting."
+  },
+  {
+    "name": "Maximum Path Quality of a Graph",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-path-quality-of-a-graph",
+    "difficulty": "Hard",
+    "ask": "Given an undirected graph with node values and edge times, and maxTime, find a path starting and ending at node 0 with total time <= maxTime (nodes/edges reusable) maximizing sum of values of unique visited nodes.",
+    "concepts": [
+      "graph DFS",
+      "time budget",
+      "unique node values"
+    ],
+    "atlas": [
+      "D6"
+    ],
+    "hints": [
+      "DFS from node 0, tracking elapsed time and a visited set of nodes for unique value counting.",
+      "Prune when time exceeds maxTime; try all neighbors including returning to 0."
+    ],
+    "pitfall": "Counting a node's value multiple times, or not allowing revisiting nodes/edges."
+  },
+  {
+    "name": "K-th Lexicographical Happy String of Length n",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/k-th-lexicographical-happy-string-of-length-n",
+    "difficulty": "Medium",
+    "ask": "Given n (<=10) and k (<=100), return the k-th lexicographically smallest 'happy' string (chars a/b/c, no equal adjacent) of length n, or empty if fewer than k exist.",
+    "concepts": [
+      "backtracking enumeration",
+      "lexicographic order",
+      "counting"
+    ],
+    "atlas": [
+      "D2"
+    ],
+    "hints": [
+      "Generate happy strings in lex order by trying 'a','b','c' at each position, skipping equal-to-previous.",
+      "Count until reaching k; return that string."
+    ],
+    "pitfall": "Not generating in lex order (must try a,b,c in order), or off-by-one in k."
+  },
+  {
+    "name": "Pyramid Transition Matrix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/pyramid-transition-matrix",
+    "difficulty": "Medium",
+    "ask": "Given a base string (length 2-6) and allowed triangular patterns, determine if a pyramid can be built to a single apex block where each upper block is allowed above its two lower neighbors.",
+    "concepts": [
+      "pyramid construction",
+      "backtracking",
+      "level building"
+    ],
+    "atlas": [
+      "D5"
+    ],
+    "hints": [
+      "Build the next level by choosing a character for each adjacent pair from allowed patterns; backtrack on failure.",
+      "Memoize on (current level string) to avoid repeated work."
+    ],
+    "pitfall": "Not trying all pattern options for a pair, or building the level in the wrong order."
+  },
+  {
+    "name": "Number of Squareful Arrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-squareful-arrays",
+    "difficulty": "Hard",
+    "ask": "Given nums (length <=12), count distinct permutations where the sum of every adjacent pair is a perfect square.",
+    "concepts": [
+      "permutation",
+      "adjacent constraint",
+      "dedup"
+    ],
+    "atlas": [
+      "D3"
+    ],
+    "hints": [
+      "Backtrack building permutations; each new element must make its sum with the previous a perfect square.",
+      "Sort and skip duplicate values at the same position to avoid duplicate permutations."
+    ],
+    "pitfall": "Not deduplicating identical values, or not precomputing perfect-square checks."
+  },
+  {
+    "name": "Word Squares II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/word-squares-ii",
+    "difficulty": "Medium",
+    "ask": "Given distinct 4-letter words (4-15 of them), find all valid 4-word squares [top,left,right,bottom] satisfying the four corner-equality constraints.",
+    "concepts": [
+      "backtracking",
+      "constraint matching",
+      "enumeration"
+    ],
+    "atlas": [
+      "D3"
+    ],
+    "hints": [
+      "Fix top, then choose left/right/bottom words satisfying top[0]==left[0], top[3]==right[0], bottom[0]==left[3], bottom[3]==right[3].",
+      "Use prefix maps to prune candidates for each side."
+    ],
+    "pitfall": "Not enforcing all four corner constraints, or allowing repeated words incorrectly (distinct words here)."
+  },
+  {
+    "name": "Word Squares",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/word-squares",
+    "difficulty": "Hard",
+    "ask": "Given unique words (length 1-4, up to 1000), return all word squares where the k-th row equals the k-th column for all k. The same word may be reused.",
+    "concepts": [
+      "backtracking",
+      "prefix trie",
+      "row/column symmetry"
+    ],
+    "atlas": [
+      "D3"
+    ],
+    "hints": [
+      "Build row by row; each new row must have prefix equal to the column formed by previous rows' same index.",
+      "Use a trie/prefix map to find candidate words for the required prefix quickly."
+    ],
+    "pitfall": "Not reusing the same word when allowed, or not pruning by prefix mismatch."
+  },
+  {
+    "name": "Brace Expansion",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/brace-expansion",
+    "difficulty": "Medium",
+    "ask": "Given a valid string of lowercase letters, commas, and braces with no nesting, where each brace group lists distinct character choices, return every word formed by picking one choice per position, sorted lexicographically. String length is at most 50.",
+    "concepts": [
+      "Backtracking",
+      "Cartesian product",
+      "Lexicographic order",
+      "Parsing groups"
+    ],
+    "atlas": [
+      "D2"
+    ],
+    "hints": [
+      "The input is an ordered sequence of positions, each offering one or more character choices; a complete word commits to exactly one choice at every position. What shape of search tree does that describe?",
+      "First split the string into ordered groups (a lone character is a group of one). Then DFS one level per group, appending the chosen character and undoing on backtrack; keep groups' choices sorted so completed words emerge in lexicographic order."
+    ],
+    "pitfall": "Forgetting to sort the choices inside each brace group (or the final results), yielding words in input order instead of lexicographic order."
+  }
+]

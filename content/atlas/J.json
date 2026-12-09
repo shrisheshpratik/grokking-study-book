@@ -1,0 +1,603 @@
+{
+  "id": "J",
+  "name": "Bitwise, Math & Geometry Patterns",
+  "blurb": "Identities and number structure that collapse brute force into formulas: XOR laws, sieves, modular arithmetic, and geometric primitives.",
+  "patterns": [
+    {
+      "id": "J1",
+      "name": "XOR tricks",
+      "trigger": "single number I/II/III; missing number; swap without temp; parity",
+      "modules": [
+        "bitwise"
+      ],
+      "complexity": [
+        "O(n) time",
+        "O(1) space"
+      ],
+      "classics": [
+        "Single Number I/II/III",
+        "Missing Number",
+        "XOR Queries",
+        "Maximum XOR (see G9)"
+      ],
+      "md": "Laws: x^x=0, x^0=x, commutative/associative. All-pairs-cancel leaves the singleton. Single Number II (triples): count bits mod 3, or the two-mask state machine (ones/twos). Single Number III (two singletons): xor-all = a^b; split on any set bit (lowbit) into two groups, each reduces to case I.\n\n**Invariant:** XOR of a multiset depends only on parity of each value's count.",
+      "boils": "What does this question really ask? Find the one value that shows up an odd number of times while all others show up an even number. The flip rule helps: same bits cancel and different bits stay, so XOR every value together and pairs disappear, leaving only the odd one out. For triples, count each bit position modulo 3.",
+      "story": "Like light switches: flip a switch twice and it returns to start, so paired flips cancel and only the unpaired one stays.",
+      "when": [
+        "Every value appears twice except one lone value.",
+        "Every value appears three times except one lone value (count bits mod 3).",
+        "Two lone values appear among pairs (split by a differing bit).",
+        "You need to find the odd one out using no extra storage."
+      ],
+      "looks": [
+        "Find the single number that appears once while all others appear twice.",
+        "Find the missing number in 0..n.",
+        "Swap two variables without a temporary variable."
+      ],
+      "examples": [
+        {
+          "title": "Single Number",
+          "difficulty": "Easy",
+          "ask": "Given an array where every value appears twice except one, find the value that appears once.",
+          "walk": [
+            "XOR cancels equal pairs, so everything appearing twice disappears.",
+            "XOR all elements together; the singleton is the only value left.",
+            "Works in one pass with no extra storage."
+          ],
+          "code": "def single_number(nums):\n    result = 0\n    for x in nums:\n        result ^= x\n    return result",
+          "complexity": "O(n) time, O(1) space",
+          "why": "This is the XOR cancellation identity that defines the J1 pattern."
+        },
+        {
+          "title": "Single Number III",
+          "difficulty": "Medium",
+          "ask": "Given an array where every value appears twice except two, find those two values.",
+          "walk": [
+            "XOR all elements to get a_xor_b, which has a 1 bit where the two singletons differ.",
+            "Pick any set bit (lowbit) to split the numbers into two groups.",
+            "Each group has one singleton plus pairs, so XOR each group to recover both values."
+          ],
+          "code": "def single_number3(nums):\n    xor_all = 0\n    for x in nums:\n        xor_all ^= x\n    low = xor_all & -xor_all\n    a = b = 0\n    for x in nums:\n        if x & low:\n            a ^= x\n        else:\n            b ^= x\n    return [a, b]",
+          "complexity": "O(n) time, O(1) space",
+          "why": "Splitting by a differing bit reduces the two-singleton case back to the single-singleton XOR trick."
+        }
+      ]
+    },
+    {
+      "id": "J2",
+      "name": "Bitmask enumeration",
+      "trigger": "enumerate subsets of a mask; n ≤ 20 selection; submask sums",
+      "modules": [
+        "bitwise",
+        "dynamic-programming"
+      ],
+      "complexity": [
+        "O(3^n) all-submask loops",
+        "O(2^n) single mask"
+      ],
+      "classics": [
+        "Partition to K Equal Subsets",
+        "Smallest Sufficient Team",
+        "Maximum Compatibility Sum",
+        "Submask SOS DP"
+      ],
+      "md": "Iterate submasks of mask: `sub = mask; while sub: ...; sub = (sub-1) & mask`. Bits of a mask = chosen items; lowbit `m & -m` extracts one; `m & (m-1)` clears it. SOS DP aggregates over subsets in O(n·2^n).\n\n**Invariant:** every submask visited exactly once, descending.",
+      "boils": "What does this question really ask? Try every possible group of items and keep the best one. When n is at most 20, each item is either in or out, so a bitmask acts as a compact checklist of choices. Walk through all the masks to score every selection and pick the winner.",
+      "story": "Like tasting every recipe made from a fixed set of ingredients: each ingredient is either added or not, and you try all combinations.",
+      "when": [
+        "The number of items is small (20 or fewer).",
+        "Each item is either chosen or not chosen.",
+        "You need to check every subset or sub-mask.",
+        "You must split items into groups with equal sums."
+      ],
+      "looks": [
+        "Partition an array into K equal-sum subsets.",
+        "Find the smallest team covering all skills.",
+        "Count subsets whose sum equals a target."
+      ],
+      "examples": [
+        {
+          "title": "Subsets",
+          "difficulty": "Medium",
+          "ask": "Return all possible subsets of a given set of distinct integers.",
+          "walk": [
+            "Each subset maps to a bitmask from 0 to 2^n - 1.",
+            "For each mask, include element i when bit i is set.",
+            "Collect every chosen combination."
+          ],
+          "code": "def subsets(nums):\n    n = len(nums)\n    res = []\n    for mask in range(1 << n):\n        cur = []\n        for i in range(n):\n            if mask & (1 << i):\n                cur.append(nums[i])\n        res.append(cur)\n    return res",
+          "complexity": "O(n 2^n) time, O(n 2^n) space",
+          "why": "A bitmask is a compact checklist, and walking all masks enumerates every subset."
+        },
+        {
+          "title": "Partition to K Equal Subsets",
+          "difficulty": "Medium",
+          "ask": "Can an array be partitioned into K subsets with equal sums?",
+          "walk": [
+            "If the total sum is not divisible by K, it is impossible.",
+            "Each bucket must reach target = total / K.",
+            "Backtrack assigning numbers to buckets, pruning when a bucket is full."
+          ],
+          "code": "def can_partition_k_subsets(nums, k):\n    total = sum(nums)\n    if total % k:\n        return False\n    target = total // k\n    n = len(nums)\n    nums.sort(reverse=True)\n    used = [False] * n\n    def dfs(start, k_left, cur_sum):\n        if k_left == 0:\n            return True\n        if cur_sum == target:\n            return dfs(0, k_left - 1, 0)\n        for i in range(start, n):\n            if not used[i] and cur_sum + nums[i] <= target:\n                used[i] = True\n                if dfs(i + 1, k_left, cur_sum + nums[i]):\n                    return True\n                used[i] = False\n        return False\n    return dfs(0, k, 0)",
+          "complexity": "O(k 2^n) time, O(n) space",
+          "why": "Bitmask-style subset thinking: each bucket is a chosen subset summing to the target."
+        }
+      ]
+    },
+    {
+      "id": "J3",
+      "name": "Bit counting / manipulation",
+      "trigger": "counting bits; reverse bits; hamming distance; power of two; add without +",
+      "modules": [
+        "bitwise"
+      ],
+      "complexity": [
+        "O(n) or O(bits) time",
+        "O(1)–O(n) space"
+      ],
+      "classics": [
+        "Counting Bits",
+        "Reverse Bits",
+        "Hamming Distance",
+        "Power of Two",
+        "Sum of Two Integers",
+        "Number of 1 Bits"
+      ],
+      "md": "Identities: `i & (i-1)` clears lowest set bit; `i & -i` isolates it; counting bits DP: bits[i] = bits[i & (i-1)] + 1. Addition without +: sum = a^b, carry = (a&b)<<1, loop until carry 0 (mask to 32 bits in Python for negatives). Power of two: n>0 and n&(n−1)==0.\n\n**Invariant:** each identity is an exact algebraic fact — verify on 0 and negatives.",
+      "boils": "What does this question really ask? Count how many 1-bits a number has, or add two numbers without using plus. Small bit tricks clear one set bit at a time: number AND (number minus one) wipes out the lowest 1-bit. That turns each step into a tiny constant-time move instead of scanning every bit.",
+      "story": "Like counting lit bulbs by removing one lit bulb at a time instead of scanning the whole row.",
+      "when": [
+        "You need to count 1-bits, reverse bits, or find Hamming distance.",
+        "You must test whether a number is a power of two.",
+        "You must add two numbers without arithmetic operators.",
+        "Numbers fit in 32 bits and bit operations are allowed."
+      ],
+      "looks": [
+        "Count the number of 1 bits in an integer.",
+        "Reverse the bits of a 32-bit unsigned integer.",
+        "Is this number a power of two?"
+      ],
+      "examples": [
+        {
+          "title": "Counting Bits",
+          "difficulty": "Easy",
+          "ask": "For every number from 0 to n, return how many 1-bits it has.",
+          "walk": [
+            "i & (i-1) clears the lowest set bit of i.",
+            "So bits[i] = bits[i & (i-1)] + 1.",
+            "Build the answer array in one pass."
+          ],
+          "code": "def count_bits(n):\n    res = [0] * (n + 1)\n    for i in range(1, n + 1):\n        res[i] = res[i & (i - 1)] + 1\n    return res",
+          "complexity": "O(n) time, O(n) space",
+          "why": "The i & (i-1) identity makes each popcount O(1) amortized."
+        },
+        {
+          "title": "Sum of Two Integers",
+          "difficulty": "Medium",
+          "ask": "Add two integers without using the + or - operators.",
+          "walk": [
+            "XOR gives the sum without carries.",
+            "AND shifted left gives the carry.",
+            "Repeat until the carry becomes zero."
+          ],
+          "code": "def get_sum(a, b):\n    MASK = 0xFFFFFFFF\n    while b != 0:\n        carry = (a & b) << 1\n        a = (a ^ b) & MASK\n        b = carry & MASK\n    if a > 0x7FFFFFFF:\n        a = ~(a ^ MASK)\n    return a",
+          "complexity": "O(1) time, O(1) space",
+          "why": "Bit-level addition is the core manipulation identity of this pattern."
+        }
+      ]
+    },
+    {
+      "id": "J4",
+      "name": "Sieve of Eratosthenes",
+      "trigger": "count primes; prime factorization queries; prime-related counting",
+      "modules": [
+        "math-geometry"
+      ],
+      "complexity": [
+        "O(n log log n) time",
+        "O(n) space"
+      ],
+      "classics": [
+        "Count Primes",
+        "Prime Arrangements",
+        "Closest Prime Numbers in Range",
+        "Ugly Number (factor variant)"
+      ],
+      "md": "Mark multiples of each prime p from p² upward. Smallest-prime-factor sieve variant enables O(log n) factorization per query. Segmented sieve for huge ranges with small sqrt (awareness).\n\n**Invariant:** after processing p, all composites with smallest factor ≤ p are marked.",
+      "boils": "What does this question really ask? Find all prime numbers up to N. Instead of testing each number one by one, cross out multiples of each prime like a strainer: start at p times p and mark every multiple. Whatever survives unmarked is prime.",
+      "story": "Like a strainer: pour numbers through and composites get caught by their smallest factor, leaving only primes.",
+      "when": [
+        "You need to count or list all primes up to N.",
+        "You have many prime questions on one range.",
+        "N is up to about ten million and memory is fine.",
+        "You need to factor many values using smallest-prime-factor tables."
+      ],
+      "looks": [
+        "Count primes less than N.",
+        "List all primes up to N.",
+        "Find the closest prime to a given number."
+      ],
+      "examples": [
+        {
+          "title": "Count Primes",
+          "difficulty": "Medium",
+          "ask": "Count how many prime numbers are strictly less than n.",
+          "walk": [
+            "Start with all numbers marked prime.",
+            "For each prime p, cross off its multiples starting at p*p.",
+            "What remains unmarked are primes."
+          ],
+          "code": "def count_primes(n):\n    if n < 3:\n        return 0\n    sieve = [True] * n\n    sieve[0] = sieve[1] = False\n    i = 2\n    while i * i < n:\n        if sieve[i]:\n            for j in range(i * i, n, i):\n                sieve[j] = False\n        i += 1\n    return sum(sieve)",
+          "complexity": "O(n log log n) time, O(n) space",
+          "why": "This is the sieve identity: cross off multiples, keep what survives."
+        },
+        {
+          "title": "Prime Arrangements",
+          "difficulty": "Medium",
+          "ask": "Count permutations of 1..n where primes occupy prime-indexed positions, modulo 1e9+7.",
+          "walk": [
+            "Sieve to find how many primes p are <= n.",
+            "Primes can be arranged in p! ways and composites in (n-p)! ways.",
+            "Multiply the two factorials modulo 1e9+7."
+          ],
+          "code": "def num_prime_arrangements(n):\n    MOD = 10**9 + 7\n    is_prime = [True] * (n + 1)\n    is_prime[0] = is_prime[1] = False\n    for i in range(2, int(n**0.5) + 1):\n        if is_prime[i]:\n            for j in range(i * i, n + 1, i):\n                is_prime[j] = False\n    p = sum(is_prime)\n    fact = [1] * (n + 1)\n    for i in range(1, n + 1):\n        fact[i] = fact[i - 1] * i % MOD\n    return fact[p] * fact[n - p] % MOD",
+          "complexity": "O(n log log n) time, O(n) space",
+          "why": "The sieve gives the prime count, which feeds a combinatorial count modulo a prime."
+        }
+      ]
+    },
+    {
+      "id": "J5",
+      "name": "GCD / Euclid",
+      "trigger": "gcd of array; water and jug; simplified fractions; gcd of strings",
+      "modules": [
+        "math-geometry"
+      ],
+      "complexity": [
+        "O(log min(a,b)) per gcd"
+      ],
+      "classics": [
+        "Water and Jug Problem",
+        "GCD of Strings",
+        "Simplified Fractions",
+        "Find Greatest Common Divisor of Array"
+      ],
+      "md": "gcd(a,b) = gcd(b, a%b). Water jug: measurable iff target % gcd(a,b) == 0 (Bézout). GCD of strings: lengths' gcd gives candidate length; verify concatenation equality. Extended Euclid gives coefficients (modular inverse when coprime).\n\n**Invariant:** gcd unchanged by (a,b) → (b, a mod b).",
+      "boils": "What does this question really ask? Find the largest number that divides both inputs, or whether a target amount can be measured with two jugs. Euclid shrinks the pair again and again: replace (a, b) with (b, a mod b) until one becomes zero. What remains is the shared divisor.",
+      "story": "Like finding the biggest tile that fits both floors: keep cutting the larger amount by the smaller until they match.",
+      "when": [
+        "You need the greatest common divisor of two or many numbers.",
+        "You must decide if a target volume is reachable with two jug sizes.",
+        "You must simplify fractions or check repeating string blocks.",
+        "You need a modular inverse when two numbers share no common factor."
+      ],
+      "looks": [
+        "Can you measure exactly T liters with jugs of size X and Y?",
+        "Find the GCD of an array.",
+        "Check if one string is a repeated block of another."
+      ],
+      "examples": [
+        {
+          "title": "Water and Jug Problem",
+          "difficulty": "Medium",
+          "ask": "Can you measure exactly target liters using two jugs of sizes x and y?",
+          "walk": [
+            "A target is reachable iff it is a multiple of gcd(x, y).",
+            "Also target must not exceed x + y.",
+            "Compute gcd with Euclid and check divisibility."
+          ],
+          "code": "from math import gcd\n\ndef can_measure_water(x, y, target):\n    if target > x + y:\n        return False\n    if target == 0:\n        return True\n    return target % gcd(x, y) == 0",
+          "complexity": "O(log min(x, y)) time, O(1) space",
+          "why": "BÃ©zout's identity reduces reachability to a gcd divisibility test."
+        },
+        {
+          "title": "GCD of Strings",
+          "difficulty": "Easy",
+          "ask": "Find the largest string that divides both strings evenly.",
+          "walk": [
+            "If str1+str2 != str2+str1, no common divisor exists.",
+            "Otherwise the answer length is gcd(len(str1), len(str2)).",
+            "Return the prefix of that length."
+          ],
+          "code": "from math import gcd\n\ndef gcd_of_strings(str1, str2):\n    if str1 + str2 != str2 + str1:\n        return \"\"\n    g = gcd(len(str1), len(str2))\n    return str1[:g]",
+          "complexity": "O(n + m) time, O(n + m) space",
+          "why": "Euclid on the lengths gives the repeating block size."
+        }
+      ]
+    },
+    {
+      "id": "J6",
+      "name": "Modular arithmetic",
+      "trigger": "fast power; mod inverse; nCr mod p; super pow; rolling hashes",
+      "modules": [
+        "math-geometry",
+        "bitwise"
+      ],
+      "complexity": [
+        "O(log exp) pow",
+        "O(n) factorial precompute"
+      ],
+      "classics": [
+        "Pow(x,n)",
+        "Super Pow",
+        "Count Good Numbers",
+        "Combinatorial counts mod 1e9+7"
+      ],
+      "md": "Binary exponentiation: square-and-multiply, reduce mod each step. Prime mod p: inverse(a) = a^(p−2) (Fermat). nCr mod p = fact[n]·invfact[r]·invfact[n−r]. Python ints are unbounded — but interviews expect you to mod anyway; negative results: (x % p + p) % p.\n\n**Invariant:** (a·b) mod p = ((a mod p)(b mod p)) mod p — reduce early, never overflow conceptually.",
+      "boils": "What does this question really ask? Compute huge powers or factorials without overflow. Wrap every result around a modulus M like a clock so numbers never grow. Use repeated squaring for powers, and when M is prime, use Fermat's trick to divide.",
+      "story": "Like a clock: keep wrapping around modulo M so numbers never grow, and multiply in steps by repeated squaring.",
+      "when": [
+        "The answer must be given modulo 1e9+7 or another prime.",
+        "You must compute x to the n mod M for a large n.",
+        "You need n choose r or factorials modulo a prime.",
+        "You need a modulus for a rolling hash."
+      ],
+      "looks": [
+        "Compute x raised to n mod M.",
+        "Count good numbers modulo 1e9+7.",
+        "Compute n choose r modulo a prime."
+      ],
+      "examples": [
+        {
+          "title": "Pow(x, n)",
+          "difficulty": "Medium",
+          "ask": "Compute x raised to the power n.",
+          "walk": [
+            "Use binary exponentiation: square the base each step.",
+            "Multiply into the result when the current bit of n is set.",
+            "Handle negative n by inverting x."
+          ],
+          "code": "def my_pow(x, n):\n    if n < 0:\n        x = 1 / x\n        n = -n\n    res = 1\n    while n:\n        if n & 1:\n            res *= x\n        x *= x\n        n >>= 1\n    return res",
+          "complexity": "O(log n) time, O(1) space",
+          "why": "Square-and-multiply is the fast recurrence at the heart of modular arithmetic."
+        },
+        {
+          "title": "Super Pow",
+          "difficulty": "Medium",
+          "ask": "Compute a raised to a very large exponent given as an array of digits, modulo 1337.",
+          "walk": [
+            "Process digits left to right, maintaining a running result.",
+            "Each new digit means result = result^10 * a^digit mod 1337.",
+            "Reduce modulo 1337 at every step."
+          ],
+          "code": "def super_pow(a, b):\n    MOD = 1337\n    def pow_mod(x, e):\n        r = 1\n        x %= MOD\n        while e:\n            if e & 1:\n                r = r * x % MOD\n            x = x * x % MOD\n            e >>= 1\n        return r\n    res = 1\n    for d in b:\n        res = pow_mod(res, 10) * pow_mod(a, d) % MOD\n    return res",
+          "complexity": "O(len(b) log 1337) time, O(1) space",
+          "why": "Modular arithmetic lets huge exponents stay small by reducing at each step."
+        }
+      ]
+    },
+    {
+      "id": "J7",
+      "name": "Combinatorics & inclusion–exclusion",
+      "trigger": "count arrangements with constraints; unique paths formula; Catalan; pigeonhole",
+      "modules": [
+        "math-geometry",
+        "dynamic-programming"
+      ],
+      "complexity": [
+        "O(n) precompute + O(1) query"
+      ],
+      "classics": [
+        "Unique Paths (formula)",
+        "Catalan structures (E15)",
+        "Find the Duplicate (pigeonhole/Floyd)",
+        "Count Vowels Permutation (DP cousin)"
+      ],
+      "md": "Grid paths = C(m+n−2, m−1). 'At least one' counts = total − none (complement). Overlapping forbidden properties → inclusion–exclusion alternating sums. Pigeonhole: n+1 items in n boxes forces a repeat (duplicate number, Floyd cycle view).\n\n**Invariant:** every counted object satisfies exactly the intended constraint set.",
+      "boils": "What does this question really ask? Count arrangements that follow rules, using closed formulas like grid paths = choose(m+n-2, m-1). Count the complement (total minus forbidden), or use inclusion-exclusion when forbidden sets overlap, and remember pigeonhole says n+1 items in n boxes force a repeat.",
+      "story": "Like counting paths on a grid: each step is right or down, so the count is just choosing which steps are right.",
+      "when": [
+        "You need paths from top-left to bottom-right moving only right or down.",
+        "You need at least one or at most constraints via complement.",
+        "Forbidden sets overlap (inclusion-exclusion).",
+        "Pigeonhole forces a duplicate among 1..n."
+      ],
+      "looks": [
+        "How many paths from top-left to bottom-right of a grid?",
+        "Find the duplicate number in 1..n.",
+        "Count strings avoiding certain patterns."
+      ],
+      "examples": [
+        {
+          "title": "Unique Paths",
+          "difficulty": "Medium",
+          "ask": "Count paths from top-left to bottom-right of an m by n grid moving only right or down.",
+          "walk": [
+            "A path has m-1 downs and n-1 rights in any order.",
+            "Count is C(m+n-2, m-1).",
+            "Use the combinatorial formula directly."
+          ],
+          "code": "import math\n\ndef unique_paths(m, n):\n    return math.comb(m + n - 2, m - 1)",
+          "complexity": "O(m+n) time, O(1) space",
+          "why": "The grid path count is a closed binomial formula."
+        },
+        {
+          "title": "Nim Game",
+          "difficulty": "Easy",
+          "ask": "In a game where players take 1 to 3 stones, does the first player win with n stones?",
+          "walk": [
+            "Multiples of 4 are losing positions.",
+            "From a multiple of 4, any move leaves a non-multiple, which the opponent can fix.",
+            "So the first player wins iff n is not divisible by 4."
+          ],
+          "code": "def can_win_nim(n):\n    return n % 4 != 0",
+          "complexity": "O(1) time, O(1) space",
+          "why": "A modulus game-theory trick: losing iff n % 4 == 0."
+        }
+      ]
+    },
+    {
+      "id": "J8",
+      "name": "Geometry primitives",
+      "trigger": "polygon area; orientation/turns; point in polygon; convex hull; rectangle overlap/area",
+      "modules": [
+        "math-geometry",
+        "matrices"
+      ],
+      "complexity": [
+        "O(n) area/orientation",
+        "O(n log n) hull"
+      ],
+      "classics": [
+        "Rectangle Area",
+        "Convex Polygon",
+        "Erect the Fence",
+        "Matrix Cells in Distance Order",
+        "Minimum Area Rectangle"
+      ],
+      "md": "Shoelace: area = ½|Σ x_i·y_{i+1} − x_{i+1}·y_i|. Cross product sign = turn direction (convexity check). Overlap area = max(0, min(rights)−max(lefts)) × same for y. Monotone chain hull: sort points, build lower/upper with cross-product pops.\n\n**Invariant:** cross(a,b,c) > 0 ⇔ counter-clockwise turn at b.",
+      "boils": "What does this question really ask? Compute area, turns, overlap, or the hull from coordinates. The shoelace formula sums cross products around the fence to get area. The cross product's sign tells which way you turn, and rectangle overlap comes straight from corner coordinates.",
+      "story": "Like measuring a field by walking its fence: the shoelace formula adds up signed triangles to get the area.",
+      "when": [
+        "Given polygon vertices, you need area or convexity.",
+        "You need the overlapping area of two rectangles from corners.",
+        "You need a convex hull or point-in-polygon test.",
+        "You need turn direction decisions."
+      ],
+      "looks": [
+        "Compute the area of a polygon given its vertices.",
+        "Find the overlapping area of two rectangles.",
+        "Build the convex hull of a set of points."
+      ],
+      "examples": [
+        {
+          "title": "Rectangle Area",
+          "difficulty": "Medium",
+          "ask": "Find the total area covered by two possibly overlapping rectangles.",
+          "walk": [
+            "Area of union = area1 + area2 - overlap.",
+            "Overlap width is max(0, min(rights) - max(lefts)).",
+            "Overlap height is the same idea on y."
+          ],
+          "code": "def compute_area(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2):\n    area1 = (ax2 - ax1) * (ay2 - ay1)\n    area2 = (bx2 - bx1) * (by2 - by1)\n    ix = max(0, min(ax2, bx2) - max(ax1, bx1))\n    iy = max(0, min(ay2, by2) - max(ay1, by1))\n    return area1 + area2 - ix * iy",
+          "complexity": "O(1) time, O(1) space",
+          "why": "Overlap area from corner coordinates is a core geometry primitive."
+        }
+      ]
+    },
+    {
+      "id": "J9",
+      "name": "Number tricks & fast recurrences",
+      "trigger": "Fibonacci fast doubling / matrix power; palindrome number; reverse integer overflow; Nim; bulb switcher",
+      "modules": [
+        "math-geometry",
+        "dynamic-programming"
+      ],
+      "complexity": [
+        "O(log n) fast recurrences",
+        "O(digits) number tricks"
+      ],
+      "classics": [
+        "Fibonacci Number",
+        "Palindrome Number",
+        "Reverse Integer",
+        "Nim Game",
+        "Bulb Switcher",
+        "Happy Number"
+      ],
+      "md": "Linear recurrences → matrix exponentiation or fast doubling in O(log n). Bulb switcher: only perfect squares have odd divisor counts → floor(sqrt(n)). Nim: losing iff n % 4 == 0 (generalize: multiples of (max_take+1)). Reverse integer: check overflow BEFORE multiplying (bound // 10).\n\n**Invariant:** closed form matches recurrence on base cases — always verify n=0,1,2.",
+      "boils": "What does this question really ask? A number property or a fast recurrence. Use closed forms like perfect squares or modulus rules, or use fast doubling and matrix power to skip long loops. Check overflow before multiplying when reversing an integer.",
+      "story": "Like the bulb switcher: only perfect squares get toggled an odd number of times, so just count square roots.",
+      "when": [
+        "You need the nth Fibonacci or a linear recurrence for large n.",
+        "You must check palindromes or reverse integers with overflow.",
+        "You have a take-away game and need win or lose by modulus.",
+        "You have bulb or divisor-parity tricks."
+      ],
+      "looks": [
+        "Is this number a palindrome?",
+        "Compute the nth Fibonacci number.",
+        "Who wins this take-away game?"
+      ],
+      "examples": [
+        {
+          "title": "Fibonacci Number",
+          "difficulty": "Easy",
+          "ask": "Compute the nth Fibonacci number.",
+          "walk": [
+            "Use fast doubling: F(2k) = F(k)*(2F(k+1)-F(k)).",
+            "F(2k+1) = F(k)^2 + F(k+1)^2.",
+            "Recurse on n//2 for O(log n) time."
+          ],
+          "code": "def fib(n):\n    def helper(n):\n        if n == 0:\n            return (0, 1)\n        a, b = helper(n >> 1)\n        c = a * (2 * b - a)\n        d = a * a + b * b\n        if n & 1:\n            return (d, c + d)\n        return (c, d)\n    return helper(n)[0]",
+          "complexity": "O(log n) time, O(log n) space",
+          "why": "Fast doubling replaces a linear loop with a logarithmic recurrence."
+        },
+        {
+          "title": "Bulb Switcher",
+          "difficulty": "Medium",
+          "ask": "After n rounds of toggling bulbs by divisors, how many bulbs are on?",
+          "walk": [
+            "A bulb ends on only if toggled an odd number of times.",
+            "That happens only for perfect squares, which have an odd divisor count.",
+            "So the answer is floor(sqrt(n))."
+          ],
+          "code": "import math\n\ndef bulb_switcher(n):\n    return math.isqrt(n)",
+          "complexity": "O(1) time, O(1) space",
+          "why": "A divisor-parity closed form replaces simulation."
+        }
+      ]
+    },
+    {
+      "id": "J10",
+      "name": "Rolling hash / string math",
+      "trigger": "Rabin–Karp substring search; longest duplicate substring; repeated DNA sequences",
+      "modules": [
+        "math-geometry",
+        "sliding-window"
+      ],
+      "complexity": [
+        "O(n) average per search",
+        "O(n log n) with binary search"
+      ],
+      "classics": [
+        "Repeated DNA Sequences",
+        "Longest Duplicate Substring",
+        "Implement strStr (Rabin–Karp)",
+        "Shortest Palindrome (KMP cousin)"
+      ],
+      "md": "Hash of window = Σ c_i·B^(k−1−i) mod M; slide in O(1) by dropping the leading term and appending. Compare hashes first, verify strings on match (collision safety). Longest duplicate substring = binary search length + rolling-hash set. KMP failure function is the deterministic cousin (awareness).\n\n**Invariant:** hash(window) recomputed exactly from previous hash; modulus keeps values bounded.",
+      "boils": "What does this question really ask? Find a piece of text inside a bigger text, or a repeated piece, fast. Hash each window like a fingerprint, slide the window in constant time, and compare hashes first then verify text to avoid collisions.",
+      "story": "Like a fingerprint: hash each window; matching fingerprints are likely the same text, then confirm by direct compare.",
+      "when": [
+        "You must search for a pattern inside a long text.",
+        "You need the longest repeated piece of text.",
+        "You have repeated DNA sequences to find.",
+        "You need average linear time instead of slower nested scans."
+      ],
+      "looks": [
+        "Find all occurrences of a pattern in a text.",
+        "Find the longest duplicated substring.",
+        "Find repeated 10-letter DNA sequences."
+      ],
+      "examples": [
+        {
+          "title": "Repeated DNA Sequences",
+          "difficulty": "Medium",
+          "ask": "Find all 10-letter DNA sequences that occur more than once in a string.",
+          "walk": [
+            "Slide a window of length 10 over the string.",
+            "Hash or store each window; a repeat means it appeared before.",
+            "Return the set of repeated windows."
+          ],
+          "code": "def find_repeated_dna(s):\n    seen = set()\n    repeated = set()\n    for i in range(len(s) - 9):\n        sub = s[i:i + 10]\n        if sub in seen:\n            repeated.add(sub)\n        else:\n            seen.add(sub)\n    return list(repeated)",
+          "complexity": "O(n) time, O(n) space",
+          "why": "Rolling-window hashing finds repeats without comparing all pairs."
+        },
+        {
+          "title": "Longest Duplicate Substring",
+          "difficulty": "Hard",
+          "ask": "Find the longest substring that appears at least twice in a string.",
+          "walk": [
+            "Binary search on the answer length.",
+            "For a fixed length, use a rolling hash to detect a duplicate window.",
+            "Verify string equality on hash match to avoid collisions."
+          ],
+          "code": "def longest_dup_substring(s):\n    n = len(s)\n    base = 26\n    mod = 2**63 - 1\n    def search(L):\n        if L == 0:\n            return \"\"\n        h = 0\n        for i in range(L):\n            h = (h * base + (ord(s[i]) - 97)) % mod\n        seen = {h: 0}\n        pow_base = pow(base, L - 1, mod)\n        for i in range(1, n - L + 1):\n            h = (h - (ord(s[i - 1]) - 97) * pow_base) % mod\n            h = (h * base + (ord(s[i + L - 1]) - 97)) % mod\n            if h in seen:\n                j = seen[h]\n                if s[j:j + L] == s[i:i + L]:\n                    return s[i:i + L]\n            else:\n                seen[h] = i\n        return \"\"\n    lo, hi = 0, n\n    ans = \"\"\n    while lo < hi:\n        mid = (lo + hi + 1) // 2\n        cand = search(mid)\n        if cand:\n            ans = cand\n            lo = mid\n        else:\n            hi = mid - 1\n    return ans",
+          "complexity": "O(n log n) time, O(n) space",
+          "why": "Binary search plus rolling hash finds the longest repeat efficiently."
+        }
+      ]
+    }
+  ]
+}

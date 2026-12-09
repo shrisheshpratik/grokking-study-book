@@ -1,0 +1,287 @@
+[
+ {
+  "name": "The Maze II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/the-maze-ii",
+  "difficulty": "Medium",
+  "ask": "A ball rolls through a 0/1 grid maze until it hits a wall; you may change direction only when stopped. Given start and destination cells, return the fewest empty cells traversed so the ball stops exactly on the destination, or -1 if impossible.",
+  "concepts": [
+   "grid as weighted graph",
+   "rolling moves",
+   "Dijkstra",
+   "stale-skip heap"
+  ],
+  "atlas": [
+   "H9",
+   "H6"
+  ],
+  "hints": [
+   "Each roll is one weighted edge whose cost equals cells traveled, so the weight structure (non-negative) selects Dijkstra rather than plain BFS.",
+   "Model nodes as stopping positions; relax by rolling in each direction until a wall, and skip heap entries whose distance exceeds the recorded best."
+  ],
+  "pitfall": "Treating every cell as a node and using unit-cost BFS ignores that a roll cannot stop mid-flight, giving illegally short paths."
+ },
+ {
+  "name": "Reachable Nodes In Subdivided Graph",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/reachable-nodes-in-subdivided-graph",
+  "difficulty": "Hard",
+  "ask": "An undirected graph's edges are each subdivided into chains of cnt_i new nodes. Starting at node 0, return how many nodes (original plus subdivided) are reachable within at most maxMoves unit steps.",
+  "concepts": [
+   "subdivided edges",
+   "distance budget",
+   "Dijkstra",
+   "edge splitting"
+  ],
+  "atlas": [
+   "H9"
+  ],
+  "hints": [
+   "The subdivided chain turns one edge into cnt_i+1 unit edges; count nodes whose shortest distance from 0 is within the move budget.",
+   "For an edge (u,v,cnt), if dist[u]+dist[v]+cnt+1 <= maxMoves then the whole chain is reachable; otherwise only a partial segment from each end counts."
+  ],
+  "pitfall": "Running Dijkstra on the fully expanded graph can blow up to billions of nodes; aggregate reachability per original edge instead."
+ },
+ {
+  "name": "Minimum Cost to Reach Destination in Time",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-reach-destination-in-time",
+  "difficulty": "Hard",
+  "ask": "Cities have passing fees and roads have travel times. Starting at city 0, reach city n-1 minimizing total fees visited while total travel time stays within maxTime; return -1 if impossible.",
+  "concepts": [
+   "two-resource constraint",
+   "state = (city, time)",
+   "Dijkstra",
+   "node costs"
+  ],
+  "atlas": [
+   "H9",
+   "H10"
+  ],
+  "hints": [
+   "Two quantities are optimized (cost) and constrained (time), so the state must carry both: dist[city][time] = minimum fee.",
+   "Relax edges by adding travel time and the destination city's fee; prune any state whose accumulated time exceeds maxTime."
+  ],
+  "pitfall": "Minimizing cost alone ignores the time budget, and minimizing time alone ignores fees; the two must be tracked jointly."
+ },
+ {
+  "name": "Number of Ways to Arrive at Destination",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-ways-to-arrive-at-destination",
+  "difficulty": "Medium",
+  "ask": "Given n intersections with weighted bidirectional roads, travel from 0 to n-1 in the minimum possible time and return how many distinct routes achieve that minimum, modulo 1e9+7.",
+  "concepts": [
+   "shortest path counting",
+   "Dijkstra",
+   "ways modulo",
+   "tie handling"
+  ],
+  "atlas": [
+   "H9"
+  ],
+  "hints": [
+   "First find the minimum travel time with Dijkstra, then count paths whose every prefix is also shortest.",
+   "When relaxing an edge, if a new shortest distance is found reset the way-count; if an equal distance is found add the ways, and skip stale heap entries before counting."
+  ],
+  "pitfall": "Counting all simple paths or counting during the first Dijkstra pass without stale-skip discipline double-counts routes."
+ },
+ {
+  "name": "Minimum Cost to Reach City With Discounts",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-reach-city-with-discounts",
+  "difficulty": "Medium",
+  "ask": "Cities are connected by toll highways; you may halve a highway's toll (floor) at most discounts times total, at most once per traversal. Return the minimum cost from city 0 to city n-1, or -1.",
+  "concepts": [
+   "discount state",
+   "Dijkstra",
+   "layered distances",
+   "0/1-like transitions"
+  ],
+  "atlas": [
+   "H9"
+  ],
+  "hints": [
+   "The number of discounts used is part of the state: dist[city][used] = minimum cost, with used ranging 0..discounts.",
+   "Each highway yields two relaxations — full toll advancing used, and halved toll advancing used+1 — and the heap orders by cost."
+  ],
+  "pitfall": "Collapsing the state to dist[city] alone forgets how many coupons remain, so a cheaper-but-coupon-heavy route can block a better later one."
+ },
+ {
+  "name": "Minimum Cost of a Path With Special Roads",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-of-a-path-with-special-roads",
+  "difficulty": "Medium",
+  "ask": "On a 2D plane, moving between any two points costs Manhattan distance, plus directed special roads with fixed costs usable any number of times. Return the minimum cost from start to target.",
+  "concepts": [
+   "implicit graph",
+   "Manhattan metric",
+   "Dijkstra",
+   "coordinate compression"
+  ],
+  "atlas": [
+   "H9"
+  ],
+  "hints": [
+   "Nodes are only start, target, and special-road endpoints; every pair of nodes is connected by a Manhattan-distance edge.",
+   "Run Dijkstra over this small node set, adding each special road as a directed edge and the Manhattan distance as the default between any two points."
+  ],
+  "pitfall": "Building an edge between every pair of grid cells is infeasible; restrict nodes to the few named points."
+ },
+ {
+  "name": "Find Shortest Path with K Hops",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-shortest-path-with-k-hops",
+  "difficulty": "Hard",
+  "ask": "In an undirected positive-weighted graph, you may set at most k traversed edge weights to zero. Return the minimum total weight of a path from s to d under that allowance.",
+  "concepts": [
+   "edge-zeroing budget",
+   "Bellman-Ford layers",
+   "K+1 passes",
+   "snapshot distances"
+  ],
+  "atlas": [
+   "H10"
+  ],
+  "hints": [
+   "A hop count limits how many edges may be used; Bellman-Ford's round i naturally finalizes paths of at most i edges.",
+   "To allow zeroing up to k edges, run K+1 snapshot rounds where each round may either pay an edge's weight or use one zero, and copy distances per round to avoid cascading."
+  ],
+  "pitfall": "Relaxing in place within a round lets a single round consume multiple hops, violating the k limit."
+ },
+ {
+  "name": "Minimum Time to Visit Disappearing Nodes",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-to-visit-disappearing-nodes",
+  "difficulty": "Medium",
+  "ask": "Nodes disappear at given times; edges take length_i time. Starting at node 0 at time 0, return the earliest arrival time at each node, or -1 if it disappears before you can reach it.",
+  "concepts": [
+   "deadline nodes",
+   "Dijkstra",
+   "arrival-time relaxation",
+   "unreachable -1"
+  ],
+  "atlas": [
+   "H9"
+  ],
+  "hints": [
+   "Standard Dijkstra by arrival time, but a node is only usable if your arrival is strictly before its disappearance time.",
+   "When relaxing an edge, skip the neighbor if the new arrival time is not less than disappear[neighbor]; otherwise improve and push."
+  ],
+  "pitfall": "Forgetting that disappearance is a hard deadline (arrival must be before disappear[i]) leaves invalid nodes in the answer."
+ },
+ {
+  "name": "Minimum Time to Reach Destination in Directed Graph",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-to-reach-destination-in-directed-graph",
+  "difficulty": "Medium",
+  "ask": "Each directed edge can only be traversed if you depart within its [start_i, end_i] time window; traversal takes 1 unit and you may wait at nodes. Starting at node 0 at time 0, return the earliest arrival at node n-1, or -1.",
+  "concepts": [
+   "time windows",
+   "waiting allowed",
+   "Dijkstra",
+   "time-dependent edges"
+  ],
+  "atlas": [
+   "H9"
+  ],
+  "hints": [
+   "The cost is arrival time; waiting is free, so you depart an edge at max(current time, start_i) if that is <= end_i.",
+   "Relax edge (u,v,start,end) only when max(d, start) <= end, with new time max(d, start)+1, and keep the minimum arrival per node."
+  ],
+  "pitfall": "Departing before start_i or after end_i, or forgetting that waiting at a node is allowed, yields wrong or missed connections."
+ },
+ {
+  "name": "Minimum Cost Path with Edge Reversals",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-path-with-edge-reversals",
+  "difficulty": "Medium",
+  "ask": "In a directed weighted graph, traversing an edge backward costs 2*w instead of w. Return the minimum cost from node 0 to node n-1, or -1 if unreachable.",
+  "concepts": [
+   "reverse edge cost",
+   "expanded graph",
+   "Dijkstra",
+   "directed weights"
+  ],
+  "atlas": [
+   "H9"
+  ],
+  "hints": [
+   "Every directed edge gives two directed moves: forward at cost w and backward at cost 2*w, so build both adjacency entries.",
+   "Run Dijkstra on this expanded adjacency; the doubled reverse cost keeps all weights non-negative."
+  ],
+  "pitfall": "Adding reverse edges at cost w instead of 2*w, or omitting them entirely, changes the optimum."
+ },
+ {
+  "name": "Minimum Obstacle Removal to Reach Corner",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-obstacle-removal-to-reach-corner",
+  "difficulty": "Hard",
+  "ask": "In an m x n grid of empty cells (0) and removable obstacles (1), move in four directions and return the minimum number of obstacles to remove to go from (0,0) to (m-1,n-1).",
+  "concepts": [
+   "0/1 weights",
+   "0-1 BFS",
+   "grid graph",
+   "deque"
+  ],
+  "atlas": [
+   "H3",
+   "H9"
+  ],
+  "hints": [
+   "Each move costs 0 on an empty cell and 1 on an obstacle, so this is a 0/1-weighted shortest path, not an unweighted BFS.",
+   "Use a deque: push 0-cost moves to the front and 1-cost moves to the back, or Dijkstra with the same weights."
+  ],
+  "pitfall": "Plain BFS counts steps, not removals, and can return a path with more obstacles removed than necessary."
+ },
+ {
+  "name": "Number of Restricted Paths From First to Last Node",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-restricted-paths-from-first-to-last-node",
+  "difficulty": "Medium",
+  "ask": "In an undirected weighted graph, a path from node 1 to n is restricted if each step moves to a node strictly closer (by shortest distance) to n. Return the number of restricted paths modulo 1e9+7.",
+  "concepts": [
+   "distance to target",
+   "DAG counting",
+   "Dijkstra from n",
+   "topological order"
+  ],
+  "atlas": [
+   "H9",
+   "H7"
+  ],
+  "hints": [
+   "Compute distToLastNode with Dijkstra from n; restricted paths only follow edges that decrease that distance, forming a DAG.",
+   "Count paths in decreasing-distance order: ways[v] += ways[u] for each edge (u,v) where dist[u] > dist[v], modulo 1e9+7."
+  ],
+  "pitfall": "Counting along arbitrary edges instead of only distance-decreasing ones counts non-restricted paths."
+ },
+ {
+  "name": "Find Minimum Time to Reach Last Room I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-minimum-time-to-reach-last-room-i",
+  "difficulty": "Medium",
+  "ask": "In an n x m grid, each room (i,j) has a moveTime[i][j] before you may enter it; moves between adjacent rooms take 1 second. Starting at (0,0) at time 0, return the earliest time to reach (n-1,m-1).",
+  "concepts": [
+   "time-gated grid",
+   "Dijkstra",
+   "max(arrival+1, gate)",
+   "grid graph"
+  ],
+  "atlas": [
+   "H9",
+   "H6"
+  ],
+  "hints": [
+   "Arrival time is the state; entering a neighbor costs max(current_time+1, moveTime[neighbor]).",
+   "Run Dijkstra over cells with that relaxation, waiting implicitly when the gate time exceeds arrival+1."
+  ],
+  "pitfall": "Using current_time+1 without max-ing with moveTime lets you enter a room before it is allowed."
+ },
+ {
+  "name": "Minimum Distance Excluding One Maximum Weighted Edge",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-distance-excluding-one-maximum-weighted-edge",
+  "difficulty": "Medium",
+  "ask": "In a connected undirected weighted graph, a path's cost is the sum of its edge weights minus the single largest edge weight on that path. Return the minimum such cost from node 0 to node n-1.",
+  "concepts": [
+   "subtract max edge",
+   "path tradeoff",
+   "Dijkstra state",
+   "two-value tracking"
+  ],
+  "atlas": [
+   "H9"
+  ],
+  "hints": [
+   "The cost depends on both the total weight and the maximum edge on the path, so track (total, maxEdge) or transform the objective.",
+   "Consider each candidate for the excluded maximum edge and run a constrained shortest path where no edge exceeds that candidate, then minimize total minus candidate."
+  ],
+  "pitfall": "Subtracting the global maximum edge of an arbitrary shortest path is not optimal, because a slightly longer path may have a much smaller max edge."
+ }
+]

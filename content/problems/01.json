@@ -1,0 +1,2617 @@
+[
+  {
+    "name": "Valid Palindrome",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/valid-palindrome",
+    "difficulty": "Easy",
+    "ask": "Decide whether a string reads the same forward and backward, ignoring case and non-alphanumeric characters. The in-place constraint (no extra buffer) is what forces a two-pointer scan from both ends.",
+    "concepts": [
+      "converging pointers",
+      "in-place filter",
+      "character classification"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Notice the symmetry: comparing mirrored positions from the outside in.",
+      "Skip non-alphanumeric characters on either side before comparing; mismatch means not a palindrome."
+    ],
+    "pitfall": "Forgetting to advance a pointer after skipping a non-alphanumeric char can infinite-loop or skip a real comparison."
+  },
+  {
+    "name": "3Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/3sum",
+    "difficulty": "Medium",
+    "ask": "Find all unique index-distinct triplets summing to zero, with no duplicate triplets in the output. The uniqueness constraint forces sorting plus duplicate-skipping at every fixed outer level.",
+    "concepts": [
+      "sort + two pointers",
+      "duplicate skipping",
+      "triplet sum"
+    ],
+    "atlas": [
+      "B8",
+      "A1"
+    ],
+    "hints": [
+      "Sort first so a converging pair-sum scan can replace the inner two loops.",
+      "At each fixed first value, skip repeated values; do the same for the second pointer after a hit."
+    ],
+    "pitfall": "Skipping duplicates only at the outer loop leaves duplicate triplets; missing the inner skip explodes the result set."
+  },
+  {
+    "name": "Remove nth Node from End of List",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-nth-node-from-end-of-list",
+    "difficulty": "Medium",
+    "ask": "Remove the nth node from the end of a singly linked list in one pass. The single-pass constraint forces a fast pointer given an n-node head start.",
+    "concepts": [
+      "fast/slow pointers",
+      "kth from end",
+      "dummy head"
+    ],
+    "atlas": [
+      "A5"
+    ],
+    "hints": [
+      "Give the fast pointer an n-step head start so the gap between pointers encodes the target distance.",
+      "When fast reaches the end, slow sits just before the node to delete; a dummy head handles deleting the first node."
+    ],
+    "pitfall": "Off-by-one in the head start lands slow on the target node instead of its predecessor, losing the link."
+  },
+  {
+    "name": "Sort Colors",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sort-colors",
+    "difficulty": "Medium",
+    "ask": "Sort an array of 0/1/2 in place in one pass with constant space. The three-category, one-pass constraint is exactly the Dutch national flag partition.",
+    "concepts": [
+      "3-way partition",
+      "Dutch national flag",
+      "in-place sort"
+    ],
+    "atlas": [
+      "A3"
+    ],
+    "hints": [
+      "Maintain three regions: 0s on the left, 2s on the right, and unknowns in the middle.",
+      "After swapping a 2 into the middle from the high side, do not advance the scanner—the incoming value is unclassified."
+    ],
+    "pitfall": "Advancing the middle pointer after a high-side swap skips classifying the swapped-in element."
+  },
+  {
+    "name": "Reverse Words in a String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-words-in-a-string",
+    "difficulty": "Medium",
+    "ask": "Reverse the order of words in a sentence, collapsing extra spaces and trimming ends. The in-place, O(1) extra space constraint pushes a two-pointer reversal approach.",
+    "concepts": [
+      "string reversal",
+      "in-place trim",
+      "two pointers"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "First remove leading/trailing and collapse internal spaces so words are single-spaced.",
+      "Reverse the whole string, then reverse each word back—two-pointer swaps do each reversal in place."
+    ],
+    "pitfall": "Reversing words before normalizing spacing leaves double spaces or stray leading/trailing spaces in the result."
+  },
+  {
+    "name": "Valid Word Abbreviation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/valid-word-abbreviation",
+    "difficulty": "Easy",
+    "ask": "Check whether an abbreviation string with numbers and letters validly compresses a word, with no leading zeros and full coverage. The left-to-right matching constraint suggests a two-pointer walk over both strings.",
+    "concepts": [
+      "two-string scan",
+      "numeric skip",
+      "validation"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Walk both strings together; letters must match exactly, while a number skips that many characters in the word.",
+      "Reject a number with leading zeros or value zero, and ensure neither string has leftover characters."
+    ],
+    "pitfall": "Parsing a multi-digit number but only skipping one character, or accepting '0'/'01' as valid skips."
+  },
+  {
+    "name": "Valid Palindrome II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/valid-palindrome-ii",
+    "difficulty": "Easy",
+    "ask": "Decide whether deleting at most one character can make a string a palindrome. The at-most-one-deletion constraint turns the converging scan into a two-branch check on mismatch.",
+    "concepts": [
+      "converging pointers",
+      "one deletion",
+      "branch check"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "On the first mismatch, try skipping the left character or the right character and check the rest of each branch.",
+      "Each branch is a plain palindrome check on a contiguous substring, so the whole thing stays linear."
+    ],
+    "pitfall": "Trying both skips recursively at every mismatch blows up to exponential time; only the first mismatch branches."
+  },
+  {
+    "name": "Lowest Common Ancestor of a Binary Tree III",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/lowest-common-ancestor-of-a-binary-tree-iii",
+    "difficulty": "Medium",
+    "ask": "Find the LCA of two nodes using only their parent pointers, with no root given. The parent-pointer constraint forces walking both nodes upward until their paths meet.",
+    "concepts": [
+      "parent pointers",
+      "path intersection",
+      "two walkers"
+    ],
+    "atlas": [
+      "G7"
+    ],
+    "hints": [
+      "Walk each node up to the root, recording visited ancestors; the first shared ancestor is the LCA.",
+      "Or equalize depths by advancing the deeper node first, then walk both up together."
+    ],
+    "pitfall": "Assuming the tree is balanced or that depth can be computed without walking; both walks are O(height)."
+  },
+  {
+    "name": "Strobogrammatic Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/strobogrammatic-number",
+    "difficulty": "Easy",
+    "ask": "Determine whether a digit string looks identical rotated 180 degrees. The rotational-symmetry constraint means comparing mirrored positions under a digit-rotation map.",
+    "concepts": [
+      "two pointers",
+      "rotation map",
+      "symmetry"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Map each rotatable digit to its rotated partner (0,1,8 self; 6↔9) and compare from both ends.",
+      "Any digit not in the map, or a mismatched pair, means false."
+    ],
+    "pitfall": "Treating 6 and 9 as self-matching or forgetting that the middle digit (odd length) must be 0,1, or 8."
+  },
+  {
+    "name": "Minimum Number of Moves to Make Palindrome",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-moves-to-make-palindrome",
+    "difficulty": "Hard",
+    "ask": "Find the minimum adjacent swaps to turn a string into a palindrome. The adjacent-swap cost constraint forces a greedy two-pointer matching from the outside in.",
+    "concepts": [
+      "greedy matching",
+      "adjacent swaps",
+      "palindrome construction"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Match the outermost characters greedily: find the nearest matching character to each end and bubble it into place.",
+      "When an odd character is left in the middle, it moves one step at a time toward the center."
+    ],
+    "pitfall": "Counting swaps as index differences instead of actual adjacent bubbles gives an underestimate."
+  },
+  {
+    "name": "Next Palindrome Using Same Digits",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/next-palindrome-using-same-digits",
+    "difficulty": "Hard",
+    "ask": "Find the smallest palindrome larger than the input using exactly its digits, or empty if none. The next-greater constraint pushes a next-permutation-style pivot scan from the right half.",
+    "concepts": [
+      "next permutation",
+      "palindrome halves",
+      "pivot scan"
+    ],
+    "atlas": [
+      "D3"
+    ],
+    "hints": [
+      "Work on the first half only; find the rightmost position that can be increased using a larger available digit.",
+      "Mirror the increased prefix to the second half and sort the middle remainder ascending."
+    ],
+    "pitfall": "Mirroring before fixing the pivot, or forgetting to handle the all-descending (no larger) case, returns wrong or invalid palindromes."
+  },
+  {
+    "name": "Count Subarrays With Fixed Bounds",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-subarrays-with-fixed-bounds",
+    "difficulty": "Hard",
+    "ask": "Count subarrays whose minimum equals minK and maximum equals maxK. The exact min/max constraint forces tracking the most recent valid min and max positions while scanning.",
+    "concepts": [
+      "sliding window",
+      "fixed bounds",
+      "position tracking"
+    ],
+    "atlas": [
+      "A7"
+    ],
+    "hints": [
+      "A subarray is valid iff it contains at least one minK and one maxK and no element outside [minK,maxK].",
+      "Track the last index where minK occurred, last where maxK occurred, and last out-of-range index; valid left boundaries are before both min/max and after the bad index."
+    ],
+    "pitfall": "Counting subarrays that contain minK or maxK but not both, or forgetting to reset on out-of-range values."
+  },
+  {
+    "name": "Find the Lexicographically Largest String From Box II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-lexicographically-largest-string-from-box-ii",
+    "difficulty": "Hard",
+    "ask": "After all unique splits of a word into numFriends parts, find the lexicographically largest resulting substring. The all-splits constraint pushes reasoning about the optimal first split point.",
+    "concepts": [
+      "string splitting",
+      "lexicographic order",
+      "greedy choice"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "The largest piece is either a long prefix or a suffix; the optimal split keeps the largest possible leading chunk before the rest.",
+      "Compare candidate pieces by lexicographic rules, including the prefix-longer rule."
+    ],
+    "pitfall": "Assuming the largest piece is always the first numFriends-1 characters; sometimes a slightly shorter first piece yields a larger piece later."
+  },
+  {
+    "name": "Get the Maximum Score",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/get-the-maximum-score",
+    "difficulty": "Hard",
+    "ask": "Maximize the sum along a path through two sorted arrays, switching only at common elements counted once. The common-switch constraint forces a two-pointer merge over both arrays.",
+    "concepts": [
+      "two sorted arrays",
+      "merge pointers",
+      "max path sum"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Walk both arrays together; accumulate segment sums between common elements and take the larger segment at each switch point.",
+      "Add each common element exactly once when switching."
+    ],
+    "pitfall": "Counting a common element twice (once per array) or not resetting segment sums after a switch."
+  },
+  {
+    "name": "Create Maximum Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/create-maximum-number",
+    "difficulty": "Hard",
+    "ask": "Build the largest k-digit number by interleaving two digit arrays while preserving each array's order. The order-preserving interleaving constraint requires choosing how many digits come from each array.",
+    "concepts": [
+      "subsequence selection",
+      "greedy merge",
+      "monotonic stack"
+    ],
+    "atlas": [
+      "A10"
+    ],
+    "hints": [
+      "For each possible split count i from array1, take the largest i-digit subsequence from nums1 and largest k-i from nums2, then merge greedily.",
+      "The subsequence selection itself is a stack-based greedy that drops smaller digits when a larger one appears."
+    ],
+    "pitfall": "Merging the two chosen subsequences lexicographically by comparing single digits instead of the remaining suffixes."
+  },
+  {
+    "name": "Append Characters to String to Make Subsequence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/append-characters-to-string-to-make-subsequence",
+    "difficulty": "Medium",
+    "ask": "Find the minimum characters to append to source so target becomes a subsequence. The subsequence-order constraint reduces to matching a prefix of target greedily.",
+    "concepts": [
+      "subsequence matching",
+      "greedy prefix",
+      "two pointers"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Advance through source matching target characters in order; the first unmatched target position tells how many remain to append.",
+      "Appending cannot help match earlier characters, so the greedy prefix match is optimal."
+    ],
+    "pitfall": "Appending characters that duplicate earlier matches instead of continuing from the first unmatched position."
+  },
+  {
+    "name": "Squares of a Sorted Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/squares-of-a-sorted-array",
+    "difficulty": "Easy",
+    "ask": "Return squares of a sorted array in sorted order. The input is sorted but squares are not monotonic across negatives, forcing a converging two-pointer merge by magnitude.",
+    "concepts": [
+      "converging pointers",
+      "sorted squares",
+      "in-place merge"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "The largest square comes from either end of the sorted array; compare absolute values at both pointers.",
+      "Fill the result from the right, placing the larger square each step."
+    ],
+    "pitfall": "Squaring in place then sorting defeats the O(n) requirement; forgetting negatives produce larger squares than positives."
+  },
+  {
+    "name": "Reverse String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-string",
+    "difficulty": "Easy",
+    "ask": "Reverse a character array in place with O(1) extra space. The in-place, constant-space constraint forces swapping symmetric positions with two pointers.",
+    "concepts": [
+      "in-place reversal",
+      "two pointers",
+      "symmetry"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Swap positions i and n-1-i for i from 0 to the middle.",
+      "Stop when the pointers meet or cross to avoid double-swapping."
+    ],
+    "pitfall": "Swapping all the way past the middle re-reverses the array back to original."
+  },
+  {
+    "name": "Intersection of Two Linked Lists",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/intersection-of-two-linked-lists",
+    "difficulty": "Easy",
+    "ask": "Find the node where two singly linked lists first share a node in memory, or null. The differing lengths constraint forces equalizing paths by switching heads at the end.",
+    "concepts": [
+      "pointer switching",
+      "length equalization",
+      "intersection"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Walk both lists; when one ends, redirect it to the other list's head so both travel the same total distance.",
+      "If they intersect, the two walkers meet at the intersection node; otherwise both reach null."
+    ],
+    "pitfall": "Comparing node values instead of node identity misses true intersections or creates false ones."
+  },
+  {
+    "name": "Partition Labels",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/partition-labels",
+    "difficulty": "Medium",
+    "ask": "Split a string into as many parts as possible so each letter appears in at most one part. The single-occurrence-per-part constraint requires knowing each character's last position.",
+    "concepts": [
+      "last occurrence",
+      "greedy partition",
+      "range extension"
+    ],
+    "atlas": [
+      "F7"
+    ],
+    "hints": [
+      "Precompute the last index of each character; scan left to right, extending the current partition end to the last occurrence of every seen char.",
+      "When the scan index reaches the partition end, cut and start a new partition."
+    ],
+    "pitfall": "Cutting at the first repeat instead of the last occurrence of any character in the current part."
+  },
+  {
+    "name": "Remove Element",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-element",
+    "difficulty": "Easy",
+    "ask": "Remove all occurrences of a value in place and return the new length, order of survivors may change. The in-place, no-extra-memory constraint forces a read/write pointer (or swap-to-end) scan.",
+    "concepts": [
+      "read/write pointers",
+      "in-place removal",
+      "swap variant"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Keep a write pointer; copy survivors forward, or swap a survivor with the end and shrink the considered range.",
+      "Everything before the write pointer is the finished output prefix."
+    ],
+    "pitfall": "Using a fixed write index that skips survivors after a removed element, shrinking the output."
+  },
+  {
+    "name": "String Compression",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/string-compression",
+    "difficulty": "Medium",
+    "ask": "Compress consecutive duplicate characters in place, writing counts as digit characters, returning the new length. The in-place, constant-space constraint forces a read/write pointer grouping runs.",
+    "concepts": [
+      "run-length encoding",
+      "read/write pointers",
+      "in-place write"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Read pointer finds run boundaries; write pointer emits the character then each digit of the run length.",
+      "Convert multi-digit counts to separate characters, handling runs of length 1 specially."
+    ],
+    "pitfall": "Writing the count as a number instead of digit characters, or overwriting unread data because write outruns read."
+  },
+  {
+    "name": "Rotate Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rotate-array",
+    "difficulty": "Medium",
+    "ask": "Rotate an array right by k positions in place. The in-place constraint pushes the three-reversal trick with two-pointer swaps.",
+    "concepts": [
+      "in-place rotation",
+      "reversal trick",
+      "modulo k"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Reverse the whole array, then reverse the first k and the rest separately (adjust k mod n).",
+      "Each reversal is a symmetric two-pointer swap."
+    ],
+    "pitfall": "Rotating by k without reducing modulo n, or reversing segments in the wrong order."
+  },
+  {
+    "name": "Next Permutation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/next-permutation",
+    "difficulty": "Medium",
+    "ask": "Rearrange an array into its next lexicographically greater permutation in place, or lowest order if none. The in-place, next-greater constraint forces a right-to-left pivot and swap scan.",
+    "concepts": [
+      "next permutation",
+      "pivot scan",
+      "suffix reversal"
+    ],
+    "atlas": [
+      "D3"
+    ],
+    "hints": [
+      "Scan from the right for the first position where a[i] < a[i+1]; that is the pivot to increase.",
+      "Find the smallest larger value to the right, swap, then reverse the suffix to its lowest order."
+    ],
+    "pitfall": "Reversing the suffix before swapping, or choosing the largest instead of smallest larger value to the right."
+  },
+  {
+    "name": "Remove Duplicates from Sorted Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-duplicates-from-sorted-array",
+    "difficulty": "Easy",
+    "ask": "Remove duplicates from a sorted array in place, keeping one copy each, returning the new length. The sorted, in-place constraint makes a read/write pointer compare against the last kept value.",
+    "concepts": [
+      "read/write pointers",
+      "sorted dedupe",
+      "in-place"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Compare each scanned element to the last kept element (a[write-1]), not the previous raw element.",
+      "Write survivors forward; everything before write is the finished unique prefix."
+    ],
+    "pitfall": "Comparing to a[read-1] instead of a[write-1] breaks runs longer than two duplicates."
+  },
+  {
+    "name": "Reverse Vowels of a String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-vowels-of-a-string",
+    "difficulty": "Easy",
+    "ask": "Reverse only the vowels in a string, leaving consonants in place. The targeted-reversal constraint pushes converging pointers that skip non-vowels.",
+    "concepts": [
+      "converging pointers",
+      "vowel set",
+      "in-place swap"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Move two pointers inward, skipping consonants, then swap the vowels they land on.",
+      "Case-insensitive vowel check on both lowercase and uppercase."
+    ],
+    "pitfall": "Treating 'y' as a vowel or swapping before both pointers have landed on vowels."
+  },
+  {
+    "name": "Is Subsequence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/is-subsequence",
+    "difficulty": "Easy",
+    "ask": "Determine whether s is a subsequence of t. The order-preserving deletion constraint makes a simple two-pointer greedy match optimal.",
+    "concepts": [
+      "subsequence check",
+      "greedy matching",
+      "two pointers"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Advance the s-pointer only when characters match; always advance the t-pointer.",
+      "If the s-pointer reaches the end, s is a subsequence."
+    ],
+    "pitfall": "Resetting the s-pointer or requiring contiguous matches, which checks substring instead of subsequence."
+  },
+  {
+    "name": "Merge Strings Alternately",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/merge-strings-alternately",
+    "difficulty": "Easy",
+    "ask": "Interleave two strings alternating from the first, appending the remainder of the longer. The alternating-merge constraint is a two-pointer walk over both strings.",
+    "concepts": [
+      "merge strings",
+      "two pointers",
+      "remainder append"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Take one character from each in turn while both have characters left.",
+      "Append whatever remains of the longer string once one is exhausted."
+    ],
+    "pitfall": "Stopping when the shorter string ends and dropping the longer string's tail."
+  },
+  {
+    "name": "Compare Version Numbers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/compare-version-numbers",
+    "difficulty": "Medium",
+    "ask": "Compare two dot-separated version strings, treating missing revisions as zero. The multi-revision, leading-zero constraint forces a two-pointer parse over both strings.",
+    "concepts": [
+      "version parsing",
+      "two pointers",
+      "revision compare"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Parse one revision from each string at a time, advancing past the dot, treating absent revisions as 0.",
+      "Compare the integer values; leading zeros do not affect the integer."
+    ],
+    "pitfall": "Comparing revision strings lexicographically instead of as integers, so '10' < '2'."
+  },
+  {
+    "name": "Move Zeroes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/move-zeroes",
+    "difficulty": "Easy",
+    "ask": "Move all zeros to the end while preserving non-zero order, in place. The in-place, order-preserving constraint forces a read/write pointer that writes non-zeros forward.",
+    "concepts": [
+      "read/write pointers",
+      "in-place compaction",
+      "zero relocation"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Write non-zero elements forward with a slow pointer; zeros naturally fall behind.",
+      "Fill the tail with zeros after the scan, or swap zeros to the end during the scan."
+    ],
+    "pitfall": "Overwriting a non-zero with a zero before it has been read, or not preserving relative order of non-zeros."
+  },
+  {
+    "name": "Longest Subarray of 1's After Deleting One Element",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-subarray-of-1s-after-deleting-one-element",
+    "difficulty": "Medium",
+    "ask": "In a binary array, delete exactly one element and return the longest all-ones subarray. The exactly-one-deletion constraint turns a sliding window into an at-most-one-zero window.",
+    "concepts": [
+      "sliding window",
+      "at most one zero",
+      "exact deletion"
+    ],
+    "atlas": [
+      "A7"
+    ],
+    "hints": [
+      "Find the longest window containing at most one zero; that zero is the deleted element.",
+      "Shrink the left pointer while more than one zero is in the window; always delete exactly one even if none present."
+    ],
+    "pitfall": "Returning the window length without subtracting the deleted element when all are ones."
+  },
+  {
+    "name": "Backspace String Compare",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/backspace-string-compare",
+    "difficulty": "Easy",
+    "ask": "Determine whether two strings with '#' backspaces produce the same final text, in O(n) time and O(1) space. The constant-space constraint forces scanning both strings from the right.",
+    "concepts": [
+      "reverse scan",
+      "backspace handling",
+      "two pointers"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Walk both strings from the end, skipping characters consumed by backspaces, then compare the next surviving characters.",
+      "A backspace skips the next surviving character to its left."
+    ],
+    "pitfall": "Scanning left-to-right with a stack uses O(n) space; the O(1) version must go right-to-left."
+  },
+  {
+    "name": "Next Greater Element III",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/next-greater-element-iii",
+    "difficulty": "Medium",
+    "ask": "Rearrange an integer's digits into the smallest larger integer using the same digits, or -1 if impossible or out of 32-bit range. The next-greater constraint is a next-permutation scan from the right.",
+    "concepts": [
+      "next permutation",
+      "digit pivot",
+      "32-bit bound"
+    ],
+    "atlas": [
+      "D3"
+    ],
+    "hints": [
+      "Find the rightmost digit smaller than the digit to its right; that is the pivot to increase.",
+      "Swap with the smallest larger digit to the right, reverse the suffix, and check the 32-bit bound."
+    ],
+    "pitfall": "Forgetting the 32-bit overflow check, or reversing the suffix in the wrong direction."
+  },
+  {
+    "name": "Rotating the Box",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rotating-the-box",
+    "difficulty": "Medium",
+    "ask": "Rotate a box grid 90 degrees clockwise, letting stones fall under gravity after rotation. The gravity-after-rotation constraint pushes a per-row two-pointer compaction of stones against obstacles.",
+    "concepts": [
+      "grid rotation",
+      "gravity compaction",
+      "two pointers per row"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Rotate the grid first, then for each column (originally row) let stones fall to the bottom.",
+      "Within each row before rotation, use a write pointer to drop stones against obstacles from the right."
+    ],
+    "pitfall": "Applying gravity before rotation, or not stopping stones at obstacles."
+  },
+  {
+    "name": "Count the Number of Fair Pairs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-number-of-fair-pairs",
+    "difficulty": "Medium",
+    "ask": "Count index pairs i<j whose sum lies in [lower,upper]. The pair-count over a range constraint forces sorting plus converging two pointers for each bound.",
+    "concepts": [
+      "sort + two pointers",
+      "range sum count",
+      "pair enumeration"
+    ],
+    "atlas": [
+      "B8"
+    ],
+    "hints": [
+      "Sort the array; for each left index, use two pointers to count partners giving sums ≤ upper and ≤ lower-1, then subtract.",
+      "Or use binary search for each element's valid partner range."
+    ],
+    "pitfall": "Counting ordered pairs or forgetting i<j distinctness, doubling the count."
+  },
+  {
+    "name": "Remove Duplicates from Sorted List II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-duplicates-from-sorted-list-ii",
+    "difficulty": "Medium",
+    "ask": "Delete every node whose value appears more than once in a sorted linked list, keeping only unique values. The sorted-list constraint allows a single pass tracking run lengths.",
+    "concepts": [
+      "linked list dedupe",
+      "run detection",
+      "dummy head"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Skip whole runs of equal values; keep a node only if its run length is exactly one.",
+      "Use a dummy head and a tail pointer to rebuild the result list."
+    ],
+    "pitfall": "Keeping one copy of a duplicated value instead of removing the entire run."
+  },
+  {
+    "name": "Sum of Square Numbers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-square-numbers",
+    "difficulty": "Medium",
+    "ask": "Decide whether a non-negative integer c can be written as a^2 + b^2. The two-square constraint pushes converging pointers over square roots.",
+    "concepts": [
+      "two pointers",
+      "square roots",
+      "sum of squares"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Set pointers at 0 and floor(sqrt(c)); compare the sum of squares to c.",
+      "Move the left pointer up to increase the sum, or the right pointer down to decrease it."
+    ],
+    "pitfall": "Iterating a from 0 to sqrt(c) with a nested b loop is O(sqrt(c)^2); the two-pointer scan is O(sqrt(c))."
+  },
+  {
+    "name": "Shuffle the Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shuffle-the-array",
+    "difficulty": "Easy",
+    "ask": "Interleave the two halves of a 2n-length array into x1,y1,...,xn,yn. The fixed half-length constraint allows a simple index-based two-pointer construction.",
+    "concepts": [
+      "array interleave",
+      "index mapping",
+      "two pointers"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Use two pointers into the first and second halves, taking one from each alternately.",
+      "Or compute the destination index directly as 2*i and 2*i+1."
+    ],
+    "pitfall": "Off-by-one in half-length n, or overwriting source values before reading them."
+  },
+  {
+    "name": "Rotate String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rotate-string",
+    "difficulty": "Easy",
+    "ask": "Determine whether goal is a rotation of s. The rotation constraint reduces to a substring check: goal must appear in s+s (with equal lengths).",
+    "concepts": [
+      "string rotation",
+      "substring check",
+      "concatenation"
+    ],
+    "atlas": [
+      "J10"
+    ],
+    "hints": [
+      "A rotation moves a prefix to the end, so goal is a rotation iff it is a contiguous substring of s+s.",
+      "Also require equal lengths first."
+    ],
+    "pitfall": "Checking substring without the equal-length guard, giving false positives."
+  },
+  {
+    "name": "Max Number of K-Sum Pairs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/max-number-of-k-sum-pairs",
+    "difficulty": "Medium",
+    "ask": "Repeatedly remove pairs summing to k and return the maximum number of operations. The pair-removal constraint pushes sorting plus converging pointers (or a frequency map).",
+    "concepts": [
+      "pair sum",
+      "greedy removal",
+      "sort + pointers"
+    ],
+    "atlas": [
+      "B8"
+    ],
+    "hints": [
+      "Sort and use converging pointers: on a match remove both and advance both; on too small advance left, on too large advance right.",
+      "Each pointer moves at most n times, so the scan is linear after sorting."
+    ],
+    "pitfall": "Counting a pair but not removing both, or advancing only one pointer on a match."
+  },
+  {
+    "name": "Repeated Substring Pattern",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/repeated-substring-pattern",
+    "difficulty": "Easy",
+    "ask": "Decide whether a string is a repetition of one of its proper substrings. The repetition constraint can be checked by testing if s is a substring of s+s (excluding endpoints).",
+    "concepts": [
+      "string repetition",
+      "substring check",
+      "KMP optional"
+    ],
+    "atlas": [
+      "J10"
+    ],
+    "hints": [
+      "If s repeats, then s appears in s+s starting at a position other than 0 or n.",
+      "Ensure the found position is strictly between 0 and n."
+    ],
+    "pitfall": "Accepting the trivial match at position 0 or n, which always exists."
+  },
+  {
+    "name": "Reverse Words in a String III",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-words-in-a-string-iii",
+    "difficulty": "Easy",
+    "ask": "Reverse the characters of each word while preserving word order and single spaces. The per-word reversal constraint is a two-pointer scan over space-delimited segments.",
+    "concepts": [
+      "per-word reversal",
+      "two pointers",
+      "string scan"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Scan for word boundaries (spaces), then reverse each segment in place with symmetric swaps.",
+      "Preserve the exact single-space separators between words."
+    ],
+    "pitfall": "Reversing across spaces and corrupting the separator positions."
+  },
+  {
+    "name": "3Sum Closest",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/3sum-closest",
+    "difficulty": "Medium",
+    "ask": "Find the triplet sum closest to a target. The closest-sum constraint reuses sort plus converging two pointers, tracking the best difference.",
+    "concepts": [
+      "sort + two pointers",
+      "closest sum",
+      "triplet"
+    ],
+    "atlas": [
+      "B8"
+    ],
+    "hints": [
+      "Sort, fix one element, then converge two pointers on the rest to approach the target.",
+      "Track the minimum absolute difference seen; move left when the sum is below target, right when above."
+    ],
+    "pitfall": "Returning the first exact-or-nearby sum instead of the globally closest one."
+  },
+  {
+    "name": "Push Dominoes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/push-dominoes",
+    "difficulty": "Medium",
+    "ask": "Simulate dominoes pushed left/right with simultaneous forces, where balanced pushes leave a domino upright. The simultaneous-force constraint pushes a two-pass force accumulation (or two-pointer gap handling).",
+    "concepts": [
+      "force propagation",
+      "two passes",
+      "balanced forces"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Compute rightward force in a left-to-right pass and leftward force in a right-to-left pass, then take the stronger (or neutral).",
+      "Alternatively, process gaps between L/R anchors: middle dominoes split or all go one way."
+    ],
+    "pitfall": "Applying forces sequentially instead of simultaneously, causing order-dependent results."
+  },
+  {
+    "name": "Rearrange Array Elements by Sign",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rearrange-array-elements-by-sign",
+    "difficulty": "Medium",
+    "ask": "Reorder an array with equal positives and negatives so signs alternate starting with positive. The alternating-sign constraint allows a two-pointer output construction.",
+    "concepts": [
+      "sign alternation",
+      "two pointers",
+      "output construction"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Use two pointers into the original array picking the next positive and next negative, writing into result positions.",
+      "Or use two write pointers for even (positive) and odd (negative) indices."
+    ],
+    "pitfall": "Overwriting the source while reading from it, or starting with a negative at index 0."
+  },
+  {
+    "name": "Reverse String II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-string-ii",
+    "difficulty": "Easy",
+    "ask": "Reverse the first k characters of every 2k block, handling short tails. The block-reversal constraint is a two-pointer reversal applied per 2k window.",
+    "concepts": [
+      "block reversal",
+      "two pointers",
+      "tail handling"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Step by 2k; reverse the first k of each block using symmetric swaps.",
+      "If fewer than k remain, reverse all of them; if between k and 2k, reverse only the first k."
+    ],
+    "pitfall": "Reversing 2k characters instead of k, or mishandling the short tail cases."
+  },
+  {
+    "name": "Sort Array By Parity",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sort-array-by-parity",
+    "difficulty": "Easy",
+    "ask": "Move all even integers before all odd integers, any valid order. The parity-partition constraint is a two-way Dutch-flag partition with converging pointers.",
+    "concepts": [
+      "parity partition",
+      "two pointers",
+      "in-place"
+    ],
+    "atlas": [
+      "A3"
+    ],
+    "hints": [
+      "Use two pointers from both ends: swap an odd on the left with an even on the right.",
+      "Advance each pointer only after it points at the correct parity."
+    ],
+    "pitfall": "Advancing pointers without ensuring the swapped-in element has the correct parity."
+  },
+  {
+    "name": "Long Pressed Name",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/long-pressed-name",
+    "difficulty": "Easy",
+    "ask": "Decide whether typed could be name with some characters long-pressed. The run-length, long-press constraint pushes a two-pointer run comparison.",
+    "concepts": [
+      "run comparison",
+      "two pointers",
+      "long press"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Compare runs of identical characters: each name run must have a typed run of the same char with length ≥ name run length.",
+      "Advance both pointers run by run, rejecting char mismatches or shorter typed runs."
+    ],
+    "pitfall": "Comparing character-by-character without grouping runs, missing that a long press can span the whole run."
+  },
+  {
+    "name": "Valid Mountain Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/valid-mountain-array",
+    "difficulty": "Easy",
+    "ask": "Check whether an array strictly increases then strictly decreases with a peak not at an end. The mountain-shape constraint allows a two-pointer climb from both ends.",
+    "concepts": [
+      "mountain shape",
+      "two pointers",
+      "strict monotonicity"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Walk up from the left while strictly increasing and from the right while strictly increasing (from the end).",
+      "The two walks must meet at the same peak index, which cannot be an endpoint."
+    ],
+    "pitfall": "Allowing flat (equal) steps or a peak at index 0 or n-1."
+  },
+  {
+    "name": "Remove Duplicates from Sorted Array II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-duplicates-from-sorted-array-ii",
+    "difficulty": "Medium",
+    "ask": "Remove excess duplicates in a sorted array so each value appears at most twice, in place. The at-most-two constraint modifies the read/write dedupe to compare against the element two positions back.",
+    "concepts": [
+      "read/write pointers",
+      "at most k duplicates",
+      "sorted dedupe"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Keep an element when it differs from the element two positions behind the write pointer.",
+      "This generalizes dedupe to any cap k by comparing against a[write-k]."
+    ],
+    "pitfall": "Comparing against the immediately previous kept element, allowing only one copy instead of two."
+  },
+  {
+    "name": "Two Sum II - Input Array Is Sorted",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/two-sum-ii-input-array-is-sorted",
+    "difficulty": "Medium",
+    "ask": "Find 1-indexed positions of two numbers in a sorted array that sum to target. The sorted, unique-solution constraint is the canonical converging two-pointer pair sum.",
+    "concepts": [
+      "converging pointers",
+      "pair sum",
+      "sorted array"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Start pointers at both ends; if the sum is too small move left up, too large move right down.",
+      "Each move discards a whole row/column of candidate pairs, so the scan is linear."
+    ],
+    "pitfall": "Using l <= r and pairing an element with itself, or assuming unsorted input."
+  },
+  {
+    "name": "Swap Adjacent in LR String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/swap-adjacent-in-lr-string",
+    "difficulty": "Medium",
+    "ask": "Decide whether start can become result using XL->LX and RX->XR moves. The allowed-move constraint reduces to matching non-X sequences and respecting L/R position bounds.",
+    "concepts": [
+      "move rules",
+      "two pointers",
+      "position bounds"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Remove X's and check the remaining L/R sequences match exactly.",
+      "L can only move left (start index ≥ result index) and R can only move right (start index ≤ result index)."
+    ],
+    "pitfall": "Ignoring the direction constraints on L and R, accepting invalid transformations."
+  },
+  {
+    "name": "Expressive Words",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/expressive-words",
+    "difficulty": "Medium",
+    "ask": "Count how many words can be stretched to match s by extending runs of length at least 3. The stretchy-run constraint pushes a two-pointer run-length comparison.",
+    "concepts": [
+      "run-length comparison",
+      "stretchy groups",
+      "two pointers"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Compare runs of identical characters between s and each word; groups must match in character.",
+      "A word group can stretch to an s group only if s group length ≥ 3 and ≥ word group length, else lengths must be equal."
+    ],
+    "pitfall": "Allowing stretch when the s group is shorter than 3, or mismatching group counts."
+  },
+  {
+    "name": "Last Substring in Lexicographical Order",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/last-substring-in-lexicographical-order",
+    "difficulty": "Hard",
+    "ask": "Return the lexicographically largest substring of s. The largest-substring constraint pushes a two-pointer (or Duval) scan tracking the best starting position.",
+    "concepts": [
+      "lexicographic max",
+      "substring scan",
+      "two pointers"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Track the best start index; when a later character is larger, or equal with a better following run, update the best.",
+      "Compare suffixes by their first differing character."
+    ],
+    "pitfall": "Returning the last occurrence of the largest character instead of the full largest suffix."
+  },
+  {
+    "name": "Bag of Tokens",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/bag-of-tokens",
+    "difficulty": "Medium",
+    "ask": "Maximize score by buying points with power (face up) or selling points for power (face down). The maximize-score constraint pushes sorting plus converging greedy pointers.",
+    "concepts": [
+      "greedy pairing",
+      "sort + two pointers",
+      "score/power tradeoff"
+    ],
+    "atlas": [
+      "B8"
+    ],
+    "hints": [
+      "Sort tokens; use the cheapest token to gain score and the most expensive to gain power when stuck.",
+      "Converge pointers from both ends, tracking the best score achieved."
+    ],
+    "pitfall": "Selling a token for power when a cheaper buy is available, or not tracking the best score mid-process."
+  },
+  {
+    "name": "Check If String Is a Prefix of Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-string-is-a-prefix-of-array",
+    "difficulty": "Easy",
+    "ask": "Determine whether s equals the concatenation of the first k words. The prefix-concatenation constraint is a two-pointer scan matching characters across word boundaries.",
+    "concepts": [
+      "prefix check",
+      "concatenation",
+      "two pointers"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Walk through words in order, matching characters of s; stop when s is fully consumed or a mismatch occurs.",
+      "s must be fully consumed exactly at a word boundary."
+    ],
+    "pitfall": "Accepting a match that ends mid-word, or ignoring leftover characters in s."
+  },
+  {
+    "name": "Reformat Phone Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reformat-phone-number",
+    "difficulty": "Easy",
+    "ask": "Strip separators and regroup digits into 3s (with special handling for 2/3/4 leftovers). The grouping constraint is a linear scan with block-size rules.",
+    "concepts": [
+      "string formatting",
+      "linear scan",
+      "block grouping"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Remove all non-digits first, then group into 3s until 4 or fewer remain.",
+      "Apply the 2/3/4 remainder rules and join blocks with dashes."
+    ],
+    "pitfall": "Grouping from the right incorrectly, or mishandling the 4-digit remainder split."
+  },
+  {
+    "name": "K-diff Pairs in an Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/k-diff-pairs-in-an-array",
+    "difficulty": "Medium",
+    "ask": "Count unique value pairs with absolute difference k (k=0 requires a duplicate). The unique-value-pair constraint pushes sorting plus converging pointers or a set.",
+    "concepts": [
+      "pair difference",
+      "unique values",
+      "sort + pointers"
+    ],
+    "atlas": [
+      "B8"
+    ],
+    "hints": [
+      "Sort and use converging pointers: advance the left pointer when the difference is too small, right when too large.",
+      "On a match, skip duplicate values on both sides to count each unique pair once."
+    ],
+    "pitfall": "Counting index pairs instead of unique value pairs, or missing the k=0 duplicate case."
+  },
+  {
+    "name": "Longest Mountain in Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-mountain-in-array",
+    "difficulty": "Medium",
+    "ask": "Find the length of the longest contiguous mountain (strictly up then strictly down). The mountain-shape constraint allows a linear scan tracking up/down run lengths.",
+    "concepts": [
+      "mountain length",
+      "run tracking",
+      "linear scan"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Track the length of the current increasing run and decreasing run as you scan.",
+      "A mountain forms when an up-run is followed by a down-run; reset appropriately on flat or direction changes."
+    ],
+    "pitfall": "Counting flat steps as part of a run, or resetting the up-run at the wrong point."
+  },
+  {
+    "name": "Meeting Scheduler",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/meeting-scheduler",
+    "difficulty": "Medium",
+    "ask": "Find the earliest common time interval of given duration across two availability lists. The earliest-overlap constraint pushes sorting both lists and a two-pointer intersection scan.",
+    "concepts": [
+      "interval intersection",
+      "two pointers",
+      "earliest overlap"
+    ],
+    "atlas": [
+      "A19"
+    ],
+    "hints": [
+      "Sort both slot lists; advance the pointer whose interval ends earlier to find the next overlap.",
+      "Check each overlapping window for a gap of at least duration; return the first valid one."
+    ],
+    "pitfall": "Not sorting the slots first, or advancing both pointers on overlap and missing the earliest."
+  },
+  {
+    "name": "Maximize Greatness of an Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-greatness-of-an-array",
+    "difficulty": "Medium",
+    "ask": "Given an integer array, you may permute it; the greatness is the count of indices where perm[i] beats nums[i]. Find the maximum possible greatness. The catch is that you pair each original value with a strictly larger value from the same multiset, so you must match extremes without reusing elements.",
+    "concepts": [
+      "two pointers",
+      "sorting",
+      "greedy pairing"
+    ],
+    "atlas": [
+      "B8",
+      "A1"
+    ],
+    "hints": [
+      "Notice that after sorting both the original and a candidate permutation, the optimal pairing pairs each value with the smallest available larger value.",
+      "Sort first, then walk two pointers from the small ends: pair when the candidate exceeds the original and advance both, otherwise advance only the candidate."
+    ],
+    "pitfall": "Forgetting that equal values cannot form a greatness pair, so the advancing pointer must strictly exceed before both move."
+  },
+  {
+    "name": "Find the Original Typed String I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-original-typed-string-i",
+    "difficulty": "Easy",
+    "ask": "A typed string may contain runs created by holding a key down; each maximal run of identical characters must have length at least one in the original. Count how many distinct original strings could have produced the given word. The run-length structure is what constrains the count.",
+    "concepts": [
+      "run lengths",
+      "combinatorics",
+      "string scan"
+    ],
+    "atlas": [
+      "J7"
+    ],
+    "hints": [
+      "Scan the string and split it into maximal runs of identical characters; each run of length L contributes L independent choices (1..L).",
+      "Multiply the choices across runs, but remember the first run's length is fixed by the original's first character count."
+    ],
+    "pitfall": "Treating a run of length 1 as having zero choices instead of one, which zeroes out the whole product."
+  },
+  {
+    "name": "Find Beautiful Indices in the Given Array II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-beautiful-indices-in-the-given-array-ii",
+    "difficulty": "Hard",
+    "ask": "Given s, a, b and k, an index i is beautiful if s starting at i equals a and some occurrence of b starts within distance k. Return all such i in order. The size limits force you to find pattern occurrences efficiently and then match them with a two-pointer distance test.",
+    "concepts": [
+      "string matching",
+      "two pointers",
+      "distance constraint"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "First collect all start positions of a and of b in s; the distance condition then becomes a range query between two sorted lists.",
+      "For each a-occurrence, use two pointers on the sorted b-positions to test whether any lies within k."
+    ],
+    "pitfall": "Scanning all pairs of occurrences naively is quadratic when both patterns occur often; use sorted lists and a sliding window."
+  },
+  {
+    "name": "Length of Last Word",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/length-of-last-word",
+    "difficulty": "Easy",
+    "ask": "Given a string of letters and spaces with at least one word, return the length of the last word, ignoring trailing spaces. The trailing-space edge case is the real constraint.",
+    "concepts": [
+      "string scan",
+      "trailing whitespace",
+      "boundary handling"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Start from the end of the string and skip trailing spaces before counting letters.",
+      "Stop counting when you hit a space after having counted at least one letter."
+    ],
+    "pitfall": "Counting from the first space after the last word without first skipping trailing spaces, which yields zero or the wrong word."
+  },
+  {
+    "name": "Capitalize the Title",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/capitalize-the-title",
+    "difficulty": "Easy",
+    "ask": "Capitalize a title where words of length 1 or 2 become all lowercase and longer words get first letter uppercase and the rest lowercase. The rule depends only on word length, so a single pass over split words suffices.",
+    "concepts": [
+      "string transform",
+      "case rules",
+      "tokenization"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Split on single spaces, then branch on whether the word length is 1 or 2.",
+      "Apply the casing rule per word and rejoin with spaces."
+    ],
+    "pitfall": "Applying title case to short words or lowercasing long words' first letter by mishandling the length threshold."
+  },
+  {
+    "name": "Number of Distinct Averages",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-distinct-averages",
+    "difficulty": "Easy",
+    "ask": "Repeatedly remove the current min and max of an array and record their average; return how many distinct averages appear. Sorting first lets you pair extremes in one pass instead of searching each time.",
+    "concepts": [
+      "sorting",
+      "two pointers",
+      "set of averages"
+    ],
+    "atlas": [
+      "A1",
+      "B8"
+    ],
+    "hints": [
+      "Sort the array; the smallest and largest remaining always sit at the two ends, so one converging-pointer pass produces every pair.",
+      "Use a set to deduplicate the (min+max)/2 values."
+    ],
+    "pitfall": "Using floating-point averages in the set can create near-duplicates; store the doubled sum (min+max) as an integer key instead."
+  },
+  {
+    "name": "Apply Operations to an Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/apply-operations-to-an-array",
+    "difficulty": "Easy",
+    "ask": "Apply n-1 left-to-right merge operations where equal adjacent values double the left and zero the right, then move all zeros to the end preserving non-zero order. The merge pass is a single forward scan and the zero-shift is a read/write pointer pass.",
+    "concepts": [
+      "in-place filter",
+      "merge pass",
+      "read/write pointers"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "First pass: for each i, if nums[i]==nums[i+1], double nums[i] and zero nums[i+1]; skip the next index since it was consumed.",
+      "Second pass: read/write pointers compact non-zeros to the front, then zero the tail."
+    ],
+    "pitfall": "After merging, failing to skip i+1 lets a zeroed cell participate in the next comparison and corrupts values."
+  },
+  {
+    "name": "Maximum Enemy Forts That Can Be Captured",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-enemy-forts-that-can-be-captured",
+    "difficulty": "Easy",
+    "ask": "An array of -1 (empty), 0 (enemy), and 1 (yours) positions; you can move between your fort and an empty fort only if every cell between them is an enemy fort, capturing them. Maximize captured enemies. The structure means only maximal runs of zeros bounded by a 1 and a -1 matter.",
+    "concepts": [
+      "run scanning",
+      "boundary conditions",
+      "linear scan"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Track the last seen non-zero position; when you encounter another non-zero with zeros between, check whether one end is yours (1) and the other empty (-1).",
+      "Count the zeros in such a valid segment and keep the maximum."
+    ],
+    "pitfall": "Counting a segment bounded by two of your forts or two empties, which captures nothing."
+  },
+  {
+    "name": "Minimum Common Value",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-common-value",
+    "difficulty": "Easy",
+    "ask": "Two nondecreasing arrays; return the smallest value appearing in both, or -1. Because both are sorted, a converging two-pointer walk finds the first intersection without extra space.",
+    "concepts": [
+      "sorted arrays",
+      "two pointers",
+      "intersection"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Walk two pointers; when values differ, advance the pointer pointing at the smaller value.",
+      "The first time they are equal, that value is the minimum common value."
+    ],
+    "pitfall": "Advancing both pointers on a mismatch, which can skip the common value that sits between them."
+  },
+  {
+    "name": "Merge Two 2D Arrays by Summing Values",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/merge-two-2d-arrays-by-summing-values",
+    "difficulty": "Easy",
+    "ask": "Two arrays of [id,value] pairs sorted by id with unique ids; merge by id, summing values for shared ids, preserving ascending order. The sorted-by-id invariant makes this a classic two-pointer merge.",
+    "concepts": [
+      "merge",
+      "sorted by key",
+      "two pointers"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Compare current ids; emit the smaller, or sum and advance both when equal.",
+      "Append the remainder of whichever array is not exhausted."
+    ],
+    "pitfall": "Advancing only one pointer on equality, which duplicates the shared id in the output."
+  },
+  {
+    "name": "Remove Trailing Zeros From a String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-trailing-zeros-from-a-string",
+    "difficulty": "Easy",
+    "ask": "Given a digit string with no leading zeros, strip all trailing zeros and return the result. The constraint is simply finding the last non-zero position from the right.",
+    "concepts": [
+      "string suffix",
+      "trimming",
+      "right scan"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Find the last index whose character is not '0'.",
+      "Return the prefix up to and including that index; if all are zeros, handle per constraints (not possible here)."
+    ],
+    "pitfall": "Using rstrip on the whole string which would also remove interior zeros if misapplied, or slicing off one zero at a time in a loop."
+  },
+  {
+    "name": "Lexicographically Smallest Palindrome",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/lexicographically-smallest-palindrome",
+    "difficulty": "Easy",
+    "ask": "With minimum replacements, turn a string into a palindrome that is lexicographically smallest. A converging pair from both ends decides each symmetric position: take the smaller of the two mirrored characters, unless they already match.",
+    "concepts": [
+      "palindrome",
+      "two pointers",
+      "greedy lexicographic"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Pair positions i and n-1-i; each pair must end with the same character, so pick the smaller of the two to minimize lexicographic order with one replacement.",
+      "When they are equal, keep that character; no operation needed."
+    ],
+    "pitfall": "Choosing the larger character to 'balance' the string, which makes it lexicographically larger than necessary."
+  },
+  {
+    "name": "Check if a String Is an Acronym of Words",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-a-string-is-an-acronym-of-words",
+    "difficulty": "Easy",
+    "ask": "Decide whether s equals the concatenation of the first letters of words in order. Lengths must match and each position must agree, so a single index-aligned scan is enough.",
+    "concepts": [
+      "index alignment",
+      "acronym",
+      "linear check"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "If s length differs from words length, return false immediately.",
+      "Compare s[i] with words[i][0] for every i."
+    ],
+    "pitfall": "Indexing words[i] when words is empty or lengths mismatch, causing out-of-range access."
+  },
+  {
+    "name": "Substring Matching Pattern",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/substring-matching-pattern",
+    "difficulty": "Easy",
+    "ask": "Pattern p has lowercase letters and exactly one '*'; decide if p matches some substring of s where '*' expands to any (possibly empty) run. Split p at '*' and check that the prefix occurs in s and the suffix occurs after it with enough room.",
+    "concepts": [
+      "wildcard substring",
+      "prefix/suffix search",
+      "string find"
+    ],
+    "atlas": [
+      "J10"
+    ],
+    "hints": [
+      "Split p into left and right parts around '*'; find left in s, then find right in the remainder after left.",
+      "Ensure the combined match fits within s as a contiguous substring."
+    ],
+    "pitfall": "Requiring the suffix to start exactly where the prefix ends, which forbids '*' from matching characters between them."
+  },
+  {
+    "name": "Generate Tag for Video Caption",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/generate-tag-for-video-caption",
+    "difficulty": "Easy",
+    "ask": "Build a hashtag from a caption: first word all lowercase, later words capitalized, joined with no spaces, prefixed with '#', truncated to 100 characters. The constraint is a deterministic casing and truncation rule applied word by word.",
+    "concepts": [
+      "string transform",
+      "casing",
+      "truncation"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Split the caption into words, transform each by position, join, prepend '#'.",
+      "Truncate the final string to length 100 after building it."
+    ],
+    "pitfall": "Truncating before prepending '#' or before joining, which shifts the cutoff and corrupts the tag."
+  },
+  {
+    "name": "Reverse String Prefix",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-string-prefix",
+    "difficulty": "Easy",
+    "ask": "Reverse the first k characters of s and leave the rest unchanged. The constraint is an in-place reversal of a prefix, which is a converging two-pointer swap within [0,k).",
+    "concepts": [
+      "in-place reversal",
+      "two pointers",
+      "prefix"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Set pointers at 0 and k-1 and swap inward until they meet.",
+      "Append the untouched suffix after the reversed prefix."
+    ],
+    "pitfall": "Reversing the whole string or reversing [0,k] inclusive of index k."
+  },
+  {
+    "name": "The k Strongest Values in an Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/the-k-strongest-values-in-an-array",
+    "difficulty": "Medium",
+    "ask": "Given arr and k, a value is stronger if its distance to the median m is larger, ties broken by larger value. Return the k strongest. Sorting by the custom comparator then taking the first k, or a two-pointer expansion from the median's neighbors, works.",
+    "concepts": [
+      "custom ordering",
+      "median",
+      "sorting",
+      "two pointers"
+    ],
+    "atlas": [
+      "B8",
+      "A1"
+    ],
+    "hints": [
+      "Compute m as the element at index (n-1)/2 after sorting; strength compares |x-m| then x.",
+      "Sort by (abs(x-m) desc, x desc) and take k, or expand two pointers outward from the median's vicinity."
+    ],
+    "pitfall": "Using the statistical median instead of the specified index-based median, which changes the ordering."
+  },
+  {
+    "name": "Ways to Split Array Into Three Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/ways-to-split-array-into-three-subarrays",
+    "difficulty": "Medium",
+    "ask": "Count partitions of a nonnegative array into three contiguous nonempty parts with left sum <= mid sum <= right sum, modulo 1e9+7. Prefix sums plus two converging pointers over split positions exploit monotonicity of the bounds.",
+    "concepts": [
+      "prefix sums",
+      "two pointers",
+      "counting partitions"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Fix the left boundary and use prefix sums; for each left split, the valid mid range is an interval whose endpoints move monotonically as left moves.",
+      "Count valid mids with two pointers and multiply by the number of right positions."
+    ],
+    "pitfall": "Recomputing the mid range from scratch for each left boundary, which is O(n^2) instead of O(n)."
+  },
+  {
+    "name": "Minimize Maximum Pair Sum in Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-maximum-pair-sum-in-array",
+    "difficulty": "Medium",
+    "ask": "Pair up all elements of an even-length array into n/2 pairs to minimize the largest pair sum. Sorting then pairing smallest with largest is optimal by an exchange argument, giving an O(n log n) converging-pointer scan.",
+    "concepts": [
+      "sorting",
+      "greedy pairing",
+      "two pointers"
+    ],
+    "atlas": [
+      "A1",
+      "B8"
+    ],
+    "hints": [
+      "Sort the array; the smallest must pair with the largest to avoid an even bigger sum pairing large with large.",
+      "Walk converging pointers, track the maximum of a[l]+a[r]."
+    ],
+    "pitfall": "Pairing adjacent sorted elements, which pairs large with large and inflates the maximum."
+  },
+  {
+    "name": "Adding Spaces to a String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/adding-spaces-to-a-string",
+    "difficulty": "Medium",
+    "ask": "Insert spaces into s at the given strictly increasing indices. Because spaces is sorted, a two-pointer merge of characters and insertion points builds the result in one pass without repeated string concatenation.",
+    "concepts": [
+      "merge",
+      "sorted insertion points",
+      "string build"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Walk through s with index i and spaces with index j; when i equals spaces[j], append a space first, then the character.",
+      "Use a list and join to avoid O(n^2) string concatenation."
+    ],
+    "pitfall": "Inserting spaces by repeated string insertion, which is quadratic, or off-by-one on the insertion point."
+  },
+  {
+    "name": "Watering Plants II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/watering-plants-ii",
+    "difficulty": "Medium",
+    "ask": "Alice waters left-to-right and Bob right-to-left simultaneously from full cans; refill when insufficient. Count refills. Two pointers from both ends simulate the simultaneous process, refilling independently when a can runs short.",
+    "concepts": [
+      "two pointers",
+      "simulation",
+      "independent refill"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Use l and r pointers; each person waters their current plant if enough water, else refills first then waters.",
+      "Advance pointers inward and count refills; stop when pointers cross."
+    ],
+    "pitfall": "Watering the same plant twice when pointers meet, or refilling before checking whether the current can already suffices."
+  },
+  {
+    "name": "Partition Array According to Given Pivot",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/partition-array-according-to-given-pivot",
+    "difficulty": "Medium",
+    "ask": "Rearrange so elements less than pivot come first, then equals, then greater, while preserving relative order within the less-than and greater-than groups. A three-bucket read/write pass or stable partition achieves this in one scan.",
+    "concepts": [
+      "stable partition",
+      "three buckets",
+      "read/write pointers"
+    ],
+    "atlas": [
+      "A2",
+      "A3"
+    ],
+    "hints": [
+      "Make three lists (less, equal, greater) in one pass preserving order, then concatenate.",
+      "Or do a single in-place pass with a write pointer per category, but stability requires care."
+    ],
+    "pitfall": "Using an in-place Dutch-flag swap that destroys relative order, violating the stability requirement."
+  },
+  {
+    "name": "Move Pieces to Obtain a String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/move-pieces-to-obtain-a-string",
+    "difficulty": "Medium",
+    "ask": "Two strings of L, R, _; L moves left, R moves right, pieces cannot pass. Decide if start can become target. After removing underscores, the non-underscore sequences must match, and each L in target must be at or left of its start position, each R at or right.",
+    "concepts": [
+      "two pointers",
+      "movement constraints",
+      "invariant matching"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "First check that removing '_' from both gives the same string of L/R.",
+      "Then pair corresponding pieces: L may only move left (target index <= start index), R only right (target index >= start index)."
+    ],
+    "pitfall": "Ignoring the no-passing rule and only checking multiset equality, which allows illegal swaps."
+  },
+  {
+    "name": "Check if All A's Appears Before All B's",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-all-as-appears-before-all-bs",
+    "difficulty": "Easy",
+    "ask": "Given a string of only a and b, return true if every a precedes every b. Once a b is seen, any later a breaks the property, so a single forward scan tracking the first b suffices.",
+    "concepts": [
+      "ordered property",
+      "single scan",
+      "state flag"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Scan left to right; after encountering 'b', any 'a' means false.",
+      "Alternatively, check that the string matches a*b* via two pointers from both ends."
+    ],
+    "pitfall": "Checking only that counts are consistent rather than order, which passes strings like 'bab'."
+  },
+  {
+    "name": "Find the Encrypted String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-encrypted-string",
+    "difficulty": "Easy",
+    "ask": "Replace each character with the one k positions ahead cyclically. The constraint is a modular index shift, so build the result by mapping i to (i+k) mod n.",
+    "concepts": [
+      "cyclic shift",
+      "modular indexing",
+      "string build"
+    ],
+    "atlas": [
+      "J6"
+    ],
+    "hints": [
+      "For each index i, output s[(i+k) mod n].",
+      "Handle k larger than n by reducing modulo n first."
+    ],
+    "pitfall": "Using (i+k) without modulo, which runs past the string end, or shifting in the wrong direction."
+  },
+  {
+    "name": "Trim Trailing Vowels",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/trim-trailing-vowels",
+    "difficulty": "Easy",
+    "ask": "Remove all trailing vowels from a string and return the rest. The only subtlety is stopping at the first non-vowel from the right, preserving interior vowels.",
+    "concepts": [
+      "suffix trim",
+      "vowel set",
+      "right scan"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Scan from the end while the character is a vowel; trim there.",
+      "Return the prefix up to the first non-vowel from the right."
+    ],
+    "pitfall": "Removing all vowels instead of only trailing ones, or trimming only one vowel."
+  },
+  {
+    "name": "Number of Subsequences That Satisfy the Sum Condition",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-subsequences-that-satisfy-the-sum-condition",
+    "difficulty": "Medium",
+    "ask": "Count nonempty subsequences where min+max <= target, modulo 1e9+7. Sort first so that for a fixed minimum, the valid maximums form a prefix; then use two pointers to count 2^(length-1) subsequences per pair.",
+    "concepts": [
+      "sorting",
+      "two pointers",
+      "subsequence counting",
+      "powers of two"
+    ],
+    "atlas": [
+      "A1",
+      "B8"
+    ],
+    "hints": [
+      "Sort nums; for each left as the minimum, find the largest right such that nums[left]+nums[right] <= target.",
+      "Every element between contributes optionally, giving 2^(right-left) subsequences for that min; advance left."
+    ],
+    "pitfall": "Counting each subsequence by its min and max without ensuring the min is the actual minimum of the chosen subset."
+  },
+  {
+    "name": "One Edit Distance",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/one-edit-distance",
+    "difficulty": "Medium",
+    "ask": "Decide if two strings are exactly one edit apart (insert, delete, replace). A two-pointer walk compares characters; on the first mismatch, try skipping one character in either string or replacing, then require the rest to match exactly.",
+    "concepts": [
+      "edit distance",
+      "two pointers",
+      "single mismatch"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "If lengths differ by more than 1, return false.",
+      "Walk both pointers; at first mismatch, if lengths equal, skip both; otherwise skip the extra character in the longer string, then verify suffixes match."
+    ],
+    "pitfall": "Allowing zero edits when strings are already equal, which violates 'exactly one'."
+  },
+  {
+    "name": "3Sum Smaller",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/3sum-smaller",
+    "difficulty": "Medium",
+    "ask": "Count index triplets i<j<k with sum strictly less than target. Sort, fix the first index, then use converging pointers for the other two, counting all pairs whose sum is below the residual target.",
+    "concepts": [
+      "3sum",
+      "sorting",
+      "two pointers",
+      "counting"
+    ],
+    "atlas": [
+      "A1",
+      "B8"
+    ],
+    "hints": [
+      "Sort nums; for each i, set l=i+1, r=n-1; while l<r, if nums[i]+nums[l]+nums[r] < target, all pairs (l,l+1..r) work, add r-l and l++.",
+      "Otherwise r-- to reduce the sum."
+    ],
+    "pitfall": "Counting only the current pair instead of r-l pairs when the sum is small enough."
+  },
+  {
+    "name": "Sort Transformed Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sort-transformed-array",
+    "difficulty": "Medium",
+    "ask": "Apply f(x)=ax^2+bx+c to a sorted array and return transformed values sorted. Since a quadratic is convex/concave, its extremes lie at the ends of the sorted input, so a two-pointer merge from both ends produces sorted output in O(n).",
+    "concepts": [
+      "quadratic transform",
+      "two pointers",
+      "convexity"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "If a>=0, the parabola opens upward: largest values at the ends, so fill output from the right using converging pointers.",
+      "If a<0, it opens downward: smallest at the ends, so fill output from the left."
+    ],
+    "pitfall": "Sorting the transformed values directly, which is correct but misses the intended O(n) two-pointer insight and is slower."
+  },
+  {
+    "name": "Reverse Only Letters",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-only-letters",
+    "difficulty": "Easy",
+    "ask": "Reverse only English letters in a string, leaving non-letters in place. A converging two-pointer scan swaps letters from both ends and skips non-letters, preserving their positions.",
+    "concepts": [
+      "in-place reversal",
+      "two pointers",
+      "character classification"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Set l=0, r=n-1; while l<r, skip non-letters by advancing l or retreating r.",
+      "When both are letters, swap and move both pointers."
+    ],
+    "pitfall": "Swapping a letter with a non-letter because the skip condition was checked only once."
+  },
+  {
+    "name": "3Sum With Multiplicity",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/3sum-with-multiplicity",
+    "difficulty": "Medium",
+    "ask": "Count index triples i<j<k with arr[i]+arr[j]+arr[k]==target, modulo 1e9+7. Values are small (0..100), so frequency counting plus two-pointer enumeration over distinct values handles multiplicity combinatorics.",
+    "concepts": [
+      "frequency counts",
+      "two pointers",
+      "multiplicity",
+      "modular arithmetic"
+    ],
+    "atlas": [
+      "A1",
+      "B8"
+    ],
+    "hints": [
+      "Count occurrences of each value; work over sorted distinct values with two pointers.",
+      "When all three values differ, multiply counts; when two or three are equal, use combinations C(count,2) etc."
+    ],
+    "pitfall": "Treating equal-valued triples as a single case and undercounting index permutations."
+  },
+  {
+    "name": "Intersection of Three Sorted Arrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/intersection-of-three-sorted-arrays",
+    "difficulty": "Easy",
+    "ask": "Return sorted values common to three strictly increasing arrays. Three pointers advance the smallest current value, skipping duplicates, until all three agree.",
+    "concepts": [
+      "multi-array intersection",
+      "three pointers",
+      "sorted arrays"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Keep one pointer per array; compare the three current values.",
+      "Advance the pointer(s) holding the minimum value; when all equal, record and advance all three."
+    ],
+    "pitfall": "Advancing all pointers on a mismatch, which can skip a common value present in one array only."
+  },
+  {
+    "name": "Shortest Subarray to be Removed to Make Array Sorted",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-subarray-to-be-removed-to-make-array-sorted",
+    "difficulty": "Medium",
+    "ask": "Find the shortest contiguous subarray whose removal leaves the array nondecreasing. Identify the longest nondecreasing prefix and suffix, then use two pointers to find the largest valid overlap where prefix end <= suffix start.",
+    "concepts": [
+      "prefix/suffix",
+      "two pointers",
+      "removal minimization"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Find left = end of the nondecreasing prefix and right = start of the nondecreasing suffix.",
+      "Use two pointers to maximize how much of prefix and suffix can coexist with nums[prefix] <= nums[suffix], minimizing removed length."
+    ],
+    "pitfall": "Assuming the removed subarray must be a single middle gap without checking prefix-suffix compatibility."
+  },
+  {
+    "name": "Split Two Strings to Make Palindrome",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/split-two-strings-to-make-palindrome",
+    "difficulty": "Medium",
+    "ask": "Given equal-length a and b, split both at the same index and concatenate crosswise; decide if either cross concatenation is a palindrome. A greedy two-pointer palindrome check from both ends, trying the split point, solves it in O(n).",
+    "concepts": [
+      "palindrome",
+      "two pointers",
+      "string split"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "A cross concatenation is a palindrome iff, comparing from both ends, the first mismatch can be resolved by taking the rest from the other string.",
+      "Use a helper that checks palindrome with at most one switch between a and b."
+    ],
+    "pitfall": "Checking all split indices explicitly, which is O(n^2) instead of the greedy two-pointer approach."
+  },
+  {
+    "name": "Check If Two String Arrays are Equivalent",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-two-string-arrays-are-equivalent",
+    "difficulty": "Easy",
+    "ask": "Decide if two string arrays concatenate to the same string. Either join and compare, or use two pointers over characters across word boundaries for O(total length) without extra space.",
+    "concepts": [
+      "concatenation equivalence",
+      "two pointers",
+      "streaming compare"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Use two pointers i (into word1) and j (into word2) with character offsets; compare char by char.",
+      "Advance whichever side is behind; if one exhausts before the other, they differ."
+    ],
+    "pitfall": "Comparing array lengths or word counts instead of total character sequences."
+  },
+  {
+    "name": "Form Array by Concatenating Subarrays of Another Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/form-array-by-concatenating-subarrays-of-another-array",
+    "difficulty": "Medium",
+    "ask": "Decide if groups can be found as disjoint, in-order subarrays of nums matching each group exactly. A two-pointer scan matches each group sequentially against nums, advancing only on full matches.",
+    "concepts": [
+      "subarray matching",
+      "two pointers",
+      "greedy sequential"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "For each group, try to match it starting at the current position in nums; on full match, advance past it.",
+      "If a group fails to match at the current position, return false (groups must appear in order)."
+    ],
+    "pitfall": "Allowing groups to overlap or match out of order, which violates the disjoint/in-order constraint."
+  },
+  {
+    "name": "Minimum Length of String After Deleting Similar Ends",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-length-of-string-after-deleting-similar-ends",
+    "difficulty": "Medium",
+    "ask": "Repeatedly delete a non-overlapping identical-character prefix and suffix of the same character; return the minimum remaining length. Converging pointers from both ends delete matching runs until they differ or overlap.",
+    "concepts": [
+      "two pointers",
+      "run deletion",
+      "palindrome-like trim"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "While l<r and s[l]==s[r], skip the entire run of that character from both ends.",
+      "Stop when characters differ or pointers cross; answer is r-l+1."
+    ],
+    "pitfall": "Deleting one character at a time instead of whole runs, which is still correct but slower and error-prone near overlap."
+  },
+  {
+    "name": "Maximum Score of a Good Subarray",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-score-of-a-good-subarray",
+    "difficulty": "Hard",
+    "ask": "For subarrays containing index k, score = min * length; maximize. Expand from k using two pointers, always extending toward the side with the larger current element to keep the minimum as high as possible.",
+    "concepts": [
+      "two pointers",
+      "min*length",
+      "expansion from anchor"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Start with l=r=k, min=nums[k], best=nums[k].",
+      "At each step extend left if nums[l-1] >= nums[r+1] else right; update min and best=min*length."
+    ],
+    "pitfall": "Expanding both sides blindly, which lets a tiny element shrink the min prematurely."
+  },
+  {
+    "name": "Sentence Similarity III",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sentence-similarity-iii",
+    "difficulty": "Medium",
+    "ask": "Two sentences are similar if one can become the other by inserting a (possibly empty) contiguous block of words. Compare word lists from both ends; if all matching prefixes and suffixes can be removed without overlap, the middle is the inserted block.",
+    "concepts": [
+      "two pointers",
+      "prefix/suffix match",
+      "word arrays"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Split both into words; use two pointers from start and end to consume matching words.",
+      "If the consumed prefixes+suffixes cover one entire sentence, they are similar."
+    ],
+    "pitfall": "Requiring the inserted block to be nonempty, which rejects identical sentences."
+  },
+  {
+    "name": "Maximum Distance Between a Pair of Values",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-distance-between-a-pair-of-values",
+    "difficulty": "Medium",
+    "ask": "Two nonincreasing arrays; maximize j-i over valid pairs where i<=j and nums1[i] <= nums2[j]. A two-pointer scan exploits sortedness: advance j while valid, record distance, then advance i.",
+    "concepts": [
+      "two pointers",
+      "sorted nonincreasing",
+      "maximize distance"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Start i=0, j=0; while both in range, if nums1[i] <= nums2[j], update best = max(best, j-i) and j++.",
+      "Otherwise i++ to reduce nums1[i]."
+    ],
+    "pitfall": "Advancing i and j together, which misses larger distances achievable by keeping j far right."
+  },
+  {
+    "name": "Longest Common Subsequence Between Sorted Arrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-common-subsequence-between-sorted-arrays",
+    "difficulty": "Medium",
+    "ask": "Given multiple strictly increasing arrays, return their longest common subsequence in increasing order. Since each array is sorted, the answer is just the intersection of all arrays, found by multi-pointer intersection.",
+    "concepts": [
+      "multi-array intersection",
+      "sorted arrays",
+      "LCS simplification"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Because arrays are strictly increasing, LCS reduces to common elements.",
+      "Intersect pairwise or with multiple pointers, keeping elements present in every array."
+    ],
+    "pitfall": "Running general LCS DP, which is unnecessary and slower given strict sortedness."
+  },
+  {
+    "name": "Two Furthest Houses With Different Colors",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/two-furthest-houses-with-different-colors",
+    "difficulty": "Easy",
+    "ask": "Maximize the distance between two houses of different colors. The farthest pair must involve either the first or the last house, so two comparisons from the ends suffice.",
+    "concepts": [
+      "extreme pairing",
+      "two pointers",
+      "linear scan"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "The maximum distance pair has at least one endpoint at an extreme (index 0 or n-1).",
+      "Compare from left to find first differing color with the last house, and from right with the first house."
+    ],
+    "pitfall": "Checking all pairs O(n^2) when the endpoint property gives O(n)."
+  },
+  {
+    "name": "Valid Palindrome IV",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/valid-palindrome-iv",
+    "difficulty": "Medium",
+    "ask": "Can a string become a palindrome with exactly 1 or 2 character replacements? Count mismatched symmetric pairs; the answer is true iff that count is 1 or 2 (and length constraints allow).",
+    "concepts": [
+      "palindrome",
+      "mismatch count",
+      "replacement budget"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Use two pointers from both ends and count positions where s[l]!=s[r].",
+      "Return true if the count is exactly 1 or 2."
+    ],
+    "pitfall": "Returning true when the count is 0, which means zero replacements, not one or two."
+  },
+  {
+    "name": "Maximum Matching of Players With Trainers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-matching-of-players-with-trainers",
+    "difficulty": "Medium",
+    "ask": "Match players to trainers where player ability <= trainer capacity, one-to-one, maximizing matches. Sort both and use greedy two pointers: assign the smallest sufficient trainer to each player.",
+    "concepts": [
+      "greedy matching",
+      "sorting",
+      "two pointers"
+    ],
+    "atlas": [
+      "A1",
+      "B8"
+    ],
+    "hints": [
+      "Sort players and trainers; for each player in increasing order, advance the trainer pointer until one can cover them.",
+      "Count matches when a trainer covers the player, advancing both."
+    ],
+    "pitfall": "Matching largest player to largest trainer, which wastes high-capacity trainers on easy players."
+  },
+  {
+    "name": "Merge Operations to Turn Array Into a Palindrome",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/merge-operations-to-turn-array-into-a-palindrome",
+    "difficulty": "Medium",
+    "ask": "You may merge adjacent elements (sum them) and want the minimum merges to make the array a palindrome. Converging pointers compare current end sums; merge the smaller side into its neighbor until sums match, counting operations.",
+    "concepts": [
+      "two pointers",
+      "merge to palindrome",
+      "sum comparison"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Set l=0, r=n-1 with running sums; if left sum < right sum, merge left into next (l++, count++).",
+      "If right sum < left sum, merge right into previous; if equal, move both inward."
+    ],
+    "pitfall": "Merging both sides simultaneously on equality, which overcounts operations."
+  },
+  {
+    "name": "Subsequence With the Minimum Score",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/subsequence-with-the-minimum-score",
+    "difficulty": "Hard",
+    "ask": "Remove one contiguous substring from t (possibly empty) so the rest is a subsequence of s; minimize the removed length. Precompute the longest prefix of t that is a subsequence of s and the longest suffix; then two-pointer combine them.",
+    "concepts": [
+      "subsequence",
+      "prefix/suffix",
+      "two pointers",
+      "min removal"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Compute prefix[i]: longest prefix of t[0..i] that is a subsequence of s from the left.",
+      "Compute suffix[j]: longest suffix of t[j..] that is a subsequence of s from the right; then find minimal gap with two pointers."
+    ],
+    "pitfall": "Trying all removal intervals naively, which is O(n^2) or worse."
+  },
+  {
+    "name": "Find the Maximum Number of Marked Indices",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-maximum-number-of-marked-indices",
+    "difficulty": "Medium",
+    "ask": "Mark pairs (i,j) with 2*nums[i] <= nums[j], maximizing marked count. Sort, split in half, and use two pointers to pair small half with large half greedily.",
+    "concepts": [
+      "sorting",
+      "two pointers",
+      "greedy pairing"
+    ],
+    "atlas": [
+      "A1",
+      "B8"
+    ],
+    "hints": [
+      "Sort nums; the smaller elements come from the first half, larger from the second half.",
+      "Use two pointers i over first half and j over second half; when 2*nums[i] <= nums[j], mark both and advance both."
+    ],
+    "pitfall": "Pairing within the whole array without the half split, which can reuse an element in both roles."
+  },
+  {
+    "name": "Sorting Three Groups",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sorting-three-groups",
+    "difficulty": "Medium",
+    "ask": "Array of 1/2/3; minimum changes to make it nondecreasing. This is a 3-way partition / DP over counts: the final array is some number of 1s, then 2s, then 3s; minimize edits to match that pattern.",
+    "concepts": [
+      "3-way partition",
+      "counting",
+      "minimum edits",
+      "DP"
+    ],
+    "atlas": [
+      "A3"
+    ],
+    "hints": [
+      "The target is 1...1 2...2 3...3; for each possible split point between groups, count elements already correct.",
+      "Or use DP where dp[i][v] = min edits for prefix i ending with value v."
+    ],
+    "pitfall": "Assuming Dutch flag sorting by swaps counts as edits; here edits change values, so counting is different."
+  },
+  {
+    "name": "Minimum Array Length After Pair Removals",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-array-length-after-pair-removals",
+    "difficulty": "Medium",
+    "ask": "Sorted array; repeatedly remove a pair i<j with nums[i] < nums[j]; minimize remaining length. Greedily pair the smallest remaining with the smallest larger partner using two pointers from the middle to maximize removals.",
+    "concepts": [
+      "greedy pairing",
+      "two pointers",
+      "sorted array"
+    ],
+    "atlas": [
+      "A1",
+      "B8"
+    ],
+    "hints": [
+      "To maximize pairs, pair the first half's elements with distinct larger elements from the second half.",
+      "Use two pointers i=0 and j=n/2; when nums[i] < nums[j], remove both (advance both, count++), else advance j."
+    ],
+    "pitfall": "Pairing the smallest with the largest, which is not necessary and can reduce the count."
+  },
+  {
+    "name": "The Wording Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/the-wording-game",
+    "difficulty": "Hard",
+    "ask": "Two sorted word arrays; players alternately play a word strictly greater than the last with first char same or next in alphabet. Determine if Alice wins with optimal play. This is a game-theory simulation with two pointers advancing through sorted lists.",
+    "concepts": [
+      "game theory",
+      "two pointers",
+      "sorted arrays",
+      "optimal play"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Alice plays a[0] first; then Bob and Alice alternate, each needing a valid next word.",
+      "Simulate greedily with pointers: each player picks their smallest valid word; if none, they lose."
+    ],
+    "pitfall": "Assuming players can skip words freely; the sorted order and 'smallest valid' greedy is what optimal play reduces to."
+  },
+  {
+    "name": "Count the Number of Incremovable Subarrays I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-number-of-incremovable-subarrays-i",
+    "difficulty": "Easy",
+    "ask": "Count nonempty subarrays whose removal leaves the array strictly increasing (empty remainder counts). For small n, enumerate each subarray and verify the remainder is strictly increasing.",
+    "concepts": [
+      "subarray enumeration",
+      "strictly increasing check",
+      "small constraints"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "For each (l,r), check that nums[0..l-1] and nums[r+1..] are each strictly increasing and the join is increasing.",
+      "n <= 50 makes O(n^3) acceptable."
+    ],
+    "pitfall": "Forgetting that the empty remainder counts as strictly increasing, so removing the whole array is valid."
+  },
+  {
+    "name": "Find Beautiful Indices in the Given Array I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-beautiful-indices-in-the-given-array-i",
+    "difficulty": "Medium",
+    "ask": "Same beautiful-index definition as II but with small pattern lengths (<=10). Find occurrences of a and b, then for each a-occurrence check whether any b-occurrence lies within k using a two-pointer or binary search on sorted b-positions.",
+    "concepts": [
+      "pattern occurrences",
+      "two pointers",
+      "distance constraint"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Collect sorted start indices of a and b; for each a index, binary search / two-pointer test if a b index is within k.",
+      "Because patterns are short, direct scanning for occurrences is fine."
+    ],
+    "pitfall": "Checking distance against all b occurrences instead of the nearest ones, which is correct but slower."
+  },
+  {
+    "name": "Minimize Length of Array Using Operations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-length-of-array-using-operations",
+    "difficulty": "Medium",
+    "ask": "Operation: pick two positive elements, append nums[i]%nums[j], remove both. Minimize final length. The key observation: if any element is 1, everything reduces to 1s and length becomes 1; otherwise the minimum is 2 if a proper divisor relationship exists, else n.",
+    "concepts": [
+      "number theory",
+      "gcd",
+      "mod operation",
+      "case analysis"
+    ],
+    "atlas": [
+      "J5"
+    ],
+    "hints": [
+      "If 1 is present, answer is 1 because x%1=0 and 0s vanish, leaving one 1.",
+      "Otherwise, check whether some pair has nums[i] % nums[j] == 1 or a chain producing 1; if not, answer is 2 if all share a gcd>1? Actually answer 2 if there exists i,j with nums[i]%nums[j]!=0? Verify with small cases."
+    ],
+    "pitfall": "Assuming the answer is always 1 or 2 without checking whether a 1 can actually be produced."
+  },
+  {
+    "name": "Minimum Time to Revert Word to Initial State I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-to-revert-word-to-initial-state-i",
+    "difficulty": "Medium",
+    "ask": "Each second remove first k chars and append any k chars; find minimum seconds for word to return to original. Since appended chars are free, you need a suffix of the current word to match a prefix of the original; check multiples of k.",
+    "concepts": [
+      "string periods",
+      "prefix matching",
+      "modular time"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "After t seconds, the first t*k original chars are gone; the rest must equal the first (n - t*k) chars of the original.",
+      "Find smallest t>=1 such that word[t*k:] == word[:n-t*k]."
+    ],
+    "pitfall": "Requiring appended characters to match removed ones, which the problem does not impose."
+  },
+  {
+    "name": "Rotate Non Negative Elements",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/rotate-non-negative-elements",
+    "difficulty": "Medium",
+    "ask": "Rotate only non-negative elements left by k, keeping negatives fixed in place. Collect non-negatives, rotate that subsequence, then scatter back into non-negative positions.",
+    "concepts": [
+      "selective rotation",
+      "index mapping",
+      "array transform"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Extract non-negative values into a list and rotate it left by k mod len.",
+      "Write them back into the positions that originally held non-negatives, in order."
+    ],
+    "pitfall": "Rotating the whole array including negatives, which moves negative positions."
+  },
+  {
+    "name": "Concatenate Array With Reverse",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/concatenate-array-with-reverse",
+    "difficulty": "Easy",
+    "ask": "Return nums followed by its reverse. Straightforward array construction; the constraint is just doubling length and mirroring indices.",
+    "concepts": [
+      "array construction",
+      "reversal",
+      "indexing"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Build ans of length 2n; ans[i]=nums[i] for i<n, ans[n+i]=nums[n-1-i].",
+      "Or concatenate nums with reversed(nums)."
+    ],
+    "pitfall": "Off-by-one in the reversed index, producing the wrong mirror."
+  },
+  {
+    "name": "Compare Sums of Bitonic Parts",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/compare-sums-of-bitonic-parts",
+    "difficulty": "Medium",
+    "ask": "A bitonic array increases then decreases with peak in both parts. Find peak, sum ascending part (0..peak) and descending part (peak..n-1), compare. The peak is the maximum element; linear scan finds it, then prefix sums compare.",
+    "concepts": [
+      "bitonic array",
+      "peak finding",
+      "prefix sums"
+    ],
+    "atlas": [
+      "B5"
+    ],
+    "hints": [
+      "Find peak index as argmax (or first index where nums[i] > nums[i+1]).",
+      "Sum both parts including peak and compare per the sign rules."
+    ],
+    "pitfall": "Excluding the peak from one of the sums, which double-counts or drops it incorrectly."
+  },
+  {
+    "name": "Reverse Letters Then Special Characters in a String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-letters-then-special-characters-in-a-string",
+    "difficulty": "Easy",
+    "ask": "First reverse all letters keeping special chars in place, then reverse special chars keeping letters in place. Two sequential in-place reversals with classification filters implement the two operations in order.",
+    "concepts": [
+      "in-place reversal",
+      "character classification",
+      "sequential ops"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Pass 1: two pointers swapping letters only.",
+      "Pass 2: two pointers swapping special characters only, on the result of pass 1."
+    ],
+    "pitfall": "Doing both reversals simultaneously or in the wrong order, which changes the final positions."
+  },
+  {
+    "name": "Reverse K Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-k-subarrays",
+    "difficulty": "Medium",
+    "ask": "Divide array into k equal contiguous subarrays and reverse each in place. Since n divisible by k, chunk size is n/k; reverse each chunk with a standard in-place reversal.",
+    "concepts": [
+      "chunking",
+      "in-place reversal",
+      "index arithmetic"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "chunk = n // k; for each start in range(0,n,chunk), reverse nums[start:start+chunk].",
+      "Use two pointers within each chunk."
+    ],
+    "pitfall": "Reversing the whole array or using chunk size k instead of n/k."
+  },
+  {
+    "name": "First Matching Character From Both Ends",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/first-matching-character-from-both-ends",
+    "difficulty": "Easy",
+    "ask": "Given a string s of length up to 100, find the smallest index i such that s[i] equals s[n-1-i], or -1 if none. The symmetric index pairing is what invites a converging scan from both ends.",
+    "concepts": [
+      "converging pointers",
+      "palindrome symmetry",
+      "string indexing"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Pair positions i and n-1-i; the first match from the outside corresponds to the smallest such i, so walk inward until the two characters agree.",
+      "If the pointers cross without a match, no valid index exists."
+    ],
+    "pitfall": "Returning the larger of the two symmetric indices instead of the smaller one, or stopping at the first mismatch instead of continuing inward."
+  },
+  {
+    "name": "Limit Occurrences in Sorted Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/limit-occurrences-in-sorted-array",
+    "difficulty": "Easy",
+    "ask": "Given a sorted array and k, return the array with each distinct value appearing at most k times, preserving order, in O(n) extra-free space. The sortedness plus the 'at most k' cap is the classic read/write deduplication setup.",
+    "concepts": [
+      "in-place filter",
+      "read/write pointers",
+      "sorted array",
+      "deduplication"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Keep a slow write pointer; the fast read pointer scans every element, keeping it only if fewer than k copies of its value have been written so far.",
+      "Because the array is sorted, equal values are contiguous, so the count of the last kept value suffices."
+    ],
+    "pitfall": "Comparing against the previous raw element instead of the last kept value, which over-keeps when runs exceed k."
+  },
+  {
+    "name": "Check ASCII Palindromic",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-ascii-palindromic",
+    "difficulty": "Easy",
+    "ask": "Convert each character to its 8-bit ASCII binary, concatenate, and decide if the resulting bit string is a palindrome. The palindrome property on the expanded bit string is what a converging two-pointer check tests.",
+    "concepts": [
+      "binary expansion",
+      "palindrome check",
+      "two pointers"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Build or stream the binary representation; the total length is 8*n, small enough to materialize.",
+      "Use converging pointers on the expanded string, or equivalently compare bit-by-bit from both ends without building it."
+    ],
+    "pitfall": "Using the character string's palindrome status instead of the expanded binary string's, which gives wrong answers for most letters."
+  },
+  {
+    "name": "Faulty Sensor",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/faulty-sensor",
+    "difficulty": "Easy",
+    "ask": "Two equal-length sensor arrays; exactly one sensor dropped one reading, shifting all later values. Return 1, 2, or -1 indicating which is faulty or undetermined. The single deletion creates a one-offset comparison that converging pointers can resolve.",
+    "concepts": [
+      "two pointers",
+      "single deletion",
+      "array comparison"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Walk both arrays with one pointer each; on the first mismatch, try skipping one element in sensor1 and, separately, one in sensor2, then check if the rest align.",
+      "If both skips lead to a full match, the faulty sensor cannot be determined."
+    ],
+    "pitfall": "Assuming the first mismatch always identifies the faulty sensor without verifying the suffix matches after the skip."
+  },
+  {
+    "name": "Number of Perfect Pairs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-perfect-pairs",
+    "difficulty": "Medium",
+    "ask": "Count index pairs (i,j) with i<j such that min(|a-b|,|a+b|) <= min(|a|,|b|) and max(|a-b|,|a+b|) >= max(|a|,|b|), for n up to 1e5. The condition collapses to a ratio bound on absolute values, enabling sort plus a two-pointer count.",
+    "concepts": [
+      "absolute values",
+      "ratio condition",
+      "sorting",
+      "two pointers",
+      "counting pairs"
+    ],
+    "atlas": [
+      "B8",
+      "A1"
+    ],
+    "hints": [
+      "Simplify using the identities max(|a-b|,|a+b|)=|a|+|b| and min=||a|-|b||; the condition becomes a bound relating the larger and smaller absolute values.",
+      "Sort by absolute value, then for each element count how many later elements fall within the allowed multiple, using a moving right pointer."
+    ],
+    "pitfall": "Counting pairs by original indices after sorting, or mishandling zero values where the ratio bound degenerates."
+  },
+  {
+    "name": "Minimum Flips to Make Binary Grid Palindromic I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-flips-to-make-binary-grid-palindromic-i",
+    "difficulty": "Medium",
+    "ask": "Given an m x n binary grid, return the minimum flips to make all rows palindromic or all columns palindromic. Each row/column is independent, so the cost is the sum of mismatched symmetric pairs.",
+    "concepts": [
+      "grid palindrome",
+      "mismatch count",
+      "min of two orientations"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Cost to make all rows palindromic: for each row, count positions i where grid[r][i] != grid[r][n-1-i], summing over i<n/2.",
+      "Compute the analogous cost for columns and return the smaller."
+    ],
+    "pitfall": "Counting each mismatched pair twice, or forgetting that flipping one cell of a pair fixes both."
+  },
+  {
+    "name": "Minimum Prefix Removal for a Strictly Increasing Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-prefix-removal-for-a-strictly-increasing-array",
+    "difficulty": "Medium",
+    "ask": "Remove the shortest prefix so the remaining suffix is strictly increasing. The answer is determined by the longest strictly increasing suffix, found by a right-to-left scan.",
+    "concepts": [
+      "strictly increasing suffix",
+      "right scan",
+      "prefix removal"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Scan from the right while each element is strictly less than its right neighbor; the first break from the right marks where the valid suffix begins.",
+      "The minimum prefix length is that break index plus one, with edge cases for already-increasing or single-element arrays."
+    ],
+    "pitfall": "Removing from the left until the whole prefix is gone without checking that the suffix itself is strictly increasing."
+  },
+  {
+    "name": "Find First Palindromic String in the Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-first-palindromic-string-in-the-array",
+    "difficulty": "Easy",
+    "ask": "Return the first string in the array that reads the same forwards and backwards, or empty string. A linear scan with a converging palindrome check per candidate handles the constraints.",
+    "concepts": [
+      "palindrome check",
+      "linear scan",
+      "string array"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Iterate words in order; for each, test palindrome with two pointers from both ends.",
+      "Return immediately on the first palindrome; if none, return empty string."
+    ],
+    "pitfall": "Checking only the first and last character instead of all symmetric pairs."
+  },
+  {
+    "name": "Construct Uniform Parity Array II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/construct-uniform-parity-array-ii",
+    "difficulty": "Medium",
+    "ask": "Given distinct positive integers, decide if you can build an array of equal parity where each entry is either the original value or its difference with a smaller original value. The obstruction lies with the smallest element of each parity.",
+    "concepts": [
+      "parity",
+      "subtraction operation",
+      "case analysis"
+    ],
+    "atlas": [
+      "J1"
+    ],
+    "hints": [
+      "An element keeps its parity if unchanged, or flips it only when subtracting a smaller element of the same parity.",
+      "The smallest element of a given parity has no smaller same-parity element, so it cannot flip; this determines feasibility for all-even vs all-odd."
+    ],
+    "pitfall": "Assuming mixed parities can always be unified by subtraction, ignoring that the smallest element of each parity is stuck."
+  },
+  {
+    "name": "Minimum Swaps to Move Zeros to End",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-swaps-to-move-zeros-to-end",
+    "difficulty": "Easy",
+    "ask": "Return the minimum swaps to move all zeros to the end of the array, where any two indices may be swapped. The cost equals the number of zeros sitting outside the final zero region.",
+    "concepts": [
+      "counting",
+      "zero placement",
+      "swap cost"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Count zeros z; the final z positions must be zero. Count how many of the first n-z positions are zero.",
+      "Each such misplaced zero needs one swap with a nonzero in the tail; that count is the answer."
+    ],
+    "pitfall": "Returning the total zero count instead of only the misplaced zeros, which overcounts when zeros are already at the end."
+  },
+  {
+    "name": "Widest Possible Fence",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/widest-possible-fence",
+    "difficulty": "Hard",
+    "ask": "Given plank lengths, build the maximum number of equal-length fence planks where each fence plank is either one original plank or the sum of two distinct originals, each original used at most once. Candidate lengths plus greedy two-pointer pairing decide it.",
+    "concepts": [
+      "candidate lengths",
+      "greedy pairing",
+      "two pointers",
+      "resource reuse"
+    ],
+    "atlas": [
+      "B8",
+      "A1"
+    ],
+    "hints": [
+      "The target length must be either a single plank length or a sum of two; enumerate those candidates.",
+      "For a candidate L, count single planks of length L plus the maximum number of disjoint pairs summing to L, found by sorting and two pointers; take the best over candidates."
+    ],
+    "pitfall": "Reusing an original plank in both a single and a pair, or counting a pair whose sum matches L but shares elements."
+  },
+  {
+    "name": "Divide Players Into Teams of Equal Skill",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/divide-players-into-teams-of-equal-skill",
+    "difficulty": "Medium",
+    "ask": "Divide 2n players into n pairs with equal total skill per pair, maximizing sum of products (chemistry); return -1 if impossible. Sorting and pairing extremes makes all pair sums equal iff possible.",
+    "concepts": [
+      "sorting",
+      "greedy pairing",
+      "two pointers",
+      "equal-sum check"
+    ],
+    "atlas": [
+      "B8",
+      "A1"
+    ],
+    "hints": [
+      "Sort skills; the only way all pair sums can be equal is pairing smallest with largest, second smallest with second largest, etc.",
+      "Compute the common sum from the first pair, verify every pair matches it, and accumulate products."
+    ],
+    "pitfall": "Pairing adjacent sorted elements, which cannot yield equal sums except in trivial cases."
+  },
+  {
+    "name": "Find the Array Concatenation Value",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-array-concatenation-value",
+    "difficulty": "Easy",
+    "ask": "Repeatedly concatenate the first and last remaining numbers, adding to a running value, until the array is empty; return the total. Two pointers from both ends implement the process in O(n).",
+    "concepts": [
+      "two pointers",
+      "digit concatenation",
+      "linear scan"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Use l=0, r=n-1; while l<r, form the number from nums[l] and nums[r], add it, and move both pointers.",
+      "If one element remains, add it directly."
+    ],
+    "pitfall": "Concatenating in the wrong order (last then first) or mishandling the single remaining element."
+  },
+  {
+    "name": "Count the Number of Incremovable Subarrays II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-number-of-incremovable-subarrays-ii",
+    "difficulty": "Hard",
+    "ask": "Count nonempty subarrays whose removal leaves the array strictly increasing, for n up to 1e5. The valid subarrays are characterized by the increasing prefix and suffix and a two-pointer compatibility test.",
+    "concepts": [
+      "strictly increasing",
+      "prefix/suffix",
+      "two pointers",
+      "counting"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Find the longest strictly increasing prefix and suffix; if the whole array is already increasing, every subarray qualifies.",
+      "Otherwise count subarrays that remove a middle gap compatible with both ends using two pointers over prefix and suffix."
+    ],
+    "pitfall": "Counting subarrays whose removal leaves a non-strictly-increasing remainder due to an equal boundary value."
+  },
+  {
+    "name": "Minimum Time to Revert Word to Initial State II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-time-to-revert-word-to-initial-state-ii",
+    "difficulty": "Hard",
+    "ask": "Each second the first k characters are removed and k arbitrary characters appended; find the minimum positive time for the word to return to its initial state, for length up to 1e6. The condition reduces to a border (prefix=suffix) whose length has the right congruence.",
+    "concepts": [
+      "string borders",
+      "prefix function",
+      "modular time"
+    ],
+    "atlas": [
+      "J10"
+    ],
+    "hints": [
+      "After t seconds, the first t*k original characters are gone, so the remaining suffix must equal the prefix of the same length.",
+      "Find the longest border with length congruent to n mod k; the KMP prefix function enumerates candidate borders efficiently."
+    ],
+    "pitfall": "Checking every t by string comparison, which is O(n^2) and too slow for 1e6."
+  },
+  {
+    "name": "Two Sum BSTs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/two-sum-bsts",
+    "difficulty": "Medium",
+    "ask": "Given two BST roots and a target, decide if some node value from each tree sums to target. Inorder traversals yield sorted sequences, then a converging two-pointer search applies.",
+    "concepts": [
+      "BST inorder",
+      "sorted sequences",
+      "two pointers",
+      "pair sum"
+    ],
+    "atlas": [
+      "A1",
+      "B8"
+    ],
+    "hints": [
+      "Traverse both trees in order to get two sorted value lists.",
+      "Run converging two pointers on the two lists: if the sum is too small advance the left, too large retreat the right."
+    ],
+    "pitfall": "Searching one tree for target - val for each node in the other, which is O(n log n) and misses the linear two-pointer option, or forgetting duplicates across trees."
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "num": 19,
+  "id": "graphs",
+  "title": "Graphs",
+  "tagline": "Nodes + edges, explicit or hidden: choose the representation, then let the question pick the traversal.",
+  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+  "atlas": ["H1", "H2", "H3", "H8"],
+  "sections": [
+    {
+      "h": "Representation is a design decision",
+      "md": "| Form | Space | Best for |\n|---|---|---|\n| Adjacency list | O(V+E) | traversal, sparse graphs (default) |\n| Adjacency matrix | O(V²) | dense graphs, O(1) edge test, Floyd–Warshall |\n| Edge list | O(E) | Kruskal, union-find inputs, sorting edges |\n| Implicit | O(1) extra | grids (neighbors computed), state spaces (moves generated), equations (variables) |\n\nDirected vs undirected changes everything: cycle rules, degree counts, reachability. Always confirm direction from the statement ('prerequisite', 'one-way', 'friendship' = undirected).\n\n**Hidden graphs** are the interview twist: words differing by one letter (word ladder), grid cells, courses, swap indices, string transforms. Step one of any graph problem: name V and E explicitly."
+    },
+    {
+      "h": "Traversal choice by question shape",
+      "md": "- **Connectivity / components / 'can reach'** → DFS or BFS or union-find (H2/H3/H8).\n- **Fewest steps / shortest unweighted** → BFS (H3); configurations → state-space BFS (H5); huge space with known endpoints → bidirectional (H4).\n- **Ordering / prerequisites** → topological sort (H7).\n- **Weighted cheapest** → Dijkstra / Bellman–Ford (H9/H10).\n- **Dynamic merges / 'same group?'** → union-find (H8).\n- **All pairs, small n** → Floyd–Warshall (H11).\n\nDFS and BFS both visit everything; the difference is the ORDER guarantee: BFS layers = distance; DFS finish times = dependency/topology and path structure."
+    },
+    {
+      "h": "Clone, validate, and component counting",
+      "viz": {
+        "type": "graph",
+        "title": "DFS components: outer loop over unvisited seeds",
+        "height": 210,
+        "speed": 1500,
+        "frames": [
+          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "hl" }, { "id": 1, "x": 240, "y": 60, "v": 1 }, { "id": 2, "x": 380, "y": 60, "v": 2 }, { "id": 3, "x": 240, "y": 150, "v": 3 }, { "id": 4, "x": 520, "y": 60, "v": 4 }, { "id": 5, "x": 520, "y": 150, "v": 5 }], "edges": [[0, 1], [1, 2], [1, 3], [4, 5]], "note": "Seed 0: DFS enters and marks on entry." },
+          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "ok" }, { "id": 1, "x": 240, "y": 60, "v": 1, "s": "hl" }, { "id": 2, "x": 380, "y": 60, "v": 2 }, { "id": 3, "x": 240, "y": 150, "v": 3 }, { "id": 4, "x": 520, "y": 60, "v": 4 }, { "id": 5, "x": 520, "y": 150, "v": 5 }], "edges": [[0, 1, "hl"], [1, 2], [1, 3], [4, 5]], "note": "Reach 1; continue deep before backing up." },
+          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "ok" }, { "id": 1, "x": 240, "y": 60, "v": 1, "s": "ok" }, { "id": 2, "x": 380, "y": 60, "v": 2, "s": "hl" }, { "id": 3, "x": 240, "y": 150, "v": 3, "s": "hl" }, { "id": 4, "x": 520, "y": 60, "v": 4 }, { "id": 5, "x": 520, "y": 150, "v": 5 }], "edges": [[0, 1, "hl"], [1, 2, "hl"], [1, 3, "hl"], [4, 5]], "note": "Component {0,1,2,3} fully explored." },
+          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "ok" }, { "id": 1, "x": 240, "y": 60, "v": 1, "s": "ok" }, { "id": 2, "x": 380, "y": 60, "v": 2, "s": "ok" }, { "id": 3, "x": 240, "y": 150, "v": 3, "s": "ok" }, { "id": 4, "x": 520, "y": 60, "v": 4, "s": "hl" }, { "id": 5, "x": 520, "y": 150, "v": 5 }], "edges": [[0, 1], [1, 2], [1, 3], [4, 5, "hl"]], "note": "Outer loop finds unvisited 4 → new seed, second component." },
+          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "ok" }, { "id": 1, "x": 240, "y": 60, "v": 1, "s": "ok" }, { "id": 2, "x": 380, "y": 60, "v": 2, "s": "ok" }, { "id": 3, "x": 240, "y": 150, "v": 3, "s": "ok" }, { "id": 4, "x": 520, "y": 60, "v": 4, "s": "ok" }, { "id": 5, "x": 520, "y": 150, "v": 5, "s": "ok" }], "edges": [[0, 1], [1, 2], [1, 3], [4, 5]], "note": "<b>2 components.</b> Each DFS tree = one component; seeds counted by the outer loop." }
+        ]
+      },
+      "md": "- **Clone Graph**: hash map old→new; DFS/BFS creating nodes and wiring neighbors (map prevents infinite loops on cycles).\n- **Graph Valid Tree**: n−1 edges AND connected AND acyclic (undirected) — union-find counts merges; any same-root union = cycle.\n- **Number of Connected Components / Provinces**: outer loop over unvisited, or union-find count of roots.\n- **Is Graph Bipartite**: 2-color during traversal; conflict = odd cycle.\n\n:::trap Visited semantics\nMark visited WHEN ENQUEUED (BFS) or WHEN ENTERED (DFS), not when processed — otherwise duplicates flood the queue and complexity blows up.\n:::"
+    },
+    {
+      "h": "Union-Find as the connectivity workhorse",
+      "md": "DSU (H8) answers 'same component?' and 'merge components' in ~O(α(n)) with path compression + union by rank. It shines when edges arrive online (Number of Islands II, redundant connection, accounts merge, equations). Static connectivity is equally fine with DFS; choose DSU when merges interleave with queries or when you only need component counts/identities, not paths.\n\nAccounts Merge pattern: union emails within each account; group all emails by root; sort within groups. Equations: union '=' pairs first, then verify '!=' pairs cross roots."
+    },
+    {
+      "h": "Complexity hygiene and recursion limits",
+      "md": "State O(V+E) for traversals, O(V²) for matrix-based, O(E log E) for edge-sorting algorithms. Deep DFS on 10^5-node chains hits Python's recursion limit — convert to explicit stack or raise the limit aloud. BFS queue must be deque. Adjacency built with defaultdict(list) avoids key errors; for matrices of chars, neighbor loops with bounds checks replace adjacency entirely."
+    }
+  ],
+  "template": {
+    "title": "Build / DFS components / BFS distances / clone",
+    "src": "from collections import defaultdict, deque\ndef build(n, edges, directed=False):\n    adj = defaultdict(list)\n    for u, v in edges:\n        adj[u].append(v)\n        if not directed: adj[v].append(u)\n    return adj\n\ndef components(n, adj):\n    seen = set(); count = 0\n    for s in range(n):\n        if s in seen: continue\n        count += 1\n        st = [s]; seen.add(s)\n        while st:\n            u = st.pop()\n            for v in adj[u]:\n                if v not in seen:\n                    seen.add(v); st.append(v)\n    return count\n\ndef bfs_dist(adj, src):\n    dist = {src: 0}\n    q = deque([src])\n    while q:\n        u = q.popleft()\n        for v in adj[u]:\n            if v not in dist:\n                dist[v] = dist[u] + 1\n                q.append(v)\n    return dist"
+  },
+  "complexity": [
+    ["DFS / BFS / components", "O(V + E)", "O(V)"],
+    ["Union-find ops", "~O(α(n)) each", "O(V)"],
+    ["Matrix algorithms", "O(V²)–O(V³)", "O(V²)"]
+  ],
+  "pitfalls": [
+    "Treating directed edges as undirected (or vice versa).",
+    "Marking visited at processing time (queue duplicates).",
+    "list.pop(0) as BFS queue.",
+    "Recursion depth on chain graphs.",
+    "Valid tree: checking connectivity but forgetting edge count n−1.",
+    "Clone graph without old→new map (infinite on cycles)."
+  ],
+  "selfTest": [
+    { "q": "Name V and E for Word Ladder.", "a": "V = words (dictionary + start); E = pairs differing by exactly one letter (implicit, generated on demand)." },
+    { "q": "When is DSU preferable to DFS for connectivity?", "a": "Online merges interleaved with queries, or when only component identity/count matters (accounts merge, islands II, redundant connection)." },
+    { "q": "Why mark BFS visited at enqueue?", "a": "Prevents the same node entering the queue many times via different parents — keeps O(V+E)." }
+  ],
+  "problems": []
+}

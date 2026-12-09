@@ -1,0 +1,506 @@
+[
+ {
+  "name": "Merge Intervals",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/merge-intervals",
+  "difficulty": "Medium",
+  "ask": "Given a list of closed intervals [start, end], return the minimal set of disjoint intervals whose union equals the input. Overlap includes sharing an endpoint, so [1,2] and [2,3] must be merged.",
+  "concepts": [
+   "interval union",
+   "sort by start",
+   "cluster end = max",
+   "closed endpoints"
+  ],
+  "atlas": [
+   "A19"
+  ],
+  "hints": [
+   "First decide the shape: this is union/overlap structure, not selection or concurrency, so the sort key is start time.",
+   "Sweep sorted starts keeping an open cluster; when the next start is at most the cluster's current end, extend the cluster end to the max of both ends, otherwise emit and start fresh."
+  ],
+  "pitfall": "Forgetting to take max when extending the cluster end drops nested or partially overlapping intervals."
+ },
+ {
+  "name": "Insert Interval",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/insert-interval",
+  "difficulty": "Medium",
+  "ask": "Insert a new interval into a sorted, disjoint list of intervals and merge any overlaps, returning the updated sorted list. The input is already sorted and non-overlapping, so no re-sort is needed.",
+  "concepts": [
+   "interval insertion",
+   "three-phase sweep",
+   "merge on overlap",
+   "sorted input"
+  ],
+  "atlas": [
+   "A19"
+  ],
+  "hints": [
+   "Recognize this as merge with one injected interval: intervals before the new one pass through, those intersecting it merge, the rest pass through.",
+   "Compare by endpoint: an existing interval overlaps the new one when its start is at most the new end and its end is at least the new start; merge by taking min start and max end."
+  ],
+  "pitfall": "Sorting the already-sorted input or mishandling intervals that only touch the new one's endpoints changes the merged boundary."
+ },
+ {
+  "name": "Interval List Intersections",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/interval-list-intersections",
+  "difficulty": "Medium",
+  "ask": "Given two sorted lists of disjoint intervals, return all intervals present in both lists, as closed intervals [max(starts), min(ends)] when they overlap.",
+  "concepts": [
+   "two-pointer sweep",
+   "interval intersection",
+   "clip to overlap",
+   "advance earlier end"
+  ],
+  "atlas": [
+   "A19"
+  ],
+  "hints": [
+   "Two sorted disjoint lists invite a two-pointer walk rather than a full merge; the intersection of two intervals is [max of starts, min of ends] if that range is nonempty.",
+   "Advance the pointer whose current interval ends first, since it cannot intersect any later interval in the other list."
+  ],
+  "pitfall": "Emitting a range when max(start) > min(end) produces empty or invalid intervals."
+ },
+ {
+  "name": "Employee Free Time",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/employee-free-time",
+  "difficulty": "Hard",
+  "ask": "Given each employee's sorted, disjoint working intervals, return all finite gaps with positive length during which every employee is free simultaneously, sorted.",
+  "concepts": [
+   "k-way merge",
+   "union of intervals",
+   "gaps as free time",
+   "positive duration"
+  ],
+  "atlas": [
+   "A20"
+  ],
+  "hints": [
+   "This is a concurrency/union shape: first merge everyone's intervals into one sorted union, then the gaps between merged clusters are the shared free time.",
+   "Skip zero-length gaps where one cluster's end equals the next cluster's start, and ignore the unbounded regions before the first and after the last interval."
+  ],
+  "pitfall": "Treating each employee's schedule independently or including zero-length gaps yields spurious free intervals."
+ },
+ {
+  "name": "Task Scheduler",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/task-scheduler",
+  "difficulty": "Medium",
+  "ask": "Given tasks labeled A-Z and a cooling period n between identical tasks, find the minimum number of CPU intervals (including idle) to finish all tasks.",
+  "concepts": [
+   "greedy + heap",
+   "cooling constraint",
+   "frequency ordering",
+   "idle slots"
+  ],
+  "atlas": [
+   "F6"
+  ],
+  "hints": [
+   "This is a scheduling greedy with a regret heap: the most frequent remaining task should run next, and when a cooldown blocks it, idle or fill with the next most frequent.",
+   "A max-heap of remaining counts plus a cooldown queue captures the 'undo' move; alternatively, compute idle slots from the most frequent task's count and subtract tasks that can fill them."
+  ],
+  "pitfall": "Assuming tasks can always be interleaved without idle when one task's count exceeds (n+1) times the others leads to undercounting."
+ },
+ {
+  "name": "Meeting Rooms II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/meeting-rooms-ii",
+  "difficulty": "Medium",
+  "ask": "Given meeting intervals [start, end], return the minimum number of conference rooms needed so no two overlapping meetings share a room. Touching endpoints can share a room.",
+  "concepts": [
+   "concurrency count",
+   "sweep line",
+   "min-heap of ends",
+   "endpoint convention"
+  ],
+  "atlas": [
+   "A20",
+   "F4"
+  ],
+  "hints": [
+   "This is the concurrency shape: count how many intervals overlap at any point, with the twist that an end at time t frees a room before a start at t.",
+   "Either sweep events with ends ordered before starts at equal times, or sort by start and use a min-heap of end times, popping every end <= current start."
+  ],
+  "pitfall": "Sorting by start and popping only one expired end, or treating touching intervals as overlapping, gives the wrong room count."
+ },
+ {
+  "name": "Remove Covered Intervals",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/remove-covered-intervals",
+  "difficulty": "Medium",
+  "ask": "Given intervals [l, r) (inclusive start, exclusive end), remove every interval completely contained in another and return how many remain. All intervals are unique.",
+  "concepts": [
+   "covered interval removal",
+   "sort by start then end",
+   "running max end",
+   "endpoint convention"
+  ],
+  "atlas": [
+   "F4"
+  ],
+  "hints": [
+   "Sort so that for equal starts the longer interval comes first; then a single sweep tracking the maximum end seen so far identifies covered intervals.",
+   "An interval is covered when its end is at most the running max end; update the max end only when the current end strictly exceeds it."
+  ],
+  "pitfall": "Sorting by start alone (not end descending for ties) can mark the covering interval itself as covered."
+ },
+ {
+  "name": "Count Days Without Meetings",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-days-without-meetings",
+  "difficulty": "Medium",
+  "ask": "Given total days 1..days and possibly overlapping meeting intervals [start, end] inclusive, count days with no meeting.",
+  "concepts": [
+   "interval union",
+   "merge overlaps",
+   "complement count",
+   "inclusive endpoints"
+  ],
+  "atlas": [
+   "A19"
+  ],
+  "hints": [
+   "This is union structure: merge all overlapping meeting intervals, then subtract the total covered days from days.",
+   "Use inclusive lengths (end - start + 1) and merge when the next start is at most current end + 1 only if the problem treats touching as overlapping; here meetings overlap on shared days."
+  ],
+  "pitfall": "Counting raw meeting lengths without merging overlaps double-counts days covered by multiple meetings."
+ },
+ {
+  "name": "Car Pooling",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/car-pooling",
+  "difficulty": "Medium",
+  "ask": "A car with capacity seats travels east; given trips [passengers, from, to], decide whether all trips can be completed without exceeding capacity at any point.",
+  "concepts": [
+   "capacity over time",
+   "difference array",
+   "prefix max",
+   "half-open intervals"
+  ],
+  "atlas": [
+   "A12",
+   "A20"
+  ],
+  "hints": [
+   "Passengers are on board over [from, to), so this is a concurrency/capacity check: build a difference array of passenger deltas and take the prefix max.",
+   "A drop-off at to means the passenger leaves before location to, so decrement at to, not to+1; then any prefix sum exceeding capacity means failure."
+  ],
+  "pitfall": "Treating [from, to] as closed (decrementing at to+1) keeps passengers on board one stop too long and can falsely fail."
+ },
+ {
+  "name": "Data Stream as Disjoint Intervals",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/data-stream-as-disjoint-intervals",
+  "difficulty": "Hard",
+  "ask": "Implement a structure that ingests a stream of nonnegative integers and can report the current numbers as a sorted list of disjoint merged intervals, ignoring duplicates.",
+  "concepts": [
+   "online union",
+   "disjoint intervals",
+   "neighbor merge",
+   "hash map of intervals"
+  ],
+  "atlas": [
+   "A19"
+  ],
+  "hints": [
+   "Each new value either extends an existing interval's end, extends a start, or bridges two intervals when both neighbors are present; the shape is merge applied incrementally.",
+   "Store intervals keyed by start (or end) so a value's possible merges with left and right neighbors can be found in O(1) and the summary stays sorted."
+  ],
+  "pitfall": "Recomputing the full merge from scratch on every add is too slow; also forgetting to merge when a new value connects two previously separate intervals."
+ },
+ {
+  "name": "Minimum Interval to Include Each Query",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-interval-to-include-each-query",
+  "difficulty": "Hard",
+  "ask": "Given intervals [left, right] and queries, for each query return the size of the smallest interval containing it, or -1 if none. Size is right-left+1.",
+  "concepts": [
+   "interval containment",
+   "sort by size",
+   "query processing",
+   "smallest containing"
+  ],
+  "atlas": [
+   "F4"
+  ],
+  "hints": [
+   "This is sort-based greedy: process intervals from smallest to largest so the first interval that contains a query is the answer for that query.",
+   "For each interval in increasing size, mark all still-unanswered queries it contains; a range/union-find or sweep over sorted queries keeps this efficient."
+  ],
+  "pitfall": "Answering queries independently by scanning all intervals is O(q*n); also marking a query answered by a larger interval first loses the minimum."
+ },
+ {
+  "name": "Count Days Spent Together",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-days-spent-together",
+  "difficulty": "Easy",
+  "ask": "Alice and Bob each have an inclusive stay interval given as MM-DD dates in a non-leap year; return the number of days both are present.",
+  "concepts": [
+   "interval intersection",
+   "date to day number",
+   "inclusive endpoints",
+   "overlap length"
+  ],
+  "atlas": [
+   "A19"
+  ],
+  "hints": [
+   "This reduces to interval intersection: convert each date to a day-of-year number, then the shared days are [max(arrivals), min(departures)] if that range is nonempty.",
+   "Count inclusive days as min_end - max_start + 1 when max_start <= min_end, else zero."
+  ],
+  "pitfall": "Using exclusive endpoints or mishandling dates that do not overlap yields off-by-one or negative counts."
+ },
+ {
+  "name": "Count Ways to Group Overlapping Ranges",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-ways-to-group-overlapping-ranges",
+  "difficulty": "Medium",
+  "ask": "Partition ranges into two (possibly empty) groups so that any two overlapping ranges share a group; count the number of valid partitions modulo 1e9+7.",
+  "concepts": [
+   "overlap connected components",
+   "union of intervals",
+   "independent choices",
+   "modular exponentiation"
+  ],
+  "atlas": [
+   "A19"
+  ],
+  "hints": [
+   "Ranges that overlap (transitively) must share a group, so each connected component of the overlap graph is forced together; components are independent.",
+   "Merge overlapping/touching ranges to count components, then each component can go to either group, giving 2^(components) mod 1e9+7."
+  ],
+  "pitfall": "Treating only directly overlapping pairs as connected misses transitive chains and undercounts components."
+ },
+ {
+  "name": "Add Bold Tag in String",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/add-bold-tag-in-string",
+  "difficulty": "Medium",
+  "ask": "Given string s and word list, wrap every occurrence of any word in s with <b></b>; merge overlapping or directly consecutive bolded spans into one tag pair.",
+  "concepts": [
+   "substring intervals",
+   "merge touching ranges",
+   "string construction",
+   "interval union"
+  ],
+  "atlas": [
+   "A19"
+  ],
+  "hints": [
+   "Each word occurrence is an interval [i, i+len); this is union structure: collect all intervals, merge overlapping or adjacent ones, then rebuild the string with tags.",
+   "Sort intervals by start and merge when next start <= current end + 1 (consecutive characters count as one span), extending the end to max."
+  ],
+  "pitfall": "Merging only strictly overlapping spans leaves adjacent bold regions as separate tag pairs; also missing occurrences that start inside another word."
+ },
+ {
+  "name": "Bold Words in String",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/bold-words-in-string",
+  "difficulty": "Medium",
+  "ask": "Same as bold tagging but s length up to 500 and words up to length 10; wrap all word occurrences and merge overlapping or consecutive bold spans.",
+  "concepts": [
+   "substring intervals",
+   "merge touching ranges",
+   "case-sensitive matching",
+   "string rebuild"
+  ],
+  "atlas": [
+   "A19"
+  ],
+  "hints": [
+   "Recognize the same union shape as Add Bold Tag: enumerate occurrence intervals, merge overlaps and adjacencies, then insert tags.",
+   "Because words are short, a direct scan for each word is fine; still merge by start and extend end to max, treating consecutive positions as one span."
+  ],
+  "pitfall": "Forgetting that words may occur overlapping or that consecutive bold spans must merge produces extra tags."
+ },
+ {
+  "name": "Maximum Walls Destroyed by Robots",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-walls-destroyed-by-robots",
+  "difficulty": "Hard",
+  "ask": "Robots on a line each fire left or right up to a distance, bounded by neighboring robots; walls at given positions are destroyed if covered; choose each robot's direction to maximize distinct walls destroyed.",
+  "concepts": [
+   "interval choice",
+   "sort robots",
+   "DP over directions",
+   "wall coverage"
+  ],
+  "atlas": [
+   "A19",
+   "F4"
+  ],
+  "hints": [
+   "Each robot's two possible shots are intervals; the choice is which interval to take, with ordering constraints from neighboring robots, so sort robots and decide directions with DP.",
+   "Precompute for each robot how many walls its left shot and right shot would destroy, then optimize the sequence of choices where adjacent shots must not cross."
+  ],
+  "pitfall": "Ignoring the left_bound/right_bound (nearest robot) lets shots overlap invalidly; also double-counting walls hit by multiple robots."
+ },
+ {
+  "name": "Determine if Two Events Have Conflict",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/determine-if-two-events-have-conflict",
+  "difficulty": "Easy",
+  "ask": "Given two events as [startTime, endTime] in HH:MM, return true if they share any time, including a single instant.",
+  "concepts": [
+   "interval overlap",
+   "closed endpoints",
+   "time parsing",
+   "single-point conflict"
+  ],
+  "atlas": [
+   "A19"
+  ],
+  "hints": [
+   "This is the basic overlap test: two closed intervals conflict iff max(starts) <= min(ends).",
+   "Convert HH:MM to minutes since midnight so the comparison is a simple integer check, and remember equality at an endpoint still counts as conflict."
+  ],
+  "pitfall": "Using strict inequality (start < other end) treats a meeting ending at 10:00 and another starting at 10:00 as non-conflicting."
+ },
+ {
+  "name": "Find Maximal Uncovered Ranges",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-maximal-uncovered-ranges",
+  "difficulty": "Medium",
+  "ask": "Given n (range 0..n-1) and covered intervals, return all maximal contiguous uncovered intervals within [0, n-1], sorted by start; empty if fully covered.",
+  "concepts": [
+   "complement of union",
+   "merge intervals",
+   "gap extraction",
+   "bounded range"
+  ],
+  "atlas": [
+   "A19"
+  ],
+  "hints": [
+   "Merge the covered intervals into disjoint clusters, then the uncovered ranges are the gaps between clusters (and before the first / after the last), clipped to [0, n-1].",
+   "Treat the whole [0, n-1] as the universe and subtract merged covered intervals; skip gaps of zero or negative length."
+  ],
+  "pitfall": "Forgetting to clip to [0, n-1] or to include the leading/trailing uncovered regions misses boundary gaps."
+ },
+ {
+  "name": "Minimize Connected Groups by Inserting Interval",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-connected-groups-by-inserting-interval",
+  "difficulty": "Medium",
+  "ask": "Given intervals connected when they overlap or touch, and a new interval of fixed length k you may place anywhere, return the minimum number of connected groups after insertion.",
+  "concepts": [
+   "connected components",
+   "gap bridging",
+   "greedy gap selection",
+   "interval insertion"
+  ],
+  "atlas": [
+   "A19",
+   "F4"
+  ],
+  "hints": [
+   "First merge intervals into connected groups (touching counts); the gaps between groups are the only places an inserted interval can reduce the count.",
+   "An interval of length k can bridge a sequence of consecutive gaps whose total span (gap + intermediate groups) fits in k; greedily bridge the smallest such spans to maximize merges."
+  ],
+  "pitfall": "Counting groups after insertion by re-merging from scratch without considering that the new interval can span multiple gaps wastes the opportunity to minimize."
+ },
+ {
+  "name": "Check if Grid can be Cut into Sections",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-grid-can-be-cut-into-sections",
+  "difficulty": "Medium",
+  "ask": "Given an n x n grid with non-overlapping rectangles, decide whether 2 horizontal or 2 vertical full-width cuts (not crossing any rectangle interior) can split rectangles into at least 3 nonempty groups.",
+  "concepts": [
+   "1D projection",
+   "gap between rectangles",
+   "three sections",
+   "horizontal/vertical cuts"
+  ],
+  "atlas": [
+   "F4"
+  ],
+  "hints": [
+   "A valid cut line must avoid rectangle interiors, so project rectangles onto one axis and look for two gaps in that projection that separate rectangles into three nonempty groups.",
+   "Try both axes: sort intervals by start, find positions where a full cut fits between consecutive rectangles' extents, and check three groups result."
+  ],
+  "pitfall": "Checking only one axis or requiring cuts to avoid rectangle edges (touching is allowed) misses valid partitions."
+ },
+ {
+  "name": "Maximum Team Size with Overlapping Intervals",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-team-size-with-overlapping-intervals",
+  "difficulty": "Medium",
+  "ask": "Given n candidates with inclusive active intervals, a team for a candidate includes all candidates whose intervals overlap theirs; return the maximum possible team size.",
+  "concepts": [
+   "interval overlap count",
+   "per-candidate grouping",
+   "containment",
+   "max overlap"
+  ],
+  "atlas": [
+   "F4"
+  ],
+  "hints": [
+   "For each candidate, the team size is the number of intervals that intersect theirs; this is not just point concurrency, since members need only share time with the candidate.",
+   "Sort intervals and, for each candidate, count intervals with start <= candidate end and end >= candidate start via two-pointer or binary search; take the maximum."
+  ],
+  "pitfall": "Using maximum point concurrency instead counts only intervals sharing a single instant, which can be smaller than a candidate's full overlapping set."
+ },
+ {
+  "name": "Shifting Letters II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/shifting-letters-ii",
+  "difficulty": "Medium",
+  "ask": "Apply a list of shifts [start, end, direction] to a string, moving each character in the range forward or backward by one (with wrap), and return the final string.",
+  "concepts": [
+   "range updates",
+   "difference array",
+   "modular alphabet",
+   "prefix sum"
+  ],
+  "atlas": [
+   "A12"
+  ],
+  "hints": [
+   "Each shift is a range increment of +1 or -1, so use a difference array over positions and one prefix-sum pass to get net shifts per index.",
+   "Apply the net shift modulo 26 per character; the difference array turns O(shifts * length) into O(shifts + length)."
+  ],
+  "pitfall": "Applying shifts one by one is too slow for large inputs; also mishandling wraparound direction or end-inclusive bounds."
+ },
+ {
+  "name": "Finding the Number of Visible Mountains",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/finding-the-number-of-visible-mountains",
+  "difficulty": "Medium",
+  "ask": "Each peak (x, y) forms an isosceles right triangle covering [x-y, x+y] on the x-axis; a mountain is visible if its peak is not inside or on another mountain, and identical peaks are all invisible. Return the visible count.",
+  "concepts": [
+   "interval containment",
+   "sort by interval",
+   "duplicate handling",
+   "visibility"
+  ],
+  "atlas": [
+   "F4"
+  ],
+  "hints": [
+   "Convert each mountain to its base interval [x-y, x+y]; a mountain is invisible if another interval contains it (with ties on both endpoints making duplicates invisible).",
+   "Sort intervals by start ascending and end descending, then sweep tracking the maximum end seen; a mountain is visible only if its end strictly exceeds the current max, handling duplicates separately."
+  ],
+  "pitfall": "Treating equal intervals as visible or using strict containment that ignores boundary contact hides covered peaks."
+ },
+ {
+  "name": "Minimum Energy to Maintain Brightness",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-energy-to-maintain-brightness",
+  "difficulty": "Medium",
+  "ask": "On a line of n positions, each bulb at p lights p-1,p,p+1; bulbs cost 1 energy per active time. Given active time intervals, illuminate at least brightness positions over the whole active time with minimum energy.",
+  "concepts": [
+   "interval active time",
+   "covering positions",
+   "greedy placement",
+   "union of intervals"
+  ],
+  "atlas": [
+   "F4"
+  ],
+  "hints": [
+   "The total active time is the union of intervals; within each contiguous active segment, greedily place bulbs as far right as possible while still covering the leftmost unlit position.",
+   "Process active segments independently after merging intervals, and for each segment use the standard interval-cover greedy (place at pos+1 to reach pos-1..pos+1)."
+  ],
+  "pitfall": "Placing bulbs at the leftmost unlit position instead of as far right as possible uses more bulbs; also double-counting overlapping active intervals."
+ },
+ {
+  "name": "Rectangle Area II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/rectangle-area-ii",
+  "difficulty": "Hard",
+  "ask": "Given axis-aligned rectangles, return the total area covered by their union modulo 1e9+7, counting overlapping regions once.",
+  "concepts": [
+   "2D union area",
+   "sweep line",
+   "segment tree",
+   "coordinate compression"
+  ],
+  "atlas": [
+   "A20"
+  ],
+  "hints": [
+   "This is a 2D sweep: sweep over x coordinates, maintaining the total covered length on y via a segment tree, and multiply covered y-length by each x-gap.",
+   "Compress y coordinates and track coverage counts per segment so the covered length updates in O(log n) per rectangle edge."
+  ],
+  "pitfall": "Summing rectangle areas without subtracting overlaps overcounts; a 1D sweep without a segment tree cannot maintain y-coverage under overlapping rectangles."
+ }
+]

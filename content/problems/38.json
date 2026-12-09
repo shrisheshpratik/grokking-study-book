@@ -1,0 +1,204 @@
+[
+ {
+  "name": "Contain Virus",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/contain-virus",
+  "difficulty": "Hard",
+  "ask": "Given an m×n grid where 0 is clean and 1 is infected, viral regions are 4-connected infected components. Each day, quarantine the one active region that threatens the most uninfected cells (walling every boundary edge to those cells), then let all other active regions spread to their adjacent clean cells. Repeat until no spread is possible or all regions are quarantined; return total walls built.",
+  "concepts": [
+   "4-connected components",
+   "frontier threat",
+   "multi-region spread",
+   "simulation"
+  ],
+  "atlas": [
+   "H6",
+   "H3"
+  ],
+  "hints": [
+   "Treat each infected component as a node whose 'threat' is the set of adjacent clean cells it would infect next round.",
+   "Each day, pick the component with the largest threat set, wall every one of its boundary edges, mark it inert, then expand every remaining component into its clean neighbors."
+  ],
+  "pitfall": "Quarantining must wall all boundary edges of the chosen region, not just one, and an inert region must never be counted as a future threat."
+ },
+ {
+  "name": "Number of Enclaves",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-enclaves",
+  "difficulty": "Medium",
+  "ask": "Given an m×n binary matrix where 0 is sea and 1 is land, a move walks between horizontally or vertically adjacent land cells or off the grid. Return the number of land cells from which it is impossible to walk off the boundary.",
+  "concepts": [
+   "border seeding",
+   "reachability",
+   "flood fill"
+  ],
+  "atlas": [
+   "H6",
+   "H3"
+  ],
+  "hints": [
+   "Land that can reach the border is exactly land 4-connected to an edge land cell; mark those safe first.",
+   "Seed a multi-source BFS/DFS from every land cell on all four borders, then count land cells never reached."
+  ],
+  "pitfall": "Forgetting to seed land on all four edges (including corners) misses enclaves reachable via a corner path; sea cells must never be counted."
+ },
+ {
+  "name": "Number of Closed Islands",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-closed-islands",
+  "difficulty": "Medium",
+  "ask": "Given a 2D grid of 0s (land) and 1s (water), an island is a maximal 4-connected group of 0s. A closed island is one completely surrounded by 1s that does not touch any grid boundary. Return the total number of closed islands.",
+  "concepts": [
+   "closed islands",
+   "border touch",
+   "component counting"
+  ],
+  "atlas": [
+   "H6",
+   "H2"
+  ],
+  "hints": [
+   "An island is closed iff none of its cells lies on the outer border; equivalently, remove every land component touching the border.",
+   "Run DFS/BFS from each border land cell to sink those components, then count the remaining land components."
+  ],
+  "pitfall": "Here 0 means land and 1 means water, the opposite of typical island problems; misreading flips every answer."
+ },
+ {
+  "name": "Detect Cycles in 2D Grid",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/detect-cycles-in-2d-grid",
+  "difficulty": "Medium",
+  "ask": "Given an m×n grid of lowercase letters, determine whether there exists a cycle of identical characters of length at least 4, where consecutive cells are horizontally or vertically adjacent and the path never immediately backtracks to the cell it just came from.",
+  "concepts": [
+   "undirected cycle",
+   "parent tracking",
+   "same-value adjacency"
+  ],
+  "atlas": [
+   "H2",
+   "H6"
+  ],
+  "hints": [
+   "A cycle exists when DFS reaches an already-visited neighbor that is not the cell you came from; track the parent per traversal.",
+   "Only move between cells sharing the same character; a back edge to a non-parent visited same-value cell signals a cycle of length at least 4."
+  ],
+  "pitfall": "The no-immediate-backtrack rule means you must exclude the parent, not just any visited cell; marking visited without parent tracking causes false positives on 2-cell pairs."
+ },
+ {
+  "name": "Shortest Path to Get Food",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/shortest-path-to-get-food",
+  "difficulty": "Medium",
+  "ask": "Given an m×n character grid with exactly one '*' start, '#' food cells, 'O' walkable cells, and 'X' obstacles, you move one step to any adjacent non-obstacle cell. Return the minimum steps to reach any food cell, or -1 if unreachable.",
+  "concepts": [
+   "unweighted BFS",
+   "multi-target",
+   "obstacle handling"
+  ],
+  "atlas": [
+   "H3",
+   "H6"
+  ],
+  "hints": [
+   "An unweighted grid shortest path calls for BFS from the single start; the first food cell dequeued gives the minimum steps.",
+   "Mark a cell visited at enqueue time (not dequeue) and stop as soon as a '#' is popped; treat 'X' as walls."
+  ],
+  "pitfall": "Marking visited on dequeue instead of enqueue lets cells be enqueued many times and blows up runtime; there may be multiple food cells, so return the first one reached."
+ },
+ {
+  "name": "Count Sub Islands",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-sub-islands",
+  "difficulty": "Medium",
+  "ask": "Given two same-sized m×n binary matrices grid1 and grid2 (0 water, 1 land), an island in grid2 is a sub-island if every cell of that 4-connected island is also land in grid1. Return the number of sub-islands.",
+  "concepts": [
+   "component containment",
+   "dual-grid check",
+   "flood fill"
+  ],
+  "atlas": [
+   "H6",
+   "H2"
+  ],
+  "hints": [
+   "For each island in grid2, verify that all of its cells are land in grid1; if any cell fails, the entire island fails.",
+   "DFS each grid2 island while checking grid1, sinking visited grid2 cells so each component is counted once."
+  ],
+  "pitfall": "A grid2 island can be partially on grid1 land and partially water—you must invalidate the whole component, not just skip the bad cell."
+ },
+ {
+  "name": "Minimum Number of Visited Cells in a Grid",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-number-of-visited-cells-in-a-grid",
+  "difficulty": "Hard",
+  "ask": "Given a 0-indexed m×n integer matrix, start at (0,0); from (i,j) you may move right to (i,k) for j<k≤min(j+grid[i][j], n-1) or down to (k,j) for i<k≤min(i+grid[i][j], m-1). Return the minimum number of cells visited to reach (m-1,n-1), or -1 if unreachable.",
+  "concepts": [
+   "weighted shortest path",
+   "range jumps",
+   "Dijkstra",
+   "skip finalized"
+  ],
+  "atlas": [
+   "H6",
+   "H9"
+  ],
+  "hints": [
+   "Model cells as nodes with unit-cost directed edges to a contiguous range of right/down cells; the answer is the fewest hops.",
+   "Naive expansion over every reachable cell is too slow for 10^5 cells; use a priority queue plus a structure that skips already-finalized cells within a range."
+  ],
+  "pitfall": "Expanding all cells in a jump range per node is O(n^2) and times out; a grid value of 0 is a dead end and must not be expanded."
+ },
+ {
+  "name": "Maximum Number of Fish in a Grid",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-fish-in-a-grid",
+  "difficulty": "Medium",
+  "ask": "Given an m×n grid where 0 is land and positive values are water cells containing that many fish, a fisher starts at any water cell, catches its fish, and moves to adjacent unvisited water cells. Return the maximum fish collectible (0 if no water).",
+  "concepts": [
+   "connected components",
+   "sum per component",
+   "max over components"
+  ],
+  "atlas": [
+   "H6",
+   "H2"
+  ],
+  "hints": [
+   "The fisher can collect all fish in one connected water component without revisiting, so the answer is the maximum component sum.",
+   "DFS/BFS each water component summing fish and track the global max; land (0) acts as a barrier."
+  ],
+  "pitfall": "Treating 0 as water-with-zero-fish instead of a land barrier connects components incorrectly; component sums already avoid double counting."
+ },
+ {
+  "name": "Count Islands With Total Value Divisible by K",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-islands-with-total-value-divisible-by-k",
+  "difficulty": "Medium",
+  "ask": "Given an m×n integer matrix and k, an island is a 4-connected group of cells with value >0 (all four edges are water/0). The island's total value is the sum of its cells. Return how many islands have total value divisible by k.",
+  "concepts": [
+   "component sum",
+   "modulo divisibility",
+   "flood fill"
+  ],
+  "atlas": [
+   "H6",
+   "H2"
+  ],
+  "hints": [
+   "Each island's total is the sum of its cells; test divisibility by k only after summing the whole component.",
+   "DFS each positive component, accumulating the sum (mod k is fine), and count when the remainder is 0."
+  ],
+  "pitfall": "You must traverse the entire component before deciding divisibility; zero-valued cells are water and never part of an island."
+ },
+ {
+  "name": "Check if There is a Valid Path in a Grid",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-there-is-a-valid-path-in-a-grid",
+  "difficulty": "Medium",
+  "ask": "Given an m×n grid of street segment types 1-6 (each connecting a pair of directions), starting at top-left aiming for bottom-right, you may move between adjacent cells only if both cells' segments connect to each other. Return true iff a valid path exists.",
+  "concepts": [
+   "directed connectivity",
+   "segment matching",
+   "graph traversal"
+  ],
+  "atlas": [
+   "H6",
+   "H3"
+  ],
+  "hints": [
+   "Each cell type implies which neighbor directions it can exit or enter; a move is valid only if the destination also has a segment facing back.",
+   "BFS/DFS from (0,0) following compatible segment pairs, tracking visited to avoid loops."
+  ],
+  "pitfall": "Connectivity is asymmetric: a cell allowing exit right requires the right neighbor to allow entry from its left; omitting the reciprocal check creates phantom paths."
+ }
+]

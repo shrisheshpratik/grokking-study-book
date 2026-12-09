@@ -1,0 +1,602 @@
+[
+  {
+    "name": "Double Modular Exponentiation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/double-modular-exponentiation",
+    "difficulty": "Medium",
+    "ask": "Given up to 100 rows [a_i,b_i,c_i,m_i] with values up to 1000 and a target up to 1000, return indices i where the double modular exponentiation a_i^(b_i^c_i) mod m_i equals target.",
+    "concepts": ["modular exponentiation", "nested exponents", "batch evaluation"],
+    "atlas": ["J6"],
+    "hints": ["Which exponent must be reduced first, and under what modulus can it be reduced safely?", "Reduce the inner exponent modulo phi(m_i) when gcd(a_i,m_i)=1, then apply fast powmod for the outer exponent; otherwise handle small moduli by direct computation."],
+    "pitfall": "Applying Fermat reduction unconditionally when a and m are not coprime, or overflowing intermediate products before taking mod."
+  },
+  {
+    "name": "Most Expensive Item That Can Not Be Bought",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/most-expensive-item-that-can-not-be-bought",
+    "difficulty": "Medium",
+    "ask": "Given two primes p and q with p*q < 10^5, find the largest price that cannot be expressed as a nonnegative combination of p and q.",
+    "concepts": ["Frobenius coin problem", "number theory", "coprime denominations"],
+    "atlas": ["J5", "J9"],
+    "hints": ["Since the denominations are coprime, the largest nonrepresentable value has a closed form in p and q; what is it?", "The answer is p*q - p - q; verify small cases and ensure both inputs are primes so gcd is 1."],
+    "pitfall": "Assuming the formula works for non-coprime denominations, or off-by-one when one denomination is 1."
+  },
+  {
+    "name": "Minimum Moves to Capture The Queen",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-moves-to-capture-the-queen",
+    "difficulty": "Medium",
+    "ask": "On an 8x8 board with a white rook, white bishop, and black queen on distinct squares, find the fewest moves for either white piece to capture the queen, respecting blocking pieces.",
+    "concepts": ["chess geometry", "line of sight", "minimum moves"],
+    "atlas": ["J8"],
+    "hints": ["A rook captures in 1 move if same row or column with no blocker; a bishop in 1 if same diagonal with no blocker; otherwise 2 moves often suffice.", "Check whether the queen or the other white piece blocks the direct line; if blocked, try a 2-move capture via an intermediate square."],
+    "pitfall": "Ignoring that the other white piece can block a direct capture, forcing a 2-move detour."
+  },
+  {
+    "name": "Find the Integer Added to Array I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-integer-added-to-array-i",
+    "difficulty": "Easy",
+    "ask": "Given two equal-length arrays where every element of nums1 was increased by the same integer x to form nums2 after sorting, return x.",
+    "concepts": ["array difference", "sorting", "constant shift"],
+    "atlas": [],
+    "hints": ["After sorting both arrays, how does the shift relate any corresponding pair of elements?", "Sort both arrays and return nums2[0]-nums1[0]; any index works because the shift is uniform."],
+    "pitfall": "Comparing unsorted arrays and picking an arbitrary pairing that disagrees."
+  },
+  {
+    "name": "Minimum Cost to Equalize Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-equalize-array",
+    "difficulty": "Hard",
+    "ask": "Given an array nums and costs cost1 (increment one element) and cost2 (increment two distinct elements), find the minimum total cost to make all elements equal, modulo 1e9+7.",
+    "concepts": ["cost optimization", "pair increments", "target level"],
+    "atlas": ["J9"],
+    "hints": ["For a chosen final height H, the needed single increments depend on the deficit distribution; when is pairing cheaper than two singles?", "If cost2 < 2*cost1, pair as many increments as possible; otherwise use only singles. Search H around max(nums) to max(nums)+n and take the minimum."],
+    "pitfall": "Forgetting that pair operations require two distinct indices, limiting how many pairs can be formed at high deficits."
+  },
+  {
+    "name": "Find Number of Ways to Reach the K-th Stair",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-number-of-ways-to-reach-the-k-th-stair",
+    "difficulty": "Hard",
+    "ask": "Starting on stair 1 with jump=0, count distinct operation sequences (down one stair, never consecutive or from 0; up by 2^jump then increment jump) that reach stair k, counting each arrival.",
+    "concepts": ["recurrence", "state search", "combinatorics"],
+    "atlas": ["J7", "J9"],
+    "hints": ["The state is (current stair, jump, can_go_down); the number of up moves is small because 2^jump grows fast.", "DFS with memoization over (stair, jump, down_allowed); prune when stair exceeds k by too much; arrivals at k count even if you continue."],
+    "pitfall": "Missing that reaching k multiple times counts separately, or allowing consecutive down moves."
+  },
+  {
+    "name": "Maximum Number of Upgradable Servers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-upgradable-servers",
+    "difficulty": "Medium",
+    "ask": "For each data center with count, upgrade cost, sell value, and money, you may sell servers for cash then upgrade survivors; maximize upgraded servers per center independently.",
+    "concepts": ["greedy", "sell vs upgrade", "per-item budget"],
+    "atlas": [],
+    "hints": ["Selling a server converts it into money that can fund upgrades; find the break-even where selling then upgrading beats keeping.", "Binary search the number upgraded u: need total money after selling (count-u) servers >= u*upgrade cost."],
+    "pitfall": "Transferring money between centers, or assuming you must sell whole servers only after all upgrades."
+  },
+  {
+    "name": "Find the Child Who Has the Ball After K Seconds",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-child-who-has-the-ball-after-k-seconds",
+    "difficulty": "Easy",
+    "ask": "n children in a line pass a ball every second, reversing direction at either end; return who holds it after k seconds.",
+    "concepts": ["periodic motion", "reflection", "modulo"],
+    "atlas": ["J9"],
+    "hints": ["The position sequence repeats with period 2*(n-1); reduce k modulo that period.", "After reduction, if pos >= n reflect: answer = 2*(n-1)-pos; otherwise pos."],
+    "pitfall": "Using period 2*n or 2*n-2 incorrectly, or forgetting to reflect the reduced index."
+  },
+  {
+    "name": "Find the Count of Numbers Which Are Not Special",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-count-of-numbers-which-are-not-special",
+    "difficulty": "Medium",
+    "ask": "Count integers in [l,r] that are not special, where special means exactly 2 proper divisors.",
+    "concepts": ["divisor count", "prime squares", "range counting"],
+    "atlas": ["J4"],
+    "hints": ["What number has exactly 2 proper divisors, i.e. 3 total divisors?", "Special numbers are squares of primes; count primes p with p^2 in [l,r] via a sieve up to sqrt(r), then subtract from r-l+1."],
+    "pitfall": "Confusing proper divisors with all divisors, or sieving up to r instead of sqrt(r)."
+  },
+  {
+    "name": "Minimum Element After Replacement With Digit Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-element-after-replacement-with-digit-sum",
+    "difficulty": "Easy",
+    "ask": "Replace each element of nums by its digit sum, then return the minimum value in the resulting array.",
+    "concepts": ["digit sum", "array transform", "minimum"],
+    "atlas": [],
+    "hints": ["The transform is independent per element; what is the smallest possible digit sum for a positive integer?", "Compute sum of decimal digits for each element and take min; leading zeros do not matter."],
+    "pitfall": "Mutating the array in place while still needing originals, or treating negative inputs (none here)."
+  },
+  {
+    "name": "Count Partitions with Even Sum Difference",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-partitions-with-even-sum-difference",
+    "difficulty": "Easy",
+    "ask": "Count splits of nums into two nonempty contiguous parts where (left sum - right sum) is even.",
+    "concepts": ["parity", "prefix sums", "counting"],
+    "atlas": ["J9"],
+    "hints": ["When is the difference of two sums even in terms of the total sum?", "If total sum is odd, no partition qualifies; if even, every one of the n-1 splits qualifies."],
+    "pitfall": "Checking parity per split with prefix sums when a single total-parity test suffices."
+  },
+  {
+    "name": "Manhattan Distances of All Arrangements of Pieces",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/manhattan-distances-of-all-arrangements-of-pieces",
+    "difficulty": "Hard",
+    "ask": "On an m x n grid, place k identical pieces on distinct cells; sum Manhattan distances over all pairs across all arrangements, modulo 1e9+7.",
+    "concepts": ["combinatorics", "linearity of expectation", "Manhattan distance"],
+    "atlas": ["J7"],
+    "hints": ["By symmetry, each unordered pair of cells contributes its distance times the number of arrangements containing both.", "Count arrangements containing a given pair, then sum distances over all cell pairs using row and column contribution separation."],
+    "pitfall": "Double-counting ordered pairs or forgetting to multiply by the number of arrangements per pair."
+  },
+  {
+    "name": "Assign Elements to Groups with Constraints",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/assign-elements-to-groups-with-constraints",
+    "difficulty": "Medium",
+    "ask": "For each group size, assign the smallest index of an element that divides it exactly, or -1 if none.",
+    "concepts": ["divisibility", "smallest index", "multiples"],
+    "atlas": ["J4"],
+    "hints": ["Instead of testing every element per group, propagate each element's index to all its multiples.", "For each element value, for multiples up to max group, record the first index seen; answer each group from that table."],
+    "pitfall": "Overwriting a smaller index with a larger one when multiple elements share a value."
+  },
+  {
+    "name": "Find the Number of Copy Arrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-number-of-copy-arrays",
+    "difficulty": "Medium",
+    "ask": "Given original and per-position bounds, count arrays copy whose adjacent differences match original's and whose entries stay in bounds.",
+    "concepts": ["difference constraints", "linear family", "interval intersection"],
+    "atlas": [],
+    "hints": ["All entries are determined by copy[0]; what interval of copy[0] values keeps every copy[i] in [u_i,v_i]?", "Intersect, over i, the intervals for copy[0] implied by bounds[i] shifted by cumulative differences; count integers in the intersection."],
+    "pitfall": "Forgetting that copy[0] must be an integer and that the intersection may be empty."
+  },
+  {
+    "name": "Minimum Operations to Make Array Sum Divisible by K",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-array-sum-divisible-by-k",
+    "difficulty": "Easy",
+    "ask": "You may decrement any element by 1; find the minimum operations to make the array sum divisible by k.",
+    "concepts": ["modular arithmetic", "remainder", "minimum decrements"],
+    "atlas": ["J6"],
+    "hints": ["Only the total sum's remainder mod k matters; how many decrements change the remainder by 1 each?", "Answer is (sum of nums) mod k, since each decrement reduces the sum by 1."],
+    "pitfall": "Decrementing individual elements when only the total remainder matters, or returning k - remainder."
+  },
+  {
+    "name": "Count the Number of Computer Unlocking Permutations",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-number-of-computer-unlocking-permutations",
+    "difficulty": "Medium",
+    "ask": "Count permutations of computers starting with 0 where each new computer has some earlier unlocked one with strictly smaller complexity, modulo 1e9+7.",
+    "concepts": ["combinatorics", "partial order", "multiplication principle"],
+    "atlas": ["J7"],
+    "hints": ["Computers with the global minimum complexity can only be unlocked after a strictly smaller one exists; how does that affect validity?", "Sort by complexity; the first group (minimum value) must include index 0 to be unlockable; multiply counts of already-available smaller groups for each subsequent complexity level."],
+    "pitfall": "Forgetting the constraint that computer 0 must be first, or mishandling duplicate complexity values."
+  },
+  {
+    "name": "Hexadecimal and Hexatrigesimal Conversion",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/hexadecimal-and-hexatrigesimal-conversion",
+    "difficulty": "Easy",
+    "ask": "Given n, return the uppercase hexadecimal representation of n^2 concatenated with the base-36 representation of n^3.",
+    "concepts": ["base conversion", "digit representation", "concatenation"],
+    "atlas": ["J9"],
+    "hints": ["Use repeated division by the base, mapping remainders 10-35 to A-Z.", "Compute both conversions independently and concatenate; handle n=1 producing single digits."],
+    "pitfall": "Reversing the remainder order or using lowercase letters instead of uppercase."
+  },
+  {
+    "name": "Minimum Operations to Reinitialize a Permutation",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-reinitialize-a-permutation",
+    "difficulty": "Medium",
+    "ask": "For even n, repeatedly apply the perfect-shuffle permutation; find the minimum positive number of applications to return to identity.",
+    "concepts": ["permutation cycles", "order of permutation", "simulation"],
+    "atlas": ["J9"],
+    "hints": ["Each position follows a deterministic cycle under the operation; the answer is the LCM of cycle lengths.", "Simulate the operation tracking one element's orbit, or compute LCM of all cycle lengths; since n <= 1000, direct simulation is fine."],
+    "pitfall": "Stopping at the first time one element returns instead of all elements."
+  },
+  {
+    "name": "Calculate Digit Sum of a String",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/calculate-digit-sum-of-a-string",
+    "difficulty": "Easy",
+    "ask": "Repeatedly replace consecutive groups of k digits by their digit sum until the string length is at most k; return the final string.",
+    "concepts": ["string transform", "digit sum", "iteration"],
+    "atlas": [],
+    "hints": ["Each round shortens the string; how many rounds can occur given the shrinking length?", "Simulate rounds directly: group, sum digits, concatenate; stop when length <= k."],
+    "pitfall": "Treating the concatenated sum as a single digit when it can be multi-digit."
+  },
+  {
+    "name": "Minimize Result by Adding Parentheses to Expression",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimize-result-by-adding-parentheses-to-expression",
+    "difficulty": "Medium",
+    "ask": "Given a + b with positive integers, add one pair of parentheses with left before + and right after + to minimize (prefix)*(sum inside)*(suffix), treating missing side as 1.",
+    "concepts": ["expression parsing", "brute force", "minimization"],
+    "atlas": [],
+    "hints": ["The expression is tiny (length <= 10); try every valid placement of the two parentheses.", "Split num1 and num2 at each boundary, evaluate the product, keep the placement with minimum value; tie-break arbitrary."],
+    "pitfall": "Misplacing parentheses so the + is not inside them, or mis-parsing multi-digit splits."
+  },
+  {
+    "name": "Categorize Box According to Criteria",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/categorize-box-according-to-criteria",
+    "difficulty": "Easy",
+    "ask": "Given length, width, height, and mass, classify the box as Both, Bulky, Heavy, or Neither based on dimension/volume and mass thresholds.",
+    "concepts": ["classification", "thresholds", "volume"],
+    "atlas": [],
+    "hints": ["Bulky if any dimension >= 10^4 or volume >= 10^9; Heavy if mass >= 100.", "Compute volume as a 64-bit product to avoid overflow, then apply the four cases."],
+    "pitfall": "Overflow when multiplying three dimensions up to 10^4 or more in languages with fixed-width ints."
+  },
+  {
+    "name": "Separate the Digits in an Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/separate-the-digits-in-an-array",
+    "difficulty": "Easy",
+    "ask": "Return an array of individual digits of each integer in nums, in original order.",
+    "concepts": ["digit extraction", "array flattening", "order preservation"],
+    "atlas": [],
+    "hints": ["Convert each number to its decimal digits from most to least significant.", "For each num, extract digits via string or repeated division, append in left-to-right order."],
+    "pitfall": "Appending digits least-significant first, reversing their order."
+  },
+  {
+    "name": "Check If Digits Are Equal in String After Operations I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-digits-are-equal-in-string-after-operations-i",
+    "difficulty": "Easy",
+    "ask": "Repeatedly replace adjacent digit pairs by (a+b) mod 10 until length is 2; return whether the two remaining digits are equal.",
+    "concepts": ["digit transform", "mod 10", "simulation"],
+    "atlas": [],
+    "hints": ["The operation shrinks length by 1 each round; n <= 100 so direct simulation is fine.", "Build the new string of length len-1 each round, take mod 10, stop at length 2."],
+    "pitfall": "Modulo applied to the sum of characters instead of numeric digit values."
+  },
+  {
+    "name": "Traffic Signal Color",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/traffic-signal-color",
+    "difficulty": "Easy",
+    "ask": "Given a timer, return Green if 0, Orange if 30, Red if 30 < timer <= 90, else Invalid.",
+    "concepts": ["conditional logic", "thresholds", "classification"],
+    "atlas": [],
+    "hints": ["Check the exact values first, then the interval, then fall through to Invalid.", "Order conditions so timer=30 is Orange before the Red interval test."],
+    "pitfall": "Using >= 30 for Red, which misclassifies 30 as Red."
+  },
+  {
+    "name": "Valid Digit Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/valid-digit-number",
+    "difficulty": "Easy",
+    "ask": "Given n and x, return true if decimal n contains digit x and its leading digit is not x.",
+    "concepts": ["digit inspection", "leading digit", "containment"],
+    "atlas": [],
+    "hints": ["Handle n=0 carefully: its representation is '0'.", "Check contains x via digit scan, and leading digit via first character or highest place value."],
+    "pitfall": "Treating 0's leading digit incorrectly or missing single-digit numbers."
+  },
+  {
+    "name": "Even Number of Knight Moves",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/even-number-of-knight-moves",
+    "difficulty": "Easy",
+    "ask": "On an 8x8 board, determine if a knight can reach target from start in an even number of moves.",
+    "concepts": ["chessboard coloring", "knight parity", "reachability"],
+    "atlas": ["J8"],
+    "hints": ["A knight alternates board color each move; what does that imply about parity?", "Return true iff start and target have the same color, i.e. (r+c) parity equal."],
+    "pitfall": "Assuming all same-color squares are reachable in any even number, ignoring small-board edge cases (not relevant on full 8x8)."
+  },
+  {
+    "name": "Find the Sum of Encrypted Integers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-sum-of-encrypted-integers",
+    "difficulty": "Easy",
+    "ask": "For each number, replace all its digits by its largest digit, then return the sum of these encrypted values.",
+    "concepts": ["digit transform", "max digit", "summation"],
+    "atlas": [],
+    "hints": ["Encryption depends only on the max digit and the number of digits.", "For x, encrypted = maxDigit * (10^len - 1)/9; sum over the array."],
+    "pitfall": "Building the encrypted number digit by digit but miscounting places for multi-digit max."
+  },
+  {
+    "name": "Complete Prime Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/complete-prime-number",
+    "difficulty": "Medium",
+    "ask": "An integer is complete prime if every prefix and suffix of its decimal form is prime; return whether n qualifies.",
+    "concepts": ["primality", "prefixes", "suffixes"],
+    "atlas": ["J4"],
+    "hints": ["You need primality tests for up to 10^9; trial division up to sqrt is acceptable for a single number.", "Check all prefixes and all suffixes for primality; any composite among them disqualifies."],
+    "pitfall": "Testing only full prefixes or only suffixes, or skipping the number itself."
+  },
+  {
+    "name": "Sum of Increasing Product Blocks",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-increasing-product-blocks",
+    "difficulty": "Medium",
+    "ask": "Block k contains the next k consecutive integers starting from 1; return the sum of block products for the first n blocks, modulo 1e9+7.",
+    "concepts": ["block products", "modular arithmetic", "iteration"],
+    "atlas": ["J6"],
+    "hints": ["Track the starting value of each block; product can be computed incrementally modulo 1e9+7.", "For k from 1 to n, multiply the k consecutive values into a running product, add to answer mod 1e9+7."],
+    "pitfall": "Recomputing each block product from scratch causing O(n^2) or overflow before mod."
+  },
+  {
+    "name": "Number of Ways to Paint Sheets",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-ways-to-paint-sheets",
+    "difficulty": "Hard",
+    "ask": "Count ordered pairs of distinct colors (i,j) and split point x such that segment lengths x and n-x respect limits[i] and limits[j].",
+    "concepts": ["counting", "prefix sums", "ordered pairs"],
+    "atlas": ["J7"],
+    "hints": ["For each color i, x ranges over [1, min(limit[i], n-1)]; count j != i with limit[j] >= n-x.", "Sort limits or use frequency counts to answer, for each x, how many colors j have limit[j] >= n-x, then subtract i if applicable."],
+    "pitfall": "Counting unordered pairs or allowing i=j, or mishandling x where n-x <= 0."
+  },
+  {
+    "name": "Sum of K-Digit Numbers in a Range",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-k-digit-numbers-in-a-range",
+    "difficulty": "Hard",
+    "ask": "Sum all k-digit numbers whose every digit is chosen from [l,r], modulo 1e9+7, with leading zeros evaluated by standard value.",
+    "concepts": ["digit DP", "positional contribution", "modular arithmetic"],
+    "atlas": ["J6", "J7"],
+    "hints": ["Each of the k positions contributes independently; how many choices per position and what is the sum of chosen digits?", "For each position with place value 10^p, contribution = (count of valid digit choices)^(k-1) * (sum of valid digits) * 10^p, summed mod 1e9+7."],
+    "pitfall": "Ignoring that leading zeros are allowed and evaluated by standard value, or forgetting modulo on powers."
+  },
+  {
+    "name": "Count Commas in Range",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-commas-in-range",
+    "difficulty": "Easy",
+    "ask": "Return the total number of commas used when writing every integer from 1 to n in standard grouped decimal notation.",
+    "concepts": ["digit grouping", "comma counting", "range sum"],
+    "atlas": [],
+    "hints": ["Commas depend only on the number of digits; group numbers by digit length.", "For each digit length d >= 4, count numbers in [1,n] with d digits and add floor((d-1)/3) commas each."],
+    "pitfall": "Counting commas per number as d/3 instead of (d-1)/3."
+  },
+  {
+    "name": "Sum of Primes Between Number and Its Reverse",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-primes-between-number-and-its-reverse",
+    "difficulty": "Medium",
+    "ask": "Given n, let rev be its digit reversal; return the sum of all primes in [min(n,rev), max(n,rev)].",
+    "concepts": ["sieve", "prime range sum", "digit reversal"],
+    "atlas": ["J4"],
+    "hints": ["The range endpoints are at most 1000, so a simple sieve up to 1000 suffices.", "Sieve primes up to 1000, reverse n, then sum primes in the inclusive interval."],
+    "pitfall": "Reversing digits but keeping leading zeros, or using an exclusive endpoint."
+  },
+  {
+    "name": "Sum of Compatible Numbers in Range I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-compatible-numbers-in-range-i",
+    "difficulty": "Easy",
+    "ask": "Sum positive x in [max(1,n-k), n+k] such that n & x == 0.",
+    "concepts": ["bitwise AND", "compatibility", "range scan"],
+    "atlas": ["J3"],
+    "hints": ["Compatibility means no shared set bits between n and x.", "Iterate x over the small range (n,k <= 100) and add those with (n & x)==0."],
+    "pitfall": "Including x=0 or excluding the lower bound clamp at 1."
+  },
+  {
+    "name": "Check Good Integer",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-good-integer",
+    "difficulty": "Easy",
+    "ask": "An integer is good if sum of squared digits minus sum of digits >= 50; return whether n is good.",
+    "concepts": ["digit properties", "squares", "threshold"],
+    "atlas": [],
+    "hints": ["Compute both digit sums in one pass over decimal digits.", "For each digit d, add d*d to one accumulator and d to another; compare their difference to 50."],
+    "pitfall": "Using the digit sum of n squared instead of sum of each digit squared."
+  },
+  {
+    "name": "Divisible Game",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/divisible-game",
+    "difficulty": "Medium",
+    "ask": "Alice picks k>1 and a contiguous subarray; elements divisible by k score for Alice, others for Bob; maximize Alice-Bob and choose smallest k on tie; return product mod 1e9+7.",
+    "concepts": ["subarray sums", "divisibility", "game optimization"],
+    "atlas": [],
+    "hints": ["For a fixed k, the best subarray maximizes (sum of divisible elements) - (sum of non-divisible) = 2*(divisible sum) - (subarray sum).", "Try k from 2 to max(nums); for each, compute the maximum subarray value of transformed elements where divisible contributes +num and non-divisible contributes -num."],
+    "pitfall": "Forgetting to choose the smallest k on ties or mishandling k larger than all elements."
+  },
+  {
+    "name": "Number of Elapsed Seconds Between Two Times",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-elapsed-seconds-between-two-times",
+    "difficulty": "Easy",
+    "ask": "Given two HH:MM:SS timestamps on the same day with end not earlier than start, return elapsed seconds.",
+    "concepts": ["time parsing", "seconds conversion", "difference"],
+    "atlas": [],
+    "hints": ["Convert each timestamp to total seconds since midnight.", "Parse hours, minutes, seconds and compute 3600*h + 60*m + s for both, then subtract."],
+    "pitfall": "Assuming overnight wraparound (not allowed) or mis-parsing two-digit fields."
+  },
+  {
+    "name": "Nearest Available Drone",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/nearest-available-drone",
+    "difficulty": "Easy",
+    "ask": "Among drones whose Manhattan distance to target is within range, return the index with smallest distance, breaking ties by smallest index, or -1.",
+    "concepts": ["Manhattan distance", "filtering", "tie-breaking"],
+    "atlas": ["J8"],
+    "hints": ["Compute distance for every drone and keep the best qualifying candidate.", "Iterate once, tracking best distance and index; update only when strictly smaller distance."],
+    "pitfall": "Updating on equal distance and losing the smallest-index tie-break."
+  },
+  {
+    "name": "Minimum Bishop Moves to Reach Target",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-bishop-moves-to-reach-target",
+    "difficulty": "Medium",
+    "ask": "On an 8x8 board, find the minimum bishop moves from source to target, or -1 if impossible.",
+    "concepts": ["bishop geometry", "diagonal parity", "shortest path"],
+    "atlas": ["J8"],
+    "hints": ["A bishop stays on one color; if colors differ, impossible. Same square is 0; same diagonal is 1.", "If not same diagonal, 2 moves always suffice on 8x8 except special cases; handle the 0 and 1 cases first."],
+    "pitfall": "Returning 2 when source and target are the same square, or ignoring color parity."
+  },
+  {
+    "name": "Minimum Queen Moves to Reach Target",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-queen-moves-to-reach-target",
+    "difficulty": "Easy",
+    "ask": "Find the minimum queen moves between two squares on an 8x8 board.",
+    "concepts": ["queen geometry", "line moves", "minimum moves"],
+    "atlas": ["J8"],
+    "hints": ["A queen reaches in 1 move if same row, column, or diagonal; otherwise 2.", "Check the three alignment conditions; if none, answer is 2 (an intermediate corner always exists)."],
+    "pitfall": "Overcomplicating with BFS when the 0/1/2 formula suffices."
+  },
+  {
+    "name": "Similar RGB Color",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/similar-rgb-color",
+    "difficulty": "Easy",
+    "ask": "Given a #RRGGBB color, return a shorthand color #XYZXYZ (repeated hex digits) maximizing similarity (minimizing squared channel differences).",
+    "concepts": ["hex color", "nearest shorthand", "per-channel optimization"],
+    "atlas": [],
+    "hints": ["The shorthand constrains each channel to a multiple of 0x11; optimize each channel independently.", "For each two-digit hex value, pick the multiple of 17 (0x00,0x11,...,0xFF) minimizing squared difference."],
+    "pitfall": "Coupling channels or choosing the nearest multiple incorrectly for values near boundaries."
+  },
+  {
+    "name": "Prime Arrangements",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/prime-arrangements",
+    "difficulty": "Easy",
+    "ask": "Count permutations of 1..n where primes occupy prime-indexed positions (1-indexed), modulo 1e9+7.",
+    "concepts": ["sieve", "factorial", "permutation counting"],
+    "atlas": ["J4", "J6"],
+    "hints": ["Let p = number of primes <= n; primes can be arranged in p! ways and composites in (n-p)! ways.", "Sieve primes up to n, then multiply factorials modulo 1e9+7."],
+    "pitfall": "Using 0-indexed positions or forgetting modulo on the product."
+  },
+  {
+    "name": "Abbreviating the Product of a Range",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/abbreviating-the-product-of-a-range",
+    "difficulty": "Hard",
+    "ask": "Compute the product of [left,right], count trailing zeros, strip them, and abbreviate the remaining digits to first5...last5 if more than 10 digits; return S e C.",
+    "concepts": ["trailing zeros", "factor counting", "big product abbreviation"],
+    "atlas": ["J6"],
+    "hints": ["Trailing zeros = min(count of factor 2, count of factor 5) in the range product.", "Count factors of 2 and 5 across [left,right]; compute the stripped product modulo 1e10 (or with enough digits) to get first/last 5 digits."],
+    "pitfall": "Computing the full product (overflow) or miscounting trailing zeros via factor pairs."
+  },
+  {
+    "name": "Minimum Cost to Set Cooking Time",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-set-cooking-time",
+    "difficulty": "Medium",
+    "ask": "A microwave displays mm:ss set by typing 1-4 digits; given startAt finger position and move/push costs, minimize cost to reach targetSeconds.",
+    "concepts": ["keypad DP", "digit sequences", "cost minimization"],
+    "atlas": [],
+    "hints": ["Enumerate all valid 1-4 digit sequences that evaluate to targetSeconds (minutes 0-99, seconds 0-99).", "For each candidate sequence, compute finger move+push cost from startAt and take the minimum."],
+    "pitfall": "Generating sequences with seconds >= 100 or minutes >= 100, or ignoring leading-zero encodings."
+  },
+  {
+    "name": "Direction Assignments with Exactly K Visible People",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/direction-assignments-with-exactly-k-visible-people",
+    "difficulty": "Medium",
+    "ask": "n people each face L or R; count assignments where exactly k people (excluding pos) are visible to an observer at pos, modulo 1e9+7.",
+    "concepts": ["combinatorics", "independent choices", "visibility"],
+    "atlas": ["J7"],
+    "hints": ["People left of pos are visible only if facing L; people right only if facing R; pos's own direction is free.", "Choose which k of the n-1 non-pos people are visible (C(n-1,k)), assign their directions, and the rest face away; multiply by 2 for pos."],
+    "pitfall": "Forgetting that pos's direction does not affect visibility but still has 2 choices."
+  },
+  {
+    "name": "Difference Between Element Sum and Digit Sum of Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/difference-between-element-sum-and-digit-sum-of-array",
+    "difficulty": "Easy",
+    "ask": "Return the absolute difference between the sum of array elements and the sum of all their digits.",
+    "concepts": ["digit sum", "element sum", "absolute difference"],
+    "atlas": [],
+    "hints": ["Compute both sums in one pass.", "For each num add it to element sum and add its digit sum to digit sum; return abs difference."],
+    "pitfall": "Subtracting without abs or recomputing digit sum incorrectly for 0."
+  },
+  {
+    "name": "Smallest Value After Replacing With Prime Factor Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-value-after-replacing-with-prime-factor-sum",
+    "difficulty": "Medium",
+    "ask": "Repeatedly replace n by the sum of its prime factors (with multiplicity) until fixed; return the smallest value seen.",
+    "concepts": ["prime factorization", "iteration", "smallest value"],
+    "atlas": ["J4"],
+    "hints": ["Factor n by trial division up to sqrt(n); include repeated factors.", "Loop: factor current n, sum factors, update n; track minimum; stop when sum equals n (prime)."],
+    "pitfall": "Forgetting multiplicity of repeated prime factors, or not handling n becoming prime (sum = n)."
+  },
+  {
+    "name": "Count Strings Rearrangeable to Contain a Substring",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-strings-rearrangeable-to-contain-a-substring",
+    "difficulty": "Medium",
+    "ask": "Count length-n lowercase strings that can be rearranged to contain 'leet' as a substring, modulo 1e9+7.",
+    "concepts": ["inclusion-exclusion", "character counts", "rearrangement"],
+    "atlas": ["J7"],
+    "hints": ["A string can be rearranged to contain 'leet' iff it has at least one l, two e's, and one t.", "Count total 26^n minus strings missing at least one required letter using inclusion-exclusion over the multiset requirements."],
+    "pitfall": "Treating the two e's as a single requirement or mishandling inclusion-exclusion overlaps."
+  },
+  {
+    "name": "Apply Operations to Make Array Sum at Least k",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/apply-operations-to-make-array-sum-at-least-k",
+    "difficulty": "Medium",
+    "ask": "Starting with [1], minimize operations (increment an element, or duplicate an element) to make sum >= k.",
+    "concepts": ["greedy", "duplicate vs increment", "sum growth"],
+    "atlas": [],
+    "hints": ["Duplicating the largest element grows the sum fastest; increments fine-tune.", "Greedy: while sum < k, if duplicating the max helps more than incrementing, duplicate; otherwise increment; simulate since k <= 10^5."],
+    "pitfall": "Always incrementing instead of duplicating, or duplicating a non-max element."
+  },
+  {
+    "name": "Minimum Operations to Make Elements Divisible by Three",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-make-elements-divisible-by-three",
+    "difficulty": "Easy",
+    "ask": "You may add or subtract 1 from any element; find minimum operations to make all elements divisible by 3.",
+    "concepts": ["mod 3", "remainder distance", "minimum operations"],
+    "atlas": [],
+    "hints": ["For each element, the cost is min(r, 3-r) where r = num % 3.", "Sum over elements: remainder 1 costs 1, remainder 2 costs 1 (subtract 1 or add 1)."],
+    "pitfall": "Adding 2 instead of subtracting 1 for remainder 2, inflating cost."
+  },
+  {
+    "name": "Count Arrays With K Matching Adjacent Elements",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-arrays-with-k-matching-adjacent-elements",
+    "difficulty": "Hard",
+    "ask": "Count length-n arrays over [1,m] with exactly k indices i where arr[i]==arr[i+1], modulo 1e9+7.",
+    "concepts": ["combinatorics", "run lengths", "modular counting"],
+    "atlas": ["J7"],
+    "hints": ["Think in runs of equal values; k matches means n-1-k transitions between different values.", "Choose positions of the k matches, then count color assignments: first element m choices, each transition m-1 choices."],
+    "pitfall": "Counting transitions instead of matches, or mishandling k=0."
+  },
+  {
+    "name": "Check If Digits Are Equal in String After Operations II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-digits-are-equal-in-string-after-operations-ii",
+    "difficulty": "Hard",
+    "ask": "For large n, repeatedly replace adjacent digits by (a+b) mod 10 until length 2; return whether the two remainders are equal.",
+    "concepts": ["binomial coefficients", "mod 10", "Pascal triangle"],
+    "atlas": ["J6", "J7"],
+    "hints": ["The final two digits are weighted sums of original digits with binomial coefficients mod 10.", "Final digits = sum_{i} C(n-2,i)*s[i] mod 10 and sum_i C(n-2,i)*s[i+1] mod 10; compare."],
+    "pitfall": "Simulating O(n^2) for n up to 10^5, or computing binomials without mod."
+  },
+  {
+    "name": "Find the Closest Palindrome",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-closest-palindrome",
+    "difficulty": "Hard",
+    "ask": "Given a string n (up to 10^18), return the closest palindromic integer string excluding n, choosing the smaller on ties.",
+    "concepts": ["palindrome construction", "candidates", "big integers"],
+    "atlas": ["J9"],
+    "hints": ["Only a few candidates near n can be closest: mirror the first half, and adjust the middle digit up/down.", "Generate candidates from the first half (mirror, +/-1 on half) plus 9...9 and 10...01 edge cases, then pick nearest with tie-break."],
+    "pitfall": "Forgetting edge cases like 1000 -> 999, or including n itself."
+  },
+  {
+    "name": "Super Palindromes",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/super-palindromes",
+    "difficulty": "Hard",
+    "ask": "Count superpalindromes (palindrome and square of a palindrome) in [left,right] up to 10^18.",
+    "concepts": ["palindrome enumeration", "square check", "range counting"],
+    "atlas": ["J9"],
+    "hints": ["The square root of a 10^18 number is at most 10^9; enumerate palindromic roots up to 10^9.", "Generate palindromes up to sqrt(right), square each, check palindrome and range; count."],
+    "pitfall": "Enumerating palindromes up to right instead of sqrt(right), or overflow when squaring."
+  },
+  {
+    "name": "Sum Multiples",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-multiples",
+    "difficulty": "Easy",
+    "ask": "Return the sum of integers in [1,n] divisible by 3, 5, or 7.",
+    "concepts": ["inclusion-exclusion", "arithmetic series", "multiples"],
+    "atlas": ["J7"],
+    "hints": ["Sum of multiples of d up to n is d * (1+...+floor(n/d)); combine 3,5,7 with inclusion-exclusion.", "Compute sum3+sum5+sum7 - sum15 - sum21 - sum35 + sum105."],
+    "pitfall": "Double-counting numbers divisible by multiple of 3,5,7 without inclusion-exclusion."
+  },
+  {
+    "name": "Count Good Numbers",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-good-numbers",
+    "difficulty": "Medium",
+    "ask": "Count length-n digit strings where even indices are even digits and odd indices are prime digits, modulo 1e9+7, for n up to 10^15.",
+    "concepts": ["fast exponentiation", "modular arithmetic", "digit constraints"],
+    "atlas": ["J6"],
+    "hints": ["There are 5 choices for even positions and 4 for odd; count = 5^(ceil(n/2)) * 4^(floor(n/2)) mod 1e9+7.", "Use binary exponentiation with modulus 1e9+7; handle large n via fast pow."],
+    "pitfall": "Using linear exponentiation for n up to 10^15, or miscounting even/odd position counts."
+  },
+  {
+    "name": "Number of Ways to Buy Pens and Pencils",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-ways-to-buy-pens-and-pencils",
+    "difficulty": "Medium",
+    "ask": "Given total money and pen/pencil costs, count ways to buy nonnegative quantities with total cost <= total.",
+    "concepts": ["counting", "budget", "iteration"],
+    "atlas": [],
+    "hints": ["Iterate over number of pens; for each, count pencil counts 0..floor(remaining/cost2).", "Sum floor((total - i*cost1)/cost2)+1 for i where i*cost1 <= total."],
+    "pitfall": "Forgetting the zero-quantity option or integer division rounding."
+  },
+  {
+    "name": "Count Total Number of Colored Cells",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-total-number-of-colored-cells",
+    "difficulty": "Medium",
+    "ask": "BFS-like growth from one cell on an infinite grid; return colored cell count after n minutes.",
+    "concepts": ["geometric growth", "diamond shape", "formula"],
+    "atlas": ["J9"],
+    "hints": ["The colored region is a diamond; its area grows quadratically.", "Answer = 1 + 4*(1+2+...+(n-1)) = 2*n*n - 2*n + 1."],
+    "pitfall": "Using 4*n*(n-1) without the center, or overflow for large n."
+  },
+  {
+    "name": "Make K-Subarray Sums Equal",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/make-k-subarray-sums-equal",
+    "difficulty": "Medium",
+    "ask": "On a circular array, make every length-k subarray sum equal with minimum +/-1 operations.",
+    "concepts": ["circular array", "grouping by gcd", "median"],
+    "atlas": [],
+    "hints": ["Indices i and i+k must end equal, partitioning into gcd(n,k) chains.", "For each chain, the optimal target value is its median; cost is sum of absolute deviations."],
+    "pitfall": "Ignoring the circular wraparound or using mean instead of median."
+  },
+  {
+    "name": "Maximum Element-Sum of a Complete Subset of Indices",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-element-sum-of-a-complete-subset-of-indices",
+    "difficulty": "Hard",
+    "ask": "A subset of indices is complete if any two chosen indices multiply to a perfect square; return the max sum of nums over such a subset.",
+    "concepts": ["squarefree kernel", "grouping", "max weight subset"],
+    "atlas": ["J4", "J9"],
+    "hints": ["Two indices i,j are compatible iff their squarefree parts are equal.", "Compute the squarefree kernel of each index, group indices by kernel, sum nums within each group, and take the maximum group sum."],
+    "pitfall": "Grouping by the full index instead of its squarefree part, or mishandling index 1."
+  }
+]

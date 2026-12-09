@@ -1,0 +1,1147 @@
+[
+  {
+    "name": "Range Addition",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/range-addition",
+    "difficulty": "Medium",
+    "ask": "Given a length and a list of [start, end, increment] updates applied to an initially zero array, return the final array after all range increments.",
+    "concepts": [
+      "difference array",
+      "range updates",
+      "prefix reconstruction"
+    ],
+    "atlas": [
+      "A12"
+    ],
+    "hints": [
+      "Many range increments followed by one final read suggests an O(1)-per-update structure instead of touching every index.",
+      "Record +v at the start index and -v just past the end index, then one prefix-sum pass reconstructs each position's total."
+    ],
+    "pitfall": "Off-by-one at the right boundary: subtract at end+1, not end, or the last element of each range is missed."
+  },
+  {
+    "name": "Maximum Sum of Two Non-Overlapping Subarrays",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-sum-of-two-non-overlapping-subarrays",
+    "difficulty": "Medium",
+    "ask": "Given nums plus two lengths firstLen and secondLen, find the maximum total sum of two disjoint contiguous subarrays of those exact lengths (in either order).",
+    "concepts": [
+      "prefix sums",
+      "running best segment",
+      "two-pass scan"
+    ],
+    "atlas": [
+      "A11",
+      "A18"
+    ],
+    "hints": [
+      "A fixed-length subarray sum is a prefix difference; the two segments never overlap, so one must end before the other starts.",
+      "Sweep while keeping the best single-segment sum seen so far on one side, then combine it with the current segment on the other side."
+    ],
+    "pitfall": "Trying both orders is fine, but forgetting to require a gap between segments double-counts overlapping windows."
+  },
+  {
+    "name": "Partition Array Into Three Parts With Equal Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/partition-array-into-three-parts-with-equal-sum",
+    "difficulty": "Easy",
+    "ask": "Given arr, decide whether it can be split into three non-empty contiguous parts whose sums are all equal.",
+    "concepts": [
+      "prefix sum",
+      "total divisible by 3",
+      "two cut points"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "If the total sum is not divisible by 3 the answer is immediately false; otherwise each part must sum to total/3.",
+      "Scan left to right tracking running sum; the first time it hits the target marks a candidate first cut, and a second hit before the last element completes the partition."
+    ],
+    "pitfall": "Accepting a cut at the very last element leaves an empty third part; require the second cut to leave at least one element."
+  },
+  {
+    "name": "Split Array with Equal Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/split-array-with-equal-sum",
+    "difficulty": "Hard",
+    "ask": "Given nums, return true if indices i<j<k (with gaps) split it into four contiguous subarrays of equal sum.",
+    "concepts": [
+      "prefix sums",
+      "hash set of left sums",
+      "four-way split"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "All four gaps must share one sum equal to total/4, so total must be divisible by 4.",
+      "Build the set of prefix sums representing a valid first gap, then scan for a second gap whose left and right sums both appear in that set."
+    ],
+    "pitfall": "The split indices need gap elements between them (i+1<j and j+1<k<n-1); off-by-one boundaries invalidate otherwise valid splits."
+  },
+  {
+    "name": "Number of Submatrices That Sum to Target",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-submatrices-that-sum-to-target",
+    "difficulty": "Hard",
+    "ask": "Given a 2D matrix and target, count non-empty submatrices whose element sum equals target.",
+    "concepts": [
+      "2D prefix sums",
+      "column compression",
+      "hash map of row-prefix sums"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Fix top and bottom rows, collapse the columns between them into a 1D array of column sums, reducing to counting subarrays summing to target.",
+      "On that 1D array run the prefix-sum plus hash-map sweep, reusing the {0:1} initialization for each row pair."
+    ],
+    "pitfall": "Recomputing the 1D prefix from scratch per (top,bottom) pair is O(n^3); accumulate column sums incrementally as bottom moves down."
+  },
+  {
+    "name": "Remove Zero Sum Consecutive Nodes from Linked List",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/remove-zero-sum-consecutive-nodes-from-linked-list",
+    "difficulty": "Medium",
+    "ask": "Given a linked list head, repeatedly delete consecutive node sequences summing to zero and return the new head.",
+    "concepts": [
+      "prefix sum on linked list",
+      "hash map of first occurrence",
+      "dummy head"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "A consecutive subsequence sums to zero exactly when two prefix sums along the list are equal.",
+      "Walk once keeping a map from prefix sum to node; when a prefix repeats, splice out the nodes between the two occurrences."
+    ],
+    "pitfall": "Forgetting a dummy head before node 0 loses the ability to delete a zero-sum prefix starting at the head."
+  },
+  {
+    "name": "Longest Well-Performing Interval",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-well-performing-interval",
+    "difficulty": "Medium",
+    "ask": "Given daily hours, a day is tiring if strictly more than 8 hours; find the longest contiguous interval where tiring days strictly outnumber non-tiring days.",
+    "concepts": [
+      "transform to +1/-1",
+      "prefix sum",
+      "first-occurrence map for longest"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Replace each day with +1 if tiring else -1; the condition becomes 'subarray sum > 0'.",
+      "For longest positive sum, store the FIRST index of each prefix value and, at each position, look up the earliest prefix that is one less than current."
+    ],
+    "pitfall": "Using a frequency map (counts) instead of a first-index map yields counts, not maximum length."
+  },
+  {
+    "name": "XOR Queries of a Subarray",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/xor-queries-of-a-subarray",
+    "difficulty": "Medium",
+    "ask": "Given arr and queries [left, right], return the XOR of elements from left to right inclusive for each query.",
+    "concepts": [
+      "prefix XOR",
+      "O(1) range query",
+      "inclusive bounds"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "XOR is its own inverse (a ^ a = 0), so a range XOR telescopes like a sum.",
+      "Build prefix XOR P with P[0]=0 and P[i+1]=P[i]^arr[i]; answer for [l,r] is P[r+1]^P[l]."
+    ],
+    "pitfall": "Off-by-one in prefix indexing: range [l,r] needs P[r+1] XOR P[l], not P[r] XOR P[l-1]."
+  },
+  {
+    "name": "Max Side Length of a Square With Sum at Most Threshold",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/max-side-length-of-a-square-with-sum-at-most-threshold",
+    "difficulty": "Medium",
+    "ask": "Given matrix and threshold, return the largest square subgrid whose sum is <= threshold (0 if none).",
+    "concepts": [
+      "2D prefix sums",
+      "square sum in O(1)",
+      "binary search on side length"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "A square's sum is a 2D prefix inclusion-exclusion in O(1), so feasibility of a given side length is cheap.",
+      "Side length is monotonic (if side s fits, so does s-1); binary search s and check any s x s window."
+    ],
+    "pitfall": "Forgetting the 2D inclusion-exclusion overlap term double-counts the corner cell."
+  },
+  {
+    "name": "Minimum Deletions to Make String Balanced",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-deletions-to-make-string-balanced",
+    "difficulty": "Medium",
+    "ask": "Given a string of 'a' and 'b', delete the minimum characters so no 'b' appears before an 'a' (all a's before all b's).",
+    "concepts": [
+      "prefix counts",
+      "split point",
+      "min deletions"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "A balanced string is a's then b's; choose a split point where everything left is a and everything right is b.",
+      "For each split, deletions = (b's left of split) + (a's right of split); prefix counts make this O(n)."
+    ],
+    "pitfall": "Only checking the middle split misses cases where all a's or all b's are deleted."
+  },
+  {
+    "name": "Max Non-Overlapping Subarrays With Sum Equal to Target",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/max-non-overlapping-subarrays-with-sum-equal-to-target",
+    "difficulty": "Medium",
+    "ask": "Given nums and target, return the maximum number of disjoint non-empty subarrays each summing to target.",
+    "concepts": [
+      "prefix sum",
+      "greedy reset",
+      "hash of seen prefixes"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Whenever a prefix equals a previously seen prefix + target, a valid subarray ends here; greedily counting it and resetting the seen set maximizes count.",
+      "Resetting the prefix map after each found subarray prevents overlapping matches."
+    ],
+    "pitfall": "Not resetting the seen-prefix set after a match lets a later subarray overlap the counted one."
+  },
+  {
+    "name": "Sum of Absolute Differences in a Sorted Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-absolute-differences-in-a-sorted-array",
+    "difficulty": "Medium",
+    "ask": "Given sorted nums, return result[i] = sum over j of |nums[i] - nums[j]|.",
+    "concepts": [
+      "prefix sums",
+      "left/right split",
+      "sorted order"
+    ],
+    "atlas": [
+      "A11",
+      "A18"
+    ],
+    "hints": [
+      "For sorted nums, elements left of i are <= nums[i] and right are >=, so the absolute sum splits into two prefix aggregates.",
+      "result[i] = nums[i]*i - prefix[i] + (suffix[i+1] - nums[i]*(n-1-i))."
+    ],
+    "pitfall": "Computing each result independently is O(n^2); the prefix sums make it O(n)."
+  },
+  {
+    "name": "Minimum Moves to Make Array Complementary",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-moves-to-make-array-complementary",
+    "difficulty": "Medium",
+    "ask": "Given even-length nums and limit, in one move replace any element with 1..limit; make nums[i]+nums[n-1-i] constant for all i with fewest moves.",
+    "concepts": [
+      "difference array",
+      "range cost counting",
+      "pair sums"
+    ],
+    "atlas": [
+      "A12"
+    ],
+    "hints": [
+      "For each mirrored pair, the cost as a function of target sum X is 0, 1, or 2 over intervals of X; aggregate these as range updates.",
+      "A difference array over possible X (2..2*limit) accumulates how many pairs need 0/1/2 moves, then pick the X minimizing total."
+    ],
+    "pitfall": "Range boundaries for the 1-move and 2-move intervals are off by one; misplacing them shifts the optimal X."
+  },
+  {
+    "name": "Check if All the Integers in a Range Are Covered",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/check-if-all-the-integers-in-a-range-are-covered",
+    "difficulty": "Easy",
+    "ask": "Given intervals ranges and [left, right], return true if every integer in [left, right] is covered by at least one interval.",
+    "concepts": [
+      "difference array",
+      "range coverage",
+      "prefix sum"
+    ],
+    "atlas": [
+      "A12"
+    ],
+    "hints": [
+      "Mark +1 at start and -1 at end+1 for each interval, then prefix-sum to get coverage counts.",
+      "Any position in [left, right] with count 0 means not fully covered."
+    ],
+    "pitfall": "Intervals are inclusive on both ends; the -1 must go at end+1, not end."
+  },
+  {
+    "name": "Change Min Characters to Meet One of Three Conditions",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/change-min-characters-to-meet-one-of-three-conditions",
+    "difficulty": "Medium",
+    "ask": "Given strings a and b, find the minimum changes so at least one holds: all a chars < all b chars, all b chars < all a chars, or both use a single shared letter.",
+    "concepts": [
+      "prefix counts",
+      "alphabet split",
+      "cost per condition"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "For the ordering conditions, try each split letter c: cost = count of a-chars >= c plus count of b-chars <= c, using prefix sums over the 26 letters.",
+      "The third condition cost = len(a)+len(b) - max over letters of (count in a + count in b)."
+    ],
+    "pitfall": "Forgetting the 'strictly smaller' boundary means a char equal to the split letter is counted on the wrong side."
+  },
+  {
+    "name": "Sum of Floored Pairs",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-floored-pairs",
+    "difficulty": "Hard",
+    "ask": "Given nums, compute the sum over all ordered pairs (i, j) of floor(nums[i] / nums[j]) mod 1e9+7.",
+    "concepts": [
+      "value-frequency counts",
+      "prefix sums over values",
+      "floor-division buckets"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Group by value frequencies; for each divisor value d, count how many numerators fall in each floor-quotient bucket using prefix sums over value counts.",
+      "Iterate quotient q and use the numerator range [q*d, (q+1)*d - 1]."
+    ],
+    "pitfall": "Iterating all pairs is O(n^2); bucketing by quotient keeps it O(maxVal log maxVal)."
+  },
+  {
+    "name": "Sum Of Special Evenly-Spaced Elements In Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-special-evenly-spaced-elements-in-array",
+    "difficulty": "Hard",
+    "ask": "Given nums and queries [x, y], for each return the sum of nums[x], nums[x+y], nums[x+2y], ... mod 1e9+7.",
+    "concepts": [
+      "arithmetic-progression queries",
+      "prefix per step",
+      "small-step memoization"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "For large step y, just walk the progression (few terms); for small y, precompute sums grouped by remainder mod y.",
+      "Threshold around sqrt(n) balances the two cases."
+    ],
+    "pitfall": "Walking every query naively is O(n) per query and TLEs when y is small and many queries exist."
+  },
+  {
+    "name": "Brightest Position on Street",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/brightest-position-on-street",
+    "difficulty": "Medium",
+    "ask": "Given lamps at positions with ranges, return the coordinate with maximum brightness (smallest coordinate on tie).",
+    "concepts": [
+      "difference array",
+      "interval +range/-range",
+      "sweep for max"
+    ],
+    "atlas": [
+      "A12"
+    ],
+    "hints": [
+      "Each lamp adds +1 on [pos-range, pos+range]; record +1 at the left boundary and -1 just past the right boundary.",
+      "Sweep accumulating brightness and track the position where it first reaches the running max (ties -> smallest)."
+    ],
+    "pitfall": "Coordinates can be negative and large; coordinate-compress or use a map keyed by boundary positions."
+  },
+  {
+    "name": "Widest Pair of Indices With Equal Range Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/widest-pair-of-indices-with-equal-range-sum",
+    "difficulty": "Medium",
+    "ask": "Given binary nums1 and nums2 of length n, find the maximum j-i+1 such that sum(nums1[i..j]) equals sum(nums2[i..j]).",
+    "concepts": [
+      "prefix difference",
+      "longest subarray sum 0",
+      "first-occurrence map"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Equal range sums <=> the sum of (nums1 - nums2) over [i, j] is 0.",
+      "Longest zero-sum subarray: store the first index of each prefix of the difference array, initialized with prefix 0 at -1."
+    ],
+    "pitfall": "Storing counts instead of first index yields a count, not the widest pair."
+  },
+  {
+    "name": "Average Height of Buildings in Each Segment",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/average-height-of-buildings-in-each-segment",
+    "difficulty": "Medium",
+    "ask": "Given buildings [start, end, height) over half-open intervals, return merged segments with constant average height covering all covered points.",
+    "concepts": [
+      "sweep line",
+      "running sum and count",
+      "segment boundaries"
+    ],
+    "atlas": [
+      "A12"
+    ],
+    "hints": [
+      "Events at starts (+height, +1) and ends (-height, -1); sort by coordinate, processing ends before starts on ties.",
+      "Between consecutive event coordinates the average is constant; merge adjacent segments with equal average."
+    ],
+    "pitfall": "Half-open intervals mean a building ending at x does not cover x; process its removal before evaluating x."
+  },
+  {
+    "name": "Find the Student that Will Replace the Chalk",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-student-that-will-replace-the-chalk",
+    "difficulty": "Medium",
+    "ask": "n students consume chalk[i] per problem cyclically starting with k chalk; return the index who finds insufficient chalk.",
+    "concepts": [
+      "prefix sums",
+      "modulo total",
+      "binary search"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Total chalk per full round = sum(chalk); subtract whole rounds from k first.",
+      "With remaining chalk, walk (or binary search) the prefix sums to find the first student whose cumulative need exceeds the remainder."
+    ],
+    "pitfall": "A student replaces chalk only when remaining is strictly less than their need; equality means they can finish."
+  },
+  {
+    "name": "Count Positions on Street With Required Brightness",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-positions-on-street-with-required-brightness",
+    "difficulty": "Medium",
+    "ask": "n positions, lamps with ranges, and per-position required brightness; count positions whose actual brightness meets the requirement.",
+    "concepts": [
+      "difference array",
+      "brightness per position",
+      "compare to requirement"
+    ],
+    "atlas": [
+      "A12"
+    ],
+    "hints": [
+      "Apply range +1/-1 updates for each lamp (clamped to [0, n-1]), then prefix-sum to get brightness[i].",
+      "Count i where brightness[i] >= requirement[i]."
+    ],
+    "pitfall": "Lamp ranges must be clamped to valid positions before applying the difference update."
+  },
+  {
+    "name": "All Divisions With the Highest Score of a Binary Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/all-divisions-with-the-highest-score-of-a-binary-array",
+    "difficulty": "Medium",
+    "ask": "For binary nums, split at i; score = zeros in left + ones in right; return all i achieving the max score.",
+    "concepts": [
+      "prefix counts",
+      "division score",
+      "max tracking"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Prefix counts of zeros and suffix counts of ones make the score for every split O(1).",
+      "Track the maximum score and collect every index that reaches it, including i=0 and i=n."
+    ],
+    "pitfall": "Forgetting the empty-side splits (i=0 and i=n) misses valid maxima."
+  },
+  {
+    "name": "Count Subarrays With More Ones Than Zeros",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-subarrays-with-more-ones-than-zeros",
+    "difficulty": "Medium",
+    "ask": "Given binary nums, count subarrays with strictly more 1s than 0s, mod 1e9+7.",
+    "concepts": [
+      "transform 0->-1",
+      "prefix sums",
+      "count inversions"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Map 0 to -1 and 1 to +1; the condition becomes prefix[j] > prefix[i-1].",
+      "Count pairs (i < j) with P[j] > P[i] via merge sort or a Fenwick tree over compressed prefix values."
+    ],
+    "pitfall": "Using a hash map of exact prefix equality counts equal sums, not strictly greater."
+  },
+  {
+    "name": "Stamping the Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/stamping-the-grid",
+    "difficulty": "Hard",
+    "ask": "Given a binary grid and stamp dimensions, can every 0 cell be covered by at least one stamp that fits and avoids 1 cells?",
+    "concepts": [
+      "2D prefix sums",
+      "stamp feasibility",
+      "difference coverage"
+    ],
+    "atlas": [
+      "A12"
+    ],
+    "hints": [
+      "A stamp placement is valid only if its rectangle contains no 1; use a 2D prefix sum to test each candidate top-left in O(1).",
+      "Mark valid placements with a 2D difference array, then verify every 0 cell has coverage >= 1."
+    ],
+    "pitfall": "Checking only that each empty cell could be covered, without ensuring the stamp rectangle avoids 1s, overcounts."
+  },
+  {
+    "name": "Maximum Number of Ways to Partition an Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-ways-to-partition-an-array",
+    "difficulty": "Hard",
+    "ask": "Given nums and k, you may replace at most one element with k; maximize the number of pivot indices where prefix sum equals suffix sum.",
+    "concepts": [
+      "prefix sums",
+      "frequency map",
+      "delta adjustment"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Without changes, count pivots where 2*prefix == total; replacing position p changes total by (k - nums[p]) and affects pivots on either side.",
+      "Precompute left/right frequency of prefix sums, then for each candidate p update counts in O(1) and evaluate."
+    ],
+    "pitfall": "Forgetting the option of making no change (the 'unchanged' case) loses a valid maximum."
+  },
+  {
+    "name": "Apply Operations to Make All Array Elements Zero",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/apply-operations-to-make-all-array-elements-zero",
+    "difficulty": "Medium",
+    "ask": "Given nums and k, can repeated ops of subtracting 1 from any length-k contiguous subarray make all elements zero?",
+    "concepts": [
+      "difference array",
+      "greedy left-to-right",
+      "feasibility"
+    ],
+    "atlas": [
+      "A12"
+    ],
+    "hints": [
+      "Process left to right: the number of operations starting at i is forced by the current residual at i.",
+      "Apply each forced count via a difference array and fail if any residual goes negative or the tail cannot be cleared."
+    ],
+    "pitfall": "Allowing operations to start beyond n-k leaves trailing elements that can never be zeroed."
+  },
+  {
+    "name": "Count Subarrays With Median K",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-subarrays-with-median-k",
+    "difficulty": "Hard",
+    "ask": "Given distinct nums and k, count non-empty subarrays whose median (left-middle for even length) equals k.",
+    "concepts": [
+      "transform relative to k",
+      "prefix balance",
+      "hash counts"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Map values < k to -1 and > k to +1, k to 0; a subarray has median k iff its transformed sum is 0 or 1 depending on parity.",
+      "Count prefix sums with the right offset using a hash map, handling the two parity cases."
+    ],
+    "pitfall": "Ignoring the left-middle median definition for even lengths miscounts by one in the balance condition."
+  },
+  {
+    "name": "Increment Submatrices by One",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/increment-submatrices-by-one",
+    "difficulty": "Medium",
+    "ask": "Given an n x n zero matrix and queries [r1, c1, r2, c2], increment each cell in the rectangle by 1 and return the final matrix.",
+    "concepts": [
+      "2D difference array",
+      "rectangle updates",
+      "2D prefix reconstruction"
+    ],
+    "atlas": [
+      "A12"
+    ],
+    "hints": [
+      "A 2D range add: diff[r1][c1]+=1, diff[r1][c2+1]-=1, diff[r2+1][c1]-=1, diff[r2+1][c2+1]+=1.",
+      "Two prefix passes (rows then columns, or a 2D pass) reconstruct the final matrix."
+    ],
+    "pitfall": "Missing the +1 at the bottom-right corner of the diff leaves the last row/column of each rectangle un-updated."
+  },
+  {
+    "name": "Number of Divisible Substrings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-divisible-substrings",
+    "difficulty": "Medium",
+    "ask": "Map letters to digits (a,b=1; c,d,e=2; ...); count substrings whose digit-sum is divisible by its length.",
+    "concepts": [
+      "prefix sums",
+      "divisibility by length",
+      "bucketed remainders"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "For each possible length L, a substring is valid when (prefix[r+1]-prefix[l]) % L == 0, i.e. prefix[r+1] congruent prefix[l] mod L.",
+      "Group prefix values by remainder mod L for each L; n <= 2000 allows O(n^2)."
+    ],
+    "pitfall": "Checking divisibility by the substring length, not by a fixed modulus; the modulus varies per substring."
+  },
+  {
+    "name": "Minimum Sum of Mountain Triplets II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-sum-of-mountain-triplets-ii",
+    "difficulty": "Medium",
+    "ask": "Given nums, find the minimum nums[i]+nums[j]+nums[k] with i<j<k and nums[i], nums[k] < nums[j] (mountain).",
+    "concepts": [
+      "prefix minimum",
+      "suffix minimum",
+      "two-pass scan"
+    ],
+    "atlas": [
+      "A11",
+      "A18"
+    ],
+    "hints": [
+      "For each middle j, the best left is the minimum value before j and the best right is the minimum after j.",
+      "Precompute prefixMin and suffixMin in two passes, then combine in a third."
+    ],
+    "pitfall": "Using prefix sum instead of prefix minimum conflates sum with min and gives wrong candidates."
+  },
+  {
+    "name": "Count Beautiful Substrings I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-beautiful-substrings-i",
+    "difficulty": "Medium",
+    "ask": "Given s and k, count substrings with vowels == consonants and (vowels * consonants) % k == 0.",
+    "concepts": [
+      "prefix balance",
+      "vowel/consonant transform",
+      "hash map of pairs"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Transform vowel +1, consonant -1; equal counts mean the prefix balance repeats.",
+      "The product condition depends on the count magnitude; track (balance, count) pairs and check divisibility."
+    ],
+    "pitfall": "Forgetting that product divisibility by k requires the count magnitude, not just the balance."
+  },
+  {
+    "name": "Minimum Levels to Gain More Points",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-levels-to-gain-more-points",
+    "difficulty": "Medium",
+    "ask": "Binary possible array; Alice takes a prefix, Bob the suffix (both non-empty); find the minimum prefix length for Alice's sum > Bob's.",
+    "concepts": [
+      "prefix sums",
+      "total sum",
+      "linear scan"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Let total = sum; Alice's sum after i levels = prefix[i]; Bob's = total - prefix[i]; need prefix[i] > total - prefix[i].",
+      "Scan i from 1 to n-1 and return the first i satisfying 2*prefix[i] > total."
+    ],
+    "pitfall": "Allowing Alice to take all levels leaves Bob with none, which is invalid."
+  },
+  {
+    "name": "Find the N-th Value After K Seconds",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-n-th-value-after-k-seconds",
+    "difficulty": "Medium",
+    "ask": "Array of n ones; each second a[i] becomes sum of a[0..i] from the previous second; return a[n-1] after k seconds mod 1e9+7.",
+    "concepts": [
+      "repeated prefix sums",
+      "stars and bars",
+      "combinatorics"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "After k seconds, a[n-1] = C(n+k-2, k) (stars and bars) for this recurrence.",
+      "Compute the binomial coefficient mod 1e9+7 with factorials or iterative multiplication."
+    ],
+    "pitfall": "Simulating k*n seconds naively is O(nk) and may TLE; use the closed form."
+  },
+  {
+    "name": "Count Submatrices From Top-Left With Sum Less Than k",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-submatrices-from-top-left-with-sum-less-than-k",
+    "difficulty": "Medium",
+    "ask": "Given grid and k, count submatrices anchored at the top-left cell [0,0] with sum <= k.",
+    "concepts": [
+      "2D prefix sums",
+      "anchored submatrices",
+      "O(mn) scan"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Every such submatrix is defined by its bottom-right (r, c); its sum is a 2D prefix value.",
+      "Iterate all (r, c) and count those with prefix[r+1][c+1] <= k."
+    ],
+    "pitfall": "Counting arbitrary submatrices instead of those anchored at (0,0) overcounts."
+  },
+  {
+    "name": "Number of Same-End Substrings",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-same-end-substrings",
+    "difficulty": "Medium",
+    "ask": "Given s and queries [l, r], count substrings within s[l..r] whose first and last chars are equal.",
+    "concepts": [
+      "prefix counts per character",
+      "query aggregation",
+      "combinatorics"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "For a fixed char c, number of same-end substrings in a range = C(count_c, 2) + count_c (single chars count too).",
+      "Prefix counts per letter answer each query in O(26)."
+    ],
+    "pitfall": "Forgetting single-character substrings (which trivially have equal ends) undercounts."
+  },
+  {
+    "name": "Equal Sum Grid Partition I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/equal-sum-grid-partition-i",
+    "difficulty": "Medium",
+    "ask": "Given an m x n grid, can a single horizontal or vertical cut split it into two non-empty rectangles of equal sum?",
+    "concepts": [
+      "2D prefix sums",
+      "row/column cut sums",
+      "total/2 check"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Total must be even; target = total/2.",
+      "Check each horizontal cut: prefix row sum == target; each vertical cut: prefix col sum == target."
+    ],
+    "pitfall": "Checking cuts only between rows/columns but forgetting the cut must leave both sides non-empty."
+  },
+  {
+    "name": "Minimum Array Changes to Make Differences Equal",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-array-changes-to-make-differences-equal",
+    "difficulty": "Medium",
+    "ask": "Given even nums and k, replace elements with 0..k so every pair (i, n-1-i) has the same absolute difference X; minimize replacements.",
+    "concepts": [
+      "difference array",
+      "pair cost intervals",
+      "optimal X"
+    ],
+    "atlas": [
+      "A12"
+    ],
+    "hints": [
+      "For each mirrored pair, cost as a function of target difference X is 0/1/2 over intervals of X (0..k).",
+      "Aggregate with a difference array over X and pick the minimum total cost."
+    ],
+    "pitfall": "The 0-cost and 1-cost intervals for a pair depend on both nums[i] and nums[n-1-i]; both must be considered."
+  },
+  {
+    "name": "Longest Balanced Substring II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-balanced-substring-ii",
+    "difficulty": "Medium",
+    "ask": "Given s of a, b, c, find the longest substring where all distinct characters present have equal frequency.",
+    "concepts": [
+      "prefix counts",
+      "equality of frequencies",
+      "hash of count tuples"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Track counts of a, b, c; a substring is balanced when the non-zero counts among them are all equal.",
+      "Encode state as (count_a - count_b, count_a - count_c) and use a first-occurrence map for longest."
+    ],
+    "pitfall": "Tracking only two of the three differences loses the case where a character is absent."
+  },
+  {
+    "name": "Equal Sum Grid Partition II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/equal-sum-grid-partition-ii",
+    "difficulty": "Hard",
+    "ask": "Given grid, a single horizontal/vertical cut into two non-empty rectangles; may remove at most one cell from one side to equalize sums; is it possible?",
+    "concepts": [
+      "2D prefix sums",
+      "cut sums",
+      "one-cell removal"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "For each cut, check if sums already equal, or if removing one cell from the heavier side can balance (cell value = difference) while keeping connectivity/non-empty.",
+      "Precompute prefix sums to get rectangle sums and candidate cell values in O(1)."
+    ],
+    "pitfall": "Removing a cell must leave its subgrid non-empty and 4-connected; boundary cells are the only safe removals in many cases."
+  },
+  {
+    "name": "Find the Smallest Balanced Index",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-the-smallest-balanced-index",
+    "difficulty": "Medium",
+    "ask": "Given positive nums, find the smallest i where sum of elements left of i equals product of elements right of i.",
+    "concepts": [
+      "prefix sum",
+      "suffix product",
+      "two-pass scan"
+    ],
+    "atlas": [
+      "A11",
+      "A18"
+    ],
+    "hints": [
+      "Left sum increases left-to-right; right product can be maintained right-to-left.",
+      "Scan left to right, maintaining right product decrementally (divide by nums[i] when moving i), and compare."
+    ],
+    "pitfall": "Product can overflow; use big integers, and handle boundary cases (left sum 0 at i=0, right product 1 at last index)."
+  },
+  {
+    "name": "Find Maximum Balanced XOR Subarray Length",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/find-maximum-balanced-xor-subarray-length",
+    "difficulty": "Medium",
+    "ask": "Given nums, find the max length of a contiguous subarray with XOR sum 0 and equal count of even and odd numbers.",
+    "concepts": [
+      "prefix XOR",
+      "parity balance",
+      "combined hash key"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "XOR sum 0 means prefix XOR repeats; equal even/odd means prefix parity (even count - odd count) repeats.",
+      "Combine both into a single key (prefixXOR, parityBalance) and store first index; max distance between equal keys."
+    ],
+    "pitfall": "Storing the two conditions in separate maps doesn't ensure both hold simultaneously; they must share one key."
+  },
+  {
+    "name": "Count Subarrays With Majority Element I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-subarrays-with-majority-element-i",
+    "difficulty": "Medium",
+    "ask": "Given nums and target, count non-empty contiguous subarrays where target appears strictly more than floor(k/2) times (k = subarray length).",
+    "concepts": [
+      "transform relative to target",
+      "prefix sums",
+      "constraint on target positions"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Map target to +1 and other values to -1; the condition becomes subarray sum > 0.",
+      "For each right endpoint, count left endpoints with prefix < current prefix; n <= 1000 allows O(n^2) or Fenwick."
+    ],
+    "pitfall": "The +1/-1 transform ensures target majority; subarrays without target are correctly excluded because their sum cannot be positive."
+  },
+  {
+    "name": "Smallest Stable Index II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-stable-index-ii",
+    "difficulty": "Medium",
+    "ask": "Given nums and k, find the smallest i such that (max of nums[0..i]) - (min of nums[i..n-1]) <= k.",
+    "concepts": [
+      "prefix maximum",
+      "suffix minimum",
+      "two-pass scan"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "Precompute prefixMax[i] and suffixMin[i] in two passes.",
+      "Scan i from 0 upward and return the first where prefixMax[i] - suffixMin[i] <= k."
+    ],
+    "pitfall": "The suffix minimum must include index i itself (nums[i..n-1]), not i+1."
+  },
+  {
+    "name": "Smallest Stable Index I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-stable-index-i",
+    "difficulty": "Easy",
+    "ask": "Given nums and k, find the smallest i with prefix-max minus suffix-min <= k (n <= 100).",
+    "concepts": [
+      "prefix maximum",
+      "suffix minimum",
+      "brute force acceptable"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "With n <= 100, an O(n^2) scan recomputing max/min per i is acceptable; for larger n precompute prefix/suffix arrays.",
+      "Return the first i satisfying the condition, or -1."
+    ],
+    "pitfall": "Off-by-one in the suffix range (must start at i, not i+1)."
+  },
+  {
+    "name": "Minimum Cost to Move Between Indices",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-cost-to-move-between-indices",
+    "difficulty": "Medium",
+    "ask": "Given strictly increasing nums and queries [l, r], move between adjacent indices with cost 1 if the neighbor is closest else |diff|; return min total cost per query.",
+    "concepts": [
+      "prefix sums",
+      "edge costs",
+      "range sum queries"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "For each adjacent pair compute its cost; the min cost between l and r is the sum of edge costs along the unique path (no shortcuts).",
+      "Prefix-sum the edge costs for O(1) per query."
+    ],
+    "pitfall": "Closest neighbor is determined by comparing both adjacent gaps; at boundaries only one neighbor exists."
+  },
+  {
+    "name": "Count Subarrays With Even Odd Ratio I",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-subarrays-with-even-odd-ratio-i",
+    "difficulty": "Medium",
+    "ask": "Given nums, a, b, count subarrays with at least one odd and even_count * b <= odd_count * a.",
+    "concepts": [
+      "prefix counts",
+      "inequality transform",
+      "O(n^2) scan"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Condition is b*E <= a*O; rewrite using prefix counts of evens and odds.",
+      "With n <= 1000, an O(n^2) scan over all subarrays is acceptable."
+    ],
+    "pitfall": "Forgetting the 'at least one odd' requirement counts all-even subarrays incorrectly."
+  },
+  {
+    "name": "Valid Subarrays With Matching Sum Digits II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/valid-subarrays-with-matching-sum-digits-ii",
+    "difficulty": "Hard",
+    "ask": "Given nums and x, count contiguous subarrays whose sum's first and last decimal digits both equal x.",
+    "concepts": [
+      "prefix sums",
+      "digit extraction",
+      "hashing by prefix"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "A subarray sum = prefix[r+1] - prefix[l]; check its first and last digits.",
+      "With n <= 1e5, group prefixes by value modulo powers of 10 and by magnitude."
+    ],
+    "pitfall": "The sum can be large; extract digits via string or modulo, not by assuming fixed width."
+  },
+  {
+    "name": "How Many Numbers Are Smaller Than the Current Number",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/how-many-numbers-are-smaller-than-the-current-number",
+    "difficulty": "Easy",
+    "ask": "Given nums, for each element return the count of other elements strictly smaller than it.",
+    "concepts": [
+      "counting sort",
+      "prefix counts",
+      "value compression"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Count frequencies of each value, then prefix-sum counts to know how many values are strictly smaller.",
+      "Answer for value v is the prefix count just below v."
+    ],
+    "pitfall": "Not handling duplicates: equal values are not 'strictly smaller'."
+  },
+  {
+    "name": "Maximize the Beauty of the Garden",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximize-the-beauty-of-the-garden",
+    "difficulty": "Hard",
+    "ask": "Given flowers, remove some keeping order so first and last have equal beauty and at least 2 flowers remain; maximize sum of remaining.",
+    "concepts": [
+      "prefix sums",
+      "best pair per value",
+      "interior sum"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "For each value v, pick its first and last occurrence as ends to maximize interior sum (values can be negative, so include positives only).",
+      "Beauty = flowers[first] + flowers[last] + sum of positive elements between them; precompute prefix sums of positives."
+    ],
+    "pitfall": "Including negative interior flowers reduces beauty; only add positive contributions between the chosen ends."
+  },
+  {
+    "name": "Get Biggest Three Rhombus Sums in a Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/get-biggest-three-rhombus-sums-in-a-grid",
+    "difficulty": "Medium",
+    "ask": "Given grid, return up to 3 largest distinct sums of rhombus borders (k >= 0).",
+    "concepts": [
+      "2D prefix sums (rotated)",
+      "rhombus border sum",
+      "top-3 distinct"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "A rhombus border sum can be computed via diagonal prefix sums in O(1).",
+      "Collect distinct sums in a set and return the 3 largest."
+    ],
+    "pitfall": "k = 0 degenerates to a single cell; include it as a valid rhombus."
+  },
+  {
+    "name": "Count Routes to Climb a Rectangular Grid",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-routes-to-climb-a-rectangular-grid",
+    "difficulty": "Hard",
+    "ask": "Given grid of '.'/'#' and d, count top-to-bottom climbing routes moving up with row non-increasing and step distance <= d.",
+    "concepts": [
+      "DP",
+      "prefix sums for transitions",
+      "obstacle handling"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "dp[r][c] = number of ways to reach (r, c) from the bottom; transitions come from cells within Euclidean distance d in lower rows.",
+      "Use prefix sums or sliding windows to aggregate transitions efficiently."
+    ],
+    "pitfall": "Allowing revisiting cells violates 'distinct cells'; the non-increasing row condition prevents cycles."
+  },
+  {
+    "name": "Longest Balanced Substring After One Swap",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/longest-balanced-substring-after-one-swap",
+    "difficulty": "Medium",
+    "ask": "Given binary s, at most one swap of two chars; find the max balanced substring (equal 0s and 1s).",
+    "concepts": [
+      "prefix balance",
+      "one swap allowance",
+      "hash of first occurrence"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Without swaps, longest balanced substring uses a first-occurrence map of prefix balance (0).",
+      "With one swap, a swap can fix a balance mismatch of +/-2; track positions of the needed prefix values."
+    ],
+    "pitfall": "Swapping characters outside the chosen substring doesn't help; the swap must be within or affect the substring."
+  },
+  {
+    "name": "Concatenate Non-Zero Digits and Multiply by Sum II",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/concatenate-non-zero-digits-and-multiply-by-sum-ii",
+    "difficulty": "Medium",
+    "ask": "For queries [l, r], remove zeros from s[l..r], concatenate remaining digits into x, return (x * sum_digits(x)) mod 1e9+7.",
+    "concepts": [
+      "prefix sums",
+      "modular big number",
+      "range queries"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Maintain prefix counts of non-zero digits and prefix value of the concatenated number mod 1e9+7.",
+      "For a range, combine non-zero digits' contribution using powers of 10 based on counts before/within range."
+    ],
+    "pitfall": "Leading zeros are removed before forming x; the number's length is the count of non-zero digits in range, not r-l+1."
+  },
+  {
+    "name": "Count of Unfinished Tasks After Each Shift",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-of-unfinished-tasks-after-each-shift",
+    "difficulty": "Medium",
+    "ask": "Tasks with durations, shifts with capacities; tasks resume across shifts and reset when all done; return unfinished task count after each shift.",
+    "concepts": [
+      "prefix sums",
+      "cyclic processing",
+      "two pointers"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Maintain a pointer into tasks and remaining time; when a shift exhausts time, record unfinished count.",
+      "When all tasks finish mid-shift, reset to task 0 for the next shift."
+    ],
+    "pitfall": "Not resetting progress when a shift completes all tasks makes subsequent shifts wrong."
+  },
+  {
+    "name": "Maximum Number of Intersections on the Chart",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-number-of-intersections-on-the-chart",
+    "difficulty": "Hard",
+    "ask": "Given y array (no adjacent equals), a horizontal line; return the max number of segment intersections.",
+    "concepts": [
+      "sweep line",
+      "event counting",
+      "parity of crossings"
+    ],
+    "atlas": [
+      "A12"
+    ],
+    "hints": [
+      "Each segment between (i, y[i]) and (i+1, y[i+1]) is crossed by horizontal level y if y lies strictly between its endpoints (or equals an endpoint).",
+      "Sweep y-values as events: +2 for segment interiors crossing, handle endpoints; max running count."
+    ],
+    "pitfall": "A horizontal line through a vertex counts both adjacent segments; counting endpoints incorrectly inflates or deflates."
+  },
+  {
+    "name": "Count the Number of Substrings With Dominant Ones",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-number-of-substrings-with-dominant-ones",
+    "difficulty": "Medium",
+    "ask": "Given binary s, count substrings where count(1) >= count(0)^2.",
+    "concepts": [
+      "prefix sums of ones",
+      "small zero count",
+      "O(n sqrt n)"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Since zeros squared grows fast, the number of zeros in any valid substring is at most ~sqrt(n).",
+      "Iterate over possible zero counts or positions of zeros and use prefix sums of ones to count."
+    ],
+    "pitfall": "Iterating all substrings is O(n^2); exploiting the bound on zeros reduces to O(n sqrt n)."
+  },
+  {
+    "name": "Largest Prime from Consecutive Prime Sum",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/largest-prime-from-consecutive-prime-sum",
+    "difficulty": "Medium",
+    "ask": "Given n, return the largest prime <= n expressible as the sum of consecutive primes starting from the first prime 2.",
+    "concepts": [
+      "sieve",
+      "prefix sums of primes",
+      "primality check"
+    ],
+    "atlas": [
+      "A11"
+    ],
+    "hints": [
+      "Sieve primes up to n; compute prefix sums; for each end, check if any prefix-sum difference is prime and <= n.",
+      "Use a boolean prime array for O(1) primality."
+    ],
+    "pitfall": "The sum must start from the first prime (2); arbitrary consecutive prime sums do not qualify."
+  },
+  {
+    "name": "Minimum Operations to Move All Balls to Each Box",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-operations-to-move-all-balls-to-each-box",
+    "difficulty": "Medium",
+    "ask": "Given boxes string, return an array where answer[i] = min moves to bring all balls to box i (moving one ball one step costs 1).",
+    "concepts": [
+      "prefix sums",
+      "left/right counts",
+      "two-pass scan"
+    ],
+    "atlas": [
+      "A11",
+      "A18"
+    ],
+    "hints": [
+      "Cost to gather balls to i = sum over balls of |ballPos - i|; split into balls left of i and right of i.",
+      "Prefix sums of counts and positions give the left contribution; suffix sums give the right; combine in one pass."
+    ],
+    "pitfall": "Moving balls one step at a time means cost is Manhattan distance; don't multiply by number of balls incorrectly."
+  },
+  {
+    "name": "Binary Searchable Numbers in an Unsorted Array",
+    "url": "https://www.educative.io/courses/grokking-coding-interview/binary-searchable-numbers-in-an-unsorted-array",
+    "difficulty": "Medium",
+    "ask": "Given unique nums, count elements that standard binary search is guaranteed to find regardless of pivot choices.",
+    "concepts": [
+      "prefix maximum",
+      "suffix minimum",
+      "two-pass scan"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "An element is binary searchable iff all elements to its left are smaller and all to its right are larger (max-left < x < min-right).",
+      "Precompute prefixMax and suffixMin, then count positions satisfying the condition."
+    ],
+    "pitfall": "Using non-strict comparisons fails on duplicates, but values are unique here; still keep strict for correctness."
+  }
+]

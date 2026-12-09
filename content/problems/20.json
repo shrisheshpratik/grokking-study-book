@@ -1,0 +1,2206 @@
+[
+ {
+  "name": "Flatten Binary Tree to Linked List",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/flatten-binary-tree-to-linked-list",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree, rewire it in place so every node's right child points to the next node in preorder and all left children become null, forming a right-skewed linked list. The reordering must not allocate new nodes.",
+  "concepts": [
+   "in-place rewire",
+   "reverse post-order",
+   "prev pointer"
+  ],
+  "atlas": [
+   "G10",
+   "G1"
+  ],
+  "hints": [
+   "Which traversal order already visits nodes in the final list order, and how can you thread a running 'previous' pointer while walking that order?",
+   "Processing right before left lets you stitch each node's right to the already-flattened suffix without losing the rest of the tree."
+  ],
+  "pitfall": "Iterating in ordinary preorder and reassigning right children destroys the still-unprocessed subtrees unless you save next before rewiring."
+ },
+ {
+  "name": "Diameter of Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/diameter-of-binary-tree",
+  "difficulty": "Easy",
+  "ask": "Given a binary tree, return the length (in edges) of the longest path between any two nodes, where the path need not pass through the root and may bend at a single node.",
+  "concepts": [
+   "bent path",
+   "up-flow",
+   "global vs return"
+  ],
+  "atlas": [
+   "G5",
+   "G1"
+  ],
+  "hints": [
+   "At each node a path can bend through it using both child branches; what single-branch value should bubble up to its parent?",
+   "The returned gain uses at most one child branch, while the diameter candidate may combine both."
+  ],
+  "pitfall": "Returning the bent (both-branch) value to the parent breaks ancestors that expect one-sided gains."
+ },
+ {
+  "name": "Serialize and Deserialize Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/serialize-and-deserialize-binary-tree",
+  "difficulty": "Hard",
+  "ask": "Design an algorithm to encode a binary tree into a string and decode that string back into the identical tree structure, including null children, so the shape is recoverable without ambiguity.",
+  "concepts": [
+   "preorder with nulls",
+   "iterator consumption",
+   "round-trip"
+  ],
+  "atlas": [
+   "G3",
+   "G1"
+  ],
+  "hints": [
+   "Which traversal records enough structure to rebuild the tree uniquely, and how do you mark missing children?",
+   "Deserialization should consume tokens with an iterator so each recursive call advances exactly its own subtree."
+  ],
+  "pitfall": "Omitting null markers makes the encoding ambiguous because different trees can share the same preorder of values."
+ },
+ {
+  "name": "Invert Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/invert-binary-tree",
+  "difficulty": "Easy",
+  "ask": "Given the root of a binary tree, mirror it by swapping every node's left and right subtrees and return the new root.",
+  "concepts": [
+   "recursive swap",
+   "pre-order",
+   "in-place rewire"
+  ],
+  "atlas": [
+   "G10",
+   "G1"
+  ],
+  "hints": [
+   "What operation at a node must happen before its children are inverted, and does the order between siblings matter?",
+   "A simple post-order or pre-order swap of children suffices because each subtree is inverted independently."
+  ],
+  "pitfall": "Swapping children without recursing into both subtrees leaves half the tree un-mirrored."
+ },
+ {
+  "name": "Binary Tree Maximum Path Sum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-tree-maximum-path-sum",
+  "difficulty": "Hard",
+  "ask": "Given a binary tree whose nodes may hold negative values, return the maximum sum of any downward path, where the path may start and end at any nodes and may bend at one node.",
+  "concepts": [
+   "max gain",
+   "bent candidate",
+   "negative pruning"
+  ],
+  "atlas": [
+   "G5",
+   "E10"
+  ],
+  "hints": [
+   "A path can bend at a node using both child gains, but what must the parent receive to extend the path upward?",
+   "Only positive child gains should be included, since a negative branch can be dropped by taking an empty path."
+  ],
+  "pitfall": "Forgetting to clamp negative child gains to zero lets a bad branch drag down both the global answer and the upward gain."
+ },
+ {
+  "name": "Convert Sorted Array to Binary Search Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/convert-sorted-array-to-binary-search-tree",
+  "difficulty": "Easy",
+  "ask": "Given a sorted array of integers, build a height-balanced binary search tree whose inorder traversal equals the array.",
+  "concepts": [
+   "mid as root",
+   "divide and conquer",
+   "height balanced"
+  ],
+  "atlas": [
+   "G3",
+   "G4"
+  ],
+  "hints": [
+   "Which element of a sorted range should become the root to keep both subtrees balanced?",
+   "Recursively choosing the middle element as root and splitting the remaining halves yields a balanced BST."
+  ],
+  "pitfall": "Picking an off-center root or reusing the same slice bounds can produce a skewed tree or an infinite recursion."
+ },
+ {
+  "name": "Build Binary Tree from Preorder and Inorder Traversal",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/build-binary-tree-from-preorder-and-inorder-traversal",
+  "difficulty": "Medium",
+  "ask": "Given preorder and inorder traversals of a binary tree with distinct values, reconstruct and return the original tree.",
+  "concepts": [
+   "root from preorder",
+   "split by inorder",
+   "index map"
+  ],
+  "atlas": [
+   "G3",
+   "G1"
+  ],
+  "hints": [
+   "Preorder's first element is the root; how does inorder tell you how many nodes belong to the left subtree?",
+   "A value-to-index map on inorder lets each recursive call slice both traversals in O(1)."
+  ],
+  "pitfall": "Re-scanning inorder for the root in every call degrades to O(n^2), and mishandling slice offsets corrupts the tree."
+ },
+ {
+  "name": "Binary Tree Right Side View",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-tree-right-side-view",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree, return the values of nodes visible when viewed from the right side, one per level from top to bottom.",
+  "concepts": [
+   "rightmost per level",
+   "DFS depth",
+   "view"
+  ],
+  "atlas": [
+   "G6",
+   "G1"
+  ],
+  "hints": [
+   "From the right, which node on each level is visible, and how can depth-first search record it?",
+   "Visiting right before left and recording the first node seen at each new depth captures the rightmost node per level."
+  ],
+  "pitfall": "Recording the last visited node at a depth instead of the first gives the left side view."
+ },
+ {
+  "name": "Lowest Common Ancestor of a Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/lowest-common-ancestor-of-a-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree and two distinct nodes p and q, return their lowest common ancestor, the deepest node that has both in its subtree.",
+  "concepts": [
+   "recursive search",
+   "both sides non-null",
+   "LCA"
+  ],
+  "atlas": [
+   "G7",
+   "G1"
+  ],
+  "hints": [
+   "What should a subtree search return when it contains p, q, both, or neither?",
+   "A node where searches in both children return non-null is the lowest common ancestor."
+  ],
+  "pitfall": "Returning early when one target is found can miss the case where the other target lies in an ancestor's other branch."
+ },
+ {
+  "name": "Validate Binary Search Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/validate-binary-search-tree",
+  "difficulty": "Medium",
+  "ask": "Given the root of a binary tree, determine whether it satisfies the BST property: every node's value lies strictly between bounds inherited from all ancestors.",
+  "concepts": [
+   "bounds down",
+   "BST property",
+   "range check"
+  ],
+  "atlas": [
+   "G4",
+   "G1"
+  ],
+  "hints": [
+   "Why is comparing each node only to its parent insufficient for validating a BST?",
+   "Pass a (min, max) bound down the recursion; each node must lie strictly inside the inherited range."
+  ],
+  "pitfall": "Comparing a node only to its parent misses cross-subtree violations such as a right descendant smaller than an ancestor."
+ },
+ {
+  "name": "Nested List Weight Sum II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/nested-list-weight-sum-ii",
+  "difficulty": "Medium",
+  "ask": "Given a nested list of integers, return the sum of each integer multiplied by its weight, where weight is maxDepth minus the integer's depth plus one, so deeper integers weigh less.",
+  "concepts": [
+   "reverse depth weight",
+   "nested DFS",
+   "max depth"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "The weight depends on the maximum depth of the whole structure; how can you compute it without two full passes?",
+   "A first pass can find max depth, then a second pass accumulates value times (maxDepth - depth + 1); alternatively invert the contribution."
+  ],
+  "pitfall": "Using depth instead of (maxDepth - depth + 1) flips the weighting and rewards shallow integers."
+ },
+ {
+  "name": "Inorder Successor in BST",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/inorder-successor-in-bst",
+  "difficulty": "Medium",
+  "ask": "Given a BST and a node p in it, return the inorder successor of p, the node with the smallest value greater than p's value, or null if none exists.",
+  "concepts": [
+   "BST property",
+   "right-subtree leftmost",
+   "ancestor tracking"
+  ],
+  "atlas": [
+   "G4",
+   "G1"
+  ],
+  "hints": [
+   "If p has a right child, where is the successor? If not, which ancestor is the first one greater than p?",
+   "With a right child the successor is the leftmost node of that right subtree; otherwise track the last ancestor from which you went left."
+  ],
+  "pitfall": "Forgetting the right-subtree case or returning p itself when no greater node exists are common errors."
+ },
+ {
+  "name": "Height of Binary Tree After Subtree Removal Queries",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/height-of-binary-tree-after-subtree-removal-queries",
+  "difficulty": "Hard",
+  "ask": "Given a binary tree with unique values and independent queries each naming a subtree root to remove, return the tree's height after each removal, restoring the tree between queries.",
+  "concepts": [
+   "rerooting",
+   "subtree heights",
+   "query independence"
+  ],
+  "atlas": [
+   "E10",
+   "G1"
+  ],
+  "hints": [
+   "Removing a subtree only changes heights along the path from that subtree's parent to the root; what precomputed values make each query O(log n) or O(1)?",
+   "Precompute subtree heights and a second pass can push the best height available from the parent side for each node."
+  ],
+  "pitfall": "Recomputing the height from scratch per query is too slow, and forgetting queries are independent corrupts later answers."
+ },
+ {
+  "name": "Maximum Depth of Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-depth-of-binary-tree",
+  "difficulty": "Easy",
+  "ask": "Given the root of a binary tree, return its maximum depth, the number of nodes on the longest path from root to a farthest leaf.",
+  "concepts": [
+   "post-order height",
+   "recursion base",
+   "up-flow"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "What should a leaf return, and how does a parent combine its children's depths?",
+   "Depth of a node is 1 plus the maximum of its children's depths, with null returning 0."
+  ],
+  "pitfall": "Counting edges instead of nodes (or vice versa) shifts the answer by one."
+ },
+ {
+  "name": "Kth Smallest Element in a BST",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/kth-smallest-element-in-a-bst",
+  "difficulty": "Medium",
+  "ask": "Given the root of a BST and an integer k, return the kth smallest value in the tree (1-indexed).",
+  "concepts": [
+   "inorder sorted",
+   "counter",
+   "early stop"
+  ],
+  "atlas": [
+   "G4",
+   "G1"
+  ],
+  "hints": [
+   "Inorder traversal of a BST yields sorted values; how can you stop after k of them?",
+   "Walk inorder while decrementing k, returning the node's value when k reaches zero."
+  ],
+  "pitfall": "Not stopping early wastes time, and counting in preorder does not yield sorted order."
+ },
+ {
+  "name": "Delete Nodes And Return Forest",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/delete-nodes-and-return-forest",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree with unique values and a list of values to delete, remove those nodes and return the roots of the resulting forest of remaining subtrees.",
+  "concepts": [
+   "post-order prune",
+   "forest roots",
+   "parent rewire"
+  ],
+  "atlas": [
+   "G10",
+   "G1"
+  ],
+  "hints": [
+   "When a node is deleted, which of its children become new forest roots, and in what traversal order should you decide?",
+   "A post-order pass lets children be processed before their parent, so a deleted node's surviving children are promoted."
+  ],
+  "pitfall": "Deleting a node before promoting its children loses references to subtrees that should survive."
+ },
+ {
+  "name": "Sum of Distances in a Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-distances-in-a-tree",
+  "difficulty": "Hard",
+  "ask": "Given an undirected tree with n nodes, return an array where the i-th entry is the sum of distances from node i to every other node.",
+  "concepts": [
+   "rerooting",
+   "subtree size",
+   "two-pass DFS"
+  ],
+  "atlas": [
+   "E10",
+   "G1"
+  ],
+  "hints": [
+   "The answer for all nodes can be derived from one root's answer by shifting a subtree's contribution; what changes when the root moves across an edge?",
+   "First pass computes subtree sizes and root-distance sum; second pass reroots, updating each child by (n - size) - size."
+  ],
+  "pitfall": "Running a separate DFS per node is O(n^2) and too slow for large trees."
+ },
+ {
+  "name": "Recover a Tree From Preorder Traversal",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/recover-a-tree-from-preorder-traversal",
+  "difficulty": "Hard",
+  "ask": "Given a string encoding a preorder traversal where each node is written as D dashes (its depth) followed by its value, with single children always left, reconstruct the original binary tree.",
+  "concepts": [
+   "depth-encoded preorder",
+   "recursive descent",
+   "single child left"
+  ],
+  "atlas": [
+   "G3",
+   "G1"
+  ],
+  "hints": [
+   "The dashes encode depth; how does a node know when its subtree ends?",
+   "Parse nodes in preorder, recursing only while the next node's depth is exactly one greater, consuming an index pointer."
+  ],
+  "pitfall": "Treating a deeper node as a sibling or mishandling the single-left-child rule produces a wrong shape."
+ },
+ {
+  "name": "Binary Tree Preorder Traversal",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-tree-preorder-traversal",
+  "difficulty": "Easy",
+  "ask": "Given the root of a binary tree, return its node values in preorder: current node, then left subtree, then right subtree, optionally iteratively.",
+  "concepts": [
+   "pre-order",
+   "iterative stack",
+   "node-left-right"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "What order must an explicit stack emit nodes, and which child should be pushed first?",
+   "Push the right child before the left so the left subtree is processed first."
+  ],
+  "pitfall": "Pushing left before right reverses the intended order, and an empty tree must return an empty list."
+ },
+ {
+  "name": "Univalued Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/univalued-binary-tree",
+  "difficulty": "Easy",
+  "ask": "Given a binary tree, return true if every node contains the same value, and false otherwise.",
+  "concepts": [
+   "DFS property check",
+   "uniform value",
+   "early exit"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "What invariant must hold at every node relative to its parent?",
+   "Propagate the root's value down and fail as soon as any node differs."
+  ],
+  "pitfall": "Checking only adjacent parent-child pairs can miss a mismatch deeper in one branch if not fully traversed."
+ },
+ {
+  "name": "Path Sum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/path-sum",
+  "difficulty": "Easy",
+  "ask": "Given a binary tree and a target sum, determine whether any root-to-leaf path has node values summing exactly to the target.",
+  "concepts": [
+   "root-to-leaf",
+   "down-flow remainder",
+   "leaf check"
+  ],
+  "atlas": [
+   "G5",
+   "G1"
+  ],
+  "hints": [
+   "What state should be carried down the recursion, and where is the sum checked?",
+   "Carry the remaining target down, subtracting each node's value, and check equality at a leaf."
+  ],
+  "pitfall": "Checking the sum at internal nodes or treating a node with one child as a leaf gives wrong answers."
+ },
+ {
+  "name": "Closest Binary Search Tree Value",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/closest-binary-search-tree-value",
+  "difficulty": "Easy",
+  "ask": "Given a BST and a floating-point target, return the node value closest to target, choosing the smaller value on ties.",
+  "concepts": [
+   "BST guided search",
+   "nearest value",
+   "tie-break"
+  ],
+  "atlas": [
+   "G4",
+   "G1"
+  ],
+  "hints": [
+   "How does the BST property let you avoid visiting every node?",
+   "Walk down comparing target to each node, updating the best candidate, and move left or right by value."
+  ],
+  "pitfall": "Not handling ties by choosing the smaller value, or scanning the whole tree unnecessarily."
+ },
+ {
+  "name": "Path Sum III",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/path-sum-iii",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree and a target sum, count the number of downward paths (not necessarily root-to-leaf) whose node values sum to the target.",
+  "concepts": [
+   "prefix sum on tree",
+   "hash map",
+   "backtrack undo"
+  ],
+  "atlas": [
+   "G5",
+   "A11"
+  ],
+  "hints": [
+   "A downward path sum can be expressed as a difference of two root-prefix sums; what map should be carried down?",
+   "Maintain counts of root-to-node prefix sums, query prefix minus target, and undo the current prefix on backtrack."
+  ],
+  "pitfall": "Forgetting to remove the current prefix from the map on backtrack double-counts paths in sibling subtrees."
+ },
+ {
+  "name": "Boundary of Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/boundary-of-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree, return its boundary in order: root, then left boundary of non-leaf nodes preferring left, then all leaves left to right, then right boundary in reverse.",
+  "concepts": [
+   "boundary parts",
+   "leaf collection",
+   "dedup corners"
+  ],
+  "atlas": [
+   "G6",
+   "G1"
+  ],
+  "hints": [
+   "Which nodes belong to multiple boundary parts, and how do you avoid duplicates?",
+   "Collect left spine, leaves, and right spine separately, then concatenate while skipping nodes already included as root or leaves."
+  ],
+  "pitfall": "Including the root or leaves in the spines creates duplicate entries in the boundary."
+ },
+ {
+  "name": "Convert Sorted List to Binary Search Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/convert-sorted-list-to-binary-search-tree",
+  "difficulty": "Medium",
+  "ask": "Given a sorted singly linked list, convert it into a height-balanced BST and return the root.",
+  "concepts": [
+   "slow/fast midpoint",
+   "inorder construction",
+   "balanced BST"
+  ],
+  "atlas": [
+   "G3",
+   "G4"
+  ],
+  "hints": [
+   "The list is sorted, so its middle element should be the root; how do you find it without indexing?",
+   "Use slow/fast pointers to find the midpoint, make it the root, and recurse on the left and right halves."
+  ],
+  "pitfall": "Splitting the list incorrectly or not terminating when the sublist is empty causes infinite recursion or lost nodes."
+ },
+ {
+  "name": "Sum Root to Leaf Numbers",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sum-root-to-leaf-numbers",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree where each node holds a single digit, treat each root-to-leaf path as a base-10 number and return the sum of all such numbers.",
+  "concepts": [
+   "root-to-leaf number",
+   "down-flow accumulator",
+   "leaf sum"
+  ],
+  "atlas": [
+   "G5",
+   "G1"
+  ],
+  "hints": [
+   "How does the number built so far transform when moving to a child?",
+   "Carry the accumulated value down as value*10 + child, and add it at each leaf."
+  ],
+  "pitfall": "Adding the accumulated value at internal nodes or using string concatenation without converting causes off-by errors."
+ },
+ {
+  "name": "Count Complete Tree Nodes",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-complete-tree-nodes",
+  "difficulty": "Medium",
+  "ask": "Given a complete binary tree, return the total number of nodes, exploiting completeness for better than O(n) time.",
+  "concepts": [
+   "complete tree",
+   "height via left spine",
+   "binary search last level"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "In a complete tree the left spine gives the height; how can you binary-search the last level's filled prefix?",
+   "Compare left and right spine heights to decide whether the last node is in the left or right subtree."
+  ],
+  "pitfall": "A plain node count works but ignores the completeness property and misses the intended efficiency."
+ },
+ {
+  "name": "Nested List Weight Sum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/nested-list-weight-sum",
+  "difficulty": "Medium",
+  "ask": "Given a nested list of integers, return the weighted sum where each integer is multiplied by its depth, with the outermost level at depth 1.",
+  "concepts": [
+   "nested DFS",
+   "depth weighting",
+   "recursion"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "How does depth change as you descend into nested lists?",
+   "Recurse with depth+1 for each nested list and add integer*depth at the current level."
+  ],
+  "pitfall": "Starting depth at 0 instead of 1 understates every contribution by one level."
+ },
+ {
+  "name": "Binary Tree Postorder Traversal",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-tree-postorder-traversal",
+  "difficulty": "Easy",
+  "ask": "Given a binary tree root, return node values in postorder: left subtree, right subtree, then current node, preferably iteratively.",
+  "concepts": [
+   "post-order",
+   "iterative stack",
+   "left-right-node"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "Postorder is the reverse of which modified preorder, and how can a single stack produce it?",
+   "Push nodes in (node, right, left) order and reverse the collected output."
+  ],
+  "pitfall": "Reversing ordinary preorder gives a different order than postorder."
+ },
+ {
+  "name": "Time Needed to Inform All Employees",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/time-needed-to-inform-all-employees",
+  "difficulty": "Medium",
+  "ask": "Given a management tree rooted at a head, where each manager informs direct reports simultaneously with a per-manager delay, return the total minutes until all employees are informed.",
+  "concepts": [
+   "weighted tree height",
+   "max root-to-leaf",
+   "DFS"
+  ],
+  "atlas": [
+   "G5",
+   "G1"
+  ],
+  "hints": [
+   "When does information reach a leaf, and how do delays accumulate along a chain?",
+   "The total time is the maximum over root-to-leaf paths of summed informTime along the path."
+  ],
+  "pitfall": "Summing all delays instead of taking the maximum along each branch overcounts parallel notifications."
+ },
+ {
+  "name": "Count Nodes With the Highest Score",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-nodes-with-the-highest-score",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree represented by a parent array, a node's score is the product of the sizes of the components formed by removing it (0 if none remain); return how many nodes achieve the maximum score.",
+  "concepts": [
+   "subtree sizes",
+   "removal components",
+   "max count"
+  ],
+  "atlas": [
+   "E10",
+   "G1"
+  ],
+  "hints": [
+   "Removing a node splits the tree into its parent-side component and each child subtree; what sizes are needed?",
+   "Compute subtree sizes in one pass, then derive each node's score from its size and its children's sizes."
+  ],
+  "pitfall": "Forgetting the parent-side component (n - subtreeSize) understates scores for non-root nodes."
+ },
+ {
+  "name": "Count Ways to Build Rooms in an Ant Colony",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-ways-to-build-rooms-in-an-ant-colony",
+  "difficulty": "Hard",
+  "ask": "Given a rooted tree of rooms with prerequisites, count the number of valid topological build orders modulo 1e9+7.",
+  "concepts": [
+   "tree topological orders",
+   "multinomial",
+   "subtree sizes"
+  ],
+  "atlas": [
+   "E10",
+   "G1"
+  ],
+  "hints": [
+   "How many ways can you interleave the build orders of independent subtrees under a node?",
+   "The count is n! divided by the product of subtree sizes, because each subtree's internal order is fixed relative to its root."
+  ],
+  "pitfall": "Multiplying subtree factorials instead of dividing by them, or forgetting the modulo."
+ },
+ {
+  "name": "Cycle Length Queries in a Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/cycle-length-queries-in-a-tree",
+  "difficulty": "Hard",
+  "ask": "Given a complete binary tree on 2^n-1 nodes and queries adding an edge between two nodes, return the cycle length (node count) for each query, independent of others.",
+  "concepts": [
+   "LCA in heap tree",
+   "depth",
+   "cycle length"
+  ],
+  "atlas": [
+   "G7",
+   "G1"
+  ],
+  "hints": [
+   "Adding an edge between two nodes creates a cycle whose length depends on their lowest common ancestor; how do you compute LCA in a heap-indexed tree?",
+   "Move the deeper node up by halving until depths match, then move both up together until they meet."
+  ],
+  "pitfall": "Counting edges instead of nodes, or not resetting between independent queries."
+ },
+ {
+  "name": "Number of Ways to Assign Edge Weights I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-ways-to-assign-edge-weights-i",
+  "difficulty": "Medium",
+  "ask": "In a rooted tree, consider the path from root to any deepest leaf; assign each edge on it weight 1 or 2 so the total is odd, and count the assignments.",
+  "concepts": [
+   "path to deepest leaf",
+   "parity",
+   "combinatorics"
+  ],
+  "atlas": [
+   "G5",
+   "G1"
+  ],
+  "hints": [
+   "Does the number of edges on the path to a deepest leaf determine the count?",
+   "If the path has L edges, count assignments of 1/2 summing to odd; parity depends only on L."
+  ],
+  "pitfall": "Assuming there is a single deepest leaf when several may exist, or miscomputing parity."
+ },
+ {
+  "name": "Maximum Good Subtree Score",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-good-subtree-score",
+  "difficulty": "Hard",
+  "ask": "Given a rooted tree with node values, a good subset of a subtree uses each decimal digit at most once across all chosen values; for each node compute the max score (sum of values) of a good subset in its subtree, and return the sum over all nodes.",
+  "concepts": [
+   "digit bitmask",
+   "tree DP",
+   "max subset score"
+  ],
+  "atlas": [
+   "E10",
+   "G1"
+  ],
+  "hints": [
+   "The digit constraint is a 10-bit mask; how can a node combine children's states?",
+   "DFS returns, for each digit-mask, the best score achievable in the subtree, then merge children's maps."
+  ],
+  "pitfall": "Merging children's maps without considering the current node's own digit mask double-counts or violates the digit constraint."
+ },
+ {
+  "name": "Path Sum II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/path-sum-ii",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree and a target sum, return all root-to-leaf paths whose node values sum to the target, each as a list of values.",
+  "concepts": [
+   "root-to-leaf",
+   "path enumeration",
+   "backtrack restore"
+  ],
+  "atlas": [
+   "G5",
+   "G1"
+  ],
+  "hints": [
+   "How do you avoid copying the path at every node, and what must be undone on backtrack?",
+   "Maintain one path list, append on entry and pop on exit, copying only when a leaf matches."
+  ],
+  "pitfall": "Forgetting path.pop() on backtrack, or appending the same mutable list reference, corrupts all collected paths."
+ },
+ {
+  "name": "Count Good Nodes in Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-good-nodes-in-binary-tree",
+  "difficulty": "Medium",
+  "ask": "In a binary tree, a node is good if no node on the path from root to it has a greater value; return the count of good nodes.",
+  "concepts": [
+   "root-to-node max",
+   "down-flow state",
+   "good node"
+  ],
+  "atlas": [
+   "G5",
+   "G1"
+  ],
+  "hints": [
+   "What state must be carried down to decide whether the current node is good?",
+   "Carry the maximum value seen on the path from the root; the node is good if its value is at least that max."
+  ],
+  "pitfall": "Comparing only to the parent's value instead of the path maximum misses a larger ancestor."
+ },
+ {
+  "name": "Binary Tree Inorder Traversal",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-tree-inorder-traversal",
+  "difficulty": "Easy",
+  "ask": "Given a binary tree root, return its node values in inorder: left subtree, current node, right subtree, preferably iteratively.",
+  "concepts": [
+   "in-order",
+   "iterative stack",
+   "left spine"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "How does an explicit stack simulate the recursion that goes left first?",
+   "Push nodes while going left, then pop, record, and move to the right child."
+  ],
+  "pitfall": "Processing a node before exhausting its left spine breaks inorder ordering."
+ },
+ {
+  "name": "Count Paths That Can Form a Palindrome in a Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-paths-that-can-form-a-palindrome-in-a-tree",
+  "difficulty": "Hard",
+  "ask": "Given a rooted tree where each edge to a child carries a character, count pairs of distinct nodes whose path characters can be rearranged into a palindrome.",
+  "concepts": [
+   "parity mask",
+   "prefix on tree",
+   "path between nodes"
+  ],
+  "atlas": [
+   "G5",
+   "A11"
+  ],
+  "hints": [
+   "A multiset forms a palindrome if at most one character has odd count; how can a bitmask capture parity along a path?",
+   "XOR of root-prefix parity masks gives path parity; count pairs whose masks differ in at most one bit."
+  ],
+  "pitfall": "Counting ordered pairs instead of unordered, or mishandling the root's unused character."
+ },
+ {
+  "name": "Count Valid Paths in a Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-valid-paths-in-a-tree",
+  "difficulty": "Hard",
+  "ask": "Given an undirected tree with node values 1..n, count paths between pairs of nodes whose value sequence contains exactly one prime number.",
+  "concepts": [
+   "path prime count",
+   "rerooting/prefix",
+   "tree counting"
+  ],
+  "atlas": [
+   "G5",
+   "G1"
+  ],
+  "hints": [
+   "A path is valid iff it contains exactly one prime; how can you count such paths without enumerating all pairs?",
+   "Count paths by their prime endpoints/segments, splitting each path around its single prime."
+  ],
+  "pitfall": "Double-counting paths that contain more than one prime or missing paths with no primes."
+ },
+ {
+  "name": "Find Number of Coins to Place in Tree Nodes",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-number-of-coins-to-place-in-tree-nodes",
+  "difficulty": "Hard",
+  "ask": "In a tree with node costs, place coins per node: if its subtree has fewer than 3 nodes place 1; otherwise place the max product of 3 distinct subtree node costs (or 0 if negative). Return the array of coin counts.",
+  "concepts": [
+   "subtree size",
+   "top-3 products",
+   "post-order"
+  ],
+  "atlas": [
+   "E10",
+   "G1"
+  ],
+  "hints": [
+   "What information must a node return about its subtree to compute its own coin count and parent's?",
+   "Post-order computes subtree size and the largest few costs per subtree, then evaluates the rule at each node."
+  ],
+  "pitfall": "Taking the three largest costs without ensuring they are distinct nodes, or mishandling small subtrees."
+ },
+ {
+  "name": "Difference Between Maximum and Minimum Price Sum",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/difference-between-maximum-and-minimum-price-sum",
+  "difficulty": "Hard",
+  "ask": "Given an unrooted tree with node prices, for each possible root compute (max root-to-node price sum) minus (min root-to-node price sum), and return the maximum over all roots.",
+  "concepts": [
+   "rerooting",
+   "max/min path sum",
+   "all roots"
+  ],
+  "atlas": [
+   "E10",
+   "G5"
+  ],
+  "hints": [
+   "How do the max and min root-to-node path sums change when the root moves across an edge?",
+   "Reroot both the maximum and minimum path sums, updating each child from its parent's rerooted values."
+  ],
+  "pitfall": "Rerooting only the maximum and recomputing the minimum from scratch, or vice versa, is too slow."
+ },
+ {
+  "name": "Finish Time of Tasks I",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/finish-time-of-tasks-i",
+  "difficulty": "Medium",
+  "ask": "In a task tree, a leaf's finish time is its base time; an internal task's duration is baseTime plus (max child finish - min child finish), and its finish time is duration plus ... (per stated rule); return finish times.",
+  "concepts": [
+   "post-order combine",
+   "min/max children",
+   "task duration"
+  ],
+  "atlas": [
+   "E10",
+   "G1"
+  ],
+  "hints": [
+   "What aggregate from children does an internal node need, and in what order are finish times computed?",
+   "Process children first, then take their min and max finish times to compute the parent's duration."
+  ],
+  "pitfall": "Using unsorted or uninitialized min/max when a node has a single child."
+ },
+ {
+  "name": "Minimum Fuel Cost to Report to the Capital",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-fuel-cost-to-report-to-the-capital",
+  "difficulty": "Medium",
+  "ask": "Given a tree of cities rooted at the capital and car seat capacity, each city sends one representative to the capital; minimize total fuel, allowing carpooling and transfers.",
+  "concepts": [
+   "subtree representative count",
+   "ceil division",
+   "post-order"
+  ],
+  "atlas": [
+   "E10",
+   "G1"
+  ],
+  "hints": [
+   "How many cars must traverse an edge, and what determines that?",
+   "Post-order counts representatives in each subtree; cars crossing an edge = ceil(subtreeCount / seats)."
+  ],
+  "pitfall": "Forgetting that cars can be parked and reused, or not ceiling the division per edge."
+ },
+ {
+  "name": "Weighted Sum of a Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/weighted-sum-of-a-tree",
+  "difficulty": "Medium",
+  "ask": "Given a rooted tree with node values and depths (root depth 1), with height H, weight of a node at depth d is (H - d + 1); return the sum of value*weight over all nodes.",
+  "concepts": [
+   "depth weighting",
+   "height",
+   "DFS"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "The weight uses the global height H; what two quantities must you compute?",
+   "First find H via depth-first search, then accumulate value*(H - depth + 1)."
+  ],
+  "pitfall": "Using per-node depth as weight or off-by-one in the height."
+ },
+ {
+  "name": "Total Sum of Interaction Cost in Tree Groups",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/total-sum-of-interaction-cost-in-tree-groups",
+  "difficulty": "Hard",
+  "ask": "Given an undirected tree and a group label per node, the interaction cost of a same-group pair is the edge count between them; return the total over all such pairs.",
+  "concepts": [
+   "same-group distances",
+   "rerooting",
+   "edge contribution"
+  ],
+  "atlas": [
+   "E10",
+   "G1"
+  ],
+  "hints": [
+   "Instead of summing per pair, how can each edge contribute to the total?",
+   "An edge contributes (number of same-group nodes on one side) * (same-group nodes on the other side) to the total."
+  ],
+  "pitfall": "Counting all pairs instead of same-group pairs, or mishandling the edge split counts."
+ },
+ {
+  "name": "Minimum Edge Toggles on a Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-edge-toggles-on-a-tree",
+  "difficulty": "Hard",
+  "ask": "Given a tree with binary node states start and target, toggling an edge flips both endpoints; return the list of edges to toggle to transform start into target, or [-1] if impossible.",
+  "concepts": [
+   "parity propagation",
+   "rooted DFS",
+   "edge decisions"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "Once you root the tree, is the toggle decision for each edge forced by its child subtree?",
+   "Process top-down: an edge must be toggled iff the child's current state differs from target, which fixes parent-side parity."
+  ],
+  "pitfall": "Not checking overall parity feasibility, or toggling edges in an order that changes already-fixed nodes."
+ },
+ {
+  "name": "Count Number of Possible Root Nodes",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-number-of-possible-root-nodes",
+  "difficulty": "Hard",
+  "ask": "Given an undirected tree and parent guesses, count roots for which at least k guesses (u is parent of v) hold in the rooted tree.",
+  "concepts": [
+   "rerooting",
+   "guess count",
+   "threshold"
+  ],
+  "atlas": [
+   "E10",
+   "G1"
+  ],
+  "hints": [
+   "How does the number of correct guesses change when the root moves across an edge?",
+   "Reroot the guess count: moving root across edge (u,v) changes correctness for guesses involving that edge."
+  ],
+  "pitfall": "Recomputing guesses per candidate root is O(n * guesses) and too slow."
+ },
+ {
+  "name": "Count the Number of Good Nodes",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-the-number-of-good-nodes",
+  "difficulty": "Medium",
+  "ask": "In a rooted tree, a node is good if all subtrees rooted at its children have equal size; return the number of good nodes (leaves count as good).",
+  "concepts": [
+   "subtree sizes",
+   "equal children",
+   "post-order"
+  ],
+  "atlas": [
+   "E10",
+   "G1"
+  ],
+  "hints": [
+   "What per-node computation determines goodness?",
+   "Compute subtree sizes bottom-up; a node is good if all its children have identical subtree sizes."
+  ],
+  "pitfall": "Treating a node with one child as not good, or comparing sizes before computing them."
+ },
+ {
+  "name": "Create Components With Same Value",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/create-components-with-same-value",
+  "difficulty": "Hard",
+  "ask": "Given a tree with node values, you may delete edges to split into components of equal total value; return the maximum number of deletable edges.",
+  "concepts": [
+   "subtree sum",
+   "divisibility",
+   "greedy cuts"
+  ],
+  "atlas": [
+   "E10",
+   "G1"
+  ],
+  "hints": [
+   "If all components share value V, what must V divide?",
+   "The total sum must be divisible by the number of components; count subtrees whose sum equals V."
+  ],
+  "pitfall": "Cutting an edge whose subtree sum is a multiple of V but not exactly V, producing unequal components."
+ },
+ {
+  "name": "Maximum Subtree of the Same Color",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-subtree-of-the-same-color",
+  "difficulty": "Medium",
+  "ask": "Given a rooted tree with node colors, return the maximum size of a subtree (node plus all descendants) in which every node has the same color.",
+  "concepts": [
+   "subtree color",
+   "post-order size",
+   "max size"
+  ],
+  "atlas": [
+   "G1",
+   "E10"
+  ],
+  "hints": [
+   "When is a subtree monochromatic in terms of its root and children?",
+   "A subtree is same-color iff root's color equals all children's and each child subtree is same-color; size adds up."
+  ],
+  "pitfall": "Assuming a child subtree is same-color without checking, or not including the root in size."
+ },
+ {
+  "name": "Minimum Increments to Equalize Leaf Paths",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-increments-to-equalize-leaf-paths",
+  "difficulty": "Medium",
+  "ask": "Given a rooted tree with node costs, you may only increase node costs; find the minimum number of nodes to increment so every root-to-leaf path has the same total cost.",
+  "concepts": [
+   "leaf path sums",
+   "max path",
+   "greedy increments"
+  ],
+  "atlas": [
+   "G5",
+   "G1"
+  ],
+  "hints": [
+   "Which leaf paths must be raised, and to what target?",
+   "The target is the maximum root-to-leaf sum; nodes on shorter paths must be incremented to reach it."
+  ],
+  "pitfall": "Incrementing nodes shared by multiple paths without accounting for all affected leaves."
+ },
+ {
+  "name": "Minimum Score After Removals on a Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-score-after-removals-on-a-tree",
+  "difficulty": "Hard",
+  "ask": "Given a tree with node values, remove two distinct edges to form three components; the score is max XOR minus min XOR of component XORs; return the minimum possible score.",
+  "concepts": [
+   "component XOR",
+   "two edge removals",
+   "minimize spread"
+  ],
+  "atlas": [
+   "E10",
+   "G1"
+  ],
+  "hints": [
+   "How can you enumerate pairs of edges efficiently given constraints?",
+   "Root the tree, compute subtree XORs, then iterate edge pairs and derive the three component XORs in O(1)."
+  ],
+  "pitfall": "Double counting or mishandling the case where one removed edge is an ancestor of the other."
+ },
+ {
+  "name": "Path Sum IV",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/path-sum-iv",
+  "difficulty": "Medium",
+  "ask": "Given an array of 3-digit codes encoding a shallow binary tree (depth, position, value), return the sum of all root-to-leaf path values.",
+  "concepts": [
+   "array-encoded tree",
+   "depth/position",
+   "path sum"
+  ],
+  "atlas": [
+   "G5",
+   "G1"
+  ],
+  "hints": [
+   "How do you map each code to its children's codes?",
+   "Store nodes in a map keyed by (depth, position); a node's children are at (depth+1, 2*pos-1) and (depth+1, 2*pos)."
+  ],
+  "pitfall": "Treating a node as a leaf when its expected child positions exist in the map."
+ },
+ {
+  "name": "Find Subtree Sizes After Changes",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-subtree-sizes-after-changes",
+  "difficulty": "Medium",
+  "ask": "Given a rooted tree with node labels, simultaneously reparent each node to its nearest ancestor with the same label (if any), then return subtree sizes in the modified tree.",
+  "concepts": [
+   "reparenting",
+   "ancestor search",
+   "subtree sizes"
+  ],
+  "atlas": [
+   "G1",
+   "E10"
+  ],
+  "hints": [
+   "How do you find, for each node, the nearest ancestor with the same label efficiently?",
+   "Walk top-down maintaining the last seen index per label; assign parent accordingly, then compute sizes."
+  ],
+  "pitfall": "Applying reparenting sequentially instead of simultaneously changes ancestor relationships."
+ },
+ {
+  "name": "Find Weighted Median Node in Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-weighted-median-node-in-tree",
+  "difficulty": "Hard",
+  "ask": "Given a weighted tree and queries of two nodes, for each query find the first node on the path from u to v such that the cumulative edge weight from u reaches at least half the total path weight.",
+  "concepts": [
+   "path queries",
+   "binary lifting",
+   "weighted median"
+  ],
+  "atlas": [
+   "G7",
+   "G1"
+  ],
+  "hints": [
+   "What precomputation supports fast path-weight and ancestor queries?",
+   "Binary lifting with prefix sums lets you binary-search the median along the path."
+  ],
+  "pitfall": "Using unweighted depths or not handling the case where the median is an endpoint."
+ },
+ {
+  "name": "Maximum Subgraph Score in a Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-subgraph-score-in-a-tree",
+  "difficulty": "Hard",
+  "ask": "Given a tree with good/bad nodes, return for each node the maximum score (good minus bad) among connected subgraphs containing it.",
+  "concepts": [
+   "rerooting",
+   "connected subgraph",
+   "max score"
+  ],
+  "atlas": [
+   "E10",
+   "G1"
+  ],
+  "hints": [
+   "How does the best connected subgraph containing a node decompose across its neighbors?",
+   "Reroot the maximum downward (into one branch) contribution, then combine branches at each node."
+  ],
+  "pitfall": "Combining all branches without the connectedness constraint, or including negative branches."
+ },
+ {
+  "name": "Minimum Edge Weight Equilibrium Queries in a Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-edge-weight-equilibrium-queries-in-a-tree",
+  "difficulty": "Hard",
+  "ask": "Given a weighted tree and queries of two nodes, for each query find the minimum number of edge-weight changes so all edges on the path between them have equal weight.",
+  "concepts": [
+   "path queries",
+   "LCA",
+   "frequency on path"
+  ],
+  "atlas": [
+   "G7",
+   "G1"
+  ],
+  "hints": [
+   "The answer for a path is (path length in edges) minus (max frequency of a weight on that path); how do you get path frequencies?",
+   "Use LCA and prefix frequency maps per weight, or heavy-light decomposition for large inputs."
+  ],
+  "pitfall": "Assuming the most common weight globally applies to every path."
+ },
+ {
+  "name": "Smallest Missing Genetic Value in Each Subtree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-missing-genetic-value-in-each-subtree",
+  "difficulty": "Hard",
+  "ask": "Given a rooted tree with distinct genetic values, return for each node the smallest missing positive integer in its subtree.",
+  "concepts": [
+   "subtree values",
+   "smallest missing",
+   "merge sets"
+  ],
+  "atlas": [
+   "E10",
+   "G1"
+  ],
+  "hints": [
+   "When is the answer for a node simply 1, and when must you look deeper?",
+   "If 1 is absent from a subtree the answer is 1; otherwise merge children's value sets and find the first gap."
+  ],
+  "pitfall": "Merging large sets naively causing O(n^2), or not handling the value 1 specially."
+ },
+ {
+  "name": "Number of Nodes in the Sub-Tree With the Same Label",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-nodes-in-the-sub-tree-with-the-same-label",
+  "difficulty": "Medium",
+  "ask": "Given a rooted tree with a character label per node, return for each node how many nodes in its subtree share its label.",
+  "concepts": [
+   "subtree label counts",
+   "post-order merge",
+   "frequency"
+  ],
+  "atlas": [
+   "G1",
+   "E10"
+  ],
+  "hints": [
+   "How can a node aggregate counts from children efficiently?",
+   "Post-order merges each child's label-frequency map into the parent's, then reads the parent's own label count."
+  ],
+  "pitfall": "Not including the node itself in its subtree count, or mutating shared maps."
+ },
+ {
+  "name": "Tree of Coprimes",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/tree-of-coprimes",
+  "difficulty": "Hard",
+  "ask": "Given a tree rooted at 0 with n nodes and values up to 50, for each node find the closest ancestor whose value is coprime to it (gcd 1), or -1 if none; n up to 1e5.",
+  "concepts": [
+   "DFS down-flow",
+   "ancestor context",
+   "coprimality"
+  ],
+  "atlas": [
+   "G1",
+   "G5"
+  ],
+  "hints": [
+   "Information flows down: values are tiny (≤50), so track the most recent ancestor index for each value along the current path.",
+   "Closest coprime ancestor is the nearest ancestor among values coprime to the current node; keep per-value last-seen depth and undo it on backtrack."
+  ],
+  "pitfall": "Forgetting to undo the last-seen marker when backtracking, corrupting sibling subtrees."
+ },
+ {
+  "name": "Balance a Binary Search Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/balance-a-binary-search-tree",
+  "difficulty": "Medium",
+  "ask": "Given a BST root, return a height-balanced BST containing the same values; up to 1e4 nodes, values up to 1e5.",
+  "concepts": [
+   "inorder sorted",
+   "balanced rebuild",
+   "BST construction"
+  ],
+  "atlas": [
+   "G1",
+   "G4"
+  ],
+  "hints": [
+   "BST inorder traversal is sorted; a balanced BST is built by repeatedly taking the middle element as root.",
+   "Produce the sorted value list via inorder, then recursively build with the middle as root so both halves stay balanced."
+  ],
+  "pitfall": "Reusing original node pointers without clearing their children, creating cycles."
+ },
+ {
+  "name": "Binary Tree Longest Consecutive Sequence",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-tree-longest-consecutive-sequence",
+  "difficulty": "Medium",
+  "ask": "Return the length of the longest top-down path where each child value is exactly one more than its parent; up to 3e4 nodes.",
+  "concepts": [
+   "root-to-child path",
+   "down-flow state",
+   "increment by 1"
+  ],
+  "atlas": [
+   "G5"
+  ],
+  "hints": [
+   "The path only travels parent to child and is anchored at the top; carry the current run length downward.",
+   "Extend the run only when child == parent+1, otherwise reset to 1; update a global max at each node."
+  ],
+  "pitfall": "Resetting the run length incorrectly when a non-consecutive child is visited."
+ },
+ {
+  "name": "Binary Tree Pruning",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-tree-pruning",
+  "difficulty": "Medium",
+  "ask": "Given a binary tree with values 0 or 1, remove every subtree containing no 1 and return the root; up to 200 nodes.",
+  "concepts": [
+   "post-order",
+   "subtree aggregation",
+   "pruning"
+  ],
+  "atlas": [
+   "G10",
+   "G1"
+  ],
+  "hints": [
+   "A subtree's fate can only be decided after its children are processed: post-order.",
+   "A node survives iff it is 1 or has a surviving child; prune children first, then possibly the node itself."
+  ],
+  "pitfall": "Pruning a node before checking children, deleting nodes that still contain a 1 deeper."
+ },
+ {
+  "name": "Binary Tree Longest Consecutive Sequence II",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-tree-longest-consecutive-sequence-ii",
+  "difficulty": "Medium",
+  "ask": "Return the length of the longest path where adjacent values differ by exactly 1, increasing or decreasing, possibly bending through a parent; up to 3e4 nodes.",
+  "concepts": [
+   "any-path",
+   "bent combination",
+   "up-flow gain"
+  ],
+  "atlas": [
+   "G5"
+  ],
+  "hints": [
+   "The answer path may bend at a node using both children, but what you return upward must use at most one side.",
+   "Return the longest one-sided inc/dec run through this node; update global with left+1+right when both sides continue."
+  ],
+  "pitfall": "Returning the bent (two-sided) length to the parent, breaking ancestors."
+ },
+ {
+  "name": "Binary Tree Coloring Game",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-tree-coloring-game",
+  "difficulty": "Medium",
+  "ask": "Two players alternately color adjacent nodes on an odd-n binary tree; first player picks x. Return whether the second can pick y to guarantee more colored nodes.",
+  "concepts": [
+   "subtree sizes",
+   "component split",
+   "game strategy"
+  ],
+  "atlas": [
+   "G1",
+   "G5"
+  ],
+  "hints": [
+   "Removing the first player's node splits the tree into up to three components; the second should take the largest.",
+   "Second player wins iff some component after removing x (parent side, left, or right) has more than n/2 nodes."
+  ],
+  "pitfall": "Forgetting the component above x (parent side), which can be the largest."
+ },
+ {
+  "name": "Binary Tree Tilt",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-tree-tilt",
+  "difficulty": "Easy",
+  "ask": "Return the sum of tilts of all nodes, where tilt is |sum(left subtree) - sum(right subtree)|; up to 1e4 nodes, values -1000..1000.",
+  "concepts": [
+   "post-order",
+   "subtree sum",
+   "aggregation up"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "Each node needs the sums of both child subtrees before computing its tilt.",
+   "Return the subtree sum upward while accumulating tilt into a global; empty subtree sum is 0."
+  ],
+  "pitfall": "Computing tilt from child tilts instead of child subtree sums."
+ },
+ {
+  "name": "Construct Binary Tree from String",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/construct-binary-tree-from-string",
+  "difficulty": "Medium",
+  "ask": "Parse a string of nested parentheses into a binary tree; a node with a single child gets it as the left child; length up to 3e4.",
+  "concepts": [
+   "recursive descent",
+   "parentheses nesting",
+   "tree construction"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "The root value precedes optional (left)(right) groups; recursion mirrors the nesting.",
+   "Parse the integer, then if '(' consume a full balanced subtree for the left, then optionally another for the right."
+  ],
+  "pitfall": "Mishandling negative numbers or assuming two children are always present."
+ },
+ {
+  "name": "Count Nodes Equal to Average of Subtree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-nodes-equal-to-average-of-subtree",
+  "difficulty": "Medium",
+  "ask": "Count nodes whose value equals floor(average of its subtree); up to 1000 nodes, values 0..1000.",
+  "concepts": [
+   "post-order",
+   "sum and count",
+   "subtree aggregation"
+  ],
+  "atlas": [
+   "G1",
+   "E10"
+  ],
+  "hints": [
+   "A node's subtree average needs both sum and size, so return both upward.",
+   "Return (sum, count) per subtree and check node.val == sum // count at each node."
+  ],
+  "pitfall": "Integer division rounding: the average is floor(sum/count)."
+ },
+ {
+  "name": "Count Nodes Equal to Sum of Descendants",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-nodes-equal-to-sum-of-descendants",
+  "difficulty": "Medium",
+  "ask": "Count nodes whose value equals the total sum of all strict descendants; up to 1e5 nodes, values up to 1e5.",
+  "concepts": [
+   "post-order",
+   "descendant sum",
+   "aggregation up"
+  ],
+  "atlas": [
+   "G1",
+   "E10"
+  ],
+  "hints": [
+   "Descendants exclude the node itself; return subtree sum and compare the child-sum to the node value.",
+   "Return total subtree sum; a node qualifies if node.val == left_sum + right_sum (descendants only)."
+  ],
+  "pitfall": "Including the node's own value in the descendant sum."
+ },
+ {
+  "name": "Count Dominant Nodes in a Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-dominant-nodes-in-a-binary-tree",
+  "difficulty": "Medium",
+  "ask": "In a complete binary tree, count nodes whose value is >= every node in its subtree; up to 1e5 nodes, values up to 1e9.",
+  "concepts": [
+   "post-order",
+   "subtree max",
+   "dominance"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "A node is dominant iff its value >= the max of its subtree (including itself).",
+   "Return subtree max upward; count when node.val >= max(left_max, right_max, node.val)."
+  ],
+  "pitfall": "Comparing only to direct children instead of the whole subtree max."
+ },
+ {
+  "name": "Count Univalue Subtrees",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-univalue-subtrees",
+  "difficulty": "Medium",
+  "ask": "Count subtrees where every node has the same value; up to 1000 nodes, values -1000..1000.",
+  "concepts": [
+   "post-order",
+   "univalue check",
+   "boolean return"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "A subtree is univalue iff both children are univalue and their values match the root's.",
+   "Return (is_univalue, value); count when root and both children agree."
+  ],
+  "pitfall": "Counting a leaf's empty children as mismatched."
+ },
+ {
+  "name": "Count Nodes That Are Great Enough",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/count-nodes-that-are-great-enough",
+  "difficulty": "Hard",
+  "ask": "Count nodes whose subtree contains at least k nodes with value strictly less than node.val; up to 1e4 nodes, k <= 10.",
+  "concepts": [
+   "subtree counting",
+   "order statistic",
+   "post-order"
+  ],
+  "atlas": [
+   "G1",
+   "E10"
+  ],
+  "hints": [
+   "For each node, count how many descendants are strictly smaller; k is small so a sorted-list merge works.",
+   "Return a sorted list of subtree values; a node qualifies if the count of values < node.val is >= k."
+  ],
+  "pitfall": "Scanning the whole subtree per node, giving O(n^2)."
+ },
+ {
+  "name": "Delete Node in a BST",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/delete-node-in-a-bst",
+  "difficulty": "Medium",
+  "ask": "Remove the node with the given key from a BST and return the new root; up to 1e4 nodes, unique values.",
+  "concepts": [
+   "BST deletion",
+   "inorder successor",
+   "pointer rewire"
+  ],
+  "atlas": [
+   "G4",
+   "G10"
+  ],
+  "hints": [
+   "BST property decides the search direction; deletion of a two-child node uses its inorder successor.",
+   "If the node has two children, replace its value with the inorder successor (leftmost of right subtree), then delete that successor."
+  ],
+  "pitfall": "Forgetting to handle the case where the successor has a right child."
+ },
+ {
+  "name": "Delete Leaves With a Given Value",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/delete-leaves-with-a-given-value",
+  "difficulty": "Medium",
+  "ask": "Repeatedly delete leaf nodes equal to target (cascading) and return the root; up to 3000 nodes.",
+  "concepts": [
+   "post-order",
+   "cascading deletion",
+   "leaf check"
+  ],
+  "atlas": [
+   "G10",
+   "G1"
+  ],
+  "hints": [
+   "Process bottom-up so a parent that becomes a target leaf is caught in the same pass.",
+   "Post-order: if a child becomes null after pruning, re-evaluate the parent as a potential leaf."
+  ],
+  "pitfall": "Top-down deletion missing cascades where the parent becomes a leaf."
+ },
+ {
+  "name": "Delete Tree Nodes",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/delete-tree-nodes",
+  "difficulty": "Medium",
+  "ask": "Given a parent array and values for n nodes, remove every subtree whose sum is 0 and return the remaining node count; n up to 1e4.",
+  "concepts": [
+   "tree from parent array",
+   "subtree sum",
+   "pruning"
+  ],
+  "atlas": [
+   "G10",
+   "G1"
+  ],
+  "hints": [
+   "Build children adjacency from the parent array and compute subtree sums bottom-up.",
+   "A node is removed if its subtree sum is 0, which also removes all of its descendants."
+  ],
+  "pitfall": "Counting removed descendants multiple times or not propagating removal."
+ },
+ {
+  "name": "Equal Tree Partition",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/equal-tree-partition",
+  "difficulty": "Medium",
+  "ask": "Return true if removing exactly one edge partitions the tree into two non-empty parts with equal sums; up to 1e4 nodes.",
+  "concepts": [
+   "subtree sum",
+   "total/2 check",
+   "post-order"
+  ],
+  "atlas": [
+   "G1",
+   "G5"
+  ],
+  "hints": [
+   "The total sum must be even; then look for a subtree whose sum equals half the total.",
+   "Compute subtree sums; if any proper subtree sums to total/2, a partition exists."
+  ],
+  "pitfall": "Accepting the whole tree's sum as a valid partition (must be a proper subtree)."
+ },
+ {
+  "name": "Find Distance in a Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-distance-in-a-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Return the number of edges between the nodes with values p and q in a binary tree; up to 1e4 nodes, unique values.",
+  "concepts": [
+   "LCA",
+   "depth",
+   "distance formula"
+  ],
+  "atlas": [
+   "G7",
+   "G5"
+  ],
+  "hints": [
+   "Distance = depth(p) + depth(q) - 2*depth(LCA).",
+   "Find the LCA of the two nodes; distance follows from their depths."
+  ],
+  "pitfall": "Computing LCA by value comparison, assuming BST ordering in a plain binary tree."
+ },
+ {
+  "name": "Height of Special Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/height-of-special-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Given a tree where leaf nodes' left/right pointers link adjacent leaves, return the height (max edges root to leaf); up to 1e4 nodes.",
+  "concepts": [
+   "height",
+   "leaf linkage",
+   "DFS"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "Ignore the leaf sibling pointers for height; height is standard max depth to a leaf.",
+   "DFS returning 1 + max(child heights); leaf links do not change parent-child structure."
+  ],
+  "pitfall": "Following leaf links as children, inflating the height."
+ },
+ {
+  "name": "Find Mode in Binary Search Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-mode-in-binary-search-tree",
+  "difficulty": "Easy",
+  "ask": "Return all most-frequent values in a BST that allows duplicates; up to 1e4 nodes, values -1e5..1e5.",
+  "concepts": [
+   "inorder",
+   "frequency tracking",
+   "BST duplicates"
+  ],
+  "atlas": [
+   "G4",
+   "G1"
+  ],
+  "hints": [
+   "Inorder of this BST is sorted with duplicates adjacent, so modes are runs of equal values.",
+   "Single inorder pass tracking current run length and best; reset the run on value change."
+  ],
+  "pitfall": "Forgetting to collect all modes when several values tie for the max frequency."
+ },
+ {
+  "name": "Largest BST Subtree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/largest-bst-subtree",
+  "difficulty": "Medium",
+  "ask": "Find the largest subtree that is a valid BST and return its node count; up to 1e4 nodes, values -1e4..1e4.",
+  "concepts": [
+   "post-order",
+   "BST validity",
+   "subtree size"
+  ],
+  "atlas": [
+   "G4",
+   "G1"
+  ],
+  "hints": [
+   "A subtree is a BST iff both children are BSTs and their ranges fit around the root.",
+   "Post-order returns (isBST, size, min, max); parent is valid only if left.max < node.val < right.min."
+  ],
+  "pitfall": "Checking BST only locally (parent comparison) instead of the full range."
+ },
+ {
+  "name": "Leaf-Similar Trees",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/leaf-similar-trees",
+  "difficulty": "Easy",
+  "ask": "Return true if two binary trees have identical left-to-right leaf value sequences; up to 200 nodes each.",
+  "concepts": [
+   "leaf collection",
+   "inorder",
+   "sequence compare"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "Collect leaves left-to-right from both trees and compare the sequences.",
+   "DFS pushing leaf values in order; compare the two resulting lists."
+  ],
+  "pitfall": "Including internal nodes or getting leaf order wrong."
+ },
+ {
+  "name": "Longest Univalue Path",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-univalue-path",
+  "difficulty": "Medium",
+  "ask": "Return the length (edges) of the longest path where all nodes share one value; up to 1e4 nodes.",
+  "concepts": [
+   "any-path",
+   "bent combination",
+   "univalue"
+  ],
+  "atlas": [
+   "G5"
+  ],
+  "hints": [
+   "The path may bend at a node using both children of the same value, but return only one side upward.",
+   "If a child's value matches, gain = 1 + child gain; global candidate = left_gain + right_gain."
+  ],
+  "pitfall": "Returning the two-sided gain to the parent."
+ },
+ {
+  "name": "Longest ZigZag Path in a Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/longest-zigzag-path-in-a-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Return the maximum number of edges in a path that alternates left/right moves; up to 5e4 nodes.",
+  "concepts": [
+   "any-path",
+   "direction state",
+   "down-flow"
+  ],
+  "atlas": [
+   "G5"
+  ],
+  "hints": [
+   "State includes the direction taken to reach the node; zigzag alternates direction each step.",
+   "DFS carrying direction: continue zigzag to the opposite child, otherwise reset length to 1."
+  ],
+  "pitfall": "Not trying both starting directions (left-first and right-first) from each node."
+ },
+ {
+  "name": "Maximum Difference Between Node and Ancestor",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-difference-between-node-and-ancestor",
+  "difficulty": "Medium",
+  "ask": "Find the maximum |a.val - b.val| where a is an ancestor of b; up to 5000 nodes, values 0..1e5.",
+  "concepts": [
+   "down-flow",
+   "ancestor min/max",
+   "path tracking"
+  ],
+  "atlas": [
+   "G5"
+  ],
+  "hints": [
+   "Carry the min and max values seen on the path from root down to each node.",
+   "At each node update the answer with |node.val - path_min| and |node.val - path_max|, then pass updated min/max down."
+  ],
+  "pitfall": "Tracking only the max or only the min, missing the opposite extreme."
+ },
+ {
+  "name": "Merge Two Binary Trees",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/merge-two-binary-trees",
+  "difficulty": "Easy",
+  "ask": "Merge two trees: overlapping nodes sum their values; a node present in only one tree is used directly; up to 2000 nodes each.",
+  "concepts": [
+   "tree merge",
+   "recursive combine",
+   "null handling"
+  ],
+  "atlas": [
+   "G10",
+   "G1"
+  ],
+  "hints": [
+   "When both nodes exist, sum their values; otherwise take whichever exists.",
+   "Recurse on left and right pairs, handling nulls by returning the other node."
+  ],
+  "pitfall": "Allocating new nodes unnecessarily or not reusing existing ones."
+ },
+ {
+  "name": "Minimum Distance Between BST Nodes",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-distance-between-bst-nodes",
+  "difficulty": "Easy",
+  "ask": "Return the minimum difference between values of any two distinct nodes in a BST; up to 100 nodes.",
+  "concepts": [
+   "inorder",
+   "adjacent pairs",
+   "BST"
+  ],
+  "atlas": [
+   "G4"
+  ],
+  "hints": [
+   "Inorder traversal of a BST is sorted, so the minimum difference is between adjacent inorder values.",
+   "Track the previous inorder value and update the min difference."
+  ],
+  "pitfall": "Comparing all pairs O(n^2) instead of adjacent inorder values."
+ },
+ {
+  "name": "Minimum Absolute Difference in BST",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/minimum-absolute-difference-in-bst",
+  "difficulty": "Easy",
+  "ask": "Return the minimum absolute difference between values of any two distinct nodes in a BST; up to 1e4 nodes.",
+  "concepts": [
+   "inorder",
+   "adjacent pairs",
+   "BST"
+  ],
+  "atlas": [
+   "G4"
+  ],
+  "hints": [
+   "Same as min distance: sorted inorder means only adjacent pairs matter.",
+   "Inorder with previous value; min |val - prev|."
+  ],
+  "pitfall": "Forgetting to initialize the previous value or mishandling single-child nodes."
+ },
+ {
+  "name": "Pseudo-Palindromic Paths in a Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/pseudo-palindromic-paths-in-a-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Count root-to-leaf paths whose values can be permuted into a palindrome; up to 1e5 nodes, values 1..9.",
+  "concepts": [
+   "root-to-leaf path",
+   "parity mask",
+   "down-flow"
+  ],
+  "atlas": [
+   "G5"
+  ],
+  "hints": [
+   "A multiset forms a palindrome if at most one value has odd count; track parity with a bitmask.",
+   "XOR a bit per value down the path; at a leaf count paths with at most one set bit."
+  ],
+  "pitfall": "Checking palindrome by sorting path values, O(path length) per leaf."
+ },
+ {
+  "name": "Number of Good Leaf Nodes Pairs",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/number-of-good-leaf-nodes-pairs",
+  "difficulty": "Medium",
+  "ask": "Count pairs of distinct leaf nodes whose shortest path length is <= distance; up to 1024 nodes, distance <= 10.",
+  "concepts": [
+   "leaf distances",
+   "tree DP",
+   "post-order"
+  ],
+  "atlas": [
+   "G5",
+   "E10"
+  ],
+  "hints": [
+   "For each node, collect distances to leaves in its subtree; pairs combine across left and right.",
+   "Return a list of leaf depths from the node; count pairs with sum of depths <= distance, pruning depths > distance."
+  ],
+  "pitfall": "Counting a leaf paired with itself or exceeding the distance."
+ },
+ {
+  "name": "Range Sum of BST",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/range-sum-of-bst",
+  "difficulty": "Easy",
+  "ask": "Return the sum of node values in inclusive range [low, high] in a BST; up to 2e4 nodes.",
+  "concepts": [
+   "BST range",
+   "pruning search",
+   "down-flow"
+  ],
+  "atlas": [
+   "G4",
+   "G1"
+  ],
+  "hints": [
+   "BST ordering lets you skip subtrees entirely outside [low, high].",
+   "If node.val < low recurse right only; if > high recurse left only; else add and go both sides."
+  ],
+  "pitfall": "Traversing the whole tree instead of pruning by BST bounds."
+ },
+ {
+  "name": "Reverse Odd Levels of Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/reverse-odd-levels-of-binary-tree",
+  "difficulty": "Medium",
+  "ask": "In a perfect binary tree, reverse node values at each odd level; up to 2^14 nodes.",
+  "concepts": [
+   "level traversal",
+   "value swap",
+   "perfect tree"
+  ],
+  "atlas": [
+   "G1",
+   "G10"
+  ],
+  "hints": [
+   "Odd levels (1,3,...) have their node values reversed left-to-right.",
+   "Collect nodes per level via BFS/DFS and swap values within odd levels."
+  ],
+  "pitfall": "Reversing node pointers instead of values, breaking structure."
+ },
+ {
+  "name": "Sum of Left Leaves",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-left-leaves",
+  "difficulty": "Easy",
+  "ask": "Return the sum of all left leaf node values; up to 1000 nodes, values -1000..1000.",
+  "concepts": [
+   "leaf check",
+   "left child",
+   "DFS"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "A left leaf is a node with no children that is its parent's left child.",
+   "DFS passing a flag indicating whether the current node is a left child; add value if leaf and left."
+  ],
+  "pitfall": "Counting right leaves or non-leaf left children."
+ },
+ {
+  "name": "Smallest String Starting From Leaf",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/smallest-string-starting-from-leaf",
+  "difficulty": "Medium",
+  "ask": "Return the lexicographically smallest string from a leaf up to the root, values 0..25 mapping to a..z; up to 8500 nodes.",
+  "concepts": [
+   "root-to-leaf path",
+   "string compare",
+   "down-flow"
+  ],
+  "atlas": [
+   "G5"
+  ],
+  "hints": [
+   "Build strings from leaf to root; compare lexicographically with the prefix rule (shorter prefix is smaller).",
+   "DFS carrying accumulated string from root; at a leaf reverse and compare; keep the smallest."
+  ],
+  "pitfall": "Comparing root-to-leaf strings instead of leaf-to-root."
+ },
+ {
+  "name": "Trim a Binary Search Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/trim-a-binary-search-tree",
+  "difficulty": "Medium",
+  "ask": "Trim a BST so all elements lie in [low, high], preserving relative structure; up to 1e4 nodes, unique values.",
+  "concepts": [
+   "BST trim",
+   "pointer rewire",
+   "range"
+  ],
+  "atlas": [
+   "G4",
+   "G10"
+  ],
+  "hints": [
+   "BST bounds decide which branch survives; the trimmed subtree's root may change.",
+   "If node.val < low return trim(right); if > high return trim(left); else trim both children."
+  ],
+  "pitfall": "Not returning the new root when the root itself is out of range."
+ },
+ {
+  "name": "Sum of Root To Leaf Binary Numbers",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-root-to-leaf-binary-numbers",
+  "difficulty": "Easy",
+  "ask": "Each root-to-leaf path forms a binary number (MSB at root); return the sum of all; up to 1000 nodes, values 0/1.",
+  "concepts": [
+   "root-to-leaf path",
+   "binary accumulation",
+   "down-flow"
+  ],
+  "atlas": [
+   "G5"
+  ],
+  "hints": [
+   "Accumulate the binary value down the path: val = (val << 1) | node.val.",
+   "At a leaf add the accumulated number to the total; pass the accumulated value down."
+  ],
+  "pitfall": "Adding node.val instead of shifting the accumulated value."
+ },
+ {
+  "name": "Sum of Nodes with Even-Valued Grandparent",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/sum-of-nodes-with-even-valued-grandparent",
+  "difficulty": "Medium",
+  "ask": "Return the sum of values of nodes whose grandparent has an even value; up to 1e4 nodes, values 1..100.",
+  "concepts": [
+   "grandparent context",
+   "down-flow",
+   "parity"
+  ],
+  "atlas": [
+   "G5"
+  ],
+  "hints": [
+   "Carry grandparent (and parent) value downward; add current value if grandparent is even.",
+   "Pass parent and grandparent down; when grandparent % 2 == 0 add node.val."
+  ],
+  "pitfall": "Checking the parent instead of the grandparent."
+ },
+ {
+  "name": "Binary Tree Upside Down",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-tree-upside-down",
+  "difficulty": "Medium",
+  "ask": "Flip the tree upside down per the given rules, applied from bottom up to the root; up to 10 nodes.",
+  "concepts": [
+   "tree transformation",
+   "pointer rewire",
+   "post-order"
+  ],
+  "atlas": [
+   "G10",
+   "G1"
+  ],
+  "hints": [
+   "The transformation is applied from the bottom up; the new root is the original leftmost leaf.",
+   "Recursively flip the left subtree, then rewire the original root as the new root's right child."
+  ],
+  "pitfall": "Top-down flipping losing references to right subtrees."
+ },
+ {
+  "name": "Distribute Coins in Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/distribute-coins-in-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Minimum moves so every node has exactly 1 coin, moving 1 coin along an edge per move; n up to 100, total coins = n.",
+  "concepts": [
+   "tree DP",
+   "excess flow",
+   "post-order"
+  ],
+  "atlas": [
+   "E10",
+   "G1"
+  ],
+  "hints": [
+   "Each subtree's net surplus/deficit must flow through its root edge; count absolute flows.",
+   "Return balance (coins - 1) upward; add |balance| to moves for each child edge."
+  ],
+  "pitfall": "Counting moves per coin instead of net flow per edge."
+ },
+ {
+  "name": "Evaluate Boolean Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/evaluate-boolean-binary-tree",
+  "difficulty": "Easy",
+  "ask": "Full binary tree: leaves 0/1, internal nodes 2 (OR) or 3 (AND); return root evaluation; up to 1000 nodes.",
+  "concepts": [
+   "post-order",
+   "boolean eval",
+   "full tree"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "Evaluate children first, then apply the node's operator.",
+   "Leaf returns bool(node.val); internal returns OR/AND of children's evaluations."
+  ],
+  "pitfall": "Treating 2/3 as boolean values instead of operators."
+ },
+ {
+  "name": "Convert BST to Greater Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/convert-bst-to-greater-tree",
+  "difficulty": "Medium",
+  "ask": "Replace each node value with the sum of itself and all greater values; up to 1e4 nodes, unique values.",
+  "concepts": [
+   "reverse inorder",
+   "suffix sum",
+   "BST"
+  ],
+  "atlas": [
+   "G4"
+  ],
+  "hints": [
+   "Greater values lie to the right in a BST; process in descending order accumulating a sum.",
+   "Reverse inorder (right, node, left) with a running suffix sum; assign the running sum to each node."
+  ],
+  "pitfall": "Modifying values before visiting the right subtree, corrupting the suffix."
+ },
+ {
+  "name": "Find All The Lonely Nodes",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/find-all-the-lonely-nodes",
+  "difficulty": "Easy",
+  "ask": "Return values of nodes that are the only child of their parent (root is never lonely); up to 1000 nodes.",
+  "concepts": [
+   "single child",
+   "DFS",
+   "parent context"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "A node is lonely if its parent has exactly one child.",
+   "DFS passing whether the current node is an only child; collect when true."
+  ],
+  "pitfall": "Counting the root or nodes that have siblings."
+ },
+ {
+  "name": "Insufficient Nodes in Root to Leaf Paths",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/insufficient-nodes-in-root-to-leaf-paths",
+  "difficulty": "Medium",
+  "ask": "Delete nodes where every root-to-leaf path through them has sum < limit; up to 5000 nodes.",
+  "concepts": [
+   "path sum",
+   "pruning",
+   "down-flow"
+  ],
+  "atlas": [
+   "G5",
+   "G10"
+  ],
+  "hints": [
+   "A node survives if some root-to-leaf path through it reaches limit; prune otherwise.",
+   "Post-order: compute max path sum from node to leaf; prune child if node.val + child_max < limit."
+  ],
+  "pitfall": "Using sum from root instead of from node to leaf."
+ },
+ {
+  "name": "Increasing Order Search Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/increasing-order-search-tree",
+  "difficulty": "Easy",
+  "ask": "Rearrange a BST into a right-skewed tree in increasing order (no left children); up to 100 nodes.",
+  "concepts": [
+   "inorder",
+   "tree rewire",
+   "BST"
+  ],
+  "atlas": [
+   "G4",
+   "G10"
+  ],
+  "hints": [
+   "Inorder gives increasing order; rewire nodes into a chain.",
+   "Inorder traversal; append each node as the right child of the previous."
+  ],
+  "pitfall": "Not clearing left pointers, leaving old branches."
+ },
+ {
+  "name": "Maximum Product of Splitted Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-product-of-splitted-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Remove one edge to maximize the product of the two resulting subtree sums; return mod 1e9+7; up to 5e4 nodes.",
+  "concepts": [
+   "subtree sum",
+   "product",
+   "post-order"
+  ],
+  "atlas": [
+   "G1",
+   "G5"
+  ],
+  "hints": [
+   "Total sum is fixed; for each edge, product = subtree_sum * (total - subtree_sum).",
+   "Compute all subtree sums via post-order; maximize product over them."
+  ],
+  "pitfall": "Taking modulo before maximizing the product."
+ },
+ {
+  "name": "K-th Largest Perfect Subtree Size in Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/k-th-largest-perfect-subtree-size-in-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Return the kth largest size among perfect binary subtrees, or -1 if fewer than k; up to 2000 nodes.",
+  "concepts": [
+   "perfect subtree",
+   "post-order",
+   "height/size"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "A subtree is perfect if both children are perfect and have the same height.",
+   "Post-order returns height; perfect size = 2^(h+1)-1; collect and sort."
+  ],
+  "pitfall": "Treating any full binary subtree as perfect (leaves must share depth)."
+ },
+ {
+  "name": "Linked List in Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/linked-list-in-binary-tree",
+  "difficulty": "Medium",
+  "ask": "Return true if a downward path in the tree matches the linked list sequence; up to 2500 tree nodes, 100 list nodes.",
+  "concepts": [
+   "downward path",
+   "sequence match",
+   "DFS"
+  ],
+  "atlas": [
+   "G5"
+  ],
+  "hints": [
+   "At each tree node, either start matching the list or continue an ongoing match.",
+   "DFS with a list pointer; try starting fresh at each node and backtrack on mismatch."
+  ],
+  "pitfall": "Only trying matches that start at the root."
+ },
+ {
+  "name": "Maximum Sum BST in Binary Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/maximum-sum-bst-in-binary-tree",
+  "difficulty": "Hard",
+  "ask": "Return the maximum sum of all keys of any subtree that is also a valid BST; up to 4e4 nodes, values -4e4..4e4.",
+  "concepts": [
+   "BST validity",
+   "subtree sum",
+   "post-order"
+  ],
+  "atlas": [
+   "G4",
+   "E10"
+  ],
+  "hints": [
+   "Combine BST validity with subtree sum; an invalid subtree contributes 0.",
+   "Post-order returns (isBST, sum, min, max); if valid, update the global max sum."
+  ],
+  "pitfall": "Propagating sum from invalid BST subtrees."
+ },
+ {
+  "name": "Binary Search Tree to Greater Sum Tree",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/binary-search-tree-to-greater-sum-tree",
+  "difficulty": "Medium",
+  "ask": "Convert a BST to a Greater Sum Tree: each node becomes original value plus sum of all greater keys; up to 100 nodes.",
+  "concepts": [
+   "reverse inorder",
+   "suffix sum",
+   "BST"
+  ],
+  "atlas": [
+   "G4"
+  ],
+  "hints": [
+   "Process in descending order; accumulate the sum of visited (greater) values.",
+   "Reverse inorder with a running sum; update the node, then add its original value to the sum."
+  ],
+  "pitfall": "Adding the updated value instead of the original to the running sum."
+ },
+ {
+  "name": "All Elements in Two Binary Search Trees",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/all-elements-in-two-binary-search-trees",
+  "difficulty": "Medium",
+  "ask": "Return all integers from two BSTs sorted ascending; up to 5000 nodes each.",
+  "concepts": [
+   "inorder",
+   "two-pointer merge",
+   "BST"
+  ],
+  "atlas": [
+   "G4",
+   "G1"
+  ],
+  "hints": [
+   "Inorder of each BST is sorted; merge the two sorted lists.",
+   "Collect inorder from both trees, then merge like merge sort."
+  ],
+  "pitfall": "Sorting combined values O(n log n) when a linear merge suffices."
+ },
+ {
+  "name": "Flip Equivalent Binary Trees",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/flip-equivalent-binary-trees",
+  "difficulty": "Medium",
+  "ask": "Return true if two trees can be made identical by flipping left/right subtrees at any nodes; up to 100 nodes each.",
+  "concepts": [
+   "recursive compare",
+   "flip invariance",
+   "tree equality"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "At each node, children either match directly or swapped.",
+   "Recursive: values equal and ((left~left and right~right) or (left~right and right~left))."
+  ],
+  "pitfall": "Not handling nulls or requiring identical structure without flips."
+ },
+ {
+  "name": "Flip Binary Tree To Match Preorder Traversal",
+  "url": "https://www.educative.io/courses/grokking-coding-interview/flip-binary-tree-to-match-preorder-traversal",
+  "difficulty": "Medium",
+  "ask": "Flip nodes so the tree's preorder matches voyage; return flipped node values or [-1]; up to 100 nodes.",
+  "concepts": [
+   "preorder",
+   "flip decision",
+   "down-flow"
+  ],
+  "atlas": [
+   "G1"
+  ],
+  "hints": [
+   "Preorder's next value must be either the left or right child; flip if needed.",
+   "DFS with voyage index; if left child != expected, flip and recurse; if neither matches return [-1]."
+  ],
+  "pitfall": "Not advancing the voyage index correctly after a flip."
+ }
+]
