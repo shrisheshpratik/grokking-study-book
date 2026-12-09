@@ -1,0 +1,82 @@
+{
+  "H1": {
+    "cue": "Given or hidden links → pin neighbours, then walk them.",
+    "palace": "Pip studies the wall-sized city map in the cold Map Room, where wet streets smell of chalk, hot glue and rain. With teacup-sized brass pins, Pip tags each city with only its real outgoing neighbours, squeaking pins into cork: 'One-way here!' A sparse neighbour list makes walking fast; a giant all-pairs table appears only for dense edges or instant checks. Hidden grids and word lists become pins and roads, direction never invented. Panic rises — sunrise ticks closer as the parcel glows.",
+    "mnemonic": "Teacup pins list each city's real friends; one-ways stay one-way."
+  },
+  "H2": {
+    "cue": "Groups or loops? → dive deep, chalk streets, spot returns.",
+    "palace": "Pip dives down one chalk-dusty alley on the wall map, sneakers squeaking on cold grit, marking every reached city with a glowing chalk X. The alley stretches like elastic taffy before Pip backtracks and dives elsewhere. Pip sweeps for unchalked cities; each fresh start counts one new component. Meeting an X that is still open — not just the city Pip came from — screams 'Loop!' Red-blue paint clashes expose odd loops. Fear prickles as sunrise bangs louder and the parcel pulses.",
+    "mnemonic": "Deep chalk dives find islands; a still-open chalk mark means loop."
+  },
+  "H3": {
+    "cue": "All steps equal cost → queue closest first, first hit wins.",
+    "palace": "Pip joins a squeaking FIFO queue at toll dispatch, smelling hot wax and burnt toast from the rumor bell. The queue snakes three times. Closest cities are stamped day one, the next ring day two, each stamped once and never restamped — first stamp wins because equal steps cannot be beaten. Multiple outbreaks all start stamped day zero. Zero-toll moves jump to the front of a deque, one-toll moves to the back. Delight sparkles as the parcel glows: the target is officially closest.",
+    "mnemonic": "A squeaking queue stamps rings; first stamp is fewest steps."
+  },
+  "H4": {
+    "cue": "Start and goal known, huge maze → search from both ends.",
+    "palace": "Pip launches two lantern armies from start and goal across a wall map huge as a football pitch, chalk dust stinging Pip's nose and boots squeaking. Both crowds spread street by street, but Pip always orders the smaller crowd to surge next, so neither ballooning mob explodes alone. The armies bump nose-to-nose in the middle and Pip adds both distances. Two-way reversible roads only — one-way streets make the armies pass like ghosts. Triumph! The parcel flares, sunrise forgotten for exactly one heartbeat.",
+    "mnemonic": "Two lantern crowds grow; smaller surges, bump in middle."
+  },
+  "H5": {
+    "cue": "Fewest moves to new lock code → layer by layer, never revisit.",
+    "palace": "Pip grabs a brass combination lock the size of a dustbin, its dials smelling of hot oil. Cold metal bites Pip's fingers as dials click-clack. Each whole dial setting becomes one city, each legal one-click turn one road. Pip explores setting by setting in layers and chalk-seals every visited combination so it can never be re-entered; the first arrival at any setting is therefore fewest clicks. Greedy panic rattles Pip onward as sunrise and the glowing parcel race each other.",
+    "mnemonic": "A dustbin lock clicks layer by layer; chalk-sealed codes never repeat."
+  },
+  "H6": {
+    "cue": "Grid of cells → treat squares as cities, neighbours sideways.",
+    "palace": "Pip lays a fingertip-cold ruler across the wall map's grid, sneezing at chalk dust and paper smell. Every square is a city; Pip picks side neighbours — or diagonals, but never mixes rules mid-flood. Pip floods one same-colour island at a time, painting visited squares soggy blue so the same island is never counted twice. For trapped regions, Pip starts at border squares and marches inward: border-reachable squares stay safe, stranded ones flip. The parcel hops on the map in delight.",
+    "mnemonic": "A ruler-cold grid floods blue; islands never get counted twice."
+  },
+  "H7": {
+    "cue": "Must-come-before rules → unlock zero-prerequisite pins, pull them out.",
+    "palace": "Pip faces a bulletin board pinned over the city map, sour vinegar smell and squeaky pins filling the cool room. Course cards dangle by strings, each showing blockers as red knots. Pins pop only cards with zero knots left; Pip pulls those free, snips their strings, and drops successor knot counts until more cards hit zero. Knotted cards circling forever scream 'Impossible!' The parcel glows triumphantly while sunrise ticks.",
+    "mnemonic": "Zero-knot cards get pulled; circling knots mean impossible."
+  },
+  "H8": {
+    "cue": "Groups merging constantly → compare leaders, flatten chains.",
+    "palace": "Pip slams dinner-plate district badges onto the wall map; brass clanks, leather smells sour, and freezing glue sticks to Pip's fingers. Each badge starts as its own leader. When roads join two districts, Pip parks the shorter leader chain under the taller one, then flattens long chains so everyone points straight at the final leader. Same leader means already connected — that road is a redundant loop. Greed spins Pip faster as the sunrise alarm chews the quiet.",
+    "mnemonic": "Dinner-plate badges share one leader; flattened chains answer instantly."
+  },
+  "H9": {
+    "cue": "Weighted tolls, never negative → always expand cheapest known city.",
+    "palace": "Pip works the toll-dispatch desk, where coins smell of copper and the bell squeaks at every price change. A heap of price tags always spits out the cheapest known city next; Pip circles it in red and its toll becomes final. Cheaper roads discovered later only rewrite uncircled cities; stale price tags get binned, giggling. Negative tolls? Pip slams the desk — refunds would break finality. Greed flares as the parcel glows and sunrise ticks closer.",
+    "mnemonic": "A squeaking price heap circles cheapest cities; circled tolls never change."
+  },
+  "H10": {
+    "cue": "Stop limit or negative tolls → relax in snapshot rounds.",
+    "palace": "Pip photocopies the whole toll slate every round; hot toner stinks, stacked copies squeak, and cold paper bites Pip's fingers. Each round uses only last round's snapshot slate, so exactly one extra flight edge can be added — no cheating cascades break the stop limit. After all rounds, any still-improving road screams 'negative loop pays forever!' Panic prickles Pip's neck as sunrise inches closer and the parcel pulses amber.",
+    "mnemonic": "Photocopied slates add one flight per round; endless improving loop pays forever."
+  },
+  "H11": {
+    "cue": "Every pair, tiny city map → allow one waypoint per round.",
+    "palace": "Pip unfolds a dinner-table-sized distance chart over the wall map; chalk dust smells sharp, paper crackles like frozen leaves, and cold brass weights clink. Each round, one new city is crowned waypoint. Pip checks every start-end pair through that waypoint: if start-to-waypoint plus waypoint-to-end beats direct, Pip rewrites the cell smaller. After every city has worn the crown, all pairs are settled — negative roads included. Delight! The parcel glows as sunrise ticks.",
+    "mnemonic": "Crowned waypoint cities rewrite the giant table, pair by pair."
+  },
+  "H12": {
+    "cue": "Cheapest all-connected network → lay cheapest pipe joining separate groups.",
+    "palace": "Pip watches pipe crews in the tar-smelling Map Room, ropes creaking and frozen brass valves stinging bare fingers. Cheapest pipes line up shortest-first; Pip lays a pipe only when its ends live in different colour districts, instantly merging colours. Same-colour pipes are hurled aside — they make loops, not connections — until every city shares one colour after exactly V−1 pipes. A giant faucet-city offers well-prices as direct pipes. Greed turns to triumph as the parcel glows at sunrise.",
+    "mnemonic": "Shortest pipes merge colours; same-colour pipes get hurled aside."
+  },
+  "H13": {
+    "cue": "Directed groups reaching both ways → squash each circle flat.",
+    "palace": "Pip stamps finish numbers on one-way wall-map streets; ink smells bitter, the stamp thuds like a tiny drum, and cold rubber bites Pip's palm. First Pip wanders every directed road, noting finish order. Then arrows flip backwards and Pip walks in reverse finish order: each fresh walk stays inside one squawking circle where everyone reaches everyone both ways. Pip squashes each circle flat into a single dot; dots flow only one-way, never looping. Relief squeaks from the parcel as sunrise ticks away.",
+    "mnemonic": "Reversed-arrow walks squash mutual circles into single dots."
+  },
+  "H14": {
+    "cue": "One removal splits city → hunt roads with no shortcut back.",
+    "palace": "Pip walks the wall map deep-first, chalk numbers screeching in frosty, iron-smelling air. Each district whispers the earliest number reachable by one shortcut back. If a child cannot reach its parent's number or earlier, Pip saws that road: removing it splits the city in two. A hub whose child reaches only the hub itself — never above — collapses when removed; a root with two deep branches collapses too. Numbered rope tags keep parent ropes from faking shortcuts. Panic! Sunrise snaps closer.",
+    "mnemonic": "Sawn roads strand child districts; hub districts collapse when lifted."
+  },
+  "H15": {
+    "cue": "Use every ticket once → balance degrees, walk, record backwards.",
+    "palace": "Pip counts arrows at every wall-map city, ticket stubs smelling of petrol while scissors squeak and icy paper bites Pip's fingers. Balance must sing: start city spills one extra arrow out, end city soaks one extra in, all others perfectly even. Then Pip walks, pops each ticket from the city's stack, and writes the city down only when trapped with no exits left. Flipping that backwards list gives the route using every ticket once. Relief floods Pip as the parcel glows against sunrise.",
+    "mnemonic": "Trapped postal cities get written down; flipped list flies perfectly."
+  },
+  "H16": {
+    "cue": "Workers to jobs, most pairs → try swap chains that grow matches.",
+    "palace": "Pip chalk-screeches two rows on the wall map — workers left, jobs right — chalk dust tasting sour, bells clanking, and icy chalk snapping in Pip's fingers. Each worker hunts a swap chain: grab a free job, or bump its worker onward until the chain ends at a free job. Flipping the whole chain leaves everyone matched and grows pairs by exactly one. When no left-behind worker finds such a chain, matching is maximum. Embarrassment vanishes into triumph as the parcel glows over sunrise.",
+    "mnemonic": "Chalk worker chains bump job to job; flipping grows pairs by one."
+  }
+}

@@ -1,900 +1,900 @@
 {
-  "id": "G",
-  "name": "Tree & Trie Patterns",
-  "blurb": "DFS carries information down and aggregates up; BFS owns levels; tries turn prefix questions into walks.",
-  "patterns": [
+ "id": "G",
+ "name": "Tree & Trie Patterns",
+ "blurb": "DFS carries information down and aggregates up; BFS owns levels; tries turn prefix questions into walks.",
+ "patterns": [
+  {
+   "id": "G1",
+   "name": "DFS traversal orders",
+   "trigger": "pre/in/post-order (recursive or iterative); inorder = sorted for BST",
+   "modules": [
+    "tree-dfs"
+   ],
+   "complexity": [
+    "O(n) time",
+    "O(h) space"
+   ],
+   "classics": [
+    "Binary Tree Traversals",
+    "Iterative Inorder",
+    "N-ary Tree Traversals"
+   ],
+   "md": "Pre = process before children; in = between (left, node, right); post = after children (aggregation). Iterative inorder: push left spine, pop-process-push right spine. Post-order iterative = reverse of a modified pre-order (node, right, left).\n\n**Invariant:** stack holds exactly the ancestors whose right subtrees are pending (inorder).\n\n**Classroom notes:** Bounds-down argument: each recursive call owns a contiguous slice of the traversal, so index ranges never overlap or drift. Return-contract subtlety: post-order returns a subtree result upward while pre-order carries state downward—mixing the two directions is the common traversal bug. Trie space: not applicable to plain trees; a trie costs O(total characters), not O(number of words).",
+   "boils": "The question asks you to walk through every node of a tree in a chosen order: visit a node before its children, between its children, or after all its children. Sometimes you also collect results on the way back up.",
+   "story": "Like a family gossip round: you can announce someone before hearing their kids, between the kids, or only after everyone below has spoken.",
+   "when": [
+    "The input is a tree where each node has children.",
+    "The question names pre-order, in-order, or post-order.",
+    "Nodes must be processed top-down or bottom-up in a specific order.",
+    "For a search tree where left is smaller and right is larger, visiting in-order gives sorted values."
+   ],
+   "looks": [
+    "Traverse a binary tree in in-order, pre-order, or post-order.",
+    "Convert a tree into a list in a given order.",
+    "Print all nodes of a tree in a specific traversal order."
+   ],
+   "examples": [
     {
-      "id": "G1",
-      "name": "DFS traversal orders",
-      "trigger": "pre/in/post-order (recursive or iterative); inorder = sorted for BST",
-      "modules": [
-        "tree-dfs"
-      ],
-      "complexity": [
-        "O(n) time",
-        "O(h) space"
-      ],
-      "classics": [
-        "Binary Tree Traversals",
-        "Iterative Inorder",
-        "N-ary Tree Traversals"
-      ],
-      "md": "Pre = process before children; in = between (left, node, right); post = after children (aggregation). Iterative inorder: push left spine, pop-process-push right spine. Post-order iterative = reverse of a modified pre-order (node, right, left).\n\n**Invariant:** stack holds exactly the ancestors whose right subtrees are pending (inorder).\n\n**Classroom notes:** Bounds-down argument: each recursive call owns a contiguous slice of the traversal, so index ranges never overlap or drift. Return-contract subtlety: post-order returns a subtree result upward while pre-order carries state downward—mixing the two directions is the common traversal bug. Trie space: not applicable to plain trees; a trie costs O(total characters), not O(number of words).",
-      "boils": "The question asks you to walk through every node of a tree in a chosen order: visit a node before its children, between its children, or after all its children. Sometimes you also collect results on the way back up.",
-      "story": "Like a family gossip round: you can announce someone before hearing their kids, between the kids, or only after everyone below has spoken.",
-      "when": [
-        "The input is a tree where each node has children.",
-        "The question names pre-order, in-order, or post-order.",
-        "Nodes must be processed top-down or bottom-up in a specific order.",
-        "For a search tree where left is smaller and right is larger, visiting in-order gives sorted values."
-      ],
-      "looks": [
-        "Traverse a binary tree in in-order, pre-order, or post-order.",
-        "Convert a tree into a list in a given order.",
-        "Print all nodes of a tree in a specific traversal order."
-      ],
-      "examples": [
-        {
-          "title": "Binary Tree Inorder Traversal",
-          "difficulty": "Easy",
-          "ask": "Return all node values of a binary tree in inorder (left, node, right) order using an iterative stack.",
-          "walk": [
-            "Walk left as far as possible, pushing each node onto a stack.",
-            "When you cannot go left, pop a node, record its value, then move to its right child.",
-            "Repeat until both the stack and the current pointer are empty.",
-            "The stack always holds ancestors whose right subtrees are still pending."
-          ],
-          "code": "def inorder_traversal(root):\n    res = []\n    stack = []\n    cur = root\n    while cur or stack:\n        while cur:\n            stack.append(cur)\n            cur = cur.left\n        cur = stack.pop()\n        res.append(cur.val)\n        cur = cur.right\n    return res",
-          "complexity": "O(n) time, O(h) space",
-          "why": "Inorder visits left, node, right; the iterative version replays that exact order with a stack holding pending right spines."
-        },
-        {
-          "title": "Binary Tree Preorder Traversal",
-          "difficulty": "Easy",
-          "ask": "Return all node values of a binary tree in preorder (node, left, right) order using an iterative stack.",
-          "walk": [
-            "Start by pushing the root onto a stack.",
-            "Pop a node, record its value, then push its right child and then its left child.",
-            "Pushing right first makes left come out first, preserving node-left-right order.",
-            "Repeat until the stack is empty."
-          ],
-          "code": "def preorder_traversal(root):\n    if not root:\n        return []\n    res = []\n    stack = [root]\n    while stack:\n        node = stack.pop()\n        res.append(node.val)\n        if node.right:\n            stack.append(node.right)\n        if node.left:\n            stack.append(node.left)\n    return res",
-          "complexity": "O(n) time, O(h) space",
-          "why": "Preorder processes a node before its children, and the stack order mirrors that top-down visit."
-        }
-      ],
-      "cue": "If the walk order is named, record each node before, between, or after its children.",
-      "keys": [
-        "pre-order",
-        "in-order",
-        "post-order",
-        "stack"
-      ],
-      "mnemonic": "Pre announces before the kids, in speaks between them, post waits until everyone below has spoken.",
-      "proof": "Preorder processes a node before its children, inorder between them, postorder after. For a BST, left < node < right, so inorder yields sorted order by induction on the BST property. A stack replays the same order by holding pending right spines, and each node is visited exactly once, giving O(n).",
-      "selfcheck": [
-        {
-          "q": "Which traversal of a search tree gives sorted values?",
-          "a": "Inorder."
-        },
-        {
-          "q": "When do you process a node in post-order?",
-          "a": "After all its children have been processed."
-        }
-      ],
-      "palace": "Pip stands under the great tree with her parcel. She may whisper news down before, between, or after each child's branch. She writes the order in her notebook and walks to the next spot. A tiny sign warns: post-order waits until everyone below has spoken.",
-      "edges": [
-        "empty tree returns an empty list",
-        "single node returns one element",
-        "skewed tree (all left or all right children) makes recursion depth O(n) and the iterative stack O(n); recursion may overflow the call stack",
-        "duplicate keys in a BST make inorder non-decreasing rather than strictly sorted"
-      ]
+     "title": "Binary Tree Inorder Traversal",
+     "difficulty": "Easy",
+     "ask": "Return all node values of a binary tree in inorder (left, node, right) order using an iterative stack.",
+     "walk": [
+      "Walk left as far as possible, pushing each node onto a stack.",
+      "When you cannot go left, pop a node, record its value, then move to its right child.",
+      "Repeat until both the stack and the current pointer are empty.",
+      "The stack always holds ancestors whose right subtrees are still pending."
+     ],
+     "code": "def inorder_traversal(root):\n    res = []\n    stack = []\n    cur = root\n    while cur or stack:\n        while cur:\n            stack.append(cur)\n            cur = cur.left\n        cur = stack.pop()\n        res.append(cur.val)\n        cur = cur.right\n    return res",
+     "complexity": "O(n) time, O(h) space",
+     "why": "Inorder visits left, node, right; the iterative version replays that exact order with a stack holding pending right spines."
     },
     {
-      "id": "G2",
-      "name": "BFS level-order + variants",
-      "trigger": "level order; zigzag; right/left view; level averages; minimum depth; connect next pointers",
-      "modules": [
-        "tree-bfs"
-      ],
-      "complexity": [
-        "O(n) time",
-        "O(w) space (width)"
-      ],
-      "classics": [
-        "Level Order I/II",
-        "Zigzag Level Order",
-        "Right Side View",
-        "Average of Levels",
-        "Minimum Depth",
-        "Populating Next Right Pointers"
-      ],
-      "md": "Queue; process exactly `len(queue)` nodes per level — that snapshot IS the level boundary. Variants only change what you record per level (last node = right view, reverse alternately = zigzag). Minimum depth stops at the first LEAF (not first null child).\n\n**Invariant:** at level start, queue holds exactly that level's nodes.\n\n**Classroom notes:** Bounds-down argument: the level boundary is fixed by the queue-length snapshot taken before any child is enqueued, so the bound on the current level cannot grow mid-level. Return-contract subtlety: BFS returns levels (lists), not a single node—confusing per-node with per-level returns breaks zigzag and right-view variants. Trie space: not applicable; queue space is O(width).",
-      "boils": "The question asks you to group nodes by how far they are from the top, level by level, like floors of a building. The trick is knowing exactly where one level ends and the next begins, so levels never mix. You walk one whole level before starting the next.",
-      "story": "Like calling roll class by class in a school: finish one grade completely before starting the next.",
-      "when": [
-        "Nodes must be grouped by level or depth.",
-        "The question asks for right or left side view, zigzag order, or level averages.",
-        "The shortest path in a tree with equal steps is needed.",
-        "Minimum depth stops at the first leaf, not the first empty child."
-      ],
-      "looks": [
-        "Return all nodes level by level.",
-        "Find the right side view of a binary tree.",
-        "Compute the average value of each level."
-      ],
-      "examples": [
-        {
-          "title": "Binary Tree Level Order Traversal",
-          "difficulty": "Medium",
-          "ask": "Return all node values of a binary tree grouped level by level from top to bottom.",
-          "walk": [
-            "Start with a queue holding the root.",
-            "At the start of each level, snapshot the queue length; that snapshot is the level boundary.",
-            "Pop exactly that many nodes, recording their values and enqueueing their children.",
-            "The children left behind form the next level."
-          ],
-          "code": "from collections import deque\n\ndef level_order(root):\n    if not root:\n        return []\n    res = []\n    q = deque([root])\n    while q:\n        level = []\n        for _ in range(len(q)):\n            node = q.popleft()\n            level.append(node.val)\n            if node.left:\n                q.append(node.left)\n            if node.right:\n                q.append(node.right)\n        res.append(level)\n    return res",
-          "complexity": "O(n) time, O(w) space",
-          "why": "The queue length snapshot at level start is exactly the level boundary, so levels never mix."
-        },
-        {
-          "title": "Binary Tree Right Side View",
-          "difficulty": "Medium",
-          "ask": "Return the values of the nodes visible when looking at a binary tree from its right side.",
-          "walk": [
-            "Run level order, keeping the queue length snapshot per level.",
-            "Within each level, the last node popped is the rightmost one.",
-            "Record that last node's value as the view for this level.",
-            "Return one value per level."
-          ],
-          "code": "from collections import deque\n\ndef right_side_view(root):\n    if not root:\n        return []\n    res = []\n    q = deque([root])\n    while q:\n        level_size = len(q)\n        for i in range(level_size):\n            node = q.popleft()\n            if i == level_size - 1:\n                res.append(node.val)\n            if node.left:\n                q.append(node.left)\n            if node.right:\n                q.append(node.right)\n    return res",
-          "complexity": "O(n) time, O(w) space",
-          "why": "The right view is just the last node of each level, so one level-order pass collects it."
-        }
-      ],
-      "cue": "If nodes must be grouped by floor, finish one whole floor before starting the next.",
-      "keys": [
-        "level order",
-        "queue",
-        "level boundary",
-        "right view"
-      ],
-      "mnemonic": "A queue line where each grade graduates together before the next grade starts.",
-      "proof": "A queue holds nodes in arrival order, and the snapshot of its length at level start marks the exact boundary between levels, so children added during the level stay behind it and levels never mix. Variants only change what is recorded per level. Minimum depth stops at the first leaf because that is the first node with no children. Each node is enqueued and dequeued once, so O(n).",
-      "selfcheck": [
-        {
-          "q": "What marks the boundary between levels in BFS?",
-          "a": "The queue length snapshot at the start of the level."
-        },
-        {
-          "q": "When does minimum depth stop?",
-          "a": "At the first leaf node, not the first empty child."
-        }
-      ],
-      "palace": "Pip visits one terraced floor at a time. She finishes a whole floor before stepping down to the next. She writes the floor boundary in her notebook and walks to the next spot. A tiny sign warns: minimum depth stops at the first leaf.",
-      "edges": [
-        "empty tree returns [] (no levels)",
-        "single node gives one level with one value",
-        "skewed tree has width 1, so the queue holds at most one node per level and space is O(1)",
-        "minimum depth must stop at a leaf, not the first null child—otherwise a chain with one missing child reports depth 1 incorrectly"
-      ]
-    },
-    {
-      "id": "G3",
-      "name": "Tree construction",
-      "trigger": "build from pre+in / post+in; sorted array/list → BST; serialize & deserialize",
-      "modules": [
-        "tree-dfs",
-        "tree-bfs"
-      ],
-      "complexity": [
-        "O(n) time with index map",
-        "O(n) space"
-      ],
-      "classics": [
-        "Construct from Preorder+Inorder",
-        "Construct from Inorder+Postorder",
-        "Convert Sorted Array to BST",
-        "Serialize and Deserialize Binary Tree"
-      ],
-      "md": "Pre/post gives the root; inorder splits left/right sizes. Use a value→index map for O(1) splits. Sorted array → BST: mid as root, recurse halves (height-balanced). Serialization: preorder with null markers (or BFS) so structure is recoverable.\n\n**Invariant:** each recursive call owns a contiguous, correctly-sized slice of each traversal.\n\n**Classroom notes:** Bounds-down argument: each recursive call owns a contiguous slice of both traversals, so sizes stay correct and indices never drift out of range. Return-contract subtlety: the shared preorder iterator must be consumed in root-left-right order; consuming it in the wrong order rebuilds the wrong tree. Trie space: not applicable; construction uses O(n) extra space for the index map.",
-      "boils": "The question asks you to rebuild a tree's shape from clues: which node is the root and how many nodes go on the left versus the right. The clues come from the order you walk the tree. Each step works on a slice of one list.",
-      "story": "Like rebuilding a family tree from a guest list: one list names the oldest person (the root), and another splits children into left and right branches.",
-      "when": [
-        "Two walk-through lists (one that names root first, one that splits left and right) are given and a tree must be rebuilt.",
-        "A sorted list of numbers must become a balanced search tree.",
-        "A tree must be saved to text and later restored.",
-        "Each step owns a slice of each list."
-      ],
-      "looks": [
-        "Construct a binary tree from preorder and inorder traversal.",
-        "Convert a sorted array into a height-balanced BST.",
-        "Serialize and deserialize a binary tree."
-      ],
-      "examples": [
-        {
-          "title": "Construct Binary Tree from Preorder and Inorder Traversal",
-          "difficulty": "Medium",
-          "ask": "Given preorder and inorder traversal arrays of a binary tree, rebuild and return the tree.",
-          "walk": [
-            "Preorder's first element is the root; pop it.",
-            "Find that value's index in inorder; everything left of it is the left subtree, right is the right subtree.",
-            "Use a value-to-index map so each split is O(1).",
-            "Recurse on the left and right index ranges, sharing one preorder iterator."
-          ],
-          "code": "def build_tree(preorder, inorder):\n    idx = {v: i for i, v in enumerate(inorder)}\n    it = iter(preorder)\n\n    def helper(left, right):\n        if left > right:\n            return None\n        root_val = next(it)\n        root = TreeNode(root_val)\n        mid = idx[root_val]\n        root.left = helper(left, mid - 1)\n        root.right = helper(mid + 1, right)\n        return root\n\n    return helper(0, len(inorder) - 1)",
-          "complexity": "O(n) time, O(n) space",
-          "why": "Preorder names the root and inorder splits the left and right sizes, so each call owns a clean slice."
-        },
-        {
-          "title": "Convert Sorted Array to Binary Search Tree",
-          "difficulty": "Easy",
-          "ask": "Given a sorted array, build a height-balanced binary search tree from it.",
-          "walk": [
-            "The middle element becomes the root so both halves have equal size.",
-            "Recurse on the left half for the left subtree and the right half for the right subtree.",
-            "Stop when the range is empty.",
-            "Picking the middle each time keeps the tree height-balanced."
-          ],
-          "code": "def sorted_array_to_bst(nums):\n    def helper(left, right):\n        if left > right:\n            return None\n        mid = (left + right) // 2\n        node = TreeNode(nums[mid])\n        node.left = helper(left, mid - 1)\n        node.right = helper(mid + 1, right)\n        return node\n\n    return helper(0, len(nums) - 1)",
-          "complexity": "O(n) time, O(log n) space",
-          "why": "Picking the middle of each sorted slice makes a balanced BST, which is the construction invariant."
-        }
-      ],
-      "cue": "If two walk lists are given, rebuild the tree root-first, splitting left from right.",
-      "keys": [
-        "preorder root",
-        "inorder split",
-        "sorted to BST",
-        "serialize"
-      ],
-      "mnemonic": "One guest list names the oldest person; another sorts the children into left and right branches.",
-      "proof": "Preorder's first item is always the root, and inorder splits items into left and right sizes, so each recursive call owns a contiguous, correctly-sized slice of each traversal; with a value-to-index map splits are O(1). For a sorted array, picking the middle each time balances the heights. Serialization with null markers or BFS makes structure recoverable because every child position is recorded.",
-      "selfcheck": [
-        {
-          "q": "Which traversal's first element is the root?",
-          "a": "Preorder."
-        },
-        {
-          "q": "How do you keep a BST built from a sorted array balanced?",
-          "a": "Pick the middle element as the root each time."
-        }
-      ],
-      "palace": "Pip sits at the rebuild bench. The first name becomes the trunk, and the other list splits children left and right. She rebuilds the family tree and walks to the next spot. A tiny sign warns: a drifting slice rebuilds the wrong family.",
-      "edges": [
-        "empty tree serializes to an empty marker and deserializes to None",
-        "duplicate values break the value-to-index map (use index ranges or positions instead)",
-        "sorted array with even length has two middles—either choice keeps balance",
-        "skewed input traversals (e.g., all left children) produce a chain and O(n) recursion depth"
-      ]
-    },
-    {
-      "id": "G4",
-      "name": "BST property exploitation",
-      "trigger": "validate BST; kth smallest; LCA in BST; inorder successor; convert to greater tree",
-      "modules": [
-        "tree-dfs"
-      ],
-      "complexity": [
-        "O(h)–O(n) time",
-        "O(h) space"
-      ],
-      "classics": [
-        "Validate BST",
-        "Kth Smallest in BST",
-        "LCA of BST",
-        "Inorder Successor",
-        "Convert BST to Greater Tree"
-      ],
-      "md": "BST = inorder sorted + range property. Validate by passing (min, max) bounds DOWN (not just comparing to parent). Kth smallest = inorder walk with counter. LCA = walk down while both targets lie on one side. Greater tree = reverse inorder accumulating suffix sum.\n\n**Invariant:** every node's value lies strictly inside the bounds inherited from ancestors.\n\n**Classroom notes:** Bounds-down argument: each node's value must lie strictly inside the (min, max) bounds carried down from ancestors, so the bound tightens on every step. Return-contract subtlety: validation returns a boolean, but the bound must still be passed down even after a failure is found—short-circuiting is fine only if the bound is computed before the recursive call. Trie space: not applicable.",
-      "boils": "The question asks you to use the sorted order hidden in a search tree to skip whole sections: check that every value fits inside bounds from its ancestors, find the kth smallest, or walk one path toward a target. Value ranges from ancestors decide which side to go.",
-      "story": "Like a dictionary's thumb-index: each letter range tells you exactly which section to open next.",
-      "when": [
-        "The tree is a search tree where left is smaller and right is larger.",
-        "The question asks for kth smallest, successor, or validation.",
-        "Value ranges from ancestors decide which side to go.",
-        "Targets can be found by walking down one path."
-      ],
-      "looks": [
-        "Validate whether a binary tree is a valid BST.",
-        "Find the kth smallest element in a BST.",
-        "Find the lowest common ancestor in a BST."
-      ],
-      "examples": [
-        {
-          "title": "Validate Binary Search Tree",
-          "difficulty": "Medium",
-          "ask": "Determine whether a given binary tree is a valid binary search tree.",
-          "walk": [
-            "Carry a (min, max) bound down from ancestors.",
-            "A node is valid only if its value lies strictly inside its inherited bounds.",
-            "Left children tighten the upper bound to the node's value; right children tighten the lower bound.",
-            "If any node fails, the whole tree is invalid."
-          ],
-          "code": "def is_valid_bst(root):\n    def dfs(node, lo, hi):\n        if not node:\n            return True\n        if not (lo < node.val < hi):\n            return False\n        return dfs(node.left, lo, node.val) and dfs(node.right, node.val, hi)\n\n    return dfs(root, float(\"-inf\"), float(\"inf\"))",
-          "complexity": "O(n) time, O(h) space",
-          "why": "BST validity is a range property inherited from ancestors, not just a comparison with the parent."
-        },
-        {
-          "title": "Kth Smallest Element in a BST",
-          "difficulty": "Medium",
-          "ask": "Find the kth smallest value in a binary search tree.",
-          "walk": [
-            "Inorder traversal of a BST yields values in sorted order.",
-            "Walk left spines with a stack, popping and counting each node.",
-            "When the counter reaches k, return that node's value and stop.",
-            "No need to traverse the whole tree once k is found."
-          ],
-          "code": "def kth_smallest(root, k):\n    stack = []\n    cur = root\n    count = 0\n    while cur or stack:\n        while cur:\n            stack.append(cur)\n            cur = cur.left\n        cur = stack.pop()\n        count += 1\n        if count == k:\n            return cur.val\n        cur = cur.right\n    return None",
-          "complexity": "O(n) time, O(h) space",
-          "why": "Inorder gives sorted order, so counting during the walk finds the kth without sorting."
-        }
-      ],
-      "cue": "If the tree is a search tree, carry value bounds down from each ancestor.",
-      "keys": [
-        "BST bounds",
-        "kth smallest",
-        "LCA by value",
-        "inorder sorted"
-      ],
-      "mnemonic": "A dictionary's thumb-index tells you exactly which section to open next.",
-      "proof": "In a BST left is smaller and right is larger, so inorder comes out sorted by induction. Validity is a range inherited from ancestors, not just a comparison with the parent, because a node must satisfy every ancestor's bound. Kth smallest counts during that sorted walk, stopping early. LCA walks one path using value ranges.",
-      "selfcheck": [
-        {
-          "q": "What must be passed down to validate a BST?",
-          "a": "A min and max bound inherited from ancestors."
-        },
-        {
-          "q": "How do you find the kth smallest in a BST?",
-          "a": "Walk inorder and count until reaching k."
-        }
-      ],
-      "palace": "Pip stands by the sorted branch. Bounds come down from ancestors, and a value must fit inside them. She checks the branch and walks to the next spot. A tiny sign warns: comparing only to the parent lets bad values slip through.",
-      "edges": [
-        "empty tree is a valid BST",
-        "a node equal to an ancestor bound is invalid under strict BST (≤/≥ changes the rule)",
-        "duplicates allowed only with a consistent convention (left ≤ or right ≥); comparing only to the parent lets bad values slip through (e.g., a right descendant smaller than an ancestor)",
-        "skewed BST has height O(n), so recursion depth and search become O(n)"
-      ]
-    },
-    {
-      "id": "G5",
-      "name": "Root-to-leaf & any-path problems",
-      "trigger": "path sum I/II/III; maximum path sum; diameter; sum root-to-leaf numbers; pseudopalindromic paths",
-      "modules": [
-        "tree-dfs",
-        "dynamic-programming"
-      ],
-      "complexity": [
-        "O(n) time",
-        "O(h) space"
-      ],
-      "classics": [
-        "Path Sum I/II/III",
-        "Binary Tree Maximum Path Sum",
-        "Diameter of Binary Tree",
-        "Sum Root to Leaf Numbers",
-        "Pseudo-Palindromic Paths"
-      ],
-      "md": "Two families: (a) root-anchored paths — carry accumulated state down, check at leaves; (b) any-path — post-order returns the best ONE-SIDED gain to the parent while updating a global answer with left+node+right (the path that bends here). Path Sum III = prefix-sum-on-tree (A11 with a map of root-prefix counts, undo on backtrack).\n\n**Invariant:** returned gain uses at most one child branch; global answer may use both.\n\n**Classroom notes:** Bounds-down argument: the running sum is bounded by the path from root, so undoing on backtrack keeps the bound correct for siblings. Return-contract subtlety: the returned gain may use only one child branch even though the global answer may use both—returning the two-branch sum upward is the classic bug. Trie space: not applicable; prefix-sum map adds O(n) space.",
-      "boils": "The question asks either to carry a running value down to the leaves and check it at the end, or to find the best path that can bend through a node using both children. Sometimes you also undo a step when you go back up.",
-      "story": "Like a hike: one kind asks whether a trail reaches a peak with the right total climb; another asks for the best trail that can turn at any junction.",
-      "when": [
-        "The question involves paths from the top to a leaf.",
-        "The question asks for diameter or maximum path sum.",
-        "State is carried down and undone on the way back up.",
-        "A path may start and end anywhere."
-      ],
-      "looks": [
-        "Does any root-to-leaf path sum to a target?",
-        "Find the maximum path sum in a binary tree.",
-        "Find the diameter of a binary tree."
-      ],
-      "examples": [
-        {
-          "title": "Path Sum II",
-          "difficulty": "Medium",
-          "ask": "Find all root-to-leaf paths in a binary tree whose node values sum to a given target.",
-          "walk": [
-            "Carry the remaining target down from the root.",
-            "At each node subtract its value; at a leaf check if the remainder is zero.",
-            "When a valid path is found, copy the current path into the answer.",
-            "Undo the last step on backtrack so the path stays correct for siblings."
-          ],
-          "code": "def path_sum(root, target):\n    res = []\n\n    def dfs(node, rem, path):\n        if not node:\n            return\n        path.append(node.val)\n        rem -= node.val\n        if not node.left and not node.right and rem == 0:\n            res.append(list(path))\n        dfs(node.left, rem, path)\n        dfs(node.right, rem, path)\n        path.pop()\n\n    dfs(root, target, [])\n    return res",
-          "complexity": "O(n) time, O(h) space",
-          "why": "State flows down and is undone on backtrack, which is the root-to-leaf path pattern."
-        },
-        {
-          "title": "Binary Tree Maximum Path Sum",
-          "difficulty": "Hard",
-          "ask": "Find the maximum sum of any path in a binary tree, where a path may start and end at any nodes.",
-          "walk": [
-            "Each recursive call returns the best one-sided gain of its subtree.",
-            "The global answer also considers the path that bends at this node: left gain plus node plus right gain.",
-            "Skip a child's contribution when it is negative by taking max with zero.",
-            "Update a shared best value and return the single best branch upward."
-          ],
-          "code": "def max_path_sum(root):\n    best = [float(\"-inf\")]\n\n    def gain(node):\n        if not node:\n            return 0\n        left = max(0, gain(node.left))\n        right = max(0, gain(node.right))\n        best[0] = max(best[0], left + node.val + right)\n        return node.val + max(left, right)\n\n    gain(root)\n    return best[0]",
-          "complexity": "O(n) time, O(h) space",
-          "why": "The returned gain uses one branch while the global answer may use both, which is the bend-at-node idea."
-        }
-      ],
-      "cue": "If a root-to-leaf path is asked, carry a running value down and check at the leaf.",
-      "keys": [
-        "path sum",
-        "max path sum",
-        "diameter",
-        "prefix sums"
-      ],
-      "mnemonic": "A hike: one trail checks the total climb at the peak; another finds the best trail that can turn at any junction.",
-      "proof": "Root-anchored paths carry the running value down to leaves and check it there, undoing steps on backtrack so siblings see correct state. Any-path (max path sum, diameter) returns the best one-sided gain upward while a global answer may combine both sides; the bend at a node uses left gain plus node plus right gain, and negative gains are skipped by max with zero. Prefix-sum-on-tree extends this with a map of root-prefix counts, undoing on backtrack.",
-      "selfcheck": [
-        {
-          "q": "What does a recursive call return in the max-path-sum pattern?",
-          "a": "The best one-sided gain of its subtree."
-        },
-        {
-          "q": "In any-path problems, what can the global answer use that the returned gain cannot?",
-          "a": "Both child branches."
-        }
-      ],
-      "palace": "Pip stands at the trailhead. She carries a running climb down to each peak and checks it at the leaf. She marks the path and walks to the next spot. A tiny sign warns: the gain you carry up may use only one branch.",
-      "edges": [
-        "empty tree: path sum with target 0 is false unless defined otherwise; max path sum is -inf",
-        "all-negative values: max path sum is the largest single node (skipping negatives)",
-        "skewed tree makes recursion depth O(n) and the path list O(n) per path",
-        "Path Sum III with negative values needs prefix-count undo to avoid false matches"
-      ]
-    },
-    {
-      "id": "G6",
-      "name": "Tree views & boundary",
-      "trigger": "boundary traversal; vertical order; top/bottom view",
-      "modules": [
-        "tree-bfs",
-        "tree-dfs"
-      ],
-      "complexity": [
-        "O(n log n) time (sorting columns)",
-        "O(n) space"
-      ],
-      "classics": [
-        "Vertical Order Traversal",
-        "Boundary of Binary Tree",
-        "Top/Bottom View (variant)"
-      ],
-      "md": "Assign coordinates (row, col) via DFS/BFS; group by col, sort by row (and value for ties in vertical order). Boundary = left spine + leaves + reverse right spine, dedup corners. BFS guarantees top-view first-seen per column; bottom-view = last-seen.\n\n**Invariant:** column map holds nodes in top-to-bottom order per column.\n\n**Classroom notes:** Bounds-down argument: column coordinates are assigned top-down, so a column's first/last seen is determined by row order. Return-contract subtlety: vertical order returns grouped lists per column, not a flat list—confusing the two breaks the tie-break rule. Trie space: not applicable.",
-      "boils": "The question asks which node is visible from a side or angle: usually the first or last seen per column, or the outer rim of the tree. You give each node a row and column to decide. Nodes are grouped by column and ordered by row.",
-      "story": "Like looking at a forest from the side: only the tallest tree in each column, or the rim trees, can be seen.",
-      "when": [
-        "The question asks for vertical order, top or bottom view, or boundary.",
-        "Nodes need row and column positions.",
-        "Nodes must be grouped by column and ordered by row.",
-        "Boundary means left spine plus leaves plus right spine."
-      ],
-      "looks": [
-        "Return nodes in vertical order.",
-        "Find the boundary traversal of a binary tree.",
-        "Find the top view of a binary tree."
-      ],
-      "examples": [
-        {
-          "title": "Vertical Order Traversal of a Binary Tree",
-          "difficulty": "Hard",
-          "ask": "Return node values grouped by vertical column, top to bottom and left to right, with ties broken by value.",
-          "walk": [
-            "Assign each node a (row, col) coordinate starting from the root at (0, 0).",
-            "Left child moves to col-1, right child to col+1, and row increases by one.",
-            "Group nodes by column, then sort each group by row and then by value.",
-            "Return the values column by column from leftmost to rightmost."
-          ],
-          "code": "from collections import defaultdict, deque\n\ndef vertical_traversal(root):\n    if not root:\n        return []\n    cols = defaultdict(list)\n    q = deque([(root, 0, 0)])\n    while q:\n        node, row, col = q.popleft()\n        cols[col].append((row, node.val))\n        if node.left:\n            q.append((node.left, row + 1, col - 1))\n        if node.right:\n            q.append((node.right, row + 1, col + 1))\n    res = []\n    for col in sorted(cols):\n        cols[col].sort()\n        res.append([v for _, v in cols[col]])\n    return res",
-          "complexity": "O(n log n) time, O(n) space",
-          "why": "Coordinates turn the view question into grouping and sorting by column, row, and value."
-        },
-        {
-          "title": "Boundary of Binary Tree",
-          "difficulty": "Medium",
-          "ask": "Return the boundary of a binary tree: root, left spine, leaves, then right spine in reverse.",
-          "walk": [
-            "Start with the root, unless the tree is a single node.",
-            "Walk the left spine top-down, adding nodes that have a child.",
-            "Collect all leaves of the left and right subtrees.",
-            "Walk the right spine top-down, then append it in reverse, skipping the root."
-          ],
-          "code": "def boundary_of_binary_tree(root):\n    if not root:\n        return []\n    if not root.left and not root.right:\n        return [root.val]\n    res = [root.val]\n\n    node = root.left\n    while node:\n        if node.left or node.right:\n            res.append(node.val)\n        node = node.left if node.left else node.right\n\n    def collect_leaves(n):\n        if not n:\n            return\n        if not n.left and not n.right:\n            res.append(n.val)\n            return\n        collect_leaves(n.left)\n        collect_leaves(n.right)\n\n    collect_leaves(root.left)\n    collect_leaves(root.right)\n\n    right = []\n    node = root.right\n    while node:\n        if node.left or node.right:\n            right.append(node.val)\n        node = node.right if node.right else node.left\n    res.extend(reversed(right))\n    return res",
-          "complexity": "O(n) time, O(h) space",
-          "why": "The boundary is the outer rim, so it is just left spine plus leaves plus reversed right spine."
-        }
-      ],
-      "cue": "If a side view is asked, show the first or last node in each column.",
-      "keys": [
-        "vertical order",
-        "boundary",
-        "top view",
-        "coordinates"
-      ],
-      "mnemonic": "Like looking at a forest from the side: only the tallest tree in each column, or the rim trees, can be seen.",
-      "proof": "Each node gets a (row, col) coordinate, then nodes are grouped by column and ordered by row. Top view keeps the first seen per column; bottom view keeps the last. The boundary is left spine plus leaves plus reversed right spine, with corners deduplicated. BFS guarantees first-seen order for top view.",
-      "selfcheck": [
-        {
-          "q": "What does top view keep for each column?",
-          "a": "The first node seen in that column."
-        },
-        {
-          "q": "What three parts make up the boundary traversal?",
-          "a": "Left spine, leaves, and reversed right spine."
-        }
-      ],
-      "palace": "Pip stands on the side path. From here she sees only the first or last tree in each column. She sketches the view and walks to the next spot. A tiny sign warns: in vertical order, ties break by value, not by arrival.",
-      "edges": [
-        "empty tree returns []",
-        "single node: boundary is just [root], vertical order is one column",
-        "skewed tree has one node per column for vertical order and a single spine for boundary",
-        "ties in vertical order break by value, not arrival—BFS vs DFS arrival order differs only when ties exist"
-      ]
-    },
-    {
-      "id": "G7",
-      "name": "LCA patterns",
-      "trigger": "LCA in binary tree; with parent pointers; in BST; many queries (binary lifting awareness)",
-      "modules": [
-        "tree-dfs"
-      ],
-      "complexity": [
-        "O(n) per query naive",
-        "O(log n) with lifting"
-      ],
-      "classics": [
-        "LCA of Binary Tree",
-        "LCA with Parent Pointers",
-        "LCA of BST",
-        "LCA of Deepest Leaves"
-      ],
-      "md": "Binary tree: recursive search returns the node if found in a subtree; a node whose two sides both return non-null is the LCA. Parent pointers: lift deeper node to equal depth, then walk up together (or intersect ancestor sets). BST: value ranges decide the side. Many queries → binary lifting / Euler tour + RMQ (awareness).\n\n**Invariant:** LCA = deepest node whose subtree contains both targets.\n\n**Classroom notes:** Bounds-down argument: in a BST the LCA is bounded by the two target values, so the search path is confined between them. Return-contract subtlety: the recursive search returns the node if found, None otherwise, and the parent must combine left/right results—returning early on one side misses the LCA. Trie space: not applicable.",
-      "boils": "The question asks you to find the deepest node that is an ancestor of both given targets. That node is where their paths from the top first meet, and you can find it by walking down or up. Two target nodes are given.",
-      "story": "Like finding the closest common ancestor in a family tree: walk up from both people until their lines meet.",
-      "when": [
-        "The question asks for lowest common ancestor.",
-        "Two target nodes are given.",
-        "The tree may be a search tree or a plain tree.",
-        "Parent pointers may be available."
-      ],
-      "looks": [
-        "Find the LCA of two nodes in a binary tree.",
-        "Find the LCA of two nodes in a BST.",
-        "Find the LCA of the deepest leaves."
-      ],
-      "examples": [
-        {
-          "title": "Lowest Common Ancestor of a Binary Tree",
-          "difficulty": "Medium",
-          "ask": "Given a binary tree and two nodes, find their lowest common ancestor.",
-          "walk": [
-            "Recurse on both subtrees looking for either target.",
-            "If the current node is one of the targets, return it.",
-            "If both subtrees return a non-null result, this node is the LCA.",
-            "Otherwise pass up whichever side found something."
-          ],
-          "code": "def lowest_common_ancestor(root, p, q):\n    if not root or root is p or root is q:\n        return root\n    left = lowest_common_ancestor(root.left, p, q)\n    right = lowest_common_ancestor(root.right, p, q)\n    if left and right:\n        return root\n    return left or right",
-          "complexity": "O(n) time, O(h) space",
-          "why": "The LCA is the deepest node whose subtree contains both targets, found by combining both sides."
-        },
-        {
-          "title": "Lowest Common Ancestor of a BST",
-          "difficulty": "Easy",
-          "ask": "Given a BST and two nodes, find their lowest common ancestor using value ranges.",
-          "walk": [
-            "If both targets are smaller than the current node, go left.",
-            "If both targets are larger, go right.",
-            "Otherwise the current node is the LCA, since the targets split across its sides.",
-            "Walk down a single path, so no full traversal is needed."
-          ],
-          "code": "def lca_bst(root, p, q):\n    while root:\n        if p.val < root.val and q.val < root.val:\n            root = root.left\n        elif p.val > root.val and q.val > root.val:\n            root = root.right\n        else:\n            return root\n    return None",
-          "complexity": "O(h) time, O(1) space",
-          "why": "BST value ranges decide the side, so the LCA is found by walking one path down."
-        }
-      ],
-      "cue": "If two targets are given, find the deepest ancestor they both share.",
-      "keys": [
-        "LCA",
-        "deepest common ancestor",
-        "ancestor paths",
-        "BST ranges"
-      ],
-      "mnemonic": "Like finding the closest common ancestor in a family tree: walk up from both people until their lines meet.",
-      "proof": "The LCA is the deepest node whose subtree contains both targets. In a plain tree, combine results from both sides; the first node where both sides return non-null is the LCA. In a BST, value ranges decide the side, so it is found by walking one path. With parent pointers, lift the deeper node to equal depth first, then walk up together.",
-      "selfcheck": [
-        {
-          "q": "What is the LCA in a plain binary tree?",
-          "a": "The deepest node whose subtree contains both targets."
-        },
-        {
-          "q": "How do you find LCA in a BST?",
-          "a": "Walk down one path using value ranges until the targets split across sides."
-        }
-      ],
-      "palace": "Pip stands at the family-tree meeting point. She walks up from two people until their lines meet at the closest common ancestor. She notes the meeting and walks to the next spot. A tiny sign warns: the lowest common ancestor is the deepest shared one.",
-      "edges": [
-        "one target is an ancestor of the other → that ancestor is the LCA",
-        "targets not present → return None (or handle as specified)",
-        "empty tree → None",
-        "skewed tree makes parent-pointer lifting O(n)"
-      ]
-    },
-    {
-      "id": "G8",
-      "name": "Trie insert / search / prefix",
-      "trigger": "implement trie; word dictionary with '.'; replace words; longest word in dictionary",
-      "modules": [
-        "trie"
-      ],
-      "complexity": [
-        "O(L) per op",
-        "O(total chars) space"
-      ],
-      "classics": [
-        "Implement Trie",
-        "Design Add and Search Words",
-        "Replace Words",
-        "Longest Word in Dictionary",
-        "Map Sum Pairs"
-      ],
-      "md": "Node = children map (or 26-array) + terminal flag (+ payload for Map Sum). Insert walks/creates chars; search walks and checks terminal; startsWith walks only. '.' wildcard = DFS over all children at that level. Replace words = walk until first terminal (shortest root).\n\n**Invariant:** path from root to node spells exactly the prefix stored there.\n\n**Classroom notes:** Bounds-down argument: the path from root to node spells exactly the prefix stored there, so the depth of a node is bounded by the word length. Return-contract subtlety: search checks the end flag, startsWith does not—swapping them is the classic trie bug. Trie space: a trie uses O(total characters) nodes in the worst case; with 26-array children that is O(26·total chars), and shared prefixes reduce it.",
-      "template": {
-        "title": "Trie core",
-        "src": "class Trie:\n    def __init__(self):\n        self.ch = {}\n        self.end = False\n    def insert(self, w):\n        n = self\n        for c in w:\n            n = n.ch.setdefault(c, Trie())\n        n.end = True\n    def _walk(self, w):\n        n = self\n        for c in w:\n            if c not in n.ch:\n                return None\n            n = n.ch[c]\n        return n\n    def search(self, w):\n        n = self._walk(w)\n        return bool(n and n.end)\n    def startsWith(self, p):\n        return self._walk(p) is not None"
-      },
-      "boils": "The question asks you to store words as paths of letters in a word tree, where each step adds one letter. Adding a word, finding a word, and checking a prefix all follow the same chain of characters. Operations are measured per character length.",
-      "story": "Like a dictionary's thumb-index or a phone's autocomplete: each letter narrows you down one step.",
-      "when": [
-        "The input is a set of words or strings.",
-        "The question asks to build a word tree or prefix search.",
-        "Autocomplete or a word dictionary with wildcards is needed.",
-        "Operations are measured per character length."
-      ],
-      "looks": [
-        "Implement a trie with insert, search, and startsWith.",
-        "Design a data structure that supports addWord and search with a '.' wildcard.",
-        "Find the longest word that can be built one letter at a time."
-      ],
-      "examples": [
-        {
-          "title": "Implement Trie (Prefix Tree)",
-          "difficulty": "Medium",
-          "ask": "Implement a trie supporting insert, search, and startsWith operations.",
-          "walk": [
-            "Each node holds a map of child letters and a flag marking a complete word.",
-            "Insert walks and creates nodes for each character, then sets the end flag.",
-            "Search walks the characters and checks the end flag at the last node.",
-            "startsWith only needs the walk to succeed; the end flag does not matter."
-          ],
-          "code": "class Trie:\n    def __init__(self):\n        self.children = {}\n        self.is_end = False\n\n    def insert(self, word):\n        node = self\n        for ch in word:\n            node = node.children.setdefault(ch, Trie())\n        node.is_end = True\n\n    def search(self, word):\n        node = self\n        for ch in word:\n            if ch not in node.children:\n                return False\n            node = node.children[ch]\n        return node.is_end\n\n    def startsWith(self, prefix):\n        node = self\n        for ch in prefix:\n            if ch not in node.children:\n                return False\n            node = node.children[ch]\n        return True",
-          "complexity": "O(L) time, O(total chars) space",
-          "why": "A trie stores words as paths of letters, so add, find, and prefix checks all follow one chain."
-        },
-        {
-          "title": "Replace Words",
-          "difficulty": "Medium",
-          "ask": "Given a dictionary of roots and a sentence, replace each word with its shortest root prefix.",
-          "walk": [
-            "Insert all roots into a trie.",
-            "For each word, walk the trie letter by letter.",
-            "Stop at the first node marked as a word end and use that prefix.",
-            "If no root matches, keep the original word."
-          ],
-          "code": "class Trie:\n    def __init__(self):\n        self.children = {}\n        self.is_end = False\n\n    def insert(self, word):\n        node = self\n        for ch in word:\n            node = node.children.setdefault(ch, Trie())\n        node.is_end = True\n\ndef replace_words(dictionary, sentence):\n    trie = Trie()\n    for root in dictionary:\n        trie.insert(root)\n\n    def shortest_root(word):\n        node = trie\n        for i, ch in enumerate(word):\n            if ch not in node.children:\n                break\n            node = node.children[ch]\n            if node.is_end:\n                return word[:i + 1]\n        return word\n\n    return \" \".join(shortest_root(w) for w in sentence.split())",
-          "complexity": "O(total chars) time, O(total chars) space",
-          "why": "Walking stops at the first word end, which gives the shortest root prefix for each word."
-        }
-      ],
-      "cue": "If words must be stored as paths, walk one letter at a time through the tunnel.",
-      "keys": [
-        "trie",
-        "prefix tree",
-        "insert/search",
-        "startsWith"
-      ],
-      "mnemonic": "A phone's autocomplete: each letter narrows you down one step.",
-      "proof": "Each node holds a map of child letters and a flag marking a complete word. Insert creates nodes along the character chain and sets the end flag; search and prefix checks follow the same chain. Operations cost one step per character, not per word, and shared prefixes are stored once.",
-      "selfcheck": [
-        {
-          "q": "What does the end flag mark in a trie node?",
-          "a": "That a complete word ends at this node."
-        },
-        {
-          "q": "Does startsWith check the end flag?",
-          "a": "No, it only needs the walk to succeed."
-        }
-      ],
-      "palace": "Pip descends into the word vault. Each letter is one step in a tunnel, and a complete word is marked by a door at the end. She traces the letters and walks to the next spot. A tiny sign warns: startsWith needs only the walk to succeed.",
-      "edges": [
-        "empty string insertion: root's end flag becomes True",
-        "searching a prefix that exists but is not a complete word returns False",
-        "duplicate inserts are idempotent (end flag stays True)",
-        "single-character words and words that are prefixes of others (e.g., 'a' and 'abc') need the end flag to distinguish them"
-      ]
-    },
-    {
-      "id": "G9",
-      "name": "Trie + DFS combo",
-      "trigger": "word search II; maximum XOR of two numbers; concatenatable words",
-      "modules": [
-        "trie",
-        "backtracking",
-        "bitwise"
-      ],
-      "complexity": [
-        "O(cells · 4^L) pruned by trie",
-        "O(n · bits) for XOR"
-      ],
-      "classics": [
-        "Word Search II",
-        "Maximum XOR of Two Numbers",
-        "Concatenated Words",
-        "Stream of Characters"
-      ],
-      "md": "Put all targets in a trie; one grid DFS walks the trie in parallel, pruning branches no word uses (and deleting found words to avoid repeats). Maximum XOR: bitwise trie of numbers, greedily walk the OPPOSITE bit at each level. Stream of characters: reverse trie + suffix checks.\n\n**Invariant:** trie position == exactly the prefix matched by the current path.\n\n**Classroom notes:** Bounds-down argument: the trie position is bounded to equal exactly the prefix matched by the current path, so pruning is safe. Return-contract subtlety: in Word Search II, found words must be removed from the trie (or marked) to avoid reporting duplicates; returning the word without removing it inflates the result. Trie space: the bitwise trie uses O(32·n) nodes; the word trie uses O(total characters).",
-      "boils": "The question asks you to combine a word tree with a search over a grid or numbers, so you only explore paths that actually match a stored word or bit pattern. This prunes a large search space. Multiple target strings share prefixes.",
-      "story": "Like searching a word-search puzzle with a dictionary in hand: you only keep going if the letters so far form a real prefix.",
-      "when": [
-        "The question involves finding words in a grid.",
-        "The question asks for maximum XOR of two numbers.",
-        "Multiple target strings share prefixes.",
-        "A large search space must be pruned."
-      ],
-      "looks": [
-        "Find all words from a dictionary in a 2D board.",
-        "Find the maximum XOR of two numbers in an array.",
-        "Find the longest concatenated word."
-      ],
-      "examples": [
-        {
-          "title": "Word Search II",
-          "difficulty": "Hard",
-          "ask": "Given a 2D board of letters and a list of words, find all words that can be formed on the board.",
-          "walk": [
-            "Put all target words into a trie so shared prefixes are shared.",
-            "Run DFS from every cell, walking the trie in parallel with the board.",
-            "Prune any branch the trie does not contain, and mark found words.",
-            "Temporarily mark visited cells so a cell is not reused in one path."
-          ],
-          "code": "def find_words(board, words):\n    trie = {}\n    for w in words:\n        node = trie\n        for ch in w:\n            node = node.setdefault(ch, {})\n        node[\"#\"] = w\n\n    res = set()\n    rows, cols = len(board), len(board[0])\n\n    def dfs(r, c, node):\n        ch = board[r][c]\n        if ch not in node:\n            return\n        nxt = node[ch]\n        if \"#\" in nxt:\n            res.add(nxt[\"#\"])\n        board[r][c] = \"#\"\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols and board[nr][nc] != \"#\":\n                dfs(nr, nc, nxt)\n        board[r][c] = ch\n\n    for i in range(rows):\n        for j in range(cols):\n            dfs(i, j, trie)\n    return list(res)",
-          "complexity": "O(m·n·4^L) time, O(L) space",
-          "why": "The trie prunes board paths that cannot become a stored word, which is the combo idea."
-        },
-        {
-          "title": "Maximum XOR of Two Numbers in an Array",
-          "difficulty": "Medium",
-          "ask": "Find the maximum XOR value that can be obtained from any pair of numbers in an array.",
-          "walk": [
-            "Build a bitwise trie of all numbers from most significant bit to least.",
-            "For each number, walk the trie trying to take the opposite bit at every level.",
-            "Each opposite bit found adds that bit's value to the candidate XOR.",
-            "Keep the largest candidate across all numbers."
-          ],
-          "code": "def find_maximum_xor(nums):\n    trie = {}\n\n    for n in nums:\n        node = trie\n        for i in range(31, -1, -1):\n            bit = (n >> i) & 1\n            node = node.setdefault(bit, {})\n\n    best = 0\n    for n in nums:\n        node = trie\n        cur = 0\n        for i in range(31, -1, -1):\n            bit = (n >> i) & 1\n            want = 1 - bit\n            if want in node:\n                cur |= (1 << i)\n                node = node[want]\n            else:\n                node = node[bit]\n        best = max(best, cur)\n    return best",
-          "complexity": "O(32·n) time, O(32·n) space",
-          "why": "The bitwise trie lets each number greedily pick the opposite bit, maximizing XOR."
-        }
-      ],
-      "cue": "If a grid search uses a word tree, only explore paths that match a stored prefix.",
-      "keys": [
-        "word search II",
-        "bitwise trie",
-        "XOR",
-        "pruning"
-      ],
-      "mnemonic": "Searching a word-search puzzle with a dictionary in hand: you only keep going if the letters so far form a real prefix.",
-      "proof": "All targets go into a trie first, then a search walks the trie in parallel with the board or number bits. Branches the trie does not contain are pruned, shrinking a large search space. For XOR, the trie lets each number greedily pick the opposite bit at each level. Found words are deleted from the trie to avoid duplicate reporting.",
-      "selfcheck": [
-        {
-          "q": "Why use a trie in Word Search II?",
-          "a": "To prune board paths that cannot become a stored word."
-        },
-        {
-          "q": "How does the bitwise trie maximize XOR?",
-          "a": "By greedily choosing the opposite bit at each level."
-        }
-      ],
-      "palace": "Pip sits at the puzzle table in the vault. A dictionary in hand prunes every path that is not a real prefix. She writes the pruned paths and walks to the next spot. A tiny sign warns: for maximum XOR, greedily take the opposite bit at each level.",
-      "edges": [
-        "empty word list → empty result",
-        "board with no matching letters → empty result",
-        "single number → XOR is 0",
-        "grid cell reuse in one path must be temporarily marked and restored (backtrack)"
-      ]
-    },
-    {
-      "id": "G10",
-      "name": "Tree modification / flattening",
-      "trigger": "flatten to linked list; invert tree; merge trees; prune zero subtrees; delete nodes in BST",
-      "modules": [
-        "tree-dfs"
-      ],
-      "complexity": [
-        "O(n) time",
-        "O(h) space"
-      ],
-      "classics": [
-        "Flatten Binary Tree to Linked List",
-        "Invert Binary Tree",
-        "Merge Two Binary Trees",
-        "Binary Tree Pruning",
-        "Delete Node in BST"
-      ],
-      "md": "Rewire pointers with a clear order: flatten = reverse-postorder (right, left, node) threading a global prev; invert = swap children recursively; prune = post-order drop children then self if zero-leaf; BST delete = replace with inorder successor and delete that leaf-ish node.\n\n**Invariant:** after each recursive call, the subtree satisfies the target shape.\n\n**Classroom notes:** Bounds-down argument: each recursive call guarantees the subtree satisfies the target shape before returning, so the bound on correctness holds bottom-up. Return-contract subtlety: flatten returns None but mutates in place; invert returns the (possibly new) root—confusing in-place mutation with a returned root breaks the caller. Trie space: not applicable.",
-      "boils": "The question asks you to rewire a tree's pointers into a new shape, like a list, a mirror, a merged tree, or a pruned tree, while keeping the right order. Values stay the same; only the links change. The structure changes but values stay.",
-      "story": "Like rearranging a family-tree diagram: flip it, flatten it into a line, merge two diagrams, or cut empty branches.",
-      "when": [
-        "The question asks to invert, flatten, merge, or prune a tree.",
-        "The question asks to delete a node in a search tree.",
-        "The structure changes but values stay.",
-        "Rewiring in bottom-up or reverse order is needed."
-      ],
-      "looks": [
-        "Flatten a binary tree to a linked list.",
-        "Invert a binary tree.",
-        "Delete a node in a BST."
-      ],
-      "examples": [
-        {
-          "title": "Flatten Binary Tree to Linked List",
-          "difficulty": "Medium",
-          "ask": "Flatten a binary tree into a linked list in place, following preorder order.",
-          "walk": [
-            "Visit nodes in reverse preorder: right, left, then node.",
-            "Keep a running pointer to the last node processed.",
-            "Set the current node's right pointer to that last node and clear its left pointer.",
-            "Update the running pointer to the current node."
-          ],
-          "code": "def flatten(root):\n    prev = [None]\n\n    def dfs(node):\n        if not node:\n            return\n        dfs(node.right)\n        dfs(node.left)\n        node.right = prev[0]\n        node.left = None\n        prev[0] = node\n\n    dfs(root)",
-          "complexity": "O(n) time, O(h) space",
-          "why": "Reverse preorder with a running pointer threads the tree into a list in place."
-        },
-        {
-          "title": "Invert Binary Tree",
-          "difficulty": "Easy",
-          "ask": "Invert a binary tree by swapping the left and right children of every node.",
-          "walk": [
-            "Recurse on the left and right subtrees first.",
-            "Swap the two returned subtrees at the current node.",
-            "Return the current node as the new root of this subtree.",
-            "A null node is the base case and needs no change."
-          ],
-          "code": "def invert_tree(root):\n    if not root:\n        return None\n    root.left, root.right = invert_tree(root.right), invert_tree(root.left)\n    return root",
-          "complexity": "O(n) time, O(h) space",
-          "why": "Swapping children recursively mirrors the whole tree, which is the modification pattern."
-        }
-      ],
-      "cue": "If a tree must change shape, rewire its links while keeping values and order.",
-      "keys": [
-        "flatten",
-        "invert",
-        "merge",
-        "prune"
-      ],
-      "mnemonic": "Like rearranging a family-tree diagram: flip it, flatten it into a line, merge diagrams, or cut empty branches.",
-      "proof": "Values stay the same while only the links change, usually in bottom-up or reverse order. Flatten threads nodes via reverse preorder with a running pointer. Invert swaps children recursively. Prune drops branches that become zero leaves after checking children. BST delete replaces with the inorder successor then removes that node.",
-      "selfcheck": [
-        {
-          "q": "What order does flatten use to thread nodes into a list?",
-          "a": "Reverse preorder: right, left, then node."
-        },
-        {
-          "q": "When does pruning remove a node?",
-          "a": "When it becomes a zero leaf after its children are removed."
-        }
-      ],
-      "palace": "Pip stands at the pruning shears bench. She rewires links in bottom-up or reverse order while values stay the same. She notes the new shape and walks to the next spot. A tiny sign warns: pruning happens only after a node's children are removed.",
-      "edges": [
-        "empty tree → no change / None",
-        "single node: flatten yields one node, invert is itself, prune removes it if zero",
-        "BST delete of a node with two children uses the inorder successor (or predecessor); deleting the successor must handle its own children",
-        "skewed tree makes recursion depth O(n) and pointer rewiring O(n)"
-      ]
+     "title": "Binary Tree Preorder Traversal",
+     "difficulty": "Easy",
+     "ask": "Return all node values of a binary tree in preorder (node, left, right) order using an iterative stack.",
+     "walk": [
+      "Start by pushing the root onto a stack.",
+      "Pop a node, record its value, then push its right child and then its left child.",
+      "Pushing right first makes left come out first, preserving node-left-right order.",
+      "Repeat until the stack is empty."
+     ],
+     "code": "def preorder_traversal(root):\n    if not root:\n        return []\n    res = []\n    stack = [root]\n    while stack:\n        node = stack.pop()\n        res.append(node.val)\n        if node.right:\n            stack.append(node.right)\n        if node.left:\n            stack.append(node.left)\n    return res",
+     "complexity": "O(n) time, O(h) space",
+     "why": "Preorder processes a node before its children, and the stack order mirrors that top-down visit."
     }
-  ]
+   ],
+   "cue": "Named walk order → gossip bell: before, between, or after kids.",
+   "keys": [
+    "pre-order",
+    "in-order",
+    "post-order",
+    "stack"
+   ],
+   "mnemonic": "Gossip bell rings before, between, or after the kids speak.",
+   "proof": "Preorder processes a node before its children, inorder between them, postorder after. For a BST, left < node < right, so inorder yields sorted order by induction on the BST property. A stack replays the same order by holding pending right spines, and each node is visited exactly once, giving O(n).",
+   "selfcheck": [
+    {
+     "q": "Which traversal of a search tree gives sorted values?",
+     "a": "Inorder."
+    },
+    {
+     "q": "When do you process a node in post-order?",
+     "a": "After all its children have been processed."
+    }
+   ],
+   "palace": "Pip rings the gossip bell under the great tree, its clang tasting of copper on her tongue and bark rough under her claws. For preorder she shouts her name before the kids dive down; inorder, she waits between left and right, so a search tree speaks sorted; postorder, she stays silent until every lower branch has reported up. The bell's absurdly long rope tangles round the canopy, and panic spikes as the parcel glows: sunrise is coming, hurry on!",
+   "edges": [
+    "empty tree returns an empty list",
+    "single node returns one element",
+    "skewed tree (all left or all right children) makes recursion depth O(n) and the iterative stack O(n); recursion may overflow the call stack",
+    "duplicate keys in a BST make inorder non-decreasing rather than strictly sorted"
+   ]
+  },
+  {
+   "id": "G2",
+   "name": "BFS level-order + variants",
+   "trigger": "level order; zigzag; right/left view; level averages; minimum depth; connect next pointers",
+   "modules": [
+    "tree-bfs"
+   ],
+   "complexity": [
+    "O(n) time",
+    "O(w) space (width)"
+   ],
+   "classics": [
+    "Level Order I/II",
+    "Zigzag Level Order",
+    "Right Side View",
+    "Average of Levels",
+    "Minimum Depth",
+    "Populating Next Right Pointers"
+   ],
+   "md": "Queue; process exactly `len(queue)` nodes per level — that snapshot IS the level boundary. Variants only change what you record per level (last node = right view, reverse alternately = zigzag). Minimum depth stops at the first LEAF (not first null child).\n\n**Invariant:** at level start, queue holds exactly that level's nodes.\n\n**Classroom notes:** Bounds-down argument: the level boundary is fixed by the queue-length snapshot taken before any child is enqueued, so the bound on the current level cannot grow mid-level. Return-contract subtlety: BFS returns levels (lists), not a single node—confusing per-node with per-level returns breaks zigzag and right-view variants. Trie space: not applicable; queue space is O(width).",
+   "boils": "The question asks you to group nodes by how far they are from the top, level by level, like floors of a building. The trick is knowing exactly where one level ends and the next begins, so levels never mix. You walk one whole level before starting the next.",
+   "story": "Like calling roll class by class in a school: finish one grade completely before starting the next.",
+   "when": [
+    "Nodes must be grouped by level or depth.",
+    "The question asks for right or left side view, zigzag order, or level averages.",
+    "The shortest path in a tree with equal steps is needed.",
+    "Minimum depth stops at the first leaf, not the first empty child."
+   ],
+   "looks": [
+    "Return all nodes level by level.",
+    "Find the right side view of a binary tree.",
+    "Compute the average value of each level."
+   ],
+   "examples": [
+    {
+     "title": "Binary Tree Level Order Traversal",
+     "difficulty": "Medium",
+     "ask": "Return all node values of a binary tree grouped level by level from top to bottom.",
+     "walk": [
+      "Start with a queue holding the root.",
+      "At the start of each level, snapshot the queue length; that snapshot is the level boundary.",
+      "Pop exactly that many nodes, recording their values and enqueueing their children.",
+      "The children left behind form the next level."
+     ],
+     "code": "from collections import deque\n\ndef level_order(root):\n    if not root:\n        return []\n    res = []\n    q = deque([root])\n    while q:\n        level = []\n        for _ in range(len(q)):\n            node = q.popleft()\n            level.append(node.val)\n            if node.left:\n                q.append(node.left)\n            if node.right:\n                q.append(node.right)\n        res.append(level)\n    return res",
+     "complexity": "O(n) time, O(w) space",
+     "why": "The queue length snapshot at level start is exactly the level boundary, so levels never mix."
+    },
+    {
+     "title": "Binary Tree Right Side View",
+     "difficulty": "Medium",
+     "ask": "Return the values of the nodes visible when looking at a binary tree from its right side.",
+     "walk": [
+      "Run level order, keeping the queue length snapshot per level.",
+      "Within each level, the last node popped is the rightmost one.",
+      "Record that last node's value as the view for this level.",
+      "Return one value per level."
+     ],
+     "code": "from collections import deque\n\ndef right_side_view(root):\n    if not root:\n        return []\n    res = []\n    q = deque([root])\n    while q:\n        level_size = len(q)\n        for i in range(level_size):\n            node = q.popleft()\n            if i == level_size - 1:\n                res.append(node.val)\n            if node.left:\n                q.append(node.left)\n            if node.right:\n                q.append(node.right)\n    return res",
+     "complexity": "O(n) time, O(w) space",
+     "why": "The right view is just the last node of each level, so one level-order pass collects it."
+    }
+   ],
+   "cue": "Nodes grouped by depth → queue snapshot: finish one floor first.",
+   "keys": [
+    "level order",
+    "queue",
+    "level boundary",
+    "right view"
+   ],
+   "mnemonic": "Count the queue, finish the floor, then children queue next.",
+   "proof": "A queue holds nodes in arrival order, and the snapshot of its length at level start marks the exact boundary between levels, so children added during the level stay behind it and levels never mix. Variants only change what is recorded per level. Minimum depth stops at the first leaf because that is the first node with no children. Each node is enqueued and dequeued once, so O(n).",
+   "selfcheck": [
+    {
+     "q": "What marks the boundary between levels in BFS?",
+     "a": "The queue length snapshot at the start of the level."
+    },
+    {
+     "q": "When does minimum depth stop?",
+     "a": "At the first leaf node, not the first empty child."
+    }
+   ],
+   "palace": "Pip snaps a queue snapshot rope across the terraced tree, counting exactly the acorn couriers squeaking on this floor before anyone steps down. Their wool smells of wet bark and hot iron. She pops only that many, recording the last for right view, while their children queue squealing behind the rope for the next floor; never mixing floors. One absurdly tall courier stretches a mile to stay in line; Pip grins with relief as the parcel warms. Sunrise ticks!",
+   "edges": [
+    "empty tree returns [] (no levels)",
+    "single node gives one level with one value",
+    "skewed tree has width 1, so the queue holds at most one node per level and space is O(1)",
+    "minimum depth must stop at a leaf, not the first null child—otherwise a chain with one missing child reports depth 1 incorrectly"
+   ]
+  },
+  {
+   "id": "G3",
+   "name": "Tree construction",
+   "trigger": "build from pre+in / post+in; sorted array/list → BST; serialize & deserialize",
+   "modules": [
+    "tree-dfs",
+    "tree-bfs"
+   ],
+   "complexity": [
+    "O(n) time with index map",
+    "O(n) space"
+   ],
+   "classics": [
+    "Construct from Preorder+Inorder",
+    "Construct from Inorder+Postorder",
+    "Convert Sorted Array to BST",
+    "Serialize and Deserialize Binary Tree"
+   ],
+   "md": "Pre/post gives the root; inorder splits left/right sizes. Use a value→index map for O(1) splits. Sorted array → BST: mid as root, recurse halves (height-balanced). Serialization: preorder with null markers (or BFS) so structure is recoverable.\n\n**Invariant:** each recursive call owns a contiguous, correctly-sized slice of each traversal.\n\n**Classroom notes:** Bounds-down argument: each recursive call owns a contiguous slice of both traversals, so sizes stay correct and indices never drift out of range. Return-contract subtlety: the shared preorder iterator must be consumed in root-left-right order; consuming it in the wrong order rebuilds the wrong tree. Trie space: not applicable; construction uses O(n) extra space for the index map.",
+   "boils": "The question asks you to rebuild a tree's shape from clues: which node is the root and how many nodes go on the left versus the right. The clues come from the order you walk the tree. Each step works on a slice of one list.",
+   "story": "Like rebuilding a family tree from a guest list: one list names the oldest person (the root), and another splits children into left and right branches.",
+   "when": [
+    "Two walk-through lists (one that names root first, one that splits left and right) are given and a tree must be rebuilt.",
+    "A sorted list of numbers must become a balanced search tree.",
+    "A tree must be saved to text and later restored.",
+    "Each step owns a slice of each list."
+   ],
+   "looks": [
+    "Construct a binary tree from preorder and inorder traversal.",
+    "Convert a sorted array into a height-balanced BST.",
+    "Serialize and deserialize a binary tree."
+   ],
+   "examples": [
+    {
+     "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+     "difficulty": "Medium",
+     "ask": "Given preorder and inorder traversal arrays of a binary tree, rebuild and return the tree.",
+     "walk": [
+      "Preorder's first element is the root; pop it.",
+      "Find that value's index in inorder; everything left of it is the left subtree, right is the right subtree.",
+      "Use a value-to-index map so each split is O(1).",
+      "Recurse on the left and right index ranges, sharing one preorder iterator."
+     ],
+     "code": "def build_tree(preorder, inorder):\n    idx = {v: i for i, v in enumerate(inorder)}\n    it = iter(preorder)\n\n    def helper(left, right):\n        if left > right:\n            return None\n        root_val = next(it)\n        root = TreeNode(root_val)\n        mid = idx[root_val]\n        root.left = helper(left, mid - 1)\n        root.right = helper(mid + 1, right)\n        return root\n\n    return helper(0, len(inorder) - 1)",
+     "complexity": "O(n) time, O(n) space",
+     "why": "Preorder names the root and inorder splits the left and right sizes, so each call owns a clean slice."
+    },
+    {
+     "title": "Convert Sorted Array to Binary Search Tree",
+     "difficulty": "Easy",
+     "ask": "Given a sorted array, build a height-balanced binary search tree from it.",
+     "walk": [
+      "The middle element becomes the root so both halves have equal size.",
+      "Recurse on the left half for the left subtree and the right half for the right subtree.",
+      "Stop when the range is empty.",
+      "Picking the middle each time keeps the tree height-balanced."
+     ],
+     "code": "def sorted_array_to_bst(nums):\n    def helper(left, right):\n        if left > right:\n            return None\n        mid = (left + right) // 2\n        node = TreeNode(nums[mid])\n        node.left = helper(left, mid - 1)\n        node.right = helper(mid + 1, right)\n        return node\n\n    return helper(0, len(nums) - 1)",
+     "complexity": "O(n) time, O(log n) space",
+     "why": "Picking the middle of each sorted slice makes a balanced BST, which is the construction invariant."
+    }
+   ],
+   "cue": "Two walk lists → pop root tag, inorder knife splits sides.",
+   "keys": [
+    "preorder root",
+    "inorder split",
+    "sorted to BST",
+    "serialize"
+   ],
+   "mnemonic": "Pop the root tag; the inorder knife slices left from right.",
+   "proof": "Preorder's first item is always the root, and inorder splits items into left and right sizes, so each recursive call owns a contiguous, correctly-sized slice of each traversal; with a value-to-index map splits are O(1). For a sorted array, picking the middle each time balances the heights. Serialization with null markers or BFS makes structure recoverable because every child position is recorded.",
+   "selfcheck": [
+    {
+     "q": "Which traversal's first element is the root?",
+     "a": "Preorder."
+    },
+    {
+     "q": "How do you keep a BST built from a sorted array balanced?",
+     "a": "Pick the middle element as the root each time."
+    }
+   ],
+   "palace": "Pip pops the root tag off the preorder list, first name always root, and the tag smells of cinnamon ink and dusty bark. Her inorder knife squeaks as its etched positions slice: everything left of the root index goes left, everything right goes right. She rebuilds exactly those contiguous slices downward, while a sorted seed list sprouts balanced from its middle seed. Absurdly, tiny branches salute and march into place; Pip beams, parcel glowing, as sunrise shadows creep closer.",
+   "edges": [
+    "empty tree serializes to an empty marker and deserializes to None",
+    "duplicate values break the value-to-index map (use index ranges or positions instead)",
+    "sorted array with even length has two middles—either choice keeps balance",
+    "skewed input traversals (e.g., all left children) produce a chain and O(n) recursion depth"
+   ]
+  },
+  {
+   "id": "G4",
+   "name": "BST property exploitation",
+   "trigger": "validate BST; kth smallest; LCA in BST; inorder successor; convert to greater tree",
+   "modules": [
+    "tree-dfs"
+   ],
+   "complexity": [
+    "O(h)–O(n) time",
+    "O(h) space"
+   ],
+   "classics": [
+    "Validate BST",
+    "Kth Smallest in BST",
+    "LCA of BST",
+    "Inorder Successor",
+    "Convert BST to Greater Tree"
+   ],
+   "md": "BST = inorder sorted + range property. Validate by passing (min, max) bounds DOWN (not just comparing to parent). Kth smallest = inorder walk with counter. LCA = walk down while both targets lie on one side. Greater tree = reverse inorder accumulating suffix sum.\n\n**Invariant:** every node's value lies strictly inside the bounds inherited from ancestors.\n\n**Classroom notes:** Bounds-down argument: each node's value must lie strictly inside the (min, max) bounds carried down from ancestors, so the bound tightens on every step. Return-contract subtlety: validation returns a boolean, but the bound must still be passed down even after a failure is found—short-circuiting is fine only if the bound is computed before the recursive call. Trie space: not applicable.",
+   "boils": "The question asks you to use the sorted order hidden in a search tree to skip whole sections: check that every value fits inside bounds from its ancestors, find the kth smallest, or walk one path toward a target. Value ranges from ancestors decide which side to go.",
+   "story": "Like a dictionary's thumb-index: each letter range tells you exactly which section to open next.",
+   "when": [
+    "The tree is a search tree where left is smaller and right is larger.",
+    "The question asks for kth smallest, successor, or validation.",
+    "Value ranges from ancestors decide which side to go.",
+    "Targets can be found by walking down one path."
+   ],
+   "looks": [
+    "Validate whether a binary tree is a valid BST.",
+    "Find the kth smallest element in a BST.",
+    "Find the lowest common ancestor in a BST."
+   ],
+   "examples": [
+    {
+     "title": "Validate Binary Search Tree",
+     "difficulty": "Medium",
+     "ask": "Determine whether a given binary tree is a valid binary search tree.",
+     "walk": [
+      "Carry a (min, max) bound down from ancestors.",
+      "A node is valid only if its value lies strictly inside its inherited bounds.",
+      "Left children tighten the upper bound to the node's value; right children tighten the lower bound.",
+      "If any node fails, the whole tree is invalid."
+     ],
+     "code": "def is_valid_bst(root):\n    def dfs(node, lo, hi):\n        if not node:\n            return True\n        if not (lo < node.val < hi):\n            return False\n        return dfs(node.left, lo, node.val) and dfs(node.right, node.val, hi)\n\n    return dfs(root, float(\"-inf\"), float(\"inf\"))",
+     "complexity": "O(n) time, O(h) space",
+     "why": "BST validity is a range property inherited from ancestors, not just a comparison with the parent."
+    },
+    {
+     "title": "Kth Smallest Element in a BST",
+     "difficulty": "Medium",
+     "ask": "Find the kth smallest value in a binary search tree.",
+     "walk": [
+      "Inorder traversal of a BST yields values in sorted order.",
+      "Walk left spines with a stack, popping and counting each node.",
+      "When the counter reaches k, return that node's value and stop.",
+      "No need to traverse the whole tree once k is found."
+     ],
+     "code": "def kth_smallest(root, k):\n    stack = []\n    cur = root\n    count = 0\n    while cur or stack:\n        while cur:\n            stack.append(cur)\n            cur = cur.left\n        cur = stack.pop()\n        count += 1\n        if count == k:\n            return cur.val\n        cur = cur.right\n    return None",
+     "complexity": "O(n) time, O(h) space",
+     "why": "Inorder gives sorted order, so counting during the walk finds the kth without sorting."
+    }
+   ],
+   "cue": "Search-tree values → carry min-max bounds down every branch.",
+   "keys": [
+    "BST bounds",
+    "kth smallest",
+    "LCA by value",
+    "inorder sorted"
+   ],
+   "mnemonic": "Tightening ancestor ribbons squeeze out-of-range nodes; count to kth.",
+   "proof": "In a BST left is smaller and right is larger, so inorder comes out sorted by induction. Validity is a range inherited from ancestors, not just a comparison with the parent, because a node must satisfy every ancestor's bound. Kth smallest counts during that sorted walk, stopping early. LCA walks one path using value ranges.",
+   "selfcheck": [
+    {
+     "q": "What must be passed down to validate a BST?",
+     "a": "A min and max bound inherited from ancestors."
+    },
+    {
+     "q": "How do you find the kth smallest in a BST?",
+     "a": "Walk inorder and count until reaching k."
+    }
+   ],
+   "palace": "Pip tightens shrinking min-max bounds ribbons around each branch as she descends the search tree, leather creaking and smelling of cedar oil and hot pennies. A node must fit strictly inside its ancestors' ribbons, not merely smile at its parent, or Pip stamps it REJECTED with a chunky thunk. Counting the inorder names in sorted order, she stops breathless at the kth, done! Absurdly, one ribbon squeezes a fat acorn until it squeaks; parcel glowing, she hurries on.",
+   "edges": [
+    "empty tree is a valid BST",
+    "a node equal to an ancestor bound is invalid under strict BST (≤/≥ changes the rule)",
+    "duplicates allowed only with a consistent convention (left ≤ or right ≥); comparing only to the parent lets bad values slip through (e.g., a right descendant smaller than an ancestor)",
+    "skewed BST has height O(n), so recursion depth and search become O(n)"
+   ]
+  },
+  {
+   "id": "G5",
+   "name": "Root-to-leaf & any-path problems",
+   "trigger": "path sum I/II/III; maximum path sum; diameter; sum root-to-leaf numbers; pseudopalindromic paths",
+   "modules": [
+    "tree-dfs",
+    "dynamic-programming"
+   ],
+   "complexity": [
+    "O(n) time",
+    "O(h) space"
+   ],
+   "classics": [
+    "Path Sum I/II/III",
+    "Binary Tree Maximum Path Sum",
+    "Diameter of Binary Tree",
+    "Sum Root to Leaf Numbers",
+    "Pseudo-Palindromic Paths"
+   ],
+   "md": "Two families: (a) root-anchored paths — carry accumulated state down, check at leaves; (b) any-path — post-order returns the best ONE-SIDED gain to the parent while updating a global answer with left+node+right (the path that bends here). Path Sum III = prefix-sum-on-tree (A11 with a map of root-prefix counts, undo on backtrack).\n\n**Invariant:** returned gain uses at most one child branch; global answer may use both.\n\n**Classroom notes:** Bounds-down argument: the running sum is bounded by the path from root, so undoing on backtrack keeps the bound correct for siblings. Return-contract subtlety: the returned gain may use only one child branch even though the global answer may use both—returning the two-branch sum upward is the classic bug. Trie space: not applicable; prefix-sum map adds O(n) space.",
+   "boils": "The question asks either to carry a running value down to the leaves and check it at the end, or to find the best path that can bend through a node using both children. Sometimes you also undo a step when you go back up.",
+   "story": "Like a hike: one kind asks whether a trail reaches a peak with the right total climb; another asks for the best trail that can turn at any junction.",
+   "when": [
+    "The question involves paths from the top to a leaf.",
+    "The question asks for diameter or maximum path sum.",
+    "State is carried down and undone on the way back up.",
+    "A path may start and end anywhere."
+   ],
+   "looks": [
+    "Does any root-to-leaf path sum to a target?",
+    "Find the maximum path sum in a binary tree.",
+    "Find the diameter of a binary tree."
+   ],
+   "examples": [
+    {
+     "title": "Path Sum II",
+     "difficulty": "Medium",
+     "ask": "Find all root-to-leaf paths in a binary tree whose node values sum to a given target.",
+     "walk": [
+      "Carry the remaining target down from the root.",
+      "At each node subtract its value; at a leaf check if the remainder is zero.",
+      "When a valid path is found, copy the current path into the answer.",
+      "Undo the last step on backtrack so the path stays correct for siblings."
+     ],
+     "code": "def path_sum(root, target):\n    res = []\n\n    def dfs(node, rem, path):\n        if not node:\n            return\n        path.append(node.val)\n        rem -= node.val\n        if not node.left and not node.right and rem == 0:\n            res.append(list(path))\n        dfs(node.left, rem, path)\n        dfs(node.right, rem, path)\n        path.pop()\n\n    dfs(root, target, [])\n    return res",
+     "complexity": "O(n) time, O(h) space",
+     "why": "State flows down and is undone on backtrack, which is the root-to-leaf path pattern."
+    },
+    {
+     "title": "Binary Tree Maximum Path Sum",
+     "difficulty": "Hard",
+     "ask": "Find the maximum sum of any path in a binary tree, where a path may start and end at any nodes.",
+     "walk": [
+      "Each recursive call returns the best one-sided gain of its subtree.",
+      "The global answer also considers the path that bends at this node: left gain plus node plus right gain.",
+      "Skip a child's contribution when it is negative by taking max with zero.",
+      "Update a shared best value and return the single best branch upward."
+     ],
+     "code": "def max_path_sum(root):\n    best = [float(\"-inf\")]\n\n    def gain(node):\n        if not node:\n            return 0\n        left = max(0, gain(node.left))\n        right = max(0, gain(node.right))\n        best[0] = max(best[0], left + node.val + right)\n        return node.val + max(left, right)\n\n    gain(root)\n    return best[0]",
+     "complexity": "O(n) time, O(h) space",
+     "why": "The returned gain uses one branch while the global answer may use both, which is the bend-at-node idea."
+    }
+   ],
+   "cue": "Path-sum question → carry tally down; bend uses both branches.",
+   "keys": [
+    "path sum",
+    "max path sum",
+    "diameter",
+    "prefix sums"
+   ],
+   "mnemonic": "Tally down to leaf, undo up; bend both, return one.",
+   "proof": "Root-anchored paths carry the running value down to leaves and check it there, undoing steps on backtrack so siblings see correct state. Any-path (max path sum, diameter) returns the best one-sided gain upward while a global answer may combine both sides; the bend at a node uses left gain plus node plus right gain, and negative gains are skipped by max with zero. Prefix-sum-on-tree extends this with a map of root-prefix counts, undoing on backtrack.",
+   "selfcheck": [
+    {
+     "q": "What does a recursive call return in the max-path-sum pattern?",
+     "a": "The best one-sided gain of its subtree."
+    },
+    {
+     "q": "In any-path problems, what can the global answer use that the returned gain cannot?",
+     "a": "Both child branches."
+    }
+   ],
+   "palace": "Pip totes a brass tally down the tree trail, its coins clinking and smelling of rain and warm copper. At a leaf she checks the tally against the target, then undoes each coin climbing back so siblings inherit clean totals. For the best bending trail, both child gains join at a junction for the champion, but Pip sends only one branch upward, and drops negative branches. Absurdly, the trail loops like a lasso; parcel blazing, she races sunrise.",
+   "edges": [
+    "empty tree: path sum with target 0 is false unless defined otherwise; max path sum is -inf",
+    "all-negative values: max path sum is the largest single node (skipping negatives)",
+    "skewed tree makes recursion depth O(n) and the path list O(n) per path",
+    "Path Sum III with negative values needs prefix-count undo to avoid false matches"
+   ]
+  },
+  {
+   "id": "G6",
+   "name": "Tree views & boundary",
+   "trigger": "boundary traversal; vertical order; top/bottom view",
+   "modules": [
+    "tree-bfs",
+    "tree-dfs"
+   ],
+   "complexity": [
+    "O(n log n) time (sorting columns)",
+    "O(n) space"
+   ],
+   "classics": [
+    "Vertical Order Traversal",
+    "Boundary of Binary Tree",
+    "Top/Bottom View (variant)"
+   ],
+   "md": "Assign coordinates (row, col) via DFS/BFS; group by col, sort by row (and value for ties in vertical order). Boundary = left spine + leaves + reverse right spine, dedup corners. BFS guarantees top-view first-seen per column; bottom-view = last-seen.\n\n**Invariant:** column map holds nodes in top-to-bottom order per column.\n\n**Classroom notes:** Bounds-down argument: column coordinates are assigned top-down, so a column's first/last seen is determined by row order. Return-contract subtlety: vertical order returns grouped lists per column, not a flat list—confusing the two breaks the tie-break rule. Trie space: not applicable.",
+   "boils": "The question asks which node is visible from a side or angle: usually the first or last seen per column, or the outer rim of the tree. You give each node a row and column to decide. Nodes are grouped by column and ordered by row.",
+   "story": "Like looking at a forest from the side: only the tallest tree in each column, or the rim trees, can be seen.",
+   "when": [
+    "The question asks for vertical order, top or bottom view, or boundary.",
+    "Nodes need row and column positions.",
+    "Nodes must be grouped by column and ordered by row.",
+    "Boundary means left spine plus leaves plus right spine."
+   ],
+   "looks": [
+    "Return nodes in vertical order.",
+    "Find the boundary traversal of a binary tree.",
+    "Find the top view of a binary tree."
+   ],
+   "examples": [
+    {
+     "title": "Vertical Order Traversal of a Binary Tree",
+     "difficulty": "Hard",
+     "ask": "Return node values grouped by vertical column, top to bottom and left to right, with ties broken by value.",
+     "walk": [
+      "Assign each node a (row, col) coordinate starting from the root at (0, 0).",
+      "Left child moves to col-1, right child to col+1, and row increases by one.",
+      "Group nodes by column, then sort each group by row and then by value.",
+      "Return the values column by column from leftmost to rightmost."
+     ],
+     "code": "from collections import defaultdict, deque\n\ndef vertical_traversal(root):\n    if not root:\n        return []\n    cols = defaultdict(list)\n    q = deque([(root, 0, 0)])\n    while q:\n        node, row, col = q.popleft()\n        cols[col].append((row, node.val))\n        if node.left:\n            q.append((node.left, row + 1, col - 1))\n        if node.right:\n            q.append((node.right, row + 1, col + 1))\n    res = []\n    for col in sorted(cols):\n        cols[col].sort()\n        res.append([v for _, v in cols[col]])\n    return res",
+     "complexity": "O(n log n) time, O(n) space",
+     "why": "Coordinates turn the view question into grouping and sorting by column, row, and value."
+    },
+    {
+     "title": "Boundary of Binary Tree",
+     "difficulty": "Medium",
+     "ask": "Return the boundary of a binary tree: root, left spine, leaves, then right spine in reverse.",
+     "walk": [
+      "Start with the root, unless the tree is a single node.",
+      "Walk the left spine top-down, adding nodes that have a child.",
+      "Collect all leaves of the left and right subtrees.",
+      "Walk the right spine top-down, then append it in reverse, skipping the root."
+     ],
+     "code": "def boundary_of_binary_tree(root):\n    if not root:\n        return []\n    if not root.left and not root.right:\n        return [root.val]\n    res = [root.val]\n\n    node = root.left\n    while node:\n        if node.left or node.right:\n            res.append(node.val)\n        node = node.left if node.left else node.right\n\n    def collect_leaves(n):\n        if not n:\n            return\n        if not n.left and not n.right:\n            res.append(n.val)\n            return\n        collect_leaves(n.left)\n        collect_leaves(n.right)\n\n    collect_leaves(root.left)\n    collect_leaves(root.right)\n\n    right = []\n    node = root.right\n    while node:\n        if node.left or node.right:\n            right.append(node.val)\n        node = node.right if node.right else node.left\n    res.extend(reversed(right))\n    return res",
+     "complexity": "O(n) time, O(h) space",
+     "why": "The boundary is the outer rim, so it is just left spine plus leaves plus reversed right spine."
+    }
+   ],
+   "cue": "Side view asked → tag row-column, keep first per column.",
+   "keys": [
+    "vertical order",
+    "boundary",
+    "top view",
+    "coordinates"
+   ],
+   "mnemonic": "Chalked columns hide middle branches; first tops, last bottoms, rim walks.",
+   "proof": "Each node gets a (row, col) coordinate, then nodes are grouped by column and ordered by row. Top view keeps the first seen per column; bottom view keeps the last. The boundary is left spine plus leaves plus reversed right spine, with corners deduplicated. BFS guarantees first-seen order for top view.",
+   "selfcheck": [
+    {
+     "q": "What does top view keep for each column?",
+     "a": "The first node seen in that column."
+    },
+    {
+     "q": "What three parts make up the boundary traversal?",
+     "a": "Left spine, leaves, and reversed right spine."
+    }
+   ],
+   "palace": "Pip tags every branch with a row-column chalk tag, chalk squeaking and smelling of chalk dust and pine sap. Left steps shift her tag one column left, right steps one right, down one row. She groups tags by column, sorts top-to-bottom, ties by value, keeps first-seen for top view and last for bottom; boundary sprouts as left spine, leaves, then reversed right spine. Absurdly, hidden branches peek around corners waving; delighted, parcel glowing, she spots sunrise.",
+   "edges": [
+    "empty tree returns []",
+    "single node: boundary is just [root], vertical order is one column",
+    "skewed tree has one node per column for vertical order and a single spine for boundary",
+    "ties in vertical order break by value, not arrival—BFS vs DFS arrival order differs only when ties exist"
+   ]
+  },
+  {
+   "id": "G7",
+   "name": "LCA patterns",
+   "trigger": "LCA in binary tree; with parent pointers; in BST; many queries (binary lifting awareness)",
+   "modules": [
+    "tree-dfs"
+   ],
+   "complexity": [
+    "O(n) per query naive",
+    "O(log n) with lifting"
+   ],
+   "classics": [
+    "LCA of Binary Tree",
+    "LCA with Parent Pointers",
+    "LCA of BST",
+    "LCA of Deepest Leaves"
+   ],
+   "md": "Binary tree: recursive search returns the node if found in a subtree; a node whose two sides both return non-null is the LCA. Parent pointers: lift deeper node to equal depth, then walk up together (or intersect ancestor sets). BST: value ranges decide the side. Many queries → binary lifting / Euler tour + RMQ (awareness).\n\n**Invariant:** LCA = deepest node whose subtree contains both targets.\n\n**Classroom notes:** Bounds-down argument: in a BST the LCA is bounded by the two target values, so the search path is confined between them. Return-contract subtlety: the recursive search returns the node if found, None otherwise, and the parent must combine left/right results—returning early on one side misses the LCA. Trie space: not applicable.",
+   "boils": "The question asks you to find the deepest node that is an ancestor of both given targets. That node is where their paths from the top first meet, and you can find it by walking down or up. Two target nodes are given.",
+   "story": "Like finding the closest common ancestor in a family tree: walk up from both people until their lines meet.",
+   "when": [
+    "The question asks for lowest common ancestor.",
+    "Two target nodes are given.",
+    "The tree may be a search tree or a plain tree.",
+    "Parent pointers may be available."
+   ],
+   "looks": [
+    "Find the LCA of two nodes in a binary tree.",
+    "Find the LCA of two nodes in a BST.",
+    "Find the LCA of the deepest leaves."
+   ],
+   "examples": [
+    {
+     "title": "Lowest Common Ancestor of a Binary Tree",
+     "difficulty": "Medium",
+     "ask": "Given a binary tree and two nodes, find their lowest common ancestor.",
+     "walk": [
+      "Recurse on both subtrees looking for either target.",
+      "If the current node is one of the targets, return it.",
+      "If both subtrees return a non-null result, this node is the LCA.",
+      "Otherwise pass up whichever side found something."
+     ],
+     "code": "def lowest_common_ancestor(root, p, q):\n    if not root or root is p or root is q:\n        return root\n    left = lowest_common_ancestor(root.left, p, q)\n    right = lowest_common_ancestor(root.right, p, q)\n    if left and right:\n        return root\n    return left or right",
+     "complexity": "O(n) time, O(h) space",
+     "why": "The LCA is the deepest node whose subtree contains both targets, found by combining both sides."
+    },
+    {
+     "title": "Lowest Common Ancestor of a BST",
+     "difficulty": "Easy",
+     "ask": "Given a BST and two nodes, find their lowest common ancestor using value ranges.",
+     "walk": [
+      "If both targets are smaller than the current node, go left.",
+      "If both targets are larger, go right.",
+      "Otherwise the current node is the LCA, since the targets split across its sides.",
+      "Walk down a single path, so no full traversal is needed."
+     ],
+     "code": "def lca_bst(root, p, q):\n    while root:\n        if p.val < root.val and q.val < root.val:\n            root = root.left\n        elif p.val > root.val and q.val > root.val:\n            root = root.right\n        else:\n            return root\n    return None",
+     "complexity": "O(h) time, O(1) space",
+     "why": "BST value ranges decide the side, so the LCA is found by walking one path down."
+    }
+   ],
+   "cue": "Two targets given → find deepest shared meeting branch.",
+   "keys": [
+    "LCA",
+    "deepest common ancestor",
+    "ancestor paths",
+    "BST ranges"
+   ],
+   "mnemonic": "Two fireflies climb until both family lines meet.",
+   "proof": "The LCA is the deepest node whose subtree contains both targets. In a plain tree, combine results from both sides; the first node where both sides return non-null is the LCA. In a BST, value ranges decide the side, so it is found by walking one path. With parent pointers, lift the deeper node to equal depth first, then walk up together.",
+   "selfcheck": [
+    {
+     "q": "What is the LCA in a plain binary tree?",
+     "a": "The deepest node whose subtree contains both targets."
+    },
+    {
+     "q": "How do you find LCA in a BST?",
+     "a": "Walk down one path using value ranges until the targets split across sides."
+    }
+   ],
+   "palace": "Pip lets two firefly siblings climb separate family lines up the great tree, wings buzzing and smelling of crushed mint and warm bark. Where both lines first meet, the deepest shared meeting branch, she stops; neither climbs higher. In a plain tree she checks both sides before declaring it; in a search tree, both targets smaller sends her left, both larger right, split means stop. Absurdly, the meeting branch wears a tiny crown; thrilled, Pip hurries, parcel glowing.",
+   "edges": [
+    "one target is an ancestor of the other → that ancestor is the LCA",
+    "targets not present → return None (or handle as specified)",
+    "empty tree → None",
+    "skewed tree makes parent-pointer lifting O(n)"
+   ]
+  },
+  {
+   "id": "G8",
+   "name": "Trie insert / search / prefix",
+   "trigger": "implement trie; word dictionary with '.'; replace words; longest word in dictionary",
+   "modules": [
+    "trie"
+   ],
+   "complexity": [
+    "O(L) per op",
+    "O(total chars) space"
+   ],
+   "classics": [
+    "Implement Trie",
+    "Design Add and Search Words",
+    "Replace Words",
+    "Longest Word in Dictionary",
+    "Map Sum Pairs"
+   ],
+   "md": "Node = children map (or 26-array) + terminal flag (+ payload for Map Sum). Insert walks/creates chars; search walks and checks terminal; startsWith walks only. '.' wildcard = DFS over all children at that level. Replace words = walk until first terminal (shortest root).\n\n**Invariant:** path from root to node spells exactly the prefix stored there.\n\n**Classroom notes:** Bounds-down argument: the path from root to node spells exactly the prefix stored there, so the depth of a node is bounded by the word length. Return-contract subtlety: search checks the end flag, startsWith does not—swapping them is the classic trie bug. Trie space: a trie uses O(total characters) nodes in the worst case; with 26-array children that is O(26·total chars), and shared prefixes reduce it.",
+   "template": {
+    "title": "Trie core",
+    "src": "class Trie:\n    def __init__(self):\n        self.ch = {}\n        self.end = False\n    def insert(self, w):\n        n = self\n        for c in w:\n            n = n.ch.setdefault(c, Trie())\n        n.end = True\n    def _walk(self, w):\n        n = self\n        for c in w:\n            if c not in n.ch:\n                return None\n            n = n.ch[c]\n        return n\n    def search(self, w):\n        n = self._walk(w)\n        return bool(n and n.end)\n    def startsWith(self, p):\n        return self._walk(p) is not None"
+   },
+   "boils": "The question asks you to store words as paths of letters in a word tree, where each step adds one letter. Adding a word, finding a word, and checking a prefix all follow the same chain of characters. Operations are measured per character length.",
+   "story": "Like a dictionary's thumb-index or a phone's autocomplete: each letter narrows you down one step.",
+   "when": [
+    "The input is a set of words or strings.",
+    "The question asks to build a word tree or prefix search.",
+    "Autocomplete or a word dictionary with wildcards is needed.",
+    "Operations are measured per character length."
+   ],
+   "looks": [
+    "Implement a trie with insert, search, and startsWith.",
+    "Design a data structure that supports addWord and search with a '.' wildcard.",
+    "Find the longest word that can be built one letter at a time."
+   ],
+   "examples": [
+    {
+     "title": "Implement Trie (Prefix Tree)",
+     "difficulty": "Medium",
+     "ask": "Implement a trie supporting insert, search, and startsWith operations.",
+     "walk": [
+      "Each node holds a map of child letters and a flag marking a complete word.",
+      "Insert walks and creates nodes for each character, then sets the end flag.",
+      "Search walks the characters and checks the end flag at the last node.",
+      "startsWith only needs the walk to succeed; the end flag does not matter."
+     ],
+     "code": "class Trie:\n    def __init__(self):\n        self.children = {}\n        self.is_end = False\n\n    def insert(self, word):\n        node = self\n        for ch in word:\n            node = node.children.setdefault(ch, Trie())\n        node.is_end = True\n\n    def search(self, word):\n        node = self\n        for ch in word:\n            if ch not in node.children:\n                return False\n            node = node.children[ch]\n        return node.is_end\n\n    def startsWith(self, prefix):\n        node = self\n        for ch in prefix:\n            if ch not in node.children:\n                return False\n            node = node.children[ch]\n        return True",
+     "complexity": "O(L) time, O(total chars) space",
+     "why": "A trie stores words as paths of letters, so add, find, and prefix checks all follow one chain."
+    },
+    {
+     "title": "Replace Words",
+     "difficulty": "Medium",
+     "ask": "Given a dictionary of roots and a sentence, replace each word with its shortest root prefix.",
+     "walk": [
+      "Insert all roots into a trie.",
+      "For each word, walk the trie letter by letter.",
+      "Stop at the first node marked as a word end and use that prefix.",
+      "If no root matches, keep the original word."
+     ],
+     "code": "class Trie:\n    def __init__(self):\n        self.children = {}\n        self.is_end = False\n\n    def insert(self, word):\n        node = self\n        for ch in word:\n            node = node.children.setdefault(ch, Trie())\n        node.is_end = True\n\ndef replace_words(dictionary, sentence):\n    trie = Trie()\n    for root in dictionary:\n        trie.insert(root)\n\n    def shortest_root(word):\n        node = trie\n        for i, ch in enumerate(word):\n            if ch not in node.children:\n                break\n            node = node.children[ch]\n            if node.is_end:\n                return word[:i + 1]\n        return word\n\n    return \" \".join(shortest_root(w) for w in sentence.split())",
+     "complexity": "O(total chars) time, O(total chars) space",
+     "why": "Walking stops at the first word end, which gives the shortest root prefix for each word."
+    }
+   ],
+   "cue": "Word-prefix queries → walk letter tunnels; search needs end-flag.",
+   "keys": [
+    "trie",
+    "prefix tree",
+    "insert/search",
+    "startsWith"
+   ],
+   "mnemonic": "Crawl letter tunnels; only word-ends ring the end-flag bell.",
+   "proof": "Each node holds a map of child letters and a flag marking a complete word. Insert creates nodes along the character chain and sets the end flag; search and prefix checks follow the same chain. Operations cost one step per character, not per word, and shared prefixes are stored once.",
+   "selfcheck": [
+    {
+     "q": "What does the end flag mark in a trie node?",
+     "a": "That a complete word ends at this node."
+    },
+    {
+     "q": "Does startsWith check the end flag?",
+     "a": "No, it only needs the walk to succeed."
+    }
+   ],
+   "palace": "Pip crawls letter tunnels into the Dictionary Vault, sticky sap slick under her claws and sweet-smelling as crushed plums. Each tunnel door is one letter; she stamps an end-flag bell at true word endings. Search walks the whole tunnel then demands that bell; startsWith stops happily at any doorway, bell or not, and '.' bursts into every side tunnel at once. Absurdly, tunnels sing the alphabet backwards; Pip whoops triumphantly, parcel glowing, sunrise ticking.",
+   "edges": [
+    "empty string insertion: root's end flag becomes True",
+    "searching a prefix that exists but is not a complete word returns False",
+    "duplicate inserts are idempotent (end flag stays True)",
+    "single-character words and words that are prefixes of others (e.g., 'a' and 'abc') need the end flag to distinguish them"
+   ]
+  },
+  {
+   "id": "G9",
+   "name": "Trie + DFS combo",
+   "trigger": "word search II; maximum XOR of two numbers; concatenatable words",
+   "modules": [
+    "trie",
+    "backtracking",
+    "bitwise"
+   ],
+   "complexity": [
+    "O(cells · 4^L) pruned by trie",
+    "O(n · bits) for XOR"
+   ],
+   "classics": [
+    "Word Search II",
+    "Maximum XOR of Two Numbers",
+    "Concatenated Words",
+    "Stream of Characters"
+   ],
+   "md": "Put all targets in a trie; one grid DFS walks the trie in parallel, pruning branches no word uses (and deleting found words to avoid repeats). Maximum XOR: bitwise trie of numbers, greedily walk the OPPOSITE bit at each level. Stream of characters: reverse trie + suffix checks.\n\n**Invariant:** trie position == exactly the prefix matched by the current path.\n\n**Classroom notes:** Bounds-down argument: the trie position is bounded to equal exactly the prefix matched by the current path, so pruning is safe. Return-contract subtlety: in Word Search II, found words must be removed from the trie (or marked) to avoid reporting duplicates; returning the word without removing it inflates the result. Trie space: the bitwise trie uses O(32·n) nodes; the word trie uses O(total characters).",
+   "boils": "The question asks you to combine a word tree with a search over a grid or numbers, so you only explore paths that actually match a stored word or bit pattern. This prunes a large search space. Multiple target strings share prefixes.",
+   "story": "Like searching a word-search puzzle with a dictionary in hand: you only keep going if the letters so far form a real prefix.",
+   "when": [
+    "The question involves finding words in a grid.",
+    "The question asks for maximum XOR of two numbers.",
+    "Multiple target strings share prefixes.",
+    "A large search space must be pruned."
+   ],
+   "looks": [
+    "Find all words from a dictionary in a 2D board.",
+    "Find the maximum XOR of two numbers in an array.",
+    "Find the longest concatenated word."
+   ],
+   "examples": [
+    {
+     "title": "Word Search II",
+     "difficulty": "Hard",
+     "ask": "Given a 2D board of letters and a list of words, find all words that can be formed on the board.",
+     "walk": [
+      "Put all target words into a trie so shared prefixes are shared.",
+      "Run DFS from every cell, walking the trie in parallel with the board.",
+      "Prune any branch the trie does not contain, and mark found words.",
+      "Temporarily mark visited cells so a cell is not reused in one path."
+     ],
+     "code": "def find_words(board, words):\n    trie = {}\n    for w in words:\n        node = trie\n        for ch in w:\n            node = node.setdefault(ch, {})\n        node[\"#\"] = w\n\n    res = set()\n    rows, cols = len(board), len(board[0])\n\n    def dfs(r, c, node):\n        ch = board[r][c]\n        if ch not in node:\n            return\n        nxt = node[ch]\n        if \"#\" in nxt:\n            res.add(nxt[\"#\"])\n        board[r][c] = \"#\"\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols and board[nr][nc] != \"#\":\n                dfs(nr, nc, nxt)\n        board[r][c] = ch\n\n    for i in range(rows):\n        for j in range(cols):\n            dfs(i, j, trie)\n    return list(res)",
+     "complexity": "O(m·n·4^L) time, O(L) space",
+     "why": "The trie prunes board paths that cannot become a stored word, which is the combo idea."
+    },
+    {
+     "title": "Maximum XOR of Two Numbers in an Array",
+     "difficulty": "Medium",
+     "ask": "Find the maximum XOR value that can be obtained from any pair of numbers in an array.",
+     "walk": [
+      "Build a bitwise trie of all numbers from most significant bit to least.",
+      "For each number, walk the trie trying to take the opposite bit at every level.",
+      "Each opposite bit found adds that bit's value to the candidate XOR.",
+      "Keep the largest candidate across all numbers."
+     ],
+     "code": "def find_maximum_xor(nums):\n    trie = {}\n\n    for n in nums:\n        node = trie\n        for i in range(31, -1, -1):\n            bit = (n >> i) & 1\n            node = node.setdefault(bit, {})\n\n    best = 0\n    for n in nums:\n        node = trie\n        cur = 0\n        for i in range(31, -1, -1):\n            bit = (n >> i) & 1\n            want = 1 - bit\n            if want in node:\n                cur |= (1 << i)\n                node = node[want]\n            else:\n                node = node[bit]\n        best = max(best, cur)\n    return best",
+     "complexity": "O(32·n) time, O(32·n) space",
+     "why": "The bitwise trie lets each number greedily pick the opposite bit, maximizing XOR."
+    }
+   ],
+   "cue": "Words hidden in grid → follow prefix ropes, prune dead ends.",
+   "keys": [
+    "word search II",
+    "bitwise trie",
+    "XOR",
+    "pruning"
+   ],
+   "mnemonic": "Walk word and trie together; snip dead prefixes, grab opposites.",
+   "proof": "All targets go into a trie first, then a search walks the trie in parallel with the board or number bits. Branches the trie does not contain are pruned, shrinking a large search space. For XOR, the trie lets each number greedily pick the opposite bit at each level. Found words are deleted from the trie to avoid duplicate reporting.",
+   "selfcheck": [
+    {
+     "q": "Why use a trie in Word Search II?",
+     "a": "To prune board paths that cannot become a stored word."
+    },
+    {
+     "q": "How does the bitwise trie maximize XOR?",
+     "a": "By greedily choosing the opposite bit at each level."
+    }
+   ],
+   "palace": "Pip lays prefix ropes from a trie across the letter-grid vault floor; ropes creak and smell of hot ink and toasted cinnamon. From every cell she walks board and rope together, stepping only where a real prefix exists, snipping dead ends instantly. Found words get snipped off the rope so they cannot be reported twice; visited cells turn violet then restore. Absurdly, wrong turns melt like wax. For XOR she grabs the opposite bit-door greedily; parcel flaring, sunrise looming, she dashes on.",
+   "edges": [
+    "empty word list → empty result",
+    "board with no matching letters → empty result",
+    "single number → XOR is 0",
+    "grid cell reuse in one path must be temporarily marked and restored (backtrack)"
+   ]
+  },
+  {
+   "id": "G10",
+   "name": "Tree modification / flattening",
+   "trigger": "flatten to linked list; invert tree; merge trees; prune zero subtrees; delete nodes in BST",
+   "modules": [
+    "tree-dfs"
+   ],
+   "complexity": [
+    "O(n) time",
+    "O(h) space"
+   ],
+   "classics": [
+    "Flatten Binary Tree to Linked List",
+    "Invert Binary Tree",
+    "Merge Two Binary Trees",
+    "Binary Tree Pruning",
+    "Delete Node in BST"
+   ],
+   "md": "Rewire pointers with a clear order: flatten = reverse-postorder (right, left, node) threading a global prev; invert = swap children recursively; prune = post-order drop children then self if zero-leaf; BST delete = replace with inorder successor and delete that leaf-ish node.\n\n**Invariant:** after each recursive call, the subtree satisfies the target shape.\n\n**Classroom notes:** Bounds-down argument: each recursive call guarantees the subtree satisfies the target shape before returning, so the bound on correctness holds bottom-up. Return-contract subtlety: flatten returns None but mutates in place; invert returns the (possibly new) root—confusing in-place mutation with a returned root breaks the caller. Trie space: not applicable.",
+   "boils": "The question asks you to rewire a tree's pointers into a new shape, like a list, a mirror, a merged tree, or a pruned tree, while keeping the right order. Values stay the same; only the links change. The structure changes but values stay.",
+   "story": "Like rearranging a family-tree diagram: flip it, flatten it into a line, merge two diagrams, or cut empty branches.",
+   "when": [
+    "The question asks to invert, flatten, merge, or prune a tree.",
+    "The question asks to delete a node in a search tree.",
+    "The structure changes but values stay.",
+    "Rewiring in bottom-up or reverse order is needed."
+   ],
+   "looks": [
+    "Flatten a binary tree to a linked list.",
+    "Invert a binary tree.",
+    "Delete a node in a BST."
+   ],
+   "examples": [
+    {
+     "title": "Flatten Binary Tree to Linked List",
+     "difficulty": "Medium",
+     "ask": "Flatten a binary tree into a linked list in place, following preorder order.",
+     "walk": [
+      "Visit nodes in reverse preorder: right, left, then node.",
+      "Keep a running pointer to the last node processed.",
+      "Set the current node's right pointer to that last node and clear its left pointer.",
+      "Update the running pointer to the current node."
+     ],
+     "code": "def flatten(root):\n    prev = [None]\n\n    def dfs(node):\n        if not node:\n            return\n        dfs(node.right)\n        dfs(node.left)\n        node.right = prev[0]\n        node.left = None\n        prev[0] = node\n\n    dfs(root)",
+     "complexity": "O(n) time, O(h) space",
+     "why": "Reverse preorder with a running pointer threads the tree into a list in place."
+    },
+    {
+     "title": "Invert Binary Tree",
+     "difficulty": "Easy",
+     "ask": "Invert a binary tree by swapping the left and right children of every node.",
+     "walk": [
+      "Recurse on the left and right subtrees first.",
+      "Swap the two returned subtrees at the current node.",
+      "Return the current node as the new root of this subtree.",
+      "A null node is the base case and needs no change."
+     ],
+     "code": "def invert_tree(root):\n    if not root:\n        return None\n    root.left, root.right = invert_tree(root.right), invert_tree(root.left)\n    return root",
+     "complexity": "O(n) time, O(h) space",
+     "why": "Swapping children recursively mirrors the whole tree, which is the modification pattern."
+    }
+   ],
+   "cue": "Reshape this tree → rewire links reverse-order, values stay put.",
+   "keys": [
+    "flatten",
+    "invert",
+    "merge",
+    "prune"
+   ],
+   "mnemonic": "Shears rewire branches reverse-order: flip, thread, prune zero.",
+   "proof": "Values stay the same while only the links change, usually in bottom-up or reverse order. Flatten threads nodes via reverse preorder with a running pointer. Invert swaps children recursively. Prune drops branches that become zero leaves after checking children. BST delete replaces with the inorder successor then removes that node.",
+   "selfcheck": [
+    {
+     "q": "What order does flatten use to thread nodes into a list?",
+     "a": "Reverse preorder: right, left, then node."
+    },
+    {
+     "q": "When does pruning remove a node?",
+     "a": "When it becomes a zero leaf after its children are removed."
+    }
+   ],
+   "palace": "Pip grabs pruning shears at the tree bench, metal snicking and smelling of cut sap and machine oil. Values stay untouched; only links change. She inverts by swapping left and right children everywhere, flattens by threading right-left-node with a running prev link, and prunes a branch only after its children vanish into zero. Absurdly, the flattened tree becomes a skipping-rope line doing cartwheels. Sick with worry the sunrise will beat her, parcel glowing hot, she hurries on.",
+   "edges": [
+    "empty tree → no change / None",
+    "single node: flatten yields one node, invert is itself, prune removes it if zero",
+    "BST delete of a node with two children uses the inorder successor (or predecessor); deleting the successor must handle its own children",
+    "skewed tree makes recursion depth O(n) and pointer rewiring O(n)"
+   ]
+  }
+ ]
 }

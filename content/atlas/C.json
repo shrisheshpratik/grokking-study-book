@@ -1,460 +1,460 @@
 {
-  "id": "C",
-  "name": "Heaps & Streaming Patterns",
-  "blurb": "When data arrives online or only the extremes matter: keep a partial order, never a full sort.",
-  "patterns": [
+ "id": "C",
+ "name": "Heaps & Streaming Patterns",
+ "blurb": "When data arrives online or only the extremes matter: keep a partial order, never a full sort.",
+ "patterns": [
+  {
+   "id": "C1",
+   "name": "Size-k heap (top K)",
+   "trigger": "k largest/smallest/frequent; k closest points; streaming top-k",
+   "boils": "The question only cares about the best k items, not the full order. Sorting everything pays for information you will throw away. A small priority list that always hands you the smallest (or largest) item first keeps just the elite and lets a new item in only if it beats the weakest member.",
+   "story": "A VIP club with exactly k seats and a bouncer at the door: you get in only if you are better than the weakest member inside, who then leaves.",
+   "when": [
+    "You only need the best k items, not the full order.",
+    "Numbers arrive one by one and you must track the top group.",
+    "k is a small handful compared to all the data.",
+    "You want the k largest, smallest, most frequent, or closest items."
+   ],
+   "looks": [
+    "Find the kth largest number in an unsorted array.",
+    "Return the k most frequent words.",
+    "Which k points are closest to the origin?",
+    "Keep track of the kth largest as numbers arrive."
+   ],
+   "modules": [
+    "top-k"
+   ],
+   "complexity": [
+    "O(n log k) time",
+    "O(k) space"
+   ],
+   "classics": [
+    "Kth Largest Element in a Stream",
+    "Top K Frequent Elements",
+    "K Closest Points to Origin",
+    "Sort Characters By Frequency"
+   ],
+   "md": "For k LARGEST keep a MIN-heap of size k: the root is the weakest of the elite; a new element beats the root â†’ replace. For k SMALLEST keep a MAX-heap (negate). Frequency variants: count first (hash), then heap over (count, item). Bucket sort over counts gives O(n) when counts â‰¤ n.\n\n**Invariant:** heap always holds the best k seen so far; root = the k-th best.\n\n**Classroom notes:** Heap invariant: in a min-heap the parent is <= both children and the root is the minimum of the kept set; heapreplace swaps the root and sifts down, restoring the invariant in O(log k). Lazy deletion correctness: top-k does not need lazy deletion because a rejected item is discarded immediately and can never re-enter, so logical size equals heap size. Bucket bound: when the sort key is a frequency bounded by n, bucket sort runs in O(n) and beats the heap's O(n log k) for top-k frequent; verify counts against n+1 buckets. Boundaries: k = 0, k = 1, k >= n, empty stream, all-equal values.",
+   "template": {
+    "title": "k largest via min-heap of size k",
+    "src": "import heapq\ndef k_largest(stream, k):\n    h = []\n    for x in stream:\n        if len(h) < k:\n            heapq.heappush(h, x)\n        elif x > h[0]:\n            heapq.heapreplace(h, x)\n    return h[0]          # kth largest"
+   },
+   "examples": [
     {
-      "id": "C1",
-      "name": "Size-k heap (top K)",
-      "trigger": "k largest/smallest/frequent; k closest points; streaming top-k",
-      "boils": "The question only cares about the best k items, not the full order. Sorting everything pays for information you will throw away. A small priority list that always hands you the smallest (or largest) item first keeps just the elite and lets a new item in only if it beats the weakest member.",
-      "story": "A VIP club with exactly k seats and a bouncer at the door: you get in only if you are better than the weakest member inside, who then leaves.",
-      "when": [
-        "You only need the best k items, not the full order.",
-        "Numbers arrive one by one and you must track the top group.",
-        "k is a small handful compared to all the data.",
-        "You want the k largest, smallest, most frequent, or closest items."
-      ],
-      "looks": [
-        "Find the kth largest number in an unsorted array.",
-        "Return the k most frequent words.",
-        "Which k points are closest to the origin?",
-        "Keep track of the kth largest as numbers arrive."
-      ],
-      "modules": [
-        "top-k"
-      ],
-      "complexity": [
-        "O(n log k) time",
-        "O(k) space"
-      ],
-      "classics": [
-        "Kth Largest Element in a Stream",
-        "Top K Frequent Elements",
-        "K Closest Points to Origin",
-        "Sort Characters By Frequency"
-      ],
-      "md": "For k LARGEST keep a MIN-heap of size k: the root is the weakest of the elite; a new element beats the root â†’ replace. For k SMALLEST keep a MAX-heap (negate). Frequency variants: count first (hash), then heap over (count, item). Bucket sort over counts gives O(n) when counts â‰¤ n.\n\n**Invariant:** heap always holds the best k seen so far; root = the k-th best.\n\n**Classroom notes:** Heap invariant: in a min-heap the parent is <= both children and the root is the minimum of the kept set; heapreplace swaps the root and sifts down, restoring the invariant in O(log k). Lazy deletion correctness: top-k does not need lazy deletion because a rejected item is discarded immediately and can never re-enter, so logical size equals heap size. Bucket bound: when the sort key is a frequency bounded by n, bucket sort runs in O(n) and beats the heap's O(n log k) for top-k frequent; verify counts against n+1 buckets. Boundaries: k = 0, k = 1, k >= n, empty stream, all-equal values.",
-      "template": {
-        "title": "k largest via min-heap of size k",
-        "src": "import heapq\ndef k_largest(stream, k):\n    h = []\n    for x in stream:\n        if len(h) < k:\n            heapq.heappush(h, x)\n        elif x > h[0]:\n            heapq.heapreplace(h, x)\n    return h[0]          # kth largest"
-      },
-      "examples": [
-        {
-          "title": "Kth Largest Element in a Stream",
-          "difficulty": "Medium",
-          "ask": "Numbers arrive one at a time; after each arrival report the kth largest number seen so far.",
-          "walk": [
-            "Keep a min-heap of the k largest numbers seen so far; its root is the kth largest.",
-            "When a new number arrives, if the heap has fewer than k items, push it.",
-            "Otherwise, if the new number beats the root, replace the root.",
-            "Every discarded number is smaller than the current kth largest, so it can never matter later."
-          ],
-          "code": "import heapq\n\nclass KthLargest:\n    def __init__(self, k, nums):\n        self.k = k\n        self.h = []\n        for n in nums:\n            self.add(n)\n    def add(self, val):\n        if len(self.h) < self.k:\n            heapq.heappush(self.h, val)\n        elif val > self.h[0]:\n            heapq.heapreplace(self.h, val)\n        return self.h[0]\n",
-          "complexity": "O(n log k) time, O(k) space",
-          "why": "The heap always holds the best k seen so far, so its root is the kth largest â€” the size-k heap invariant."
-        },
-        {
-          "title": "Top K Frequent Elements",
-          "difficulty": "Medium",
-          "ask": "Given an array of integers, return the k values that occur most often.",
-          "walk": [
-            "Count how often each value appears using a hash map.",
-            "Keep a min-heap of size k keyed by frequency.",
-            "Each entry competes by count; a new entry beats the weakest only if its count is larger.",
-            "At the end the heap holds the k most frequent values."
-          ],
-          "code": "import heapq\nfrom collections import Counter\n\ndef topKFrequent(nums, k):\n    counts = Counter(nums)\n    h = []\n    for val, c in counts.items():\n        if len(h) < k:\n            heapq.heappush(h, (c, val))\n        elif c > h[0][0]:\n            heapq.heapreplace(h, (c, val))\n    return [v for _, v in h]\n",
-          "complexity": "O(n log k) time, O(n) space",
-          "why": "Only the elite k frequencies are kept; the root is the weakest member â€” exactly the size-k heap invariant."
-        }
-      ],
-      "cue": "If you only need the best few, keep a few seats and swap in better guests.",
-      "keys": [
-        "top-k",
-        "min-heap",
-        "streaming",
-        "kth largest"
-      ],
-      "mnemonic": "A VIP club with exactly k seats and a bouncer: you get in only if you are better than the weakest member inside, who then leaves.",
-      "palace": "Pip hands the bouncer a picker that always hands you the smallest first, and the bouncer guards the few velvet seats. A new guest enters only if they beat the weakest guest inside, who then leaves. A tiny sign warns: sorting everyone costs what you throw away. Pip walks on toward the tournament gate with the parcel glowing.",
-      "proof": "A min-heap always keeps the smallest item at its top, so with k items inside, the top is the weakest member of the best k. A new item enters only when it beats that top, and the old top leaves, so the heap always holds the best k seen so far. Every item smaller than the current top is discarded forever, because it can never belong to the top k later. This costs log k per item instead of sorting all n items, and the final top is the kth best.",
-      "edges": [
-        "k = 0: no elite exists; avoid reading the root or return an empty answer.",
-        "k larger than the stream length: every item stays in the heap and the root is the smallest seen.",
-        "All values equal: the root is that value and replacements never change it.",
-        "Frequency ties in top-k frequent: any k of the tied values is acceptable; fix a tie-break for deterministic output."
-      ],
-      "selfcheck": [
-        {
-          "q": "For k largest, which heap do you keep?",
-          "a": "A min-heap of size k; its root is the kth largest."
-        },
-        {
-          "q": "Why replace the root only when the new item beats it?",
-          "a": "The root is the weakest of the best k, so a smaller new item can never belong in the top k."
-        }
-      ]
+     "title": "Kth Largest Element in a Stream",
+     "difficulty": "Medium",
+     "ask": "Numbers arrive one at a time; after each arrival report the kth largest number seen so far.",
+     "walk": [
+      "Keep a min-heap of the k largest numbers seen so far; its root is the kth largest.",
+      "When a new number arrives, if the heap has fewer than k items, push it.",
+      "Otherwise, if the new number beats the root, replace the root.",
+      "Every discarded number is smaller than the current kth largest, so it can never matter later."
+     ],
+     "code": "import heapq\n\nclass KthLargest:\n    def __init__(self, k, nums):\n        self.k = k\n        self.h = []\n        for n in nums:\n            self.add(n)\n    def add(self, val):\n        if len(self.h) < self.k:\n            heapq.heappush(self.h, val)\n        elif val > self.h[0]:\n            heapq.heapreplace(self.h, val)\n        return self.h[0]\n",
+     "complexity": "O(n log k) time, O(k) space",
+     "why": "The heap always holds the best k seen so far, so its root is the kth largest â€” the size-k heap invariant."
     },
     {
-      "id": "C2",
-      "name": "K-way merge (min-heap)",
-      "trigger": "merge k sorted lists/arrays; kth smallest in sorted matrix; smallest range covering k lists",
-      "boils": "Several groups are already in order inside themselves. The question wants one merged order, or just the kth item. Comparing every group's first item each step is slow. A priority list that always hands you the smallest (or largest) item first of the current fronts always knows the global next item in one peek.",
-      "story": "A tournament between k queue fronts: the smallest front wins, steps forward, and its queue sends the next runner.",
-      "when": [
-        "The input comes as k already-sorted lists, arrays, or rows of a grid.",
-        "You need to merge them, or find the kth smallest value across all of them.",
-        "You need the smallest range that includes at least one number from every list.",
-        "k is a small handful next to the total number of items."
-      ],
-      "looks": [
-        "Merge k sorted linked lists into one.",
-        "Kth smallest element in a row-sorted matrix.",
-        "Smallest range that includes at least one number from each list."
-      ],
-      "modules": [
-        "k-way-merge"
-      ],
-      "complexity": [
-        "O(N log k) time",
-        "O(k) space"
-      ],
-      "classics": [
-        "Merge k Sorted Lists",
-        "Kth Smallest Element in a Sorted Matrix",
-        "Smallest Range Covering Elements from K Lists",
-        "Find Median from Data Stream (variant)"
-      ],
-      "md": "Seed the heap with each list's head as (value, list_id, idx). Pop the global minimum, push that list's next element. The heap is a tournament of k fronts. For kth-smallest in a matrix, treat rows as sorted lists. For smallest covering range, track the current max as you pop â€” range = [popped, max].\n\n**Invariant:** heap holds exactly one candidate per non-exhausted list; the popped order is globally sorted.\n\n**Classroom notes:** Heap invariant: the heap holds exactly one candidate per non-exhausted list and the root is the global minimum; pushing the successor after each pop keeps that invariant. Lazy deletion correctness: not used here; a list is removed from contention by simply not pushing its next element, which is equivalent and cheaper. Bucket bound: not applicable because merge keys are arbitrary values, not small integers. Boundaries: empty lists, exhausted lists, k = 1, duplicate values across lists.",
-      "template": {
-        "title": "Merge k sorted lists",
-        "src": "import heapq\ndef merge_k(lists):\n    h = [(l[0], i, 0) for i, l in enumerate(lists) if l]\n    heapq.heapify(h)\n    out = []\n    while h:\n        v, i, j = heapq.heappop(h)\n        out.append(v)\n        if j + 1 < len(lists[i]):\n            heapq.heappush(h, (lists[i][j+1], i, j+1))\n    return out"
-      },
-      "examples": [
-        {
-          "title": "Merge k Sorted Lists",
-          "difficulty": "Hard",
-          "ask": "You are given k sorted linked lists; merge them into one sorted list.",
-          "walk": [
-            "Put the first node of each non-empty list into a min-heap keyed by value.",
-            "Pop the smallest node; it is the next node of the merged list.",
-            "Push that node's successor from the same list if it exists.",
-            "The heap always holds one candidate per list, so the popped order is globally sorted."
-          ],
-          "code": "import heapq\n\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef mergeKLists(lists):\n    h = []\n    for i, l in enumerate(lists):\n        if l:\n            heapq.heappush(h, (l.val, i, l))\n    dummy = ListNode(0)\n    cur = dummy\n    while h:\n        v, i, node = heapq.heappop(h)\n        cur.next = node\n        cur = cur.next\n        if node.next:\n            heapq.heappush(h, (node.next.val, i, node.next))\n    return dummy.next\n",
-          "complexity": "O(N log k) time, O(k) space",
-          "why": "The heap is a tournament of k list fronts; popping always yields the global next element â€” the k-way merge invariant."
-        },
-        {
-          "title": "Kth Smallest Element in a Sorted Matrix",
-          "difficulty": "Medium",
-          "ask": "In a matrix where each row and column is sorted, find the kth smallest value.",
-          "walk": [
-            "Treat each row as a sorted list and seed the heap with the first element of every row.",
-            "Pop the smallest; it is the next smallest value overall.",
-            "Push the next element in that same row.",
-            "After k pops, the last popped value is the answer."
-          ],
-          "code": "import heapq\n\ndef kthSmallest(matrix, k):\n    n = len(matrix)\n    h = [(matrix[i][0], i, 0) for i in range(n)]\n    heapq.heapify(h)\n    for _ in range(k - 1):\n        v, r, c = heapq.heappop(h)\n        if c + 1 < n:\n            heapq.heappush(h, (matrix[r][c + 1], r, c + 1))\n    return h[0][0]\n",
-          "complexity": "O(k log n) time, O(n) space",
-          "why": "One candidate per row keeps the heap a tournament of sorted fronts â€” the k-way merge invariant."
-        }
-      ],
-      "cue": "If several sorted lines need merging, seed a picker with each line's first item.",
-      "keys": [
-        "k-way merge",
-        "min-heap",
-        "sorted lists",
-        "kth smallest"
-      ],
-      "mnemonic": "A tournament of k queue fronts: the smallest front wins, steps forward, and its queue sends the next runner.",
-      "palace": "Pip watches k queue fronts race; the smallest front steps through first, then its queue sends the next runner. A picker that always hands you the smallest first names the global next in one peek, so the line sorts itself. A tiny sign warns: comparing every front each round wastes steps. Pip walks on toward the balance scales with the parcel glowing.",
-      "proof": "A heap is a priority list that always hands you the smallest item first. It holds one candidate from each non-empty list, so its top is the smallest remaining item anywhere. Popping that item and pushing the same list's next item keeps one candidate per list, so the popped order is globally sorted. This avoids comparing all k fronts by hand each step and costs log k per item.",
-      "edges": [
-        "An empty list among the k: skip it when seeding so the heap never holds a sentinel.",
-        "A list exhausted during merge: do not push a successor; the heap simply shrinks.",
-        "Duplicate values across lists: ties are fine; include a list index in the key to avoid comparing nodes.",
-        "k = 1: the heap has one candidate and the merge is just that list."
-      ],
-      "selfcheck": [
-        {
-          "q": "What does the heap hold at any moment?",
-          "a": "One candidate from each non-empty list, so its top is the global next smallest."
-        },
-        {
-          "q": "How do you find the kth smallest in a sorted matrix?",
-          "a": "Treat each row as a sorted list and pop k times from the heap."
-        }
-      ]
-    },
-    {
-      "id": "C3",
-      "name": "Two heaps (median maintenance)",
-      "trigger": "median from data stream; sliding window median; IPO-style two-sided selection",
-      "boils": "You must know the middle of a growing collection instantly. Keeping everything sorted costs too much each time a number arrives. Two halves, each kept as a priority list that always hands you the smallest (or largest) item first, keep the middle at their tops with only small local repairs.",
-      "story": "Two balanced scales holding the lower and upper half of the numbers; the median sits where the scales meet.",
-      "when": [
-        "Numbers arrive one by one and you must report the median (the middle value when numbers are lined up in order) at any time.",
-        "A fixed-size window slides across the data and you need its median at each step.",
-        "Inserts and questions interleave: data keeps coming while you keep answering.",
-        "Re-sorting everything for each question would be too slow."
-      ],
-      "looks": [
-        "Find the median from a data stream.",
-        "Median of each sliding window of size k.",
-        "Pick projects to grow capital as fast as possible (two-sided selection)."
-      ],
-      "modules": [
-        "two-heaps"
-      ],
-      "complexity": [
-        "O(log n) insert",
-        "O(1) median",
-        "O(n) space"
-      ],
-      "classics": [
-        "Find Median from Data Stream",
-        "Sliding Window Median",
-        "IPO"
-      ],
-      "md": "Max-heap `lo` holds the smaller half, min-heap `hi` the larger half. Balance sizes to differ â‰¤ 1; median = root of the bigger (or average of roots). Every insert goes to one side then possibly transfers its root to the other â€” the **order invariant** (all lo â‰¤ all hi) is maintained by routing through the opposite heap. Sliding-window median adds lazy deletion (mark removed values, prune roots when they surface).\n\n**Invariant:** len(lo) âˆ’ len(hi) âˆˆ {0, 1}; max(lo) â‰¤ min(hi).\n\n**Classroom notes:** Heap invariant: max(lo) <= min(hi) and the size difference is at most one; routing each insert through the opposite heap (push then move the root) restores both properties. Lazy deletion correctness: in the sliding window, removed values are marked in a delayed map and pruned only when they surface at a heap root; logical sizes are tracked separately so the median reads the correct root. Bucket bound: not applicable to arbitrary numeric streams. Boundaries: empty stream, single value, even count, duplicate removals.",
-      "template": {
-        "title": "Streaming median",
-        "src": "import heapq\nclass Median:\n    def __init__(self):\n        self.lo = []   # max-heap (negated)\n        self.hi = []   # min-heap\n    def add(self, x):\n        heapq.heappush(self.lo, -x)\n        heapq.heappush(self.hi, -heapq.heappop(self.lo))\n        if len(self.hi) > len(self.lo):\n            heapq.heappush(self.lo, -heapq.heappop(self.hi))\n    def median(self):\n        if len(self.lo) > len(self.hi):\n            return -self.lo[0]\n        return (-self.lo[0] + self.hi[0]) / 2"
-      },
-      "examples": [
-        {
-          "title": "Find Median from Data Stream",
-          "difficulty": "Hard",
-          "ask": "Numbers arrive one at a time; after each, report the median of all numbers seen so far.",
-          "walk": [
-            "Split seen numbers into a lower half and an upper half.",
-            "Keep the lower half in a max-heap and the upper half in a min-heap.",
-            "After each insert, rebalance so the halves differ in size by at most one.",
-            "The median is the root of the larger half, or the average of both roots."
-          ],
-          "code": "import heapq\n\nclass MedianFinder:\n    def __init__(self):\n        self.lo = []  # max-heap (negated)\n        self.hi = []  # min-heap\n    def addNum(self, num):\n        heapq.heappush(self.lo, -num)\n        heapq.heappush(self.hi, -heapq.heappop(self.lo))\n        if len(self.hi) > len(self.lo):\n            heapq.heappush(self.lo, -heapq.heappop(self.hi))\n    def findMedian(self):\n        if len(self.lo) > len(self.hi):\n            return -self.lo[0]\n        return (-self.lo[0] + self.hi[0]) / 2\n",
-          "complexity": "O(log n) time per insert, O(n) space",
-          "why": "The two heaps keep all lower values below all upper values, so the middle sits at a root â€” the two-heap invariant."
-        },
-        {
-          "title": "Sliding Window Median",
-          "difficulty": "Hard",
-          "ask": "For every window of size k sliding across an array, report its median.",
-          "walk": [
-            "Maintain two heaps for the current window: a max-heap for the lower half and a min-heap for the upper half.",
-            "Add the new number, then lazily mark the number leaving the window as removed.",
-            "Prune heap roots that have been removed whenever they surface.",
-            "Rebalance sizes and read the median from the roots."
-          ],
-          "code": "import heapq\nfrom collections import defaultdict\n\nclass SlidingWindowMedian:\n    def __init__(self, k):\n        self.k = k\n        self.lo = []\n        self.hi = []\n        self.delayed = defaultdict(int)\n        self.lo_size = 0\n        self.hi_size = 0\n    def _prune(self, heap):\n        while heap:\n            num = -heap[0] if heap is self.lo else heap[0]\n            if self.delayed[num]:\n                heapq.heappop(heap)\n                self.delayed[num] -= 1\n                if self.delayed[num] == 0:\n                    del self.delayed[num]\n            else:\n                break\n    def _balance(self):\n        if self.lo_size > self.hi_size + 1:\n            self._prune(self.lo)\n            val = -heapq.heappop(self.lo)\n            self.lo_size -= 1\n            heapq.heappush(self.hi, val)\n            self.hi_size += 1\n            self._prune(self.lo)\n        elif self.hi_size > self.lo_size:\n            self._prune(self.hi)\n            val = heapq.heappop(self.hi)\n            self.hi_size -= 1\n            heapq.heappush(self.lo, -val)\n            self.lo_size += 1\n            self._prune(self.hi)\n    def add(self, num):\n        if not self.lo or num <= -self.lo[0]:\n            heapq.heappush(self.lo, -num)\n            self.lo_size += 1\n        else:\n            heapq.heappush(self.hi, num)\n            self.hi_size += 1\n        self._balance()\n    def remove(self, num):\n        self.delayed[num] += 1\n        if num <= -self.lo[0]:\n            self.lo_size -= 1\n            if num == -self.lo[0]:\n                self._prune(self.lo)\n        else:\n            self.hi_size -= 1\n            if self.hi and num == self.hi[0]:\n                self._prune(self.hi)\n        self._balance()\n    def median(self):\n        if self.k % 2:\n            self._prune(self.lo)\n            return -self.lo[0]\n        self._prune(self.lo)\n        self._prune(self.hi)\n        return (-self.lo[0] + self.hi[0]) / 2\n\ndef slidingWindowMedian(nums, k):\n    swm = SlidingWindowMedian(k)\n    res = []\n    for i, x in enumerate(nums):\n        swm.add(x)\n        if i >= k:\n            swm.remove(nums[i - k])\n        if i >= k - 1:\n            res.append(swm.median())\n    return res\n",
-          "complexity": "O(n log k) time, O(k) space",
-          "why": "Lazy deletion keeps the two-heap order invariant while the window slides â€” the two-heap invariant."
-        }
-      ],
-      "cue": "If numbers arrive one by one, split them into two halves to find the middle weight.",
-      "keys": [
-        "median",
-        "two heaps",
-        "streaming",
-        "lower and upper half"
-      ],
-      "mnemonic": "Two balanced scales: the lower half on one side and the upper half on the other, with the median where they meet.",
-      "palace": "Pip sets the lower half on the left pan and the upper half on the right pan of the balance scales. Each pan is a picker, so the middle weight sits at a top. A tiny sign warns: re-sorting the whole pile for every new arrival is too slow. Pip lets one number cross to keep the halves balanced, then walks on toward the packing stall with the parcel glowing.",
-      "proof": "A max-heap keeps the smaller half so its top is the largest of the lower half, and a min-heap keeps the larger half so its top is the smallest of the upper half. The median is the middle value when the numbers are lined up in order. Keeping all lower values below all upper values puts that middle value at a root, so it is read in constant time, and each insert only moves one item between the heaps.",
-      "edges": [
-        "No numbers yet: median is undefined; guard before reading a root.",
-        "One number: the lower half holds it and the median is that number.",
-        "Sliding window with duplicates: lazy deletion must count occurrences, not just presence, or a root is pruned too early.",
-        "Even count: the median is the average of the two roots and may be a half-integer."
-      ],
-      "selfcheck": [
-        {
-          "q": "Which heap holds the smaller half and which the larger?",
-          "a": "A max-heap holds the smaller half; a min-heap holds the larger half."
-        },
-        {
-          "q": "How do you read the median when the two halves have equal size?",
-          "a": "Average the top of the max-heap and the top of the min-heap."
-        }
-      ]
-    },
-    {
-      "id": "C4",
-      "name": "Heap-driven greedy scheduling",
-      "trigger": "task scheduler; course schedule III; furthest building; reorganize string",
-      "boils": "You must process items in a greedy order but allow yourself to undo the worst earlier choice when a limit breaks. The priority list that always hands you the smallest (or largest) item first is the undo button: it always hands you the worst offender to drop.",
-      "story": "Packing a suitcase in order of importance, but when it overflows you remove the bulkiest item you already packed.",
-      "when": [
-        "Items have deadlines or costs and a running budget.",
-        "A plain greedy order fails, but 'drop the worst so far' fixes it.",
-        "The question says maximize count under deadlines, or reach furthest with limited resources.",
-        "Scheduling or rearranging with cooldown rules."
-      ],
-      "looks": [
-        "Maximum courses you can take before their deadlines.",
-        "Furthest building you can reach with bricks and ladders.",
-        "Rearrange a string so no two adjacent characters match."
-      ],
-      "modules": [
-        "greedy",
-        "top-k"
-      ],
-      "complexity": [
-        "O(n log n) time",
-        "O(n) space"
-      ],
-      "classics": [
-        "Course Schedule III",
-        "Furthest Building You Can Reach",
-        "Reorganize String",
-        "Task Scheduler (math variant)"
-      ],
-      "md": "Greedy order + heap regret: process in deadline/height order, keep chosen items in a heap; when a constraint breaks, **evict the worst offender** (longest duration / bigger brick cost) â€” the exchange argument says swapping it out never hurts. Reorganize string: always place the most frequent remaining char (max-heap), cooling the previous one.\n\n**Invariant:** after each step, the kept set is optimal for the prefix processed.\n\n**Classroom notes:** Heap invariant: the heap holds the chosen items and its root is the worst offender (largest duration or cost); eviction swaps it for the newcomer and restores the heap in O(log n). Lazy deletion correctness: not used; evictions are eager and immediately remove the item from the kept set. Bucket bound: not applicable. Boundaries: empty input, no eviction needed, tie on worst offender, impossible reorganization.",
-      "examples": [
-        {
-          "title": "Course Schedule III",
-          "difficulty": "Hard",
-          "ask": "You have courses with durations and last days; maximize how many you can finish before their deadlines.",
-          "walk": [
-            "Sort courses by their last day.",
-            "Take courses in that order, adding each duration to a running total.",
-            "Keep taken durations in a max-heap.",
-            "If adding a course exceeds its deadline, drop the course with the largest duration so far."
-          ],
-          "code": "import heapq\n\ndef scheduleCourse(courses):\n    courses.sort(key=lambda c: c[1])\n    h = []  # max-heap of durations (negated)\n    time = 0\n    for dur, last in courses:\n        heapq.heappush(h, -dur)\n        time += dur\n        if time > last:\n            biggest = -heapq.heappop(h)\n            time -= biggest\n    return len(h)\n",
-          "complexity": "O(n log n) time, O(n) space",
-          "why": "The heap is the undo button: dropping the worst offender keeps the kept set optimal â€” the greedy-regret invariant."
-        },
-        {
-          "title": "Reorganize String",
-          "difficulty": "Medium",
-          "ask": "Rearrange the characters of a string so no two adjacent characters are the same, if possible.",
-          "walk": [
-            "Count each character's frequency.",
-            "Always place the most frequent remaining character next (max-heap).",
-            "Cool the just-placed character for one step before it can be reused.",
-            "If at any point the most frequent count exceeds the rest combined, it is impossible."
-          ],
-          "code": "import heapq\nfrom collections import Counter\n\ndef reorganizeString(s):\n    counts = Counter(s)\n    h = [(-c, ch) for ch, c in counts.items()]\n    heapq.heapify(h)\n    res = []\n    prev = None\n    while h or prev:\n        if prev and not h:\n            return \"\"\n        c, ch = heapq.heappop(h)\n        res.append(ch)\n        if prev:\n            heapq.heappush(h, prev)\n            prev = None\n        if c + 1 < 0:\n            prev = (c + 1, ch)\n    return \"\".join(res)\n",
-          "complexity": "O(n log n) time, O(n) space",
-          "why": "The max-heap always serves the most frequent remaining char â€” the greedy-regret invariant."
-        }
-      ],
-      "cue": "If a greedy choice can be undone, drop the worst offender when a limit breaks.",
-      "keys": [
-        "greedy regret",
-        "max-heap",
-        "scheduling",
-        "undo worst"
-      ],
-      "mnemonic": "Packing a suitcase by importance, but when it overflows you pull out the bulkiest item already packed.",
-      "palace": "Pip packs parcels at the packing stall until the basket overflows, then swaps out the bulkiest parcel already packed. A picker acts as the undo button, always handing over the worst offender to drop. A tiny sign warns: a greedy order alone fails, so keep the right to regret. Pip walks on toward the pigeonhole post office with the parcel glowing.",
-      "proof": "A heap is a priority list that always hands you the largest item first, so it acts as an undo button that always finds the worst earlier choice to drop. Swapping that out for the new item never hurts, by an exchange argument. This turns a failing greedy order into an optimal one while keeping the kept set optimal for everything processed so far.",
-      "edges": [
-        "No items fit: the kept set stays empty and the answer is zero.",
-        "All items fit without eviction: the heap only grows and never pops.",
-        "Tie on the worst offender: any of the tied items can be evicted without changing the count.",
-        "Reorganize string impossible: the most frequent count exceeds the rest combined; return an empty string."
-      ],
-      "selfcheck": [
-        {
-          "q": "What does the heap let you do when a new item breaks a limit?",
-          "a": "Drop the worst (largest) item chosen so far."
-        },
-        {
-          "q": "Why is dropping the largest chosen item safe?",
-          "a": "It frees the most budget while keeping the count, and the exchange argument says no better set exists."
-        }
-      ]
-    },
-    {
-      "id": "C5",
-      "name": "Bucket / counting sort hybrid",
-      "trigger": "frequency sort in O(n); top-k frequent with buckets; sort by parity or small key range",
-      "boils": "The values you sort by are small whole numbers like counts or frequencies. Comparison sorting is overkill for them. Put each item into the bucket labelled by its value, then read the buckets in order. You let the number itself choose its slot instead of comparing items one by one.",
-      "story": "Sorting mail by floor number into pigeonholes, then walking the floors in order.",
-      "when": [
-        "The keys are counts or frequencies, which are small whole numbers.",
-        "You want a straight-line pass instead of a slower comparison sort.",
-        "Top-k frequent or sort-by-frequency questions.",
-        "The key range is small integers."
-      ],
-      "looks": [
-        "Sort characters by frequency.",
-        "Top k frequent elements in linear time.",
-        "Sort an array by parity or other small keys."
-      ],
-      "modules": [
-        "top-k",
-        "hash-maps"
-      ],
-      "complexity": [
-        "O(n) time",
-        "O(n) space"
-      ],
-      "classics": [
-        "Top K Frequent Elements",
-        "Sort Characters By Frequency",
-        "Sort Array By Parity",
-        "H-Index (counting variant)"
-      ],
-      "md": "When the key range is bounded by n (frequencies, counts, small integers), skip comparison sorting: bucket[i] = items with key i, then read buckets in order. Top-k frequent = count with hash, bucket by count, read from the top bucket down until k collected.\n\n**Invariant:** bucket index == exact key; reading order == sorted order.\n\n**Classroom notes:** Heap invariant: not a heap; the invariant is that bucket index equals the exact key, so reading buckets in order gives sorted order. Lazy deletion correctness: not used. Bucket bound: keys must be small nonnegative integers bounded by n (counts, frequencies), which gives O(n) time and O(n) space; for arbitrary keys fall back to comparison sorting. Boundaries: empty input, all identical, k = n, negative or non-integer keys.",
-      "examples": [
-        {
-          "title": "Top K Frequent Elements",
-          "difficulty": "Medium",
-          "ask": "Given an array, return the k most frequent values in O(n) time.",
-          "walk": [
-            "Count frequencies with a hash map.",
-            "Create buckets where bucket[i] holds values that appear i times.",
-            "Read buckets from highest count downward, collecting until k values are gathered."
-          ],
-          "code": "from collections import Counter\n\ndef topKFrequent(nums, k):\n    counts = Counter(nums)\n    buckets = [[] for _ in range(len(nums) + 1)]\n    for val, c in counts.items():\n        buckets[c].append(val)\n    res = []\n    for i in range(len(buckets) - 1, 0, -1):\n        for val in buckets[i]:\n            res.append(val)\n            if len(res) == k:\n                return res\n    return res\n",
-          "complexity": "O(n) time, O(n) space",
-          "why": "Bucket index equals exact count, so reading top-down yields sorted-by-frequency order â€” the bucket invariant."
-        },
-        {
-          "title": "Sort Characters By Frequency",
-          "difficulty": "Medium",
-          "ask": "Sort the characters of a string so that more frequent characters come first.",
-          "walk": [
-            "Count how often each character appears.",
-            "Place each character into the bucket labelled by its count.",
-            "Read buckets from highest count to lowest, repeating each character its count times."
-          ],
-          "code": "from collections import Counter\n\ndef frequencySort(s):\n    counts = Counter(s)\n    buckets = [[] for _ in range(len(s) + 1)]\n    for ch, c in counts.items():\n        buckets[c].append(ch)\n    res = []\n    for i in range(len(buckets) - 1, 0, -1):\n        for ch in buckets[i]:\n            res.append(ch * i)\n    return \"\".join(res)\n",
-          "complexity": "O(n) time, O(n) space",
-          "why": "Bucket index equals exact frequency, so reading buckets in order gives sorted order â€” the bucket invariant."
-        }
-      ],
-      "cue": "If counts are small whole numbers, put each item in its matching bucket.",
-      "keys": [
-        "bucket sort",
-        "counting",
-        "linear time",
-        "frequency"
-      ],
-      "mnemonic": "Sorting mail by floor number into pigeonholes, then walking the floors in order.",
-      "palace": "Pip sorts letters into pigeonholes by their count, then walks the floors in order without comparing any two letters. A tiny sign warns: comparison sorting is overkill when the key is a small whole number. Each pigeonhole's index is the exact count, so reading top-down gives sorted order in one pass. Pip walks on toward the far gate with the parcel glowing.",
-      "proof": "Comparison sorting is overkill when keys are small integers. Each item goes into the slot equal to its key, so the bucket index is the exact value. Reading buckets from top to bottom gives sorted order in one straight pass, with no item-to-item comparisons, in linear time and space.",
-      "edges": [
-        "Empty input: buckets are empty and the result is empty.",
-        "All elements identical: one bucket holds all of them and reading is trivial.",
-        "Counts exceeding n: impossible because a value can appear at most n times, so n+1 buckets always suffice.",
-        "Negative or non-integer keys: bucket sort does not apply; use comparison sorting instead."
-      ],
-      "selfcheck": [
-        {
-          "q": "Why can bucket sort beat comparison sort here?",
-          "a": "Keys are small integers, so the key itself picks the slot and no comparisons are needed."
-        },
-        {
-          "q": "How do you get top-k frequent in linear time?",
-          "a": "Count with a hash map, bucket by count, then read buckets from highest to lowest."
-        }
-      ]
+     "title": "Top K Frequent Elements",
+     "difficulty": "Medium",
+     "ask": "Given an array of integers, return the k values that occur most often.",
+     "walk": [
+      "Count how often each value appears using a hash map.",
+      "Keep a min-heap of size k keyed by frequency.",
+      "Each entry competes by count; a new entry beats the weakest only if its count is larger.",
+      "At the end the heap holds the k most frequent values."
+     ],
+     "code": "import heapq\nfrom collections import Counter\n\ndef topKFrequent(nums, k):\n    counts = Counter(nums)\n    h = []\n    for val, c in counts.items():\n        if len(h) < k:\n            heapq.heappush(h, (c, val))\n        elif c > h[0][0]:\n            heapq.heapreplace(h, (c, val))\n    return [v for _, v in h]\n",
+     "complexity": "O(n log k) time, O(n) space",
+     "why": "Only the elite k frequencies are kept; the root is the weakest member â€” exactly the size-k heap invariant."
     }
-  ]
+   ],
+   "cue": "Only best k wanted → beat weakest velvet-seat guest in.",
+   "keys": [
+    "top-k",
+    "min-heap",
+    "streaming",
+    "kth largest"
+   ],
+   "mnemonic": "Velvet-seat bouncer ejects weakest guest; stronger newcomer steals seat.",
+   "palace": "Pip squeezes into the VIP club where exactly k velvet seats creak under sweaty, perfume-drenched guests while a brass bell clangs. A giant bouncer's smallest-first picker lifts the weakest velvet-seat guest at the root. A newcomer bigger than that weakling grabs the seat; the loser is hurled out squealing and never returns, no full sort needed. Panic-flushed, Pip pockets the clue and the parcel glows as sunrise ticks.",
+   "proof": "A min-heap always keeps the smallest item at its top, so with k items inside, the top is the weakest member of the best k. A new item enters only when it beats that top, and the old top leaves, so the heap always holds the best k seen so far. Every item smaller than the current top is discarded forever, because it can never belong to the top k later. This costs log k per item instead of sorting all n items, and the final top is the kth best.",
+   "edges": [
+    "k = 0: no elite exists; avoid reading the root or return an empty answer.",
+    "k larger than the stream length: every item stays in the heap and the root is the smallest seen.",
+    "All values equal: the root is that value and replacements never change it.",
+    "Frequency ties in top-k frequent: any k of the tied values is acceptable; fix a tie-break for deterministic output."
+   ],
+   "selfcheck": [
+    {
+     "q": "For k largest, which heap do you keep?",
+     "a": "A min-heap of size k; its root is the kth largest."
+    },
+    {
+     "q": "Why replace the root only when the new item beats it?",
+     "a": "The root is the weakest of the best k, so a smaller new item can never belong in the top k."
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "name": "K-way merge (min-heap)",
+   "trigger": "merge k sorted lists/arrays; kth smallest in sorted matrix; smallest range covering k lists",
+   "boils": "Several groups are already in order inside themselves. The question wants one merged order, or just the kth item. Comparing every group's first item each step is slow. A priority list that always hands you the smallest (or largest) item first of the current fronts always knows the global next item in one peek.",
+   "story": "A tournament between k queue fronts: the smallest front wins, steps forward, and its queue sends the next runner.",
+   "when": [
+    "The input comes as k already-sorted lists, arrays, or rows of a grid.",
+    "You need to merge them, or find the kth smallest value across all of them.",
+    "You need the smallest range that includes at least one number from every list.",
+    "k is a small handful next to the total number of items."
+   ],
+   "looks": [
+    "Merge k sorted linked lists into one.",
+    "Kth smallest element in a row-sorted matrix.",
+    "Smallest range that includes at least one number from each list."
+   ],
+   "modules": [
+    "k-way-merge"
+   ],
+   "complexity": [
+    "O(N log k) time",
+    "O(k) space"
+   ],
+   "classics": [
+    "Merge k Sorted Lists",
+    "Kth Smallest Element in a Sorted Matrix",
+    "Smallest Range Covering Elements from K Lists",
+    "Find Median from Data Stream (variant)"
+   ],
+   "md": "Seed the heap with each list's head as (value, list_id, idx). Pop the global minimum, push that list's next element. The heap is a tournament of k fronts. For kth-smallest in a matrix, treat rows as sorted lists. For smallest covering range, track the current max as you pop â€” range = [popped, max].\n\n**Invariant:** heap holds exactly one candidate per non-exhausted list; the popped order is globally sorted.\n\n**Classroom notes:** Heap invariant: the heap holds exactly one candidate per non-exhausted list and the root is the global minimum; pushing the successor after each pop keeps that invariant. Lazy deletion correctness: not used here; a list is removed from contention by simply not pushing its next element, which is equivalent and cheaper. Bucket bound: not applicable because merge keys are arbitrary values, not small integers. Boundaries: empty lists, exhausted lists, k = 1, duplicate values across lists.",
+   "template": {
+    "title": "Merge k sorted lists",
+    "src": "import heapq\ndef merge_k(lists):\n    h = [(l[0], i, 0) for i, l in enumerate(lists) if l]\n    heapq.heapify(h)\n    out = []\n    while h:\n        v, i, j = heapq.heappop(h)\n        out.append(v)\n        if j + 1 < len(lists[i]):\n            heapq.heappush(h, (lists[i][j+1], i, j+1))\n    return out"
+   },
+   "examples": [
+    {
+     "title": "Merge k Sorted Lists",
+     "difficulty": "Hard",
+     "ask": "You are given k sorted linked lists; merge them into one sorted list.",
+     "walk": [
+      "Put the first node of each non-empty list into a min-heap keyed by value.",
+      "Pop the smallest node; it is the next node of the merged list.",
+      "Push that node's successor from the same list if it exists.",
+      "The heap always holds one candidate per list, so the popped order is globally sorted."
+     ],
+     "code": "import heapq\n\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef mergeKLists(lists):\n    h = []\n    for i, l in enumerate(lists):\n        if l:\n            heapq.heappush(h, (l.val, i, l))\n    dummy = ListNode(0)\n    cur = dummy\n    while h:\n        v, i, node = heapq.heappop(h)\n        cur.next = node\n        cur = cur.next\n        if node.next:\n            heapq.heappush(h, (node.next.val, i, node.next))\n    return dummy.next\n",
+     "complexity": "O(N log k) time, O(k) space",
+     "why": "The heap is a tournament of k list fronts; popping always yields the global next element â€” the k-way merge invariant."
+    },
+    {
+     "title": "Kth Smallest Element in a Sorted Matrix",
+     "difficulty": "Medium",
+     "ask": "In a matrix where each row and column is sorted, find the kth smallest value.",
+     "walk": [
+      "Treat each row as a sorted list and seed the heap with the first element of every row.",
+      "Pop the smallest; it is the next smallest value overall.",
+      "Push the next element in that same row.",
+      "After k pops, the last popped value is the answer."
+     ],
+     "code": "import heapq\n\ndef kthSmallest(matrix, k):\n    n = len(matrix)\n    h = [(matrix[i][0], i, 0) for i in range(n)]\n    heapq.heapify(h)\n    for _ in range(k - 1):\n        v, r, c = heapq.heappop(h)\n        if c + 1 < n:\n            heapq.heappush(h, (matrix[r][c + 1], r, c + 1))\n    return h[0][0]\n",
+     "complexity": "O(k log n) time, O(n) space",
+     "why": "One candidate per row keeps the heap a tournament of sorted fronts â€” the k-way merge invariant."
+    }
+   ],
+   "cue": "k sorted queues → peek queue-fronts; smallest runner races first.",
+   "keys": [
+    "k-way merge",
+    "min-heap",
+    "sorted lists",
+    "kth smallest"
+   ],
+   "mnemonic": "Tiny front-runner from each queue; smallest bursts through gate first.",
+   "palace": "Pip lines up at k tournament gates in Market Square, each queue already marching in sorted order and stinking of roasted chestnuts and hot oil. One queue-front runner per queue waits in a smallest-first picker, shoes squeaking on cobblestones. The smallest bursts through first, then that same queue sends its next runner to replace it. Terrified of missing sunrise, Pip cheers as the merged line streams out and the parcel glows.",
+   "proof": "A heap is a priority list that always hands you the smallest item first. It holds one candidate from each non-empty list, so its top is the smallest remaining item anywhere. Popping that item and pushing the same list's next item keeps one candidate per list, so the popped order is globally sorted. This avoids comparing all k fronts by hand each step and costs log k per item.",
+   "edges": [
+    "An empty list among the k: skip it when seeding so the heap never holds a sentinel.",
+    "A list exhausted during merge: do not push a successor; the heap simply shrinks.",
+    "Duplicate values across lists: ties are fine; include a list index in the key to avoid comparing nodes.",
+    "k = 1: the heap has one candidate and the merge is just that list."
+   ],
+   "selfcheck": [
+    {
+     "q": "What does the heap hold at any moment?",
+     "a": "One candidate from each non-empty list, so its top is the global next smallest."
+    },
+    {
+     "q": "How do you find the kth smallest in a sorted matrix?",
+     "a": "Treat each row as a sorted list and pop k times from the heap."
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "name": "Two heaps (median maintenance)",
+   "trigger": "median from data stream; sliding window median; IPO-style two-sided selection",
+   "boils": "You must know the middle of a growing collection instantly. Keeping everything sorted costs too much each time a number arrives. Two halves, each kept as a priority list that always hands you the smallest (or largest) item first, keep the middle at their tops with only small local repairs.",
+   "story": "Two balanced scales holding the lower and upper half of the numbers; the median sits where the scales meet.",
+   "when": [
+    "Numbers arrive one by one and you must report the median (the middle value when numbers are lined up in order) at any time.",
+    "A fixed-size window slides across the data and you need its median at each step.",
+    "Inserts and questions interleave: data keeps coming while you keep answering.",
+    "Re-sorting everything for each question would be too slow."
+   ],
+   "looks": [
+    "Find the median from a data stream.",
+    "Median of each sliding window of size k.",
+    "Pick projects to grow capital as fast as possible (two-sided selection)."
+   ],
+   "modules": [
+    "two-heaps"
+   ],
+   "complexity": [
+    "O(log n) insert",
+    "O(1) median",
+    "O(n) space"
+   ],
+   "classics": [
+    "Find Median from Data Stream",
+    "Sliding Window Median",
+    "IPO"
+   ],
+   "md": "Max-heap `lo` holds the smaller half, min-heap `hi` the larger half. Balance sizes to differ â‰¤ 1; median = root of the bigger (or average of roots). Every insert goes to one side then possibly transfers its root to the other â€” the **order invariant** (all lo â‰¤ all hi) is maintained by routing through the opposite heap. Sliding-window median adds lazy deletion (mark removed values, prune roots when they surface).\n\n**Invariant:** len(lo) âˆ’ len(hi) âˆˆ {0, 1}; max(lo) â‰¤ min(hi).\n\n**Classroom notes:** Heap invariant: max(lo) <= min(hi) and the size difference is at most one; routing each insert through the opposite heap (push then move the root) restores both properties. Lazy deletion correctness: in the sliding window, removed values are marked in a delayed map and pruned only when they surface at a heap root; logical sizes are tracked separately so the median reads the correct root. Bucket bound: not applicable to arbitrary numeric streams. Boundaries: empty stream, single value, even count, duplicate removals.",
+   "template": {
+    "title": "Streaming median",
+    "src": "import heapq\nclass Median:\n    def __init__(self):\n        self.lo = []   # max-heap (negated)\n        self.hi = []   # min-heap\n    def add(self, x):\n        heapq.heappush(self.lo, -x)\n        heapq.heappush(self.hi, -heapq.heappop(self.lo))\n        if len(self.hi) > len(self.lo):\n            heapq.heappush(self.lo, -heapq.heappop(self.hi))\n    def median(self):\n        if len(self.lo) > len(self.hi):\n            return -self.lo[0]\n        return (-self.lo[0] + self.hi[0]) / 2"
+   },
+   "examples": [
+    {
+     "title": "Find Median from Data Stream",
+     "difficulty": "Hard",
+     "ask": "Numbers arrive one at a time; after each, report the median of all numbers seen so far.",
+     "walk": [
+      "Split seen numbers into a lower half and an upper half.",
+      "Keep the lower half in a max-heap and the upper half in a min-heap.",
+      "After each insert, rebalance so the halves differ in size by at most one.",
+      "The median is the root of the larger half, or the average of both roots."
+     ],
+     "code": "import heapq\n\nclass MedianFinder:\n    def __init__(self):\n        self.lo = []  # max-heap (negated)\n        self.hi = []  # min-heap\n    def addNum(self, num):\n        heapq.heappush(self.lo, -num)\n        heapq.heappush(self.hi, -heapq.heappop(self.lo))\n        if len(self.hi) > len(self.lo):\n            heapq.heappush(self.lo, -heapq.heappop(self.hi))\n    def findMedian(self):\n        if len(self.lo) > len(self.hi):\n            return -self.lo[0]\n        return (-self.lo[0] + self.hi[0]) / 2\n",
+     "complexity": "O(log n) time per insert, O(n) space",
+     "why": "The two heaps keep all lower values below all upper values, so the middle sits at a root â€” the two-heap invariant."
+    },
+    {
+     "title": "Sliding Window Median",
+     "difficulty": "Hard",
+     "ask": "For every window of size k sliding across an array, report its median.",
+     "walk": [
+      "Maintain two heaps for the current window: a max-heap for the lower half and a min-heap for the upper half.",
+      "Add the new number, then lazily mark the number leaving the window as removed.",
+      "Prune heap roots that have been removed whenever they surface.",
+      "Rebalance sizes and read the median from the roots."
+     ],
+     "code": "import heapq\nfrom collections import defaultdict\n\nclass SlidingWindowMedian:\n    def __init__(self, k):\n        self.k = k\n        self.lo = []\n        self.hi = []\n        self.delayed = defaultdict(int)\n        self.lo_size = 0\n        self.hi_size = 0\n    def _prune(self, heap):\n        while heap:\n            num = -heap[0] if heap is self.lo else heap[0]\n            if self.delayed[num]:\n                heapq.heappop(heap)\n                self.delayed[num] -= 1\n                if self.delayed[num] == 0:\n                    del self.delayed[num]\n            else:\n                break\n    def _balance(self):\n        if self.lo_size > self.hi_size + 1:\n            self._prune(self.lo)\n            val = -heapq.heappop(self.lo)\n            self.lo_size -= 1\n            heapq.heappush(self.hi, val)\n            self.hi_size += 1\n            self._prune(self.lo)\n        elif self.hi_size > self.lo_size:\n            self._prune(self.hi)\n            val = heapq.heappop(self.hi)\n            self.hi_size -= 1\n            heapq.heappush(self.lo, -val)\n            self.lo_size += 1\n            self._prune(self.hi)\n    def add(self, num):\n        if not self.lo or num <= -self.lo[0]:\n            heapq.heappush(self.lo, -num)\n            self.lo_size += 1\n        else:\n            heapq.heappush(self.hi, num)\n            self.hi_size += 1\n        self._balance()\n    def remove(self, num):\n        self.delayed[num] += 1\n        if num <= -self.lo[0]:\n            self.lo_size -= 1\n            if num == -self.lo[0]:\n                self._prune(self.lo)\n        else:\n            self.hi_size -= 1\n            if self.hi and num == self.hi[0]:\n                self._prune(self.hi)\n        self._balance()\n    def median(self):\n        if self.k % 2:\n            self._prune(self.lo)\n            return -self.lo[0]\n        self._prune(self.lo)\n        self._prune(self.hi)\n        return (-self.lo[0] + self.hi[0]) / 2\n\ndef slidingWindowMedian(nums, k):\n    swm = SlidingWindowMedian(k)\n    res = []\n    for i, x in enumerate(nums):\n        swm.add(x)\n        if i >= k:\n            swm.remove(nums[i - k])\n        if i >= k - 1:\n            res.append(swm.median())\n    return res\n",
+     "complexity": "O(n log k) time, O(k) space",
+     "why": "Lazy deletion keeps the two-heap order invariant while the window slides â€” the two-heap invariant."
+    }
+   ],
+   "cue": "Streaming median needed → split numbers across two balance scales.",
+   "keys": [
+    "median",
+    "two heaps",
+    "streaming",
+    "lower and upper half"
+   ],
+   "mnemonic": "Tutu giants balance numbers on twin scales; median hides at tops.",
+   "palace": "Pip heaves streaming numbers onto two creaking giant balance scales that groan like ship hulls and smell of hot copper pennies. The left scale's biggest-first picker guards the smaller half; the right scale's smallest-first picker guards the larger half, both wearing absurd tutus. If a side grows heavy, its top number clatters across, keeping halves within one and every left number no bigger than every right. Pip gasps: the median glows at the meeting tops, or their average when tied, while sunrise screams nearer.",
+   "proof": "A max-heap keeps the smaller half so its top is the largest of the lower half, and a min-heap keeps the larger half so its top is the smallest of the upper half. The median is the middle value when the numbers are lined up in order. Keeping all lower values below all upper values puts that middle value at a root, so it is read in constant time, and each insert only moves one item between the heaps.",
+   "edges": [
+    "No numbers yet: median is undefined; guard before reading a root.",
+    "One number: the lower half holds it and the median is that number.",
+    "Sliding window with duplicates: lazy deletion must count occurrences, not just presence, or a root is pruned too early.",
+    "Even count: the median is the average of the two roots and may be a half-integer."
+   ],
+   "selfcheck": [
+    {
+     "q": "Which heap holds the smaller half and which the larger?",
+     "a": "A max-heap holds the smaller half; a min-heap holds the larger half."
+    },
+    {
+     "q": "How do you read the median when the two halves have equal size?",
+     "a": "Average the top of the max-heap and the top of the min-heap."
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "name": "Heap-driven greedy scheduling",
+   "trigger": "task scheduler; course schedule III; furthest building; reorganize string",
+   "boils": "You must process items in a greedy order but allow yourself to undo the worst earlier choice when a limit breaks. The priority list that always hands you the smallest (or largest) item first is the undo button: it always hands you the worst offender to drop.",
+   "story": "Packing a suitcase in order of importance, but when it overflows you remove the bulkiest item you already packed.",
+   "when": [
+    "Items have deadlines or costs and a running budget.",
+    "A plain greedy order fails, but 'drop the worst so far' fixes it.",
+    "The question says maximize count under deadlines, or reach furthest with limited resources.",
+    "Scheduling or rearranging with cooldown rules."
+   ],
+   "looks": [
+    "Maximum courses you can take before their deadlines.",
+    "Furthest building you can reach with bricks and ladders.",
+    "Rearrange a string so no two adjacent characters match."
+   ],
+   "modules": [
+    "greedy",
+    "top-k"
+   ],
+   "complexity": [
+    "O(n log n) time",
+    "O(n) space"
+   ],
+   "classics": [
+    "Course Schedule III",
+    "Furthest Building You Can Reach",
+    "Reorganize String",
+    "Task Scheduler (math variant)"
+   ],
+   "md": "Greedy order + heap regret: process in deadline/height order, keep chosen items in a heap; when a constraint breaks, **evict the worst offender** (longest duration / bigger brick cost) â€” the exchange argument says swapping it out never hurts. Reorganize string: always place the most frequent remaining char (max-heap), cooling the previous one.\n\n**Invariant:** after each step, the kept set is optimal for the prefix processed.\n\n**Classroom notes:** Heap invariant: the heap holds the chosen items and its root is the worst offender (largest duration or cost); eviction swaps it for the newcomer and restores the heap in O(log n). Lazy deletion correctness: not used; evictions are eager and immediately remove the item from the kept set. Bucket bound: not applicable. Boundaries: empty input, no eviction needed, tie on worst offender, impossible reorganization.",
+   "examples": [
+    {
+     "title": "Course Schedule III",
+     "difficulty": "Hard",
+     "ask": "You have courses with durations and last days; maximize how many you can finish before their deadlines.",
+     "walk": [
+      "Sort courses by their last day.",
+      "Take courses in that order, adding each duration to a running total.",
+      "Keep taken durations in a max-heap.",
+      "If adding a course exceeds its deadline, drop the course with the largest duration so far."
+     ],
+     "code": "import heapq\n\ndef scheduleCourse(courses):\n    courses.sort(key=lambda c: c[1])\n    h = []  # max-heap of durations (negated)\n    time = 0\n    for dur, last in courses:\n        heapq.heappush(h, -dur)\n        time += dur\n        if time > last:\n            biggest = -heapq.heappop(h)\n            time -= biggest\n    return len(h)\n",
+     "complexity": "O(n log n) time, O(n) space",
+     "why": "The heap is the undo button: dropping the worst offender keeps the kept set optimal â€” the greedy-regret invariant."
+    },
+    {
+     "title": "Reorganize String",
+     "difficulty": "Medium",
+     "ask": "Rearrange the characters of a string so no two adjacent characters are the same, if possible.",
+     "walk": [
+      "Count each character's frequency.",
+      "Always place the most frequent remaining character next (max-heap).",
+      "Cool the just-placed character for one step before it can be reused.",
+      "If at any point the most frequent count exceeds the rest combined, it is impossible."
+     ],
+     "code": "import heapq\nfrom collections import Counter\n\ndef reorganizeString(s):\n    counts = Counter(s)\n    h = [(-c, ch) for ch, c in counts.items()]\n    heapq.heapify(h)\n    res = []\n    prev = None\n    while h or prev:\n        if prev and not h:\n            return \"\"\n        c, ch = heapq.heappop(h)\n        res.append(ch)\n        if prev:\n            heapq.heappush(h, prev)\n            prev = None\n        if c + 1 < 0:\n            prev = (c + 1, ch)\n    return \"\".join(res)\n",
+     "complexity": "O(n log n) time, O(n) space",
+     "why": "The max-heap always serves the most frequent remaining char â€” the greedy-regret invariant."
+    }
+   ],
+   "cue": "Deadline overflow hits → yank bulkiest packed parcel out, keep going.",
+   "keys": [
+    "greedy regret",
+    "max-heap",
+    "scheduling",
+    "undo worst"
+   ],
+   "mnemonic": "Overflowing suitcase spits out its bulkiest packed parcel, screaming.",
+   "palace": "Pip frantically packs deadline parcels at a Market Square stall, sweat stinging his eyes, cinnamon and cardboard smell thick, while a kazoo-tooting scale shrieks overload. Parcels enter earliest-deadline first, and a biggest-first picker pedestal exposes the bulkiest packed parcel taken so far. Overflow! Pip yanks that worst offender out screaming, freeing the most time while keeping the count high. Giddy with relief, Pip sees the parcel glow as the sunrise alarm blares.",
+   "proof": "A heap is a priority list that always hands you the largest item first, so it acts as an undo button that always finds the worst earlier choice to drop. Swapping that out for the new item never hurts, by an exchange argument. This turns a failing greedy order into an optimal one while keeping the kept set optimal for everything processed so far.",
+   "edges": [
+    "No items fit: the kept set stays empty and the answer is zero.",
+    "All items fit without eviction: the heap only grows and never pops.",
+    "Tie on the worst offender: any of the tied items can be evicted without changing the count.",
+    "Reorganize string impossible: the most frequent count exceeds the rest combined; return an empty string."
+   ],
+   "selfcheck": [
+    {
+     "q": "What does the heap let you do when a new item breaks a limit?",
+     "a": "Drop the worst (largest) item chosen so far."
+    },
+    {
+     "q": "Why is dropping the largest chosen item safe?",
+     "a": "It frees the most budget while keeping the count, and the exchange argument says no better set exists."
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "name": "Bucket / counting sort hybrid",
+   "trigger": "frequency sort in O(n); top-k frequent with buckets; sort by parity or small key range",
+   "boils": "The values you sort by are small whole numbers like counts or frequencies. Comparison sorting is overkill for them. Put each item into the bucket labelled by its value, then read the buckets in order. You let the number itself choose its slot instead of comparing items one by one.",
+   "story": "Sorting mail by floor number into pigeonholes, then walking the floors in order.",
+   "when": [
+    "The keys are counts or frequencies, which are small whole numbers.",
+    "You want a straight-line pass instead of a slower comparison sort.",
+    "Top-k frequent or sort-by-frequency questions.",
+    "The key range is small integers."
+   ],
+   "looks": [
+    "Sort characters by frequency.",
+    "Top k frequent elements in linear time.",
+    "Sort an array by parity or other small keys."
+   ],
+   "modules": [
+    "top-k",
+    "hash-maps"
+   ],
+   "complexity": [
+    "O(n) time",
+    "O(n) space"
+   ],
+   "classics": [
+    "Top K Frequent Elements",
+    "Sort Characters By Frequency",
+    "Sort Array By Parity",
+    "H-Index (counting variant)"
+   ],
+   "md": "When the key range is bounded by n (frequencies, counts, small integers), skip comparison sorting: bucket[i] = items with key i, then read buckets in order. Top-k frequent = count with hash, bucket by count, read from the top bucket down until k collected.\n\n**Invariant:** bucket index == exact key; reading order == sorted order.\n\n**Classroom notes:** Heap invariant: not a heap; the invariant is that bucket index equals the exact key, so reading buckets in order gives sorted order. Lazy deletion correctness: not used. Bucket bound: keys must be small nonnegative integers bounded by n (counts, frequencies), which gives O(n) time and O(n) space; for arbitrary keys fall back to comparison sorting. Boundaries: empty input, all identical, k = n, negative or non-integer keys.",
+   "examples": [
+    {
+     "title": "Top K Frequent Elements",
+     "difficulty": "Medium",
+     "ask": "Given an array, return the k most frequent values in O(n) time.",
+     "walk": [
+      "Count frequencies with a hash map.",
+      "Create buckets where bucket[i] holds values that appear i times.",
+      "Read buckets from highest count downward, collecting until k values are gathered."
+     ],
+     "code": "from collections import Counter\n\ndef topKFrequent(nums, k):\n    counts = Counter(nums)\n    buckets = [[] for _ in range(len(nums) + 1)]\n    for val, c in counts.items():\n        buckets[c].append(val)\n    res = []\n    for i in range(len(buckets) - 1, 0, -1):\n        for val in buckets[i]:\n            res.append(val)\n            if len(res) == k:\n                return res\n    return res\n",
+     "complexity": "O(n) time, O(n) space",
+     "why": "Bucket index equals exact count, so reading top-down yields sorted-by-frequency order â€” the bucket invariant."
+    },
+    {
+     "title": "Sort Characters By Frequency",
+     "difficulty": "Medium",
+     "ask": "Sort the characters of a string so that more frequent characters come first.",
+     "walk": [
+      "Count how often each character appears.",
+      "Place each character into the bucket labelled by its count.",
+      "Read buckets from highest count to lowest, repeating each character its count times."
+     ],
+     "code": "from collections import Counter\n\ndef frequencySort(s):\n    counts = Counter(s)\n    buckets = [[] for _ in range(len(s) + 1)]\n    for ch, c in counts.items():\n        buckets[c].append(ch)\n    res = []\n    for i in range(len(buckets) - 1, 0, -1):\n        for ch in buckets[i]:\n            res.append(ch * i)\n    return \"\".join(res)\n",
+     "complexity": "O(n) time, O(n) space",
+     "why": "Bucket index equals exact frequency, so reading buckets in order gives sorted order â€” the bucket invariant."
+    }
+   ],
+   "cue": "Small whole-number counts → drop item in matching pigeonhole, read top-down.",
+   "keys": [
+    "bucket sort",
+    "counting",
+    "linear time",
+    "frequency"
+   ],
+   "mnemonic": "Letters dive into numbered pigeonholes; Pip harvests top hole first.",
+   "palace": "Pip dives into Market Square's giant pigeonhole wall, holes stamped 0, 1, 2, smelling of ink, glue and burnt toast while envelopes flutter like panicked moths. Each letter's exact count flings it into its matching pigeonhole, no letter-to-letter comparing ever. Then Pip marches top-down, pocketing loudest-frequency letters first until k are gathered in one straight pass. Delighted, Pip hears the parcel hum as sunrise ticks louder.",
+   "proof": "Comparison sorting is overkill when keys are small integers. Each item goes into the slot equal to its key, so the bucket index is the exact value. Reading buckets from top to bottom gives sorted order in one straight pass, with no item-to-item comparisons, in linear time and space.",
+   "edges": [
+    "Empty input: buckets are empty and the result is empty.",
+    "All elements identical: one bucket holds all of them and reading is trivial.",
+    "Counts exceeding n: impossible because a value can appear at most n times, so n+1 buckets always suffice.",
+    "Negative or non-integer keys: bucket sort does not apply; use comparison sorting instead."
+   ],
+   "selfcheck": [
+    {
+     "q": "Why can bucket sort beat comparison sort here?",
+     "a": "Keys are small integers, so the key itself picks the slot and no comparisons are needed."
+    },
+    {
+     "q": "How do you get top-k frequent in linear time?",
+     "a": "Count with a hash map, bucket by count, then read buckets from highest to lowest."
+    }
+   ]
+  }
+ ]
 }

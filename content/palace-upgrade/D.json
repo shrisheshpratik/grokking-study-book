@@ -1,0 +1,42 @@
+{
+  "D1": {
+    "cue": "All subsets, no recursion → double every rack, with and without.",
+    "palace": "In the Wardrobe Maze, Pip starts with one empty rack reeking of cedar and mothballs. A screaming scarlet coat arrives; Pip copies every rack, adding the coat only to the copies while originals stay coat-free. Another garment doubles the racks again, squeaking hangers multiplying like rabbits down the aisle. Panicked by the ticking sunrise, Pip pockets each new outfit clue as the parcel glows hotter.",
+    "mnemonic": "Empty rack doubles itself; screaming coats clone every outfit."
+  },
+  "D2": {
+    "cue": "Duplicate outfits, unique answers → sort twins, skip the second copy here.",
+    "palace": "After Pip sorts the rack by color, identical twin coats wearing each other's faces hang together smelling of lavender and dust. Pip chalks the first twin, dives deeper, then rubs the squeaking chalk out while backtracking. At the same level, Pip skips the second twin copy unless the first is already chalked on this path, so no outfit repeats. A guard scowls 'Duplicate!' and Pip grins as the parcel glows.",
+    "mnemonic": "Sorted twin coats: chalk the first, skip its double."
+  },
+  "D3": {
+    "cue": "Every ordering listed → fix one spot, try unused, undo each.",
+    "palace": "Pip faces empty mannequin spots in the maze, smelling of hot iron and leather. Pip swaps one unused garment into the first spot, chalks it used so it cannot repeat, then fills the next spots one by one. At a dead end, Pip erases the chalk, swaps back, and tries the next unused garment. The mannequins gasp 'Again!' as every ordering parades past, and the parcel glows with triumph.",
+    "mnemonic": "Mannequins swap outfits; chalked garments audition, get erased, retry."
+  },
+  "D4": {
+    "cue": "Button values must hit target → reuse stays, single-use moves, overshoot stops.",
+    "palace": "Brass coat-buttons spill like a fountain across the maze counter, clinking like coins and smelling of polish. Pip sorts them by value, tries one toward the target total, then recurses on the remainder. Reuse allowed? Pip stays on the same button; single-use? Pip moves to the next. Once a button exceeds the remainder, Pip stops the whole sorted row and undoes each pick. Greedy panic flips to triumph as the exact sum records the path and clicks the parcel lock.",
+    "mnemonic": "Brass buttons stack to target; overshooting buttons slam the tray."
+  },
+  "D5": {
+    "cue": "Queens must never attack → one per row, check masks before placing.",
+    "palace": "Queen mannequins tower three racks high in the maze wearing mirrored attack masks, smelling of perfume and cold chalk screech. Pip places exactly one queen per row, checking her column and both diagonals before committing. Attacked? Pip stops at once, never descending into that dead row. Safe? Pip places her, recurses deeper, then lifts her out while backtracking. Guards hold their breath as the parcel glows over a conflict-free board.",
+    "mnemonic": "Queen mannequins freeze mid-attack; chalk mirrors guard every row."
+  },
+  "D6": {
+    "cue": "Word hidden in grid → crumb on entry, pick up leaving.",
+    "palace": "Pip enters a letter-tile maze smelling of toasted breadcrumbs and chalk dust. Dropping a buttery crumb marks the cell visited, so Pip never reuses it on the current path. Pip steps to four neighbors, hunting the word, then picks the crumb up on exit so sibling paths can use that cell again. Moths in tiny hats applaud absurdly while the parcel lights Pip onward, triumphant.",
+    "mnemonic": "Buttery breadcrumbs mark maze cells; picking them up reopens paths."
+  },
+  "D7": {
+    "cue": "Split into valid pieces → cut a palindrome, solve the rest.",
+    "palace": "At a ribbon counter smelling of ink and warm silk, Pip unrolls a sentence-ribbon longer than the maze. A chalk palindrome table shows which pieces read the same both ways. Pip tries each valid cut in turn, snips that piece, then continues on the remaining ribbon, undoing each cut on return. When the end is reached, Pip cheers: every valid split is recorded and the parcel glows triumphantly.",
+    "mnemonic": "Scissors dance along ribbon, cutting only mirror-reading pieces."
+  },
+  "D8": {
+    "cue": "Same subproblem again → check notebook before recomputing anything.",
+    "palace": "Deep in the maze, Pip meets the same outfit-counting state again: same signature, same answer guaranteed. Pip flips open the outfit notebook, its old paper smelling dusty, and reads the pencilled result instead of recomputing, pencil scratching. On a hit, the notebook burps confetti. Only a notebook miss gets solved, then written down under its signature. If the notebook never helps, Pip drops it and keeps choose-recurse-undo. Delighted, Pip pockets the saved minutes as the parcel glows.",
+    "mnemonic": "Pip reads notebook answer instead of re-solving identical state."
+  }
+}
