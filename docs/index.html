@@ -1489,13 +1489,29 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- in-app update check (Android APK builds only) ---------- */
-const APP_VERSION_CODE = 3;
-const APP_VERSION_NAME = "1.2";
+const APP_VERSION_CODE = 4;
+const APP_VERSION_NAME = "1.3";
 async function installUpdate(url) {
+  const bar = document.querySelector(".app-update");
+  const setStatus = t => { const s = bar && bar.querySelector(".upd-status"); if (s) s.textContent = t; };
+  setStatus("Downloading update\u2026");
   try {
     const p = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.ApkInstaller;
-    if (p && p.downloadAndInstall) { await p.downloadAndInstall({ url }); return; }
-  } catch (e) {}
+    if (p && p.downloadAndInstall) {
+      await p.downloadAndInstall({ url });
+      setStatus("Downloaded \u2014 confirm Install in the system prompt.");
+      return;
+    }
+  } catch (e) {
+    const msg = String((e && e.message) || e);
+    if (msg.includes("permission")) {
+      setStatus("One-time permission needed: allow \u201cInstall unknown apps\u201d for this app in Settings (just opened), then tap Download & install again.");
+      return;
+    }
+    setStatus("Install could not start (" + msg + "). Opening direct download\u2026");
+    window.open(url, "_blank");
+    return;
+  }
   window.open(url, "_blank");
 }
 async function checkForUpdate() {
@@ -1508,7 +1524,7 @@ async function checkForUpdate() {
     if (!v || !(v.versionCode > APP_VERSION_CODE) || !v.apkUrl) return;
     const bar = document.createElement("div");
     bar.className = "app-update";
-    bar.innerHTML = `<span><b>Update available:</b> v${v.versionName || ""}${v.notes ? " — " + v.notes : ""}</span><button type="button" class="upd-btn">Download & install</button><button type="button" class="upd-x" aria-label="Dismiss">\u00d7</button>`;
+    bar.innerHTML = `<span><b>Update available:</b> v${v.versionName || ""}${v.notes ? " — " + v.notes : ""} <span class="upd-status"></span></span><button type="button" class="upd-btn">Download & install</button><button type="button" class="upd-x" aria-label="Dismiss">\u00d7</button>`;
     bar.querySelector(".upd-btn").addEventListener("click", () => installUpdate(v.apkUrl));
     bar.querySelector(".upd-x").addEventListener("click", () => bar.remove());
     document.body.appendChild(bar);
