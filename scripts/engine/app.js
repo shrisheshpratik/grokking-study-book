@@ -6,8 +6,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 /* ---------- progress ---------- */
 const PKEY = "gsb-progress-v2";
-let PROG = { read: {}, solved: {} };
-try { PROG = Object.assign(PROG, JSON.parse(localStorage.getItem(PKEY) || "{}")); } catch {}
+let PROG = { read: {}, solved: {}, readDates: {}, stage: {} };
+try { const _p = JSON.parse(localStorage.getItem(PKEY) || "{}"); PROG = { ...PROG, ..._p, readDates: _p.readDates || {}, stage: _p.stage || {} }; } catch {}
 const saveProg = () => { try { localStorage.setItem(PKEY, JSON.stringify(PROG)); } catch {} updateProgressPill(); };
 
 /* ---------- book structure ---------- */
@@ -51,6 +51,7 @@ function buildNav() {
   const g = [];
   g.push(group("The Book", [item("/", "✦", "Cover & Contents"), item("/plan", "➤", "How to read / Study plan")]));
   g.push(group("Front matter", DATA.foundations.map(f => item("/foundations/" + f.id, "§", f.title))));
+  g.push(group("Memory gym", [item("/review", "◷", "Review queue"), item("/quiz", "?", "Pattern quiz")]));
   for (const f of DATA.atlas.families) {
     g.push(group("Part " + f.id + " · " + f.name.split(" ")[0], f.patterns.map((p, i) =>
       item("/read/" + p.id, f.id + (i + 1), p.name))));
@@ -144,8 +145,9 @@ function mountViz() {
 }
 function renderFrame(type, f, spec) {
   const W = spec.width || 760;
-  const head = `<svg viewBox="0 0 ${W} ${spec.height || 200}" xmlns="http://www.w3.org/2000/svg"><defs><marker id="varrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#22d3ee"/></marker></defs>`;
-  const end = "</svg>";
+  const H = (spec.height || 200) + 44;
+  const head = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><defs><marker id="varrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#22d3ee"/></marker></defs><g transform="translate(0,26)">`;
+  const end = "</g></svg>";
   if (type === "array" || type === "stack") return head + arrSVG(f, W, type) + end;
   if (type === "list") return head + listSVG(f, W) + end;
   if (type === "tree" || type === "graph") return head + treeSVG(f, W) + end;
@@ -183,11 +185,16 @@ function arrSVG(f, W, type) {
     s += `<text x="${x + cw / 2}" y="${y + ch / 2}" class="celltxt">${esc(v)}</text>`;
     s += `<text x="${x + cw / 2}" y="${y + ch + 16}" class="idx">${i}</text>`;
   });
-  for (const [name, at] of Object.entries(f.marks || {})) {
+  const sortedMarks = Object.entries(f.marks || {}).sort((a, b) => a[1] - b[1]);
+  const placed = [];
+  for (const [name, at] of sortedMarks) {
     const x = x0 + at * cw + cw / 2;
+    let dy = 26;
+    for (const p of placed) if (Math.abs(p - x) < cw * 1.3) dy += 17;
+    placed.push(x);
     const col = name === "L" || name === "left" || name === "i" || name === "slow" ? "#22d3ee" : name === "R" || name === "right" || name === "j" || name === "fast" ? "#a78bfa" : "#fbbf24";
-    s += `<text x="${x}" y="${y - 26}" class="ptr" fill="${col}">${esc(name)}</text>`;
-    s += `<path d="M${x},${y - 20} L${x},${y - 6}" class="ptrarrow" stroke="${col}"/>`;
+    s += `<text x="${x}" y="${y - dy}" class="ptr" fill="${col}">${esc(name)}</text>`;
+    s += `<path d="M${x},${y - dy + 6} L${x},${y - 6}" class="ptrarrow" stroke="${col}"/>`;
   }
   (f.labels || []).forEach(l => { s += `<text x="${l.x ?? W / 2}" y="${l.y ?? 24}" class="lbl ${l.c || ""}" text-anchor="${l.anchor || "middle"}">${esc(l.t)}</text>`; });
   (f.brackets || []).forEach(b => {
@@ -233,7 +240,7 @@ function treeSVG(f, W) {
       s += `<path d="M${a.x},${a.y + 18} Q${mx},${my} ${b.x},${b.y + 18}" class="${cls}" marker-end="url(#varrow)"/>`;
     } else {
       const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
-      const ra = (a.r || 20) + 2, rb = (b.r || 20) + 4;
+      const ra = (a.r || 20) + 3, rb = (b.r || 20) + 9;
       s += `<path d="M${a.x + dx / len * ra},${a.y + dy / len * ra} L${b.x - dx / len * rb},${b.y - dy / len * rb}" class="${cls}"/>`;
     }
   });
@@ -242,7 +249,14 @@ function treeSVG(f, W) {
     const cls = nd.s === "hl" ? "node hl" : nd.s === "ok" ? "node ok" : nd.s === "bad" ? "node bad" : nd.s === "dim" ? "node dim" : "node";
     s += `<circle cx="${nd.x}" cy="${nd.y}" r="${r}" class="${cls}"/>`;
     s += `<text x="${nd.x}" y="${nd.y}" class="nodetxt">${esc(nd.v)}</text>`;
-    if (nd.lbl) s += `<text x="${nd.x}" y="${nd.y - r - 8}" class="lbl ${nd.lc || ""}" text-anchor="middle">${esc(nd.lbl)}</text>`;
+    if (nd.lbl) {
+      const r0 = nd.r || 20, est = String(nd.lbl).length * 7;
+      let left = nd.x < W / 2;
+      if (!left && nd.x + r0 + 8 + est > W - 6) left = true;
+      if (left && nd.x - r0 - 8 - est < 6) left = false;
+      const lx = left ? nd.x - r0 - 8 : nd.x + r0 + 8;
+      s += `<text x="${lx}" y="${nd.y + 4}" class="lbl ${nd.lc || ""}" text-anchor="${left ? "end" : "start"}">${esc(nd.lbl)}</text>`;
+    }
   });
   (f.labels || []).forEach(l => { s += `<text x="${l.x ?? W / 2}" y="${l.y ?? 20}" class="lbl ${l.c || ""}" text-anchor="${l.anchor || "middle"}">${esc(l.t)}</text>`; });
   return s;
@@ -258,8 +272,9 @@ function gridSVG(f, W) {
     const st = typeof cell === "object" ? cell.s : "";
     const cls = st === "hl" ? "cell hl" : st === "ok" ? "cell ok" : st === "bad" ? "cell bad" : st === "dim" ? "cell dim" : st === "hl2" ? "cell hl2" : "cell";
     const x = x0 + c * cs, y = y0 + r * cs;
+    const fs = String(v).length <= 2 ? Math.min(14, cs * .38) : String(v).length <= 5 ? Math.min(11, cs * .3) : Math.min(9, cs * .24);
     s += `<rect x="${x + 1.5}" y="${y + 1.5}" width="${cs - 3}" height="${cs - 3}" rx="6" class="${cls}"/>`;
-    s += `<text x="${x + cs / 2}" y="${y + cs / 2}" class="celltxt" style="font-size:${Math.min(14, cs * .38)}px">${esc(v)}</text>`;
+    s += `<text x="${x + cs / 2}" y="${y + cs / 2}" class="celltxt" style="font-size:${fs}px">${esc(v)}</text>`;
   }));
   (f.labels || []).forEach(l => { s += `<text x="${l.x ?? W / 2}" y="${l.y ?? 16}" class="lbl ${l.c || ""}" text-anchor="middle">${esc(l.t)}</text>`; });
   return s;
@@ -276,8 +291,9 @@ function tableSVG(f, W) {
     const st = typeof cell === "object" ? cell.s : "";
     const cls = st === "hl" ? "cell hl" : st === "ok" ? "cell ok" : st === "bad" ? "cell bad" : st === "hl2" ? "cell hl2" : "cell";
     const x = x0 + c * cw, y = y0 + r * ch;
+    const tfs = String(v).length <= 2 ? 12.5 : String(v).length <= 5 ? 11 : 9;
     s += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="5" class="${cls}"/>`;
-    s += `<text x="${x + cw / 2}" y="${y + ch / 2}" class="celltxt" style="font-size:12.5px">${esc(v)}</text>`;
+    s += `<text x="${x + cw / 2}" y="${y + ch / 2}" class="celltxt" style="font-size:${tfs}px">${esc(v)}</text>`;
   }));
   (f.labels || []).forEach(l => { s += `<text x="${l.x ?? W / 2}" y="${l.y ?? 16}" class="lbl ${l.c || ""}" text-anchor="middle">${esc(l.t)}</text>`; });
   return s;
@@ -293,6 +309,8 @@ function render() {
   let html = "", crumb = "";
   if (r === "/" || r === "") { html = viewCover(); crumb = "Cover & Contents"; }
   else if (r === "/plan") { html = viewPlan(); crumb = "How to read"; }
+  else if (r === "/review") { html = viewReview(); crumb = "Review queue"; }
+  else if (r === "/quiz") { html = viewQuiz(); crumb = "Pattern quiz"; }
   else if (r.startsWith("/foundations/")) { const f = DATA.foundations.find(x => x.id === r.slice(13)); html = f ? viewFoundations(f) : notFound(); crumb = "Front matter / " + (f ? f.title : "?"); }
   else if (r.startsWith("/part/")) { const f = DATA.atlas.families.find(x => x.id === r.slice(6)); html = f ? viewPart(f) : notFound(); crumb = "Part " + (f ? f.id : "?"); }
   else if (r.startsWith("/read/")) { const ch = CH_BY_ID[r.slice(6)]; html = ch ? viewChapter(ch) : notFound(); crumb = ch ? "Part " + ch.part + " / " + ch.id : "?"; }
@@ -346,6 +364,8 @@ function viewCover() {
     <div class="cardgrid">
       ${DATA.foundations.map(f => `<div class="card" data-nav="/foundations/${f.id}"><span class="k">FRONT MATTER</span><h4>${esc(f.title)}</h4><p>${esc(f.sub || "")}</p></div>`).join("")}
       <div class="card" data-nav="/plan"><span class="k">APPENDIX</span><h4>Study plan & recognition rules</h4><p>14 phases, constraint budgets, and the meta-rules that pick patterns for you.</p></div>
+      <div class="card" data-nav="/review"><span class="k">MEMORY GYM</span><h4>Review queue</h4><p>Spaced repetition (1→3→7→14→30 days) seeded by the chapters you mark read, plus one-click Anki export.</p></div>
+      <div class="card" data-nav="/quiz"><span class="k">MEMORY GYM</span><h4>Pattern quiz</h4><p>See a real question, name its pattern. Recognition is the first interview skill — drill it cold.</p></div>
     </div>
     <div class="footer-note">Original study material written to accompany your purchased Educative course. Practice links open your licensed lessons.</div>
   </div>`;
@@ -378,12 +398,23 @@ function viewChapter(ch) {
   const probs = problemsFor(ch.id);
   const viz = vizFor(ch.id);
   const mod = modFor(ch.id);
-  const filtered = practiceFilter === "all" ? probs : probs.filter(p => (p.difficulty || "").toLowerCase() === practiceFilter);
+  const dRank = d => d === "easy" ? 0 : d === "medium" ? 1 : 2;
+  const numCmp = (a, b) => String((a.lc && a.lc.n) || 9999).localeCompare(String((b.lc && b.lc.n) || 9999), undefined, { numeric: true });
+  const core = probs.filter(p => p.tier === "core").sort((a, b) => dRank(a.difficulty) - dRank(b.difficulty) || numCmp(a, b));
+  core.forEach((p, i) => p._ladderN = i + 1);
+  const rest = probs.filter(p => p.tier !== "core").sort((a, b) => dRank(a.difficulty) - dRank(b.difficulty) || numCmp(a, b));
+  const applyF = arr => practiceFilter === "all" ? arr : arr.filter(p => (p.difficulty || "").toLowerCase() === practiceFilter);
   const read = PROG.read["chap:" + ch.id];
+  const hasEx = (ch.examples || []).length > 0;
+  const hasDrill = !!ch.cue;
+  const hasTraps = mod && (mod.pitfalls || []).length;
+  const tocItems = [["idea", "The idea"], ["recognition", "Recognition"], ["depth", "In depth"]];
+  if (hasDrill) tocItems.push(["drill", "Drill it in"]);
+  if (hasEx) tocItems.push(["examples", "Worked examples"]);
+  if (hasTraps) tocItems.push(["traps", "Traps"]);
+  tocItems.push(["practice", `Practice (${probs.length})`]);
   let n = 0;
   const H = (t, extra, id) => `<h2 class="ch-h"${id ? ` id="${id}"` : ""}><span class="hnum">${++n}</span>${t}${extra || ""}</h2>`;
-  const hasEx = (ch.examples || []).length > 0;
-  const hasTraps = mod && (mod.pitfalls || []).length;
   return `<div class="chapter">
     <div class="ch-kicker">PART ${ch.part} · CHAPTER ${ch.id}${numInPart} <a class="ch-partname" href="#/part/${ch.part}">${esc(fam.name)} ↗</a></div>
     <h1 class="ch-title">${esc(ch.name)}</h1>
@@ -395,10 +426,7 @@ function viewChapter(ch) {
       <button class="markread ${read ? "on" : ""}" data-read="chap:${ch.id}">${read ? "✓ Chapter read" : "Mark chapter read"}</button>
     </div>
     <nav class="ch-toc"><span class="t">In this chapter</span>
-      <a href="#idea" data-scroll="idea">1 · The idea</a><a href="#recognition" data-scroll="recognition">2 · Recognition</a><a href="#depth" data-scroll="depth">3 · In depth</a>
-      ${hasEx ? `<a href="#examples" data-scroll="examples">4 · Worked examples</a>` : ""}
-      ${hasTraps ? `<a href="#traps" data-scroll="traps">${hasEx ? 5 : 4} · Traps</a>` : ""}
-      <a href="#practice" data-scroll="practice">${4 + (hasEx ? 1 : 0) + (hasTraps ? 1 : 0)} · Practice (${probs.length})</a>
+      ${tocItems.map((t, i) => `<a href="#${t[0]}" data-scroll="${t[0]}">${i + 1} · ${t[1]}</a>`).join("")}
     </nav>
 
     ${H("The idea in plain words", "", "idea")}
@@ -414,6 +442,8 @@ function viewChapter(ch) {
     ${viz ? vizHTML(viz) : ""}
     ${ch.template ? `<h3 class="sub">The template — memorize this shape</h3>${codeHTML(ch.template)}` : ""}
     ${ch.classics && ch.classics.length ? `<p class="classics"><b>Classics to know:</b> ${ch.classics.map(esc).join(" · ")}</p>` : ""}
+
+    ${hasDrill ? H("Drill it into memory", "", "drill") + drillHTML(ch) : ""}
 
     ${hasEx ? H("Worked examples — see the pattern think", "", "examples") + ch.examples.map((ex, i) => `<div class="example">
       <div class="ex-head"><span class="ex-tag">WORKED EXAMPLE ${i + 1}</span><h4>${esc(ex.title)}</h4>${ex.difficulty ? `<span class="diff ${String(ex.difficulty).toLowerCase()}">${esc(ex.difficulty)}</span>` : ""}</div>
@@ -431,7 +461,13 @@ function viewChapter(ch) {
     ${probs.length ? `<div class="chips filter">
       ${["all", "easy", "medium", "hard"].map(d => `<button class="chip ${practiceFilter === d ? "cy" : ""}" data-filter="${d}">${d === "all" ? "All (" + probs.length + ")" : d[0].toUpperCase() + d.slice(1) + " (" + probs.filter(p => (p.difficulty || "").toLowerCase() === d).length + ")"}</button>`).join("")}
     </div>` : ""}
-    <div id="practice-list">${filtered.map((p, i) => problemCard(ch, p, i)).join("") || '<p class="page-sub">No problems at this difficulty.</p>'}</div>
+    <div id="practice-list">
+    ${practiceFilter === "all" ? `
+      ${core.length ? `<h3 class="sub ladder-h">★ Core ladder — the minimum set, in order (${core.length})</h3><p class="practice-lede">Solve these first, top to bottom. They are the most-asked, pure-pattern problems (drawn from Blind 75 + NeetCode 150 frequency lists) arranged Easy → Medium → Hard so each step feels like a small lift from the last.</p>` + core.map((p, i) => problemCard(ch, p, i)).join("") : ""}
+      ${rest.length ? `<h3 class="sub ladder-h">Extended practice (${rest.length})</h3>` + rest.map((p, i) => problemCard(ch, p, i)).join("") : ""}
+      ${probs.length ? "" : '<p class="page-sub">No course problems tagged with this pattern yet — see the awareness note above.</p>'}
+    ` : [...core, ...rest].filter(p => (p.difficulty || "").toLowerCase() === practiceFilter).map((p, i) => problemCard(ch, p, i)).join("") || '<p class="page-sub">No problems at this difficulty.</p>'}
+    </div>
 
     <div class="ch-nav">
       ${prev ? `<a href="#/read/${prev.id}">← Previous chapter<b>${esc(prev.id + " · " + prev.name)}</b></a>` : "<span></span>"}
@@ -447,7 +483,7 @@ function problemCard(ctx, p, i) {
   return `<div class="card problem">
     <div class="p-head"><h4>${esc(p.name)}</h4>${p.difficulty ? `<span class="diff ${p.difficulty.toLowerCase()}">${esc(p.difficulty)}</span>` : ""}</div>
     <div class="ask">${p.ask || ""}</div>
-    <div class="chips">${tags}${(p.concepts || []).map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
+    <div class="chips">${p.tier === "core" ? `<span class="chip gr">★ Core ladder${p._ladderN ? " #" + p._ladderN : ""}</span>` : ""}${tags}${(p.concepts || []).map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
     <div class="hints">${(p.hints || []).map((h, j) => `<details><summary>Hint ${j + 1}</summary><div class="h-body">${h}</div></details>`).join("")}
     ${p.pitfall ? `<details><summary>Trap to avoid</summary><div class="h-body">${p.pitfall}</div></details>` : ""}</div>
     <div class="p-foot">${p.url ? `<a href="${esc(p.url)}" target="_blank">Open in course ↗</a>` : ""}
@@ -499,6 +535,124 @@ function viewModule(m) {
   <div class="ch-nav">${prev ? `<a href="#/module/${prev.id}">← Previous<b>${esc(prev.title)}</b></a>` : "<span></span>"}${next ? `<a class="next" href="#/module/${next.id}">Next →<b>${esc(next.title)}</b></a>` : "<span></span>"}</div></div>`;
 }
 
+function drillHTML(ch) {
+  return `<div class="drill-box">
+    <div class="drill-cue"><b>Trigger sentence — say it until it is automatic</b>${esc(ch.cue || "")}</div>
+    <div class="chips">${(ch.keys || []).map(k => `<span class="chip cy">${esc(k)}</span>`).join("")}</div>
+    ${ch.mnemonic ? `<div class="p-story">${esc(ch.mnemonic)}</div>` : ""}
+    ${ch.proof ? `<p><strong>Why it works:</strong> ${esc(ch.proof)}</p>` : ""}
+  </div>
+  ${(ch.selfcheck || []).map((s, i) => `<div class="card"><p><strong>Recall ${i + 1}.</strong> ${esc(s.q)}</p><details><summary style="cursor:pointer;color:var(--cyan)">Reveal answer</summary><p style="margin-top:8px">${esc(s.a)}</p></details></div>`).join("")}`;
+}
+
+const SRS_INTERVALS = [1, 3, 7, 14, 30];
+function viewReview() {
+  const now = Date.now(), DAY = 86400000;
+  let due = [], upcoming = [], mastered = 0, started = 0;
+  for (const c of CHAPTERS) {
+    const key = "chap:" + c.id, d = PROG.readDates[key];
+    if (!d) continue;
+    started++;
+    const st = PROG.stage[key] || 0;
+    if (st >= 5) { mastered++; continue }
+    const dueAt = d + SRS_INTERVALS[st] * DAY;
+    (now >= dueAt ? due : upcoming).push({ c, st, dueAt });
+  }
+  due.sort((a, b) => a.dueAt - b.dueAt);
+  upcoming.sort((a, b) => a.dueAt - b.dueAt);
+  const fmt = t => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  const card = x => `<div class="card srs-card">
+    <div class="p-head"><h4><a href="#/read/${x.c.id}">${esc(x.c.id + " · " + x.c.name)}</a></h4><span class="chip am">step ${x.st + 1}/5 · due ${fmt(x.dueAt)}</span></div>
+    <p>${esc(x.c.cue || x.c.trigger)}</p>
+    <div class="p-foot"><button class="solved-toggle" data-review="again" data-key="chap:${x.c.id}">Still fuzzy — repeat soon</button>
+    <button class="solved-toggle on" data-review="got" data-key="chap:${x.c.id}">✓ Got it — stretch interval</button></div></div>`;
+  return `<div class="chapter">
+    <div class="ch-kicker">MEMORY GYM · SPACED REPETITION</div>
+    <h1 class="ch-title">Review queue</h1>
+    <p class="ch-lede">Patterns stick when you revisit them just as you are about to forget — after 1 day, then 3, 7, 14, 30. Mark a chapter read and it enters this queue automatically. Due: <b>${due.length}</b> · mastered: <b>${mastered}</b> · started: <b>${started}/${CHAPTERS.length}</b>.</p>
+    <div class="cover-cta"><button class="btn-primary" id="anki-export">Export Anki deck (.tsv)</button><a class="btn-ghost" href="#/quiz">Train recall with the pattern quiz →</a></div>
+    <h2 class="ch-h"><span class="hnum">!</span>Due now (${due.length})</h2>
+    ${due.length ? due.map(card).join("") : `<p class="practice-lede">Nothing due. Read a chapter and mark it read — it will appear here tomorrow. ${started ? "" : "Tip: finish one chapter, then start its core ladder."}</p>`}
+    <h2 class="ch-h"><span class="hnum">◷</span>Coming up</h2>
+    ${upcoming.length ? upcoming.slice(0, 10).map(x => `<div class="srs-up"><a href="#/read/${x.c.id}">${esc(x.c.id + " · " + x.c.name)}</a><span>step ${x.st + 1}/5 · ${fmt(x.dueAt)}</span></div>`).join("") : '<p class="practice-lede">Nothing scheduled.</p>'}
+    <h2 class="ch-h"><span class="hnum">✓</span>How the stretching works</h2>
+    <div class="prose"><p>When you mark a chapter read, it is scheduled for tomorrow. Revisit it, try its <em>Recall</em> questions cold, then:</p>
+    <ul><li><b>Got it</b> → next review stretches (1 → 3 → 7 → 14 → 30 days), then the chapter is mastered.</li>
+    <li><b>Still fuzzy</b> → it comes back tomorrow at step 1. No shame — that reset is exactly how the spacing effect works.</li></ul>
+    <p>Prefer Anki? Export the deck above (222 cards: one recognition + one recall card per pattern) and import it in Anki desktop: File → Import → select the .tsv, separator Tab, allow HTML.</p></div>
+  </div>`;
+}
+
+let QUIZ = { p: null, correct: null, opts: [], done: false, score: 0, total: 0 };
+function newQuizProblem() {
+  const pool = PROBLEMS.filter(p => (p.atlas || []).length);
+  const p = pool[Math.floor(Math.random() * pool.length)];
+  const correct = p.atlas[0];
+  const others = CHAPTERS.map(c => c.id).filter(id => id !== correct);
+  const picks = [];
+  while (picks.length < 3) { const x = others[Math.floor(Math.random() * others.length)]; if (!picks.includes(x)) picks.push(x) }
+  const opts = [correct, ...picks].sort(() => Math.random() - 0.5);
+  QUIZ = { ...QUIZ, p, correct, opts, done: false };
+}
+function viewQuiz() {
+  if (!QUIZ.p) newQuizProblem();
+  const ch = CH_BY_ID[QUIZ.p.atlas[0]];
+  return `<div class="chapter">
+    <div class="ch-kicker">MEMORY GYM · PATTERN QUIZ</div>
+    <h1 class="ch-title">Name that pattern</h1>
+    <p class="ch-lede">A real question appears. Your only job: recognize which pattern it secretly is — before reading any hints. Score: <b>${QUIZ.score}/${QUIZ.total}</b>.</p>
+    <div id="quiz-root">
+      <div class="card quiz-card">
+        <div class="p-head"><h4>${esc(QUIZ.p.name)}</h4>${QUIZ.p.difficulty ? `<span class="diff ${QUIZ.p.difficulty.toLowerCase()}">${esc(QUIZ.p.difficulty)}</span>` : ""}</div>
+        <div class="ask">${QUIZ.p.ask || ""}</div>
+        <div class="quiz-opts">${QUIZ.opts.map(id => { const c = CH_BY_ID[id]; return `<button class="quiz-opt" data-pick="${id}"><b>${id}</b> ${esc(c.name)}</button>` }).join("")}</div>
+        <div id="quiz-feedback"></div>
+        <div class="p-foot" id="quiz-next-wrap" hidden><button class="btn-primary" id="quiz-next">Next question →</button>
+        ${QUIZ.p.lc ? `<a class="chip" href="${esc(QUIZ.p.lc.url)}" target="_blank">LeetCode #${esc(QUIZ.p.lc.n)} ↗</a>` : ""}
+        <a class="chip gr" href="#/read/${ch.id}">Open chapter ${ch.id} ↗</a></div>
+      </div>
+    </div>
+    <p class="practice-lede">Why this works: recognition is a separate skill from solving, and it is the one interviews test first. Guessing wrong here costs nothing — opening the chapter and re-reading its <em>Know it when you see it</em> section is the fix.</p>
+  </div>`;
+}
+function bindQuiz() {
+  const root = $("#quiz-root");
+  if (!root) return;
+  root.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
+    if (QUIZ.done) return;
+    QUIZ.done = true; QUIZ.total++;
+    const pick = b.dataset.pick, ok = pick === QUIZ.correct;
+    if (ok) QUIZ.score++;
+    root.querySelectorAll("[data-pick]").forEach(x => {
+      x.classList.toggle("correct", x.dataset.pick === QUIZ.correct);
+      x.classList.toggle("wrong", x.dataset.pick === pick && !ok);
+      x.disabled = true;
+    });
+    const ch = CH_BY_ID[QUIZ.correct];
+    $("#quiz-feedback").innerHTML = `<div class="ex-why"><b>${ok ? "✓ Correct — " : "✗ Not quite — "}it is ${QUIZ.correct} · ${esc(ch.name)}.</b> ${esc(ch.boils || "")} <a href="#/read/${ch.id}">Open the chapter →</a></div>`;
+    $("#quiz-next-wrap").hidden = false;
+  }));
+  const nx = $("#quiz-next");
+  if (nx) nx.addEventListener("click", () => { newQuizProblem(); render(); });
+}
+function exportAnki() {
+  const clean = s => String(s || "").replace(/\t/g, " ").replace(/\n/g, "<br>");
+  const lines = ["#separator:tab", "#html:true", "#tags column:4"];
+  for (const ch of CHAPTERS) {
+    const tag = "grokking " + ch.id.toLowerCase() + " part" + ch.part.toLowerCase();
+    lines.push([clean(`<b>${ch.id} · ${esc(ch.name)}</b><br><br>Which pattern solves questions like these?<br>${(ch.looks || []).map(l => "• " + esc(l)).join("<br>")}`),
+      clean(`<b>Boils down to:</b> ${esc(ch.boils || "")}<br><br><b>Use when:</b><br>${(ch.when || []).map(w => "• " + esc(w)).join("<br>")}`), "", tag].join("\t"));
+    lines.push([clean(`<b>${ch.id} · ${esc(ch.name)}</b><br><br>State the trigger sentence, the keywords, and why it works.`),
+      clean(`<b>Trigger:</b> ${esc(ch.cue || "")}<br><b>Keywords:</b> ${esc((ch.keys || []).join(" · "))}<br><b>Memory hook:</b> ${esc(ch.mnemonic || "")}<br><b>Why it works:</b> ${esc(ch.proof || "")}`), "", tag].join("\t"));
+  }
+  const blob = new Blob([lines.join("\n")], { type: "text/tab-separated-values" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "grokking-patterns.tsv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
 /* ---------- bindings ---------- */
 function bindPage() {
   $$("[data-nav]").forEach(el => el.addEventListener("click", () => nav(el.dataset.nav)));
@@ -509,7 +663,9 @@ function bindPage() {
   }));
   $$("[data-read]").forEach(b => b.addEventListener("click", () => {
     const k = b.dataset.read;
-    PROG.read[k] = PROG.read[k] ? 0 : 1; saveProg();
+    PROG.read[k] = PROG.read[k] ? 0 : 1;
+    if (PROG.read[k]) { PROG.readDates[k] = Date.now(); if (PROG.stage[k] === undefined) PROG.stage[k] = 0; }
+    saveProg();
     b.classList.toggle("on", !!PROG.read[k]);
     b.textContent = PROG.read[k] ? (k.startsWith("chap:") ? "✓ Chapter read" : "✓ Marked as read") : (k.startsWith("chap:") ? "Mark chapter read" : "Mark this chapter as read");
     markActive();
@@ -523,16 +679,20 @@ function bindPage() {
   }));
   $$("[data-filter]").forEach(b => b.addEventListener("click", () => {
     practiceFilter = b.dataset.filter;
-    const r = route();
-    if (r.startsWith("/read/")) {
-      const ch = CH_BY_ID[r.slice(6)];
-      const probs = problemsFor(ch.id);
-      const filtered = practiceFilter === "all" ? probs : probs.filter(p => (p.difficulty || "").toLowerCase() === practiceFilter);
-      $("#practice-list").innerHTML = filtered.map((p, i) => problemCard(ch, p, i)).join("") || '<p class="page-sub">No problems at this difficulty.</p>';
-      $$("[data-filter]").forEach(x => x.classList.toggle("cy", x.dataset.filter === practiceFilter));
-      bindSolved();
-    }
+    const y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
   }));
+  $$("[data-review]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.key;
+    PROG.stage[k] = b.dataset.review === "got" ? Math.min(5, (PROG.stage[k] || 0) + 1) : 0;
+    PROG.readDates[k] = Date.now();
+    saveProg();
+    render();
+  }));
+  const ax = $("#anki-export");
+  if (ax) ax.addEventListener("click", exportAnki);
+  bindQuiz();
   bindSolved();
   $$(".cb-copy").forEach(b => b.addEventListener("click", () => {
     const pre = b.closest(".codeblock").querySelector("pre");

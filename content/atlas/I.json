@@ -3,13 +3,675 @@
   "name": "Hashing, Tracking & Design Patterns",
   "blurb": "Trade space for time; track exactly the state the question needs; compose structures to hit O(1) operation contracts.",
   "patterns": [
-    { "id": "I1", "name": "Hash map counting / frequency", "trigger": "two sum; group anagrams; ransom note; isomorphic strings; top-k frequent", "modules": ["hash-maps", "knowing-what-to-track"], "complexity": ["O(n) time", "O(n) space"], "classics": ["Two Sum", "Group Anagrams", "Ransom Note", "Isomorphic Strings", "Word Pattern"], "md": "One pass storing what you'll need LATER: two sum stores value→index of seen elements and queries target−x; grouping uses a canonical signature (sorted string or count tuple) as key. Isomorphic = two bijection maps checked simultaneously.\n\n**Invariant:** map contains exactly the processed prefix's information." , "boils": "The hidden question is: what have I already passed, and can it answer for this item now? Checking every pair or group by hand is slow. A lookup notebook — give it a key, it hands back the value instantly — remembers each item as you pass it, so one scan is enough.", "story": "Like a coat-check ticket: you hand over an item now and get a number back later, without searching the whole cloakroom.", "when": ["Answer depends on something seen earlier.", "You need counts or groupings of equal items.", "Pairs or matches are asked for.", "Original order matters for the result."], "looks": ["Given a list, find two numbers that add up to a target.", "Group words that are anagrams of each other.", "Can one string be built from the letters of another?"],"examples": [{"title": "Two Sum", "difficulty": "Easy", "ask": "Given an array of integers and a target, return the indices of the two numbers that add up to the target.", "walk": ["Store each value's index as you pass it.", "For the current value x, the partner you need is target minus x.", "Check if that partner was seen before with one hash lookup.", "If yes, return the two indices; otherwise record x's index.", "Invariant: the map holds every value from the prefix with its latest index."], "code": "def two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in seen:\n            return [seen[need], i]\n        seen[x] = i\n    return []\n", "complexity": "O(n) time, O(n) space", "why": "This pattern trades space for time by remembering seen values so each pair check is one lookup."}, {"title": "Group Anagrams", "difficulty": "Medium", "ask": "Given an array of strings, group the anagrams together.", "walk": ["Pick a canonical key for each word, such as its sorted letters.", "Words with the same key are anagrams.", "Store lists under that key in a hash map.", "Return all the lists at the end.", "Invariant: every word lands in exactly one anagram group."], "code": "from collections import defaultdict\n\ndef group_anagrams(strs):\n    groups = defaultdict(list)\n    for s in strs:\n        key = \"\".join(sorted(s))\n        groups[key].append(s)\n    return list(groups.values())\n", "complexity": "O(n * k log k) time, O(n * k) space", "why": "Grouping by a shared signature is the same map-key idea: store what you need to match later."}]},
-    { "id": "I2", "name": "Hash set existence / visited", "trigger": "longest consecutive sequence; contains duplicate; intersection; happy number cycle", "modules": ["hash-maps", "graph-dfs"], "complexity": ["O(n) time", "O(n) space"], "classics": ["Longest Consecutive Sequence", "Contains Duplicate", "Intersection of Two Arrays", "Happy Number"], "md": "Set = O(1) membership. Longest consecutive: only start counting at sequence HEADS (x−1 absent) → each element visited once, O(n) total despite the inner while. Happy number: seen-set cycle detection (or Floyd A4).\n\n**Invariant:** set == exactly the elements/visited states seen so far." , "boils": "The hidden question is: have I met this exact value before? Scanning the whole history each time is slow. A lookup notebook that only stores keys — give it a value, it says yes or no instantly — lets you spot repeats and chains as you go.", "story": "Like a notebook of last-seen pages: you mark a page once, then a quick glance tells you if you already visited it.", "when": ["You only need to know if something exists, not how many.", "You are looking for repeats or cycles.", "Duplicates or membership are the core test.", "You can build the full lookup notebook first, then scan again."], "looks": ["Does this list contain any duplicate?", "Find the longest run of consecutive numbers.", "Does following a rule eventually repeat?"],"examples": [{"title": "Contains Duplicate", "difficulty": "Easy", "ask": "Given an array of integers, return true if any value appears more than once.", "walk": ["Use a set to remember values you have met.", "For each value, check membership in O(1).", "If it is already in the set, a duplicate exists.", "Otherwise add it and continue.", "Invariant: the set equals the values seen so far."], "code": "def contains_duplicate(nums):\n    seen = set()\n    for x in nums:\n        if x in seen:\n            return True\n        seen.add(x)\n    return False\n", "complexity": "O(n) time, O(n) space", "why": "A set gives O(1) existence checks, which is the core of this pattern."}, {"title": "Longest Consecutive Sequence", "difficulty": "Medium", "ask": "Given an unsorted array of integers, find the length of the longest run of consecutive numbers.", "walk": ["Put all numbers in a set for O(1) membership.", "Only start counting when x minus 1 is absent, so each sequence is counted once.", "Walk upward while x plus 1 exists.", "Track the longest run found.", "Invariant: each element is visited at most twice, so total work is O(n)."], "code": "def longest_consecutive(nums):\n    s = set(nums)\n    best = 0\n    for x in s:\n        if x - 1 not in s:\n            cur = x\n            length = 1\n            while cur + 1 in s:\n                cur += 1\n                length += 1\n            best = max(best, length)\n    return best\n", "complexity": "O(n) time, O(n) space", "why": "Set membership lets you find sequence heads and walk each run once."}]},
-    { "id": "I3", "name": "Index / last-seen tracking", "trigger": "contains duplicate II/III; minimum distance between words; find all anagrams; first unique character", "modules": ["knowing-what-to-track", "hash-maps"], "complexity": ["O(n) time", "O(k) space"], "classics": ["Contains Duplicate II/III", "Shortest Word Distance I/II/III", "First Unique Character in a String"], "md": "Store the LAST index (or last k indices) per key instead of counts. Duplicate-within-k: compare i − last[x] ≤ k before overwriting. Word distance: sweep updating two last-seen pointers, answer = min gap. Sometimes a queue of recent indices is the right shape (III).\n\n**Invariant:** last[x] = most recent position of x before the current index." , "boils": "The hidden question is: when did I last see this, and is it close enough now? Keeping every past position wastes space. Storing only the latest index for each key is enough to measure gaps and windows. The latest index is the only position that matters for the next check.", "story": "Like a VIP list with a bouncer: only the most recent visit time is kept, so you can check if someone came back within the allowed window.", "when": ["The answer depends on distance between equal items.", "A sliding window or last-seen rule is given.", "You need the nearest previous occurrence.", "Counts alone are not enough, positions matter."], "looks": ["Find two equal numbers within k positions of each other.", "How far apart are two words at their closest?", "Find the first character that appears only once."],"examples": [{"title": "Contains Duplicate II", "difficulty": "Easy", "ask": "Given an array and an integer k, return true if two equal values appear within k positions of each other.", "walk": ["Store only the last index of each value, not all of them.", "For the current index, check if the value appeared within k positions.", "Compare i minus last[x] <= k.", "Overwrite the last index with the current one.", "Invariant: last[x] is the most recent position of x before now."], "code": "def contains_nearby_duplicate(nums, k):\n    last = {}\n    for i, x in enumerate(nums):\n        if x in last and i - last[x] <= k:\n            return True\n        last[x] = i\n    return False\n", "complexity": "O(n) time, O(n) space", "why": "Tracking the last seen index is exactly this pattern: keep the position that matters."}, {"title": "Shortest Word Distance", "difficulty": "Easy", "ask": "Given a list of words and two target words, return the smallest distance between any occurrence of them.", "walk": ["Keep two last-seen pointers, one per target word.", "Sweep left to right updating the matching pointer.", "Whenever both pointers are set, update the best gap.", "Return the smallest gap seen.", "Invariant: each pointer holds the latest position of its word."], "code": "def shortest_distance(words, word1, word2):\n    i1 = i2 = -1\n    best = len(words)\n    for i, w in enumerate(words):\n        if w == word1:\n            i1 = i\n        elif w == word2:\n            i2 = i\n        if i1 != -1 and i2 != -1:\n            best = min(best, abs(i1 - i2))\n    return best\n", "complexity": "O(n) time, O(1) space", "why": "Two last-seen pointers turn a distance question into one pass."}]},
-    { "id": "I4", "name": "LRU / LFU cache design", "trigger": "O(1) get/put with eviction policy", "modules": ["custom-data-structures"], "complexity": ["O(1) per op", "O(capacity) space"], "classics": ["LRU Cache", "LFU Cache", "Design In-Memory File System (cousin)"], "md": "LRU = hash map key→node + doubly linked list in recency order; get/put move node to front; evict tail. Python shortcut: OrderedDict.move_to_end / popitem(last=False). LFU adds freq buckets: map freq→DLL of keys, min_freq pointer; O(1) by jumping between bucket lists.\n\n**Invariant:** list order == recency (LRU) or (freq, recency) buckets (LFU); map and list always agree.", "template": { "title": "LRU with OrderedDict", "src": "from collections import OrderedDict\nclass LRUCache:\n    def __init__(self, cap):\n        self.cap = cap\n        self.d = OrderedDict()\n    def get(self, k):\n        if k not in self.d:\n            return -1\n        self.d.move_to_end(k)\n        return self.d[k]\n    def put(self, k, v):\n        if k in self.d:\n            self.d.move_to_end(k)\n        self.d[k] = v\n        if len(self.d) > self.cap:\n            self.d.popitem(last=False)" } , "boils": "The hidden question is: can you meet a speed promise where get and put are immediate, no matter how big the data grows, while evicting by a policy? A plain list is too slow to reorder. A lookup notebook plus a linked list gives instant lookup and instant reorder together.", "story": "Like a shelf where the most recently used book moves to the front and the oldest unused book is removed from the back.", "when": ["A design asks for get and put that are immediate, no matter how big the data grows.", "There is an eviction policy such as least recently or least frequently used.", "Capacity is fixed and overflow must evict.", "Operations must stay fast under many calls."], "looks": ["Design a cache with get and put that are immediate, no matter how big the data grows.", "Which item should be evicted when the cache is full?", "Support least recently used eviction."],"examples": [{"title": "LRU Cache", "difficulty": "Medium", "ask": "Design a cache with O(1) get and put that evicts the least recently used item when full.", "walk": ["Map keys to values and keep a recency order.", "On get, move the key to the most-recent end.", "On put, update or insert, then move to the end.", "If over capacity, evict the least-recent item.", "Invariant: map and order always agree on the same keys."], "code": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.cap = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key):\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.cap:\n            self.cache.popitem(last=False)\n", "complexity": "O(1) per op, O(capacity) space", "why": "A map plus a recency list gives O(1) lookup and O(1) reorder together."}, {"title": "LFU Cache", "difficulty": "Hard", "ask": "Design a cache with O(1) get and put that evicts the least frequently used item when full, breaking ties by recency.", "walk": ["Keep a value map, a frequency map, and buckets of keys by frequency.", "On access, move the key from its old frequency bucket to the next one.", "Track the minimum frequency to know where to evict.", "When full, evict the oldest key in the minimum frequency bucket.", "Invariant: buckets and frequency map always agree."], "code": "from collections import OrderedDict\n\nclass LFUCache:\n    def __init__(self, capacity):\n        self.cap = capacity\n        self.key_to_val = {}\n        self.key_to_freq = {}\n        self.freq_to_keys = {}\n        self.min_freq = 0\n\n    def _touch(self, key):\n        f = self.key_to_freq[key]\n        del self.freq_to_keys[f][key]\n        if not self.freq_to_keys[f]:\n            del self.freq_to_keys[f]\n            if self.min_freq == f:\n                self.min_freq += 1\n        self.key_to_freq[key] = f + 1\n        self.freq_to_keys.setdefault(f + 1, OrderedDict())[key] = None\n\n    def get(self, key):\n        if key not in self.key_to_val:\n            return -1\n        self._touch(key)\n        return self.key_to_val[key]\n\n    def put(self, key, value):\n        if self.cap <= 0:\n            return\n        if key in self.key_to_val:\n            self.key_to_val[key] = value\n            self._touch(key)\n            return\n        if len(self.key_to_val) >= self.cap:\n            evict, _ = self.freq_to_keys[self.min_freq].popitem(last=False)\n            del self.key_to_val[evict]\n            del self.key_to_freq[evict]\n            if not self.freq_to_keys[self.min_freq]:\n                del self.freq_to_keys[self.min_freq]\n        self.key_to_val[key] = value\n        self.key_to_freq[key] = 1\n        self.freq_to_keys.setdefault(1, OrderedDict())[key] = None\n        self.min_freq = 1\n", "complexity": "O(1) per op, O(capacity) space", "why": "Frequency buckets keep the eviction choice O(1) while honoring the policy."}]},
-    { "id": "I5", "name": "O(1) randomized structure", "trigger": "insert / delete / getRandom uniformly in O(1)", "modules": ["custom-data-structures"], "complexity": ["O(1) per op", "O(n) space"], "classics": ["Insert Delete GetRandom O(1)", "Random Pick with Blacklist", "Random Flip Matrix"], "md": "Array holds values (uniform index pick); map value→index. Delete = swap target with LAST element, fix the moved element's map entry, pop. Duplicates variant: map value→set of indices. Blacklist: remap blacklisted ids into the tail range.\n\n**Invariant:** array[map[v]] == v for every live v; array prefix = live elements." , "boils": "The hidden question is: can you insert, delete, and pick a random item all with instant speed, no matter how big the data grows? Deleting from an array leaves a hole. Swapping the target with the last element keeps the array packed and the lookup notebook in sync.", "story": "Like a numbered coat rack where you swap a removed coat with the last one so every slot stays filled and pickable.", "when": ["Uniform random selection is required.", "Insert and delete must both be instant, no matter how big the data grows.", "Duplicates may be allowed.", "Order of elements does not matter."], "looks": ["Insert, delete, and get a random element with instant speed, no matter how big the data grows.", "Pick a random number while excluding a blacklist.", "Support duplicates in a random collection."],"examples": [{"title": "Insert Delete GetRandom O(1)", "difficulty": "Medium", "ask": "Design a set that supports insert, delete, and getRandom in O(1) average time.", "walk": ["Keep values in an array so any index is a uniform pick.", "Keep a map from value to its array index.", "On delete, swap the target with the last element and fix the moved element's index.", "Pop the last slot and remove the map entry.", "Invariant: array[pos[v]] == v for every live value."], "code": "import random\n\nclass RandomizedSet:\n    def __init__(self):\n        self.vals = []\n        self.pos = {}\n\n    def insert(self, val):\n        if val in self.pos:\n            return False\n        self.pos[val] = len(self.vals)\n        self.vals.append(val)\n        return True\n\n    def remove(self, val):\n        if val not in self.pos:\n            return False\n        idx = self.pos[val]\n        last = self.vals[-1]\n        self.vals[idx] = last\n        self.pos[last] = idx\n        self.vals.pop()\n        del self.pos[val]\n        return True\n\n    def get_random(self):\n        return random.choice(self.vals)\n", "complexity": "O(1) per op, O(n) space", "why": "Swapping with the last element keeps the array packed so random pick stays O(1)."}, {"title": "Random Pick with Blacklist", "difficulty": "Medium", "ask": "Given n and a blacklist, pick a uniform random integer from 0 to n-1 that is not blacklisted.", "walk": ["Shrink the allowed range by the blacklist size.", "Only remap blacklisted numbers that fall inside the allowed range.", "Point each such number to a free number in the tail.", "Pick uniformly from the shrunk range and apply the remap.", "Invariant: every pick maps to a non-blacklisted value uniformly."], "code": "import random\n\nclass Solution:\n    def __init__(self, n, blacklist):\n        self.n = n - len(blacklist)\n        self.remap = {}\n        black = set(blacklist)\n        tail = n - 1\n        for b in blacklist:\n            if b < self.n:\n                while tail in black:\n                    tail -= 1\n                self.remap[b] = tail\n                tail -= 1\n\n    def pick(self):\n        x = random.randrange(self.n)\n        return self.remap.get(x, x)\n", "complexity": "O(b) setup time, O(1) pick, O(b) space", "why": "Remapping the small blacklisted slots into the tail keeps pick O(1)."}]},
-    { "id": "I6", "name": "Time / window counters design", "trigger": "hit counter; logger rate limiter; time-based key-value store; moving average", "modules": ["custom-data-structures", "modified-binary-search"], "complexity": ["O(1) amortized or O(log n) per op"], "classics": ["Design Hit Counter", "Logger Rate Limiter", "Time Based Key-Value Store", "Moving Average from Data Stream"], "md": "Timestamped queries = sorted timestamps + binary search (time-based KV: bisect_right − 1). Sliding counters = deque of events, pop expired from front (hit counter, moving average). Rate limiter = map key→last-allowed timestamp.\n\n**Invariant:** deque holds exactly events inside the window; timestamps stay sorted." , "boils": "The hidden question is: can you answer queries about a time window or timestamped history efficiently? Scanning all events each time is slow. But sorted timestamps or a sliding list of recent events lets you drop expired events and answer fast.", "story": "Like a logbook where old records fall off the page and only the recent ones stay in view.", "when": ["Queries are tied to timestamps or windows.", "Events expire after a fixed time.", "You need counts, averages, or values by time.", "Data arrives in time order or can be sorted."], "looks": ["Design a hit counter for the last 5 minutes.", "Find a value at a given time.", "Compute a moving average of a stream."],"examples": [{"title": "Logger Rate Limiter", "difficulty": "Easy", "ask": "Design a logger that prints a message only if it has not been printed in the last 10 seconds.", "walk": ["Store the last allowed timestamp per message.", "A message may print if 10 seconds have passed.", "Compare the new timestamp to the stored one.", "Update the stored timestamp when printing.", "Invariant: last[message] is the most recent print time."], "code": "class Logger:\n    def __init__(self):\n        self.last = {}\n\n    def should_print_message(self, timestamp, message):\n        if message not in self.last or timestamp - self.last[message] >= 10:\n            self.last[message] = timestamp\n            return True\n        return False\n", "complexity": "O(1) time, O(m) space", "why": "One timestamp per message is the minimal state this pattern tracks."}, {"title": "Time Based Key-Value Store", "difficulty": "Medium", "ask": "Design a store that sets a value at a timestamp and gets the value for a key at or before a given timestamp.", "walk": ["Keep timestamps and values in parallel lists per key.", "Timestamps stay sorted as sets arrive in time order.", "Use binary search to find the largest timestamp <= query.", "Return the matching value, or empty if none.", "Invariant: each key's history is sorted by timestamp."], "code": "import bisect\n\nclass TimeMap:\n    def __init__(self):\n        self.store = {}\n\n    def set(self, key, value, timestamp):\n        self.store.setdefault(key, [[], []])\n        self.store[key][0].append(timestamp)\n        self.store[key][1].append(value)\n\n    def get(self, key, timestamp):\n        if key not in self.store:\n            return \"\"\n        times, vals = self.store[key]\n        i = bisect.bisect_right(times, timestamp) - 1\n        return vals[i] if i >= 0 else \"\"\n", "complexity": "O(1) set, O(log n) get, O(n) space", "why": "Sorted timestamps plus binary search answer time queries fast."}]},
-    { "id": "I7", "name": "Iterator design", "trigger": "flatten nested list; BST iterator; peeking iterator; zigzag iterator", "modules": ["custom-data-structures", "tree-dfs"], "complexity": ["O(1) amortized next", "O(h) or O(depth) space"], "classics": ["Flatten Nested List Iterator", "BST Iterator", "Peeking Iterator", "Zigzag Iterator"], "md": "Lazy evaluation: keep a stack of pending iterators/containers; next() descends until a scalar surfaces. BST iterator = controlled inorder: stack of left spine, advance to right spine on next. Peek = cache one lookahead. The contract is amortized O(1), not worst-case per call.\n\n**Invariant:** stack top always holds the next unexplored source." , "boils": "The hidden question is: can you produce items one at a time without building the whole result upfront? Flattening everything at once uses too much memory. But a stack of pending sources lets next surface one item lazily. You only open the next piece when asked.", "story": "Like reading a book with bookmarks: you only open the next page when asked, not the whole chapter at once.", "when": ["You must yield items lazily.", "Nested or deep structures must be flattened on demand.", "Memory should stay small relative to total size.", "Each next step can be instant on average, no matter how big the data grows."], "looks": ["Flatten a nested list one element at a time.", "Iterate a binary search tree in order.", "Support peeking at the next item without consuming it."],"examples": [{"title": "Flatten Nested List Iterator", "difficulty": "Medium", "ask": "Design an iterator that yields the integers of a nested list one at a time in order.", "walk": ["Use a stack of iterators over nested lists.", "On hasNext, pull from the top iterator.", "If the item is a list, push a new iterator for it.", "If it is a value, cache it and return True.", "Invariant: the stack top always holds the next unexplored source."], "code": "class NestedIterator:\n    def __init__(self, nested_list):\n        self.stack = [iter(nested_list)]\n        self._next_val = None\n\n    def next(self):\n        return self._next_val\n\n    def hasNext(self):\n        while self.stack:\n            top = self.stack[-1]\n            try:\n                val = next(top)\n            except StopIteration:\n                self.stack.pop()\n                continue\n            if isinstance(val, list):\n                self.stack.append(iter(val))\n            else:\n                self._next_val = val\n                return True\n        return False\n", "complexity": "O(1) amortized next, O(depth) space", "why": "A stack of pending sources yields items lazily without flattening all at once."}, {"title": "BST Iterator", "difficulty": "Medium", "ask": "Design an iterator that returns the values of a binary search tree in increasing order.", "walk": ["Push the left spine onto a stack.", "next pops the top and pushes the right child's left spine.", "hasNext checks if the stack is non-empty.", "This yields inorder values lazily.", "Invariant: the stack holds the next unvisited nodes in order."], "code": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\nclass BSTIterator:\n    def __init__(self, root):\n        self.stack = []\n        self._push_left(root)\n\n    def _push_left(self, node):\n        while node:\n            self.stack.append(node)\n            node = node.left\n\n    def next(self):\n        node = self.stack.pop()\n        self._push_left(node.right)\n        return node.val\n\n    def hasNext(self):\n        return bool(self.stack)\n", "complexity": "O(1) amortized next, O(h) space", "why": "Controlled inorder traversal is the same lazy stack idea."}]},
-    { "id": "I8", "name": "Snapshot / versioned structure", "trigger": "snapshot array; design underground system; versioned key-value", "modules": ["custom-data-structures", "modified-binary-search"], "complexity": ["O(log snaps) get", "O(1) set/snap"], "classics": ["Snapshot Array", "Design Underground System", "Time Based Key-Value Store (cousin)"], "md": "Store per-index history of (snap_id, value); get = binary search last snap ≤ query. Underground system: entry map id→(station, time), exit accumulates (total, count) per station pair → average on demand. Versioning = append-only logs + binary search.\n\n**Invariant:** histories sorted by snap id; no mutation of past entries." , "boils": "The hidden question is: can you read old versions without rewriting history? Mutating in place loses the past. But append-only per-index histories plus binary search let you fetch any snapshot later. Past records stay untouched, which is the rule that must always stay true.", "story": "Like a notebook where each page is dated and you flip back to the version from a given day.", "when": ["Past states must remain readable.", "Versions or snapshots are created over time.", "Get queries ask for a specific version.", "Updates are append-only."], "looks": ["Design an array that can snapshot and read past versions.", "Compute an average for a time range.", "Store values that change over time and query by timestamp."],"examples": [{"title": "Snapshot Array", "difficulty": "Medium", "ask": "Design an array that can take snapshots and read a value as it was at a past snapshot.", "walk": ["Store a history of (snap_id, value) for each index.", "set appends or updates the current snap's entry.", "snap increments the global snap id.", "get binary searches the last entry with snap <= query.", "Invariant: histories stay sorted by snap id and past entries are never mutated."], "code": "import bisect\n\nclass SnapshotArray:\n    def __init__(self, length):\n        self.snap_id = 0\n        self.history = [[(0, 0)] for _ in range(length)]\n\n    def set(self, index, val):\n        if self.history[index][-1][0] == self.snap_id:\n            self.history[index][-1] = (self.snap_id, val)\n        else:\n            self.history[index].append((self.snap_id, val))\n\n    def snap(self):\n        self.snap_id += 1\n        return self.snap_id - 1\n\n    def get(self, index, snap_id):\n        arr = self.history[index]\n        i = bisect.bisect_right(arr, (snap_id, float(\"inf\"))) - 1\n        return arr[i][1] if i >= 0 else 0\n", "complexity": "O(log snaps) get, O(1) set/snap", "why": "Append-only per-index histories plus binary search read any past version."}, {"title": "Design Underground System", "difficulty": "Medium", "ask": "Design a system that records check-ins and check-outs and can return the average travel time between two stations.", "walk": ["Record check-in station and time by rider id.", "On check-out, compute trip time and accumulate per station pair.", "Store total time and count for each (start, end) pair.", "Average is total divided by count.", "Invariant: stats holds running sums, never per-rider history."], "code": "class UndergroundSystem:\n    def __init__(self):\n        self.checkin = {}\n        self.stats = {}\n\n    def checkIn(self, id, stationName, t):\n        self.checkin[id] = (stationName, t)\n\n    def checkOut(self, id, stationName, t):\n        start, start_t = self.checkin.pop(id)\n        key = (start, stationName)\n        total, count = self.stats.get(key, (0, 0))\n        self.stats[key] = (total + (t - start_t), count + 1)\n\n    def getAverageTime(self, startStation, endStation):\n        total, count = self.stats[(startStation, endStation)]\n        return total / count\n", "complexity": "O(1) per op, O(n) space", "why": "Accumulating totals per route avoids storing every rider's history."}]}
+    {
+      "id": "I1",
+      "name": "Hash map counting / frequency",
+      "trigger": "two sum; group anagrams; ransom note; isomorphic strings; top-k frequent",
+      "modules": [
+        "hash-maps",
+        "knowing-what-to-track"
+      ],
+      "complexity": [
+        "O(n) time",
+        "O(n) space"
+      ],
+      "classics": [
+        "Two Sum",
+        "Group Anagrams",
+        "Ransom Note",
+        "Isomorphic Strings",
+        "Word Pattern"
+      ],
+      "md": "One pass storing what you'll need LATER: two sum stores value→index of seen elements and queries target−x; grouping uses a canonical signature (sorted string or count tuple) as key. Isomorphic = two bijection maps checked simultaneously.\n\n**Invariant:** map contains exactly the processed prefix's information.",
+      "boils": "The hidden question is: what have I already passed, and can it answer for this item now? Checking every pair or group by hand is slow. A lookup notebook — give it a key, it hands back the value instantly — remembers each item as you pass it, so one scan is enough.",
+      "story": "Like a coat-check ticket: you hand over an item now and get a number back later, without searching the whole cloakroom.",
+      "when": [
+        "Answer depends on something seen earlier.",
+        "You need counts or groupings of equal items.",
+        "Pairs or matches are asked for.",
+        "Original order matters for the result."
+      ],
+      "looks": [
+        "Given a list, find two numbers that add up to a target.",
+        "Group words that are anagrams of each other.",
+        "Can one string be built from the letters of another?"
+      ],
+      "examples": [
+        {
+          "title": "Two Sum",
+          "difficulty": "Easy",
+          "ask": "Given an array of integers and a target, return the indices of the two numbers that add up to the target.",
+          "walk": [
+            "Store each value's index as you pass it.",
+            "For the current value x, the partner you need is target minus x.",
+            "Check if that partner was seen before with one hash lookup.",
+            "If yes, return the two indices; otherwise record x's index.",
+            "Invariant: the map holds every value from the prefix with its latest index."
+          ],
+          "code": "def two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in seen:\n            return [seen[need], i]\n        seen[x] = i\n    return []\n",
+          "complexity": "O(n) time, O(n) space",
+          "why": "This pattern trades space for time by remembering seen values so each pair check is one lookup."
+        },
+        {
+          "title": "Group Anagrams",
+          "difficulty": "Medium",
+          "ask": "Given an array of strings, group the anagrams together.",
+          "walk": [
+            "Pick a canonical key for each word, such as its sorted letters.",
+            "Words with the same key are anagrams.",
+            "Store lists under that key in a hash map.",
+            "Return all the lists at the end.",
+            "Invariant: every word lands in exactly one anagram group."
+          ],
+          "code": "from collections import defaultdict\n\ndef group_anagrams(strs):\n    groups = defaultdict(list)\n    for s in strs:\n        key = \"\".join(sorted(s))\n        groups[key].append(s)\n    return list(groups.values())\n",
+          "complexity": "O(n * k log k) time, O(n * k) space",
+          "why": "Grouping by a shared signature is the same map-key idea: store what you need to match later."
+        }
+      ],
+      "cue": "When a later item needs an earlier item, store it in a lookup notebook as you pass.",
+      "keys": [
+        "hash map",
+        "count",
+        "signature",
+        "one pass"
+      ],
+      "mnemonic": "Picture a coat-check ticket: hand over an item now, get a number you can cash in later.",
+      "proof": "You scan the list once. For each item, you check your lookup notebook to see if the answer is already there. If not, you write the item down. This avoids checking every pair by hand.",
+      "selfcheck": [
+        {
+          "q": "What does the map hold in Two Sum?",
+          "a": "Each value seen so far and its index."
+        },
+        {
+          "q": "Why is grouping anagrams one pass?",
+          "a": "Each word is placed into a bucket keyed by its sorted letters."
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "name": "Hash set existence / visited",
+      "trigger": "longest consecutive sequence; contains duplicate; intersection; happy number cycle",
+      "modules": [
+        "hash-maps",
+        "graph-dfs"
+      ],
+      "complexity": [
+        "O(n) time",
+        "O(n) space"
+      ],
+      "classics": [
+        "Longest Consecutive Sequence",
+        "Contains Duplicate",
+        "Intersection of Two Arrays",
+        "Happy Number"
+      ],
+      "md": "Set = O(1) membership. Longest consecutive: only start counting at sequence HEADS (x−1 absent) → each element visited once, O(n) total despite the inner while. Happy number: seen-set cycle detection (or Floyd A4).\n\n**Invariant:** set == exactly the elements/visited states seen so far.",
+      "boils": "The hidden question is: have I met this exact value before? Scanning the whole history each time is slow. A lookup notebook that only stores keys — give it a value, it says yes or no instantly — lets you spot repeats and chains as you go.",
+      "story": "Like a notebook of last-seen pages: you mark a page once, then a quick glance tells you if you already visited it.",
+      "when": [
+        "You only need to know if something exists, not how many.",
+        "You are looking for repeats or cycles.",
+        "Duplicates or membership are the core test.",
+        "You can build the full lookup notebook first, then scan again."
+      ],
+      "looks": [
+        "Does this list contain any duplicate?",
+        "Find the longest run of consecutive numbers.",
+        "Does following a rule eventually repeat?"
+      ],
+      "examples": [
+        {
+          "title": "Contains Duplicate",
+          "difficulty": "Easy",
+          "ask": "Given an array of integers, return true if any value appears more than once.",
+          "walk": [
+            "Use a set to remember values you have met.",
+            "For each value, check membership in O(1).",
+            "If it is already in the set, a duplicate exists.",
+            "Otherwise add it and continue.",
+            "Invariant: the set equals the values seen so far."
+          ],
+          "code": "def contains_duplicate(nums):\n    seen = set()\n    for x in nums:\n        if x in seen:\n            return True\n        seen.add(x)\n    return False\n",
+          "complexity": "O(n) time, O(n) space",
+          "why": "A set gives O(1) existence checks, which is the core of this pattern."
+        },
+        {
+          "title": "Longest Consecutive Sequence",
+          "difficulty": "Medium",
+          "ask": "Given an unsorted array of integers, find the length of the longest run of consecutive numbers.",
+          "walk": [
+            "Put all numbers in a set for O(1) membership.",
+            "Only start counting when x minus 1 is absent, so each sequence is counted once.",
+            "Walk upward while x plus 1 exists.",
+            "Track the longest run found.",
+            "Invariant: each element is visited at most twice, so total work is O(n)."
+          ],
+          "code": "def longest_consecutive(nums):\n    s = set(nums)\n    best = 0\n    for x in s:\n        if x - 1 not in s:\n            cur = x\n            length = 1\n            while cur + 1 in s:\n                cur += 1\n                length += 1\n            best = max(best, length)\n    return best\n",
+          "complexity": "O(n) time, O(n) space",
+          "why": "Set membership lets you find sequence heads and walk each run once."
+        }
+      ],
+      "cue": "When you only need to know if something was seen before, store keys in a set.",
+      "keys": [
+        "set",
+        "membership",
+        "visited",
+        "cycle"
+      ],
+      "mnemonic": "Like a notebook of last-seen pages: mark a page once, glance to know if visited.",
+      "proof": "A set says yes or no instantly for any value. You add values as you meet them and check membership in one step. This spots repeats and chains without scanning history.",
+      "selfcheck": [
+        {
+          "q": "When do you start counting a consecutive sequence?",
+          "a": "Only when x-1 is absent, so each sequence is counted once."
+        },
+        {
+          "q": "What does the set hold in Contains Duplicate?",
+          "a": "Every value seen so far."
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "name": "Index / last-seen tracking",
+      "trigger": "contains duplicate II/III; minimum distance between words; find all anagrams; first unique character",
+      "modules": [
+        "knowing-what-to-track",
+        "hash-maps"
+      ],
+      "complexity": [
+        "O(n) time",
+        "O(k) space"
+      ],
+      "classics": [
+        "Contains Duplicate II/III",
+        "Shortest Word Distance I/II/III",
+        "First Unique Character in a String"
+      ],
+      "md": "Store the LAST index (or last k indices) per key instead of counts. Duplicate-within-k: compare i − last[x] ≤ k before overwriting. Word distance: sweep updating two last-seen pointers, answer = min gap. Sometimes a queue of recent indices is the right shape (III).\n\n**Invariant:** last[x] = most recent position of x before the current index.",
+      "boils": "The hidden question is: when did I last see this, and is it close enough now? Keeping every past position wastes space. Storing only the latest index for each key is enough to measure gaps and windows. The latest index is the only position that matters for the next check.",
+      "story": "Like a VIP list with a bouncer: only the most recent visit time is kept, so you can check if someone came back within the allowed window.",
+      "when": [
+        "The answer depends on distance between equal items.",
+        "A sliding window or last-seen rule is given.",
+        "You need the nearest previous occurrence.",
+        "Counts alone are not enough, positions matter."
+      ],
+      "looks": [
+        "Find two equal numbers within k positions of each other.",
+        "How far apart are two words at their closest?",
+        "Find the first character that appears only once."
+      ],
+      "examples": [
+        {
+          "title": "Contains Duplicate II",
+          "difficulty": "Easy",
+          "ask": "Given an array and an integer k, return true if two equal values appear within k positions of each other.",
+          "walk": [
+            "Store only the last index of each value, not all of them.",
+            "For the current index, check if the value appeared within k positions.",
+            "Compare i minus last[x] <= k.",
+            "Overwrite the last index with the current one.",
+            "Invariant: last[x] is the most recent position of x before now."
+          ],
+          "code": "def contains_nearby_duplicate(nums, k):\n    last = {}\n    for i, x in enumerate(nums):\n        if x in last and i - last[x] <= k:\n            return True\n        last[x] = i\n    return False\n",
+          "complexity": "O(n) time, O(n) space",
+          "why": "Tracking the last seen index is exactly this pattern: keep the position that matters."
+        },
+        {
+          "title": "Shortest Word Distance",
+          "difficulty": "Easy",
+          "ask": "Given a list of words and two target words, return the smallest distance between any occurrence of them.",
+          "walk": [
+            "Keep two last-seen pointers, one per target word.",
+            "Sweep left to right updating the matching pointer.",
+            "Whenever both pointers are set, update the best gap.",
+            "Return the smallest gap seen.",
+            "Invariant: each pointer holds the latest position of its word."
+          ],
+          "code": "def shortest_distance(words, word1, word2):\n    i1 = i2 = -1\n    best = len(words)\n    for i, w in enumerate(words):\n        if w == word1:\n            i1 = i\n        elif w == word2:\n            i2 = i\n        if i1 != -1 and i2 != -1:\n            best = min(best, abs(i1 - i2))\n    return best\n",
+          "complexity": "O(n) time, O(1) space",
+          "why": "Two last-seen pointers turn a distance question into one pass."
+        }
+      ],
+      "cue": "When distance or position matters, store only the last index for each key.",
+      "keys": [
+        "last index",
+        "distance",
+        "window",
+        "position"
+      ],
+      "mnemonic": "Like a VIP list keeping only the most recent visit time for each guest.",
+      "proof": "Storing every position wastes space. Keeping just the latest index is enough to measure gaps. You overwrite the old index as you move forward.",
+      "selfcheck": [
+        {
+          "q": "In Contains Duplicate II, what comparison is made?",
+          "a": "i minus last[x] <= k."
+        },
+        {
+          "q": "Why store only the last index?",
+          "a": "The latest position is the only one that can form the smallest gap next."
+        }
+      ]
+    },
+    {
+      "id": "I4",
+      "name": "LRU / LFU cache design",
+      "trigger": "O(1) get/put with eviction policy",
+      "modules": [
+        "custom-data-structures"
+      ],
+      "complexity": [
+        "O(1) per op",
+        "O(capacity) space"
+      ],
+      "classics": [
+        "LRU Cache",
+        "LFU Cache",
+        "Design In-Memory File System (cousin)"
+      ],
+      "md": "LRU = hash map key→node + doubly linked list in recency order; get/put move node to front; evict tail. Python shortcut: OrderedDict.move_to_end / popitem(last=False). LFU adds freq buckets: map freq→DLL of keys, min_freq pointer; O(1) by jumping between bucket lists.\n\n**Invariant:** list order == recency (LRU) or (freq, recency) buckets (LFU); map and list always agree.",
+      "template": {
+        "title": "LRU with OrderedDict",
+        "src": "from collections import OrderedDict\nclass LRUCache:\n    def __init__(self, cap):\n        self.cap = cap\n        self.d = OrderedDict()\n    def get(self, k):\n        if k not in self.d:\n            return -1\n        self.d.move_to_end(k)\n        return self.d[k]\n    def put(self, k, v):\n        if k in self.d:\n            self.d.move_to_end(k)\n        self.d[k] = v\n        if len(self.d) > self.cap:\n            self.d.popitem(last=False)"
+      },
+      "boils": "The hidden question is: can you meet a speed promise where get and put are immediate, no matter how big the data grows, while evicting by a policy? A plain list is too slow to reorder. A lookup notebook plus a linked list gives instant lookup and instant reorder together.",
+      "story": "Like a shelf where the most recently used book moves to the front and the oldest unused book is removed from the back.",
+      "when": [
+        "A design asks for get and put that are immediate, no matter how big the data grows.",
+        "There is an eviction policy such as least recently or least frequently used.",
+        "Capacity is fixed and overflow must evict.",
+        "Operations must stay fast under many calls."
+      ],
+      "looks": [
+        "Design a cache with get and put that are immediate, no matter how big the data grows.",
+        "Which item should be evicted when the cache is full?",
+        "Support least recently used eviction."
+      ],
+      "examples": [
+        {
+          "title": "LRU Cache",
+          "difficulty": "Medium",
+          "ask": "Design a cache with O(1) get and put that evicts the least recently used item when full.",
+          "walk": [
+            "Map keys to values and keep a recency order.",
+            "On get, move the key to the most-recent end.",
+            "On put, update or insert, then move to the end.",
+            "If over capacity, evict the least-recent item.",
+            "Invariant: map and order always agree on the same keys."
+          ],
+          "code": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.cap = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key):\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.cap:\n            self.cache.popitem(last=False)\n",
+          "complexity": "O(1) per op, O(capacity) space",
+          "why": "A map plus a recency list gives O(1) lookup and O(1) reorder together."
+        },
+        {
+          "title": "LFU Cache",
+          "difficulty": "Hard",
+          "ask": "Design a cache with O(1) get and put that evicts the least frequently used item when full, breaking ties by recency.",
+          "walk": [
+            "Keep a value map, a frequency map, and buckets of keys by frequency.",
+            "On access, move the key from its old frequency bucket to the next one.",
+            "Track the minimum frequency to know where to evict.",
+            "When full, evict the oldest key in the minimum frequency bucket.",
+            "Invariant: buckets and frequency map always agree."
+          ],
+          "code": "from collections import OrderedDict\n\nclass LFUCache:\n    def __init__(self, capacity):\n        self.cap = capacity\n        self.key_to_val = {}\n        self.key_to_freq = {}\n        self.freq_to_keys = {}\n        self.min_freq = 0\n\n    def _touch(self, key):\n        f = self.key_to_freq[key]\n        del self.freq_to_keys[f][key]\n        if not self.freq_to_keys[f]:\n            del self.freq_to_keys[f]\n            if self.min_freq == f:\n                self.min_freq += 1\n        self.key_to_freq[key] = f + 1\n        self.freq_to_keys.setdefault(f + 1, OrderedDict())[key] = None\n\n    def get(self, key):\n        if key not in self.key_to_val:\n            return -1\n        self._touch(key)\n        return self.key_to_val[key]\n\n    def put(self, key, value):\n        if self.cap <= 0:\n            return\n        if key in self.key_to_val:\n            self.key_to_val[key] = value\n            self._touch(key)\n            return\n        if len(self.key_to_val) >= self.cap:\n            evict, _ = self.freq_to_keys[self.min_freq].popitem(last=False)\n            del self.key_to_val[evict]\n            del self.key_to_freq[evict]\n            if not self.freq_to_keys[self.min_freq]:\n                del self.freq_to_keys[self.min_freq]\n        self.key_to_val[key] = value\n        self.key_to_freq[key] = 1\n        self.freq_to_keys.setdefault(1, OrderedDict())[key] = None\n        self.min_freq = 1\n",
+          "complexity": "O(1) per op, O(capacity) space",
+          "why": "Frequency buckets keep the eviction choice O(1) while honoring the policy."
+        }
+      ],
+      "cue": "When get and put must be instant and eviction follows a policy, pair a map with a recency list.",
+      "keys": [
+        "cache",
+        "eviction",
+        "recency",
+        "instant ops"
+      ],
+      "mnemonic": "Like a shelf where the most recently used book moves to the front and the oldest unused book leaves from the back.",
+      "proof": "A plain list is too slow to reorder. A lookup notebook gives instant lookup, and a linked list gives instant reorder. Together they meet the speed promise while evicting by policy.",
+      "selfcheck": [
+        {
+          "q": "What two structures make LRU instant?",
+          "a": "A hash map plus a doubly linked list (or OrderedDict)."
+        },
+        {
+          "q": "Which item is evicted when full?",
+          "a": "The least recently used item."
+        }
+      ]
+    },
+    {
+      "id": "I5",
+      "name": "O(1) randomized structure",
+      "trigger": "insert / delete / getRandom uniformly in O(1)",
+      "modules": [
+        "custom-data-structures"
+      ],
+      "complexity": [
+        "O(1) per op",
+        "O(n) space"
+      ],
+      "classics": [
+        "Insert Delete GetRandom O(1)",
+        "Random Pick with Blacklist",
+        "Random Flip Matrix"
+      ],
+      "md": "Array holds values (uniform index pick); map value→index. Delete = swap target with LAST element, fix the moved element's map entry, pop. Duplicates variant: map value→set of indices. Blacklist: remap blacklisted ids into the tail range.\n\n**Invariant:** array[map[v]] == v for every live v; array prefix = live elements.",
+      "boils": "The hidden question is: can you insert, delete, and pick a random item all with instant speed, no matter how big the data grows? Deleting from an array leaves a hole. Swapping the target with the last element keeps the array packed and the lookup notebook in sync.",
+      "story": "Like a numbered coat rack where you swap a removed coat with the last one so every slot stays filled and pickable.",
+      "when": [
+        "Uniform random selection is required.",
+        "Insert and delete must both be instant, no matter how big the data grows.",
+        "Duplicates may be allowed.",
+        "Order of elements does not matter."
+      ],
+      "looks": [
+        "Insert, delete, and get a random element with instant speed, no matter how big the data grows.",
+        "Pick a random number while excluding a blacklist.",
+        "Support duplicates in a random collection."
+      ],
+      "examples": [
+        {
+          "title": "Insert Delete GetRandom O(1)",
+          "difficulty": "Medium",
+          "ask": "Design a set that supports insert, delete, and getRandom in O(1) average time.",
+          "walk": [
+            "Keep values in an array so any index is a uniform pick.",
+            "Keep a map from value to its array index.",
+            "On delete, swap the target with the last element and fix the moved element's index.",
+            "Pop the last slot and remove the map entry.",
+            "Invariant: array[pos[v]] == v for every live value."
+          ],
+          "code": "import random\n\nclass RandomizedSet:\n    def __init__(self):\n        self.vals = []\n        self.pos = {}\n\n    def insert(self, val):\n        if val in self.pos:\n            return False\n        self.pos[val] = len(self.vals)\n        self.vals.append(val)\n        return True\n\n    def remove(self, val):\n        if val not in self.pos:\n            return False\n        idx = self.pos[val]\n        last = self.vals[-1]\n        self.vals[idx] = last\n        self.pos[last] = idx\n        self.vals.pop()\n        del self.pos[val]\n        return True\n\n    def get_random(self):\n        return random.choice(self.vals)\n",
+          "complexity": "O(1) per op, O(n) space",
+          "why": "Swapping with the last element keeps the array packed so random pick stays O(1)."
+        },
+        {
+          "title": "Random Pick with Blacklist",
+          "difficulty": "Medium",
+          "ask": "Given n and a blacklist, pick a uniform random integer from 0 to n-1 that is not blacklisted.",
+          "walk": [
+            "Shrink the allowed range by the blacklist size.",
+            "Only remap blacklisted numbers that fall inside the allowed range.",
+            "Point each such number to a free number in the tail.",
+            "Pick uniformly from the shrunk range and apply the remap.",
+            "Invariant: every pick maps to a non-blacklisted value uniformly."
+          ],
+          "code": "import random\n\nclass Solution:\n    def __init__(self, n, blacklist):\n        self.n = n - len(blacklist)\n        self.remap = {}\n        black = set(blacklist)\n        tail = n - 1\n        for b in blacklist:\n            if b < self.n:\n                while tail in black:\n                    tail -= 1\n                self.remap[b] = tail\n                tail -= 1\n\n    def pick(self):\n        x = random.randrange(self.n)\n        return self.remap.get(x, x)\n",
+          "complexity": "O(b) setup time, O(1) pick, O(b) space",
+          "why": "Remapping the small blacklisted slots into the tail keeps pick O(1)."
+        }
+      ],
+      "cue": "When insert, delete, and random pick must all be instant, keep an array packed by swapping with the last element.",
+      "keys": [
+        "random",
+        "array",
+        "map",
+        "swap delete"
+      ],
+      "mnemonic": "Like a numbered coat rack where you swap a removed coat with the last one so every slot stays filled.",
+      "proof": "Deleting from an array leaves a hole. Swapping the target with the last element keeps the array packed. The lookup notebook is updated to match, so random pick stays instant.",
+      "selfcheck": [
+        {
+          "q": "Why swap with the last element on delete?",
+          "a": "To keep the array packed with no holes."
+        },
+        {
+          "q": "What does the map store?",
+          "a": "Each value's index in the array."
+        }
+      ]
+    },
+    {
+      "id": "I6",
+      "name": "Time / window counters design",
+      "trigger": "hit counter; logger rate limiter; time-based key-value store; moving average",
+      "modules": [
+        "custom-data-structures",
+        "modified-binary-search"
+      ],
+      "complexity": [
+        "O(1) amortized or O(log n) per op"
+      ],
+      "classics": [
+        "Design Hit Counter",
+        "Logger Rate Limiter",
+        "Time Based Key-Value Store",
+        "Moving Average from Data Stream"
+      ],
+      "md": "Timestamped queries = sorted timestamps + binary search (time-based KV: bisect_right − 1). Sliding counters = deque of events, pop expired from front (hit counter, moving average). Rate limiter = map key→last-allowed timestamp.\n\n**Invariant:** deque holds exactly events inside the window; timestamps stay sorted.",
+      "boils": "The hidden question is: can you answer queries about a time window or timestamped history efficiently? Scanning all events each time is slow. But sorted timestamps or a sliding list of recent events lets you drop expired events and answer fast.",
+      "story": "Like a logbook where old records fall off the page and only the recent ones stay in view.",
+      "when": [
+        "Queries are tied to timestamps or windows.",
+        "Events expire after a fixed time.",
+        "You need counts, averages, or values by time.",
+        "Data arrives in time order or can be sorted."
+      ],
+      "looks": [
+        "Design a hit counter for the last 5 minutes.",
+        "Find a value at a given time.",
+        "Compute a moving average of a stream."
+      ],
+      "examples": [
+        {
+          "title": "Logger Rate Limiter",
+          "difficulty": "Easy",
+          "ask": "Design a logger that prints a message only if it has not been printed in the last 10 seconds.",
+          "walk": [
+            "Store the last allowed timestamp per message.",
+            "A message may print if 10 seconds have passed.",
+            "Compare the new timestamp to the stored one.",
+            "Update the stored timestamp when printing.",
+            "Invariant: last[message] is the most recent print time."
+          ],
+          "code": "class Logger:\n    def __init__(self):\n        self.last = {}\n\n    def should_print_message(self, timestamp, message):\n        if message not in self.last or timestamp - self.last[message] >= 10:\n            self.last[message] = timestamp\n            return True\n        return False\n",
+          "complexity": "O(1) time, O(m) space",
+          "why": "One timestamp per message is the minimal state this pattern tracks."
+        },
+        {
+          "title": "Time Based Key-Value Store",
+          "difficulty": "Medium",
+          "ask": "Design a store that sets a value at a timestamp and gets the value for a key at or before a given timestamp.",
+          "walk": [
+            "Keep timestamps and values in parallel lists per key.",
+            "Timestamps stay sorted as sets arrive in time order.",
+            "Use binary search to find the largest timestamp <= query.",
+            "Return the matching value, or empty if none.",
+            "Invariant: each key's history is sorted by timestamp."
+          ],
+          "code": "import bisect\n\nclass TimeMap:\n    def __init__(self):\n        self.store = {}\n\n    def set(self, key, value, timestamp):\n        self.store.setdefault(key, [[], []])\n        self.store[key][0].append(timestamp)\n        self.store[key][1].append(value)\n\n    def get(self, key, timestamp):\n        if key not in self.store:\n            return \"\"\n        times, vals = self.store[key]\n        i = bisect.bisect_right(times, timestamp) - 1\n        return vals[i] if i >= 0 else \"\"\n",
+          "complexity": "O(1) set, O(log n) get, O(n) space",
+          "why": "Sorted timestamps plus binary search answer time queries fast."
+        }
+      ],
+      "cue": "When queries depend on timestamps or windows, keep sorted timestamps or a sliding list of recent events.",
+      "keys": [
+        "timestamp",
+        "window",
+        "sliding",
+        "binary search"
+      ],
+      "mnemonic": "Like a logbook where old records fall off the page and only recent ones stay in view.",
+      "proof": "Scanning all events each time is slow. Sorted timestamps or a sliding list of recent events lets you drop expired ones. You answer from the kept records only.",
+      "selfcheck": [
+        {
+          "q": "How does TimeMap find a value at a given time?",
+          "a": "Binary search for the largest timestamp <= query."
+        },
+        {
+          "q": "What does a hit counter's deque hold?",
+          "a": "Exactly the events inside the time window."
+        }
+      ]
+    },
+    {
+      "id": "I7",
+      "name": "Iterator design",
+      "trigger": "flatten nested list; BST iterator; peeking iterator; zigzag iterator",
+      "modules": [
+        "custom-data-structures",
+        "tree-dfs"
+      ],
+      "complexity": [
+        "O(1) amortized next",
+        "O(h) or O(depth) space"
+      ],
+      "classics": [
+        "Flatten Nested List Iterator",
+        "BST Iterator",
+        "Peeking Iterator",
+        "Zigzag Iterator"
+      ],
+      "md": "Lazy evaluation: keep a stack of pending iterators/containers; next() descends until a scalar surfaces. BST iterator = controlled inorder: stack of left spine, advance to right spine on next. Peek = cache one lookahead. The contract is amortized O(1), not worst-case per call.\n\n**Invariant:** stack top always holds the next unexplored source.",
+      "boils": "The hidden question is: can you produce items one at a time without building the whole result upfront? Flattening everything at once uses too much memory. But a stack of pending sources lets next surface one item lazily. You only open the next piece when asked.",
+      "story": "Like reading a book with bookmarks: you only open the next page when asked, not the whole chapter at once.",
+      "when": [
+        "You must yield items lazily.",
+        "Nested or deep structures must be flattened on demand.",
+        "Memory should stay small relative to total size.",
+        "Each next step can be instant on average, no matter how big the data grows."
+      ],
+      "looks": [
+        "Flatten a nested list one element at a time.",
+        "Iterate a binary search tree in order.",
+        "Support peeking at the next item without consuming it."
+      ],
+      "examples": [
+        {
+          "title": "Flatten Nested List Iterator",
+          "difficulty": "Medium",
+          "ask": "Design an iterator that yields the integers of a nested list one at a time in order.",
+          "walk": [
+            "Use a stack of iterators over nested lists.",
+            "On hasNext, pull from the top iterator.",
+            "If the item is a list, push a new iterator for it.",
+            "If it is a value, cache it and return True.",
+            "Invariant: the stack top always holds the next unexplored source."
+          ],
+          "code": "class NestedIterator:\n    def __init__(self, nested_list):\n        self.stack = [iter(nested_list)]\n        self._next_val = None\n\n    def next(self):\n        return self._next_val\n\n    def hasNext(self):\n        while self.stack:\n            top = self.stack[-1]\n            try:\n                val = next(top)\n            except StopIteration:\n                self.stack.pop()\n                continue\n            if isinstance(val, list):\n                self.stack.append(iter(val))\n            else:\n                self._next_val = val\n                return True\n        return False\n",
+          "complexity": "O(1) amortized next, O(depth) space",
+          "why": "A stack of pending sources yields items lazily without flattening all at once."
+        },
+        {
+          "title": "BST Iterator",
+          "difficulty": "Medium",
+          "ask": "Design an iterator that returns the values of a binary search tree in increasing order.",
+          "walk": [
+            "Push the left spine onto a stack.",
+            "next pops the top and pushes the right child's left spine.",
+            "hasNext checks if the stack is non-empty.",
+            "This yields inorder values lazily.",
+            "Invariant: the stack holds the next unvisited nodes in order."
+          ],
+          "code": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\nclass BSTIterator:\n    def __init__(self, root):\n        self.stack = []\n        self._push_left(root)\n\n    def _push_left(self, node):\n        while node:\n            self.stack.append(node)\n            node = node.left\n\n    def next(self):\n        node = self.stack.pop()\n        self._push_left(node.right)\n        return node.val\n\n    def hasNext(self):\n        return bool(self.stack)\n",
+          "complexity": "O(1) amortized next, O(h) space",
+          "why": "Controlled inorder traversal is the same lazy stack idea."
+        }
+      ],
+      "cue": "When items must be produced one at a time without building the whole result, keep a stack of pending sources.",
+      "keys": [
+        "lazy",
+        "stack",
+        "next",
+        "flatten"
+      ],
+      "mnemonic": "Like reading a book with bookmarks: you only open the next page when asked.",
+      "proof": "Flattening everything at once uses too much memory. A stack of pending sources lets next surface one item lazily. You only open the next piece when asked.",
+      "selfcheck": [
+        {
+          "q": "What does the stack hold in a nested list iterator?",
+          "a": "Pending iterators over lists not yet explored."
+        },
+        {
+          "q": "Why is next instant on average?",
+          "a": "Each element is pushed and popped a bounded number of times."
+        }
+      ]
+    },
+    {
+      "id": "I8",
+      "name": "Snapshot / versioned structure",
+      "trigger": "snapshot array; design underground system; versioned key-value",
+      "modules": [
+        "custom-data-structures",
+        "modified-binary-search"
+      ],
+      "complexity": [
+        "O(log snaps) get",
+        "O(1) set/snap"
+      ],
+      "classics": [
+        "Snapshot Array",
+        "Design Underground System",
+        "Time Based Key-Value Store (cousin)"
+      ],
+      "md": "Store per-index history of (snap_id, value); get = binary search last snap ≤ query. Underground system: entry map id→(station, time), exit accumulates (total, count) per station pair → average on demand. Versioning = append-only logs + binary search.\n\n**Invariant:** histories sorted by snap id; no mutation of past entries.",
+      "boils": "The hidden question is: can you read old versions without rewriting history? Mutating in place loses the past. But append-only per-index histories plus binary search let you fetch any snapshot later. Past records stay untouched, which is the rule that must always stay true.",
+      "story": "Like a notebook where each page is dated and you flip back to the version from a given day.",
+      "when": [
+        "Past states must remain readable.",
+        "Versions or snapshots are created over time.",
+        "Get queries ask for a specific version.",
+        "Updates are append-only."
+      ],
+      "looks": [
+        "Design an array that can snapshot and read past versions.",
+        "Compute an average for a time range.",
+        "Store values that change over time and query by timestamp."
+      ],
+      "examples": [
+        {
+          "title": "Snapshot Array",
+          "difficulty": "Medium",
+          "ask": "Design an array that can take snapshots and read a value as it was at a past snapshot.",
+          "walk": [
+            "Store a history of (snap_id, value) for each index.",
+            "set appends or updates the current snap's entry.",
+            "snap increments the global snap id.",
+            "get binary searches the last entry with snap <= query.",
+            "Invariant: histories stay sorted by snap id and past entries are never mutated."
+          ],
+          "code": "import bisect\n\nclass SnapshotArray:\n    def __init__(self, length):\n        self.snap_id = 0\n        self.history = [[(0, 0)] for _ in range(length)]\n\n    def set(self, index, val):\n        if self.history[index][-1][0] == self.snap_id:\n            self.history[index][-1] = (self.snap_id, val)\n        else:\n            self.history[index].append((self.snap_id, val))\n\n    def snap(self):\n        self.snap_id += 1\n        return self.snap_id - 1\n\n    def get(self, index, snap_id):\n        arr = self.history[index]\n        i = bisect.bisect_right(arr, (snap_id, float(\"inf\"))) - 1\n        return arr[i][1] if i >= 0 else 0\n",
+          "complexity": "O(log snaps) get, O(1) set/snap",
+          "why": "Append-only per-index histories plus binary search read any past version."
+        },
+        {
+          "title": "Design Underground System",
+          "difficulty": "Medium",
+          "ask": "Design a system that records check-ins and check-outs and can return the average travel time between two stations.",
+          "walk": [
+            "Record check-in station and time by rider id.",
+            "On check-out, compute trip time and accumulate per station pair.",
+            "Store total time and count for each (start, end) pair.",
+            "Average is total divided by count.",
+            "Invariant: stats holds running sums, never per-rider history."
+          ],
+          "code": "class UndergroundSystem:\n    def __init__(self):\n        self.checkin = {}\n        self.stats = {}\n\n    def checkIn(self, id, stationName, t):\n        self.checkin[id] = (stationName, t)\n\n    def checkOut(self, id, stationName, t):\n        start, start_t = self.checkin.pop(id)\n        key = (start, stationName)\n        total, count = self.stats.get(key, (0, 0))\n        self.stats[key] = (total + (t - start_t), count + 1)\n\n    def getAverageTime(self, startStation, endStation):\n        total, count = self.stats[(startStation, endStation)]\n        return total / count\n",
+          "complexity": "O(1) per op, O(n) space",
+          "why": "Accumulating totals per route avoids storing every rider's history."
+        }
+      ],
+      "cue": "When past states must stay readable, store append-only per-index histories and binary search.",
+      "keys": [
+        "snapshot",
+        "version",
+        "history",
+        "append-only"
+      ],
+      "mnemonic": "Like a notebook where each page is dated and you flip back to a given day's version.",
+      "proof": "Mutating in place loses the past. Append-only per-index histories keep every version. Binary search finds the right version without scanning all.",
+      "selfcheck": [
+        {
+          "q": "Why are past entries never mutated?",
+          "a": "So old snapshots remain readable."
+        },
+        {
+          "q": "How does get find a past value?",
+          "a": "Binary search the history for the last snap <= query."
+        }
+      ]
+    }
   ]
 }

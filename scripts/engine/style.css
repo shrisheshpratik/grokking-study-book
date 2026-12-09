@@ -250,8 +250,8 @@ table.md tr:hover td { background: rgba(34,211,238,.03); }
 .viz .cell.ok { fill: rgba(52,211,153,.16); stroke: var(--green); }
 .viz .cell.bad { fill: rgba(248,113,113,.15); stroke: var(--red); }
 .viz .cell.dim { opacity: .35; }
-.viz .celltxt { fill: #dbe7f5; font: 600 15px var(--mono); text-anchor: middle; dominant-baseline: central; }
-.viz .idx { fill: #5b6b84; font: 500 10.5px var(--mono); text-anchor: middle; }
+.viz .celltxt { fill: #dbe7f5; font: 600 15px var(--mono); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #0a0f1c; stroke-width: 3px; stroke-linejoin: round; }
+.viz .idx { fill: #5b6b84; font: 500 10.5px var(--mono); text-anchor: middle; paint-order: stroke; stroke: #0a0f1c; stroke-width: 3px; stroke-linejoin: round; }
 .viz .ptr { font: 700 12px var(--mono); text-anchor: middle; }
 .viz .ptrarrow { stroke-width: 2; fill: none; marker-end: url(#varrow); }
 .viz .edge { stroke: #33456b; stroke-width: 1.6; fill: none; transition: stroke .25s; }
@@ -414,3 +414,22 @@ table.md tr:hover td { background: rgba(34,211,238,.03); }
   .prose { font-size: 17px; }
   .btn-primary, .btn-ghost { width: 100%; justify-content: center; }
 }
+
+/* ============ MEMORY GYM + DRILL + LADDERS ============ */
+.drill-box { background: rgba(56,189,248,.05); border: 1px solid rgba(56,189,248,.28); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+.drill-cue { font-size: 16.5px; color: var(--text); line-height: 1.6; }
+.drill-cue b { display: block; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); margin-bottom: 5px; }
+.drill-box p { color: var(--text2); font-size: 14.5px; margin: 8px 0 2px; }
+.ladder-h { margin-top: 30px; }
+.quiz-card .ask { font-size: 15px; }
+.quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.quiz-opt { text-align: left; background: var(--bg2); border: 1px solid var(--border2); color: var(--text2); border-radius: 11px; padding: 12px 14px; font: 500 14px/1.5 var(--sans); cursor: pointer; transition: border-color .12s, background .12s; }
+.quiz-opt b { color: var(--cyan); font-family: var(--mono); font-size: 12px; margin-right: 6px; }
+.quiz-opt:hover:not(:disabled) { border-color: var(--cyan); color: var(--text); }
+.quiz-opt.correct { border-color: var(--green); background: rgba(52,211,153,.1); color: var(--text); }
+.quiz-opt.wrong { border-color: var(--red); background: rgba(248,113,113,.08); opacity: .75; }
+.quiz-opt:disabled { cursor: default; }
+.srs-card .p-foot { margin-top: 10px; }
+.srs-up { display: flex; justify-content: space-between; gap: 12px; padding: 9px 14px; margin: 6px 0; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; }
+.srs-up span { color: var(--text3); white-space: nowrap; }
+@media (max-width: 640px) { .quiz-opts { grid-template-columns: 1fr; } }

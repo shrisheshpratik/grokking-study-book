@@ -23,6 +23,14 @@
       "md": "Laws: x^x=0, x^0=x, commutative/associative. All-pairs-cancel leaves the singleton. Single Number II (triples): count bits mod 3, or the two-mask state machine (ones/twos). Single Number III (two singletons): xor-all = a^b; split on any set bit (lowbit) into two groups, each reduces to case I.\n\n**Invariant:** XOR of a multiset depends only on parity of each value's count.",
       "boils": "What does this question really ask? Find the one value that shows up an odd number of times while all others show up an even number. The flip rule helps: same bits cancel and different bits stay, so XOR every value together and pairs disappear, leaving only the odd one out. For triples, count each bit position modulo 3.",
       "story": "Like light switches: flip a switch twice and it returns to start, so paired flips cancel and only the unpaired one stays.",
+      "cue": "XOR every value together to cancel pairs and reveal the odd one out.",
+      "keys": ["XOR", "cancel pairs", "parity", "odd one out"],
+      "mnemonic": "Like light switches: flipping twice returns to start, so only the unpaired flip stays.",
+      "proof": "XOR flips a bit only when the two bits differ, so two equal values cancel to zero. Values appearing twice disappear, leaving only the one with odd count. For triples, count each bit column modulo 3 so three equal bits cancel.",
+      "selfcheck": [
+        {"q": "Why does XOR find a single number among pairs?", "a": "Equal pairs cancel to 0, leaving the lone value."},
+        {"q": "How handle values appearing three times?", "a": "Count each bit position modulo 3."}
+      ],
       "when": [
         "Every value appears twice except one lone value.",
         "Every value appears three times except one lone value (count bits mod 3).",
@@ -84,6 +92,14 @@
       "md": "Iterate submasks of mask: `sub = mask; while sub: ...; sub = (sub-1) & mask`. Bits of a mask = chosen items; lowbit `m & -m` extracts one; `m & (m-1)` clears it. SOS DP aggregates over subsets in O(n·2^n).\n\n**Invariant:** every submask visited exactly once, descending.",
       "boils": "What does this question really ask? Try every possible group of items and keep the best one. When n is at most 20, each item is either in or out, so a bitmask acts as a compact checklist of choices. Walk through all the masks to score every selection and pick the winner.",
       "story": "Like tasting every recipe made from a fixed set of ingredients: each ingredient is either added or not, and you try all combinations.",
+      "cue": "When n is 20 or fewer, use a bitmask to try every subset and keep the best.",
+      "keys": ["bitmask", "subsets", "n <= 20", "lowbit"],
+      "mnemonic": "Like a checklist of yes/no choices: each bit says include or skip.",
+      "proof": "Each item is either in or out, so a mask of n bits represents one complete choice. Walking all 2^n masks tries every subset exactly once. Lowbit and clear-lowbit tricks move between related masks without rescanning.",
+      "selfcheck": [
+        {"q": "What does one bit in the mask mean?", "a": "Whether that item is chosen."},
+        {"q": "Why only n <= 20?", "a": "There are 2^n subsets, which grows too fast for larger n."}
+      ],
       "when": [
         "The number of items is small (20 or fewer).",
         "Each item is either chosen or not chosen.",
@@ -146,6 +162,14 @@
       "md": "Identities: `i & (i-1)` clears lowest set bit; `i & -i` isolates it; counting bits DP: bits[i] = bits[i & (i-1)] + 1. Addition without +: sum = a^b, carry = (a&b)<<1, loop until carry 0 (mask to 32 bits in Python for negatives). Power of two: n>0 and n&(n−1)==0.\n\n**Invariant:** each identity is an exact algebraic fact — verify on 0 and negatives.",
       "boils": "What does this question really ask? Count how many 1-bits a number has, or add two numbers without using plus. Small bit tricks clear one set bit at a time: number AND (number minus one) wipes out the lowest 1-bit. That turns each step into a tiny constant-time move instead of scanning every bit.",
       "story": "Like counting lit bulbs by removing one lit bulb at a time instead of scanning the whole row.",
+      "cue": "Clear the lowest set bit with n & (n-1) to count or test bits quickly.",
+      "keys": ["popcount", "lowbit", "power of two", "add without +"],
+      "mnemonic": "Like removing one lit bulb at a time instead of scanning the whole row.",
+      "proof": "n & (n-1) wipes out the lowest 1-bit, so repeating it counts set bits one by one. A power of two has exactly one 1-bit, so clearing it leaves zero. Adding without plus splits the work: XOR carries no carry, and AND shifted left carries the carry.",
+      "selfcheck": [
+        {"q": "How does n & (n-1) help count bits?", "a": "It clears the lowest set bit each step."},
+        {"q": "How test power of two?", "a": "n > 0 and n & (n-1) == 0."}
+      ],
       "when": [
         "You need to count 1-bits, reverse bits, or find Hamming distance.",
         "You must test whether a number is a power of two.",
@@ -206,6 +230,14 @@
       "md": "Mark multiples of each prime p from p² upward. Smallest-prime-factor sieve variant enables O(log n) factorization per query. Segmented sieve for huge ranges with small sqrt (awareness).\n\n**Invariant:** after processing p, all composites with smallest factor ≤ p are marked.",
       "boils": "What does this question really ask? Find all prime numbers up to N. Instead of testing each number one by one, cross out multiples of each prime like a strainer: start at p times p and mark every multiple. Whatever survives unmarked is prime.",
       "story": "Like a strainer: pour numbers through and composites get caught by their smallest factor, leaving only primes.",
+      "cue": "Cross off multiples of each prime starting at p*p to find all primes up to N.",
+      "keys": ["sieve", "primes", "multiples", "p*p"],
+      "mnemonic": "Like a strainer: composites get caught by their smallest factor, leaving primes.",
+      "proof": "Every composite has a smallest prime factor, so crossing off multiples of primes removes all composites. Starting at p*p avoids re-marking composites already removed by smaller factors. Anything left unmarked is prime because no smaller prime divides it.",
+      "selfcheck": [
+        {"q": "Why start crossing off at p*p?", "a": "Smaller multiples were already removed by smaller primes."},
+        {"q": "What numbers remain unmarked?", "a": "Primes."}
+      ],
       "when": [
         "You need to count or list all primes up to N.",
         "You have many prime questions on one range.",
@@ -265,6 +297,14 @@
       "md": "gcd(a,b) = gcd(b, a%b). Water jug: measurable iff target % gcd(a,b) == 0 (Bézout). GCD of strings: lengths' gcd gives candidate length; verify concatenation equality. Extended Euclid gives coefficients (modular inverse when coprime).\n\n**Invariant:** gcd unchanged by (a,b) → (b, a mod b).",
       "boils": "What does this question really ask? Find the largest number that divides both inputs, or whether a target amount can be measured with two jugs. Euclid shrinks the pair again and again: replace (a, b) with (b, a mod b) until one becomes zero. What remains is the shared divisor.",
       "story": "Like finding the biggest tile that fits both floors: keep cutting the larger amount by the smaller until they match.",
+      "cue": "Replace (a, b) with (b, a mod b) until one is zero; the other is the GCD.",
+      "keys": ["Euclid", "gcd", "mod", "divisibility"],
+      "mnemonic": "Like finding the biggest tile that fits both floors by cutting the larger by the smaller.",
+      "proof": "The common divisors of a and b are the same as those of b and a mod b, so the GCD does not change. Each step shrinks the numbers, and when one becomes zero the other is the largest shared divisor. For jugs, a target is reachable exactly when it is divisible by that GCD.",
+      "selfcheck": [
+        {"q": "What is the Euclid step?", "a": "(a, b) becomes (b, a mod b)."},
+        {"q": "When is a jug target reachable?", "a": "When target is divisible by gcd(x, y) and not too large."}
+      ],
       "when": [
         "You need the greatest common divisor of two or many numbers.",
         "You must decide if a target volume is reachable with two jug sizes.",
@@ -326,6 +366,14 @@
       "md": "Binary exponentiation: square-and-multiply, reduce mod each step. Prime mod p: inverse(a) = a^(p−2) (Fermat). nCr mod p = fact[n]·invfact[r]·invfact[n−r]. Python ints are unbounded — but interviews expect you to mod anyway; negative results: (x % p + p) % p.\n\n**Invariant:** (a·b) mod p = ((a mod p)(b mod p)) mod p — reduce early, never overflow conceptually.",
       "boils": "What does this question really ask? Compute huge powers or factorials without overflow. Wrap every result around a modulus M like a clock so numbers never grow. Use repeated squaring for powers, and when M is prime, use Fermat's trick to divide.",
       "story": "Like a clock: keep wrapping around modulo M so numbers never grow, and multiply in steps by repeated squaring.",
+      "cue": "Wrap every result around a modulus M and use repeated squaring for powers.",
+      "keys": ["mod", "repeated squaring", "clock", "Fermat"],
+      "mnemonic": "Like a clock: wrap around M so numbers never grow.",
+      "proof": "Modulo M keeps numbers small because (a*b) mod M equals ((a mod M)(b mod M)) mod M. Repeated squaring computes x^n by squaring the base each step and multiplying only set bits. When M is prime, dividing becomes multiplying by x^(M-2) mod M.",
+      "selfcheck": [
+        {"q": "Why reduce mod M each step?", "a": "It keeps numbers small without changing the final remainder."},
+        {"q": "How divide mod a prime M?", "a": "Multiply by x^(M-2) mod M (Fermat)."}
+      ],
       "when": [
         "The answer must be given modulo 1e9+7 or another prime.",
         "You must compute x to the n mod M for a large n.",
@@ -386,6 +434,14 @@
       "md": "Grid paths = C(m+n−2, m−1). 'At least one' counts = total − none (complement). Overlapping forbidden properties → inclusion–exclusion alternating sums. Pigeonhole: n+1 items in n boxes forces a repeat (duplicate number, Floyd cycle view).\n\n**Invariant:** every counted object satisfies exactly the intended constraint set.",
       "boils": "What does this question really ask? Count arrangements that follow rules, using closed formulas like grid paths = choose(m+n-2, m-1). Count the complement (total minus forbidden), or use inclusion-exclusion when forbidden sets overlap, and remember pigeonhole says n+1 items in n boxes force a repeat.",
       "story": "Like counting paths on a grid: each step is right or down, so the count is just choosing which steps are right.",
+      "cue": "Count total arrangements, subtract forbidden ones, and add back overlaps.",
+      "keys": ["combinations", "complement", "inclusion-exclusion", "pigeonhole"],
+      "mnemonic": "Like counting grid paths by choosing which steps are right.",
+      "proof": "A grid path has a fixed number of right and down steps, so choosing positions of the right steps counts all paths. For constraints, subtract forbidden cases, then add back overlaps that were subtracted twice. Pigeonhole says n+1 items in n boxes force at least one repeat.",
+      "selfcheck": [
+        {"q": "Grid paths formula?", "a": "C(m+n-2, m-1)."},
+        {"q": "What does pigeonhole guarantee?", "a": "n+1 items in n boxes force a repeat."}
+      ],
       "when": [
         "You need paths from top-left to bottom-right moving only right or down.",
         "You need at least one or at most constraints via complement.",
@@ -448,6 +504,14 @@
       "md": "Shoelace: area = ½|Σ x_i·y_{i+1} − x_{i+1}·y_i|. Cross product sign = turn direction (convexity check). Overlap area = max(0, min(rights)−max(lefts)) × same for y. Monotone chain hull: sort points, build lower/upper with cross-product pops.\n\n**Invariant:** cross(a,b,c) > 0 ⇔ counter-clockwise turn at b.",
       "boils": "What does this question really ask? Compute area, turns, overlap, or the hull from coordinates. The shoelace formula sums cross products around the fence to get area. The cross product's sign tells which way you turn, and rectangle overlap comes straight from corner coordinates.",
       "story": "Like measuring a field by walking its fence: the shoelace formula adds up signed triangles to get the area.",
+      "cue": "Walk the polygon fence and sum cross products to get area and turns.",
+      "keys": ["shoelace", "cross product", "overlap", "convex hull"],
+      "mnemonic": "Like measuring a field by walking its fence: signed triangles sum to area.",
+      "proof": "The shoelace formula adds signed cross products around vertices, and the total gives twice the area. The cross product sign tells whether you turn left or right. Rectangle overlap is the product of overlapping widths and heights from corner coordinates.",
+      "selfcheck": [
+        {"q": "What gives polygon area?", "a": "Half the absolute sum of cross products of consecutive vertices."},
+        {"q": "How compute rectangle overlap width?", "a": "max(0, min(rights) - max(lefts))."}
+      ],
       "when": [
         "Given polygon vertices, you need area or convexity.",
         "You need the overlapping area of two rectangles from corners.",
@@ -498,6 +562,14 @@
       "md": "Linear recurrences → matrix exponentiation or fast doubling in O(log n). Bulb switcher: only perfect squares have odd divisor counts → floor(sqrt(n)). Nim: losing iff n % 4 == 0 (generalize: multiples of (max_take+1)). Reverse integer: check overflow BEFORE multiplying (bound // 10).\n\n**Invariant:** closed form matches recurrence on base cases — always verify n=0,1,2.",
       "boils": "What does this question really ask? A number property or a fast recurrence. Use closed forms like perfect squares or modulus rules, or use fast doubling and matrix power to skip long loops. Check overflow before multiplying when reversing an integer.",
       "story": "Like the bulb switcher: only perfect squares get toggled an odd number of times, so just count square roots.",
+      "cue": "Use closed forms or fast doubling instead of long loops.",
+      "keys": ["fast doubling", "perfect squares", "modulus game", "overflow check"],
+      "mnemonic": "Like the bulb switcher: only perfect squares toggle an odd number of times.",
+      "proof": "Perfect squares have an odd number of divisors, so only square-numbered bulbs stay on. Fast doubling computes Fibonacci in logarithmic steps by halving n. When reversing an integer, check overflow before multiplying by 10.",
+      "selfcheck": [
+        {"q": "Bulb switcher answer?", "a": "floor(sqrt(n))."},
+        {"q": "Who wins Nim with n stones?", "a": "First player wins unless n is divisible by 4."}
+      ],
       "when": [
         "You need the nth Fibonacci or a linear recurrence for large n.",
         "You must check palindromes or reverse integers with overflow.",
@@ -559,6 +631,14 @@
       "md": "Hash of window = Σ c_i·B^(k−1−i) mod M; slide in O(1) by dropping the leading term and appending. Compare hashes first, verify strings on match (collision safety). Longest duplicate substring = binary search length + rolling-hash set. KMP failure function is the deterministic cousin (awareness).\n\n**Invariant:** hash(window) recomputed exactly from previous hash; modulus keeps values bounded.",
       "boils": "What does this question really ask? Find a piece of text inside a bigger text, or a repeated piece, fast. Hash each window like a fingerprint, slide the window in constant time, and compare hashes first then verify text to avoid collisions.",
       "story": "Like a fingerprint: hash each window; matching fingerprints are likely the same text, then confirm by direct compare.",
+      "cue": "Hash each window like a fingerprint and slide it in constant time.",
+      "keys": ["rolling hash", "window", "fingerprint", "collision check"],
+      "mnemonic": "Like a fingerprint: matching hashes likely mean same text, then confirm.",
+      "proof": "A rolling hash combines characters with a base and modulus so each window has a small numeric fingerprint. Sliding drops the leading term and appends the new one in constant time. On a hash match, compare the actual strings to rule out collisions.",
+      "selfcheck": [
+        {"q": "Why compare strings after a hash match?", "a": "To rule out hash collisions."},
+        {"q": "How slide the hash in O(1)?", "a": "Drop the leading term and append the new character."}
+      ],
       "when": [
         "You must search for a pattern inside a long text.",
         "You need the longest repeated piece of text.",

@@ -61,6 +61,25 @@
           "complexity": "O(V+E) time, O(V+E) space",
           "why": "Reachability is a basic traversal over the adjacency list representation."
         }
+      ],
+      "cue": "Pick how to store the connections before you walk them.",
+      "keys": [
+        "adjacency list",
+        "matrix",
+        "edge list",
+        "implicit graph"
+      ],
+      "mnemonic": "Store friendships in a contacts list, not a giant table, unless you need instant edge checks.",
+      "proof": "A neighbor list only stores real links, so walking neighbors touches exactly the links that exist. A table stores every possible link, which wastes space but answers 'are these two connected?' instantly. Pick the layout that makes your needed walk cheapest.",
+      "selfcheck": [
+        {
+          "q": "When should you use an adjacency matrix instead of a list?",
+          "a": "When the graph is dense or you need O(1) edge checks (and Floyd-Warshall)."
+        },
+        {
+          "q": "A grid of 0s and 1s is what kind of graph?",
+          "a": "An implicit graph where cells are nodes and side-neighbors are edges."
+        }
       ]
     },
     {
@@ -123,6 +142,25 @@
           "code": "from collections import deque\n\ndef isBipartite(graph):\n    n = len(graph)\n    color = [-1] * n\n    for start in range(n):\n        if color[start] != -1:\n            continue\n        color[start] = 0\n        q = deque([start])\n        while q:\n            u = q.popleft()\n            for v in graph[u]:\n                if color[v] == -1:\n                    color[v] = 1 - color[u]\n                    q.append(v)\n                elif color[v] == color[u]:\n                    return False\n    return True\n",
           "complexity": "O(V+E) time, O(V) space",
           "why": "Bipartiteness is exactly 2-coloring, which BFS checks edge by edge."
+        }
+      ],
+      "cue": "Walk deep first to count groups and spot loops.",
+      "keys": [
+        "components",
+        "cycle detection",
+        "bipartite",
+        "three colors"
+      ],
+      "mnemonic": "Like walking a maze and marking rooms: a hallway back to a room you're still in means a loop.",
+      "proof": "DFS explores one whole branch before backtracking, so a neighbor already in your current path means a cycle. Coloring nodes two colors while walking catches an odd cycle, which means the graph cannot be split into two teams. An outer loop over unvisited nodes counts each separate group.",
+      "selfcheck": [
+        {
+          "q": "How do you detect a cycle in an undirected graph during DFS?",
+          "a": "A visited neighbor that is not your parent means a cycle."
+        },
+        {
+          "q": "What does a grey node mean in three-color DFS?",
+          "a": "It is on the current recursion path; an edge into it means a directed cycle."
         }
       ]
     },
@@ -188,6 +226,25 @@
           "complexity": "O(rows*cols) time, O(rows*cols) space",
           "why": "Seeding all zeros at distance zero makes BFS give nearest-zero distances."
         }
+      ],
+      "cue": "Handle closest places first to get fewest steps.",
+      "keys": [
+        "unweighted shortest",
+        "multi-source BFS",
+        "0-1 BFS",
+        "queue"
+      ],
+      "mnemonic": "Like a rumor spreading one layer per day: everyone reached on day d is exactly d steps away.",
+      "proof": "BFS always finishes all nodes at distance d before touching distance d+1, so the first visit is the shortest. Seeding every source at distance 0 spreads them all at once. For 0/1 weights, pushing 0-cost moves to the front keeps the cheapest-first order.",
+      "selfcheck": [
+        {
+          "q": "Why is the first BFS visit the shortest path in an unweighted graph?",
+          "a": "BFS processes nodes in non-decreasing distance order."
+        },
+        {
+          "q": "How do you handle multiple starting points in BFS?",
+          "a": "Seed all of them into the queue at distance 0."
+        }
       ]
     },
     {
@@ -247,6 +304,25 @@
           "code": "from collections import deque\n\ndef openLock(deadends, target):\n    dead = set(deadends)\n    if '0000' in dead:\n        return -1\n    if target == '0000':\n        return 0\n    q = deque([('0000', 0)])\n    seen = {'0000'}\n    while q:\n        code, steps = q.popleft()\n        for i in range(4):\n            for delta in (-1, 1):\n                d = (int(code[i]) + delta) % 10\n                nxt = code[:i] + str(d) + code[i+1:]\n                if nxt in dead or nxt in seen:\n                    continue\n                if nxt == target:\n                    return steps + 1\n                seen.add(nxt)\n                q.append((nxt, steps+1))\n    return -1\n",
           "complexity": "O(10^4 * 8) time, O(10^4) space",
           "why": "State-space BFS with reversible moves; bidirectional further shrinks the frontier."
+        }
+      ],
+      "cue": "Search from both ends and stop when they meet.",
+      "keys": [
+        "bidirectional",
+        "meet in middle",
+        "reversible moves",
+        "huge state space"
+      ],
+      "mnemonic": "Like two search parties walking toward each other and stopping when they bump.",
+      "proof": "Growing two frontiers cuts the work from b^d to about 2 times b^(d/2). It only works when moves are reversible so both searches share the same graph. Always expand the smaller frontier to keep balance.",
+      "selfcheck": [
+        {
+          "q": "When does bidirectional BFS fail?",
+          "a": "When moves are not reversible (directed state graph) or the target is unknown."
+        },
+        {
+          "q": "What is the complexity gain of bidirectional BFS?",
+          "a": "From b^d to roughly 2*b^(d/2)."
         }
       ]
     },
@@ -310,6 +386,25 @@
           "complexity": "O(N*L*26) time, O(N) space",
           "why": "Words are states and one-letter changes are edges; BFS gives minimum moves."
         }
+      ],
+      "cue": "Treat each configuration as a node and each legal move as an edge.",
+      "keys": [
+        "state encoding",
+        "visited set",
+        "minimum moves",
+        "word ladder"
+      ],
+      "mnemonic": "Like turning one lock combination into another by one wheel click at a time, never repeating a combination.",
+      "proof": "Encoding a configuration as a string or tuple lets a visited set prevent repeats. BFS depth is the fewest moves because every move costs one. Building a distance map then backtracking finds all shortest paths.",
+      "selfcheck": [
+        {
+          "q": "What prevents revisiting the same state in state-space BFS?",
+          "a": "A visited set of already-seen configurations."
+        },
+        {
+          "q": "How do you find all shortest paths in Word Ladder II?",
+          "a": "Build a BFS distance map, then DFS backtrack along distance-decreasing edges."
+        }
       ]
     },
     {
@@ -372,6 +467,25 @@
           "code": "from collections import deque\n\ndef solve(board):\n    if not board:\n        return\n    rows, cols = len(board), len(board[0])\n    q = deque()\n    for r in range(rows):\n        for c in (0, cols-1):\n            if board[r][c] == 'O':\n                q.append((r, c))\n    for c in range(cols):\n        for r in (0, rows-1):\n            if board[r][c] == 'O':\n                q.append((r, c))\n    while q:\n        r, c = q.popleft()\n        if board[r][c] != 'O':\n            continue\n        board[r][c] = 'S'\n        for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)):\n            nr, nc = r+dr, c+dc\n            if 0 <= nr < rows and 0 <= nc < cols and board[nr][nc] == 'O':\n                q.append((nr, nc))\n    for r in range(rows):\n        for c in range(cols):\n            if board[r][c] == 'O':\n                board[r][c] = 'X'\n            elif board[r][c] == 'S':\n                board[r][c] = 'O'\n",
           "complexity": "O(rows*cols) time, O(rows*cols) space",
           "why": "Run BFS from the borders inward to find cells that escape capture."
+        }
+      ],
+      "cue": "Treat each cell as a node with side-neighbors as edges.",
+      "keys": [
+        "islands",
+        "flood fill",
+        "border reachability",
+        "visited in place"
+      ],
+      "mnemonic": "Like islands on a map: land cells touch by sides, and flood fill colors each island one color.",
+      "proof": "A grid is just a graph where nodes are cells and edges are adjacencies, so components become islands. Marking visited cells in place avoids recounting. For border reachability, start the search from the edges and work inward.",
+      "selfcheck": [
+        {
+          "q": "How do you count islands without counting the same one twice?",
+          "a": "Mark every visited land cell (often by setting it to water) during DFS/BFS."
+        },
+        {
+          "q": "For 'surrounded regions', which cells do you start searching from?",
+          "a": "Border O cells, working inward."
         }
       ]
     },
@@ -440,6 +554,25 @@
           "complexity": "O(C) time where C is total chars, O(1) letters space",
           "why": "Edges come from first differing chars; topo sort yields letter order."
         }
+      ],
+      "cue": "Remove items with no remaining prerequisites until none remain.",
+      "keys": [
+        "dependencies",
+        "Kahn",
+        "cycle detection",
+        "layers"
+      ],
+      "mnemonic": "Like course prerequisites: you can only take a course after all its prerequisites, and a cycle means impossible.",
+      "proof": "Removing in-degree-zero nodes one at a time builds an order that respects every dependency. If fewer than all nodes are removed, a cycle exists. Kahn layers count parallel scheduling steps.",
+      "selfcheck": [
+        {
+          "q": "How do you detect a cycle with Kahn's algorithm?",
+          "a": "If fewer than V nodes are emitted, a cycle exists."
+        },
+        {
+          "q": "How do you derive letter order in Alien Dictionary?",
+          "a": "Add an edge from the first differing character of adjacent words, then topologically sort."
+        }
       ]
     },
     {
@@ -506,6 +639,25 @@
           "code": "class DSU:\n    def __init__(self, n):\n        self.p = list(range(n))\n    def find(self, x):\n        while self.p[x] != x:\n            self.p[x] = self.p[self.p[x]]\n            x = self.p[x]\n        return x\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra != rb:\n            self.p[ra] = rb\n\ndef accountsMerge(accounts):\n    email_to_idx = {}\n    idx = 0\n    email_name = {}\n    for acc in accounts:\n        name = acc[0]\n        for e in acc[1:]:\n            if e not in email_to_idx:\n                email_to_idx[e] = idx\n                idx += 1\n            email_name[e] = name\n    dsu = DSU(idx)\n    for acc in accounts:\n        first = email_to_idx[acc[1]]\n        for e in acc[2:]:\n            dsu.union(first, email_to_idx[e])\n    groups = {}\n    for e, i in email_to_idx.items():\n        groups.setdefault(dsu.find(i), []).append(e)\n    res = []\n    for root, emails in groups.items():\n        emails.sort()\n        res.append([email_name[emails[0]]] + emails)\n    return res\n",
           "complexity": "O(E * alpha(V)) time, O(V) space",
           "why": "Union-Find merges emails sharing an account; root groups the merged emails."
+        }
+      ],
+      "cue": "Merge groups and ask if two items share a leader.",
+      "keys": [
+        "DSU",
+        "connectivity",
+        "path compression",
+        "union by rank"
+      ],
+      "mnemonic": "Like clubs merging: when two clubs join, everyone shares one leader, and asking 'same club?' is just same leader.",
+      "proof": "Each set has one root leader; merging attaches one root under another. Path compression flattens future lookups. Checking same group is just comparing roots, and merges are nearly instant.",
+      "selfcheck": [
+        {
+          "q": "What does find with path compression do?",
+          "a": "It flattens the tree so future finds are faster."
+        },
+        {
+          "q": "How do you detect a redundant connection?",
+          "a": "If union finds both nodes already share a root, that edge creates a cycle."
         }
       ]
     },
@@ -575,6 +727,25 @@
           "complexity": "O(rows*cols log(rows*cols)) time, O(rows*cols) space",
           "why": "Minimax relaxation replaces plus with max; Dijkstra still applies."
         }
+      ],
+      "cue": "Always expand the cheapest known route next.",
+      "keys": [
+        "non-negative weights",
+        "min-heap",
+        "minimax",
+        "max probability"
+      ],
+      "mnemonic": "Like choosing the cheapest toll route: always expand the cheapest known city next, and tolls cannot be negative.",
+      "proof": "A min-heap always gives the cheapest unfinished node, so once popped its distance is final. Relaxing edges updates neighbors only if cheaper. The same idea works with max for minimum effort or product for probability.",
+      "selfcheck": [
+        {
+          "q": "Why must Dijkstra weights be non-negative?",
+          "a": "Negative edges could make a popped node's distance wrong later."
+        },
+        {
+          "q": "How does minimum effort path use Dijkstra?",
+          "a": "Relaxation uses max instead of plus."
+        }
       ]
     },
     {
@@ -637,6 +808,25 @@
           "complexity": "O(V*E) time, O(V) space",
           "why": "A V-th relaxation improvement proves a negative cycle."
         }
+      ],
+      "cue": "Relax all edges round by round with a snapshot copy.",
+      "keys": [
+        "K stops",
+        "negative edges",
+        "negative cycle",
+        "snapshot"
+      ],
+      "mnemonic": "Like finding cheapest flights with at most K stops: each round lets you use one more flight, so copy distances per round.",
+      "proof": "Each round allows one more edge, so a snapshot copy prevents cascading within a round. After K+1 rounds you have the best within the stop limit. One more improving pass proves a negative cycle.",
+      "selfcheck": [
+        {
+          "q": "Why copy distances each round in K stops?",
+          "a": "To enforce at most K edges instead of cascading updates."
+        },
+        {
+          "q": "How do you detect a negative cycle?",
+          "a": "If any edge can still be relaxed after V-1 passes."
+        }
       ]
     },
     {
@@ -697,6 +887,25 @@
           "code": "def transitiveClosure(n, edges):\n    reach = [[False]*n for _ in range(n)]\n    for i in range(n):\n        reach[i][i] = True\n    for u, v in edges:\n        reach[u][v] = True\n    for k in range(n):\n        for i in range(n):\n            for j in range(n):\n                if reach[i][k] and reach[k][j]:\n                    reach[i][j] = True\n    return reach\n",
           "complexity": "O(V^3) time, O(V^2) space",
           "why": "Floyd-style triple loop computes all-pairs reachability."
+        }
+      ],
+      "cue": "Allow one more waypoint each round for all pairs.",
+      "keys": [
+        "all-pairs",
+        "small n",
+        "negative edges",
+        "triple loop"
+      ],
+      "mnemonic": "Like a distance table between all cities: allow one more city as a waypoint each round.",
+      "proof": "Each round k allows city k as an intermediate, so after all rounds every pair has its best route. The k loop must be outermost. It also computes reachability with boolean OR.",
+      "selfcheck": [
+        {
+          "q": "Why must k be the outermost loop in Floyd-Warshall?",
+          "a": "So intermediate nodes are added in increasing allowed sets."
+        },
+        {
+          "q": "When is Floyd-Warshall preferred over Dijkstra?",
+          "a": "When you need all-pairs paths and n is small."
         }
       ]
     },
@@ -760,6 +969,25 @@
           "complexity": "O(E log E) time, O(V) space",
           "why": "Virtual source turns well choice into an MST edge decision."
         }
+      ],
+      "cue": "Add the cheapest edge joining two separate groups until all connect.",
+      "keys": [
+        "MST",
+        "Kruskal",
+        "Prim",
+        "virtual node"
+      ],
+      "mnemonic": "Like connecting houses with pipes at minimum total cost: always add the cheapest edge that joins two separate components.",
+      "proof": "Always adding the cheapest edge that joins two separate groups is safe by the cut property. Stop when V-1 edges connect everything. A virtual source node handles choices like wells versus pipes.",
+      "selfcheck": [
+        {
+          "q": "What is the cut property in MST?",
+          "a": "The cheapest edge crossing any cut is safe to include."
+        },
+        {
+          "q": "When do you use a virtual node in MST?",
+          "a": "When choosing between a direct cost (well) and connection costs (pipes)."
+        }
       ]
     },
     {
@@ -819,6 +1047,25 @@
           "code": "def largestSCC(n, edges):\n    adj = [[] for _ in range(n)]\n    radj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n        radj[v].append(u)\n    seen = [False]*n\n    order = []\n    def dfs1(u):\n        seen[u] = True\n        for v in adj[u]:\n            if not seen[v]:\n                dfs1(v)\n        order.append(u)\n    for i in range(n):\n        if not seen[i]:\n            dfs1(i)\n    seen = [False]*n\n    best = 0\n    for u in reversed(order):\n        if not seen[u]:\n            size = 0\n            stack = [u]\n            seen[u] = True\n            while stack:\n                x = stack.pop()\n                size += 1\n                for v in radj[x]:\n                    if not seen[v]:\n                        seen[v] = True\n                        stack.append(v)\n            best = max(best, size)\n    return best\n",
           "complexity": "O(V+E) time, O(V+E) space",
           "why": "Each second-pass tree is one SCC; track its size."
+        }
+      ],
+      "cue": "Find groups that can reach each other both ways.",
+      "keys": [
+        "strongly connected",
+        "Kosaraju",
+        "Tarjan",
+        "condensation DAG"
+      ],
+      "mnemonic": "Like friend circles where everyone can reach everyone: compress each circle to one dot.",
+      "proof": "SCCs are groups with mutual reachability in directed graphs. Kosaraju uses finish order on the original graph then DFS on the reversed graph. Condensing SCCs gives a graph with no cycles for DP.",
+      "selfcheck": [
+        {
+          "q": "What is the condensation of a directed graph?",
+          "a": "A DAG where each node is an SCC."
+        },
+        {
+          "q": "In Kosaraju, what does the second DFS find?",
+          "a": "One SCC per DFS tree."
         }
       ]
     },
@@ -880,6 +1127,25 @@
           "complexity": "O(V+E) time, O(V+E) space",
           "why": "Articulation points split the graph when removed."
         }
+      ],
+      "cue": "Find edges or nodes whose removal disconnects the graph.",
+      "keys": [
+        "bridges",
+        "articulation points",
+        "low-link",
+        "Tarjan"
+      ],
+      "mnemonic": "Like a bridge whose removal splits a city in two: check if any subtree has no back edge reaching above.",
+      "proof": "An edge is a bridge when its child subtree has no back edge reaching the parent or above. A node is an articulation point when a child cannot reach above it. Skip the parent edge by id in multigraphs.",
+      "selfcheck": [
+        {
+          "q": "When is edge (u,v) a bridge?",
+          "a": "When low[v] > disc[u]."
+        },
+        {
+          "q": "When is a root an articulation point?",
+          "a": "When it has at least 2 DFS children."
+        }
       ]
     },
     {
@@ -939,6 +1205,25 @@
           "code": "import collections\n\ndef validArrangement(pairs):\n    adj = collections.defaultdict(list)\n    indeg = collections.defaultdict(int)\n    outdeg = collections.defaultdict(int)\n    for u, v in pairs:\n        adj[u].append(v)\n        outdeg[u] += 1\n        indeg[v] += 1\n    start = pairs[0][0]\n    for u in outdeg:\n        if outdeg[u] - indeg[u] == 1:\n            start = u\n            break\n    route = []\n    def dfs(u):\n        while adj[u]:\n            dfs(adj[u].pop())\n        route.append(u)\n    dfs(start)\n    route.reverse()\n    return [[route[i], route[i+1]] for i in range(len(route)-1)]\n",
           "complexity": "O(E) time, O(V+E) space",
           "why": "Pairs form edges; Eulerian path arranges them end-to-end."
+        }
+      ],
+      "cue": "Use every edge exactly once by consuming edges and reversing.",
+      "keys": [
+        "Eulerian path",
+        "Hierholzer",
+        "degree balance",
+        "itinerary"
+      ],
+      "mnemonic": "Like using every road exactly once on a trip: possible only if every city has an even number of roads, except start and end.",
+      "proof": "A directed Euler path needs balanced degrees: start +1, end -1, rest 0. Hierholzer walks consuming edges and records nodes on exit, then reverses. Lexicographic order uses sorted adjacency popped from the end.",
+      "selfcheck": [
+        {
+          "q": "What degree balance is needed for a directed Euler path?",
+          "a": "Start +1, end -1, all others 0."
+        },
+        {
+          "q": "Why reverse the recorded route in Hierholzer?",
+          "a": "Nodes are recorded on exit after all outgoing edges are used."
         }
       ]
     },
@@ -1000,6 +1285,25 @@
           "code": "def hasPerfectMatching(adj, nL, nR):\n    if nL > nR:\n        return False\n    matchR = [-1] * nR\n    def tryK(u, seen):\n        for v in adj[u]:\n            if not seen[v]:\n                seen[v] = True\n                if matchR[v] == -1 or tryK(matchR[v], seen):\n                    matchR[v] = u\n                    return True\n        return False\n    matched = 0\n    for u in range(nL):\n        seen = [False] * nR\n        if tryK(u, seen):\n            matched += 1\n    return matched == nL\n",
           "complexity": "O(V*E) time, O(V) space",
           "why": "Perfect matching is a maximum matching covering all left nodes."
+        }
+      ],
+      "cue": "Maximize compatible pairs between two sides.",
+      "keys": [
+        "bipartite matching",
+        "Kuhn",
+        "augmenting path",
+        "min-cut"
+      ],
+      "mnemonic": "Like matching workers to jobs by compatibility: find largest set of non-overlapping pairs.",
+      "proof": "Each augmenting path flips matched and unmatched edges to grow the matching by one. Kuhn tries this for each left node. Project selection with prerequisites reduces to min-cut.",
+      "selfcheck": [
+        {
+          "q": "What does an augmenting path do to matching size?",
+          "a": "Increases it by exactly 1."
+        },
+        {
+          "q": "When is matching perfect?",
+          "a": "When matching size equals the left side size."
         }
       ]
     }

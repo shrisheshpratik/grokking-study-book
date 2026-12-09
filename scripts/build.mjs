@@ -172,6 +172,7 @@ for (const fam of atlas.families) {
   }
 }
 const lcMap = existsSync(join(ROOT, "content/leetcode-map.json")) ? read("content/leetcode-map.json") : {};
+const ladderMap = existsSync(join(ROOT, "content/ladder-map.json")) ? read("content/ladder-map.json") : {};
 for (const m of modules) {
   m.sections = (m.sections || []).map(s => ({ h: s.h, html: md(s.md), viz: s.viz || null, code: codeObj(s.code) }));
   m.template = codeObj(m.template);
@@ -180,6 +181,7 @@ for (const m of modules) {
   for (const s of m.sections || []) if (s.h) S(s.h, "CONCEPT", "/module/" + m.id, m.title);
   (m.problems || []).forEach((p, i) => {
     p.lc = lcMap[String(m.num).padStart(2, "0") + "|" + p.name] || null;
+    p.tier = ladderMap[String(m.num).padStart(2, "0") + "|" + p.name] || null;
     p.ask = md(p.ask);
     p.hints = (p.hints || []).map(md);
     p.pitfall = p.pitfall ? md(p.pitfall) : null;

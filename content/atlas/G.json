@@ -62,6 +62,25 @@
           "complexity": "O(n) time, O(h) space",
           "why": "Preorder processes a node before its children, and the stack order mirrors that top-down visit."
         }
+      ],
+      "cue": "Walk the tree and record each node before, between, or after its children, depending on the order named.",
+      "keys": [
+        "pre-order",
+        "in-order",
+        "post-order",
+        "stack"
+      ],
+      "mnemonic": "Pre announces before the kids, in speaks between them, post waits until everyone below has spoken.",
+      "proof": "Down-flow carries a node's value as you step into it, and up-flow carries a subtree's result as you leave it. Inorder of a search tree comes out sorted because left is always smaller and right is always larger. A stack can replay the same order without recursion.",
+      "selfcheck": [
+        {
+          "q": "Which traversal of a search tree gives sorted values?",
+          "a": "Inorder."
+        },
+        {
+          "q": "When do you process a node in post-order?",
+          "a": "After all its children have been processed."
+        }
       ]
     },
     {
@@ -126,6 +145,25 @@
           "complexity": "O(n) time, O(w) space",
           "why": "The right view is just the last node of each level, so one level-order pass collects it."
         }
+      ],
+      "cue": "Group nodes by how far they are from the top, finishing one whole level before starting the next.",
+      "keys": [
+        "level order",
+        "queue",
+        "level boundary",
+        "right view"
+      ],
+      "mnemonic": "A queue line where each grade graduates together before the next grade starts.",
+      "proof": "A queue holds nodes waiting to be visited, and the snapshot of its length at level start marks the exact boundary between levels. Children of the current level get added behind them, so levels never mix. Variants only change what you record per level, like the last node for right view.",
+      "selfcheck": [
+        {
+          "q": "What marks the boundary between levels in BFS?",
+          "a": "The queue length snapshot at the start of the level."
+        },
+        {
+          "q": "When does minimum depth stop?",
+          "a": "At the first leaf node, not the first empty child."
+        }
       ]
     },
     {
@@ -189,6 +227,25 @@
           "complexity": "O(n) time, O(log n) space",
           "why": "Picking the middle of each sorted slice makes a balanced BST, which is the construction invariant."
         }
+      ],
+      "cue": "Rebuild a tree from walk-through clues: one list names the root, another splits left from right.",
+      "keys": [
+        "preorder root",
+        "inorder split",
+        "sorted to BST",
+        "serialize"
+      ],
+      "mnemonic": "One guest list names the oldest person; another sorts the children into left and right branches.",
+      "proof": "Preorder's first item is always the root, and inorder shows which items belong on each side of it. Each recursive step owns a slice of each list, so sizes stay correct. For a sorted list, picking the middle each time keeps the tree balanced.",
+      "selfcheck": [
+        {
+          "q": "Which traversal's first element is the root?",
+          "a": "Preorder."
+        },
+        {
+          "q": "How do you keep a BST built from a sorted array balanced?",
+          "a": "Pick the middle element as the root each time."
+        }
       ]
     },
     {
@@ -251,6 +308,25 @@
           "code": "def kth_smallest(root, k):\n    stack = []\n    cur = root\n    count = 0\n    while cur or stack:\n        while cur:\n            stack.append(cur)\n            cur = cur.left\n        cur = stack.pop()\n        count += 1\n        if count == k:\n            return cur.val\n        cur = cur.right\n    return None",
           "complexity": "O(n) time, O(h) space",
           "why": "Inorder gives sorted order, so counting during the walk finds the kth without sorting."
+        }
+      ],
+      "cue": "Use the search tree's sorted order to skip whole sections by carrying value bounds down from ancestors.",
+      "keys": [
+        "BST bounds",
+        "kth smallest",
+        "LCA by value",
+        "inorder sorted"
+      ],
+      "mnemonic": "A dictionary's thumb-index tells you exactly which section to open next.",
+      "proof": "In a search tree, left is smaller and right is larger, so inorder comes out sorted. Validity is a range from ancestors, not just a comparison with the parent. Finding the kth smallest just counts during that sorted walk.",
+      "selfcheck": [
+        {
+          "q": "What must be passed down to validate a BST?",
+          "a": "A min and max bound inherited from ancestors."
+        },
+        {
+          "q": "How do you find the kth smallest in a BST?",
+          "a": "Walk inorder and count until reaching k."
         }
       ]
     },
@@ -316,6 +392,25 @@
           "complexity": "O(n) time, O(h) space",
           "why": "The returned gain uses one branch while the global answer may use both, which is the bend-at-node idea."
         }
+      ],
+      "cue": "Carry a running value down to the leaves and check it there, or find the best path that can bend through a node using both children.",
+      "keys": [
+        "path sum",
+        "max path sum",
+        "diameter",
+        "prefix sums"
+      ],
+      "mnemonic": "A hike: one trail checks the total climb at the peak; another finds the best trail that can turn at any junction.",
+      "proof": "Down-flow carries the running value to leaves and checks it there, undoing steps on the way back up. Up-flow returns the best one-sided gain to the parent while a global answer may combine both sides. The path that bends at a node uses left gain plus node plus right gain.",
+      "selfcheck": [
+        {
+          "q": "What does a recursive call return in the max-path-sum pattern?",
+          "a": "The best one-sided gain of its subtree."
+        },
+        {
+          "q": "In any-path problems, what can the global answer use that the returned gain cannot?",
+          "a": "Both child branches."
+        }
       ]
     },
     {
@@ -378,6 +473,25 @@
           "complexity": "O(n) time, O(h) space",
           "why": "The boundary is the outer rim, so it is just left spine plus leaves plus reversed right spine."
         }
+      ],
+      "cue": "Give each node a row and column, then show the first, last, or outer nodes per column.",
+      "keys": [
+        "vertical order",
+        "boundary",
+        "top view",
+        "coordinates"
+      ],
+      "mnemonic": "Like looking at a forest from the side: only the tallest tree in each column, or the rim trees, can be seen.",
+      "proof": "Each node gets a row and column coordinate, then nodes are grouped by column and ordered by row. Top view keeps the first seen per column; bottom view keeps the last. The boundary is just left spine plus leaves plus reversed right spine.",
+      "selfcheck": [
+        {
+          "q": "What does top view keep for each column?",
+          "a": "The first node seen in that column."
+        },
+        {
+          "q": "What three parts make up the boundary traversal?",
+          "a": "Left spine, leaves, and reversed right spine."
+        }
       ]
     },
     {
@@ -439,6 +553,25 @@
           "code": "def lca_bst(root, p, q):\n    while root:\n        if p.val < root.val and q.val < root.val:\n            root = root.left\n        elif p.val > root.val and q.val > root.val:\n            root = root.right\n        else:\n            return root\n    return None",
           "complexity": "O(h) time, O(1) space",
           "why": "BST value ranges decide the side, so the LCA is found by walking one path down."
+        }
+      ],
+      "cue": "Find the deepest node that is an ancestor of both given targets, where their paths from the top first meet.",
+      "keys": [
+        "LCA",
+        "deepest common ancestor",
+        "ancestor paths",
+        "BST ranges"
+      ],
+      "mnemonic": "Like finding the closest common ancestor in a family tree: walk up from both people until their lines meet.",
+      "proof": "The lowest common ancestor is the deepest node whose subtree contains both targets. In a plain tree, combine results from both sides; in a search tree, value ranges decide which side to walk. With parent pointers, lift the deeper node to equal depth first.",
+      "selfcheck": [
+        {
+          "q": "What is the LCA in a plain binary tree?",
+          "a": "The deepest node whose subtree contains both targets."
+        },
+        {
+          "q": "How do you find LCA in a BST?",
+          "a": "Walk down one path using value ranges until the targets split across sides."
         }
       ]
     },
@@ -507,6 +640,25 @@
           "complexity": "O(total chars) time, O(total chars) space",
           "why": "Walking stops at the first word end, which gives the shortest root prefix for each word."
         }
+      ],
+      "cue": "Store words as paths of letters in a word tree, walking one character at a time.",
+      "keys": [
+        "trie",
+        "prefix tree",
+        "insert/search",
+        "startsWith"
+      ],
+      "mnemonic": "A phone's autocomplete: each letter narrows you down one step.",
+      "proof": "Each node holds a map of child letters and a flag marking a complete word. Insert creates nodes along the character chain and sets the end flag; search and prefix checks follow the same chain. Operations cost one step per character, not per word.",
+      "selfcheck": [
+        {
+          "q": "What does the end flag mark in a trie node?",
+          "a": "That a complete word ends at this node."
+        },
+        {
+          "q": "Does startsWith check the end flag?",
+          "a": "No, it only needs the walk to succeed."
+        }
       ]
     },
     {
@@ -571,6 +723,25 @@
           "complexity": "O(32·n) time, O(32·n) space",
           "why": "The bitwise trie lets each number greedily pick the opposite bit, maximizing XOR."
         }
+      ],
+      "cue": "Combine a word tree with a search over a grid or numbers so you only explore paths that match a stored pattern.",
+      "keys": [
+        "word search II",
+        "bitwise trie",
+        "XOR",
+        "pruning"
+      ],
+      "mnemonic": "Searching a word-search puzzle with a dictionary in hand: you only keep going if the letters so far form a real prefix.",
+      "proof": "All targets go into a trie first, then a search walks the trie in parallel with the board or number bits. Branches the trie does not contain are pruned, shrinking a large search space. For XOR, the trie lets each number greedily pick the opposite bit.",
+      "selfcheck": [
+        {
+          "q": "Why use a trie in Word Search II?",
+          "a": "To prune board paths that cannot become a stored word."
+        },
+        {
+          "q": "How does the bitwise trie maximize XOR?",
+          "a": "By greedily choosing the opposite bit at each level."
+        }
       ]
     },
     {
@@ -633,6 +804,25 @@
           "code": "def invert_tree(root):\n    if not root:\n        return None\n    root.left, root.right = invert_tree(root.right), invert_tree(root.left)\n    return root",
           "complexity": "O(n) time, O(h) space",
           "why": "Swapping children recursively mirrors the whole tree, which is the modification pattern."
+        }
+      ],
+      "cue": "Rewire a tree's pointers into a new shape while keeping values and the right order.",
+      "keys": [
+        "flatten",
+        "invert",
+        "merge",
+        "prune"
+      ],
+      "mnemonic": "Like rearranging a family-tree diagram: flip it, flatten it into a line, merge diagrams, or cut empty branches.",
+      "proof": "Values stay the same while only the links change, usually in bottom-up or reverse order. Flatten threads nodes via reverse preorder with a running pointer. Invert swaps children recursively; prune drops empty branches after checking children.",
+      "selfcheck": [
+        {
+          "q": "What order does flatten use to thread nodes into a list?",
+          "a": "Reverse preorder: right, left, then node."
+        },
+        {
+          "q": "When does pruning remove a node?",
+          "a": "When it becomes a zero leaf after its children are removed."
         }
       ]
     }

@@ -43,3 +43,6 @@ patterns/subpatterns** (user goal: memorize 50-100 patterns covering any intervi
 - [x] Local server auto-restart at logon (Startup/grokking-book-server.cmd) — http://localhost:8777
 - [x] Beginner rewrite of all 111 chapter openings (boils/story/when in everyday words; scripts/audit_jargon.mjs: 73 flagged -> 4, all explained inline; gold A1)
 - [x] LeetCode mapping for course problems: 3009/3025 matched (99.5%), 380 premium-labeled, 16 genuinely unmatched (raw/leetcode-unmatched.txt); sidecar content/leetcode-map.json injected at build, "LeetCode #N ↗" chip on problem cards
+- [x] Per-pattern minimum question ladders (scripts/build_ladders.mjs): Blind75+NeetCode150 frequency-joined, Easy→Hard ramps, 594 core slots + 396 extended (content/ladder-map.json), rendered as numbered Core ladder in each chapter
+- [x] Memory-drill content for all 111 patterns (cue/keys/mnemonic/proof/selfcheck) + Memory gym: SRS review queue (1/3/7/14/30d from read dates), pattern quiz, Anki TSV export (scripts/engine/app.js)
+- [x] Interactive-diagram overlap fixes (halo text, trimmed edges, side labels, staggered pointer marks, dynamic cell fonts, padded viewBox)
