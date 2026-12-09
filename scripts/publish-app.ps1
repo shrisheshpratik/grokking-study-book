@@ -45,7 +45,8 @@ Copy-Item $apkSrc $apkDst -Force
 $apkUrl = "https://github.com/shrisheshpratik/grokking-study-book/releases/download/v$VersionName/grokking-study.apk"
 
 # 6) Update manifest on Pages + site, commit everything
-@{ versionCode = $VersionCode; versionName = $VersionName; apkUrl = $apkUrl; notes = $Notes } | ConvertTo-Json | Set-Content docs\version.json -Encoding UTF8
+$manifest = @{ versionCode = $VersionCode; versionName = $VersionName; apkUrl = $apkUrl; notes = $Notes } | ConvertTo-Json
+[System.IO.File]::WriteAllText((Join-Path $root 'docs\version.json'), $manifest, (New-Object System.Text.UTF8Encoding $false))
 Copy-Item site\index.html docs\index.html -Force
 git add -A
 git commit -m "Release app v$VersionName"
