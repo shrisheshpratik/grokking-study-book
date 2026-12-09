@@ -1,16 +1,16 @@
 # Final Analytics — sheets, core ladder, LeetCode links, Striver videos
 
-Generated from ladder-map + leetcode-map + sheet parses. Core ladder: **545 entries / 543 unique LeetCode problems**. Guides with LeetCode link: **3009** (premium: 380). LeetCode solved sync: **59** accepted reflected in book.
+Generated from ladder-map + leetcode-map + sheet parses. Core ladder: **1194 entries / 688 unique LeetCode problems**. Guides with LeetCode link: **3009** (premium: 380). LeetCode solved sync: **59** accepted reflected in book.
 
 ## 1. Sheet coverage in the CORE ladder
 
 | Sheet | LC-mappable size | In core | % of sheet | In book total | Absent from book |
 |---|---:|---:|---:|---:|---:|
 | Blind 75 | 71 | 71 | 100% | 71 | 0 |
-| NeetCode 150 | 150 | 124 | 83% | 150 | 0 |
-| Grind 75 | 75 | 62 | 83% | 75 | 0 |
-| Striver A2Z (LC subset) | 273 | 149 | 55% | 273 | 0 |
-| Love Babbar 450 (LC-matched subset) | 49 | 25 | 51% | 49 | 0 |
+| NeetCode 150 | 150 | 150 | 100% | 150 | 0 |
+| Grind 75 | 75 | 75 | 100% | 75 | 0 |
+| Striver A2Z (LC subset) | 273 | 255 | 93% | 273 | 0 |
+| Love Babbar 450 (LC-matched subset) | 49 | 43 | 88% | 49 | 0 |
 
 ## 2. Striver YouTube coverage
 
@@ -23,16 +23,16 @@ Generated from ladder-map + leetcode-map + sheet parses. Core ladder: **545 entr
 
 | Part | Core unique | Blind75 | NeetCode150 | Grind75 | Striver |
 |---|---:|---:|---:|---:|---:|
-| A | 114 | 21 | 30 | 19 | 34 |
-| B | 35 | 3 | 8 | 4 | 14 |
-| C | 20 | 1 | 5 | 3 | 6 |
-| D | 30 | 5 | 14 | 8 | 13 |
-| E | 108 | 10 | 15 | 3 | 23 |
-| F | 43 | 2 | 5 | 1 | 8 |
-| G | 52 | 12 | 16 | 12 | 23 |
-| H | 51 | 9 | 18 | 7 | 16 |
-| I | 39 | 4 | 7 | 5 | 5 |
-| J | 51 | 4 | 6 | 0 | 7 |
+| A | 157 | 22 | 34 | 22 | 65 |
+| B | 56 | 3 | 9 | 5 | 29 |
+| C | 22 | 1 | 6 | 3 | 7 |
+| D | 34 | 5 | 15 | 8 | 16 |
+| E | 125 | 9 | 19 | 6 | 38 |
+| F | 50 | 2 | 9 | 1 | 12 |
+| G | 65 | 12 | 18 | 13 | 33 |
+| H | 59 | 9 | 20 | 8 | 23 |
+| I | 54 | 4 | 10 | 8 | 15 |
+| J | 67 | 4 | 10 | 1 | 18 |
 
 ## 4. Inclusion status of all sheet questions
 

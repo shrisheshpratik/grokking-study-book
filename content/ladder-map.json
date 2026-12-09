@@ -20,8 +20,9 @@
   "reason": "canonical Dutch flag"
  },
  "01|Reverse Words in a String": {
-  "tier": "extended",
-  "reason": "no tag; trivial variant"
+  "tier": "core",
+  "reason": "no tag; trivial variant",
+  "pattern": "A1"
  },
  "01|Valid Word Abbreviation": {
   "tier": "extended",
@@ -68,12 +69,14 @@
   "reason": "no tag medium"
  },
  "01|Squares of a Sorted Array": {
-  "tier": "extended",
-  "reason": "sorted squares merge classic"
+  "tier": "core",
+  "reason": "sorted squares merge classic",
+  "pattern": "A1"
  },
  "01|Reverse String": {
-  "tier": "extended",
-  "reason": "trivial reversal variant"
+  "tier": "core",
+  "reason": "trivial reversal variant",
+  "pattern": "A1"
  },
  "01|Intersection of Two Linked Lists": {
   "tier": "core",
@@ -81,8 +84,9 @@
   "reason": "path equalization classic"
  },
  "01|Partition Labels": {
-  "tier": "extended",
-  "reason": "no tag greedy"
+  "tier": "core",
+  "reason": "no tag greedy",
+  "pattern": "F7"
  },
  "01|Remove Element": {
   "tier": "extended",
@@ -93,12 +97,14 @@
   "reason": "compaction variant"
  },
  "01|Rotate Array": {
-  "tier": "extended",
-  "reason": "no tag rotation"
+  "tier": "core",
+  "reason": "no tag rotation",
+  "pattern": "A1"
  },
  "01|Next Permutation": {
-  "tier": "extended",
-  "reason": "no tag permutation"
+  "tier": "core",
+  "reason": "no tag permutation",
+  "pattern": "D3"
  },
  "01|Remove Duplicates from Sorted Array": {
   "tier": "core",
@@ -122,8 +128,9 @@
   "reason": "parsing variant"
  },
  "01|Move Zeroes": {
-  "tier": "extended",
-  "reason": "near-dup compaction"
+  "tier": "core",
+  "reason": "near-dup compaction",
+  "pattern": "A2"
  },
  "01|Longest Subarray of 1's After Deleting One Element": {
   "tier": "core",
@@ -148,8 +155,9 @@
   "reason": "niche range count"
  },
  "01|Remove Duplicates from Sorted List II": {
-  "tier": "extended",
-  "reason": "no tag dedupe"
+  "tier": "core",
+  "reason": "no tag dedupe",
+  "pattern": "A2"
  },
  "01|Sum of Square Numbers": {
   "tier": "extended",
@@ -160,8 +168,9 @@
   "reason": "no tag interleave"
  },
  "01|Rotate String": {
-  "tier": "extended",
-  "reason": "no tag rotation"
+  "tier": "core",
+  "reason": "no tag rotation",
+  "pattern": "J10"
  },
  "01|Max Number of K-Sum Pairs": {
   "tier": "extended",
@@ -184,8 +193,9 @@
   "reason": "niche force propagation"
  },
  "01|Rearrange Array Elements by Sign": {
-  "tier": "extended",
-  "reason": "sign variant"
+  "tier": "core",
+  "reason": "sign variant",
+  "pattern": "A2"
  },
  "01|Reverse String II": {
   "tier": "extended",
@@ -562,8 +572,9 @@
   "reason": "Extra BST traversal; not minimal."
  },
  "02|Happy Number": {
-  "tier": "extended",
-  "reason": "Near-duplicate easy Floyd rung; Linked List Cycle is cleaner."
+  "tier": "core",
+  "reason": "Near-duplicate easy Floyd rung; Linked List Cycle is cleaner.",
+  "pattern": "A4"
  },
  "02|Linked List Cycle": {
   "tier": "core",
@@ -585,8 +596,9 @@
   "reason": "Classic Floyd entry-point detection via value-as-index."
  },
  "02|Palindrome Linked List": {
-  "tier": "extended",
-  "reason": "Composes midpoint with reversal; not minimal."
+  "tier": "core",
+  "reason": "Composes midpoint with reversal; not minimal.",
+  "pattern": "A5"
  },
  "02|Linked List Cycle III": {
   "tier": "extended",
@@ -605,12 +617,14 @@
   "reason": "Paid circular-list variant; not canonical."
  },
  "02|Delete the Middle Node of a Linked List": {
-  "tier": "extended",
-  "reason": "Newer midpoint deletion; lacks canonical status."
+  "tier": "core",
+  "reason": "Newer midpoint deletion; lacks canonical status.",
+  "pattern": "A5"
  },
  "03|Repeated DNA Sequences": {
-  "tier": "extended",
-  "reason": "variant or extra concepts; not core"
+  "tier": "core",
+  "reason": "variant or extra concepts; not core",
+  "pattern": "A6"
  },
  "03|Sliding Window Maximum": {
   "tier": "core",
@@ -618,8 +632,9 @@
   "reason": "canonical monotonic-deque window"
  },
  "03|Minimum Window Subsequence": {
-  "tier": "extended",
-  "reason": "variant or extra concepts; not core"
+  "tier": "core",
+  "reason": "variant or extra concepts; not core",
+  "pattern": "A7"
  },
  "03|Longest Repeating Character Replacement": {
   "tier": "core",
@@ -637,8 +652,9 @@
   "reason": "canonical distinct-char dynamic window"
  },
  "03|Minimum Size Subarray Sum": {
-  "tier": "extended",
-  "reason": "canonical shortest sum window"
+  "tier": "core",
+  "reason": "canonical shortest sum window",
+  "pattern": "A7"
  },
  "03|Best Time to Buy and Sell Stock": {
   "tier": "core",
@@ -646,12 +662,14 @@
   "reason": "classic easy running-minimum warmup"
  },
  "03|Fruit Into Baskets": {
-  "tier": "extended",
-  "reason": "variant or extra concepts; not core"
+  "tier": "core",
+  "reason": "variant or extra concepts; not core",
+  "pattern": "A7"
  },
  "03|Frequency of the Most Frequent Element": {
-  "tier": "extended",
-  "reason": "variant or extra concepts; not core"
+  "tier": "core",
+  "reason": "variant or extra concepts; not core",
+  "pattern": "A7"
  },
  "03|Maximum Average Subarray I": {
   "tier": "core",
@@ -663,8 +681,9 @@
   "reason": "variant or extra concepts; not core"
  },
  "03|Subarrays with K Different Integers": {
-  "tier": "extended",
-  "reason": "variant or extra concepts; not core"
+  "tier": "core",
+  "reason": "variant or extra concepts; not core",
+  "pattern": "A7"
  },
  "03|Count Subarrays With Score Less Than K": {
   "tier": "extended",
@@ -689,28 +708,32 @@
   "reason": "canonical fixed anagram window"
  },
  "03|Number of Substrings Containing All Three Characters": {
-  "tier": "extended",
-  "reason": "variant or extra concepts; not core"
+  "tier": "core",
+  "reason": "variant or extra concepts; not core",
+  "pattern": "A7"
  },
  "03|Find the Index of the First Occurrence in a String": {
   "tier": "extended",
   "reason": "variant or extra concepts; not core"
  },
  "03|Max Consecutive Ones III": {
-  "tier": "extended",
-  "reason": "variant or extra concepts; not core"
+  "tier": "core",
+  "reason": "variant or extra concepts; not core",
+  "pattern": "A7"
  },
  "03|Longest Subarray With Diff At Most Limit": {
   "tier": "extended",
   "reason": "variant or extra concepts; not core"
  },
  "03|Subarray Product Less Than K": {
-  "tier": "extended",
-  "reason": "variant or extra concepts; not core"
+  "tier": "core",
+  "reason": "variant or extra concepts; not core",
+  "pattern": "A7"
  },
  "03|Count Number of Nice Subarrays": {
-  "tier": "extended",
-  "reason": "variant or extra concepts; not core"
+  "tier": "core",
+  "reason": "variant or extra concepts; not core",
+  "pattern": "A7"
  },
  "03|Moving Stones Until Consecutive II": {
   "tier": "extended",
@@ -738,8 +761,9 @@
   "reason": "canonical at-most-k distinct window"
  },
  "03|Maximum Points You Can Obtain from Cards": {
-  "tier": "extended",
-  "reason": "variant or extra concepts; not core"
+  "tier": "core",
+  "reason": "variant or extra concepts; not core",
+  "pattern": "A6"
  },
  "03|Minimum Swaps to Group All 1's Together II": {
   "tier": "extended",
@@ -854,8 +878,9 @@
   "reason": "variant or extra concepts; not core"
  },
  "03|Longest Substring with At Least K Repeating Characters": {
-  "tier": "extended",
-  "reason": "variant or extra concepts; not core"
+  "tier": "core",
+  "reason": "variant or extra concepts; not core",
+  "pattern": "A7"
  },
  "03|Max Consecutive Ones II": {
   "tier": "core",
@@ -1269,8 +1294,9 @@
   "reason": "online union complexity beyond core essence"
  },
  "04|Minimum Interval to Include Each Query": {
-  "tier": "extended",
-  "reason": "advanced sort and heap variation, not core"
+  "tier": "core",
+  "reason": "advanced sort and heap variation, not core",
+  "pattern": "F4"
  },
  "04|Count Days Spent Together": {
   "tier": "extended",
@@ -1408,8 +1434,9 @@
   "reason": "sorting, not core pattern"
  },
  "05|Plus One Linked List": {
-  "tier": "extended",
-  "reason": "untagged arithmetic variant"
+  "tier": "core",
+  "reason": "untagged arithmetic variant",
+  "pattern": "A14"
  },
  "05|Sort Linked List Already Sorted Using Absolute Values": {
   "tier": "extended",
@@ -1424,8 +1451,9 @@
   "reason": "untagged insertion variant"
  },
  "05|Copy List with Random Pointer": {
-  "tier": "extended",
-  "reason": "untagged random-pointer copy"
+  "tier": "core",
+  "reason": "untagged random-pointer copy",
+  "pattern": "A15"
  },
  "06|Maximize Capital": {
   "tier": "core",
@@ -1500,8 +1528,9 @@
   "reason": "Untagged; no pattern id."
  },
  "06|Last Stone Weight": {
-  "tier": "extended",
-  "reason": "Untagged; no pattern id."
+  "tier": "core",
+  "reason": "Untagged; no pattern id.",
+  "pattern": "C4"
  },
  "06|Distant Barcodes": {
   "tier": "core",
@@ -1513,8 +1542,9 @@
   "reason": "Canonical shortest-job-first scheduling."
  },
  "06|Hand of Straights": {
-  "tier": "extended",
-  "reason": "Untagged; greedy grouping."
+  "tier": "core",
+  "reason": "Untagged; greedy grouping.",
+  "pattern": "B8"
  },
  "06|Maximum Number of Eaten Apples": {
   "tier": "extended",
@@ -1578,8 +1608,9 @@
   "reason": "Halving variant."
  },
  "06|Divide Intervals Into Minimum Number of Groups": {
-  "tier": "extended",
-  "reason": "Near-duplicate of events scheduling."
+  "tier": "core",
+  "reason": "Near-duplicate of events scheduling.",
+  "pattern": "C4"
  },
  "06|Elements in Array After Removing and Replacing Elements": {
   "tier": "extended",
@@ -1644,7 +1675,7 @@
  "07|Kth Smallest Element in a Sorted Matrix": {
   "tier": "core",
   "pattern": "C2",
-  "reason": "Canonical medium k-way merge on sorted matrix."
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "07|K-th Smallest Prime Fraction": {
   "tier": "extended",
@@ -1713,7 +1744,7 @@
  "08|Smallest Range Covering Elements from K Lists": {
   "tier": "core",
   "pattern": "C2",
-  "reason": "Canonical k-way merge via min-heap."
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "08|Maximum Performance of a Team": {
   "tier": "extended",
@@ -1827,24 +1858,27 @@
   "reason": "Variant of a core pattern."
  },
  "09|Search in Rotated Sorted Array II": {
-  "tier": "extended",
-  "reason": "Variant of a core pattern."
+  "tier": "core",
+  "reason": "Variant of a core pattern.",
+  "pattern": "B2"
  },
  "09|Count Pairs Whose Sum is Less than Target": {
   "tier": "extended",
   "reason": "Variant of a core pattern."
  },
  "09|Find Minimum in Rotated Sorted Array II": {
-  "tier": "extended",
-  "reason": "Variant of a core pattern."
+  "tier": "core",
+  "reason": "Variant of a core pattern.",
+  "pattern": "B2"
  },
  "09|Maximum Running Time of N Computers": {
   "tier": "extended",
   "reason": "Variant of a core pattern."
  },
  "09|Minimize Max Distance to Gas Station": {
-  "tier": "extended",
-  "reason": "Paid variant of a core pattern."
+  "tier": "core",
+  "reason": "Paid variant of a core pattern.",
+  "pattern": "B3"
  },
  "09|Divide Chocolate": {
   "tier": "extended",
@@ -1864,8 +1898,9 @@
   "reason": "Monotone feasibility answer search; canonical."
  },
  "09|Search Insert Position": {
-  "tier": "extended",
-  "reason": "Variant of a core pattern."
+  "tier": "core",
+  "reason": "Variant of a core pattern.",
+  "pattern": "B1"
  },
  "09|Find Peak Element": {
   "tier": "core",
@@ -1882,20 +1917,23 @@
   "reason": "Variant of a core pattern."
  },
  "09|Sqrt(x)": {
-  "tier": "extended",
-  "reason": "Numeric monotone binary search classic."
+  "tier": "core",
+  "reason": "Numeric monotone binary search classic.",
+  "pattern": "B1"
  },
  "09|Reaching Points": {
   "tier": "extended",
   "reason": "Not a binary-search pattern."
  },
  "09|Kth Missing Positive Number": {
-  "tier": "extended",
-  "reason": "Variant of a core pattern."
+  "tier": "core",
+  "reason": "Variant of a core pattern.",
+  "pattern": "B1"
  },
  "09|Find the Smallest Divisor Given a Threshold": {
-  "tier": "extended",
-  "reason": "Variant of a core pattern."
+  "tier": "core",
+  "reason": "Variant of a core pattern.",
+  "pattern": "B3"
  },
  "09|Search a 2D Matrix": {
   "tier": "core",
@@ -1923,44 +1961,51 @@
   "reason": "Variant of a core pattern."
  },
  "09|H-Index II": {
-  "tier": "extended",
-  "reason": "Variant of a core pattern."
+  "tier": "core",
+  "reason": "Variant of a core pattern.",
+  "pattern": "B1"
  },
  "09|Heaters": {
   "tier": "extended",
   "reason": "Variant of a core pattern."
  },
  "09|Capacity To Ship Packages Within D Days": {
-  "tier": "extended",
-  "reason": "Variant of a core pattern."
+  "tier": "core",
+  "reason": "Variant of a core pattern.",
+  "pattern": "B3"
  },
  "09|Minimum Number of Days to Make m Bouquets": {
-  "tier": "extended",
-  "reason": "Variant of a core pattern."
+  "tier": "core",
+  "reason": "Variant of a core pattern.",
+  "pattern": "B3"
  },
  "09|Valid Perfect Square": {
   "tier": "extended",
   "reason": "Variant of a core pattern."
  },
  "09|Peak Index in a Mountain Array": {
-  "tier": "extended",
-  "reason": "Variant of a core pattern."
+  "tier": "core",
+  "reason": "Variant of a core pattern.",
+  "pattern": "B5"
  },
  "09|Ugly Number III": {
   "tier": "extended",
   "reason": "Variant of a core pattern."
  },
  "09|Path With Minimum Effort": {
-  "tier": "extended",
-  "reason": "Variant of a core pattern."
+  "tier": "core",
+  "reason": "Variant of a core pattern.",
+  "pattern": "B3"
  },
  "09|Minimum Absolute Sum Difference": {
-  "tier": "extended",
-  "reason": "Variant of a core pattern."
+  "tier": "core",
+  "reason": "Variant of a core pattern.",
+  "pattern": "B1"
  },
  "09|Find a Peak Element II": {
-  "tier": "extended",
-  "reason": "Variant of a core pattern."
+  "tier": "core",
+  "reason": "Variant of a core pattern.",
+  "pattern": "B5"
  },
  "09|Minimize Maximum of Array": {
   "tier": "extended",
@@ -1983,8 +2028,9 @@
   "reason": "Variant of a core pattern."
  },
  "09|Missing Element in Sorted Array": {
-  "tier": "extended",
-  "reason": "Paid variant of a core pattern."
+  "tier": "core",
+  "reason": "Paid variant of a core pattern.",
+  "pattern": "B1"
  },
  "09|Fixed Point": {
   "tier": "extended",
@@ -2023,8 +2069,9 @@
   "reason": "Variant of a core pattern."
  },
  "09|Median of a Row Wise Sorted Matrix": {
-  "tier": "extended",
-  "reason": "Paid variant of a core pattern."
+  "tier": "core",
+  "reason": "Paid variant of a core pattern.",
+  "pattern": "B1"
  },
  "09|Minimum Time to Eat All Grains": {
   "tier": "extended",
@@ -2269,8 +2316,9 @@
   "reason": "classic greedy scan adjacency"
  },
  "11|Largest Odd Number in String": {
-  "tier": "extended",
-  "reason": "trivial suffix scan low value"
+  "tier": "core",
+  "reason": "trivial suffix scan low value",
+  "pattern": "F7"
  },
  "11|Assign Cookies": {
   "tier": "core",
@@ -2301,8 +2349,9 @@
   "reason": "classic profit capture greedy"
  },
  "11|Wildcard Matching": {
-  "tier": "extended",
-  "reason": "not single pattern essence"
+  "tier": "core",
+  "pattern": "E3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "11|Remove K Digits": {
   "tier": "core",
@@ -2323,8 +2372,9 @@
   "reason": "near-duplicate exchange pairing"
  },
  "11|Integer to Roman": {
-  "tier": "extended",
-  "reason": "classic greedy subtraction"
+  "tier": "core",
+  "reason": "classic greedy subtraction",
+  "pattern": "F7"
  },
  "11|Minimum Adjacent Swaps to Make a Valid Array": {
   "tier": "extended",
@@ -2343,8 +2393,9 @@
   "reason": "near-duplicate interval covering"
  },
  "11|Valid Parenthesis String": {
-  "tier": "extended",
-  "reason": "classic range feasibility greedy"
+  "tier": "core",
+  "reason": "classic range feasibility greedy",
+  "pattern": "F7"
  },
  "11|Minimum Number of Swaps to Make the String Balanced": {
   "tier": "extended",
@@ -2552,8 +2603,9 @@
   "reason": "niche or near-duplicate low value"
  },
  "11|Merge Triplets to Form Target Triplet": {
-  "tier": "extended",
-  "reason": "niche or near-duplicate low value"
+  "tier": "core",
+  "reason": "niche or near-duplicate low value",
+  "pattern": "F7"
  },
  "11|Eliminate Maximum Number of Monsters": {
   "tier": "core",
@@ -2723,8 +2775,9 @@
   "reason": "niche or near-duplicate low value"
  },
  "11|Maximum Number of Non-Overlapping Substrings": {
-  "tier": "extended",
-  "reason": "Niche character-range scheduling with extra concepts"
+  "tier": "core",
+  "reason": "Niche character-range scheduling with extra concepts",
+  "pattern": "F1"
  },
  "11|Minimum Insertions to Balance a Parentheses String": {
   "tier": "extended",
@@ -3529,7 +3582,7 @@
  "12|Sudoku Solver": {
   "tier": "core",
   "pattern": "D5",
-  "reason": "classic constraint satisfaction"
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "12|Matchsticks to Square": {
   "tier": "extended",
@@ -3568,7 +3621,7 @@
  "12|N-Queens": {
   "tier": "core",
   "pattern": "D5",
-  "reason": "classic queen placement"
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "12|Combinations": {
   "tier": "core",
@@ -3576,8 +3629,9 @@
   "reason": "canonical combination generation"
  },
  "12|Word Ladder II": {
-  "tier": "extended",
-  "reason": "BFS path enumeration niche"
+  "tier": "core",
+  "reason": "BFS path enumeration niche",
+  "pattern": "D6"
  },
  "12|Flip Game": {
   "tier": "extended",
@@ -3759,7 +3813,7 @@
  "13|0/1 Knapsack": {
   "tier": "core",
   "pattern": "E1",
-  "reason": "Canonical 0/1 knapsack essence."
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "13|Coin Change": {
   "tier": "core",
@@ -3771,17 +3825,19 @@
   "reason": "Fibonacci variant; climbing stairs canonical."
  },
  "13|Partition Equal Subset Sum": {
-  "tier": "extended",
-  "reason": "Subset-sum feasibility variant of 0/1."
+  "tier": "core",
+  "reason": "Subset-sum feasibility variant of 0/1.",
+  "pattern": "E1"
  },
  "13|Counting Bits": {
   "tier": "core",
   "pattern": "D8",
-  "reason": "Bit-count recurrence; not core rung."
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "13|01 Matrix": {
-  "tier": "extended",
-  "reason": "Multi-source BFS beyond grid path."
+  "tier": "core",
+  "reason": "Multi-source BFS beyond grid path.",
+  "pattern": "E7"
  },
  "13|House Robber II": {
   "tier": "core",
@@ -3790,8 +3846,8 @@
  },
  "13|Maximum Product Subarray": {
   "tier": "core",
-  "pattern": "E8",
-  "reason": "Max/min tracking classic."
+  "pattern": "A17",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "13|Combination Sum": {
   "tier": "core",
@@ -3811,7 +3867,7 @@
  "13|Longest Common Subsequence": {
   "tier": "core",
   "pattern": "E3",
-  "reason": "Canonical two-sequence alignment."
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "13|Word Break II": {
   "tier": "core",
@@ -3842,17 +3898,19 @@
   "reason": "Niche column-monotonic DP."
  },
  "13|Pascal’s Triangle": {
-  "tier": "extended",
-  "reason": "Trivial table construction."
+  "tier": "core",
+  "reason": "Trivial table construction.",
+  "pattern": "D8"
  },
  "13|Triangle": {
-  "tier": "extended",
-  "reason": "Variant of min path sum."
+  "tier": "core",
+  "reason": "Variant of min path sum.",
+  "pattern": "E7"
  },
  "13|Frog Jump": {
   "tier": "core",
   "pattern": "D8",
-  "reason": "Canonical stateful jump DP."
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "13|Cherry Pickup": {
   "tier": "extended",
@@ -3874,16 +3932,19 @@
   "reason": "Canonical interval DP."
  },
  "13|Shortest Common Supersequence": {
-  "tier": "extended",
-  "reason": "LCS extension variant."
+  "tier": "core",
+  "reason": "LCS extension variant.",
+  "pattern": "E3"
  },
  "13|Interleaving String": {
-  "tier": "extended",
-  "reason": "Reachability variant of alignment."
+  "tier": "core",
+  "pattern": "E3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "13|Maximal Rectangle": {
-  "tier": "extended",
-  "reason": "Adds monotonic stack."
+  "tier": "core",
+  "reason": "Adds monotonic stack.",
+  "pattern": "E7"
  },
  "13|Longest Increasing Path in a Matrix": {
   "tier": "core",
@@ -3891,8 +3952,9 @@
   "reason": "Canonical DAG longest path."
  },
  "13|Min Cost Climbing Stairs": {
-  "tier": "extended",
-  "reason": "Cost variant of climbing stairs."
+  "tier": "core",
+  "reason": "Cost variant of climbing stairs.",
+  "pattern": "D8"
  },
  "13|Number of Longest Increasing Subsequence": {
   "tier": "core",
@@ -3900,8 +3962,9 @@
   "reason": "Canonical LIS counting."
  },
  "13|Distinct Subsequences": {
-  "tier": "extended",
-  "reason": "Counting variant of alignment."
+  "tier": "core",
+  "reason": "Counting variant of alignment.",
+  "pattern": "E3"
  },
  "13|Cheapest Flights Within K Stops": {
   "tier": "core",
@@ -3946,28 +4009,32 @@
   "reason": "Canonical edit alignment."
  },
  "13|Unique Paths II": {
-  "tier": "extended",
-  "reason": "Obstacle variant of grid path."
+  "tier": "core",
+  "reason": "Obstacle variant of grid path.",
+  "pattern": "E7"
  },
  "13|Minimum Cost For Tickets": {
   "tier": "extended",
   "reason": "Pass-cost variant."
  },
  "13|Count Palindromic Subsequences": {
-  "tier": "extended",
-  "reason": "Fixed-length counting variant."
+  "tier": "core",
+  "pattern": "E5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "13|Delete and Earn": {
   "tier": "extended",
   "reason": "House-robber transform."
  },
  "13|Longest String Chain": {
-  "tier": "extended",
-  "reason": "DAG variant of LIS."
+  "tier": "core",
+  "reason": "DAG variant of LIS.",
+  "pattern": "E12"
  },
  "13|Last Stone Weight II": {
-  "tier": "extended",
-  "reason": "Partition variant of knapsack."
+  "tier": "core",
+  "reason": "Partition variant of knapsack.",
+  "pattern": "E1"
  },
  "13|Stickers to Spell Word": {
   "tier": "core",
@@ -3975,8 +4042,9 @@
   "reason": "Canonical bitmask DP."
  },
  "13|Target Sum": {
-  "tier": "extended",
-  "reason": "Sign-assignment variant."
+  "tier": "core",
+  "reason": "Sign-assignment variant.",
+  "pattern": "E1"
  },
  "13|Maximum Sum Circular Subarray": {
   "tier": "core",
@@ -3988,8 +4056,9 @@
   "reason": "k-subarray variant."
  },
  "13|Coin Change II": {
-  "tier": "extended",
-  "reason": "Counting variant of unbounded."
+  "tier": "core",
+  "reason": "Counting variant of unbounded.",
+  "pattern": "E2"
  },
  "13|Ugly Number II": {
   "tier": "core",
@@ -4007,8 +4076,9 @@
   "reason": "Canonical palindrome subsequence."
  },
  "13|Best Time to Buy and Sell Stock IV": {
-  "tier": "extended",
-  "reason": "k-transaction variant."
+  "tier": "core",
+  "reason": "k-transaction variant.",
+  "pattern": "E8"
  },
  "13|Strange Printer": {
   "tier": "extended",
@@ -4047,8 +4117,9 @@
   "reason": "classic interval game DP"
  },
  "13|Pascal's Triangle II": {
-  "tier": "extended",
-  "reason": "mis-tagged; not grid path"
+  "tier": "core",
+  "reason": "mis-tagged; not grid path",
+  "pattern": "E7"
  },
  "13|Minimum ASCII Delete Sum for Two Strings": {
   "tier": "extended",
@@ -5149,8 +5220,9 @@
   "reason": "Niche one-change arithmetic, not canonical core."
  },
  "13|Paint Fence": {
-  "tier": "extended",
-  "reason": "Classic fence coloring state machine."
+  "tier": "core",
+  "reason": "Classic fence coloring state machine.",
+  "pattern": "E8"
  },
  "13|Combination Sum IV": {
   "tier": "core",
@@ -5470,8 +5542,9 @@
   "reason": "easy comparator variant"
  },
  "15|Course Schedule II": {
-  "tier": "extended",
-  "reason": "near-duplicate of Course Schedule"
+  "tier": "core",
+  "reason": "near-duplicate of Course Schedule",
+  "pattern": "H7"
  },
  "15|Course Schedule": {
   "tier": "core",
@@ -5610,8 +5683,9 @@
   "reason": "near-dup of Array Partition"
  },
  "16|Repeated String Match": {
-  "tier": "extended",
-  "reason": "off-topic string search"
+  "tier": "core",
+  "reason": "off-topic string search",
+  "pattern": "B1"
  },
  "16|Moving Stones Until Consecutive": {
   "tier": "extended",
@@ -6048,8 +6122,9 @@
   "reason": "Non-canonical diagonal traversal"
  },
  "17|Search a 2D Matrix II": {
-  "tier": "extended",
-  "reason": "Canonical staircase search"
+  "tier": "core",
+  "reason": "Canonical staircase search",
+  "pattern": "B1"
  },
  "17|Reshape the Matrix": {
   "tier": "extended",
@@ -6184,8 +6259,9 @@
   "reason": "Niche tour validation"
  },
  "17|Sparse Matrix Multiplication": {
-  "tier": "extended",
-  "reason": "Paid niche sparse mult"
+  "tier": "core",
+  "reason": "Paid niche sparse mult",
+  "pattern": "H6"
  },
  "17|Valid Word Square": {
   "tier": "extended",
@@ -6273,8 +6349,9 @@
   "reason": "Othello rule check, game-specific"
  },
  "18|Basic Calculator": {
-  "tier": "extended",
-  "reason": "not a minimal core ladder pick"
+  "tier": "core",
+  "reason": "not a minimal core ladder pick",
+  "pattern": "A10"
  },
  "18|Remove All Adjacent Duplicates In String": {
   "tier": "extended",
@@ -6294,8 +6371,9 @@
   "reason": "lazy nested flattening via stack of iterators"
  },
  "18|Implement Queue Using Stacks": {
-  "tier": "extended",
-  "reason": "not a minimal core ladder pick"
+  "tier": "core",
+  "reason": "not a minimal core ladder pick",
+  "pattern": "A10"
  },
  "18|Valid Parentheses": {
   "tier": "core",
@@ -6303,8 +6381,9 @@
   "reason": "not a minimal core ladder pick"
  },
  "18|Decode String": {
-  "tier": "extended",
-  "reason": "not a minimal core ladder pick"
+  "tier": "core",
+  "reason": "not a minimal core ladder pick",
+  "pattern": "A10"
  },
  "18|Daily Temperatures": {
   "tier": "core",
@@ -6325,8 +6404,9 @@
   "reason": "counts visible via monotonic stack"
  },
  "18|Parsing A Boolean Expression": {
-  "tier": "extended",
-  "reason": "not a minimal core ladder pick"
+  "tier": "core",
+  "reason": "not a minimal core ladder pick",
+  "pattern": "A10"
  },
  "18|Remove Duplicate Letters": {
   "tier": "core",
@@ -6334,12 +6414,14 @@
   "reason": "greedy lexicographically smallest via stack"
  },
  "18|Longest Valid Parentheses": {
-  "tier": "extended",
-  "reason": "not a minimal core ladder pick"
+  "tier": "core",
+  "reason": "not a minimal core ladder pick",
+  "pattern": "A10"
  },
  "18|Next Greater Element IV": {
-  "tier": "extended",
-  "reason": "not a minimal core ladder pick"
+  "tier": "core",
+  "reason": "not a minimal core ladder pick",
+  "pattern": "A10"
  },
  "18|Maximum Width Ramp": {
   "tier": "extended",
@@ -6358,8 +6440,9 @@
   "reason": "not a minimal core ladder pick"
  },
  "18|Sum of Subarray Minimums": {
-  "tier": "extended",
-  "reason": "contribution counting with monotonic stack"
+  "tier": "core",
+  "reason": "contribution counting with monotonic stack",
+  "pattern": "A10"
  },
  "18|Car Fleet": {
   "tier": "core",
@@ -6408,8 +6491,9 @@
   "reason": "132 pattern via stack and min prefix"
  },
  "18|Sum of Subarray Ranges": {
-  "tier": "extended",
-  "reason": "not a minimal core ladder pick"
+  "tier": "core",
+  "reason": "not a minimal core ladder pick",
+  "pattern": "A10"
  },
  "18|Add Two Numbers II": {
   "tier": "extended",
@@ -6420,8 +6504,9 @@
   "reason": "not a minimal core ladder pick"
  },
  "18|Maximum Nesting Depth of the Parentheses": {
-  "tier": "extended",
-  "reason": "not a minimal core ladder pick"
+  "tier": "core",
+  "reason": "not a minimal core ladder pick",
+  "pattern": "A10"
  },
  "18|Final Prices With a Special Discount in a Shop": {
   "tier": "core",
@@ -6429,8 +6514,9 @@
   "reason": "easy next-smaller via monotonic stack"
  },
  "18|Minimum Add to Make Parentheses Valid": {
-  "tier": "extended",
-  "reason": "not a minimal core ladder pick"
+  "tier": "core",
+  "reason": "not a minimal core ladder pick",
+  "pattern": "A10"
  },
  "18|Minimize String Length": {
   "tier": "extended",
@@ -6653,8 +6739,9 @@
   "reason": "Canonical grid BFS shortest path."
  },
  "19|Making A Large Island": {
-  "tier": "extended",
-  "reason": "DSU grid variant, near-duplicate."
+  "tier": "core",
+  "reason": "DSU grid variant, near-duplicate.",
+  "pattern": "H6"
  },
  "19|Minimum Edge Reversals So Every Node Is Reachable": {
   "tier": "extended",
@@ -6779,15 +6866,16 @@
  "20|Validate Binary Search Tree": {
   "tier": "core",
   "pattern": "G4",
-  "reason": "canonical BST range validation"
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "20|Nested List Weight Sum II": {
   "tier": "extended",
   "reason": "paid obscure nested variant"
  },
  "20|Inorder Successor in BST": {
-  "tier": "extended",
-  "reason": "paid BST successor variant"
+  "tier": "core",
+  "reason": "paid BST successor variant",
+  "pattern": "G4"
  },
  "20|Height of Binary Tree After Subtree Removal Queries": {
   "tier": "extended",
@@ -6801,7 +6889,7 @@
  "20|Kth Smallest Element in a BST": {
   "tier": "core",
   "pattern": "G4",
-  "reason": "classic kth smallest in BST"
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "20|Delete Nodes And Return Forest": {
   "tier": "extended",
@@ -6817,8 +6905,9 @@
   "reason": "obscure depth-encoded variant"
  },
  "20|Binary Tree Preorder Traversal": {
-  "tier": "extended",
-  "reason": "redundant traversal variant"
+  "tier": "core",
+  "reason": "redundant traversal variant",
+  "pattern": "G1"
  },
  "20|Univalued Binary Tree": {
   "tier": "extended",
@@ -6839,16 +6928,18 @@
   "reason": "prefix-sum any-path classic"
  },
  "20|Boundary of Binary Tree": {
-  "tier": "extended",
-  "reason": "paid complex boundary variant"
+  "tier": "core",
+  "reason": "paid complex boundary variant",
+  "pattern": "G6"
  },
  "20|Convert Sorted List to Binary Search Tree": {
   "tier": "extended",
   "reason": "near-duplicate of sorted array"
  },
  "20|Sum Root to Leaf Numbers": {
-  "tier": "extended",
-  "reason": "variant of root-to-leaf sum"
+  "tier": "core",
+  "reason": "variant of root-to-leaf sum",
+  "pattern": "G5"
  },
  "20|Count Complete Tree Nodes": {
   "tier": "core",
@@ -6860,8 +6951,9 @@
   "reason": "paid simpler nested variant"
  },
  "20|Binary Tree Postorder Traversal": {
-  "tier": "extended",
-  "reason": "redundant traversal variant"
+  "tier": "core",
+  "reason": "redundant traversal variant",
+  "pattern": "G1"
  },
  "20|Time Needed to Inform All Employees": {
   "tier": "extended",
@@ -6892,8 +6984,9 @@
   "reason": "path enumeration variant"
  },
  "20|Count Good Nodes in Binary Tree": {
-  "tier": "extended",
-  "reason": "root-to-node max variant"
+  "tier": "core",
+  "reason": "root-to-node max variant",
+  "pattern": "G5"
  },
  "20|Binary Tree Inorder Traversal": {
   "tier": "core",
@@ -7067,16 +7160,18 @@
   "reason": "Classic LCA distance application"
  },
  "20|Height of Special Binary Tree": {
-  "tier": "extended",
-  "reason": "Niche leaf-linkage variant"
+  "tier": "core",
+  "reason": "Niche leaf-linkage variant",
+  "pattern": "G1"
  },
  "20|Find Mode in Binary Search Tree": {
   "tier": "extended",
   "reason": "Less common BST inorder"
  },
  "20|Largest BST Subtree": {
-  "tier": "extended",
-  "reason": "Extra validity-plus-size combo"
+  "tier": "core",
+  "pattern": "G4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "20|Leaf-Similar Trees": {
   "tier": "extended",
@@ -7220,8 +7315,9 @@
   "reason": "canonical level-order BFS grouping"
  },
  "21|Binary Tree Zigzag Level Order Traversal": {
-  "tier": "extended",
-  "reason": "alternating-output variant of level order"
+  "tier": "core",
+  "reason": "alternating-output variant of level order",
+  "pattern": "G2"
  },
  "21|Populating Next Right Pointers in Each Node": {
   "tier": "core",
@@ -7229,8 +7325,9 @@
   "reason": "classic O(1)-space level linking"
  },
  "21|Vertical Order Traversal of a Binary Tree": {
-  "tier": "extended",
-  "reason": "harder tie-break variant of vertical order"
+  "tier": "core",
+  "reason": "harder tie-break variant of vertical order",
+  "pattern": "G6"
  },
  "21|Symmetric Tree": {
   "tier": "core",
@@ -7238,8 +7335,9 @@
   "reason": "classic mirror-symmetry check"
  },
  "21|Word Ladder": {
-  "tier": "extended",
-  "reason": "no tagged pattern in chapter"
+  "tier": "core",
+  "reason": "no tagged pattern in chapter",
+  "pattern": "H5"
  },
  "21|Connect All Siblings of a Binary Tree": {
   "tier": "extended",
@@ -7359,7 +7457,7 @@
  "22|Implement Trie": {
   "tier": "core",
   "pattern": "G8",
-  "reason": "canonical basic trie operations"
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "22|Search Suggestions System": {
   "tier": "extended",
@@ -7419,8 +7517,9 @@
   "reason": "untagged trivial prefix check"
  },
  "22|Longest Word With All Prefixes": {
-  "tier": "extended",
-  "reason": "paid near-duplicate of dictionary problem"
+  "tier": "core",
+  "reason": "paid near-duplicate of dictionary problem",
+  "pattern": "G8"
  },
  "22|Count Prefixes of a Given String": {
   "tier": "extended",
@@ -7452,8 +7551,9 @@
   "reason": "untagged hash grouping"
  },
  "22|Number of Distinct Substrings in a String": {
-  "tier": "extended",
-  "reason": "paid suffix trie variant"
+  "tier": "core",
+  "reason": "paid suffix trie variant",
+  "pattern": "G8"
  },
  "22|Minimum Number of Valid Strings to Form Target I": {
   "tier": "extended",
@@ -7494,15 +7594,16 @@
  "23|Isomorphic Strings": {
   "tier": "core",
   "pattern": "I1",
-  "reason": "Canonical character bijection check."
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  },
  "23|Find Duplicate File in System": {
   "tier": "extended",
   "reason": "Grouping by content; not canonical."
  },
  "23|Longest Palindrome": {
-  "tier": "extended",
-  "reason": "Classic frequency pairing palindrome."
+  "tier": "core",
+  "reason": "Classic frequency pairing palindrome.",
+  "pattern": "I1"
  },
  "23|Continuous Subarray Sum": {
   "tier": "core",
@@ -7528,8 +7629,9 @@
   "reason": "Classic parity-mask prefix counting."
  },
  "23|Number of Distinct Islands": {
-  "tier": "extended",
-  "reason": "Island signature; not minimal."
+  "tier": "core",
+  "reason": "Island signature; not minimal.",
+  "pattern": "I1"
  },
  "23|Custom Sort String": {
   "tier": "extended",
@@ -7545,8 +7647,9 @@
   "reason": "Sparse storage; design-ish."
  },
  "23|Longest Happy Prefix": {
-  "tier": "extended",
-  "reason": "KMP border; off-chapter."
+  "tier": "core",
+  "reason": "KMP border; off-chapter.",
+  "pattern": "J10"
  },
  "23|Find Longest Self-Contained Substring": {
   "tier": "extended",
@@ -7567,8 +7670,9 @@
   "reason": "Canonical row/col/box sets."
  },
  "23|Roman to Integer": {
-  "tier": "extended",
-  "reason": "Canonical symbol lookup map."
+  "tier": "core",
+  "reason": "Canonical symbol lookup map.",
+  "pattern": "I1"
  },
  "23|Contiguous Array": {
   "tier": "core",
@@ -7600,8 +7704,9 @@
   "reason": "Multiset intersection variant."
  },
  "23|Subarray Sum Equals K": {
-  "tier": "extended",
-  "reason": "Canonical subarray sum equals k."
+  "tier": "core",
+  "reason": "Canonical subarray sum equals k.",
+  "pattern": "A11"
  },
  "23|Identify the Largest Outlier in an Array": {
   "tier": "extended",
@@ -7632,8 +7737,9 @@
   "reason": "Trivial max-frequency counting."
  },
  "23|Maximum Size Subarray Sum Equals k": {
-  "tier": "extended",
-  "reason": "Near-dup of Subarray Sum Equals K."
+  "tier": "core",
+  "reason": "Near-dup of Subarray Sum Equals K.",
+  "pattern": "A11"
  },
  "23|Keyboard Row": {
   "tier": "extended",
@@ -8305,8 +8411,9 @@
   "reason": "Trivial digit-count variant."
  },
  "23|Unique Middle Element": {
-  "tier": "extended",
-  "reason": "Trivial middle-frequency variant."
+  "tier": "core",
+  "reason": "Trivial middle-frequency variant.",
+  "pattern": "I1"
  },
  "23|Count Values With Equally Spaced Occurrences I": {
   "tier": "extended",
@@ -8509,8 +8616,9 @@
   "reason": "small prefix-suffix split variation"
  },
  "23|Detect Squares": {
-  "tier": "extended",
-  "reason": "design point-map geometry extras, not core"
+  "tier": "core",
+  "reason": "design point-map geometry extras, not core",
+  "pattern": "I1"
  },
  "23|First Letter to Appear Twice": {
   "tier": "extended",
@@ -8543,8 +8651,9 @@
   "reason": "canonical set-membership consecutive run counting"
  },
  "23|Remove Duplicates From an Unsorted Linked List": {
-  "tier": "extended",
-  "reason": "paid duplicate-removal variation"
+  "tier": "core",
+  "reason": "paid duplicate-removal variation",
+  "pattern": "I1"
  },
  "24|Palindrome Permutation": {
   "tier": "extended",
@@ -8583,8 +8692,9 @@
   "reason": "niche pair-counting variant"
  },
  "24|Ransom Note": {
-  "tier": "extended",
-  "reason": "canonical frequency subset check"
+  "tier": "core",
+  "reason": "canonical frequency subset check",
+  "pattern": "I1"
  },
  "24|Minimum Number of Pushes to Type Word II": {
   "tier": "extended",
@@ -8607,12 +8717,14 @@
   "reason": "niche greedy partition"
  },
  "24|Max Consecutive Ones": {
-  "tier": "extended",
-  "reason": "trivial running streak"
+  "tier": "core",
+  "reason": "trivial running streak",
+  "pattern": "I1"
  },
  "24|Count and Say": {
-  "tier": "extended",
-  "reason": "no atlas pattern tag"
+  "tier": "core",
+  "reason": "no atlas pattern tag",
+  "pattern": "I3"
  },
  "24|Find Words That Can Be Formed by Characters": {
   "tier": "extended",
@@ -8649,8 +8761,9 @@
   "reason": "run-length not hash map"
  },
  "24|Find the Celebrity": {
-  "tier": "extended",
-  "reason": "no atlas pattern tag"
+  "tier": "core",
+  "reason": "no atlas pattern tag",
+  "pattern": "I3"
  },
  "24|Minimum Operations to Write the Letter Y on a Grid": {
   "tier": "extended",
@@ -8775,8 +8888,9 @@
   "reason": "no atlas pattern tag"
  },
  "24|Shortest Palindrome": {
-  "tier": "extended",
-  "reason": "no atlas pattern tag"
+  "tier": "core",
+  "reason": "no atlas pattern tag",
+  "pattern": "A18"
  },
  "24|Unique Length-3 Palindromic Subsequences": {
   "tier": "extended",
@@ -8850,8 +8964,9 @@
   "reason": "Not core: low value or duplicate."
  },
  "24|Remove Outermost Parentheses": {
-  "tier": "extended",
-  "reason": "Not core: low value or duplicate."
+  "tier": "core",
+  "reason": "Not core: low value or duplicate.",
+  "pattern": "I3"
  },
  "24|Max Chunks To Make Sorted": {
   "tier": "extended",
@@ -8903,8 +9018,9 @@
   "reason": "Not core: low value or duplicate."
  },
  "24|Check if Array Is Sorted and Rotated": {
-  "tier": "extended",
-  "reason": "Not core: low value or duplicate."
+  "tier": "core",
+  "reason": "Not core: low value or duplicate.",
+  "pattern": "I3"
  },
  "24|Valid Word": {
   "tier": "extended",
@@ -9124,8 +9240,9 @@
   "reason": "Not a needed ladder rung"
  },
  "24|Sum of Beauty of All Substrings": {
-  "tier": "extended",
-  "reason": "Not a needed ladder rung"
+  "tier": "core",
+  "reason": "Not a needed ladder rung",
+  "pattern": "I1"
  },
  "24|Minimum Absolute Difference Queries": {
   "tier": "extended",
@@ -9827,8 +9944,9 @@
   "reason": "Canonical grid connected-components classic."
  },
  "25|Most Stones Removed with Same Row or Column": {
-  "tier": "extended",
-  "reason": "Distinct row-column grouping via DSU."
+  "tier": "core",
+  "reason": "Distinct row-column grouping via DSU.",
+  "pattern": "H8"
  },
  "25|Longest Consecutive Sequence": {
   "tier": "core",
@@ -9875,8 +9993,9 @@
   "reason": "Canonical virtual-source MST classic."
  },
  "25|Number of Islands II": {
-  "tier": "extended",
-  "reason": "Canonical online land-addition DSU."
+  "tier": "core",
+  "reason": "Canonical online land-addition DSU.",
+  "pattern": "H8"
  },
  "25|Largest Component Size by Common Factor": {
   "tier": "core",
@@ -9888,8 +10007,9 @@
   "reason": "Niche offline maintenance variant."
  },
  "25|Number of Operations to Make Network Connected": {
-  "tier": "extended",
-  "reason": "Canonical component-count DSU classic."
+  "tier": "core",
+  "reason": "Canonical component-count DSU classic.",
+  "pattern": "H8"
  },
  "25|Find Latest Group of Size M": {
   "tier": "extended",
@@ -9992,8 +10112,9 @@
   "reason": "Classic O(1) randomized set."
  },
  "26|Min Stack": {
-  "tier": "extended",
-  "reason": "No atlas tag to anchor pattern."
+  "tier": "core",
+  "reason": "No atlas tag to anchor pattern.",
+  "pattern": "I4"
  },
  "26|Range Module": {
   "tier": "extended",
@@ -10051,8 +10172,9 @@
   "reason": "Canonical sliding-window hit count."
  },
  "26|Design Twitter": {
-  "tier": "extended",
-  "reason": "Untagged merge-k feeds design."
+  "tier": "core",
+  "reason": "Untagged merge-k feeds design.",
+  "pattern": "I4"
  },
  "26|Zigzag Iterator": {
   "tier": "extended",
@@ -10076,8 +10198,9 @@
   "reason": "Canonical XOR cancellation for odd-occurring element"
  },
  "27|Single Number II": {
-  "tier": "extended",
-  "reason": "Duplicate of two-singleton split"
+  "tier": "core",
+  "reason": "Duplicate of two-singleton split",
+  "pattern": "J1"
  },
  "27|Encode and Decode Strings": {
   "tier": "core",
@@ -10126,8 +10249,9 @@
   "reason": "SOS DP over bitmasks"
  },
  "27|Power of Two": {
-  "tier": "extended",
-  "reason": "Single set bit identity"
+  "tier": "core",
+  "reason": "Single set bit identity",
+  "pattern": "J3"
  },
  "27|Hamming Distance": {
   "tier": "core",
@@ -10301,8 +10425,9 @@
   "reason": "Obscure per-bit parity"
  },
  "27|Minimum Bit Flips to Convert Number": {
-  "tier": "extended",
-  "reason": "Duplicate of Hamming Distance"
+  "tier": "core",
+  "reason": "Duplicate of Hamming Distance",
+  "pattern": "J3"
  },
  "27|Maximum XOR of Subsequences": {
   "tier": "extended",
@@ -10503,8 +10628,9 @@
   "reason": "Extended variant beyond core ladder."
  },
  "28|Reverse Integer": {
-  "tier": "extended",
-  "reason": "Overflow-safe decimal digit reversal."
+  "tier": "core",
+  "reason": "Overflow-safe decimal digit reversal.",
+  "pattern": "J9"
  },
  "28|Minimum Number of Lines to Cover Points": {
   "tier": "extended",
@@ -10581,24 +10707,28 @@
   "reason": "Unbounded knapsack over square coins."
  },
  "28|Palindrome Number": {
-  "tier": "extended",
-  "reason": "Classic palindrome check by digit reversal."
+  "tier": "core",
+  "reason": "Classic palindrome check by digit reversal.",
+  "pattern": "J9"
  },
  "28|Fibonacci Number": {
-  "tier": "extended",
-  "reason": "Classic recurrence and fast doubling."
+  "tier": "core",
+  "reason": "Classic recurrence and fast doubling.",
+  "pattern": "J9"
  },
  "28|Integer to English Words": {
   "tier": "extended",
   "reason": "Extended variant beyond core ladder."
  },
  "28|Add Two Numbers": {
-  "tier": "extended",
-  "reason": "Extended variant beyond core ladder."
+  "tier": "core",
+  "reason": "Extended variant beyond core ladder.",
+  "pattern": "J9"
  },
  "28|Plus One": {
-  "tier": "extended",
-  "reason": "Extended variant beyond core ladder."
+  "tier": "core",
+  "reason": "Extended variant beyond core ladder.",
+  "pattern": "J9"
  },
  "28|Confusing Number": {
   "tier": "extended",
@@ -10693,8 +10823,9 @@
   "reason": "Extended variant beyond core ladder."
  },
  "28|Perfect Number": {
-  "tier": "extended",
-  "reason": "Extended variant beyond core ladder."
+  "tier": "core",
+  "reason": "Extended variant beyond core ladder.",
+  "pattern": "J9"
  },
  "28|Nth Digit": {
   "tier": "extended",
@@ -10844,8 +10975,9 @@
   "reason": "Trivial arithmetic series."
  },
  "28|Count Square Sum Triples": {
-  "tier": "extended",
-  "reason": "Trivial Pythagorean enumeration."
+  "tier": "core",
+  "reason": "Trivial Pythagorean enumeration.",
+  "pattern": "J8"
  },
  "28|Convert to Base -2": {
   "tier": "extended",
@@ -11073,8 +11205,9 @@
   "reason": "Classic factorial number system construction."
  },
  "28|Factorial Trailing Zeroes": {
-  "tier": "extended",
-  "reason": "Classic count of factor 5 in n!."
+  "tier": "core",
+  "reason": "Classic count of factor 5 in n!.",
+  "pattern": "J4"
  },
  "28|Number of Digit One": {
   "tier": "core",
@@ -11128,8 +11261,9 @@
   "reason": "Trivial calendar conditional."
  },
  "28|Armstrong Number": {
-  "tier": "extended",
-  "reason": "Trivial digit-power check."
+  "tier": "core",
+  "reason": "Trivial digit-power check.",
+  "pattern": "J9"
  },
  "28|Day of the Week": {
   "tier": "extended",
@@ -11646,8 +11780,9 @@
   "reason": "Builds on Same Tree"
  },
  "29|Sort List": {
-  "tier": "extended",
-  "reason": "Harder variant of Merge Two Sorted"
+  "tier": "core",
+  "reason": "Harder variant of Merge Two Sorted",
+  "pattern": "A15"
  },
  "29|Number of 1 Bits": {
   "tier": "core",
@@ -11660,12 +11795,14 @@
   "reason": "Canonical converging two pointers"
  },
  "29|Evaluate Reverse Polish Notation": {
-  "tier": "extended",
-  "reason": "Tagless stack evaluation"
+  "tier": "core",
+  "reason": "Tagless stack evaluation",
+  "pattern": "A10"
  },
  "29|4Sum": {
-  "tier": "extended",
-  "reason": "Canonical sort plus two pointers"
+  "tier": "core",
+  "reason": "Canonical sort plus two pointers",
+  "pattern": "B8"
  },
  "29|Loud and Rich": {
   "tier": "extended",
@@ -11707,8 +11844,9 @@
   "reason": "Canonical backtracking with duplicates"
  },
  "29|Number of Provinces": {
-  "tier": "extended",
-  "reason": "Canonical union-find components"
+  "tier": "core",
+  "reason": "Canonical union-find components",
+  "pattern": "H8"
  },
  "29|Linked List Cycle II": {
   "tier": "core",
@@ -11752,8 +11890,9 @@
   "reason": "Niche paid path validation"
  },
  "29|Asteroid Collision": {
-  "tier": "extended",
-  "reason": "Tagless stack collision"
+  "tier": "core",
+  "reason": "Tagless stack collision",
+  "pattern": "A10"
  },
  "29|Rotting Oranges": {
   "tier": "core",
@@ -11761,12 +11900,14 @@
   "reason": "Canonical multi-source BFS"
  },
  "29|Add Binary": {
-  "tier": "extended",
-  "reason": "Basic carry, covered by J3"
+  "tier": "core",
+  "reason": "Basic carry, covered by J3",
+  "pattern": "J3"
  },
  "29|Multiply Strings": {
-  "tier": "extended",
-  "reason": "Tagless digit multiplication"
+  "tier": "core",
+  "reason": "Tagless digit multiplication",
+  "pattern": "J3"
  },
  "29|Lowest Common Ancestor of a Binary Search Tree": {
   "tier": "core",
@@ -11779,12 +11920,14 @@
   "reason": "Canonical linked list merge"
  },
  "29|Balanced Binary Tree": {
-  "tier": "extended",
-  "reason": "Near-dup of Same Tree height"
+  "tier": "core",
+  "reason": "Near-dup of Same Tree height",
+  "pattern": "G1"
  },
  "29|Maximum Profit in Job Scheduling": {
-  "tier": "extended",
-  "reason": "Multi-concept weighted intervals"
+  "tier": "core",
+  "reason": "Multi-concept weighted intervals",
+  "pattern": "B1"
  },
  "29|Minimum Height Trees": {
   "tier": "core",
@@ -11792,8 +11935,9 @@
   "reason": "Canonical topological peeling"
  },
  "29|String to Integer (atoi)": {
-  "tier": "extended",
-  "reason": "Tagless parsing state machine"
+  "tier": "core",
+  "reason": "Tagless parsing state machine",
+  "pattern": "E8"
  },
  "29|Trapping Rain Water": {
   "tier": "core",
@@ -11817,8 +11961,9 @@
   "reason": "Duplicate of smaller subsequence classic."
  },
  "30|Next Greater Element II": {
-  "tier": "extended",
-  "reason": "Canonical circular next-greater monotonic stack problem."
+  "tier": "core",
+  "reason": "Canonical circular next-greater monotonic stack problem.",
+  "pattern": "A10"
  },
  "30|Minimum Cost Tree From Leaf Values": {
   "tier": "extended",
@@ -11842,8 +11987,9 @@
   "reason": "Canonical monotonic deque sliding-window optimization."
  },
  "30|Buildings With an Ocean View": {
-  "tier": "extended",
-  "reason": "Simpler duplicate of next-greater rung."
+  "tier": "core",
+  "reason": "Simpler duplicate of next-greater rung.",
+  "pattern": "A10"
  },
  "30|Maximum of Minimum Values in All Subarrays": {
   "tier": "extended",
@@ -12643,5 +12789,2520 @@
  "41|Maximum Hamming Distances": {
   "tier": "extended",
   "reason": "Niche SOS DP; paid, low interview value."
+ },
+ "20|Recover Binary Search Tree": {
+  "tier": "core",
+  "pattern": "G4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Construct Binary Tree from Inorder and Postorder Traversal": {
+  "tier": "core",
+  "pattern": "G3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Binary Search Tree Iterator": {
+  "tier": "core",
+  "pattern": "G4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Combination Sum III": {
+  "tier": "core",
+  "pattern": "D4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Implement Stack using Queues": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Delete Node in a Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Expression Add Operators": {
+  "tier": "core",
+  "pattern": "D7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "26|Design Phone Directory": {
+  "tier": "core",
+  "pattern": "I6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "22|Maximum XOR of Two Numbers in an Array": {
+  "tier": "core",
+  "pattern": "G9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "26|Design Circular Queue": {
+  "tier": "core",
+  "pattern": "I6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Search in a Binary Search Tree": {
+  "tier": "core",
+  "pattern": "G4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Insert into a Binary Search Tree": {
+  "tier": "core",
+  "pattern": "G4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "30|Online Stock Span": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Construct Binary Search Tree from Preorder Traversal": {
+  "tier": "core",
+  "pattern": "G3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Partition Array for Maximum Sum": {
+  "tier": "core",
+  "pattern": "E7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "40|Connecting Cities With Minimum Cost": {
+  "tier": "core",
+  "pattern": "H12",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "41|Critical Connections in a Network": {
+  "tier": "core",
+  "pattern": "H14",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "39|Find the City With the Smallest Number of Neighbors at a Threshold Distance": {
+  "tier": "core",
+  "pattern": "H11",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Cherry Pickup II": {
+  "tier": "core",
+  "pattern": "E7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "22|Implement Trie II (Prefix Tree)": {
+  "tier": "core",
+  "pattern": "G8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Longest Subsequence Repeated k Times": {
+  "tier": "core",
+  "pattern": "D3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Binary Tree Nodes": {
+  "tier": "core",
+  "pattern": "H1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|Linked List Frequency": {
+  "tier": "core",
+  "pattern": "I3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Count Digits in a Number": {
+  "tier": "core",
+  "pattern": "J9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Count Odd Digits in a Number": {
+  "tier": "core",
+  "pattern": "J9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Largest Digit in a Number": {
+  "tier": "core",
+  "pattern": "J9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Factorial of a Given Number": {
+  "tier": "core",
+  "pattern": "J9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Check for Prime Number": {
+  "tier": "core",
+  "pattern": "J9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|GCD of Two Numbers": {
+  "tier": "core",
+  "pattern": "J5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|LCM of Two Numbers": {
+  "tier": "core",
+  "pattern": "J5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Divisors of a Number": {
+  "tier": "core",
+  "pattern": "J9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Sum of Array Elements": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Count Odd Numbers in an Array": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Check if an Array Is Sorted": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Reverse an Array": {
+  "tier": "core",
+  "pattern": "A1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|Second Highest Occurring Element": {
+  "tier": "core",
+  "pattern": "I1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|Sum of Highest and Lowest Frequency Elements": {
+  "tier": "core",
+  "pattern": "I1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Sum of First N Numbers": {
+  "tier": "core",
+  "pattern": "J9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Sum of Array Elements II": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Check if a Number Is Prime or Not": {
+  "tier": "core",
+  "pattern": "J9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Reverse an Array Using Recursion": {
+  "tier": "core",
+  "pattern": "A1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Sum of Digits in a Given Number": {
+  "tier": "core",
+  "pattern": "J9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Selection Sort": {
+  "tier": "core",
+  "pattern": "B8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Bubble Sort": {
+  "tier": "core",
+  "pattern": "B8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Insertion Sort": {
+  "tier": "core",
+  "pattern": "B8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Merge Sort": {
+  "tier": "core",
+  "pattern": "B7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Quick Sort": {
+  "tier": "core",
+  "pattern": "A3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Recursive Bubble Sort": {
+  "tier": "core",
+  "pattern": "B8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Recursive Insertion Sort": {
+  "tier": "core",
+  "pattern": "B8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Linear Search": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Largest Element in an Array": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "08|Second Largest Element in an Array": {
+  "tier": "core",
+  "pattern": "C1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Union of Two Sorted Arrays": {
+  "tier": "core",
+  "pattern": "A1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Intersection of Two Sorted Arrays": {
+  "tier": "core",
+  "pattern": "A1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Pascal's Triangle: First N Rows": {
+  "tier": "core",
+  "pattern": "E7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "14|Find the Repeating and Missing Number": {
+  "tier": "core",
+  "pattern": "A13",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Count Inversions": {
+  "tier": "core",
+  "pattern": "B7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "31|Count Subarrays with Given XOR K": {
+  "tier": "core",
+  "pattern": "A11",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Lower Bound": {
+  "tier": "core",
+  "pattern": "B1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Upper Bound": {
+  "tier": "core",
+  "pattern": "B1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Floor and Ceil in Sorted Array": {
+  "tier": "core",
+  "pattern": "B1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Find Number of Rotations in a Sorted Array": {
+  "tier": "core",
+  "pattern": "B2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Count Occurrences in a Sorted Array": {
+  "tier": "core",
+  "pattern": "B1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Find Nth Root of a Number": {
+  "tier": "core",
+  "pattern": "B1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Aggressive Cows": {
+  "tier": "core",
+  "pattern": "B3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Kth Element of Two Sorted Arrays": {
+  "tier": "core",
+  "pattern": "B4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "03|Count Number of Substrings": {
+  "tier": "core",
+  "pattern": "A7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Reverse a Stack": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Check if There Exists a Subsequence with Sum K": {
+  "tier": "core",
+  "pattern": "D2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Count All Subsequences with Sum K": {
+  "tier": "core",
+  "pattern": "D2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Generate Binary Strings Without Consecutive 1s": {
+  "tier": "core",
+  "pattern": "D5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Rat in a Maze": {
+  "tier": "core",
+  "pattern": "D6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|M-Coloring Problem": {
+  "tier": "core",
+  "pattern": "D5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Traversal of a Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Deletion of the Tail of a Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Deletion of the Kth Element of a Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Delete a Node with Given Value X": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Insertion at the Head of a Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Insertion at the Tail of a Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Insertion at the Kth Position of a Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Insertion Before the Value X in a Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Find the Length of a Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Search in a Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Convert Array to Doubly Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Delete the Tail of a Doubly Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Delete the Kth Element of a Doubly Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Removing a Given Node in a Doubly Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Insert a Node Before the Head in a Doubly Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Insert a Node Before the Tail in a Doubly Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Insert a Node Before the Kth Node in a Doubly Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Insert Before a Given Node in a Doubly Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Delete the Head of a Doubly Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "02|Length of Loop in a Linked List": {
+  "tier": "core",
+  "pattern": "A4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Delete All Occurrences of a Key in a Doubly Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Remove Duplicates from a Sorted Doubly Linked List": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Find Pairs with Given Sum in a Doubly Linked List": {
+  "tier": "core",
+  "pattern": "A1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "27|Check if the i-th Bit Is Set": {
+  "tier": "core",
+  "pattern": "J3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "27|Check if a Number Is Odd": {
+  "tier": "core",
+  "pattern": "J3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "27|Set the Rightmost Unset Bit": {
+  "tier": "core",
+  "pattern": "J3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "27|Swap Two Numbers": {
+  "tier": "core",
+  "pattern": "J1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "27|XOR of Numbers in a Range": {
+  "tier": "core",
+  "pattern": "J1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Fractional Knapsack": {
+  "tier": "core",
+  "pattern": "F4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Shortest Job First": {
+  "tier": "core",
+  "pattern": "F4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Job Sequencing Problem": {
+  "tier": "core",
+  "pattern": "F4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|N Meetings in One Room": {
+  "tier": "core",
+  "pattern": "F1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Implement Stack Using Arrays": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Implement Queue Using Arrays": {
+  "tier": "core",
+  "pattern": "I6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Implement Stack Using a Linked List": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Implement Queue Using a Linked List": {
+  "tier": "core",
+  "pattern": "I6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Infix to Postfix Conversion": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Infix to Prefix Conversion": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Prefix to Infix Conversion": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Prefix to Postfix Conversion": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Postfix to Infix Conversion": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Postfix to Prefix Conversion": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "30|Next Smaller Element": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "34|Number of Greater Elements to the Right": {
+  "tier": "core",
+  "pattern": "B12",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Children Sum Property in a Binary Tree": {
+  "tier": "core",
+  "pattern": "G1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "21|Top View of a Binary Tree": {
+  "tier": "core",
+  "pattern": "G6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "21|Bottom View of a Binary Tree": {
+  "tier": "core",
+  "pattern": "G6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Print Root-to-Leaf Paths in a Binary Tree": {
+  "tier": "core",
+  "pattern": "G5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Minimum Time to Burn a Binary Tree from a Given Node": {
+  "tier": "core",
+  "pattern": "E10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Requirements Needed to Construct a Unique Binary Tree": {
+  "tier": "core",
+  "pattern": "G3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Floor and Ceil in a BST": {
+  "tier": "core",
+  "pattern": "G4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Minimum and Maximum in a BST": {
+  "tier": "core",
+  "pattern": "G4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "08|Heapify": {
+  "tier": "core",
+  "pattern": "C1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "08|Build Heap from a Given Array": {
+  "tier": "core",
+  "pattern": "C1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "08|Implement Min Heap": {
+  "tier": "core",
+  "pattern": "C1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "06|Implement Max Heap": {
+  "tier": "core",
+  "pattern": "C1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "06|Check if an Array Represents a Min Heap": {
+  "tier": "core",
+  "pattern": "C1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "06|Convert Min Heap to Max Heap": {
+  "tier": "core",
+  "pattern": "C1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "06|Heap Sort": {
+  "tier": "core",
+  "pattern": "C1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "08|Maximum Sum Combination": {
+  "tier": "core",
+  "pattern": "C1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Binary Tree Traversal Techniques": {
+  "tier": "core",
+  "pattern": "G1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "15|Topological Sort Using Kahn's Algorithm": {
+  "tier": "core",
+  "pattern": "H7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Shortest Path in a DAG": {
+  "tier": "core",
+  "pattern": "H7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Shortest Path in an Undirected Graph with Unit Weights": {
+  "tier": "core",
+  "pattern": "H3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Print Shortest Path": {
+  "tier": "core",
+  "pattern": "H9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "37|Minimum Multiplications to Reach End": {
+  "tier": "core",
+  "pattern": "H5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "39|Bellman-Ford Algorithm": {
+  "tier": "core",
+  "pattern": "H10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "39|Floyd-Warshall Algorithm": {
+  "tier": "core",
+  "pattern": "H11",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "25|Disjoint Set": {
+  "tier": "core",
+  "pattern": "H8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Articulation Point in a Graph": {
+  "tier": "core",
+  "pattern": "H14",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Frog Jump with K Distances": {
+  "tier": "core",
+  "pattern": "D8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Subset Sum Equals Target": {
+  "tier": "core",
+  "pattern": "E1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "10|Count Subsets with Sum K": {
+  "tier": "core",
+  "pattern": "E1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Count Partitions with Given Difference": {
+  "tier": "core",
+  "pattern": "E1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Unbounded Knapsack": {
+  "tier": "core",
+  "pattern": "E2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Rod Cutting Problem": {
+  "tier": "core",
+  "pattern": "E2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Print Longest Increasing Subsequence": {
+  "tier": "core",
+  "pattern": "E4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Longest Bitonic Subsequence": {
+  "tier": "core",
+  "pattern": "E4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Longest Common Substring": {
+  "tier": "core",
+  "pattern": "E3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Matrix Chain Multiplication": {
+  "tier": "core",
+  "pattern": "E6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Z Function": {
+  "tier": "core",
+  "pattern": "J10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Print All Primes up to N": {
+  "tier": "core",
+  "pattern": "J4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Prime Factorisation of a Number": {
+  "tier": "core",
+  "pattern": "J4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Able to Finish Tasks or Not": {
+  "tier": "core",
+  "pattern": "F3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Add One to Given Number": {
+  "tier": "core",
+  "pattern": "J9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "10|All Permutations of a String": {
+  "tier": "core",
+  "pattern": "D3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Generate All Sentences Recursively": {
+  "tier": "core",
+  "pattern": "D7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "10|All Subsequences": {
+  "tier": "core",
+  "pattern": "D1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|Group Anagrams": {
+  "tier": "core",
+  "pattern": "I1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|Anagrams Together": {
+  "tier": "core",
+  "pattern": "I1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "24|Elements Appearing More Than n/k Times": {
+  "tier": "core",
+  "pattern": "A16",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|A Raised to B": {
+  "tier": "core",
+  "pattern": "J6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Arithmetic Expression Evaluation": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Arithmetic Number": {
+  "tier": "core",
+  "pattern": "J9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Arrange Amplifiers": {
+  "tier": "core",
+  "pattern": "F4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "41|Articulation Points": {
+  "tier": "core",
+  "pattern": "H14",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Assembly Line Scheduling": {
+  "tier": "core",
+  "pattern": "E8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "35|Path of at Least K Length in Weighted Graph": {
+  "tier": "core",
+  "pattern": "H2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Binary Tree to BST": {
+  "tier": "core",
+  "pattern": "G4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "36|Breadth-First Search": {
+  "tier": "core",
+  "pattern": "H3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|BST to Balanced BST": {
+  "tier": "core",
+  "pattern": "G3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Balanced Parentheses": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Big Factorials": {
+  "tier": "core",
+  "pattern": "J9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Bipartite Graph": {
+  "tier": "core",
+  "pattern": "H2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Bishu and Soldiers": {
+  "tier": "core",
+  "pattern": "B1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "27|Bit Difference": {
+  "tier": "core",
+  "pattern": "J3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Book Allocation": {
+  "tier": "core",
+  "pattern": "B3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Boolean Parenthesization": {
+  "tier": "core",
+  "pattern": "E6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "21|Boundary Traversal of Binary Tree": {
+  "tier": "core",
+  "pattern": "G6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "24|Boyer-Moore Majority Vote": {
+  "tier": "core",
+  "pattern": "A16",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Buy and Sell Stock": {
+  "tier": "core",
+  "pattern": "E8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "24|Celebrity Problem": {
+  "tier": "core",
+  "pattern": "A16",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "39|Cheapest Flights Within K Stops": {
+  "tier": "core",
+  "pattern": "H10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "21|Check If All Levels of Two Trees Are Anagrams": {
+  "tier": "core",
+  "pattern": "G2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Check Balanced Tree": {
+  "tier": "core",
+  "pattern": "G1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Check Dead End in BST": {
+  "tier": "core",
+  "pattern": "G4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Check If Preorder Is Valid BST": {
+  "tier": "core",
+  "pattern": "G4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Check Leaves at Same Level": {
+  "tier": "core",
+  "pattern": "G1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Check Mirror in Array Form": {
+  "tier": "core",
+  "pattern": "G1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Check Palindrome": {
+  "tier": "core",
+  "pattern": "A1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Check for Sum Tree": {
+  "tier": "core",
+  "pattern": "E10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Check Survival on Island": {
+  "tier": "core",
+  "pattern": "J9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "03|Chocolate Distribution": {
+  "tier": "core",
+  "pattern": "A6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Circular Tour with Petrol": {
+  "tier": "core",
+  "pattern": "F2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Circular Order Checker": {
+  "tier": "core",
+  "pattern": "B2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Maximum Clique Problem": {
+  "tier": "core",
+  "pattern": "D5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Clone Linked List with Random Pointer": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Coin Game Winner": {
+  "tier": "core",
+  "pattern": "J9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|nCr (Combination)": {
+  "tier": "core",
+  "pattern": "J6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|Common Elements": {
+  "tier": "core",
+  "pattern": "I2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|Common Elements in All Rows": {
+  "tier": "core",
+  "pattern": "I1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "06|Connect Ropes": {
+  "tier": "core",
+  "pattern": "F5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Construct BST from Preorder Traversal": {
+  "tier": "core",
+  "pattern": "G3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Construct Tree from Inorder and Preorder Traversal": {
+  "tier": "core",
+  "pattern": "G3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Convert BST to Min Heap": {
+  "tier": "core",
+  "pattern": "G4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Convert Tree into Sum Tree": {
+  "tier": "core",
+  "pattern": "G10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "27|Copy Set Bits in Range": {
+  "tier": "core",
+  "pattern": "J3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Count BST Nodes in a Given Range": {
+  "tier": "core",
+  "pattern": "G4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Count Balanced Binary Trees": {
+  "tier": "core",
+  "pattern": "E10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Count Derangements": {
+  "tier": "core",
+  "pattern": "D8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Count Pairs with Given Sum": {
+  "tier": "core",
+  "pattern": "B8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Count Pairs from Two BSTs": {
+  "tier": "core",
+  "pattern": "B8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Count Subsequences with Product Less Than K": {
+  "tier": "core",
+  "pattern": "D2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "24|Count Reversals to Balance Expression": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Count Squares": {
+  "tier": "core",
+  "pattern": "J9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "38|Count String Occurrences in 2D Array": {
+  "tier": "core",
+  "pattern": "H6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "27|Count Total Set Bits Until N": {
+  "tier": "core",
+  "pattern": "J3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Count Triplets with Given Sum": {
+  "tier": "core",
+  "pattern": "B8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Count Triplets with Sum Less Than K": {
+  "tier": "core",
+  "pattern": "B8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Create Binary Tree from Parenthesized String": {
+  "tier": "core",
+  "pattern": "G3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|First Customer Without a Computer": {
+  "tier": "core",
+  "pattern": "I2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Cut Board into Squares": {
+  "tier": "core",
+  "pattern": "E6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Cyclically Rotate an Array": {
+  "tier": "core",
+  "pattern": "A1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Depth-First Search": {
+  "tier": "core",
+  "pattern": "H2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Defense of Kingdom": {
+  "tier": "core",
+  "pattern": "B8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "02|Delete Duplicates": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "02|Delete Nodes Greater on the Right": {
+  "tier": "core",
+  "pattern": "A18",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "02|Deletion From Circular List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Detect Cycle in a Directed Graph": {
+  "tier": "core",
+  "pattern": "H2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "15|Detect Cycle in an Undirected Graph": {
+  "tier": "core",
+  "pattern": "H2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "02|Detect and Remove Loop in a Linked List": {
+  "tier": "core",
+  "pattern": "A4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "21|Diagonal Traversal of a Binary Tree": {
+  "tier": "core",
+  "pattern": "G6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Die Hard: Fire, Water and Air": {
+  "tier": "core",
+  "pattern": "H5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Dijkstra's Algorithm": {
+  "tier": "core",
+  "pattern": "H9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Dijkstra on a Unit-Weight Graph": {
+  "tier": "core",
+  "pattern": "H3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "17|Shortest Distance in a Binary Matrix": {
+  "tier": "core",
+  "pattern": "H6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Divide Two Integers Without Basic Operators": {
+  "tier": "core",
+  "pattern": "J3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Double Helix": {
+  "tier": "core",
+  "pattern": "A1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "02|Doubly Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "02|Find the Duplicate Number": {
+  "tier": "core",
+  "pattern": "A4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Duplicate Subtrees in a Binary Tree": {
+  "tier": "core",
+  "pattern": "G1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|Duplicate Characters in a String": {
+  "tier": "core",
+  "pattern": "I1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Egg Dropping Problem": {
+  "tier": "core",
+  "pattern": "E6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|EKO: Cutting Trees": {
+  "tier": "core",
+  "pattern": "B3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Maximum Equal Sum from Three Stacks": {
+  "tier": "core",
+  "pattern": "F4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Find Bridges in a Graph": {
+  "tier": "core",
+  "pattern": "H14",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Path of Length More Than K in a Graph": {
+  "tier": "core",
+  "pattern": "H2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Median of a BST": {
+  "tier": "core",
+  "pattern": "G4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Number of Islands": {
+  "tier": "core",
+  "pattern": "H6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "02|Find Pairs with a Given Sum in a Doubly Linked List": {
+  "tier": "core",
+  "pattern": "A1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|Find the Repeating and Missing Number": {
+  "tier": "core",
+  "pattern": "A13",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|First and Last Position in a Sorted Array": {
+  "tier": "core",
+  "pattern": "B1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "03|First Negative Number in Every Window of Size K": {
+  "tier": "core",
+  "pattern": "A6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|First Non-Repeating Character": {
+  "tier": "core",
+  "pattern": "I1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Flatten BST into a Sorted Linked List": {
+  "tier": "core",
+  "pattern": "G10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Flatten Binary Tree into a Linked List": {
+  "tier": "core",
+  "pattern": "G10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "02|Flatten a Multilevel Linked List": {
+  "tier": "core",
+  "pattern": "C2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Minimum Flips to Make a Binary String Alternate": {
+  "tier": "core",
+  "pattern": "J3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Floyd-Warshall Algorithm": {
+  "tier": "core",
+  "pattern": "H11",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Four Sum": {
+  "tier": "core",
+  "pattern": "B8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Friend Pairing": {
+  "tier": "core",
+  "pattern": "D8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "26|Get Minimum in O(1)": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Gold Mine": {
+  "tier": "core",
+  "pattern": "E7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Graph": {
+  "tier": "core",
+  "pattern": "H1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Check if a Graph Is a Tree": {
+  "tier": "core",
+  "pattern": "H2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Heap": {
+  "tier": "core",
+  "pattern": "C1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "06|Huffman Encoding": {
+  "tier": "core",
+  "pattern": "F5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Inorder Traversal": {
+  "tier": "core",
+  "pattern": "G1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Insert at the Bottom of a Stack": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Intersection of Sorted Arrays": {
+  "tier": "core",
+  "pattern": "A1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Interleave the Halves of a Queue": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Intersection Point in a Linked List": {
+  "tier": "core",
+  "pattern": "A1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "24|Inversion Count": {
+  "tier": "core",
+  "pattern": "B7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "27|Check if a Number Is a Power of Two": {
+  "tier": "core",
+  "pattern": "J3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Check if a Tree Is a Heap": {
+  "tier": "core",
+  "pattern": "G2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Check if Two Trees Are Isomorphic": {
+  "tier": "core",
+  "pattern": "G1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "03|Smallest Window Containing All Characters of the String Itself": {
+  "tier": "core",
+  "pattern": "A7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Job Scheduling": {
+  "tier": "core",
+  "pattern": "F4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "25|Journey to the Moon": {
+  "tier": "core",
+  "pattern": "H8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|KMP Algorithm": {
+  "tier": "core",
+  "pattern": "J10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Knapsack": {
+  "tier": "core",
+  "pattern": "E1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Knapsack with Duplicate Items": {
+  "tier": "core",
+  "pattern": "E2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Knights Tour": {
+  "tier": "core",
+  "pattern": "D6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Kosaraju's Algorithm": {
+  "tier": "core",
+  "pattern": "H13",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|K Repeating Numbers": {
+  "tier": "core",
+  "pattern": "I1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Kruskal's Algorithm": {
+  "tier": "core",
+  "pattern": "H12",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Kth Ancestor": {
+  "tier": "core",
+  "pattern": "G7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "08|Kth Largest Element": {
+  "tier": "core",
+  "pattern": "C1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "08|Kth Largest Sum in a Contiguous Subarray": {
+  "tier": "core",
+  "pattern": "C1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "08|Kth Maximum Element": {
+  "tier": "core",
+  "pattern": "C1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Kth Permutation": {
+  "tier": "core",
+  "pattern": "D3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "08|Kth Smallest Element": {
+  "tier": "core",
+  "pattern": "B6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "07|Kth Smallest in Sorted Arrays": {
+  "tier": "core",
+  "pattern": "C2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "08|Kth Smallest and Largest Elements": {
+  "tier": "core",
+  "pattern": "C1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|LCS of 3 Strings": {
+  "tier": "core",
+  "pattern": "E3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "26|LRU Cache": {
+  "tier": "core",
+  "pattern": "I4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "31|Largest Area with Equal Number of 1s and 0s": {
+  "tier": "core",
+  "pattern": "A11",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Largest Independent Set in a Tree": {
+  "tier": "core",
+  "pattern": "E10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "31|Largest Rectangle with Sum Zero": {
+  "tier": "core",
+  "pattern": "A11",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Largest Square in a Matrix": {
+  "tier": "core",
+  "pattern": "E7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Maximum Subtree Sum": {
+  "tier": "core",
+  "pattern": "E10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Largest Number After At Most K Swaps": {
+  "tier": "core",
+  "pattern": "F7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Left View of a Binary Tree": {
+  "tier": "core",
+  "pattern": "G6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Longest Palindromic Substring": {
+  "tier": "core",
+  "pattern": "E5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Longest Path in a Weighted DAG": {
+  "tier": "core",
+  "pattern": "E12",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Longest Possible Route with Hurdles": {
+  "tier": "core",
+  "pattern": "D6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Longest Repeating Subsequence": {
+  "tier": "core",
+  "pattern": "E3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Longest Subsequence with Difference 1": {
+  "tier": "core",
+  "pattern": "E4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Lowest Common Ancestor": {
+  "tier": "core",
+  "pattern": "G7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Five Major Sorting Algorithms": {
+  "tier": "core",
+  "pattern": "B7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Make Palindrome by Adding Characters at Front": {
+  "tier": "core",
+  "pattern": "J10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "25|Make Wired Connections": {
+  "tier": "core",
+  "pattern": "H8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Maximum Absolute Difference in Pairs": {
+  "tier": "core",
+  "pattern": "B8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Maximum Profit with At Most Two Stock Transactions": {
+  "tier": "core",
+  "pattern": "E8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "31|Maximum Difference of 0s and 1s in a Binary String": {
+  "tier": "core",
+  "pattern": "A17",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "03|Maximum in Each Window of Size K": {
+  "tier": "core",
+  "pattern": "A9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Maximum Length Chain of Pairs": {
+  "tier": "core",
+  "pattern": "F1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Maximum Minimum Candies": {
+  "tier": "core",
+  "pattern": "B3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "30|Maximum Rectangle Area in Histogram": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "30|Maximal Rectangle": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Buy Maximum Stocks with K Money": {
+  "tier": "core",
+  "pattern": "F4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Maximum Product Subarray": {
+  "tier": "core",
+  "pattern": "A17",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Maximum Sum Subsequence with No Three Consecutive Elements": {
+  "tier": "core",
+  "pattern": "E8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Maximum Sum After K Negations": {
+  "tier": "core",
+  "pattern": "F4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Maximize Sum of Element Times Index": {
+  "tier": "core",
+  "pattern": "F4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Maximum Sum Increasing Subsequence": {
+  "tier": "core",
+  "pattern": "E4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Maximum Sum Such That No Two Elements Are Adjacent": {
+  "tier": "core",
+  "pattern": "E8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "32|Maximum Sum Rectangle": {
+  "tier": "core",
+  "pattern": "A17",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Maximum Sum Subarray": {
+  "tier": "core",
+  "pattern": "A17",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Maximum Trains for Which Stoppage Can Be Provided": {
+  "tier": "core",
+  "pattern": "F1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "17|Maximum Value of a Specific Pair in a Matrix": {
+  "tier": "core",
+  "pattern": "E7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Maximum Number of Segments Cut from a Rod": {
+  "tier": "core",
+  "pattern": "E2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Median of Two Sorted Arrays of Equal Size": {
+  "tier": "core",
+  "pattern": "B4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "06|Find Median from a Running Stream": {
+  "tier": "core",
+  "pattern": "C3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Find the Median in a Row-Wise Sorted Matrix": {
+  "tier": "core",
+  "pattern": "B3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "07|Merge K Sorted Arrays": {
+  "tier": "core",
+  "pattern": "C2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|In-Place Merge Sort": {
+  "tier": "core",
+  "pattern": "B7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Merge Sort for a Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "07|Merge Two Sorted Arrays": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Merge Two Binary Search Trees": {
+  "tier": "core",
+  "pattern": "G4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "08|Merge Two Binary Heaps": {
+  "tier": "core",
+  "pattern": "G10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Middle Element of a Stack": {
+  "tier": "core",
+  "pattern": "I5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Middle of Three Numbers": {
+  "tier": "core",
+  "pattern": "J9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Minimum Cash Flow": {
+  "tier": "core",
+  "pattern": "D5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Minimize Cash Flow Using a Graph": {
+  "tier": "core",
+  "pattern": "D5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Minimum Cost to Fill a Bag with a Given Weight": {
+  "tier": "core",
+  "pattern": "E2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Minimum Difference Between Tower Heights": {
+  "tier": "core",
+  "pattern": "F4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Minimum Distance Between Two Nodes in a Binary Tree": {
+  "tier": "core",
+  "pattern": "G7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Minimum Edges to Reverse for a Source-to-Destination Path": {
+  "tier": "core",
+  "pattern": "H3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Minimum Element in an Array in Linear Time": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Minimum Number of Jumps to Reach the End": {
+  "tier": "core",
+  "pattern": "F2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Minimum Jumps Required to Reach the End": {
+  "tier": "core",
+  "pattern": "F2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Minimum and Maximum Elements in an Array": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Minimum Number of Coins": {
+  "tier": "core",
+  "pattern": "E2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Minimum Number of Platforms": {
+  "tier": "core",
+  "pattern": "F4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "03|Minimum Removals to Get Difference at Most K": {
+  "tier": "core",
+  "pattern": "A7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "37|Minimum Steps to Reach Target Using a Knight": {
+  "tier": "core",
+  "pattern": "H6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Minimum Sum of Two Numbers Formed from Digits": {
+  "tier": "core",
+  "pattern": "F4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Minimum Swaps to Convert a Binary Tree to a BST": {
+  "tier": "core",
+  "pattern": "G1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Minimum Swaps to Balance Brackets": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "14|Minimum Swaps to Sort": {
+  "tier": "core",
+  "pattern": "A13",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "03|Minimum Swaps to Bring All Elements at Most K Together": {
+  "tier": "core",
+  "pattern": "A6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Minimum Time Taken by Each Job with Two Workers": {
+  "tier": "core",
+  "pattern": "E1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Mirror a Binary Tree": {
+  "tier": "core",
+  "pattern": "G10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Mobile Numeric Keyboard": {
+  "tier": "core",
+  "pattern": "E8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Morris Traversal": {
+  "tier": "core",
+  "pattern": "G1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Move Negative Numbers to the Beginning": {
+  "tier": "core",
+  "pattern": "A3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Multiply Two Linked Lists": {
+  "tier": "core",
+  "pattern": "A14",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "26|Implement N Queues in One Array": {
+  "tier": "core",
+  "pattern": "I6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Number of Conflicts": {
+  "tier": "core",
+  "pattern": "A20",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Number of Triangles from Sticks": {
+  "tier": "core",
+  "pattern": "B8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Search in a Sorted 2D Matrix": {
+  "tier": "core",
+  "pattern": "B1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "26|Implement N Stacks in One Array": {
+  "tier": "core",
+  "pattern": "I6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Nth Root of an Integer": {
+  "tier": "core",
+  "pattern": "B3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Strings from a Numeric Pad": {
+  "tier": "core",
+  "pattern": "D3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Oliver and Bob Game": {
+  "tier": "core",
+  "pattern": "G7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Optimal Strategy for a Game": {
+  "tier": "core",
+  "pattern": "E6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "26|Page Faults with LRU Replacement": {
+  "tier": "core",
+  "pattern": "I4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Painter Partition Problem": {
+  "tier": "core",
+  "pattern": "B3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Count Pairs with Difference Less Than K": {
+  "tier": "core",
+  "pattern": "B8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Palindrome Checker": {
+  "tier": "core",
+  "pattern": "A1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Palindromic Sequences": {
+  "tier": "core",
+  "pattern": "E5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Palindromic Partitioning": {
+  "tier": "core",
+  "pattern": "D7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Parenthesis Checker": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Partition into Sum K": {
+  "tier": "core",
+  "pattern": "E2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Permutations": {
+  "tier": "core",
+  "pattern": "D3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Permutations of a String": {
+  "tier": "core",
+  "pattern": "D3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Pick Up Chicks": {
+  "tier": "core",
+  "pattern": "F4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "27|Position of the Only Set Bit": {
+  "tier": "core",
+  "pattern": "J3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Possible Palindromic Partition": {
+  "tier": "core",
+  "pattern": "E5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Possible Paths in a Matrix": {
+  "tier": "core",
+  "pattern": "E7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Postorder Traversal": {
+  "tier": "core",
+  "pattern": "G1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Predecessor and Successor in a BST": {
+  "tier": "core",
+  "pattern": "G4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Preorder Traversal": {
+  "tier": "core",
+  "pattern": "G1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "30|Previous Smaller Element": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "40|Prim's Algorithm": {
+  "tier": "core",
+  "pattern": "H12",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Print All Duplicates in a Tree": {
+  "tier": "core",
+  "pattern": "G1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Print All K-Sum Paths": {
+  "tier": "core",
+  "pattern": "G5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Print K-Sum Paths": {
+  "tier": "core",
+  "pattern": "G5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Product Array Puzzle": {
+  "tier": "core",
+  "pattern": "A18",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Implement a Queue": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Queue Using Two Stacks": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Efficient Quick Sort": {
+  "tier": "core",
+  "pattern": "A3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Quick Sort on a Linked List": {
+  "tier": "core",
+  "pattern": "A3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Rabin-Karp Algorithm": {
+  "tier": "core",
+  "pattern": "J10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Reach a Given Score (3, 5, 10)": {
+  "tier": "core",
+  "pattern": "E2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Rearrange in Alternating Order": {
+  "tier": "core",
+  "pattern": "B8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|Rearrange Characters": {
+  "tier": "core",
+  "pattern": "I1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Recursive Reverse": {
+  "tier": "core",
+  "pattern": "A1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Redundant Parentheses": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Remove Duplicates from a Sorted Array": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|Remove Duplicates from an Unsorted Array": {
+  "tier": "core",
+  "pattern": "I2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "16|Replace with Least Greater Element": {
+  "tier": "core",
+  "pattern": "B1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Reverse a Doubly Linked List": {
+  "tier": "core",
+  "pattern": "A14",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Reverse a Doubly Linked List in K Groups": {
+  "tier": "core",
+  "pattern": "A14",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Reverse the First K Elements of a Queue": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Reverse Linked List in Groups of K": {
+  "tier": "core",
+  "pattern": "A14",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "21|Reverse Level Order Traversal": {
+  "tier": "core",
+  "pattern": "G2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Reverse a Queue Recursively": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|Roman to Decimal": {
+  "tier": "core",
+  "pattern": "I1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "17|Rotate Matrix 90 Degrees Clockwise": {
+  "tier": "core",
+  "pattern": "A18",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Rotate Doubly Linked List": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "28|Rotation Checker": {
+  "tier": "core",
+  "pattern": "J10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Roti Prata": {
+  "tier": "core",
+  "pattern": "B3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Rotten Oranges": {
+  "tier": "core",
+  "pattern": "H3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "17|Row with Maximum Ones": {
+  "tier": "core",
+  "pattern": "B1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "09|Search in an Almost Sorted Array": {
+  "tier": "core",
+  "pattern": "B1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "17|Search in a Matrix": {
+  "tier": "core",
+  "pattern": "B1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "06|Second Most Repeated Character": {
+  "tier": "core",
+  "pattern": "C1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Segregate Even and Odd Numbers": {
+  "tier": "core",
+  "pattern": "A3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "05|Shift Last Element to Front": {
+  "tier": "core",
+  "pattern": "A15",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "22|Shortest Unique Prefix": {
+  "tier": "core",
+  "pattern": "G8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "19|Shortest Safe Path Without Landmines": {
+  "tier": "core",
+  "pattern": "H3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Check If a String Is a Shuffle of Two Strings": {
+  "tier": "core",
+  "pattern": "E3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Smallest Number With Sum of Digits": {
+  "tier": "core",
+  "pattern": "F7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Smallest Subset With Sum Greater Than the Rest": {
+  "tier": "core",
+  "pattern": "F4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "31|Smallest Sum Contiguous Subarray": {
+  "tier": "core",
+  "pattern": "A17",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "03|Smallest Window Substring": {
+  "tier": "core",
+  "pattern": "A8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "37|Snake and Ladder": {
+  "tier": "core",
+  "pattern": "H5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Sort 0, 1 and 2": {
+  "tier": "core",
+  "pattern": "A3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "27|Sort Array by Count of Set Bits": {
+  "tier": "core",
+  "pattern": "J3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "07|Sort a K-Sorted Doubly Linked List": {
+  "tier": "core",
+  "pattern": "C2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Sort a Stack": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "11|Split Binary String": {
+  "tier": "core",
+  "pattern": "F7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "02|Split a Circular Linked List Into Two Halves": {
+  "tier": "core",
+  "pattern": "A5",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "27|Square a Number Without Basic Operators": {
+  "tier": "core",
+  "pattern": "J3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Implement a Stack": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Implement a Stack Using a Linked List": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Stack Permutation": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Implement a Stack Using a Deque": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Implement a Stack Using Two Queues": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "02|Find the Starting Point of a Loop in a Linked List": {
+  "tier": "core",
+  "pattern": "A4",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|Subset or Not": {
+  "tier": "core",
+  "pattern": "I2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "31|Subarray Zero Sum": {
+  "tier": "core",
+  "pattern": "A11",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Subset Sum": {
+  "tier": "core",
+  "pattern": "E1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "03|Sum of Maximum and Minimum of Each Window of Size K": {
+  "tier": "core",
+  "pattern": "A9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Three-Way Partition": {
+  "tier": "core",
+  "pattern": "A3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "15|Topological Sort": {
+  "tier": "core",
+  "pattern": "H7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "24|Transform A to B": {
+  "tier": "core",
+  "pattern": "I1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Travelling Salesman Problem": {
+  "tier": "core",
+  "pattern": "E9",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "20|Binary Tree to Doubly Linked List": {
+  "tier": "core",
+  "pattern": "G1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "22|Trie with Prefix End": {
+  "tier": "core",
+  "pattern": "G8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Triplet Sum in Array": {
+  "tier": "core",
+  "pattern": "B8",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Tug of War": {
+  "tier": "core",
+  "pattern": "D2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "27|Two Non-Repeating Numbers": {
+  "tier": "core",
+  "pattern": "J1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Two Stacks in One Array": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Union and Intersection of Arrays": {
+  "tier": "core",
+  "pattern": "A1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "23|Unique Rows in Boolean Matrix": {
+  "tier": "core",
+  "pattern": "I2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "12|Valid IP Addresses": {
+  "tier": "core",
+  "pattern": "D7",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "18|Longest Valid Substring": {
+  "tier": "core",
+  "pattern": "A10",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "24|Value to Index": {
+  "tier": "core",
+  "pattern": "I3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Vertex Cover Problem": {
+  "tier": "core",
+  "pattern": "J2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "29|Weighted Job Scheduling": {
+  "tier": "core",
+  "pattern": "B1",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Wildcard Pattern Matching": {
+  "tier": "core",
+  "pattern": "E3",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "31|Wine Trading in Gergovia": {
+  "tier": "core",
+  "pattern": "A11",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "13|Word Wrap": {
+  "tier": "core",
+  "pattern": "E6",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "31|Count Zero-Sum Subarrays": {
+  "tier": "core",
+  "pattern": "A11",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "21|Zigzag Tree Traversal": {
+  "tier": "core",
+  "pattern": "G2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 1: Rectangular Star Square": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 2: Right-Angled Star Triangle": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 3: Increasing Number Triangle": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 4: Row-Number Triangle": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 5: Inverted Right-Angled Star Triangle": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 6: Decreasing Number Triangle": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 7: Star Pyramid": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 8: Inverted Star Pyramid": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 9: Star Diamond": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 10: Half Diamond": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 11: Binary Triangle": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 12: Number Crown": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 13: Consecutive Number Triangle": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 14: Increasing Letter Triangle": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 15: Reverse Letter Triangle": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 16: Alpha Ramp": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 17: Alpha Hill Pyramid": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 18: Alpha Triangle": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 19: Symmetric Void with Shrinking Gap": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 20: Symmetric Void with Growing Gap": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 21: Hollow Star Square": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
+ },
+ "01|Pattern 22: Concentric Number Square": {
+  "tier": "core",
+  "pattern": "A2",
+  "reason": "Sheet problem (Striver/Love Babbar/Blind/NeetCode/Grind inclusion)"
  }
 }
