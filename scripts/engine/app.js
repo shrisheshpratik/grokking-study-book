@@ -921,7 +921,7 @@ function bindSolved() {
 
 /* ---------- search ---------- */
 let searchSel = 0;
-function openSearch() { $("#search-overlay").classList.add("open"); $("#search-input").value = ""; $("#search-input").focus(); runSearch(""); }
+function openSearch() { $("#topbar").classList.remove("tb-hidden"); $("#search-overlay").classList.add("open"); $("#search-input").value = ""; $("#search-input").focus(); runSearch(""); }
 function closeSearch() { $("#search-overlay").classList.remove("open"); }
 function runSearch(q) {
   q = q.trim().toLowerCase();
@@ -956,8 +956,8 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- in-app update check (Android APK builds only) ---------- */
-const APP_VERSION_CODE = 17;
-const APP_VERSION_NAME = "2.6";
+const APP_VERSION_CODE = 18;
+const APP_VERSION_NAME = "2.7";
 async function installUpdate(url) {
   const bar = document.querySelector(".app-update");
   const setStatus = t => { const s = bar && bar.querySelector(".upd-status"); if (s) s.textContent = t; };
@@ -1030,10 +1030,24 @@ $("#menu-btn").addEventListener("click", () => document.body.classList.toggle("n
 const _ms = $("#mnav-search");
 if (_ms) _ms.addEventListener("click", openSearch);
 const _rp = $("#read-progress");
-addEventListener("scroll", () => {
+const _tb = $("#topbar");
+let _lastY = 0, _tbTick = false;
+function _tbUpdate() {
+  _tbTick = false;
   const h = document.documentElement;
+  const y = h.scrollTop;
   const max = h.scrollHeight - h.clientHeight;
-  if (_rp) _rp.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + "%";
-}, { passive: true });
+  if (_rp) _rp.style.width = (max > 0 ? (y / max * 100) : 0) + "%";
+  if (_tb) {
+    _tb.classList.toggle("tb-scrolled", y > 8);
+    const dy = y - _lastY;
+    const forceShow = y < 72 || document.body.classList.contains("nav-open") || $("#search-overlay").classList.contains("open");
+    if (forceShow) _tb.classList.remove("tb-hidden");
+    else if (dy > 6) _tb.classList.add("tb-hidden");      // scrolling down: get out of the way
+    else if (dy < -6) _tb.classList.remove("tb-hidden");  // scrolling up: come back
+  }
+  _lastY = y;
+}
+addEventListener("scroll", () => { if (!_tbTick) { _tbTick = true; requestAnimationFrame(_tbUpdate); } }, { passive: true });
 checkForUpdate();
 render();
