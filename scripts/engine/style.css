@@ -58,7 +58,7 @@ a:hover { text-decoration: underline; }
   display: flex; flex-direction: column; z-index: 50;
   transition: transform .25s ease;
 }
-#sidebar .brand { padding: 18px 20px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+#sidebar .brand { padding: calc(18px + env(safe-area-inset-top, 0px)) 20px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
 #sidebar .brand .logo-mark { flex: 0 0 36px; height: 36px; border-radius: 10px; background: var(--grad); display: flex; align-items: center; justify-content: center; font-size: 17px; color: #06101c; box-shadow: 0 4px 16px rgba(56,189,248,.35); }
 #sidebar .brand .brand-txt { min-width: 0; }
 .ver-pill { display: inline-block; margin-top: 4px; font: 700 9.5px/1 var(--mono); letter-spacing: .08em; color: var(--violet); border: 1px solid rgba(167,139,250,.45); background: rgba(167,139,250,.1); padding: 3px 7px; border-radius: 999px; }
@@ -99,7 +99,7 @@ a:hover { text-decoration: underline; }
 #main { margin-left: var(--sidebar-w); min-height: 100vh; }
 #topbar {
   position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 14px;
-  padding: 12px 28px; background: rgba(7,11,18,.8); backdrop-filter: blur(12px);
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 28px 12px; background: rgba(7,11,18,.8); backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
 #menu-btn { display: none; background: var(--panel); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 16px; }
@@ -496,7 +496,7 @@ table.md tr:hover td { background: rgba(34,211,238,.03); }
   #mobile-nav a.active, #mobile-nav a.active .mi { color: #b7a8ff; }
   #mobile-nav a:hover { text-decoration: none; }
   #content { padding-bottom: 110px; }
-  #topbar { padding: 10px 12px; gap: 8px; }
+  #topbar { padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; gap: 8px; }
   #topbar .crumb, .gh-link { display: none; }
   #search-btn { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   #search-btn kbd { display: none; }

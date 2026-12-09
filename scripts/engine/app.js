@@ -915,8 +915,8 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- in-app update check (Android APK builds only) ---------- */
-const APP_VERSION_CODE = 4;
-const APP_VERSION_NAME = "1.3";
+const APP_VERSION_CODE = 5;
+const APP_VERSION_NAME = "1.4";
 async function installUpdate(url) {
   const bar = document.querySelector(".app-update");
   const setStatus = t => { const s = bar && bar.querySelector(".upd-status"); if (s) s.textContent = t; };
@@ -944,6 +944,14 @@ async function checkForUpdate() {
   try {
     if (!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) return;
     document.body.classList.add("native-app");
+    try {
+      const SB = window.Capacitor.Plugins && window.Capacitor.Plugins.StatusBar;
+      if (SB) {
+        const light = (window.Capacitor.StatusBarStyle && window.Capacitor.StatusBarStyle.Light) || "LIGHT";
+        if (SB.setStyle) await SB.setStyle({ style: light });
+        if (SB.setBackgroundColor) await SB.setBackgroundColor({ color: "#0a0c12" });
+      }
+    } catch (e) {}
     const res = await fetch("https://shrisheshpratik.github.io/grokking-study-book/version.json", { cache: "no-store" });
     if (!res.ok) return;
     const v = await res.json();
