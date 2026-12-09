@@ -42,6 +42,16 @@
   <a href="#/quiz" data-mnav="quiz"><span class="mi mi-q">?</span><span>Quiz</span></a>
   <a href="#/review" data-mnav="review"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5 V12 L15.5 14"/></svg><span>Review</span></a>
 </nav>
+<div id="floatnav" aria-label="Page navigation">
+  <button id="fn-jump" type="button" aria-label="Jump to a section">
+    <svg class="fn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+    <span id="fn-sec">Jump to section</span>
+  </button>
+  <button id="fn-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+</div>
+<div id="jump-sheet" role="dialog" aria-label="Jump to section"></div>
 <div id="search-overlay">
   <div id="search-box">
     <input id="search-input" placeholder="Search… (↑↓ navigate, Enter open, Esc close)" autocomplete="off">

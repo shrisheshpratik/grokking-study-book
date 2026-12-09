@@ -49,8 +49,11 @@ const modFor = id => {
 
 /* ---------- routing ---------- */
 const route = () => (location.hash || "#/").slice(1);
-function nav(r) { location.hash = "#" + r; }
+const SCROLL_MEM = {};          // route -> last scrollY, so back/forward returns you where you were
+let EXPECT_TOP = true;          // explicit link clicks start at top; browser back/forward restores
+function nav(r) { EXPECT_TOP = true; location.hash = "#" + r; }
 window.addEventListener("hashchange", () => render());
+document.addEventListener("click", e => { if (e.target.closest('a[href^="#/"]')) EXPECT_TOP = true; }, true);
 
 /* ---------- sidebar ---------- */
 function buildNav() {
@@ -339,7 +342,11 @@ function render() {
   buildOnpage();
   markActive();
   updateProgressPill();
-  window.scrollTo({ top: 0 });
+  const _saved = SCROLL_MEM[r];
+  if (EXPECT_TOP || _saved == null) window.scrollTo({ top: 0, behavior: "instant" });
+  else window.scrollTo({ top: _saved, behavior: "instant" });   // back/forward: resume where you were
+  EXPECT_TOP = false;
+  closeJump();
   document.title = crumb + " · Grokking Study Book";
 }
 const notFound = () => `<h1 class="page-title">Page not found</h1><p class="page-sub">Use the sidebar or search (Ctrl+K).</p>`;
@@ -905,6 +912,70 @@ function buildOnpage() {
   }, { rootMargin: "-70px 0px -60% 0px" });
   heads.forEach(h => window._spyObs.observe(h));
 }
+/* ---------- long-page navigation: jump cluster, jump sheet, section hop ---------- */
+let CUR_SEC = null;
+function pageHeads() { return $$("#content h2[id]"); }
+function curHead() {
+  let cur = null;
+  for (const h of pageHeads()) { if (h.getBoundingClientRect().top <= 110) cur = h; else break; }
+  return cur;
+}
+function hopSection(dir) {
+  const heads = pageHeads();
+  if (!heads.length) return;
+  const i = heads.indexOf(curHead());
+  if (dir > 0) {
+    const t = heads[i + 1];
+    if (t) t.scrollIntoView({ behavior: "smooth" });
+    else window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+  } else if (i <= 0) window.scrollTo({ top: 0, behavior: "smooth" });
+  else heads[i - 1].scrollIntoView({ behavior: "smooth" });
+}
+function jumpTo(id) {
+  if (id === "__top") window.scrollTo({ top: 0, behavior: "smooth" });
+  else if (id === "__bottom") window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+  else document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+}
+function jumpSheetHTML() {
+  const heads = pageHeads();
+  const rows = [`<button class="js-item js-end" data-jump="__top" type="button">↑&nbsp; Top of page</button>`]
+    .concat(heads.map(h => `<button class="js-item ${h.id === CUR_SEC ? "active" : ""}" data-jump="${h.id}" type="button">${esc(h.textContent.replace(/#$/, "").trim().replace(/^\d+\s*/, ""))}</button>`))
+    .concat([`<button class="js-item js-end" data-jump="__bottom" type="button">↓&nbsp; Bottom of page</button>`]);
+  return `<div class="js-head"><b>Jump to</b><span class="js-kbd">Alt ↑/↓ hop · Esc close</span></div>` + rows.join("");
+}
+function openJump() {
+  const s = $("#jump-sheet");
+  s.innerHTML = jumpSheetHTML();
+  s.classList.add("open");
+  $$(".js-item", s).forEach(b => b.addEventListener("click", () => { jumpTo(b.dataset.jump); closeJump(); }));
+  s.querySelector(".js-item.active")?.scrollIntoView({ block: "nearest" });
+}
+function closeJump() { $("#jump-sheet")?.classList.remove("open"); }
+function updateFloatnav(y) {
+  const fn = $("#floatnav");
+  if (!fn) return;
+  const cur = curHead();
+  CUR_SEC = cur ? cur.id : null;
+  const lbl = $("#fn-sec");
+  if (lbl) lbl.textContent = cur ? cur.textContent.replace(/#$/, "").trim().replace(/^\d+\s*/, "") : "Jump to section";
+  fn.classList.toggle("show", y > 480);
+}
+function bindFloatnav() {
+  $("#fn-jump")?.addEventListener("click", () => {
+    $("#jump-sheet").classList.contains("open") ? closeJump() : openJump();
+  });
+  $("#fn-top")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.addEventListener("click", e => {
+    if ($("#jump-sheet").classList.contains("open") && !e.target.closest("#jump-sheet") && !e.target.closest("#fn-jump")) closeJump();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeJump();
+    if (e.altKey && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      e.preventDefault();
+      hopSection(e.key === "ArrowDown" ? 1 : -1);
+    }
+  });
+}
 function bindSolved() {
   $$("[data-solved]").forEach(b => {
     if (b.dataset.bound) return;
@@ -956,8 +1027,8 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- in-app update check (Android APK builds only) ---------- */
-const APP_VERSION_CODE = 18;
-const APP_VERSION_NAME = "2.7";
+const APP_VERSION_CODE = 19;
+const APP_VERSION_NAME = "2.8";
 async function installUpdate(url) {
   const bar = document.querySelector(".app-update");
   const setStatus = t => { const s = bar && bar.querySelector(".upd-status"); if (s) s.textContent = t; };
@@ -1029,6 +1100,7 @@ $("#search-input").addEventListener("input", e => runSearch(e.target.value));
 $("#menu-btn").addEventListener("click", () => document.body.classList.toggle("nav-open"));
 const _ms = $("#mnav-search");
 if (_ms) _ms.addEventListener("click", openSearch);
+bindFloatnav();
 const _rp = $("#read-progress");
 const _tb = $("#topbar");
 let _lastY = 0, _tbTick = false;
@@ -1038,6 +1110,8 @@ function _tbUpdate() {
   const y = h.scrollTop;
   const max = h.scrollHeight - h.clientHeight;
   if (_rp) _rp.style.width = (max > 0 ? (y / max * 100) : 0) + "%";
+  SCROLL_MEM[route()] = y;
+  updateFloatnav(y);
   if (_tb) {
     _tb.classList.toggle("tb-scrolled", y > 8);
     const dy = y - _lastY;

@@ -623,6 +623,79 @@ a.chip:hover { text-decoration: none; transform: translateY(-1px); border-color:
 @media (min-width: 900px) {
   .cover-title { font-size: 60px; }
 }
+
+/* ============ v2.8 long-page navigation ============
+   Floating jump cluster + jump sheet: never scroll a long page by hand. */
+#floatnav {
+  position: fixed; right: 22px; bottom: 22px; z-index: 60;
+  display: flex; align-items: center; gap: 8px;
+  opacity: 0; transform: translateY(16px); pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+}
+#floatnav.show { opacity: 1; transform: none; pointer-events: auto; }
+#fn-jump {
+  display: flex; align-items: center; gap: 8px; max-width: min(320px, 52vw);
+  background: rgba(17,14,25,.88); backdrop-filter: blur(12px);
+  border: 1px solid rgba(139,92,246,.4); color: var(--text);
+  border-radius: 999px; padding: 10px 16px; cursor: pointer;
+  font: 600 12.5px/1 var(--sans);
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  transition: border-color .15s, transform .15s;
+}
+#fn-jump:hover { border-color: rgba(139,92,246,.75); transform: translateY(-1px); }
+#fn-jump:active { transform: scale(.97); }
+#fn-jump .fn-ico { flex: 0 0 auto; width: 14px; height: 14px; color: #c4b5fd; }
+#fn-sec { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#fn-top {
+  flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(17,14,25,.88); backdrop-filter: blur(12px);
+  border: 1px solid var(--border2); color: var(--text2); cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  transition: border-color .15s, color .15s, transform .15s;
+}
+#fn-top svg { width: 16px; height: 16px; }
+#fn-top:hover { border-color: rgba(139,92,246,.75); color: #c4b5fd; transform: translateY(-1px); }
+#fn-top:active { transform: scale(.94); }
+
+#jump-sheet {
+  position: fixed; right: 22px; bottom: 76px; z-index: 61;
+  width: min(360px, calc(100vw - 24px)); max-height: min(62vh, 540px);
+  overflow-y: auto; overscroll-behavior: contain;
+  background: rgba(15,12,22,.94); backdrop-filter: blur(16px);
+  border: 1px solid rgba(139,92,246,.35); border-radius: 16px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.6), 0 0 0 1px rgba(139,92,246,.1);
+  padding: 8px;
+  opacity: 0; transform: translateY(10px) scale(.97); transform-origin: bottom right;
+  pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+}
+#jump-sheet.open { opacity: 1; transform: none; pointer-events: auto; }
+.js-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 8px 10px 8px; }
+.js-head b { font: 700 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #c4b5fd; }
+.js-kbd { font: 500 10.5px/1 var(--mono); color: var(--text3); white-space: nowrap; }
+.js-item {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  background: none; border: 0; border-left: 2px solid transparent;
+  color: var(--text2); font: 500 13px/1.4 var(--sans);
+  padding: 8px 10px; border-radius: 9px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  transition: background .12s, color .12s;
+}
+.js-item:hover { background: var(--panel2); color: var(--text); }
+.js-item.active { background: rgba(139,92,246,.14); border-left-color: #8b5cf6; color: var(--text); }
+.js-item.js-end { color: var(--text3); font-weight: 600; }
+.js-item.js-end:hover { color: #c4b5fd; }
+
+@media (max-width: 900px) {
+  #floatnav { right: 12px; bottom: calc(64px + env(safe-area-inset-bottom, 0px) + 10px); }
+  #fn-jump { max-width: 62vw; padding: 9px 14px; }
+  #jump-sheet {
+    left: 12px; right: 12px; width: auto;
+    bottom: calc(118px + env(safe-area-inset-bottom, 0px));
+    max-height: 52vh; transform-origin: bottom center;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -657,6 +730,16 @@ a.chip:hover { text-decoration: none; transform: translateY(-1px); border-color:
   <a href="#/quiz" data-mnav="quiz"><span class="mi mi-q">?</span><span>Quiz</span></a>
   <a href="#/review" data-mnav="review"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5 V12 L15.5 14"/></svg><span>Review</span></a>
 </nav>
+<div id="floatnav" aria-label="Page navigation">
+  <button id="fn-jump" type="button" aria-label="Jump to a section">
+    <svg class="fn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+    <span id="fn-sec">Jump to section</span>
+  </button>
+  <button id="fn-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+</div>
+<div id="jump-sheet" role="dialog" aria-label="Jump to section"></div>
 <div id="search-overlay">
   <div id="search-box">
     <input id="search-input" placeholder="Search… (↑↓ navigate, Enter open, Esc close)" autocomplete="off">
@@ -717,8 +800,11 @@ const modFor = id => {
 
 /* ---------- routing ---------- */
 const route = () => (location.hash || "#/").slice(1);
-function nav(r) { location.hash = "#" + r; }
+const SCROLL_MEM = {};          // route -> last scrollY, so back/forward returns you where you were
+let EXPECT_TOP = true;          // explicit link clicks start at top; browser back/forward restores
+function nav(r) { EXPECT_TOP = true; location.hash = "#" + r; }
 window.addEventListener("hashchange", () => render());
+document.addEventListener("click", e => { if (e.target.closest('a[href^="#/"]')) EXPECT_TOP = true; }, true);
 
 /* ---------- sidebar ---------- */
 function buildNav() {
@@ -1007,7 +1093,11 @@ function render() {
   buildOnpage();
   markActive();
   updateProgressPill();
-  window.scrollTo({ top: 0 });
+  const _saved = SCROLL_MEM[r];
+  if (EXPECT_TOP || _saved == null) window.scrollTo({ top: 0, behavior: "instant" });
+  else window.scrollTo({ top: _saved, behavior: "instant" });   // back/forward: resume where you were
+  EXPECT_TOP = false;
+  closeJump();
   document.title = crumb + " · Grokking Study Book";
 }
 const notFound = () => `<h1 class="page-title">Page not found</h1><p class="page-sub">Use the sidebar or search (Ctrl+K).</p>`;
@@ -1573,6 +1663,70 @@ function buildOnpage() {
   }, { rootMargin: "-70px 0px -60% 0px" });
   heads.forEach(h => window._spyObs.observe(h));
 }
+/* ---------- long-page navigation: jump cluster, jump sheet, section hop ---------- */
+let CUR_SEC = null;
+function pageHeads() { return $$("#content h2[id]"); }
+function curHead() {
+  let cur = null;
+  for (const h of pageHeads()) { if (h.getBoundingClientRect().top <= 110) cur = h; else break; }
+  return cur;
+}
+function hopSection(dir) {
+  const heads = pageHeads();
+  if (!heads.length) return;
+  const i = heads.indexOf(curHead());
+  if (dir > 0) {
+    const t = heads[i + 1];
+    if (t) t.scrollIntoView({ behavior: "smooth" });
+    else window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+  } else if (i <= 0) window.scrollTo({ top: 0, behavior: "smooth" });
+  else heads[i - 1].scrollIntoView({ behavior: "smooth" });
+}
+function jumpTo(id) {
+  if (id === "__top") window.scrollTo({ top: 0, behavior: "smooth" });
+  else if (id === "__bottom") window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+  else document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+}
+function jumpSheetHTML() {
+  const heads = pageHeads();
+  const rows = [`<button class="js-item js-end" data-jump="__top" type="button">↑&nbsp; Top of page</button>`]
+    .concat(heads.map(h => `<button class="js-item ${h.id === CUR_SEC ? "active" : ""}" data-jump="${h.id}" type="button">${esc(h.textContent.replace(/#$/, "").trim().replace(/^\d+\s*/, ""))}</button>`))
+    .concat([`<button class="js-item js-end" data-jump="__bottom" type="button">↓&nbsp; Bottom of page</button>`]);
+  return `<div class="js-head"><b>Jump to</b><span class="js-kbd">Alt ↑/↓ hop · Esc close</span></div>` + rows.join("");
+}
+function openJump() {
+  const s = $("#jump-sheet");
+  s.innerHTML = jumpSheetHTML();
+  s.classList.add("open");
+  $$(".js-item", s).forEach(b => b.addEventListener("click", () => { jumpTo(b.dataset.jump); closeJump(); }));
+  s.querySelector(".js-item.active")?.scrollIntoView({ block: "nearest" });
+}
+function closeJump() { $("#jump-sheet")?.classList.remove("open"); }
+function updateFloatnav(y) {
+  const fn = $("#floatnav");
+  if (!fn) return;
+  const cur = curHead();
+  CUR_SEC = cur ? cur.id : null;
+  const lbl = $("#fn-sec");
+  if (lbl) lbl.textContent = cur ? cur.textContent.replace(/#$/, "").trim().replace(/^\d+\s*/, "") : "Jump to section";
+  fn.classList.toggle("show", y > 480);
+}
+function bindFloatnav() {
+  $("#fn-jump")?.addEventListener("click", () => {
+    $("#jump-sheet").classList.contains("open") ? closeJump() : openJump();
+  });
+  $("#fn-top")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.addEventListener("click", e => {
+    if ($("#jump-sheet").classList.contains("open") && !e.target.closest("#jump-sheet") && !e.target.closest("#fn-jump")) closeJump();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeJump();
+    if (e.altKey && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      e.preventDefault();
+      hopSection(e.key === "ArrowDown" ? 1 : -1);
+    }
+  });
+}
 function bindSolved() {
   $$("[data-solved]").forEach(b => {
     if (b.dataset.bound) return;
@@ -1624,8 +1778,8 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- in-app update check (Android APK builds only) ---------- */
-const APP_VERSION_CODE = 18;
-const APP_VERSION_NAME = "2.7";
+const APP_VERSION_CODE = 19;
+const APP_VERSION_NAME = "2.8";
 async function installUpdate(url) {
   const bar = document.querySelector(".app-update");
   const setStatus = t => { const s = bar && bar.querySelector(".upd-status"); if (s) s.textContent = t; };
@@ -1697,6 +1851,7 @@ $("#search-input").addEventListener("input", e => runSearch(e.target.value));
 $("#menu-btn").addEventListener("click", () => document.body.classList.toggle("nav-open"));
 const _ms = $("#mnav-search");
 if (_ms) _ms.addEventListener("click", openSearch);
+bindFloatnav();
 const _rp = $("#read-progress");
 const _tb = $("#topbar");
 let _lastY = 0, _tbTick = false;
@@ -1706,6 +1861,8 @@ function _tbUpdate() {
   const y = h.scrollTop;
   const max = h.scrollHeight - h.clientHeight;
   if (_rp) _rp.style.width = (max > 0 ? (y / max * 100) : 0) + "%";
+  SCROLL_MEM[route()] = y;
+  updateFloatnav(y);
   if (_tb) {
     _tb.classList.toggle("tb-scrolled", y > 8);
     const dy = y - _lastY;
