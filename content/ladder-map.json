@@ -3775,7 +3775,8 @@
   "reason": "Subset-sum feasibility variant of 0/1."
  },
  "13|Counting Bits": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "D8",
   "reason": "Bit-count recurrence; not core rung."
  },
  "13|01 Matrix": {
@@ -3798,11 +3799,13 @@
   "reason": "Canonical combination-sum backtracking."
  },
  "13|Word Break": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "D8",
   "reason": "Canonical prefix segmentation DP."
  },
  "13|Palindromic Substrings": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "E5",
   "reason": "Substring counting variant of palindrome DP."
  },
  "13|Longest Common Subsequence": {
@@ -5963,7 +5966,8 @@
   "reason": "Canonical in-place zero-row/col marking"
  },
  "17|Rotate Image": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "A18",
   "reason": "Untagged in-place transform"
  },
  "17|Spiral Matrix": {
@@ -6294,7 +6298,8 @@
   "reason": "not a minimal core ladder pick"
  },
  "18|Valid Parentheses": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "A10",
   "reason": "not a minimal core ladder pick"
  },
  "18|Decode String": {
@@ -8546,7 +8551,8 @@
   "reason": "canonical palindrome parity via frequencies"
  },
  "24|Valid Anagram": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "I1",
   "reason": "canonical multiset equality check"
  },
  "24|Design Tic-Tac-Toe": {
@@ -8554,7 +8560,8 @@
   "reason": "game-specific counters not minimal"
  },
  "24|Group Anagrams": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "I1",
   "reason": "canonical anagram grouping by signature"
  },
  "24|Maximum Frequency Stack": {
@@ -10073,7 +10080,8 @@
   "reason": "Duplicate of two-singleton split"
  },
  "27|Encode and Decode Strings": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "J3",
   "reason": "Design problem, no bit pattern"
  },
  "27|Reverse Bits": {
@@ -11583,7 +11591,8 @@
   "reason": "Multi-concept; Rotting Oranges cleaner"
  },
  "29|Number of Connected Components in an Undirected Graph": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "H2",
   "reason": "Paid edge-list near-dup of Provinces"
  },
  "29|Median of Two Sorted Arrays": {
@@ -11597,7 +11606,8 @@
   "reason": "Classic reverse border reachability"
  },
  "29|Contains Duplicate": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "I2",
   "reason": "Canonical hash-set existence check"
  },
  "29|Maximum Subarray": {
@@ -11606,7 +11616,8 @@
   "reason": "Canonical Kadane's algorithm"
  },
  "29|Two Sum": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "I1",
   "reason": "Canonical complement hash map"
  },
  "29|Find Minimum in Rotated Sorted Array": {
@@ -11630,7 +11641,8 @@
   "reason": "Canonical monotonic stack"
  },
  "29|Subtree of Another Tree": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "G1",
   "reason": "Builds on Same Tree"
  },
  "29|Sort List": {
@@ -11638,7 +11650,8 @@
   "reason": "Harder variant of Merge Two Sorted"
  },
  "29|Number of 1 Bits": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "J3",
   "reason": "Canonical n&(n-1) popcount"
  },
  "29|Container with Most Water": {
@@ -11659,7 +11672,8 @@
   "reason": "Niche DAG memoization"
  },
  "29|Product of Array Except Self": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "A18",
   "reason": "Canonical two-pass prefix/suffix"
  },
  "29|Longest Increasing Subsequence": {
@@ -11668,7 +11682,8 @@
   "reason": "Canonical patience sorting LIS"
  },
  "29|Sum of Two Integers": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "J3",
   "reason": "Bitwise add variant of J3"
  },
  "29|Majority Element": {
@@ -11677,7 +11692,8 @@
   "reason": "Canonical Boyer-Moore vote"
  },
  "29|Unique Paths": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "E7",
   "reason": "Canonical grid path DP"
  },
  "29|Longest Palindromic Substring": {
@@ -11709,7 +11725,8 @@
   "reason": "Canonical greedy change making"
  },
  "29|House Robber": {
-  "tier": "extended",
+  "tier": "core",
+  "pattern": "E8",
   "reason": "Canonical state-machine DP"
  },
  "29|Find All Numbers Disappeared in an Array": {
