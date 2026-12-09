@@ -11,9 +11,10 @@ $root = Join-Path $PSScriptRoot '..'
 Set-Location $root
 $gh = "C:\Program Files\GitHub CLI\gh.exe"
 
-# 1) Bump embedded app version so the update checker compares correctly
+# 1) Bump embedded app version so the update checker compares correctly (write WITHOUT BOM — Gradle/JS chokes on BOM)
 $appJs = Join-Path $root 'scripts\engine\app.js'
-(Get-Content $appJs -Raw) -replace 'const APP_VERSION_CODE = \d+;', "const APP_VERSION_CODE = $VersionCode;" -replace 'const APP_VERSION_NAME = "[^"]+";', "const APP_VERSION_NAME = `"$VersionName`";" | Set-Content $appJs -Encoding UTF8
+$appContent = (Get-Content $appJs -Raw -Encoding UTF8) -replace 'const APP_VERSION_CODE = \d+;', "const APP_VERSION_CODE = $VersionCode;" -replace 'const APP_VERSION_NAME = "[^"]+";', "const APP_VERSION_NAME = `"$VersionName`";"
+[System.IO.File]::WriteAllText($appJs, $appContent, (New-Object System.Text.UTF8Encoding $false))
 
 # 2) Build site -> sync into APK www
 node scripts\build.mjs
@@ -22,9 +23,10 @@ Push-Location mobile
 npx cap sync android
 Pop-Location
 
-# 3) Stamp gradle versions
+# 3) Stamp gradle versions (no BOM — Gradle fails on BOM)
 $gradle = Join-Path $root 'mobile\android\app\build.gradle'
-(Get-Content $gradle -Raw) -replace 'versionCode \d+', "versionCode $VersionCode" -replace 'versionName "[^"]+"', "versionName `"$VersionName`"" | Set-Content $gradle -Encoding UTF8
+$gradleContent = (Get-Content $gradle -Raw -Encoding UTF8) -replace 'versionCode \d+', "versionCode $VersionCode" -replace 'versionName "[^"]+"', "versionName `"$VersionName`""
+[System.IO.File]::WriteAllText($gradle, $gradleContent, (New-Object System.Text.UTF8Encoding $false))
 
 # 4) Toolchain env + release build
 $jdk = Get-ChildItem "C:\Program Files\Eclipse Adoptium" -Directory | Sort-Object Name -Descending | Select-Object -First 1
