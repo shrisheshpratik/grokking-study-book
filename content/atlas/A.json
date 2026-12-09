@@ -70,7 +70,7 @@
           "why": "Mirrored positions are exactly the converging shape; no reversed copy and no extra memory."
         }
       ],
-      "cue": "Sorted pair sum → squeeze from both ends, cross off the side that cannot work.",
+      "cue": "If the two end books add up too small, cross off the left book.",
       "keys": [
         "sorted",
         "two ends",
@@ -78,7 +78,7 @@
         "one pass"
       ],
       "mnemonic": "Two walkers meet in the middle, crossing off dead books as they go.",
-      "palace": "You stand at the entrance shelf where books run smallest to biggest. You hold two clue envelopes from the ends, add their numbers, and cross off the left book if too small or the right if too big. A red sign reads: this only works when the shelf is sorted smallest-first. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "Pip stands at the first shelf where books run smallest to biggest, holding two clue envelopes from the ends. Pip adds their numbers and crosses off the left book if too small, or the right if too big. A red sign warns: this only works when the shelf is in order. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "Because the list is sorted, a sum that is too small means the smallest remaining number can never reach the target with any partner, so discarding it loses no valid pair; a too-large sum means the largest can never work either. Each step discards one number permanently, and no discarded number could have formed a valid pair, so the surviving window contains every possible answer. The pointers meet after at most n steps, having covered all candidates without ever testing the same pair twice.",
       "edges": [
         "Empty or single-element list: there is no pair, so return the empty answer immediately.",
@@ -163,7 +163,7 @@
           "why": "One read/write pass compacts the keepers and the trailing zeros are filled afterward, preserving order with no extra array."
         }
       ],
-      "cue": "In-place remove/dedupe → read finger scans ahead, write finger places keepers.",
+      "cue": "If the scout reads a keeper, the placer writes it in the next slot.",
       "keys": [
         "in place",
         "read/write",
@@ -171,7 +171,7 @@
         "one pass"
       ],
       "mnemonic": "A scout runs ahead while a placer drops only the keepers; the scout never tramples fresh work.",
-      "palace": "At the next shelf a fast scout finger reads every book while a slow placer finger writes only the keepers into empty slots behind. The scout never steps on the placer's fresh writing, so no keeper is lost. A yellow caution tape reads: the placer must never walk ahead of the scout, or an unread book gets erased. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "Pip reads every book with a fast scout finger while a slow placer finger writes only keepers behind. The scout never steps on the placer's fresh writing. A yellow tape warns: the placer must never walk ahead of the scout. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "The read pointer only moves forward and always stays at or ahead of the write pointer, so writing into a slot can never destroy a value that has not been read yet. Everything before the write pointer is already the correct compacted prefix, and everything between the pointers is discarded garbage that no longer matters. Each element is examined once, so the whole pass is linear in the list length.",
       "edges": [
         "Empty list: return length 0 without entering the loop.",
@@ -251,7 +251,7 @@
           "why": "The same three-boundary invariant groups equals together in one pass, which quicksort's 3-way partition relies on."
         }
       ],
-      "cue": "Three groups → three boundaries, place each item on first sight, don't advance after a swap from the right.",
+      "cue": "If a book is a two, swap it to the right pile and freeze the scanner.",
       "keys": [
         "three groups",
         "boundaries",
@@ -259,7 +259,7 @@
         "no advance on right swap"
       ],
       "mnemonic": "Three piles grow from both ends inward while the middle scanner sorts laundry on the spot.",
-      "palace": "Three markers wait on this shelf: low for zeros, high for twos, and a scanner in the middle. You place each book in its pile the moment you see it, and the piles grow inward from both ends. A placard warns: after swapping a book in from the right side, freeze the scanner, since that swapped book is still unknown. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "Three markers wait on this shelf: low for zeros, high for twos, and a scanner in the middle. Pip places each book in its pile the moment Pip sees it. A placard warns: after swapping a book in from the right, freeze the scanner. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "The three regions have fixed meanings, so placing an item swaps it into its final band and that item never needs re-examining. When you swap an item in from the high side, it is unexamined, so the scanner must freeze; otherwise an unknown item is skipped. Each swap shrinks the unknown middle by one, so at most n swaps finish the whole list.",
       "edges": [
         "Empty list or list with one element: the loop body never runs or runs once.",
@@ -343,7 +343,7 @@
           "why": "The array's value-as-pointer structure creates a cycle whose entry is the duplicated number, so Floyd's method finds it with no extra memory."
         }
       ],
-      "cue": "Chain may loop → chase with fast and slow; reset one to start to find the entrance.",
+      "cue": "If each box has one next box, chase with fast and slow runners.",
       "keys": [
         "cycle",
         "fast/slow",
@@ -351,7 +351,7 @@
         "no notebook"
       ],
       "mnemonic": "A rabbit laps a tortoise; once they meet, send the tortoise back to the start and both walk one step.",
-      "palace": "Two runners chase along a chain of boxes that each point to one next box: a slow tortoise and a fast rabbit. If a loop exists the rabbit laps and meets the tortoise; then the tortoise walks back to the first box and both move one step to find the loop's door. A sign on the wall reads: every box must have only one next box, or the chase goes wrong. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "Pip chases along a chain of boxes that each point to one next box: a slow tortoise and a fast rabbit. If a loop exists, the rabbit laps and meets the tortoise, then both walk one step to find the loop door. A sign warns: every box must have only one next box. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "In any cycle the faster walker gains one step per lap, so it must eventually land on the slower one; if it reaches the end instead, no cycle exists. After meeting, resetting one walker to the start and advancing both one step makes them meet at the entry because the head-to-entry distance equals the meeting-to-entry distance around the loop. Only two pointers are used, so no notebook of visited nodes is needed.",
       "edges": [
         "Empty list or single node: no cycle, fast exits immediately.",
@@ -432,7 +432,7 @@
           "why": "A fixed gap of n makes the slow pointer arrive one step before the target when the fast pointer exits."
         }
       ],
-      "cue": "Need middle or kth-from-end of a one-way chain → fast walker covers the gap.",
+      "cue": "If you need the middle, walk a fast and a slow hiker together.",
       "keys": [
         "middle",
         "kth from end",
@@ -440,7 +440,7 @@
         "one walk"
       ],
       "mnemonic": "When the fast hiker finishes, the slow hiker is exactly where you need.",
-      "palace": "A fast hiker and a slow hiker walk the same one-way chain of boxes from the front door. When the fast hiker reaches the last box, the slow hiker stands exactly at the middle; for a box k from the end, give the fast hiker a k-box head start first. A bookmark on the desk warns: count the head start exactly, or you land one box too soon. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "A fast hiker and a slow hiker walk the same one-way chain of boxes from the front door. When the fast hiker reaches the last box, the slow hiker stands at the middle. A bookmark warns: count the head start exactly. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "The fast walker moves twice as fast, so when it exits the chain the slow walker has covered exactly half the distance and sits at the middle. For the kth-from-end case, giving the fast walker a k-step head start keeps a fixed gap of k, so when it exits the slow walker is k steps from the end. One walk replaces counting the length and walking again.",
       "edges": [
         "Empty list: return None or handle separately.",
@@ -520,7 +520,7 @@
           "why": "The queue keeps only the relevant negatives and updates by dropping expired fronts, giving O(1) amortized per slide."
         }
       ],
-      "cue": "Fixed window summary → slide, add the entering item, drop the leaving one.",
+      "cue": "If the window size is fixed, add the entering book and drop the leaving one.",
       "keys": [
         "fixed size",
         "slide",
@@ -528,7 +528,7 @@
         "O(1) per step"
       ],
       "mnemonic": "A train window of fixed width: only the passenger entering and the one leaving change the view.",
-      "palace": "A train window of fixed width glides along the shelf, and only the book entering and the book leaving change what you see inside. You update the sum by adding one and dropping one, never recounting the whole window. A sticky note warns: this easy slide works for sums; for the biggest book in each window you need the VIP line instead. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "A train window of fixed width glides along the shelf, and only the book entering and the book leaving change what Pip sees inside. Pip adds one and drops one, never recounting the whole window. A sticky note warns: this easy slide works for sums only. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "Neighboring windows of the same size share all but one item, so the summary changes by a constant amount per slide instead of being recomputed from scratch. Each slide does one add and one remove, giving linear total work. For sums this is exact; for max or min the easy slide no longer applies and a deque is needed.",
       "edges": [
         "k equals the list length: only one window, just compute it directly.",
@@ -613,7 +613,7 @@
           "why": "Shrinking only while valid and growing otherwise makes each pointer move at most n times total."
         }
       ],
-      "cue": "Longest/shortest valid stretch → grow right, shrink left only when needed.",
+      "cue": "If the rule breaks only one way, grow right and shrink left.",
       "keys": [
         "rubber band",
         "grow right",
@@ -621,7 +621,7 @@
         "monotonic"
       ],
       "mnemonic": "A rubber band that only stretches right and snaps back from the left never re-stretches the same ground.",
-      "palace": "A rubber band of books stretches to the right as long as the rule holds, then snaps back from the left when it breaks. Each end moves only forward, so the band never re-stretches the same ground twice. A red sign reads: the rule must break in only one direction when a book is added; with mixed signs the band lies. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "A rubber band of books stretches right while the rule holds, then snaps back from the left when it breaks. Each end moves only forward. A red sign warns: the rule must break one way when a book is added. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "The right end only moves forward and the left end never moves backward, so together they traverse the list at most twice. The condition must change validity in one direction when items are added, so shrinking the left side always restores validity; without that monotonicity the rubber band can lie. Every candidate window is examined because right expands to every position.",
       "edges": [
         "Empty list: return 0 or an empty window.",
@@ -702,7 +702,7 @@
           "why": "A fixed-size window updates by one in and one out, and a full count match signals an anagram."
         }
       ],
-      "cue": "Required character multiset → track how many are fully stocked, shrink while complete.",
+      "cue": "If the checklist is complete, shrink the window and record the answer.",
       "keys": [
         "need map",
         "matched count",
@@ -710,7 +710,7 @@
         "counts matter"
       ],
       "mnemonic": "A checklist of required ingredients: track how many are fully stocked and only shrink while the checklist stays complete.",
-      "palace": "A librarian keeps a checklist of required ingredients on a clipboard while a window of books slides along the shelf. She only shrinks the window while every ingredient is fully stocked, tracking how many are satisfied with a single counter. A note warns: do not shrink before the checklist is complete, or the smallest window is missed. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "A librarian keeps a checklist of required ingredients while a window of books slides along the shelf. She only shrinks the window while every ingredient is stocked, tracking how many are satisfied with one counter. A note warns: do not shrink before the checklist is complete. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "The matched counter changes only when a character's count reaches or drops below its needed count, which is constant work per slide, so no map rescan is needed. You shrink only while all required characters are satisfied, so every valid window is found and the smallest is recorded. Each character enters and leaves the window once, keeping total work linear.",
       "edges": [
         "t longer than s: no window can contain it; return empty immediately.",
@@ -795,7 +795,7 @@
           "why": "The monotonic deque keeps candidate prefixes sorted by value, so each is checked and removed at most once."
         }
       ],
-      "cue": "Sliding max/min → drop dominated candidates, front is current extremum.",
+      "cue": "If a taller book arrives, drop every shorter book behind it.",
       "keys": [
         "deque",
         "dominated",
@@ -803,7 +803,7 @@
         "front is max"
       ],
       "mnemonic": "A VIP line where a taller newcomer makes shorter people behind them irrelevant; the front is always the tallest still in the window.",
-      "palace": "In the VIP line, a taller newcomer makes every shorter person behind them irrelevant, and the person at the front is always the tallest still inside the window. Each book enters and leaves the line once, so the whole walk is fast. A plaque warns: when a door closes and another opens at the same moment, the closing one leaves first, or the count lies. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "In the VIP line, a taller newcomer makes every shorter person behind them irrelevant, and the front person is always the tallest inside the window. Each book enters and leaves the line once. A plaque warns: when a door closes and another opens together, the closing one leaves first. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "A newer, bigger item makes older, smaller ones useless forever because they can never become the maximum while the newer one is in the window. Each item enters and leaves the deque at most once, so total work is linear even though the window slides n times. Expired front indices are removed when they leave the window.",
       "edges": [
         "k of 1: the deque holds at most one index and each element is its own maximum.",
@@ -889,7 +889,7 @@
           "why": "The stack keeps bars in increasing height, and a shorter bar triggers computing all rectangles whose right boundary is just before it."
         }
       ],
-      "cue": "Next greater/smaller or bar-chart area → stack of waiters, a newcomer answers all shorter ones at once.",
+      "cue": "If a new book is taller, resolve every shorter book waiting in line.",
       "keys": [
         "stack",
         "waiters",
@@ -897,7 +897,7 @@
         "monotonic"
       ],
       "mnemonic": "A waiting line where each new arrival resolves everyone shorter than them in one sweep; the tall ones keep waiting.",
-      "palace": "A waiting line of books where each new arrival resolves everyone shorter than them in one sweep, while the tall ones keep waiting. A stack holds only the books still waiting for an answer, in order. A sign warns: do not forget the zero-height sentinel at the end, or the tallest bars are never resolved. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "A waiting line of books where each new arrival resolves everyone shorter than them in one sweep, while tall ones keep waiting. A stack holds only books still waiting, in order. A sign warns: do not forget the zero-height sentinel at the end. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "The stack holds only items still waiting for an answer in monotonic order, so a new item that breaks the order is the answer for every popped item at once. Each item is pushed and popped at most once, giving linear total work instead of checking every pair. Surviving items are those with no answer in the list.",
       "edges": [
         "Empty list: return an empty result array.",
@@ -983,7 +983,7 @@
           "why": "Balanced subarrays correspond to repeated prefix sums, and the hash map finds them in one pass."
         }
       ],
-      "cue": "Count stretches with a sum (negatives allowed) → running total minus a target, count earlier totals.",
+      "cue": "If you need a target difference, count how many times an earlier balance appeared.",
       "keys": [
         "prefix sum",
         "hash map",
@@ -991,7 +991,7 @@
         "negatives ok"
       ],
       "mnemonic": "Keep a running tab and check how many times a particular earlier tab balance would make the difference equal your target.",
-      "palace": "A librarian keeps a running tab of book values and checks how many times an earlier tab balance would make the difference equal the target. A ledger notebook remembers every earlier balance. A warning card reads: forget the zero balance at the very start, and every stretch beginning at the first book is missed. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "A librarian keeps a running tab of book values and checks how many times an earlier tab balance would make the difference equal the target. A ledger notebook remembers every earlier balance. A warning card reads: forget the zero balance at the very start, and stretches beginning at the first book are missed. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "The sum of a stretch from l to r equals the running total up to r+1 minus the running total up to l, so counting earlier running totals equal to (current minus target) gives all valid stretches. The lookup table answers each count in constant time. This works even with negative values, unlike sliding windows, because it never assumes monotonicity.",
       "edges": [
         "Empty list: with target 0, the seed yields 0; otherwise 0.",
@@ -1071,7 +1071,7 @@
           "why": "Range updates collapse to two point changes, and one prefix-sum pass rebuilds every final value."
         }
       ],
-      "cue": "Many range increments then read final state → mark + at start, − at end+1, one running total.",
+      "cue": "If a faucet turns on, mark plus at start and minus one shelf later.",
       "keys": [
         "difference array",
         "range update",
@@ -1079,7 +1079,7 @@
         "O(n+q)"
       ],
       "mnemonic": "Mark where a faucet turns on and off, then read the water level at each point by adding up the marks.",
-      "palace": "Along a long shelf, a librarian marks where a faucet turns on with a plus and where it turns off with a minus, one shelf past the last book. One walk adding up the marks gives the water level at every point. A tag warns: mark the off-switch one shelf too early, and the faucet never stops. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "Along a long shelf, a librarian marks where a faucet turns on with a plus and where it turns off with a minus, one shelf past the last book. One walk adding the marks gives the water level at every point. A tag warns: mark the off-switch one shelf too early, and the faucet never stops. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "A range add is just +value at the start and -value one past the end, so all updates collapse to point changes. One running-total pass rebuilds every final value. Each update is constant time instead of proportional to the range length.",
       "edges": [
         "Range covering the whole list: the -value lands at index n, so allocate n+1 (or n+2) slots.",
@@ -1165,7 +1165,7 @@
           "why": "Home-index swaps make the single misplaced slot expose both the duplicate and the missing value."
         }
       ],
-      "cue": "Values are 1..n → swap each to its home index; mismatches reveal the answer.",
+      "cue": "If every name tag is a chair number, swap guests until mismatches show the answer.",
       "keys": [
         "values 1..n",
         "home index",
@@ -1173,7 +1173,7 @@
         "mismatch"
       ],
       "mnemonic": "Seat guests by name tag: each person knows their chair, so you swap until everyone is seated or a seat is taken twice.",
-      "palace": "Guests arrive with name tags that are chair numbers, and each knows their own chair in the reading room. You swap guests until everyone is seated or a chair is taken twice, and the mismatches reveal the missing or duplicate guest. A sign reads: this only works when every name is a chair number; strangers are left standing. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "Guests arrive with name tags that are chair numbers, and each knows their own chair in the reading room. Pip swaps guests until everyone is seated or a chair is taken twice. A sign reads: this only works when every name is a chair number. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "Each value knows its correct position, so swapping it home places it permanently. Each swap fixes at least one value, so total work is linear despite the inner loop. After sorting, any slot whose value does not match its index reveals a missing or duplicate number.",
       "edges": [
         "Value out of range (e.g. 0 or n+1): skip it; it never has a home in 1..n.",
@@ -1257,7 +1257,7 @@
           "why": "Each k-group is reversed in place with the same three-pointer flip, and boundaries are reconnected."
         }
       ],
-      "cue": "Reverse a chain → save next, flip link, advance; three pointers only.",
+      "cue": "If you flip a signpost, save the next one first.",
       "keys": [
         "reverse",
         "save next",
@@ -1265,7 +1265,7 @@
         "prev/cur/next"
       ],
       "mnemonic": "Turn a one-way street around by relinking each signpost to point the other way, saving the next sign before you flip.",
-      "palace": "A one-way street of signposts is turned around by relinking each sign to point the other way, always saving the next sign before the flip. Three markers - previous, current, next - do the work with almost no extra room. A warning reads: save the next sign before you flip, or the rest of the street is lost. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "A one-way street of signposts is turned around by relinking each sign to point the other way, always saving the next sign before the flip. Three markers do the work with almost no extra room. A warning reads: save the next sign before you flip. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "Saving the next pointer before overwriting prevents losing the rest of the chain. Each node's link is flipped exactly once, so the whole reversal is linear. Only three position markers are needed, so almost no extra memory is used.",
       "edges": [
         "Empty list: return None immediately.",
@@ -1348,7 +1348,7 @@
           "why": "The dummy head never moves and tail always points at the last merged node, keeping the merge simple."
         }
       ],
-      "cue": "Merge/split/reorder a chain → compose split + reverse + merge.",
+      "cue": "If the chain needs reordering, cut it in half, flip one half, and interleave.",
       "keys": [
         "split",
         "reverse",
@@ -1356,7 +1356,7 @@
         "compose"
       ],
       "mnemonic": "Shuffle a deck by cutting it in half, flipping one half, and interleaving — three simple moves that build many shuffles.",
-      "palace": "A deck of book-boxes is shuffled by cutting it in half, flipping one half, and interleaving - three simple moves that build many shuffles. A dummy anchor holds the merge steady while the tail always points at the last joined box. A note warns: skip the anchor, and the first book of the merge is lost. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "A deck of book-boxes is shuffled by cutting it in half, flipping one half, and interleaving, three simple moves. A dummy anchor holds the merge steady while the tail points at the last joined box. A note warns: skip the anchor, and the first book of the merge is lost. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "Splitting finds the midpoint with fast/slow pointers, reversing flips a half in place, and merging combines two chains by always picking the smaller front. Each move is linear with constant extra memory. Different questions combine them in different orders, but each move's invariant keeps the composition correct.",
       "edges": [
         "Empty or single-node list: split produces an empty second half; merge and reverse must handle None.",
@@ -1434,7 +1434,7 @@
           "why": "Two candidates cover the at most two possible majority elements, and a verification pass removes false survivors."
         }
       ],
-      "cue": "Majority (>n/2) → cancel a vote for A with a vote for B; last one standing.",
+      "cue": "If one candidate has more than half the votes, cancel pairs and keep the survivor.",
       "keys": [
         "majority",
         "cancel pairs",
@@ -1442,7 +1442,7 @@
         "O(1) space"
       ],
       "mnemonic": "An election where you cancel one vote for A with one vote for B; the candidate with more than half the votes is the last one standing.",
-      "palace": "An election in the library where each vote for the majority candidate is cancelled by a vote for another, leaving the majority as the last one standing. One candidate and one counter suffice when someone has more than half. A placard warns: when looking for more than one-third, the survivors must be counted again, or a false winner stands. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "An election in the library where each vote for the majority candidate is cancelled by a vote for another, leaving the majority as the last one standing. One candidate and one counter suffice when someone has more than half. A placard warns: when looking for more than one-third, count survivors again. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "Each decrement cancels one majority vote with one non-majority vote, and the majority has more than half so it survives the cancellations. One candidate and one counter suffice. For more-than-n/3, keep two candidates and verify both in a second pass because cancellation leaves at most two survivors.",
       "edges": [
         "No majority exists: the algorithm still returns a candidate, so a verification pass is needed.",
@@ -1523,7 +1523,7 @@
           "why": "A negative flips max and min, so tracking both lets a future negative recover a large product."
         }
       ],
-      "cue": "Max subarray sum → extend the previous best or start fresh at each item.",
+      "cue": "If a book extends the best streak, keep it; otherwise start fresh.",
       "keys": [
         "Kadane",
         "extend or restart",
@@ -1531,7 +1531,7 @@
         "negatives ok"
       ],
       "mnemonic": "Decide each day whether to extend your winning streak or start a new one; the best streak so far is the answer.",
-      "palace": "Each day you decide whether to extend the winning streak of book sums or start a new one, and the best streak so far is the answer. Two running numbers walk the shelf once. A sign warns: for products, track the worst streak too, or a negative flip is missed. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "Each day Pip decides whether to extend the winning streak of book sums or start a new one, and the best streak so far is the answer. Two running numbers walk the shelf once. A sign warns: for products, track the worst streak too. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "The best stretch ending at position i either extends the best ending at i-1 or starts fresh at i, so tracking those two running numbers finds the answer in one walk. Negative values are handled by the max with the element alone. For products, a negative flips max and min, so both must be tracked to recover a large positive later.",
       "edges": [
         "All negative values: the answer is the largest (least negative) single element, not 0.",
@@ -1613,7 +1613,7 @@
           "why": "Each child's candy count must satisfy both neighbors, so two passes combine the left and right constraints."
         }
       ],
-      "cue": "Each position needs both sides → left pass then right pass, combine.",
+      "cue": "If each score needs both neighbors, sweep left then right and combine.",
       "keys": [
         "two passes",
         "left aggregate",
@@ -1621,7 +1621,7 @@
         "combine"
       ],
       "mnemonic": "Compute each student's score from both their left neighbors and right neighbors, doing one sweep each direction.",
-      "palace": "Each book's score depends on neighbors to its left and right, so you do one sweep left-to-right and one sweep right-to-left, then combine them. A single running variable on the second sweep keeps the shelf clear of extra notebooks. A note warns: store the whole right side instead of folding it, and the shelf fills with extra notebooks. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "Each book's score depends on neighbors to its left and right, so Pip does one sweep left-to-right and one sweep right-to-left, then combines them. A single running variable on the second sweep keeps the shelf clear. A note warns: store the whole right side instead of folding it. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "Left-side summaries can be computed in one walk and right-side in another, then combined at each position. Folding the second walk into a single running variable keeps extra memory small. Each position's answer uses information from both sides.",
       "edges": [
         "Single element: left and right aggregates are both identity (1 for product, 0 for sum) and the element is unchanged.",
@@ -1706,7 +1706,7 @@
           "why": "The new interval is merged into the sorted stream, extending its bounds over every overlapping neighbor."
         }
       ],
-      "cue": "Ranges overlap → sort by start, walk merging neighbors.",
+      "cue": "If events overlap, sort by start time and merge neighbors.",
       "keys": [
         "intervals",
         "sort by start",
@@ -1714,7 +1714,7 @@
         "one sweep"
       ],
       "mnemonic": "Merge overlapping calendar events by walking through them sorted by start time and extending the current meeting when the next one overlaps.",
-      "palace": "Overlapping calendar events on the reading-desk schedule are merged by walking them sorted by start time and extending the current meeting when the next one overlaps. A single sweep makes overlaps local. A sign warns: skip the sort, and overlaps hide anywhere, not just next door. You pocket a clue envelope and walk to the next shelf.",
+      "palace": "Overlapping calendar events on the reading-desk schedule are merged by walking them sorted by start time and extending the current meeting when the next one overlaps. A single sweep makes overlaps local. A sign warns: skip the sort, and overlaps hide anywhere. The parcel glows brighter as Pip pockets a clue envelope and walks to the next shelf.",
       "proof": "Sorting by start makes overlaps only happen between neighbors, so one walk merging or comparing adjacent ranges solves it. Each range is examined once. No need to check every pair.",
       "edges": [
         "Empty list: return an empty list.",
@@ -1796,7 +1796,7 @@
           "why": "Active heights in a heap make the current maximum height available in O(1) at each sweep point."
         }
       ],
-      "cue": "Max concurrent ranges → +1 at start, −1 at end, sort events, sweep peak.",
+      "cue": "If doors open and close, sweep the timeline and track the peak room count.",
       "keys": [
         "sweep line",
         "events",
@@ -1804,7 +1804,7 @@
         "peak"
       ],
       "mnemonic": "Count how many meetings are happening at once by marking doors opening (+1) and closing (−1), then walking the timeline.",
-      "palace": "Meeting doors opening add one to the room count and closing doors subtract one, as you walk the timeline. The peak of the running count is the most rooms needed at once. A plaque warns: open a door before closing one at the same moment, and the room count lies. You pocket the last clue envelope, and the locked reading-room door stands before you; you try the brass key.",
+      "palace": "Meeting doors opening add one to the room count and closing doors subtract one, as Pip walks the timeline. The peak of the running count is the most rooms needed at once. A plaque warns: open a door before closing one at the same moment, and the count lies. The parcel glows brighter as Pip pockets the last clue envelope and walks to the next shelf.",
       "proof": "The overlap count only changes at range boundaries, so turning each range into a +1 at start and -1 at end and sorting those events lets a sweep find the peak. Each range becomes two events, so total work is O(n log n). Ends are processed before starts when touching should not count as overlap.",
       "edges": [
         "Empty list: the peak is 0.",

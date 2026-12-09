@@ -62,7 +62,7 @@
           "why": "Reachability is a basic traversal over the adjacency list representation."
         }
       ],
-      "cue": "Pick how to store the connections before you walk them.",
+      "cue": "If connections are given or hidden in a grid, store them before walking.",
       "keys": [
         "adjacency list",
         "matrix",
@@ -87,7 +87,7 @@
           "a": "An implicit graph where cells are nodes and side-neighbors are edges."
         }
       ],
-      "palace": "You arrive at the City Map Room and pick up the glowing parcel; first you learn the roads, storing neighbors in a contacts-style list for fast walking or a full table for instant edge checks. Some maps hide the graph entirely—grids, word ladders, and course lists all become cities and roads once you spot them. TRAP warning sign: treat a one-way street as two-way and your whole walk lies. Then head to the next district to check which cities connect."
+      "palace": "Pip picks up the glowing parcel and learns the roads, storing neighbors in a contacts-style list or a full table for instant edge checks. Pip also turns hidden grids, word ladders, and course lists into cities and roads. TRAP warning sign: treat a one-way street as two-way and the whole walk lies. Pip then heads to the next district to check which cities connect."
     },
     {
       "id": "H2",
@@ -151,7 +151,7 @@
           "why": "Bipartiteness is exactly 2-coloring, which BFS checks edge by edge."
         }
       ],
-      "cue": "Walk deep first to count groups and spot loops.",
+      "cue": "If you need groups or loops, walk deep first and mark rooms.",
       "keys": [
         "components",
         "cycle detection",
@@ -176,7 +176,7 @@
           "a": "It is on the current recursion path; an edge into it means a directed cycle."
         }
       ],
-      "palace": "You walk deep down one street before turning back, marking each room with chalk so you never count a wing twice; each unmarked room starts a new neighborhood, and a hallway back to a room you are still in means a loop. For two teams, color rooms two colors as you go, and a conflict means an odd loop. TRAP warning sign: a visited neighbor that is your parent is normal, only a non-parent visited neighbor is a loop. Then head to the district that races by fewest streets."
+      "palace": "Pip walks deep down one street before turning back, marking rooms with chalk so no wing is counted twice, and a hallway back to a room still open means a loop. Pip colors rooms two colors for two teams, and a conflict means an odd loop. TRAP warning sign: a visited neighbor that is your parent is normal, only a non-parent visited neighbor is a loop. Pip then heads to the district that races by fewest streets."
     },
     {
       "id": "H3",
@@ -241,7 +241,7 @@
           "why": "Seeding all zeros at distance zero makes BFS give nearest-zero distances."
         }
       ],
-      "cue": "Handle closest places first to get fewest steps.",
+      "cue": "If all steps cost the same, handle closest cities first.",
       "keys": [
         "unweighted shortest",
         "multi-source BFS",
@@ -266,7 +266,7 @@
           "a": "Seed all of them into the queue at distance 0."
         }
       ],
-      "palace": "Rumor spreads one street per day, and you always handle the closest cities first using a queue (a first-in-first-out line), so the first time you reach a city is the fewest steps. Seed every rotten-orange source at day zero to spread them all at once, and for 0/1 toll roads push zero-toll moves to the front of a double-ended queue (a line you can add to either end) and one-toll moves to the back. TRAP warning sign: 0/1 weights need the double-ended queue, a normal queue breaks the order. Then head to the district that searches from both ends."
+      "palace": "Pip always handles the closest cities first using a first-in-first-out line, so the first time it reaches a city is the fewest steps. Pip seeds every rotten-orange source at day zero, and for 0/1 toll roads pushes zero-toll moves to the front of a double-ended line. TRAP warning sign: 0/1 weights need the double-ended line, a normal line breaks the order. Pip then heads to the district that searches from both ends."
     },
     {
       "id": "H4",
@@ -327,7 +327,7 @@
           "why": "State-space BFS with reversible moves; bidirectional further shrinks the frontier."
         }
       ],
-      "cue": "Search from both ends and stop when they meet.",
+      "cue": "If start and goal are known and roads two-way, search from both ends.",
       "keys": [
         "bidirectional",
         "meet in middle",
@@ -352,7 +352,7 @@
           "a": "From b^d to roughly 2*b^(d/2)."
         }
       ],
-      "palace": "Two search parties walk toward each other, one from the start city and one from the goal, and they stop the moment their paths bump, shrinking the work from branching to the depth down to about two times branching to the half-depth. This only works when roads are reversible (two-way) and the target city is known. TRAP warning sign: if roads are one-way, the two parties may never meet on the same map. Then head to the district of lock-combination states."
+      "palace": "Pip sends two search parties walking toward each other from start and goal, stopping the moment their paths bump. Pip knows this only works when roads are reversible two-way and the target city is known. TRAP warning sign: if roads are one-way, the two parties may never meet on the same map. Pip then heads to the district of lock-combination states."
     },
     {
       "id": "H5",
@@ -415,7 +415,7 @@
           "why": "Words are states and one-letter changes are edges; BFS gives minimum moves."
         }
       ],
-      "cue": "Treat each configuration as a node and each legal move as an edge.",
+      "cue": "If each move costs one, treat each configuration as a node.",
       "keys": [
         "state encoding",
         "visited set",
@@ -440,7 +440,7 @@
           "a": "Build a BFS distance map, then DFS backtrack along distance-decreasing edges."
         }
       ],
-      "palace": "Each city is a full lock combination, and each legal move is a one-click wheel turn; you never repeat a combination you have already seen, using a visited set (a checklist of seen states). Breadth-first search (BFS) by layers gives the fewest moves because every move costs one. TRAP warning sign: a state space too large to enumerate runs out of memory; bidirectional search or IDA* is needed. Then head to the grid district of islands."
+      "palace": "Pip treats each city as a full lock combination, and each legal move as a one-click wheel turn, never repeating a combination already seen. Pip gets the fewest moves by layers, because every move costs one. TRAP warning sign: a state space too large to enumerate runs out of memory. Pip then heads to the grid district of islands."
     },
     {
       "id": "H6",
@@ -504,7 +504,7 @@
           "why": "Run BFS from the borders inward to find cells that escape capture."
         }
       ],
-      "cue": "Treat each cell as a node with side-neighbors as edges.",
+      "cue": "If the map is a grid, treat each cell as a city.",
       "keys": [
         "islands",
         "flood fill",
@@ -529,7 +529,7 @@
           "a": "Border O cells, working inward."
         }
       ],
-      "palace": "The wall map is a grid of squares, and each square is a city connected to its side-neighbors; islands are groups of connected land squares found by flood fill (coloring one whole island at a time). For border-reachability, start the search from the map edges and work inward. TRAP warning sign: mark visited squares in place or you will count the same island twice. Then head to the district with the prerequisite bulletin board."
+      "palace": "Pip sees the wall map as a grid of squares, each a city connected to its side-neighbors, and finds islands by flood fill, coloring one whole island at a time. Pip starts border-reachability from the map edges and works inward. TRAP warning sign: mark visited squares in place or you will count the same island twice. Pip then heads to the district with the prerequisite bulletin board."
     },
     {
       "id": "H7",
@@ -597,7 +597,7 @@
           "why": "Edges come from first differing chars; topo sort yields letter order."
         }
       ],
-      "cue": "Remove items with no remaining prerequisites until none remain.",
+      "cue": "If items have prerequisites, remove those with none left.",
       "keys": [
         "dependencies",
         "Kahn",
@@ -622,7 +622,7 @@
           "a": "Add an edge from the first differing character of adjacent words, then topologically sort."
         }
       ],
-      "palace": "The course-prerequisite bulletin board lists which courses must come before others, and you need a valid taking order; Kahn's method (remove courses with no remaining prerequisites one at a time) builds that order, and if anything is left the rules contradict (a cycle). Parallel scheduling counts how many rounds (layers) it takes, and alien dictionary adds an edge from the first differing letter of adjacent words. TRAP warning sign: a cycle in prerequisites means impossible. Then head to the district where friend groups merge."
+      "palace": "Pip reads the prerequisite bulletin board and removes courses with no remaining prerequisites one at a time to build a valid taking order. Pip knows if anything is left the rules contradict in a loop. TRAP warning sign: a loop in prerequisites means impossible. Pip then heads to the district where friend groups merge."
     },
     {
       "id": "H8",
@@ -690,7 +690,7 @@
           "why": "Union-Find merges emails sharing an account; root groups the merged emails."
         }
       ],
-      "cue": "Merge groups and ask if two items share a leader.",
+      "cue": "If groups merge and you check same group, compare leaders.",
       "keys": [
         "DSU",
         "connectivity",
@@ -715,7 +715,7 @@
           "a": "If union finds both nodes already share a root, that edge creates a cycle."
         }
       ],
-      "palace": "Friend-group clubhouses merge: when two clubs join, everyone shares one leader (root), and asking same club is just comparing leaders. A notebook (parent array) tracks each city's group, with path compression (flattening the tree on lookup) and union by rank (attaching shorter trees under taller ones) keeping merges nearly instant. TRAP warning sign: if two cities already share a leader, adding that road creates a cycle (redundant connection). Then head to the district of cheapest tolls."
+      "palace": "Pip merges friend-group clubhouses so everyone shares one leader, and same club is just comparing leaders. Pip tracks each city's group with path compression and union by rank, keeping merges nearly instant. TRAP warning sign: if two cities already share a leader, adding that road creates a loop. Pip then heads to the district of cheapest tolls."
     },
     {
       "id": "H9",
@@ -784,7 +784,7 @@
           "why": "Minimax relaxation replaces plus with max; Dijkstra still applies."
         }
       ],
-      "cue": "Always expand the cheapest known route next.",
+      "cue": "If tolls are non-negative, expand the cheapest known city next.",
       "keys": [
         "non-negative weights",
         "min-heap",
@@ -809,7 +809,7 @@
           "a": "Relaxation uses max instead of plus."
         }
       ],
-      "palace": "Toll roads have non-negative prices, and you always expand the cheapest known city next using a priority queue (a min-heap that always gives the smallest); once a city is popped, its cost is final, and stale duplicate entries are skipped. The same idea handles minimum effort along a path (use max instead of plus in the update) and highest probability (use multiplication). TRAP warning sign: tolls cannot be negative, negative edges break this method. Then head to the district of flights with stop limits."
+      "palace": "Pip always walks into the cheapest city Pip knows next, writing its toll on the map in pencil. Once a city is circled, Pip never changes its toll again. If a cheaper road shows up later, Pip crosses out the old number and writes the better one. A warning sign reads: tolls must never be negative, or this stops working. Pip heads to the next district with the parcel glowing brighter."
     },
     {
       "id": "H10",
@@ -872,7 +872,7 @@
           "why": "A V-th relaxation improvement proves a negative cycle."
         }
       ],
-      "cue": "Relax all edges round by round with a snapshot copy.",
+      "cue": "If there is a stop limit or negative tolls, relax round by round.",
       "keys": [
         "K stops",
         "negative edges",
@@ -897,7 +897,7 @@
           "a": "If any edge can still be relaxed after V-1 passes."
         }
       ],
-      "palace": "Cheapest flights with at most K stops: each round lets you use one more flight, so copy distances per round (a snapshot) to avoid cascading; this also handles negative-weight edges and detects negative cycles (a route that pays you to loop). A V-th pass (V = number of cities) that still improves proves a negative cycle (arbitrage). TRAP warning sign: forgetting the snapshot lets updates cascade and breaks the stop limit. Then head to the district of the all-pairs distance table."
+      "palace": "Pip handles cheapest flights with at most K stops by copying distances per round to avoid cascading. Pip also handles negative-weight edges and detects negative cycles, a route that pays you to loop. TRAP warning sign: forgetting the snapshot lets updates cascade and breaks the stop limit. Pip then heads to the district of the all-pairs distance table."
     },
     {
       "id": "H11",
@@ -959,7 +959,7 @@
           "why": "Floyd-style triple loop computes all-pairs reachability."
         }
       ],
-      "cue": "Allow one more waypoint each round for all pairs.",
+      "cue": "If you need all-pairs shortest paths with small n, allow one waypoint per round.",
       "keys": [
         "all-pairs",
         "small n",
@@ -984,7 +984,7 @@
           "a": "When you need all-pairs paths and n is small."
         }
       ],
-      "palace": "The distance table between all cities: allow one more city as a waypoint each round (triple loop with the waypoint as the outer loop); after all rounds, every pair has its best route, even with negative edges (no negative cycles). The boolean version (OR instead of min) gives reachability between all pairs. TRAP warning sign: k must be the outermost loop or intermediate sets are wrong. Then head to the district of connecting houses with pipes."
+      "palace": "Pip builds the distance table between all cities, allowing one more city as a waypoint each round, ending with every pair's best route even with negative edges. Pip uses the boolean version for reachability between all pairs. TRAP warning sign: the waypoint must be the outermost loop or intermediate sets are wrong. Pip then heads to the district of connecting houses with pipes."
     },
     {
       "id": "H12",
@@ -1047,7 +1047,7 @@
           "why": "Virtual source turns well choice into an MST edge decision."
         }
       ],
-      "cue": "Add the cheapest edge joining two separate groups until all connect.",
+      "cue": "If you must connect all cities cheapest, add cheapest joining road.",
       "keys": [
         "MST",
         "Kruskal",
@@ -1072,7 +1072,7 @@
           "a": "When choosing between a direct cost (well) and connection costs (pipes)."
         }
       ],
-      "palace": "Connecting houses with pipes at minimum total cost: always add the cheapest road that joins two separate groups (components), skipping roads that would form a loop, until all cities connect (V-1 roads). A virtual source node handles choices like wells versus pipes; Kruskal (sort roads, add if separate) and Prim (grow one tree with a min-heap of crossing roads) both do this. TRAP warning sign: MST connects everyone with minimum total cost, not the shortest path between any two. Then head to the district of friend circles."
+      "palace": "Pip connects houses with pipes at minimum total cost, always adding the cheapest road that joins two separate groups and skipping roads that form a loop. Pip uses a virtual source node for choices like wells versus pipes. TRAP warning sign: this connects everyone with minimum total cost, not the shortest path between any two. Pip then heads to the district of friend circles."
     },
     {
       "id": "H13",
@@ -1133,7 +1133,7 @@
           "why": "Each second-pass tree is one SCC; track its size."
         }
       ],
-      "cue": "Find groups that can reach each other both ways.",
+      "cue": "If groups can reach each other both ways, compress each group.",
       "keys": [
         "strongly connected",
         "Kosaraju",
@@ -1158,7 +1158,7 @@
           "a": "One SCC per DFS tree."
         }
       ],
-      "palace": "Friend circles where everyone can reach everyone: compress each circle to one dot, and connections between circles form a graph with no cycles (a directed acyclic graph, DAG). Kosaraju's method (finish-order DFS on the original map, then DFS on the reversed map) finds these circles; Tarjan does it in one pass with discovery and low-link values. TRAP warning sign: this applies to directed graphs only. Then head to the bridge inspector's district."
+      "palace": "Pip finds friend circles where everyone can reach everyone, compresses each to one dot, using finish-order search on the original map then the reversed map. Pip knows connections between circles form a graph with no cycles. TRAP warning sign: this applies to directed graphs only. Pip then heads to the bridge inspector's district."
     },
     {
       "id": "H14",
@@ -1219,7 +1219,7 @@
           "why": "Articulation points split the graph when removed."
         }
       ],
-      "cue": "Find edges or nodes whose removal disconnects the graph.",
+      "cue": "If removing one road disconnects the city, check low-link.",
       "keys": [
         "bridges",
         "articulation points",
@@ -1244,7 +1244,7 @@
           "a": "When it has at least 2 DFS children."
         }
       ],
-      "palace": "The bridge inspector uses a low-link magnifier: an edge is a critical road (bridge) if its child subtree has no back edge reaching the parent or above (low[v] greater than disc[u]). A node is a critical junction (articulation point) if a child cannot reach above it, or the root has two or more branches. TRAP warning sign: skip the parent edge by id in multigraphs or you will mislabel bridges. Then head to the district of the night postal route."
+      "palace": "Pip inspects bridges: an edge is critical if its child subtree has no back edge reaching the parent or above. Pip marks a node critical if a child cannot reach above it, or the root has two or more branches. TRAP warning sign: skip the parent edge by id in multigraphs or you will mislabel bridges. Pip then heads to the district of the night postal route."
     },
     {
       "id": "H15",
@@ -1305,7 +1305,7 @@
           "why": "Pairs form edges; Eulerian path arranges them end-to-end."
         }
       ],
-      "cue": "Use every edge exactly once by consuming edges and reversing.",
+      "cue": "If you must use every road once, check degree balance.",
       "keys": [
         "Eulerian path",
         "Hierholzer",
@@ -1330,7 +1330,7 @@
           "a": "Nodes are recorded on exit after all outgoing edges are used."
         }
       ],
-      "palace": "The night postal route must use every road exactly once; this is possible only if every city has an even number of roads, except the start (+1) and end (-1) cities. Hierholzer's method (walk consuming roads, record cities on the way out, then reverse) gives the route; for lexicographic order, sort adjacency descending and pop from the end. TRAP warning sign: if degree counts do not balance, no such route exists. Then head back to headquarters with the glowing parcel delivered."
+      "palace": "Pip must use every road exactly once on the night postal route, possible only if every city has an even number of roads except start and end. Pip walks consuming roads, records cities on the way out, then reverses. TRAP warning sign: if degree counts do not balance, no such route exists. Pip then heads to the district of matching workers to jobs."
     },
     {
       "id": "H16",
@@ -1392,7 +1392,7 @@
           "why": "Perfect matching is a maximum matching covering all left nodes."
         }
       ],
-      "cue": "Maximize compatible pairs between two sides.",
+      "cue": "If you maximize compatible pairs between two sides, grow by augmenting paths.",
       "keys": [
         "bipartite matching",
         "Kuhn",
@@ -1417,7 +1417,7 @@
           "a": "When matching size equals the left side size."
         }
       ],
-      "palace": "Matching workers to jobs by compatibility: find the largest set of non-overlapping pairs between two sides; Kuhn's method tries an augmenting path (a path that flips matched and unmatched edges) for each left-side city to grow the matching by one. Project selection with prerequisites reduces to min-cut (maximum flow minimum cut). TRAP warning sign: this is rare in interviews; know the idea and library names, implement only if asked. Then the night courier returns to headquarters, delivery complete."
+      "palace": "Pip matches workers to jobs by compatibility, finding the largest set of non-overlapping pairs between two sides. Pip tries an augmenting path for each left-side city to grow the matching by one. TRAP warning sign: this is rare; know the idea and library names, implement only if asked. Pip then reaches the Coat-Check Archive at the palace gates."
     }
   ]
 }

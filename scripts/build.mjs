@@ -208,5 +208,7 @@ const json = JSON.stringify(DATA).replace(/</g, "\\u003c");
 const html = tpl.replace("__CSS__", () => css).replace("__APP__", () => app).replace("__DATA__", () => json);
 mkdirSync(join(ROOT, "site"), { recursive: true });
 writeFileSync(join(ROOT, "site/index.html"), html, "utf8");
+mkdirSync(join(ROOT, "docs"), { recursive: true });
+writeFileSync(join(ROOT, "docs/leetcode-solved.json"), JSON.stringify(DATA.leetcodeSolved, null, 1), "utf8");
 const kb = (Buffer.byteLength(html) / 1024).toFixed(0);
 console.log(`built site/index.html  (${kb} KB) — foundations:${foundations.length} families:${atlas.families.length} patterns:${atlas.families.reduce((a, f) => a + f.patterns.length, 0)} modules:${modules.length} problems:${modules.reduce((a, m) => a + (m.problems || []).length, 0)} search:${search.length}`);

@@ -68,7 +68,7 @@
           "why": "Grouping by a shared signature is the same map-key idea: store what you need to match later."
         }
       ],
-      "cue": "When a later item needs an earlier item, store it in a lookup notebook as you pass.",
+      "cue": "If a later item needs an earlier one, write it in the ticket notebook.",
       "keys": [
         "hash map",
         "count",
@@ -76,7 +76,7 @@
         "one pass"
       ],
       "mnemonic": "Picture a coat-check ticket: hand over an item now, get a number you can cash in later.",
-      "palace": "In the coat-check archive, the clerk takes your red coat and writes 'red coat → ticket 47' in a lookup notebook — a list where giving it a key returns its value instantly, with no searching the whole cloakroom. You pocket your red coat ticket stub. When a later coat arrives, one glance at the notebook says whether its partner was already checked in, so the whole pass finishes in one sweep. The trap sign on the wall warns: do not rummage through every coat by hand, or the instant-speed promise breaks. Keep the notebook exact — it must hold exactly what has been checked in so far — then follow the next clue to the last-seen page markers.",
+      "palace": "Pip writes 'red coat → ticket 47' in the ticket notebook that hands back the right coat instantly. When a later coat arrives, one glance says whether its partner was already checked in, so the whole pass finishes in one sweep. A small sign warns: do not rummage through every coat by hand, or the instant-speed promise breaks. Pip keeps the notebook exact and follows the red coat thread to the last-seen page markers.",
       "proof": "A hash map gives expected O(1) lookup/insert under independent uniform hashing: with n items and m slots, load factor alpha = n/m, expected chain length is alpha, so each operation is Theta(1+alpha); keeping alpha bounded (resize when full) keeps it Theta(1). The counting contract holds because the map stores exactly the processed prefix's information: every item seen is recorded once, so a later item's partner is found by one lookup instead of scanning all earlier items. Invariant: map == information of processed prefix; nothing is double-counted or dropped.",
       "edges": [
         "Empty input -> empty groups / no pair (return [] / False).",
@@ -159,7 +159,7 @@
           "why": "Set membership lets you find sequence heads and walk each run once."
         }
       ],
-      "cue": "When you only need to know if something was seen before, store keys in a set.",
+      "cue": "If you only need to know if something was seen, mark the page.",
       "keys": [
         "set",
         "membership",
@@ -167,7 +167,7 @@
         "cycle"
       ],
       "mnemonic": "Like a notebook of last-seen pages: mark a page once, glance to know if visited.",
-      "palace": "At the last-seen page markers, the clerk keeps a notebook that records only page names, not counts — a lookup notebook storing keys alone, so a glance says 'visited' or 'not' in an instant. You hold your red coat ticket stub and check which pages were marked. Only sequence heads start a new count, so each coat-page is walked once. The trap sign warns: if you let the same page be counted again and again, the instant look-up collapses into a slow scan. Keep the markers exact, then follow the next clue to the VIP ledger.",
+      "palace": "At the last-seen page markers, Pip keeps a notebook that records only page names, so a glance says 'visited' or 'not' in an instant. Pip checks which pages were marked while holding the red coat ticket stub, and only sequence heads start a new count so each page is walked once. A small sign warns: counting the same page again and again turns the instant look-up into a slow scan. Pip keeps the markers exact and follows the red coat thread to the last-seen page markers.",
       "proof": "A hash set is a hash map with no value, so membership is the same expected O(1) under uniform hashing with bounded load factor. The existence contract holds because the set contains exactly the elements seen so far, so 'have I met this before?' is one lookup. Invariant: set == elements/visited states seen so far; each element is inserted at most once, so duplicates are detected on the second encounter. For longest consecutive, only sequence heads (x-1 absent) start a walk, so each element is visited at most twice total, giving O(n) despite the inner loop.",
       "edges": [
         "Empty array -> longest consecutive = 0, contains duplicate = False.",
@@ -249,7 +249,7 @@
           "why": "Two last-seen pointers turn a distance question into one pass."
         }
       ],
-      "cue": "When distance or position matters, store only the last index for each key.",
+      "cue": "If distance or position matters, store only the last index.",
       "keys": [
         "last index",
         "distance",
@@ -257,7 +257,7 @@
         "position"
       ],
       "mnemonic": "Like a VIP list keeping only the most recent visit time for each guest.",
-      "palace": "At the VIP ledger, the clerk keeps only the most recent visit time for each guest — a last-seen ledger where only the latest position matters, saving space. You check your red coat ticket stub against the stored time to see if the gap is small enough. The trap sign warns: storing every past visit wastes space and breaks the instant look-up; overwrite the old entry as you move forward. Then follow the next clue to the newest-first shelf.",
+      "palace": "At the last-seen page markers, Pip keeps only the latest visit time for each guest, saving space. Pip checks the red coat ticket stub's stored time to see if the gap is small enough. A small sign warns: storing every past visit wastes space and breaks the instant look-up. Pip overwrites the old entry moving forward and follows the red coat thread to the newest-first shelf.",
       "proof": "Storing only the last index per key keeps the structure O(k) space for k distinct keys and expected O(1) per update/lookup under uniform hashing. The contract holds because the latest position is the only one that can form the smallest future gap: any earlier position is dominated by the later one for nearest-neighbor distance, so overwriting is safe. Invariant: last[x] = most recent position of x before current index; after processing index i, all last entries refer to positions < i.",
       "edges": [
         "k = 0 (window 0): every pair is 'too far' -> always False / no nearby duplicate.",
@@ -342,7 +342,7 @@
           "why": "Frequency buckets keep the eviction choice O(1) while honoring the policy."
         }
       ],
-      "cue": "When get and put must be instant and eviction follows a policy, pair a map with a recency list.",
+      "cue": "If get and put must be instant with eviction, use the recency shelf.",
       "keys": [
         "cache",
         "eviction",
@@ -350,7 +350,7 @@
         "instant ops"
       ],
       "mnemonic": "Like a shelf where the most recently used book moves to the front and the oldest unused book leaves from the back.",
-      "palace": "At the newest-first shelf, the clerk keeps the most recently used coat at the front and evicts the stalest coat from the back when the rack is full — a map plus a recency list so lookup and reorder are both instant. You check your red coat ticket stub and move your coat to the front. The newest-first shelf and the lookup notebook must always agree on the same coats. The trap sign warns: a plain shelf is too slow to reorder; never let the rack grow past capacity without evicting the stalest. Follow the next clue to the lucky-dip barrel.",
+      "palace": "At the newest-first shelf, Pip keeps the most recently used coat at the front and evicts the stalest coat from the back when the rack is full. Pip checks the red coat ticket stub and moves that coat to the front, keeping the shelf and notebook in agreement. A small sign warns: a plain shelf is too slow to reorder, and the rack must never grow past capacity without evicting the stalest. Pip follows the red coat thread to the lucky-dip barrel.",
       "proof": "LRU: hash map key->node gives expected O(1) lookup; doubly linked list gives O(1) move-to-front and tail eviction; together every get/put is O(1) worst-case for the list plus expected O(1) for the map, provided map and list stay in sync. LFU: add frequency buckets (map freq->DLL) and a min_freq pointer; each access moves a node one bucket up in O(1), and eviction pops the front of the min bucket in O(1); no scan over frequencies needed. Composition invariant: map and list/buckets always agree on the same key set, and recency/frequency order matches the policy. Capacity 0 must short-circuit (no storage).",
       "edges": [
         "capacity = 0 (or negative): put is a no-op; get always -1.",
@@ -431,7 +431,7 @@
           "why": "Remapping the small blacklisted slots into the tail keeps pick O(1)."
         }
       ],
-      "cue": "When insert, delete, and random pick must all be instant, keep an array packed by swapping with the last element.",
+      "cue": "If insert, delete, and random pick must be instant, swap with the last element.",
       "keys": [
         "random",
         "array",
@@ -439,7 +439,7 @@
         "swap delete"
       ],
       "mnemonic": "Like a numbered coat rack where you swap a removed coat with the last one so every slot stays filled.",
-      "palace": "At the lucky-dip barrel, the clerk keeps every slot filled by swapping a removed coat with the last one, while a lookup notebook remembers each coat's slot — so insert, remove, and lucky-dip pick are all instant. You draw your red coat ticket stub from the barrel. The rack prefix always holds exactly the live coats. The trap sign warns: leaving a hole on removal breaks random pick; never skip the swap. Follow the next clue to the timestamp ledger.",
+      "palace": "At the lucky-dip barrel, Pip keeps every slot filled by swapping a removed coat with the last one, while a ticket notebook remembers each coat's slot. Pip draws the red coat ticket stub from the barrel. A small sign warns: leaving a hole on removal breaks random pick, so never skip the swap. Pip follows the red coat thread to the timestamp ledger.",
       "proof": "Array gives O(1) uniform random pick by index; hash map value->index gives O(1) membership and location. Delete swaps target with last element and fixes the moved element's map entry, keeping the live prefix contiguous, so no holes and pick stays O(1). Contract holds because array[map[v]] == v for every live v and live elements occupy array[0..size-1]. Expected O(1) for map ops under uniform hashing with bounded load factor; array ops are deterministic O(1). Duplicates variant: map value->set of indices, removing one index keeps the rest.",
       "edges": [
         "Empty set: get_random is undefined (guard or raise).",
@@ -521,7 +521,7 @@
           "why": "Sorted timestamps plus binary search answer time queries fast."
         }
       ],
-      "cue": "When queries depend on timestamps or windows, keep sorted timestamps or a sliding list of recent events.",
+      "cue": "If queries depend on time windows, keep a sliding list of recent events.",
       "keys": [
         "timestamp",
         "window",
@@ -529,7 +529,7 @@
         "binary search"
       ],
       "mnemonic": "Like a logbook where old records fall off the page and only recent ones stay in view.",
-      "palace": "At the timestamp ledger, the clerk records each coat's check-in time; a sliding list keeps only events inside the window and drops expired ones from the front, so counts and lookups stay fast. You match your red coat ticket stub to its hour. Sorted timestamps plus binary search answer 'what was checked in at this hour' without scanning all. The trap sign warns: scanning every old record breaks the instant promise; let stale entries fall off. Follow the next clue to the bookmarked ledger.",
+      "palace": "At the timestamp ledger, Pip records each coat's check-in time, and a sliding list keeps only events inside the window, dropping expired ones from the front. Pip matches the red coat ticket stub to its hour, and sorted timestamps plus binary search answer 'what was checked in at this hour' without scanning all. A small sign warns: scanning every old record breaks the instant promise, so let stale entries fall off. Pip follows the red coat thread to the ticket notebook.",
       "proof": "Timestamped queries: if timestamps are sorted, binary search finds the last entry <= query in O(log n); set is O(1) amortized by appending in time order. Sliding counters: a deque holds exactly events inside the window; each event is pushed once and popped once, so total O(n) over n events -> O(1) amortized per operation. Rate limiter: one timestamp per key, O(1) expected lookup under uniform hashing. Invariant: deque holds exactly events inside the window; timestamps stay sorted; no expired event remains.",
       "edges": [
         "timestamp query before any set -> return '' / 0.",
@@ -612,7 +612,7 @@
           "why": "Controlled inorder traversal is the same lazy stack idea."
         }
       ],
-      "cue": "When items must be produced one at a time without building the whole result, keep a stack of pending sources.",
+      "cue": "If items must be produced one at a time, keep a stack of pending sources.",
       "keys": [
         "lazy",
         "stack",
@@ -620,7 +620,7 @@
         "flatten"
       ],
       "mnemonic": "Like reading a book with bookmarks: you only open the next page when asked.",
-      "palace": "At the bookmarked ledger, the clerk reads with bookmarks: a stack of pending sources means next surfaces one coat at a time, only opening the next page when asked. You flip to your red coat ticket stub's page on demand. The stack top always holds the next unexplored source. The trap sign warns: flattening the whole archive upfront wastes memory; never open a chapter before it is needed. Follow the next clue to the photocopy snapshot wall.",
+      "palace": "At the ticket notebook, Pip reads with bookmarks: a stack of pending sources means next surfaces one coat at a time, only opening the next page when asked. Pip flips to the red coat ticket stub's page on demand, and the stack top always holds the next unexplored source. A small sign warns: flattening the whole archive upfront wastes memory, so never open a chapter before it is needed. Pip follows the red coat thread to the photocopy wall.",
       "proof": "Lazy iterator: a stack of pending sources keeps O(depth) space instead of O(n) for the flattened result. Each element is pushed and popped a bounded number of times (each container opened once), so next is O(1) amortized even though a single call may descend several levels (worst-case O(depth)). Contract 'produce one item at a time' holds because the stack top always holds the next unexplored source and nothing is materialized until next() is called. Controlled inorder (BST) uses the same amortized argument: each node pushed/popped once.",
       "edges": [
         "Empty nested list -> hasNext False, no crash.",
@@ -702,7 +702,7 @@
           "why": "Accumulating totals per route avoids storing every rider's history."
         }
       ],
-      "cue": "When past states must stay readable, store append-only per-index histories and binary search.",
+      "cue": "If past states must stay readable, store append-only histories and search.",
       "keys": [
         "snapshot",
         "version",
@@ -710,7 +710,7 @@
         "append-only"
       ],
       "mnemonic": "Like a notebook where each page is dated and you flip back to a given day's version.",
-      "palace": "At the photocopy snapshot wall, the clerk keeps a dated snapshot of every coat-check page; append-only per-index histories mean past versions stay readable, and binary search finds the right snapshot without scanning. You match your red coat ticket stub to its dated copy. Past entries are never mutated. The trap sign warns: rewriting an old page destroys history; always append, never overwrite. Then follow the final clue to the lost red coat.",
+      "palace": "At the photocopy snapshot wall, Pip keeps a dated snapshot of every coat-check page, and append-only per-index histories mean past versions stay readable. Pip matches the red coat ticket stub to its dated copy, and past entries are never mutated. A small sign warns: rewriting an old page destroys history, so always append, never overwrite. Pip follows the red coat thread to the lost red coat.",
       "proof": "Versioned structure: append-only per-index histories keep past states readable without mutation; get uses binary search over the sorted snap history in O(log snaps). Contract 'read any past version' holds because histories are sorted by snap id and never mutated, so bisect finds the last entry with snap <= query. Underground system accumulates running totals per station pair in O(1), avoiding per-rider history. Invariant: histories sorted by snap id; no mutation of past entries; stats holds running sums.",
       "edges": [
         "snap before any set -> get returns initial value (0).",

@@ -70,7 +70,7 @@
           "why": "The monotone bad-suffix makes the first bad version a lower bound, so binary search finds it in log steps."
         }
       ],
-      "cue": "When the list is sorted, find the first or last position of a value (or where to insert) by halving the range.",
+      "cue": "If the list is sorted, find the spot by cutting the range in half.",
       "keys": [
         "sorted",
         "lower bound",
@@ -89,7 +89,7 @@
           "a": "The sorted order proves one half cannot contain the answer."
         }
       ],
-      "palace": "Floor one: you hold your brass lantern over the giant star chart and test the middle name; if it is at or before your target you keep that half, else the other. The warning sign reads 'Do not scan from A to Z.' You head up the stairs to the next floor.",
+      "palace": "Pip holds her lantern over the giant star chart and checks the middle name; if it is at or before her target she keeps that half, else the other. The parcel glows brighter as the chart shrinks. A small sign reads 'Do not scan from A to Z.' Pip climbs the stairs to the next floor.",
       "edges": [
         "Empty array: lower bound returns 0 (insert at front) and upper bound returns 0.",
         "Target smaller than all values: both bounds are 0.",
@@ -156,7 +156,7 @@
           "why": "Comparing mid with hi locates which side holds the wrap point, the minimum."
         }
       ],
-      "cue": "When a sorted array was rotated, find the target or the minimum by spotting the half that is still sorted.",
+      "cue": "If a sorted chart was spun, spot the half still in order and search there.",
       "keys": [
         "rotated",
         "sorted half",
@@ -175,7 +175,7 @@
           "a": "The sorted-half test becomes ambiguous, so you shrink by one."
         }
       ],
-      "palace": "Floor two: your star chart was spun, so with your brass lantern you peek at the middle and spot which half still runs in order; you keep that half and let the searchlight throw the other into shadow. The warning sign reads 'Never assume the whole chart is sorted.' You head up the stairs to the next floor.",
+      "palace": "Pip's star chart was spun, so with her lantern she peeks at the middle and spots which half still runs in order; she keeps that half and lets the other fall to shadow. The parcel glows brighter. A small sign reads 'Never assume the whole chart is sorted.' Pip climbs the stairs to the next floor.",
       "edges": [
         "Single element: returns that element or its index.",
         "No rotation (pivot at 0): behaves like ordinary binary search.",
@@ -250,7 +250,7 @@
           "why": "The monotone feasibility (bigger capacity never hurts) is what lets binary search find the minimum."
         }
       ],
-      "cue": "When the question asks for the smallest (or largest) number that still gets the job done, binary search that number using a yes/no check.",
+      "cue": "If you need the smallest number that still works, guess the middle and halve.",
       "keys": [
         "minimize max",
         "maximize min",
@@ -269,7 +269,7 @@
           "a": "A greedy simulation of the job for one candidate value."
         }
       ],
-      "palace": "Floor three: you guess a brightness for your brass lantern, run the job to see if it fits, and if it fits you try smaller, if it fails you try bigger. The warning sign reads 'If one brightness works, every brighter one works too.' You head up the stairs to the next floor.",
+      "palace": "Pip guesses a brightness for the lantern, runs the job to see if it fits, and if it fits Pip tries smaller; if it fails, Pip tries bigger. The parcel glows brighter. A small sign reads 'If one brightness works, every brighter one works too.' Pip climbs the stairs to the next floor.",
       "edges": [
         "Single pile or single package: the answer is that element (the maximum).",
         "All equal values: any candidate in range may be the answer, but the bounds still converge.",
@@ -336,7 +336,7 @@
           "why": "The same partition invariant (left <= right across arrays) lets binary search find the k-th element."
         }
       ],
-      "cue": "When you have two sorted arrays and need their combined middle, binary search the cut position in the shorter array.",
+      "cue": "If two sorted charts must be combined, cut the shorter one and check both sides.",
       "keys": [
         "two sorted arrays",
         "median",
@@ -355,7 +355,7 @@
           "a": "When maxLeftA <= minRightB and maxLeftB <= minRightA."
         }
       ],
-      "palace": "Floor four: two star charts lie side by side and your knife cuts both at once; you slide the cut until the left pieces hold half the stars, checking each left star is no bigger than the matching right one. The warning sign reads 'Never cut one chart alone.' You head up the stairs to the next floor.",
+      "palace": "Pip lays two star charts side by side and cuts both at once; she slides the cut until the left pieces hold half the stars, checking each left star is no bigger than the matching right one. The parcel glows brighter. A small sign reads 'Never cut one chart alone.' Pip climbs the stairs to the next floor.",
       "edges": [
         "One array empty: the median is the median of the other; sentinels -inf/inf handle the empty side.",
         "All elements of one array smaller than the other: the cut lands at 0 or at m.",
@@ -423,7 +423,7 @@
           "why": "The parity invariant locates where pairs stop aligning, pinning the single element."
         }
       ],
-      "cue": "When the array rises then falls (or has pairs), find the peak or single element by comparing neighbors.",
+      "cue": "If the trail rises then falls, compare neighbors to find the peak.",
       "keys": [
         "mountain",
         "peak",
@@ -442,7 +442,7 @@
           "a": "The first index where pairs stop aligning."
         }
       ],
-      "palace": "Floor five: a rocky trail rises then falls across the floor, and you compare two neighboring stones by your brass lantern's light; if the trail still rises the peak is right, if it falls the peak is left. The warning sign reads 'Do not climb every stone.' You head up the stairs to the next floor.",
+      "palace": "Pip compares two neighboring stones by her lantern's light on a trail that rises then falls; if the trail still rises the peak is right, if it falls the peak is left. The parcel glows brighter. A small sign reads 'Do not climb every stone.' Pip climbs the stairs to the next floor.",
       "edges": [
         "Single element: it is the peak.",
         "Two elements: the larger one is a peak (boundary peaks count).",
@@ -512,7 +512,7 @@
           "why": "Quickselect finds the frequency boundary without sorting all unique values."
         }
       ],
-      "cue": "When you need the k-th smallest or largest value, partition around a pivot and recurse only on the side holding k.",
+      "cue": "If you need one ranked value, split around a judge and keep that side.",
       "keys": [
         "kth element",
         "partition",
@@ -531,7 +531,7 @@
           "a": "Randomizing the pivot."
         }
       ],
-      "palace": "Floor six: you shine your brass lantern on the giant scoreboard and one contestant steps forward as judge, splitting everyone into above-the-line and below-the-line groups; you only visit the group holding your target. The warning sign reads 'Do not sort the whole list.' You head up the stairs to the next floor.",
+      "palace": "Pip shines her lantern on the giant scoreboard and one contestant steps forward as judge, splitting everyone into above-the-line and below-the-line groups; she only visits the group holding her target. The parcel glows brighter. A small sign reads 'Do not sort the whole list.' Pip climbs the stairs to the next floor.",
       "edges": [
         "k out of range: undefined; validate 1 <= k <= n.",
         "All elements equal: partition places the pivot at hi and recursion terminates.",
@@ -599,7 +599,7 @@
           "why": "Cross inversions are counted exactly when the right element jumps the left remainder."
         }
       ],
-      "cue": "When asked to count out-of-order pairs, count during a merge sort when a right value jumps ahead of left leftovers.",
+      "cue": "If you must count out of order pairs, count them during a merge.",
       "keys": [
         "inversions",
         "reverse pairs",
@@ -618,7 +618,7 @@
           "a": "One jump counts many pairs at once."
         }
       ],
-      "palace": "Floor seven: two sorted name lists hang on the walls beside your star chart and a giant shelf merges them; every time a name from the second list jumps ahead of the leftovers on the first, you count the whole group at once. The warning sign reads 'Do not compare every pair.' You head up the stairs to the next floor.",
+      "palace": "Pip hangs two sorted name lists on the wall beside her star chart and a giant shelf merges them; every time a name from the second list jumps ahead of the leftovers on the first, she counts the whole group at once. The parcel glows brighter. A small sign reads 'Do not compare every pair.' Pip climbs the stairs to the next floor.",
       "edges": [
         "Empty array or single element: zero inversions.",
         "All increasing: zero inversions; all decreasing: n(n-1)/2 inversions.",
@@ -690,7 +690,7 @@
           "why": "Sortedness turns each comparison into a proof that a whole row of pairs is useless — the converging-pointer invariant."
         }
       ],
-      "cue": "When you need small groups summing to a target, sort first then use converging pointers to rule out whole batches.",
+      "cue": "If you need small groups summing to a target, sort first then move two pointers inward.",
       "keys": [
         "two pointers",
         "3Sum",
@@ -709,7 +709,7 @@
           "a": "Left up when the sum is too small, right down when too big."
         }
       ],
-      "palace": "Floor eight: a long sorted row of cards stretches across the floor and two searchlights, lit by your brass lantern, walk inward from each end; when their sum is too small the left card moves up, when too big the right moves down. The warning sign reads 'Do not try every pair.' You head up the stairs to the next floor.",
+      "palace": "Pip lights two searchlights from her lantern at each end of a long sorted row of cards; they walk inward, and when their sum is too small the left card moves up, when too big the right moves down. The parcel glows brighter. A small sign reads 'Do not try every pair.' Pip climbs the stairs to the next floor.",
       "edges": [
         "Fewer than 2 (or 3) elements: no valid group; return empty.",
         "Duplicates: skip equal values for the fixed element and after a found group to avoid duplicate results.",
@@ -775,7 +775,7 @@
           "why": "A sorted live structure keeps the median reachable after each insert and removal."
         }
       ],
-      "cue": "When values are added and removed while you ask order questions, keep them in a sorted live structure.",
+      "cue": "If values arrive and leave while you ask order questions, keep them in a sorted shelf.",
       "keys": [
         "live data",
         "predecessor",
@@ -794,7 +794,7 @@
           "a": "Largest value below X, smallest above X, or k-th smallest."
         }
       ],
-      "palace": "Floor nine: books stay in perfect order on the shelf even as new ones arrive and old ones leave, and by your brass lantern's light you ask for the book just before a given title and the shelf answers in a few steps. The warning sign reads 'Do not re-sort the whole shelf.' You head up the stairs to the next floor.",
+      "palace": "Pip keeps books in perfect order on the shelf even as new ones arrive and old ones leave, and by her lantern light she asks for the book just before a given title and the shelf answers in a few steps. The parcel glows brighter. A small sign reads 'Do not re-sort the whole shelf.' Pip climbs the stairs to the next floor.",
       "edges": [
         "Empty structure: predecessor/successor queries return none; handle with sentinels.",
         "Duplicate inserts: depending on the structure, duplicates may be allowed or rejected.",
@@ -848,7 +848,7 @@
           "why": "Compression preserves order while shrinking the value range to 0..n-1."
         }
       ],
-      "cue": "When values are huge but few are distinct, replace each value with its rank among the distinct sorted values.",
+      "cue": "If values are huge but few are distinct, replace each with its rank among them.",
       "keys": [
         "huge values",
         "rank",
@@ -867,7 +867,7 @@
           "a": "So value-indexed structures fit when values are huge."
         }
       ],
-      "palace": "Floor ten: giant starting times fill the wall but only finishing places fit on the small board, and you use your star chart to replace each huge time with its rank among distinct finishers, keeping the same order. The warning sign reads 'Do not build an array as big as the biggest value.' You head up the stairs to the next floor.",
+      "palace": "Pip uses her star chart to replace each huge starting time with its rank among distinct finishers, keeping the same order, so only finishing places fit on the small board. The parcel glows brighter. A small sign reads 'Do not build an array as big as the biggest value.' Pip climbs the stairs to the next floor.",
       "edges": [
         "Empty array: returns empty.",
         "Single distinct value: all ranks are 1.",
@@ -940,7 +940,7 @@
           "why": "Each node aggregates an interval, so a range update or query touches only O(log n) nodes."
         }
       ],
-      "cue": "When you need range sums/min/max with updates, store each interval's answer in a tree so changes touch only a few nodes.",
+      "cue": "If you need range totals with updates, store each stretch answer in a tree.",
       "keys": [
         "range query",
         "point update",
@@ -959,7 +959,7 @@
           "a": "Only the intervals containing the changed position are updated."
         }
       ],
-      "palace": "Floor eleven: by your brass lantern's light every chapter line shows the total for everything under it; when one page changes only the lines above update, and any question reads just a few lines. The warning sign reads 'Do not recompute the whole stretch.' You head up the stairs to the next floor.",
+      "palace": "Pip's lantern shows every chapter line with the total for everything under it; when one page changes only the lines above update, and any question reads just a few lines. The parcel glows brighter. A small sign reads 'Do not recompute the whole stretch.' Pip climbs the stairs to the next floor.",
       "edges": [
         "Single element: the tree has one leaf and the query returns it.",
         "Empty array: building is not meaningful; handle n = 0.",
@@ -1031,7 +1031,7 @@
           "why": "Fenwick prefix queries give the counts of smaller and larger values in log time."
         }
       ],
-      "cue": "When you need prefix totals with point updates, keep running totals for overlapping blocks and assemble any prefix from a few of them.",
+      "cue": "If you need prefix totals with point updates, keep block totals and assemble any prefix.",
       "keys": [
         "prefix sum",
         "point update",
@@ -1050,7 +1050,7 @@
           "a": "Compress values to ranks."
         }
       ],
-      "palace": "Floor twelve: a running tally is kept for blocks of 2, 4, 8 and so on, and any stretch's total is assembled from a few of those blocks; one change only touches the few blocks that contain it, and your brass lantern marks the last stair. The warning sign reads 'Do not sum the prefix from scratch.' You head up the stairs to the next floor.",
+      "palace": "Pip keeps a running tally for blocks of 2, 4, 8 and so on, and any stretch's total is assembled from a few of those blocks; one change only touches the few blocks that contain it, and her lantern marks the last stair. The parcel glows brighter. A small sign reads 'Do not sum the prefix from scratch.' Pip climbs the stairs to the next floor.",
       "edges": [
         "Index 0: Fenwick trees are 1-based, so index 0 is unused; add 1 to positions.",
         "Single element: tree size 2 and it works.",

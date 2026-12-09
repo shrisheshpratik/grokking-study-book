@@ -63,7 +63,7 @@
           "why": "Preorder processes a node before its children, and the stack order mirrors that top-down visit."
         }
       ],
-      "cue": "Walk the tree and record each node before, between, or after its children, depending on the order named.",
+      "cue": "If the walk order is named, record each node before, between, or after its children.",
       "keys": [
         "pre-order",
         "in-order",
@@ -82,7 +82,7 @@
           "a": "After all its children have been processed."
         }
       ],
-      "palace": "You stand at the great tree's gossip trunk with your reunion notebook. Grandparents at the root pass news downward, and you may announce a person before, between, or after their children. You write each order in your notebook and walk to the next spot. A sign warns: post-order waits until everyone below has spoken.",
+      "palace": "Pip stands under the great tree with her parcel. She may whisper news down before, between, or after each child's branch. She writes the order in her notebook and walks to the next spot. A tiny sign warns: post-order waits until everyone below has spoken.",
       "edges": [
         "empty tree returns an empty list",
         "single node returns one element",
@@ -153,7 +153,7 @@
           "why": "The right view is just the last node of each level, so one level-order pass collects it."
         }
       ],
-      "cue": "Group nodes by how far they are from the top, finishing one whole level before starting the next.",
+      "cue": "If nodes must be grouped by floor, finish one whole floor before starting the next.",
       "keys": [
         "level order",
         "queue",
@@ -172,7 +172,7 @@
           "a": "At the first leaf node, not the first empty child."
         }
       ],
-      "palace": "You stand on the terraced beds with your reunion notebook. Each floor is one generation, and you finish a whole floor before stepping to the next. You write the level boundary in your notebook and walk to the next spot. A sign warns: minimum depth stops at the first leaf, not the first empty child.",
+      "palace": "Pip visits one terraced floor at a time. She finishes a whole floor before stepping down to the next. She writes the floor boundary in her notebook and walks to the next spot. A tiny sign warns: minimum depth stops at the first leaf.",
       "edges": [
         "empty tree returns [] (no levels)",
         "single node gives one level with one value",
@@ -242,7 +242,7 @@
           "why": "Picking the middle of each sorted slice makes a balanced BST, which is the construction invariant."
         }
       ],
-      "cue": "Rebuild a tree from walk-through clues: one list names the root, another splits left from right.",
+      "cue": "If two walk lists are given, rebuild the tree root-first, splitting left from right.",
       "keys": [
         "preorder root",
         "inorder split",
@@ -261,7 +261,7 @@
           "a": "Pick the middle element as the root each time."
         }
       ],
-      "palace": "You sit at the rebuild bench with your reunion notebook. The first name in the list becomes the trunk, and the other list splits children into left and right branches. You rebuild the family tree in your notebook and walk to the next spot. A sign warns: a slice that drifts out of bounds rebuilds the wrong family.",
+      "palace": "Pip sits at the rebuild bench. The first name becomes the trunk, and the other list splits children left and right. She rebuilds the family tree and walks to the next spot. A tiny sign warns: a drifting slice rebuilds the wrong family.",
       "edges": [
         "empty tree serializes to an empty marker and deserializes to None",
         "duplicate values break the value-to-index map (use index ranges or positions instead)",
@@ -331,7 +331,7 @@
           "why": "Inorder gives sorted order, so counting during the walk finds the kth without sorting."
         }
       ],
-      "cue": "Use the search tree's sorted order to skip whole sections by carrying value bounds down from ancestors.",
+      "cue": "If the tree is a search tree, carry value bounds down from each ancestor.",
       "keys": [
         "BST bounds",
         "kth smallest",
@@ -350,7 +350,7 @@
           "a": "Walk inorder and count until reaching k."
         }
       ],
-      "palace": "You stand by the neatly sorted branch with your reunion notebook. Bounds come down from ancestors, and a value must fit inside them. You check the branch in your notebook and walk to the next spot. A sign warns: comparing only to the parent lets bad values slip through.",
+      "palace": "Pip stands by the sorted branch. Bounds come down from ancestors, and a value must fit inside them. She checks the branch and walks to the next spot. A tiny sign warns: comparing only to the parent lets bad values slip through.",
       "edges": [
         "empty tree is a valid BST",
         "a node equal to an ancestor bound is invalid under strict BST (≤/≥ changes the rule)",
@@ -421,7 +421,7 @@
           "why": "The returned gain uses one branch while the global answer may use both, which is the bend-at-node idea."
         }
       ],
-      "cue": "Carry a running value down to the leaves and check it there, or find the best path that can bend through a node using both children.",
+      "cue": "If a root-to-leaf path is asked, carry a running value down and check at the leaf.",
       "keys": [
         "path sum",
         "max path sum",
@@ -440,7 +440,7 @@
           "a": "Both child branches."
         }
       ],
-      "palace": "You stand at the trailhead with your reunion notebook. You carry a running climb down to each peak and check it at the leaf, or find the best trail that bends at a junction. You mark the path in your notebook and walk to the next spot. A sign warns: the gain you carry up may use only one branch, even though the best path may use both.",
+      "palace": "Pip stands at the trailhead. She carries a running climb down to each peak and checks it at the leaf. She marks the path and walks to the next spot. A tiny sign warns: the gain you carry up may use only one branch.",
       "edges": [
         "empty tree: path sum with target 0 is false unless defined otherwise; max path sum is -inf",
         "all-negative values: max path sum is the largest single node (skipping negatives)",
@@ -509,7 +509,7 @@
           "why": "The boundary is the outer rim, so it is just left spine plus leaves plus reversed right spine."
         }
       ],
-      "cue": "Give each node a row and column, then show the first, last, or outer nodes per column.",
+      "cue": "If a side view is asked, show the first or last node in each column.",
       "keys": [
         "vertical order",
         "boundary",
@@ -528,7 +528,7 @@
           "a": "Left spine, leaves, and reversed right spine."
         }
       ],
-      "palace": "You stand on the side path with your reunion notebook. From here you see only the first or last tree in each column, and the outer rim is the boundary. You sketch the view in your notebook and walk to the next spot. A sign warns: in vertical order, ties break by value, not by arrival.",
+      "palace": "Pip stands on the side path. From here she sees only the first or last tree in each column. She sketches the view and walks to the next spot. A tiny sign warns: in vertical order, ties break by value, not by arrival.",
       "edges": [
         "empty tree returns []",
         "single node: boundary is just [root], vertical order is one column",
@@ -597,7 +597,7 @@
           "why": "BST value ranges decide the side, so the LCA is found by walking one path down."
         }
       ],
-      "cue": "Find the deepest node that is an ancestor of both given targets, where their paths from the top first meet.",
+      "cue": "If two targets are given, find the deepest ancestor they both share.",
       "keys": [
         "LCA",
         "deepest common ancestor",
@@ -616,7 +616,7 @@
           "a": "Walk down one path using value ranges until the targets split across sides."
         }
       ],
-      "palace": "You stand at the family-tree meeting point with your reunion notebook. You walk up from two people until their lines meet at the closest common ancestor. You note the meeting in your notebook and walk to the next spot. A sign warns: the lowest common ancestor is the deepest shared ancestor, not just any shared one.",
+      "palace": "Pip stands at the family-tree meeting point. She walks up from two people until their lines meet at the closest common ancestor. She notes the meeting and walks to the next spot. A tiny sign warns: the lowest common ancestor is the deepest shared one.",
       "edges": [
         "one target is an ancestor of the other → that ancestor is the LCA",
         "targets not present → return None (or handle as specified)",
@@ -690,7 +690,7 @@
           "why": "Walking stops at the first word end, which gives the shortest root prefix for each word."
         }
       ],
-      "cue": "Store words as paths of letters in a word tree, walking one character at a time.",
+      "cue": "If words must be stored as paths, walk one letter at a time through the tunnel.",
       "keys": [
         "trie",
         "prefix tree",
@@ -709,7 +709,7 @@
           "a": "No, it only needs the walk to succeed."
         }
       ],
-      "palace": "You descend into the word vault with your reunion notebook. Each letter is one step in a tunnel, and a complete word is marked by a door at the end. You trace the letters in your notebook and walk to the next spot. A sign warns: startsWith needs only the walk to succeed; it never checks the end door.",
+      "palace": "Pip descends into the word vault. Each letter is one step in a tunnel, and a complete word is marked by a door at the end. She traces the letters and walks to the next spot. A tiny sign warns: startsWith needs only the walk to succeed.",
       "edges": [
         "empty string insertion: root's end flag becomes True",
         "searching a prefix that exists but is not a complete word returns False",
@@ -780,7 +780,7 @@
           "why": "The bitwise trie lets each number greedily pick the opposite bit, maximizing XOR."
         }
       ],
-      "cue": "Combine a word tree with a search over a grid or numbers so you only explore paths that match a stored pattern.",
+      "cue": "If a grid search uses a word tree, only explore paths that match a stored prefix.",
       "keys": [
         "word search II",
         "bitwise trie",
@@ -799,7 +799,7 @@
           "a": "By greedily choosing the opposite bit at each level."
         }
       ],
-      "palace": "You sit at the puzzle table in the vault with your reunion notebook. A dictionary in hand prunes every path that is not a real prefix. You write the pruned paths in your notebook and walk to the next spot. A sign warns: for maximum XOR, greedily take the opposite bit at each level.",
+      "palace": "Pip sits at the puzzle table in the vault. A dictionary in hand prunes every path that is not a real prefix. She writes the pruned paths and walks to the next spot. A tiny sign warns: for maximum XOR, greedily take the opposite bit at each level.",
       "edges": [
         "empty word list → empty result",
         "board with no matching letters → empty result",
@@ -869,7 +869,7 @@
           "why": "Swapping children recursively mirrors the whole tree, which is the modification pattern."
         }
       ],
-      "cue": "Rewire a tree's pointers into a new shape while keeping values and the right order.",
+      "cue": "If a tree must change shape, rewire its links while keeping values and order.",
       "keys": [
         "flatten",
         "invert",
@@ -888,7 +888,7 @@
           "a": "When it becomes a zero leaf after its children are removed."
         }
       ],
-      "palace": "You stand at the pruning shears bench with your reunion notebook. You rewire links in bottom-up or reverse order while values stay the same. You note the new shape in your notebook and walk to the next spot. A sign warns: pruning happens only after a node's children are removed.",
+      "palace": "Pip stands at the pruning shears bench. She rewires links in bottom-up or reverse order while values stay the same. She notes the new shape and walks to the next spot. A tiny sign warns: pruning happens only after a node's children are removed.",
       "edges": [
         "empty tree → no change / None",
         "single node: flatten yields one node, invert is itself, prune removes it if zero",

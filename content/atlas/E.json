@@ -71,7 +71,7 @@
           "why": "Taking or skipping each item once maps directly to the 0/1 knapsack subset-sum state."
         }
       ],
-      "cue": "Ask whether a target sum is reachable using each item at most once.",
+      "cue": "If each item is used once to hit a sum, pack it.",
       "keys": [
         "subset sum",
         "0/1",
@@ -79,7 +79,7 @@
         "target"
       ],
       "mnemonic": "A suitcase: for each item you keep or leave, and the best packing for the first i items with some space left depends only on the first i-1 items.",
-      "palace": "At the first packing bench, your expedition suitcase wears a tag reading 'first 5 items, 3 spaces left' — that tag is the saved answer. The worker looks at the next shirt and either leaves the case alone or folds it in, shrinking the space; a warning sign reads 'sweep the space downward or the same shirt gets packed twice.' You zip the case and walk to the next bench, label growing.",
+      "palace": "At the first packing bench, Pip's suitcase tag reads \"first 5 items, 3 spaces left\" - that tag is the saved answer. The worker looks at the next shirt and either leaves the case alone or folds it in, shrinking the space. A warning sign reads \"sweep the space downward or the same shirt gets packed twice.\" Pip zips the case and walks to the next bench, label growing.",
       "proof": "Optimal substructure: for the first i items and capacity s, an optimal solution either excludes item i (answer = dp[i-1][s]) or includes it (answer = dp[i-1][s-w_i] + v_i). The better of the two is optimal because any optimal solution's restriction to the first i-1 items must itself be optimal for that subcapacity; otherwise swapping in a better restriction would improve the whole. Overlapping subproblems: the same (i,s) recurs across many branches. Memoizing fills O(n*target) states. Rolling is valid because dp[i][s] depends only on row i-1, and sweeping s downward ensures dp[s-w_i] still holds row i-1's value when needed, so each item is used at most once.",
       "edges": [
         "empty nums or target 0: dp[0]=True; answer True for target 0, False if target>0 with no items",
@@ -162,7 +162,7 @@
           "why": "Items are reusable and combinations require coins as the outer loop."
         }
       ],
-      "cue": "Ask whether a target sum is reachable using items you can reuse.",
+      "cue": "If items can be reused to reach a sum, pack upward.",
       "keys": [
         "unbounded",
         "coins",
@@ -170,7 +170,7 @@
         "reuse"
       ],
       "mnemonic": "A cash register with unlimited coins: to make amount s, add one more coin to a smaller amount you already know.",
-      "palace": "At the coin-bin bench, your suitcase tag reads 'amount 7' and may be filled by adding one more coin to a smaller amount already packed. Because coins are unlimited, the worker walks the amounts upward so a coin can be reused; a warning sign reads 'coins outer, amounts inner for combinations, or you count orders instead.' You walk on, suitcase label growing.",
+      "palace": "At the coin-bin bench, Pip's tag reads \"amount 7\" and may be filled by adding one more coin to a smaller amount already packed. Because coins are unlimited, the worker walks the amounts upward so a coin can be reused. A warning sign reads \"coins outer, amounts inner for combinations, or orders get counted.\" Pip walks on, label growing.",
       "proof": "Optimal substructure: for amount s, an optimal solution uses some last coin c, so cost = 1 + optimal(s-c); the minimum over coins c <= s is optimal because the subproblem s-c is independent and its optimum composes. Overlapping subproblems: amount s recurs for many coins. Memoizing fills O(amount) states with O(coins) transitions each. Rolling is valid because dp[s] may reuse dp[s-c] from the same pass (upward sweep), which is exactly what unlimited reuse requires; no separate row is needed.",
       "edges": [
         "amount 0: dp[0]=0 coins / 1 way; impossible amount returns -1 or 0",
@@ -255,7 +255,7 @@
           "why": "Each cell combines insert, delete, replace from three neighbors."
         }
       ],
-      "cue": "Align or transform two sequences with fewest edits.",
+      "cue": "If two sequences need aligning, fill the grid.",
       "keys": [
         "two sequences",
         "prefixes",
@@ -263,7 +263,7 @@
         "grid"
       ],
       "mnemonic": "Comparing two document versions line by line: each cell is the best edit cost for the prefixes so far.",
-      "palace": "At the two-draft comparison desk, your suitcase tag reads 'first i lines of draft A, first j lines of draft B' — the edit cost so far. The worker only ever looks left, up, or diagonally, so a sign reads 'a square only needs three neighbors.' You carry the case to the next bench, label growing.",
+      "palace": "At the two-draft comparison desk, Pip's tag reads \"first i lines of draft A, first j lines of draft B\" - the edit cost so far. The worker only looks left, up, or diagonally. A sign reads \"a square only needs three neighbors.\" Pip carries the case to the next bench, label growing.",
       "proof": "Optimal substructure: for prefixes a[:i], b[:j], if a[i-1]==b[j-1] the optimal alignment ends with a match (diagonal +1); otherwise it ends with a deletion or insertion (1 + min of drop-a/drop-b). Any optimal alignment's restriction to shorter prefixes is optimal for those prefixes, since replacing a suboptimal restriction would not increase total cost. Overlapping subproblems: the (i,j) cell recurs in three neighbors. Rolling is valid because dp[i][j] depends only on row i-1 and the current row's j-1, so two rows (or one row with careful ordering) suffice.",
       "edges": [
         "empty strings: dp[0][j]=j edits, dp[i][0]=i; LCS 0",
@@ -347,7 +347,7 @@
           "why": "Reduce a 2-D nesting problem to 1-D LIS with careful tie-breaking."
         }
       ],
-      "cue": "Find the longest chain where each next item is larger.",
+      "cue": "If each next item must be larger, track smallest tails.",
       "keys": [
         "increasing",
         "tails",
@@ -355,7 +355,7 @@
         "length"
       ],
       "mnemonic": "Building the longest chain of envelopes that fit inside each other: you only need to remember the smallest tail that can end a chain of each length.",
-      "palace": "At the envelope-chain bench, a row of slots holds the smallest possible tail for a chain of each length — slot k is the smallest ending number for a chain of length k+1. A new envelope either extends the row or replaces the first slot it beats, found by halving search; a sign reads 'this is not a real chain, only lengths.' You walk on with your suitcase, label growing.",
+      "palace": "At the envelope-chain bench, a row of slots holds the smallest possible tail for a chain of each length. A new envelope either extends the row or replaces the first slot it beats, found by halving search. A sign reads \"this is not a real chain, only lengths.\" Pip walks on, label growing.",
       "proof": "Optimal substructure: an increasing chain ending at position i has length 1 + max over j<i with a[j]<a[i] of chain length ending at j; the best chain ending at i composes optimally with the best chain ending at j. For the patience method, tails[k] is the smallest possible tail of an increasing subsequence of length k+1; replacing the first tail >= x preserves the invariant that tails stays sorted and that some chain of each length exists with that minimal tail, which is the exchange argument for optimality of length.",
       "edges": [
         "empty array: length 0",
@@ -438,7 +438,7 @@
           "why": "Palindrome table feeds a partition DP over prefixes."
         }
       ],
-      "cue": "Find the longest palindromic part or fewest cuts into palindromes.",
+      "cue": "If a word reads same both ways, check ends and middle.",
       "keys": [
         "palindrome",
         "ends match",
@@ -446,7 +446,7 @@
         "length order"
       ],
       "mnemonic": "Checking if a word reads the same both ways: the whole is a palindrome only if the outer letters match and the middle is too.",
-      "palace": "At the mirror table, a substring tag reads 'letters 2 to 7' and is a palindrome only if the outer letters match and the inner tag is a palindrome too. The worker solves shorter spans first, so a sign reads 'inner span must be solved before the outer.' You walk on, suitcase label growing.",
+      "palace": "At the mirror table, a substring tag reads \"letters 2 to 7\" and is a palindrome only if the outer letters match and the inner tag is a palindrome too. The worker solves shorter spans first. A sign reads \"inner span must be solved before the outer.\" Pip walks on, label growing.",
       "proof": "Optimal substructure: substring s[l..r] is a palindrome iff s[l]==s[r] and s[l+1..r-1] is a palindrome (or length <=2). For partitioning, min cuts for prefix i = min over j where s[j..i-1] is palindrome of cuts(j)+1; the optimal partition's last piece must be a palindrome and the prefix before it must be optimally partitioned, otherwise a better prefix partition would improve the whole. Loop order by increasing length ensures inner substrings are solved before outers.",
       "edges": [
         "empty string: 0 cuts / length 0",
@@ -530,7 +530,7 @@
           "why": "A range's value is the best split into two smaller ranges."
         }
       ],
-      "cue": "Optimize a range by trying every split point inside it.",
+      "cue": "If a range splits into smaller ranges, try every split point.",
       "keys": [
         "interval",
         "split point",
@@ -538,7 +538,7 @@
         "range"
       ],
       "mnemonic": "Bursting balloons or merging piles of stones: the cost of a range depends on the costs of its left and right halves, which are smaller ranges.",
-      "palace": "At the balloon bench, a range tag reads 'balloons 2 to 5' and its best score depends on choosing the last balloon to burst, leaving smaller ranges on both sides. A sign reads 'solve shorter ranges first; a range is not ready until its inner halves are.' You walk on, suitcase label growing.",
+      "palace": "At the balloon bench, a range tag reads \"balloons 2 to 5\" and its best score depends on choosing the last balloon to burst, leaving smaller ranges on both sides. A sign reads \"solve shorter ranges first; a range is not ready until its inner halves are.\" Pip walks on, label growing.",
       "proof": "Optimal substructure: for interval [l,r], the answer is the best over split point k combining optimal answers for [l,k] and [k+1,r] plus the merge cost, because the cost of combining two already-optimal subintervals is additive and independent of their internal choices. For burst balloons, picking the LAST balloon to burst in (l,r) fixes its neighbors to the boundaries l and r, making the left and right subintervals independent. Loop order by increasing length ensures all strictly smaller intervals are final.",
       "edges": [
         "n=0 or n=1: answer is 0 (no merges/bursts)",
@@ -623,7 +623,7 @@
           "why": "A cell's best path comes from above or from the left."
         }
       ],
-      "cue": "Count ways or min cost across a grid moving only right or down.",
+      "cue": "If moving only right or down, add above and left.",
       "keys": [
         "grid",
         "right/down",
@@ -631,7 +631,7 @@
         "obstacles"
       ],
       "mnemonic": "Walking a grid of streets: to reach any corner you only ever came from the block above or the block to the left.",
-      "palace": "At the street-grid room, each corner is tagged with ways or cost to reach it, reached only from the block above or the block to the left. A sign reads 'dungeon-style stay-alive needs the reverse direction.' You walk on, suitcase label growing.",
+      "palace": "At the street-grid room, each corner is tagged with ways or cost to reach it, reached only from the block above or the block to the left. A sign reads \"dungeon-style stay-alive needs the reverse direction.\" Pip walks on, label growing.",
       "proof": "Optimal substructure: the best path to cell (r,c) comes from the best path to (r-1,c) or (r,c-1) plus the cell's cost, because any path to (r,c) must pass through one of those two predecessors and the suffix after is fixed. Overlapping subproblems: each cell is reached from at most two cells. Rolling is valid because dp[r][c] depends only on the previous row's same column and the current row's previous column; sweeping left-to-right within a row keeps both available.",
       "edges": [
         "empty grid or single cell: return 0 or the cell value",
@@ -715,7 +715,7 @@
           "why": "Rob-or-skip state depends only on the two previous answers."
         }
       ],
-      "cue": "Track a small set of states per day and update them together.",
+      "cue": "If actions depend on yesterday's state, update all states together.",
       "keys": [
         "states",
         "transitions",
@@ -723,7 +723,7 @@
         "daily"
       ],
       "mnemonic": "A burglar deciding each house: the best if you robbed tonight vs. didn't, where robbing tonight forbids robbing yesterday.",
-      "palace": "In the control room, three panels glow HOLD, SOLD, REST — each panel's number is the best profit ending today in that state, updated together each day. A hold/sell switch board shows the legal moves; a sign reads 'update all panels at once or a state reuses today's value illegally.' You walk on, suitcase label growing.",
+      "palace": "In the control room, three panels glow HOLD, SOLD, REST - each number is the best profit ending today in that state, updated together each day. A hold and sell switch board shows the legal moves. A sign reads \"update all panels at once or a state reuses today's value illegally.\" Pip walks on, label growing.",
       "proof": "Optimal substructure: the best value ending today in state X is the best over legal predecessor states Y of (best value ending yesterday in Y) + today's transition payoff, because the set of legal histories is partitioned by yesterday's state and today's action. Keeping one variable per state and updating simultaneously captures all paths without enumerating them. Rolling is valid because each day's states depend only on the previous day's states.",
       "edges": [
         "empty price list: profit 0",
@@ -808,7 +808,7 @@
           "why": "Subset membership plus last city is the compact state."
         }
       ],
-      "cue": "Optimize over subsets of up to about 20 items using a bitmask.",
+      "cue": "If optimizing over subsets of up to twenty items, use a bitmask.",
       "keys": [
         "bitmask",
         "subset",
@@ -816,7 +816,7 @@
         "used items"
       ],
       "mnemonic": "Assigning tasks with a clipboard of which tasks are done: the clipboard (bitmask) is the whole state.",
-      "palace": "In the mask cabinet, twenty labeled drawers stand open and a clipboard shows which drawers are used — that clipboard bit pattern is the whole state. Each move adds one unused drawer; a sign reads 'over 20 drawers makes the cabinet too big to enumerate.' You walk on, suitcase label growing.",
+      "palace": "In the mask cabinet, twenty labeled drawers stand open and a clipboard shows which drawers are used - that bit pattern is the whole state. Each move adds one unused drawer. A sign reads \"over 20 drawers makes the cabinet too big to enumerate.\" Pip walks on, label growing.",
       "proof": "Optimal substructure: dp[mask] is the best/feasible result for exactly the subset of items in mask; adding one unused item i gives dp[mask|bit] from dp[mask] + cost, and since mask uniquely determines the consumed set, each subset is computed once. The submask enumeration for partitions is optimal because a partition's best split point is itself a submask. Overlapping subproblems: the same mask recurs across many paths. Space is O(2^n) by construction.",
       "edges": [
         "n=0: mask 0 is the only state, answer is base value",
@@ -900,7 +900,7 @@
           "why": "Each node combines children's heights into a path length."
         }
       ],
-      "cue": "Compute a small tuple per subtree bottom-up.",
+      "cue": "If a tree node depends on its children, solve bottom-up.",
       "keys": [
         "tree",
         "post-order",
@@ -908,7 +908,7 @@
         "reroot"
       ],
       "mnemonic": "A family-tree decision: each parent's best depends on the small summary each child sends up.",
-      "palace": "In the greenhouse of family trees, each plant sends up a small summary tuple to its parent and the parent combines children's tuples to decide. A sign reads 'children must be fully solved before the parent combines them.' You walk on, suitcase label growing.",
+      "palace": "In the greenhouse of family trees, each plant sends up a small summary tuple to its parent and the parent combines children's tuples to decide. A sign reads \"children must be fully solved before the parent combines them.\" Pip walks on, label growing.",
       "proof": "Optimal substructure: a parent's answer is a function of its children's summary tuples, and each child's tuple is the optimum for its subtree; if a child's tuple were suboptimal, replacing it would improve the parent's result, contradiction. Rerooting works because moving the root across an edge only changes the contribution of the two sides of that edge, computable from the original rooted answer. Loop order: post-order ensures children are solved before parents.",
       "edges": [
         "empty tree (null root): return base tuple (0,0) and answer 0",
@@ -990,7 +990,7 @@
           "why": "The tight flag tracks whether we are still bounded by n."
         }
       ],
-      "cue": "Count numbers in a range with a digit property.",
+      "cue": "If counting numbers in a range with a digit rule, build digit by digit.",
       "keys": [
         "digit by digit",
         "tight",
@@ -998,7 +998,7 @@
         "property"
       ],
       "mnemonic": "Counting license plates with a rule: fill digits left to right, and remember whether you are still matching the upper bound's prefix.",
-      "palace": "At the license-plate counter, a digit is filled left to right and a tight flag shows whether the prefix still matches the upper bound; that flag plus the property mask is the state. A sign reads 'count up to R, then subtract count up to L-1.' You walk on, suitcase label growing.",
+      "palace": "At the license-plate counter, a digit is filled left to right and a tight flag shows whether the prefix still matches the upper bound; that flag plus the property mask is the state. A sign reads \"count up to R, then subtract count up to L-1.\" Pip walks on, label growing.",
       "proof": "Optimal substructure: the count of valid completions for a prefix depends only on the tight flag and the property mask so far, not on the specific prefix, because the remaining choices are determined by whether the prefix still equals the bound's prefix. Once tight becomes false, all digits 0-9 are allowed and the count factors by position. Overlapping subproblems: the same (pos, tight, mask, started) recurs. Memoization on that tuple is valid.",
       "edges": [
         "L=0 or L=1: count up to 0 or handle L-1 carefully (L-1 can be negative)",
@@ -1080,7 +1080,7 @@
           "why": "Each node extends the best chain from a divisible predecessor."
         }
       ],
-      "cue": "Find longest or shortest path in a DAG or increasing matrix.",
+      "cue": "If finding longest path in a DAG, process nodes after predecessors.",
       "keys": [
         "DAG",
         "topological order",
@@ -1088,7 +1088,7 @@
         "memoized"
       ],
       "mnemonic": "Scheduling tasks with dependencies: once all predecessors are done, a task's best value is final.",
-      "palace": "On the scheduling board, each task node shows the best path value ending at it, processed only after all predecessors are done. A sign reads 'strictly increasing moves prevent cycles.' You walk on, suitcase label growing.",
+      "palace": "On the scheduling board, each task node shows the best path value ending at it, processed only after all predecessors are done. A sign reads \"strictly increasing moves prevent cycles.\" Pip walks on, label growing.",
       "proof": "Optimal substructure: the best path ending at node v is the best over predecessors u of (best path ending at u) + weight(u,v), because any path to v must enter via some predecessor and the prefix to that predecessor is independent. A topological order processes every predecessor before v, so one pass finalizes all nodes. Strictly increasing values (matrix variant) guarantee acyclicity, so memoized DFS terminates.",
       "edges": [
         "empty graph: answer 0",
@@ -1170,7 +1170,7 @@
           "why": "Probability transitions are weighted averages of prior states."
         }
       ],
-      "cue": "Compute probability or expected steps from state transitions.",
+      "cue": "If chances depend on next squares, average the next chances.",
       "keys": [
         "probability",
         "expectation",
@@ -1178,7 +1178,7 @@
         "weighted sum"
       ],
       "mnemonic": "A board game: the chance to win from a square is the average of chances from the squares you can roll to.",
-      "palace": "At the board-game table, each square's tag is the chance to win from it, computed as the average of chances from the squares you can roll to. A sign reads 'probabilities run forward from the start; expectations run backward from absorbing squares.' You walk on, suitcase label growing.",
+      "palace": "At the board-game table, each square's tag is the chance to win from it, computed as the average of chances from the squares you can roll to. A sign reads \"probabilities run forward from the start; expectations run backward from absorbing squares.\" Pip walks on, label growing.",
       "proof": "Optimal substructure: the probability/expectation from a state is a weighted sum (or min/max for optimal play) of the values of its successor states, because the process is Markov - future depends only on the current state. Terminal absorbing states have value 0 (expectation) or fixed probability. Solving backwards from terminals (expectation) or forwards from the start (probability) visits each state after its dependencies.",
       "edges": [
         "no moves / terminal start: probability 1 or expectation 0",
@@ -1246,7 +1246,7 @@
           "why": "A sliding window max removes the inner loop from the DP."
         }
       ],
-      "cue": "Speed up a correct saved-answers method without changing its meaning.",
+      "cue": "If a correct method is too slow, speed it up without changing meaning.",
       "keys": [
         "rolling array",
         "sliding window",
@@ -1254,7 +1254,7 @@
         "optimization"
       ],
       "mnemonic": "Keeping a running best in a sliding window instead of rescanning every time.",
-      "palace": "At the sliding-window desk, a running best is kept instead of rescanning every recent entry — the same table state, just computed faster. A sign reads 'verify against the naive method on small cases.' You walk on, suitcase label growing.",
+      "palace": "At the sliding-window desk, a running best is kept instead of rescanning every recent entry - the same table state, just computed faster. A sign reads \"verify against the naive method on small cases.\" Pip walks on, label growing.",
       "proof": "The optimization preserves the recurrence's meaning: a rolling array keeps only rows the recurrence reads; a monotonic deque maintains the window's extremum in amortized O(1) by discarding dominated entries; Knuth/D&C optimizations rely on the optimal split point being monotone in the interval endpoints. Verify against the naive DP on small cases to confirm equivalence.",
       "edges": [
         "empty input: answer is base case (0 or identity)",
@@ -1337,7 +1337,7 @@
           "why": "Left and right substructures are independent given the split."
         }
       ],
-      "cue": "Count structures that split into two independent smaller structures.",
+      "cue": "If a structure splits into two independent smaller ones, multiply their counts.",
       "keys": [
         "Catalan",
         "split",
@@ -1345,7 +1345,7 @@
         "root choice"
       ],
       "mnemonic": "Choosing a root for a tree: the left and right subtrees are independent smaller trees whose sizes add up.",
-      "palace": "At the root-choice tree, each size-n structure tag reads dp[n], built by choosing a root and multiplying independent left and right subtree counts. A sign reads 'left and right are independent, so multiply, not add.' You walk out the factory door, suitcase packed and labeled.",
+      "palace": "At the root-choice tree, each size-n structure tag reads dp[n], built by choosing a root and multiplying independent left and right subtree counts. A sign reads \"left and right are independent, so multiply, not add.\" Pip walks out the factory door, suitcase packed and labeled.",
       "proof": "Optimal substructure: a structure of size n has a distinguished root/split that partitions it into two independent substructures of sizes i and n-1-i; their counts multiply (independence) and summing over all splits gives the recurrence. The split is exhaustive and disjoint, so no structure is counted twice or missed. Loop order by increasing n ensures smaller structures are computed first.",
       "edges": [
         "n=0: C_0=1 (empty structure)",

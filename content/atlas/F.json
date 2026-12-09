@@ -23,7 +23,7 @@
       "md": "Sort by **END** and always keep the interval that finishes earliest — it leaves maximal room for the rest. Arrows: sort by end, shoot at the first end, skip all balloons it pops. Exchange argument: swapping any optimal's first choice for the earliest-finishing one never reduces the count.\n\n**Invariant:** kept intervals are disjoint and the last kept end is minimal among all solutions of that size.\n\n**Classroom notes:** Proof idea is stay-ahead/exchange: the greedy's last finish after k picks is <= any solution's, so swapping in the earliest finisher never lowers the count; induction finishes it. Counterexamples to remember: weighted intervals (max profit) break earliest-finish and need DP; touching endpoints are allowed (>=); all-overlap gives 1. Boundary cases: empty list, single interval, identical end times.",
       "boils": "The question secretly asks how many time blocks you can fit without any two clashing. Always picking the block that finishes earliest is provably safe, because finishing earliest leaves the most room for everything after. After sorting by finish time, one straight pass is enough; no need to try every combination.",
       "story": "Like booking the earliest-ending meeting first: it leaves the most room for everything after.",
-      "cue": "When you need the most non-overlapping intervals, sort by end time and keep the earliest-finishing one.",
+      "cue": "If shows overlap on a board, sort by finish time and keep the earliest.",
       "keys": [
         "sort by end",
         "earliest finish",
@@ -31,7 +31,7 @@
         "one pass"
       ],
       "mnemonic": "The earliest finisher leaves the most room — like booking the shortest meeting first.",
-      "palace": "At the booking desk, the wall calendar is sorted by finishing time, so you always pick the meeting that ends earliest — it leaves the most open slots for everything after. That is the safe choice because finishing earliest never blocks more than a later finish would, and an exchange swap proves no better plan exists. Warning sign: if meetings carry different weights or profits, earliest-finish can skip a big-value one — then the desk needs a different (DP) plan.",
+      "palace": "At the booking stall, Pip picks the festival show that ends earliest, because finishing earliest leaves the most open slots for everything after. That stays safe: an earlier finish never blocks more than a later one would. Warning sign: if shows carry different value or profit, earliest-finish can skip a big one. Pip walks to the next stall.",
       "proof": "The greedy keeps the interval that finishes earliest. Exchange argument: take any optimal schedule; its first interval finishes no earlier than the greedy's first, so swapping in the greedy's interval leaves at least as much room for everything after and cannot reduce the count. Induct on the remaining intervals (stay-ahead: after k kept picks the greedy's last finish is <= any other solution's). It breaks when intervals carry different weights/profits (max-weight interval scheduling needs DP) or when constraints are not captured by finish time.",
       "selfcheck": [
         {
@@ -112,7 +112,7 @@
       "md": "Jump I: track farthest reachable index; fail if i exceeds it. Jump II: BFS-in-disguise — when i passes the current layer's end, increment jumps and extend to the farthest seen. Gas station: if total gas ≥ total cost a start exists; the candidate start resets whenever the running tank goes negative.\n\n**Invariant:** farthest = max reach from any index ≤ i; tank = surplus since candidate start.\n\n**Classroom notes:** Stay-ahead by reach: farthest is an upper bound no path can beat, and gas-station feasibility telescopes (total gas >= total cost); a negative-surplus prefix can never be a valid start. Counterexample: jumps with costs or non-count objectives break reachability and need DP/Dijkstra. Boundaries: single/zero-length arrays, unreachable index, wrap-around station.",
       "boils": "Can you reach the last spot, and how few jumps does it take? You never need to try every path: just keep the farthest spot you can reach so far. For a gas-station loop, total gas must be at least total cost, or no start works. One straight pass decides it.",
       "story": "Like walking stepping stones where each stone tells you how far you can leap next — you only need to know the farthest stone reachable.",
-      "cue": "Track the farthest index you can reach, and jump only when you hit the current layer's end.",
+      "cue": "If stones show leap lengths, track the farthest stone you can reach.",
       "keys": [
         "farthest reach",
         "one pass",
@@ -120,7 +120,7 @@
         "gas total"
       ],
       "mnemonic": "You only ever need the farthest lily pad you can reach — smaller jumps never beat it.",
-      "palace": "In the stepping-stone corridor, each stone tells how far you can leap next; you only track the farthest stone you can reach, so smaller jumps never beat it. That is safe because every path can only land within that farthest point, so no route needs more jumps. Warning sign: if jumps carry costs or you must minimize something other than count, simple reachability is not enough.",
+      "palace": "On the stone path, Pip only tracks the farthest stone she can leap to, because every path can only land within that point. That stays safe: no route needs more jumps than reaching the farthest each time. Warning sign: if jumps carry costs or you must minimize something besides count, simple reachability is not enough. Pip walks to the next stall.",
       "proof": "Jump: the farthest-reachable index is an upper bound on any path's reach, so no solution can beat the layering forced by that bound; incrementing jumps only when the index passes the current layer end is the minimal-jump BFS layering. Gas station: a prefix with negative surplus can never be part of a valid start, so discarding it and resetting loses nothing; feasibility follows from total gas >= total cost (telescoping sum). Breaks when jumps carry costs/weights or you optimize something other than count/reach.",
       "selfcheck": [
         {
@@ -203,7 +203,7 @@
       "md": "Sort both sides; pair smallest-with-smallest-that-fits (cookies) or lightest-with-heaviest (boats). Proof template: take an optimal solution, swap its first pair to the greedy pair, show the swap never worsens feasibility/count → greedy is optimal. Two-city: sort by cost difference, send the first half to the cheaper-relative city.\n\n**Invariant:** after each greedy pair, the remaining subproblem has the same form.\n\n**Classroom notes:** Exchange template: replace the first pair of any optimal solution with the greedy's first pair (smallest that fits / lightest+heaviest) and the count/feasibility never drops; repeat to convert optimal into greedy. Counterexample: fixed pairing order or hidden constraints sorting cannot encode break it (use DP/backtracking). Boundaries: empty group, exact-fit weight, duplicate values.",
       "boils": "The question secretly asks how to pair items from two groups under a rule so the total is best. Trying every pairing is far too slow. Sort both groups, then pair smallest with smallest that fits (or lightest with heaviest); swapping this first pair into any best answer never makes it worse. One pass after sorting finishes it.",
       "story": "Like handing out cookies: give the smallest cookie that still satisfies the smallest child — no need to try every assignment.",
-      "cue": "Sort both groups, then pair smallest-with-smallest-that-fits (or lightest-with-heaviest).",
+      "cue": "If two groups must be paired, sort both and pair smallest that fits.",
       "keys": [
         "sort both",
         "smallest fits",
@@ -211,7 +211,7 @@
         "swap proof"
       ],
       "mnemonic": "Like handing out cookies: give the smallest cookie that still satisfies the smallest child — no need to try every assignment.",
-      "palace": "At the cookie-jar counter, sort children and cookies, then give the smallest cookie that still satisfies the smallest child — bigger cookies stay for greedier children. That is safe because swapping this first pair into any best plan never lowers how many children get fed. Warning sign: if pairing has a fixed order or hidden constraints sorting cannot capture, the jar plan fails — try a table of saved answers.",
+      "palace": "At the cookie-jar counter, Pip gives the smallest cookie that still satisfies the smallest child, because bigger cookies stay for greedier children. That stays safe: swapping this first pair into any best plan never lowers how many get fed. Warning sign: if pairing has a fixed order or hidden rules sorting cannot capture, the jar plan fails. Pip walks to the next stall.",
       "proof": "Sort both sides. Exchange: in any optimal pairing, replace its first pair with the greedy's first pair (smallest that fits / lightest+heaviest); the greedy pair is at least as feasible and leaves a remainder no harder, so the count cannot drop. Repeating converts any optimal solution into the greedy. Breaks with fixed order or constraints sorting cannot encode (then DP/backtracking).",
       "selfcheck": [
         {
@@ -294,7 +294,7 @@
       "md": "The sort key encodes the greedy order: start times for concurrency, (−height, k) for queue insertion, descending frequency for deletion targets. After sorting, a single scan with a small invariant (counter, set of used frequencies, inserted list) finishes.\n\n**Invariant:** processing in sorted order means each decision only constrains the future, never the past.\n\n**Classroom notes:** The sort key is the plan: each decision must affect only the future, so the running value stays a sufficient statistic and one scan suffices. Counterexample: a wrong key (or a decision needing unseen future items) makes the whole scan wrong. Boundaries: empty input, duplicate keys, zero frequencies.",
       "boils": "The question secretly asks you to schedule, rebuild, or delete items under a rule. The trick is that the sort order itself encodes the best processing order, so one scan after sorting finishes it. Sorting by the wrong key is the trap: the answer then comes out wrong.",
       "story": "Like lining people up by height then inserting each into their spot — the order you process them makes the single scan work.",
-      "cue": "Pick the sort key that encodes the processing order, then scan once with a small invariant.",
+      "cue": "If items need a set order, pick the sort key and scan once.",
       "keys": [
         "sort key",
         "one scan",
@@ -302,7 +302,7 @@
         "processing order"
       ],
       "mnemonic": "Like lining people up by height then inserting each into their spot — the order makes the single scan work.",
-      "palace": "In the filing room, the sort key is the plan: sort by start time and keep a small room counter; each decision only affects later meetings, so nothing must be undone. That is safe because processing in sorted order means a choice never has to be reversed. Warning sign: sorting by the wrong key makes the whole scan wrong.",
+      "palace": "At the stage-platform stall, Pip sorts shows by start time and keeps a small room counter, because each decision only affects later shows. That stays safe: a choice never has to be undone. Warning sign: sorting by the wrong key makes the whole count wrong. Pip walks to the next stall.",
       "proof": "The sort key makes each decision depend only on already-processed items, so no choice is ever undone; the small running value (counter, used set, inserted list) is a sufficient statistic of the past. Thus one scan suffices. Breaks if the key is wrong or a decision needs unseen future items.",
       "selfcheck": [
         {
@@ -383,7 +383,7 @@
       "md": "Always merge the two SMALLEST available items (min-heap); their sum re-enters the heap. Deep items get merged fewer times — the greedy keeps big weights shallow. Note: cutting a stick in given ORDER is interval DP (E6), not Huffman — order constraints kill the greedy.\n\n**Invariant:** heap holds current piece sizes; total cost = Σ internal node weights of the merge tree.\n\n**Classroom notes:** Greedy-choice/exchange: the two lowest frequencies can be siblings at max depth in an optimal tree; swapping them in never raises cost, then optimal substructure recurses on the merged multiset. Counterexample: fixed merge order (stick cutting in given order) kills the greedy and needs interval DP. Boundaries: n=1, equal/zero frequencies.",
       "boils": "The question secretly asks how to combine items into one at the smallest total cost. Always merge the two smallest piles, so bigger piles get merged fewer times. This fails when the merge order is fixed — then it needs a table of saved answers instead.",
       "story": "Like always tying together the two shortest ropes first: short ropes get tied many times, so keep them for the last merges.",
-      "cue": "Always merge the two smallest piles first using a min-heap.",
+      "cue": "If piles must be merged, always merge the two smallest first.",
       "keys": [
         "merge two smallest",
         "min-heap",
@@ -391,7 +391,7 @@
         "no fixed order"
       ],
       "mnemonic": "Like always tying together the two shortest ropes first so short ropes get tied many times.",
-      "palace": "In the rope workshop, always tie the two shortest ropes first; their sum goes back on the bench, so short ropes get tied many times and big piles stay shallow. That is safe because merging larger piles first would only add their weight more times. Warning sign: if the merge order is fixed (like cutting a stick in a given order), smallest-first fails — use a table of saved answers instead.",
+      "palace": "In the rope workshop, Pip always ties the two shortest ropes first, so short ropes get tied many times and big piles stay shallow. That stays safe: tying bigger piles first would only add their weight more times. Warning sign: if the merge order is fixed, smallest-first fails. Pip walks to the next stall.",
       "proof": "Huffman greedy-choice (Lemma): the two lowest frequencies can be siblings at maximum depth in some optimal tree; swapping them into that position (exchange) never increases cost because both are <= the swapped leaves and at >= depth. Optimal substructure then recurses on the merged multiset. Breaks when merge order is fixed (e.g. stick cutting in given order) -> interval DP.",
       "selfcheck": [
         {
@@ -472,7 +472,7 @@
       "md": "Greedy order with a regret heap: keep the most frequent char on top (reorganize), or keep chosen climbs and evict the brick-expensive one when bricks run out (furthest building — ladders should cover the biggest gaps). The heap supplies the 'undo the worst past choice' move that pure greedy lacks.\n\n**Invariant:** kept set is optimal for the processed prefix; evictions exchange equal-or-worse for better.\n\n**Classroom notes:** Regret/exchange: the kept set is optimal for the prefix; when resources run out, evicting the worst past choice swaps equal-or-worse for better without reducing reach/count. Counterexample: when no meaningful undo or swap exists, pure greedy/DP is needed. Boundaries: no climbs, bricks=0, ladders sufficient, impossible reorganization.",
       "boils": "The question secretly asks you to schedule or arrange items under a limit where an always-best choice can later be regretted. Keep a smallest-or-largest picker (a heap) of past choices so you can undo the worst one when resources run out. Always-best alone is the trap here.",
       "story": "Like building a bridge and, when bricks run out, swapping a past small gap for a bigger one you now need bricks for — the picker remembers what to undo.",
-      "cue": "Greedy in order, but keep a heap of past choices so you can undo the worst when resources run out.",
+      "cue": "If resources run out mid-build, swap the worst past choice for better.",
       "keys": [
         "regret heap",
         "undo worst",
@@ -480,7 +480,7 @@
         "swap equal-or-worse"
       ],
       "mnemonic": "Like building a bridge and, when bricks run out, swapping a past small gap for a bigger one you now need bricks for.",
-      "palace": "At the swap-desk, build the bridge in order but keep a heap of past climbs; when bricks run out, swap the biggest brick climb for a ladder and reuse those bricks. That is safe because swaps exchange equal-or-worse for better and never reduce reach. Warning sign: if there is no meaningful undo or past choices cannot be swapped, pure greedy or DP may be needed.",
+      "palace": "At the swap desk, Pip builds the bridge in order but keeps a heap of past climbs; when bricks run out, she swaps the biggest brick climb for a ladder. That stays safe: swaps exchange equal-or-worse for better and never reduce reach. Warning sign: if there is no meaningful undo, pure greedy or a saved-answer table may be needed. Pip walks to the next stall.",
       "proof": "The kept set is optimal for the processed prefix. When resources run out, evicting the worst kept item and replacing it exchanges equal-or-worse for better and never reduces reach/count; the heap supplies the undo move pure greedy lacks. Breaks when no meaningful undo or swap exists.",
       "selfcheck": [
         {
@@ -562,7 +562,7 @@
       "md": "Build the answer left-to-right maintaining a feasibility invariant: partition labels extends the current segment to the last occurrence of every char inside it; remove-k-digits / smallest-subsequence use a monotonic stack with a 'remaining quota' check so deletions never exhaust needed characters.\n\n**Invariant:** the built prefix can still be completed to a valid optimal answer.\n\n**Classroom notes:** Invariant construction: extend a partition to last occurrence so no letter leaks; pop in a monotonic stack only while enough characters remain, keeping each prefix completable. Counterexample: deleting without quota check or cutting before last occurrences breaks validity. Boundaries: empty string, k>=len, identical chars, leading zeros.",
       "boils": "The question secretly asks you to build the answer from left to right while keeping it completable. Each step keeps a safety rule: a segment reaches the last occurrence of every letter inside it, and deletions check that enough characters remain. Deleting without that check is the trap.",
       "story": "Like painting a fence segment: extend it until every color inside has been fully covered, then cut.",
-      "cue": "Build the answer left to right while keeping a safety rule that keeps it completable.",
+      "cue": "If building left to right, extend until covered then cut.",
       "keys": [
         "left to right",
         "last occurrence",
@@ -570,7 +570,7 @@
         "monotonic stack"
       ],
       "mnemonic": "Like painting a fence segment: extend it until every color inside has been fully covered, then cut.",
-      "palace": "In the paint bay, build the answer left to right: extend a fence segment until every color inside has been fully covered, then cut; deletions only happen while enough characters remain. That is safe because each prefix stays completable to a best answer. Warning sign: deleting without checking remaining quota, or cutting before reaching last occurrences, leaks letters or breaks validity.",
+      "palace": "In the banner paint bay, Pip builds the answer left to right: she extends a segment until every color inside is fully covered, then cuts; deletions only happen while enough letters remain. That stays safe: each prefix stays completable to a best answer. Warning sign: deleting without checking remaining letters, or cutting before last occurrences, leaks letters. Pip walks to the next stall.",
       "proof": "Left-to-right construction keeps a completable prefix: a partition extends to the last occurrence of every letter inside so no letter leaks across parts; a monotonic stack pops larger earlier digits only while enough characters remain, so the result stays completable and minimal. Breaks if you delete without a remaining-quota check or cut before reaching last occurrences.",
       "selfcheck": [
         {

@@ -6,8 +6,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 /* ---------- progress ---------- */
 const PKEY = "gsb-progress-v2";
-let PROG = { read: {}, solved: {}, readDates: {}, stage: {}, palace: {}, lcManual: [], dismissedUpdate: 0 };
-try { const _p = JSON.parse(localStorage.getItem(PKEY) || "{}"); PROG = { ...PROG, ..._p, readDates: _p.readDates || {}, stage: _p.stage || {}, palace: _p.palace || {}, lcManual: _p.lcManual || [], dismissedUpdate: _p.dismissedUpdate || 0 }; } catch {}
+let PROG = { read: {}, solved: {}, readDates: {}, stage: {}, palace: {}, lcManual: [], dismissedUpdate: 0, lcRemote: { numbers: [], slugs: [], ts: null } };
+try { const _p = JSON.parse(localStorage.getItem(PKEY) || "{}"); PROG = { ...PROG, ..._p, readDates: _p.readDates || {}, stage: _p.stage || {}, palace: _p.palace || {}, lcManual: _p.lcManual || [], dismissedUpdate: _p.dismissedUpdate || 0, lcRemote: _p.lcRemote || { numbers: [], slugs: [], ts: null } }; } catch {}
 const saveProg = () => { try { localStorage.setItem(PKEY, JSON.stringify(PROG)); } catch {} updateProgressPill(); };
 
 /* ---------- book structure ---------- */
@@ -15,7 +15,7 @@ const CHAPTERS = DATA.atlas.families.flatMap(f => f.patterns.map(p => ({ ...p, p
 const CH_BY_ID = Object.fromEntries(CHAPTERS.map(c => [c.id, c]));
 const PROBLEMS = DATA.modules.flatMap(m => (m.problems || []).map(p => ({ ...p, mod: m.id, modNum: m.num, modTitle: m.title })));
 const problemsFor = id => PROBLEMS.filter(p => (p.atlas || []).includes(id));
-const LC_SOLVED = new Set([...(((DATA.leetcodeSolved || {}).numbers) || []).map(String), ...(((DATA.leetcodeSolved || {}).slugs) || [])]);
+const LC_SOLVED = new Set([...(((DATA.leetcodeSolved || {}).numbers) || []).map(String), ...(((DATA.leetcodeSolved || {}).slugs) || []), ...(((PROG.lcRemote || {}).numbers) || []).map(String), ...(((PROG.lcRemote || {}).slugs) || [])]);
 const lcSolved = p => !!p.lc && (LC_SOLVED.has(String(p.lc.n)) || LC_SOLVED.has(p.lc.slug));
 const manualSolved = p => !!p.lc && ((PROG.lcManual || []).includes(String(p.lc.n)) || (PROG.lcManual || []).includes(p.lc.slug));
 const P_BY_KEY = {};
@@ -581,6 +581,7 @@ function viewReview() {
   upcoming.sort((a, b) => a.dueAt - b.dueAt);
   const lcData = DATA.leetcodeSolved || {};
   const lcMatched = PROBLEMS.filter(p => lcSolved(p) || manualSolved(p)).length;
+  const lcTs = [lcData.ts, PROG.lcRemote && PROG.lcRemote.ts].filter(Boolean).sort().pop() || null;
   const fmt = t => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" });
   const card = x => `<div class="card srs-card">
     <div class="p-head"><h4><a href="#/read/${x.c.id}">${esc(x.c.id + " · " + x.c.name)}</a></h4><span class="chip am">step ${x.st + 1}/5 · due ${fmt(x.dueAt)}</span></div>
@@ -593,9 +594,9 @@ function viewReview() {
     <p class="ch-lede">Patterns stick when you revisit them just as you are about to forget — after 1 day, then 3, 7, 14, 30. Mark a chapter read and it enters this queue automatically. Due: <b>${due.length}</b> · mastered: <b>${mastered}</b> · started: <b>${started}/${CHAPTERS.length}</b>.</p>
     <div class="cover-cta"><button class="btn-primary" id="anki-export">Export Anki deck (.tsv)</button><a class="btn-ghost" href="#/quiz">Train recall with the pattern quiz →</a></div>
     <div class="card"><span class="k">LEETCODE SYNC</span><h4>${lcMatched} solved on LeetCode reflected here</h4>
-    <p>${lcData.ts ? `Auto-synced ${new Date(lcData.ts).toLocaleString()} · ${lcData.count || 0} accepted on LeetCode. Problems you solve there turn green here automatically.` : "Not auto-synced yet: run the one-time LeetCode login + `sync_leetcode.mjs` on the PC (see DELIVERY.md), or import manually below."}</p>
+    <p>${lcData.ts ? `Synced ${new Date(lcTs).toLocaleString()} · ${lcData.count || 0} accepted on LeetCode. Solve more there, run the PC sync + publish, then tap Sync now here.` : "Not auto-synced yet: run the one-time LeetCode login + `sync_leetcode.mjs` on the PC (see DELIVERY.md), or import manually below."}</p>
     <textarea id="lc-import" rows="3" placeholder="Paste LeetCode problem numbers (e.g. 1, 49, 300) or slugs (two-sum), comma or newline separated"></textarea>
-    <div class="p-foot"><button class="solved-toggle" id="lc-import-btn">Import solved list</button><span id="lc-import-msg" style="color:var(--text3);font-size:12px"></span></div></div>
+    <div class="p-foot"><button class="solved-toggle on" id="lc-sync-btn">Sync now</button><button class="solved-toggle" id="lc-import-btn">Import solved list</button><span id="lc-import-msg" style="color:var(--text3);font-size:12px"></span></div></div>
     <h2 class="ch-h"><span class="hnum">!</span>Due now (${due.length})</h2>
     ${due.length ? due.map(card).join("") : `<p class="practice-lede">Nothing due. Read a chapter and mark it read — it will appear here tomorrow. ${started ? "" : "Tip: finish one chapter, then start its core ladder."}</p>`}
     <h2 class="ch-h"><span class="hnum">»</span>Coming up</h2>
@@ -681,16 +682,16 @@ function exportAnki() {
 
 /* ---------- memory palace ---------- */
 const PALACE_THEMES = {
-  A: { name: "The Grand Library", story: "The Locked Reading Room", premise: "You are the new librarian. The reading-room key is hidden somewhere in the library; twenty clues along the shelves lead from the entrance to the locked door — each station is the next clue.", intro: "Ten aisles of shelved lists. Librarians squeeze from both shelf-ends, rubber-band windows glide along the stacks, and chains of boxes run down the aisles." },
-  B: { name: "The Observatory Tower", story: "The Astronomer's Ascent", premise: "Tonight a comet passes. Climb the observatory floor by floor, halving your search at every level, and reach the telescope before it fades.", intro: "A tower of sorted shelves under a giant halving telescope. Every search cuts the view in half; every guess is settled by a yes/no lantern." },
-  C: { name: "The Market Square", story: "Market Day: Win the Golden Token", premise: "One market day, one golden token at the far gate. Your basket fills and empties as you pass the club door, the tournament, the great scales, and the packing stall.", intro: "A VIP club with velvet seats, a tournament gate of queue fronts, and two great balance scales that always agree on the middle." },
-  D: { name: "The Wardrobe Maze", story: "Dressing for the Royal Ball", premise: "The ball is tonight. In the wardrobe maze you try outfit after outfit, chalk-marking turns and erasing dead ends until the perfect combination stands in the mirror.", intro: "Walk-in racks of outfits where every combination gets its turn. Chalk marks show the path; erasing a mark means backtrack." },
-  E: { name: "The Suitcase Factory", story: "Packing for the Expedition", premise: "Tomorrow you leave. Bench by bench through the factory, your suitcase fills using labels from earlier benches — nothing is ever packed twice.", intro: "Packing benches labeled by items-so-far and space-left. No suitcase is ever packed twice — finished labels feed the next bench." },
-  F: { name: "The Scheduler's Office & Rope Workshop", story: "Running Festival Day", premise: "You are today's festival manager: bookings by finishing time, farthest-leap corridors, cookie jars, rope piles, and the swap desk — every greedy call, acted live.", intro: "A booking desk whose wall calendar is sorted by finishing time; out back, workers always merge the two smallest rope piles first." },
-  G: { name: "The Family Garden & Dictionary Vault", story: "The Family Reunion", premise: "The whole family gathers under the great tree: news flows down, reports flow up, generations stand on terraced floors — and below the garden, word-tunnels branch letter by letter.", intro: "One great branching tree where gossip flows down and reports flow up; below it, word-tunnels branch one letter at a time." },
-  H: { name: "The City Map Room", story: "The Night Courier", premise: "One glowing parcel, one night, a wall-sized city map. Street by street you race for fewest steps, then cheapest tolls, then the route that uses every road once.", intro: "A wall-sized map of cities and roads. Rumors spread street by street, and toll dispatch always sends the cheapest known route first." },
-  I: { name: "The Coat-Check & Notebook Archive", story: "The Lost Red Coat Mystery", premise: "A red coat vanished from the coat-check tonight. Ticket notebook in hand, you trace it station by station through the archive's shelves and ledgers.", intro: "A clerk whose ticket notebook recalls any coat instantly, while the newest-first shelf quietly retires the stalest coat." },
-  J: { name: "The Light-Switch Laboratory", story: "Restoring Power After the Blackout", premise: "The lab went dark at midnight. Bench by bench — toggle walls, strainer, measuring jugs, surveying terrace — you bring every system back to life.", intro: "Walls of toggle switches — flip twice, back to start — beside a strainer bench and a corner-surveying terrace." }
+  A: { name: "The Grand Library", story: "Pip and the Locked Reading Room", premise: "Pip, a tiny round robot courier, must deliver a glowing parcel to the Palace of Memory before sunrise. Past the hills lies the Grand Library, where the first clue is hidden between the shelves.", intro: "Ten aisles of shelved lists. Librarians squeeze from both shelf-ends, rubber-band windows glide along the stacks, and chains of boxes run down the aisles." },
+  B: { name: "The Observatory Tower", story: "Pip Climbs the Observatory Tower", premise: "Carrying the parcel, Pip climbs the tower floor by floor. From the top, the telescope will show the safest road across the valley.", intro: "A tower of sorted shelves under a giant halving telescope. Every search cuts the view in half; every guess is settled by a yes/no lantern." },
+  C: { name: "The Market Square", story: "Market Day: Win the Golden Token", premise: "To cross the river bridge, Pip needs the market's golden token. One busy market day stands between Pip and the bridge keeper.", intro: "A VIP club with velvet seats, a tournament gate of queue fronts, and two great balance scales that always agree on the middle." },
+  D: { name: "The Wardrobe Maze", story: "The Wardrobe Maze", premise: "Beyond the bridge, a wardrobe maze guards the shortcut. Pip must find the right disguise quickly — the guards are watching.", intro: "Walk-in racks of outfits where every combination gets its turn. Chalk marks show the path; erasing a mark means backtrack." },
+  E: { name: "The Suitcase Factory", story: "Packing for the Expedition", premise: "Pip's parcel needs a magic suitcase that never loses anything. The factory packs it bench by bench, each bench using labeled boxes from the bench before.", intro: "Packing benches labeled by items-so-far and space-left. No suitcase is ever packed twice — finished labels feed the next bench." },
+  F: { name: "The Scheduler's Office & Rope Workshop", story: "Running Festival Day", premise: "Pip arrives during the village festival. Help run the day — bookings, boats, ropes — and the mayor will open the mountain road.", intro: "A booking desk whose wall calendar is sorted by finishing time; out back, workers always merge the two smallest rope piles first." },
+  G: { name: "The Family Garden & Dictionary Vault", story: "The Family Reunion", premise: "Under the great tree, Pip's robot family is having its yearly reunion. Grandmother Robot knows a shortcut — but it lies through the word vault below the garden.", intro: "One great branching tree where gossip flows down and reports flow up; below it, word-tunnels branch one letter at a time." },
+  H: { name: "The City Map Room", story: "The Night Courier", premise: "The final city sleeps. Pip races the glowing parcel street by street across the great wall map, using every road wisely before dawn.", intro: "A wall-sized map of cities and roads. Rumors spread street by street, and toll dispatch always sends the cheapest known route first." },
+  I: { name: "The Coat-Check & Notebook Archive", story: "The Lost Red Coat Mystery", premise: "At the palace gates, the keeper's red coat is missing — and without it, the gate stays locked. Pip's ticket notebook holds the trail.", intro: "A clerk whose ticket notebook recalls any coat instantly, while the newest-first shelf quietly retires the stalest coat." },
+  J: { name: "The Light-Switch Laboratory", story: "Restoring Power to the Palace of Memory", premise: "The palace itself is dark. Bench by bench, Pip restores power — toggle by toggle — until the great door lights up and the parcel comes home.", intro: "Walls of toggle switches — flip twice, back to start — beside a strainer bench and a corner-surveying terrace." }
 };
 let PAL = { part: null, sel: 0, recall: false, timer: null };
 function palVisited(f) { return f.patterns.filter(p => PROG.palace[p.id]).length }
@@ -698,7 +699,7 @@ function viewPalaceIndex() {
   return `<div class="chapter">
     <div class="ch-kicker">MEMORY GYM · METHOD OF LOCI</div>
     <h1 class="ch-title">The Memory Palace</h1>
-    <p class="ch-lede">Ancient memory champions memorize hundreds of items by placing each one in a vivid scene along a familiar walk. Here, each of the ten Parts is a place, and every pattern is a station on its journey — with the mechanism acted out by people and objects you can picture. Walk a palace once to learn it, walk it again in <b>Recall mode</b> (names hidden) to lock it in, and revisit on the spaced schedule. Click any station on the map, or press <b>Walk me through</b> and follow the tour.</p>
+    <p class="ch-lede">Ancient memory champions memorize hundreds of items by placing each one in a vivid scene along a familiar walk. Here, all ten Parts belong to ONE story: Pip the tiny robot courier racing the sunrise to deliver a glowing parcel. Every pattern is a station on Pip's road — with the mechanism acted out by people and objects you can picture. Walk a palace once to learn it, walk it again in <b>Recall mode</b> (names hidden) to lock it in, and revisit on the spaced schedule. Click any station on the map, or press <b>Walk me through</b> and follow the tour.</p>
     <div class="toc-parts">
       ${DATA.atlas.families.map(f => { const t = PALACE_THEMES[f.id], v = palVisited(f); return `<a class="toc-part" href="#/palace/${f.id}"><span class="tp-id">${f.id}</span><span class="tp-body"><b>${esc(t.name)} <span style="color:var(--violet);font-weight:600">· ${esc(t.story || "")}</span> <span style="color:var(--text3);font-weight:600">· ${esc(f.name)}</span></b><i>${f.patterns.length} stations · ${v} visited</i></span><span class="tp-arrow">→</span></a>` }).join("")}
     </div>
@@ -859,6 +860,18 @@ function bindPage() {
     if (m) m.textContent = `Imported ${nums.length + slugs.length} entries — ${PROBLEMS.filter(p => manualSolved(p)).length} book problems now marked solved.`;
     render();
   });
+  const sb = $("#lc-sync-btn");
+  if (sb) sb.addEventListener("click", async () => {
+    sb.textContent = "Syncing\u2026"; sb.disabled = true;
+    try {
+      const res = await fetch("https://shrisheshpratik.github.io/grokking-study-book/leetcode-solved.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("http " + res.status);
+      const v = await res.json();
+      PROG.lcRemote = { numbers: v.numbers || [], slugs: v.slugs || [], ts: v.ts || null };
+      saveProg();
+    } catch (e) {}
+    render();
+  });
   bindQuiz();
   bindPalace();
   bindSolved();
@@ -941,8 +954,8 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- in-app update check (Android APK builds only) ---------- */
-const APP_VERSION_CODE = 8;
-const APP_VERSION_NAME = "1.7";
+const APP_VERSION_CODE = 9;
+const APP_VERSION_NAME = "1.8";
 async function installUpdate(url) {
   const bar = document.querySelector(".app-update");
   const setStatus = t => { const s = bar && bar.querySelector(".upd-status"); if (s) s.textContent = t; };

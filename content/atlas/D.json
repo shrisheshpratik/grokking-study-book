@@ -5,7 +5,7 @@
   "patterns": [
     {
       "id": "D1",
-      "cue": "List every subset by doubling your answer list for each new item.",
+      "cue": "If a new garment hangs up, copy every rack with and without it.",
       "keys": [
         "power set",
         "iterative",
@@ -13,7 +13,7 @@
         "no recursion"
       ],
       "mnemonic": "Start with one empty basket; every new item either stays out or joins a copy of every basket so far.",
-      "palace": "In the walk-in wardrobe maze, you start with one empty hanger rack. For each new garment, you either leave it out or hang a copy on every rack so far, doubling the racks down the aisle; your chalk stick counts them. A plain warning sign at the door reads: two to the n outfits is the real answer count, so only small wardrobes fit. You chalk the last count and walk to the next rack.",
+      "palace": "Pip stands before one empty rack. For each new garment, Pip copies every rack, adding the garment to the copies, and the racks double down the aisle. A tiny sign warns: the count grows fast, so only small wardrobes fit. Pip chalks the last count and walks to the next rack.",
       "proof": "Every subset of the first i items is built by either keeping or dropping item i, so processing items one by one and doubling the list cannot skip or duplicate any subset. After i items the list contains exactly all 2^i subsets. The output size is unavoidable because there are 2^n subsets, so no algorithm can be asymptotically smaller.",
       "selfcheck": [
         {
@@ -92,7 +92,7 @@
     },
     {
       "id": "D2",
-      "cue": "Sort first, then skip a value equal to the previous one at the same tree level.",
+      "cue": "If two garments match, pick the first one first at that level.",
       "keys": [
         "dedup",
         "sort first",
@@ -100,7 +100,7 @@
         "backtrack"
       ],
       "mnemonic": "Treat identical twins as one person in line: always pick the first twin before thinking about the second.",
-      "palace": "You stand before racks sorted by color so identical twins hang side by side. At each rack you chalk take and recurse deeper, then erase the chalk when you backtrack; at the same level, skip a twin matching the previous one, picking the first twin first. A plain warning sign reads: forget to erase the chalk and the same outfit is listed twice. You erase the last mark and walk to the next rack.",
+      "palace": "Racks are sorted by color, so identical twins hang side by side. Pip tries a garment, chalks it, goes deeper, then rubs out the chalk and backs up; at the same level Pip skips a twin matching the previous one, picking the first twin first. A tiny sign warns: forget to rub out the chalk and the same outfit lists twice. Pip rubs out the last mark and walks to the next rack.",
       "proof": "Sorting makes equal values adjacent. At a given depth, skipping a value equal to the previous one at that same depth means the second copy is never chosen unless the first copy was already chosen earlier on the path. Thus every distinct multiset has exactly one construction path, and undoing each choice keeps the path honest. Pruning by value never removes a valid branch because it only removes branches that repeat an already-generated multiset.",
       "selfcheck": [
         {
@@ -184,7 +184,7 @@
     },
     {
       "id": "D3",
-      "cue": "Fix positions one at a time by swapping a candidate in, or track used items, then undo.",
+      "cue": "If a spot needs filling, try each unused garment, then undo.",
       "keys": [
         "permutations",
         "swap",
@@ -192,7 +192,7 @@
         "undo"
       ],
       "mnemonic": "Arrange people in a line by deciding who stands first, then second, erasing and retrying when stuck.",
-      "palace": "In the maze of racks, you fix one spot at a time, deciding who stands first, then second, swapping them into place. A used chalk mark tags each person already placed; when a dead end appears you erase and retry, and you skip a twin whose earlier copy is unchalked at this level. A plain warning sign reads: n factorial grows fast, so only tiny lines of about 8 to 10 fit. You erase the last mark and walk to the next rack.",
+      "palace": "Pip fixes one spot at a time, deciding who stands first, then second, swapping garments into place. A used chalk mark tags each placed garment; when a dead end appears, Pip erases and retries, and skips a twin whose earlier copy is unmarked at this level. A tiny sign warns: n factorial grows fast, so only tiny lines fit. Pip erases the last mark and walks to the next rack.",
       "proof": "You fix positions from left to right. At each position you try every still-unused item, so every complete ordering is reachable. The used array ensures no item appears twice, and undoing each choice restores the remaining multiset for the next candidate. For duplicates, skipping an equal value whose previous copy is unused at the same depth forces equal items to be used in index order, so each distinct ordering is generated exactly once. Next Permutation is the separate O(n) scan: find the rightmost ascent, swap with the smallest larger value to its right, then reverse the suffix.",
       "selfcheck": [
         {
@@ -273,7 +273,7 @@
     },
     {
       "id": "D4",
-      "cue": "Try groups that add to the target, reusing or not based on the rule, and undo each choice.",
+      "cue": "If pieces must add to the target, try each, move on or stay, and undo.",
       "keys": [
         "combination sum",
         "reuse",
@@ -281,7 +281,7 @@
         "prune"
       ],
       "mnemonic": "Like making change: add a coin, recurse on the rest, and undo when you overshoot.",
-      "palace": "At the split-ribbon cutting table, you try adding a coin, recurse on the rest, and undo when you overshoot the target. Reuse allowed means stay at the same ribbon; single use means move to the next; sorted ribbons let you stop early. Your outfit notebook holds already-computed answer counts when only the total matters. You close the notebook and walk to the next rack.",
+      "palace": "At the ribbon table, Pip tries adding a ribbon, goes deeper on the rest, and undoes when the total overshoots the target. Reuse means staying at the same ribbon; single use means moving to the next; sorted ribbons let Pip stop early. Pip's outfit notebook holds already-computed answer counts when only the total matters. Pip closes the notebook and walks to the next rack.",
       "proof": "Candidates are considered in non-decreasing index order, so each combination is built in sorted order and cannot be generated twice in different orders. Reuse is allowed by recursing at the same index; single use moves to the next index. Sorting makes the break safe: once a candidate exceeds the remainder, all later candidates also exceed it. If only a count is requested and order matters, the problem becomes unbounded knapsack counting, which has overlapping subproblems and should use a table instead of backtracking.",
       "selfcheck": [
         {
@@ -359,7 +359,7 @@
     },
     {
       "id": "D5",
-      "cue": "Place one constrained item per level and stop instantly when a conflict appears.",
+      "cue": "If a queen attacks another, stop before placing her.",
       "keys": [
         "N-Queens",
         "Sudoku",
@@ -367,7 +367,7 @@
         "bitmask"
       ],
       "mnemonic": "Fill a chessboard one row at a time, checking a queen attacks nothing already placed before committing.",
-      "palace": "Mirrors wear attack masks for queens, tracking columns and diagonals with instant chalk masks. You place one queen per row, checking she attacks nothing already placed before committing; the moment a conflict appears you stop and never enter a dead state, then undo each placement on the way back. A plain warning sign reads: n about 16 or less, or the maze explodes. You chalk the last placement and walk to the next rack.",
+      "palace": "Mirrors wear attack masks, tracking columns and diagonals with instant chalk marks. Pip places one queen per row, checking she attacks nothing already placed before committing; the moment a conflict appears, Pip stops and never enters a dead state, then undoes each placement on the way back. A tiny sign warns: n about 16 or less, or the maze explodes. Pip chalks the last placement and walks to the next rack.",
       "proof": "Placing one item per recursion level means each level owns one row or one cell, so a partial solution is always well-formed by construction. Conflict checks using sets or bitmasks are O(1) and test exactly the attacked lines; pruning before descending guarantees no invalid partial placement is ever extended. Undoing each placement restores the exact prior state, so siblings are independent. Bitmasking does not change correctness; it only packs the same sets into integers.",
       "selfcheck": [
         {
@@ -446,7 +446,7 @@
     },
     {
       "id": "D6",
-      "cue": "Mark the cell visited, move to neighbors, then unmark it on the way out.",
+      "cue": "If you enter a cell, leave a crumb and pick it up on exit.",
       "keys": [
         "grid",
         "visited",
@@ -454,7 +454,7 @@
         "word search"
       ],
       "mnemonic": "Leave breadcrumbs in a maze: drop one on entry and pick it up on exit so no cell is reused.",
-      "palace": "In the maze of racks, you leave breadcrumbs when you enter a cell and pick them up on exit, so no cell is reused on the current path. Forgetting to pick up the crumb is the classic trap, warned by a plain sign at the maze entrance. For many target words at once, a tree of all words lets one walk cover them all. You pick up the last crumb and walk to the next rack.",
+      "palace": "Pip leaves breadcrumbs when entering a cell and picks them up on exit, so no cell is reused on the current path. Forgetting to pick up the crumb is the classic trap, warned by a tiny sign at the maze entrance. For many target words at once, a tree of all words lets one walk cover them all. Pip picks up the last crumb and walks to the next rack.",
       "proof": "Marking a cell visited prevents using it twice on the current path, and restoring it on the way out makes it available to other paths. The visited set always equals exactly the cells on the current path, so a found word or path is real and no valid path is missed. Forgetting the restore is the classic bug because it shrinks the reachable space for siblings. Word Search II's trie does not change correctness; it only shares the walk across many targets.",
       "selfcheck": [
         {
@@ -534,7 +534,7 @@
     },
     {
       "id": "D7",
-      "cue": "At each index try every valid next piece, recurse on the rest, and undo.",
+      "cue": "If a piece is valid, cut it and continue on the rest.",
       "keys": [
         "partition",
         "palindrome",
@@ -542,7 +542,7 @@
         "valid piece"
       ],
       "mnemonic": "Cut a sentence into valid words: try a cut after each prefix that forms a valid piece, then continue on the remainder.",
-      "palace": "At the split-ribbon cutting table, at each position you try every valid next piece, a palindrome or IP segment, then continue on the remainder, undoing each cut on the way out. A precomputed chalk table of which ribbons read the same both ways makes each check instant. A plain warning sign reads: n about 20 or less, else too many cuts. You erase the last cut and walk to the next rack.",
+      "palace": "At the ribbon table, at each position Pip tries every valid next piece, a palindrome or IP segment, then continues on the remainder, undoing each cut on the way out. A precomputed chalk table of which ribbons read the same both ways makes each check instant. A tiny sign warns: n about 20 or less, else too many cuts. Pip erases the last cut and walks to the next rack.",
       "proof": "At each position, every valid next piece is tried, then the problem reduces to the unconsumed suffix. Because pieces are tried in increasing end position, each partition is generated in a unique left-to-right order. Undoing each piece restores the exact state for the next candidate. Precomputing palindrome validity makes each check O(1) but does not change which pieces are valid. Restore IP Addresses adds format rules (no leading zeros except zero, value at most 255) that are checked before recursing.",
       "selfcheck": [
         {
@@ -620,7 +620,7 @@
     },
     {
       "id": "D8",
-      "cue": "Write the brute-force recursion, add a cache keyed by state, and count states times work per state.",
+      "cue": "If you solved this state before, read the notebook instead.",
       "keys": [
         "memoization",
         "DP",
@@ -628,7 +628,7 @@
         "overlapping subproblems"
       ],
       "mnemonic": "Notice you already computed a sub-problem and write the answer in a notebook instead of recomputing.",
-      "palace": "In the wardrobe maze, you notice you already computed a sub-problem and write the answer in your outfit notebook keyed by the state signature instead of recomputing. The new cost is states times work per state. A plain warning sign reads: the state must be pure, same state same answer, else your state is missing information. If the notebook never helps, there is no overlap, so you keep the choose-recurse-undo path without a cache, and you walk to the next rack.",
+      "palace": "In the wardrobe maze, Pip notices a sub-problem already computed and writes the answer in the outfit notebook keyed by the state signature instead of recomputing. The new cost is states times work per state. A tiny sign warns: the state must be pure, same state same answer, else the state is missing information. If the notebook never helps, Pip keeps the choose-recurse-undo path without a cache, and walks to the next rack.",
       "proof": "If solve(state) is pure, meaning the same state always yields the same answer, then storing the first computed answer is safe and later calls can reuse it. The new cost is the number of distinct states times the work per state, because each state is solved once. If the cache never hits, the subproblems do not overlap, so memoization adds overhead without benefit and plain backtracking is better. The state signature must include every input that affects the answer; missing information makes the cache return wrong answers.",
       "selfcheck": [
         {
