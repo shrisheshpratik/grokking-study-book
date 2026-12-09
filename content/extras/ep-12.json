@@ -1,0 +1,527 @@
+[
+  {
+    "name": "Permutations of a String",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given a string, generate and print every distinct ordering of its characters, with each character used exactly once in each ordering.",
+    "concepts": ["backtracking", "used flags", "duplicate handling"],
+    "atlas": ["D3", "D2"],
+    "hints": [
+      "Recognition: the answer is every ordering of the same characters, so the search builds a partial ordering one character at a time.",
+      "Key move: at each step choose any still-unused character, recurse on the shorter prefix, then undo the choice; skip repeated characters at the same level to avoid duplicate orderings."
+    ],
+    "pitfall": "Generating permutations from a string with repeated letters produces duplicates unless equal choices are pruned.",
+    "moduleNum": 12,
+    "lc": null
+  },
+  {
+    "name": "Pick Up Chicks",
+    "url": "",
+    "difficulty": "Hard",
+    "ask": "Chicks stand in a line with a cage at one end, and a collector must gather K of the usable chicks within a time limit. Find the minimum total time needed, or report that it is impossible.",
+    "concepts": ["greedy selection", "crossing counts", "deadline check"],
+    "atlas": ["F4", "F2"],
+    "hints": [
+      "Recognition: each usable chick costs time equal to how many unusable chicks must be crossed to reach it, and only the K cheapest such costs matter.",
+      "Key move: compute a crossing cost for every usable chick, keep the K smallest that fit the time limit, and add those costs."
+    ],
+    "pitfall": "Counting a usable chick that cannot be reached within the limit makes the total look feasible when it is not.",
+    "moduleNum": 11,
+    "lc": null
+  },
+  {
+    "name": "Position of the Only Set Bit",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Given an integer, find the position of its single set bit counting from the right starting at 1, or return -1 if the number has no set bit or more than one.",
+    "concepts": ["bit manipulation", "power of two check", "bit position"],
+    "atlas": ["J3"],
+    "hints": [
+      "Recognition: a number with exactly one set bit is a power of two, so the count of set bits must be exactly one.",
+      "Key move: verify there is only one set bit, then locate it by checking bit positions from the right."
+    ],
+    "pitfall": "Returning a position for numbers with zero or several set bits instead of -1.",
+    "moduleNum": 27,
+    "lc": null
+  },
+  {
+    "name": "Possible Palindromic Partition",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Decide how a string can be split into pieces that each read the same forwards and backwards, and find a valid split or the minimum number of cuts needed.",
+    "concepts": ["palindrome substrings", "string splitting", "minimum cuts"],
+    "atlas": ["E5", "D7"],
+    "hints": [
+      "Recognition: every piece must itself be a palindrome, so the question is which substrings are allowed as pieces.",
+      "Key move: precompute which substrings are palindromes, then build the string piece by piece, keeping the best cut count for each prefix."
+    ],
+    "pitfall": "Single characters are always palindromes, so a careless check misses that the real constraint is on piece length or cut count.",
+    "moduleNum": 13,
+    "lc": null
+  },
+  {
+    "name": "Possible Paths in a Matrix",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Count the different routes from the top-left corner of a grid to the bottom-right corner when you may only move right or down.",
+    "concepts": ["grid DP", "path counting", "right and down moves"],
+    "atlas": ["E7"],
+    "hints": [
+      "Recognition: any route is a sequence of right and down steps, and the number of routes varies hugely, so enumeration is the wrong tool.",
+      "Key move: the count for a cell is the sum of the counts of the cell above it and the cell to its left."
+    ],
+    "pitfall": "Forgetting the forced single route along the first row and first column, where only one neighbour exists.",
+    "moduleNum": 29,
+    "lc": null
+  },
+  {
+    "name": "Postorder Traversal",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Visit every node of a binary tree in postorder: left subtree first, then right subtree, then the node itself.",
+    "concepts": ["tree DFS", "postorder", "recursion order"],
+    "atlas": ["G1"],
+    "hints": [
+      "Recognition: the node is reported only after both subtrees are finished, which is what makes values aggregate bottom-up.",
+      "Key move: recurse into the left child, then the right child, and only then record the current node."
+    ],
+    "pitfall": "Recording the node before its children turns postorder into preorder and breaks bottom-up aggregation.",
+    "moduleNum": 20,
+    "lc": null
+  },
+  {
+    "name": "Predecessor and Successor in a BST",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "In a binary search tree, given a key, find its predecessor (the largest key smaller than it) and its successor (the smallest key larger than it).",
+    "concepts": ["BST search", "inorder neighbours", "floor and ceiling"],
+    "atlas": ["G4", "G1"],
+    "hints": [
+      "Recognition: in a BST the inorder walk is sorted, so predecessor and successor are the neighbours of the key in that walk.",
+      "Key move: walk down the search path keeping the best candidate on each side, or find the key and then take the extreme of the relevant subtree."
+    ],
+    "pitfall": "When the key is absent or is the minimum/maximum, one neighbour may not exist and must be handled explicitly.",
+    "moduleNum": 20,
+    "lc": null
+  },
+  {
+    "name": "Preorder Traversal",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Visit every node of a binary tree in preorder: the node itself first, then its left subtree, then its right subtree.",
+    "concepts": ["tree DFS", "preorder", "recursion order"],
+    "atlas": ["G1"],
+    "hints": [
+      "Recognition: the node appears before anything in its subtrees, so a value is recorded the moment its node is reached.",
+      "Key move: record the current node, then recurse into the left child and then the right child."
+    ],
+    "pitfall": "Visiting the right subtree before the left silently produces a mirrored preorder.",
+    "moduleNum": 20,
+    "lc": null
+  },
+  {
+    "name": "Previous Smaller Element",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "For each element of an array, find the nearest element to its left that is smaller than it, or -1 if there is none.",
+    "concepts": ["monotonic stack", "previous smaller", "single scan"],
+    "atlas": ["A10"],
+    "hints": [
+      "Recognition: the answer for each position is the first smaller value met when scanning leftwards, which a stack of waiting candidates can supply.",
+      "Key move: scan left to right keeping a stack of increasing values; pop everything that is not smaller, and the surviving top is the answer."
+    ],
+    "pitfall": "Popping equal values when the problem wants strictly smaller changes answers for duplicates.",
+    "moduleNum": 30,
+    "lc": null
+  },
+  {
+    "name": "Prim's Algorithm",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given a weighted undirected graph, grow a minimum spanning tree by repeatedly adding the cheapest edge that connects the growing tree to a vertex outside it.",
+    "concepts": ["minimum spanning tree", "greedy edge growth", "priority queue"],
+    "atlas": ["H12"],
+    "hints": [
+      "Recognition: the goal is the cheapest way to connect all vertices, and the cheapest crossing edge is always safe to take.",
+      "Key move: keep every outside vertex's cheapest edge into the tree in a priority queue, always extract the minimum, and relax its neighbours."
+    ],
+    "pitfall": "Adding a vertex twice or updating its key incorrectly creates cycles or misses cheaper edges.",
+    "moduleNum": 40,
+    "lc": null
+  },
+  {
+    "name": "Print All Duplicates in a Tree",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given a binary tree, identify nodes or subtrees that occur more than once and print each duplicated value or structure once.",
+    "concepts": ["tree traversal", "subtree hashing", "frequency counting"],
+    "atlas": ["G1", "I1"],
+    "hints": [
+      "Recognition: duplicates are found by comparing whole subtrees or values seen elsewhere in the tree, not by local neighbour checks.",
+      "Key move: traverse once, fingerprint each subtree (or count each value), and report the fingerprints seen more than once."
+    ],
+    "pitfall": "Matching subtrees by value alone misses structural differences, and printing repeats the same duplicate many times.",
+    "moduleNum": 20,
+    "lc": null
+  },
+  {
+    "name": "Print All K-Sum Paths",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given a binary tree and a target K, print every root-to-leaf path whose node values add up to K.",
+    "concepts": ["root-to-leaf paths", "running sum", "backtracking on tree"],
+    "atlas": ["G5", "G1"],
+    "hints": [
+      "Recognition: only complete paths from the root down count, so a partial sum is never an answer by itself.",
+      "Key move: carry the current path and its running sum down the tree, and print the path at a leaf when the sum reaches K."
+    ],
+    "pitfall": "Forgetting to remove the node from the path when backtracking corrupts every later path.",
+    "moduleNum": 20,
+    "lc": null
+  },
+  {
+    "name": "Print K-Sum Paths",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given a binary tree and a target K, print every downward path (starting at any node) whose node values add up to K.",
+    "concepts": ["any-start paths", "running sum", "tree DFS"],
+    "atlas": ["G5", "G1"],
+    "hints": [
+      "Recognition: valid paths can start at any node, not just the root, so every node is a potential path start.",
+      "Key move: walk down the tree maintaining the current path sum, extend or restart paths as needed, and print whenever the sum equals K."
+    ],
+    "pitfall": "Allowing paths to branch sideways or go up creates invalid paths that are not simple downward chains.",
+    "moduleNum": 20,
+    "lc": null
+  },
+  {
+    "name": "Product Array Puzzle",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given an array, build a new array where each position holds the product of all other elements, without using division.",
+    "concepts": ["prefix products", "suffix products", "two passes"],
+    "atlas": ["A18"],
+    "hints": [
+      "Recognition: each answer needs the product of everything on its left together with everything on its right.",
+      "Key move: make one pass storing prefix products, a second pass from the right multiplying in the running suffix product."
+    ],
+    "pitfall": "Dividing by the element itself fails when the array contains zeros, which is why division is banned.",
+    "moduleNum": 29,
+    "lc": null
+  },
+  {
+    "name": "Implement a Queue",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Design a queue supporting enqueue at the back and dequeue from the front, along with peek and empty checks, in first-in-first-out order.",
+    "concepts": ["FIFO order", "front and rear pointers", "enqueue dequeue"],
+    "atlas": ["A10"],
+    "hints": [
+      "Recognition: the oldest element must leave first, so insertion and removal happen at opposite ends.",
+      "Key move: track a front and a rear position so enqueue adds at the rear and dequeue removes at the front."
+    ],
+    "pitfall": "Confusing front with rear, or not checking emptiness before removing, breaks the FIFO contract.",
+    "moduleNum": 18,
+    "lc": null
+  },
+  {
+    "name": "Queue Using Two Stacks",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Implement a queue using only two stacks, supporting enqueue and dequeue in first-in-first-out order with amortized constant time per operation.",
+    "concepts": ["queue via stacks", "amortized transfer", "two-stack reversal"],
+    "atlas": ["A10"],
+    "hints": [
+      "Recognition: a stack reverses order, so pouring one stack into another turns stack order into queue order.",
+      "Key move: enqueue onto the input stack, and pour everything into the output stack only when the output stack is empty and a dequeue is needed."
+    ],
+    "pitfall": "Transferring elements on every operation makes each call linear instead of amortized constant.",
+    "moduleNum": 18,
+    "lc": null
+  },
+  {
+    "name": "Efficient Quick Sort",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Sort an array in place by choosing a pivot, partitioning the array so smaller elements come before it and larger ones after, then sorting each side the same way.",
+    "concepts": ["divide and conquer", "partition around pivot", "in-place sorting"],
+    "atlas": ["A3", "B6"],
+    "hints": [
+      "Recognition: after partitioning, the pivot is already in its final sorted position and the two sides are independent smaller problems.",
+      "Key move: partition around a pivot in one scan (ideally grouping equals with it), then recurse only on the strictly smaller and strictly larger sides."
+    ],
+    "pitfall": "A bad pivot on nearly sorted input degenerates to quadratic time, and equal keys blow up if not grouped with the pivot.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Quick Sort on a Linked List",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Sort a singly linked list using quick sort: choose a pivot node, partition the list into smaller and larger parts by relinking, and sort each part recursively.",
+    "concepts": ["linked list partition", "pivot relinking", "divide and conquer"],
+    "atlas": ["A3", "A15"],
+    "hints": [
+      "Recognition: linked lists cannot be indexed, so partitioning means relinking nodes into smaller, pivot-equal, and larger chains.",
+      "Key move: detach each node and append it to the correct chain, then recursively sort the chains and stitch them back together."
+    ],
+    "pitfall": "Losing the tail pointer of a chain or creating a cycle when stitching the parts back together.",
+    "moduleNum": 5,
+    "lc": null
+  },
+  {
+    "name": "Rabin-Karp Algorithm",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Find all occurrences of a pattern inside a text by comparing a rolling hash fingerprint of each text window of pattern length, verifying real matches when fingerprints collide.",
+    "concepts": ["rolling hash", "substring search", "hash collisions"],
+    "atlas": ["J10", "A6"],
+    "hints": [
+      "Recognition: consecutive windows overlap almost completely, so recomputing each window's fingerprint from scratch wastes work.",
+      "Key move: update the fingerprint in constant time when the window slides by one character, and only compare characters directly on fingerprint matches."
+    ],
+    "pitfall": "Trusting fingerprint equality without verification reports false matches when different strings hash alike.",
+    "moduleNum": 29,
+    "lc": null
+  },
+  {
+    "name": "Rat in a Maze",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "In a grid maze with blocked cells, find a path from the start cell to the destination cell moving in the allowed directions, avoiding blocked and already visited cells.",
+    "concepts": ["grid backtracking", "visited tracking", "path exploration"],
+    "atlas": ["D6", "H6"],
+    "hints": [
+      "Recognition: many routes may exist and dead ends must be undone, so the search explores a route, retreats on failure, and tries another.",
+      "Key move: mark the current cell visited, try each open neighbour in turn, and unmark the cell when backtracking."
+    ],
+    "pitfall": "Forgetting to unmark cells on backtrack blocks routes that need to pass through a cell explored earlier.",
+    "moduleNum": 12,
+    "lc": null
+  },
+  {
+    "name": "Reach a Given Score (3, 5, 10)",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Count the number of ways to reach an exact score N using plays worth 3, 5, or 10 points, where each play value may be reused any number of times and order does not matter.",
+    "concepts": ["unbounded knapsack", "coin change counting", "combinations"],
+    "atlas": ["E2", "D4"],
+    "hints": [
+      "Recognition: plays can repeat and only the multiset of plays counts, so this is counting combinations that sum to N.",
+      "Key move: iterate over play values in the outer loop and scores upward in the inner loop so each combination is counted once."
+    ],
+    "pitfall": "Looping scores in the outer loop counts permutations (3 then 5 separately from 5 then 3) instead of combinations.",
+    "moduleNum": 13,
+    "lc": null
+  },
+  {
+    "name": "Rearrange in Alternating Order",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Rearrange an array so that adjacent comparisons alternate in direction, forming a peak-valley pattern such as smaller, larger, smaller, larger.",
+    "concepts": ["wiggle rearrangement", "sorting", "adjacent comparisons"],
+    "atlas": ["B8", "A1"],
+    "hints": [
+      "Recognition: once the elements are sorted, alternating a small element with a large one naturally creates the up-down pattern.",
+      "Key move: sort (or take from both ends alternately) and place elements so every odd position is a peak relative to its neighbours."
+    ],
+    "pitfall": "Duplicate equal values can violate strict alternation, so equal neighbours need special handling.",
+    "moduleNum": 16,
+    "lc": null
+  },
+  {
+    "name": "Rearrange Characters",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Rearrange the characters of a string so that no two identical characters are adjacent, or report that it is impossible.",
+    "concepts": ["frequency counting", "greedy placement", "max-heap scheduling"],
+    "atlas": ["I1", "C4"],
+    "hints": [
+      "Recognition: feasibility depends entirely on character frequencies, especially whether the most frequent character exceeds half the length.",
+      "Key move: repeatedly place the currently most frequent remaining character that differs from the last placed one."
+    ],
+    "pitfall": "Placing the most frequent character greedily without checking the previous character creates adjacent duplicates.",
+    "moduleNum": 23,
+    "lc": null
+  },
+  {
+    "name": "Recursive Reverse",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Reverse a string or array using recursion by swapping the first and last elements and then reversing the inner part the same way.",
+    "concepts": ["recursion", "swap ends", "base case"],
+    "atlas": ["A1"],
+    "hints": [
+      "Recognition: reversing the whole sequence reduces to swapping the two ends and reversing what remains inside.",
+      "Key move: recurse on the shrinking middle segment until the two ends meet or cross."
+    ],
+    "pitfall": "Missing the meeting-point base case causes infinite recursion or swaps the middle element twice.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Redundant Parentheses",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given a mathematical expression, decide whether it contains redundant parentheses: a pair of parentheses enclosing a single operand or an empty group.",
+    "concepts": ["stack scanning", "parenthesis matching", "expression parsing"],
+    "atlas": ["A10"],
+    "hints": [
+      "Recognition: redundancy is local to each parenthesis pair, namely when nothing but one operand (or nothing at all) sits inside it.",
+      "Key move: scan with a stack, recording whether the current parenthesised segment contains a binary operator; a close paren with no operator inside is redundant."
+    ],
+    "pitfall": "Counting a lone unary minus or a deeply nested valid subexpression as redundant.",
+    "moduleNum": 18,
+    "lc": null
+  },
+  {
+    "name": "Remove Duplicates from a Sorted Array",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Remove duplicate values from a sorted array in place so each value appears once, and return the length of the resulting array.",
+    "concepts": ["in-place dedup", "read write pointers", "sorted array"],
+    "atlas": ["A2"],
+    "hints": [
+      "Recognition: because the array is sorted, duplicates sit side by side, so comparing each element with the last kept one is enough.",
+      "Key move: advance a read pointer through the array and copy an element only when it differs from the last element written."
+    ],
+    "pitfall": "Building a new array instead of overwriting in place, or returning the wrong length after compaction.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Remove Duplicates from an Unsorted Array",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Remove repeated values from an unsorted array, keeping only the first occurrence of each value and preserving the original order.",
+    "concepts": ["hash set tracking", "first occurrence", "order preservation"],
+    "atlas": ["I2", "I1"],
+    "hints": [
+      "Recognition: without sorted order, equal values can be far apart, so membership must be remembered in a set rather than by neighbours.",
+      "Key move: scan once, keep an element only when it is not yet in the seen set, and add it as you keep it."
+    ],
+    "pitfall": "Sorting first destroys the original order of first occurrences.",
+    "moduleNum": 23,
+    "lc": null
+  },
+  {
+    "name": "Replace with Least Greater Element",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Replace each element of an array with the smallest element strictly greater than it that appears somewhere to its right, or -1 when no such element exists.",
+    "concepts": ["successor query", "ordered set", "right-to-left scan"],
+    "atlas": ["B1", "B9"],
+    "hints": [
+      "Recognition: the answer depends only on values to the right, so scanning from right to left lets a structure of seen values answer each query.",
+      "Key move: maintain the seen values in sorted order and query the first value strictly greater than the current element, then insert the current element."
+    ],
+    "pitfall": "Using greater-or-equal instead of strictly greater returns the element itself when duplicates exist on the right.",
+    "moduleNum": 16,
+    "lc": null
+  },
+  {
+    "name": "Reverse an Array",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Reverse the order of elements in an array in place so the first element becomes last and the last becomes first.",
+    "concepts": ["two pointers", "in-place swap", "reversal"],
+    "atlas": ["A1"],
+    "hints": [
+      "Recognition: the element at position i belongs at the mirrored position from the end, pairing up positions symmetrically.",
+      "Key move: keep one pointer at the start and one at the end, swap their elements, and move both inward until they meet."
+    ],
+    "pitfall": "Swapping past the midpoint reverses the array twice and restores the original order.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Reverse a Doubly Linked List",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Reverse a doubly linked list in place by flipping every node's previous and next links so traversal runs from the old tail to the old head.",
+    "concepts": ["doubly linked list", "prev next swap", "pointer reversal"],
+    "atlas": ["A14"],
+    "hints": [
+      "Recognition: each node has two links, and reversing means exchanging the roles of previous and next everywhere.",
+      "Key move: walk the list swapping each node's prev and next pointers, advancing along the old next pointer."
+    ],
+    "pitfall": "Advancing through the freshly swapped next pointer loops forever; the old next must be saved first.",
+    "moduleNum": 5,
+    "lc": null
+  },
+  {
+    "name": "Reverse a Doubly Linked List in K Groups",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Reverse the nodes of a doubly linked list in consecutive groups of K nodes, rewiring both next and previous links, with the final partial group handled as a whole group.",
+    "concepts": ["doubly linked list", "group reversal", "pointer rewiring"],
+    "atlas": ["A14"],
+    "hints": [
+      "Recognition: each block of K nodes reverses internally, and the blocks must then be stitched to their neighbours in both directions.",
+      "Key move: reverse links within one group at a time, then reconnect the group's ends to the previous group's tail and the next group's head."
+    ],
+    "pitfall": "Fixing next pointers but forgetting previous pointers leaves backward traversal broken.",
+    "moduleNum": 5,
+    "lc": null
+  },
+  {
+    "name": "Reverse the First K Elements of a Queue",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Given a queue and an integer K, reverse the order of its first K elements while leaving the remaining elements in their original order.",
+    "concepts": ["queue manipulation", "auxiliary stack", "rotation"],
+    "atlas": ["A10"],
+    "hints": [
+      "Recognition: only the first K elements change order, and a stack is the natural way to flip exactly those K.",
+      "Key move: move the first K elements onto a stack, enqueue them back, then rotate the untouched remainder of the queue to the back."
+    ],
+    "pitfall": "Rotating the wrong number of elements (queue size minus K, not K) puts the reversed block elsewhere.",
+    "moduleNum": 18,
+    "lc": null
+  },
+  {
+    "name": "Reverse Linked List in Groups of K",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Reverse the nodes of a linked list in consecutive groups of K nodes and reconnect the groups, with a final shorter group left as it is or reversed per the statement.",
+    "concepts": ["linked list reversal", "k-group reversal", "segment stitching"],
+    "atlas": ["A14"],
+    "hints": [
+      "Recognition: the list is processed block by block, each block flipped internally before being attached to the previous block.",
+      "Key move: reverse each group of K with the three-pointer walk, stitch its tail to the next group, and link the previous tail to this group's new head."
+    ],
+    "pitfall": "Losing the node after the current group, or attaching the first group without a dummy predecessor.",
+    "moduleNum": 5,
+    "lc": null
+  },
+  {
+    "name": "Reverse Level Order Traversal",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Traverse a binary tree level by level starting from the bottom level up to the root level, visiting nodes level by level.",
+    "concepts": ["level order BFS", "queue traversal", "bottom-up levels"],
+    "atlas": ["G2"],
+    "hints": [
+      "Recognition: nodes are grouped by depth, and the required order is the same grouping read from deepest to shallowest.",
+      "Key move: run a normal level-order walk collecting each level separately, then output the levels in reverse order."
+    ],
+    "pitfall": "The stack-based trick also reverses the order within each level, which may not match the expected output.",
+    "moduleNum": 21,
+    "lc": null
+  },
+  {
+    "name": "Reverse a Queue Recursively",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Reverse the order of elements in a queue using recursion alone, so the last element dequeued becomes the first enqueued.",
+    "concepts": ["queue reversal", "recursion", "call-stack ordering"],
+    "atlas": ["A10"],
+    "hints": [
+      "Recognition: recursion reverses naturally because the front element is handled after everything behind it is processed.",
+      "Key move: dequeue the front, recurse on the rest of the queue, then enqueue the dequeued element at the back."
+    ],
+    "pitfall": "Enqueueing before recursing leaves the queue unchanged instead of reversed.",
+    "moduleNum": 18,
+    "lc": null
+  }
+]

@@ -9,8 +9,8 @@ Generated from ladder-map + leetcode-map + sheet parses. Core ladder: **545 entr
 | Blind 75 | 71 | 71 | 100% | 71 | 0 |
 | NeetCode 150 | 150 | 124 | 83% | 150 | 0 |
 | Grind 75 | 75 | 62 | 83% | 75 | 0 |
-| Striver A2Z (LC subset) | 273 | 149 | 55% | 255 | 18 |
-| Love Babbar 450 (LC-matched subset) | 49 | 25 | 51% | 43 | 6 |
+| Striver A2Z (LC subset) | 273 | 149 | 55% | 273 | 0 |
+| Love Babbar 450 (LC-matched subset) | 49 | 25 | 51% | 49 | 0 |
 
 ## 2. Striver YouTube coverage
 

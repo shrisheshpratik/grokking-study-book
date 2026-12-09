@@ -1,0 +1,752 @@
+[
+  {
+    "name": "Delete All Occurrences of a Key in a Doubly Linked List",
+    "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/delete-all-occurrences-of-a-key-in-a-doubly-linked-list",
+    "difficulty": "Easy",
+    "ask": "Remove every node whose value equals a given key from a doubly linked list, relinking the surviving neighbours and updating the head if the first node is removed.",
+    "concepts": [
+      "doubly linked list",
+      "node deletion",
+      "pointer rewiring"
+    ],
+    "atlas": [
+      "A15",
+      "A2"
+    ],
+    "hints": [
+      "Walk the list once, saving the next node before considering the current one, so deletion never loses your place.",
+      "When a node matches, join its predecessor and successor directly; handle the head and tail as special cases."
+    ],
+    "pitfall": "Deleting a node before saving its successor strands the traversal, and forgetting the head case leaves a deleted node at the front.",
+    "moduleNum": 5,
+    "lc": null
+  },
+  {
+    "name": "Remove Duplicates from a Sorted Doubly Linked List",
+    "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/remove-duplicates-from-a-sorted-doubly-linked-list",
+    "difficulty": "Easy",
+    "ask": "Given a sorted doubly linked list, delete duplicate values so each value appears once, preserving the original order.",
+    "concepts": [
+      "sorted doubly linked list",
+      "duplicate removal",
+      "in-place rewiring"
+    ],
+    "atlas": [
+      "A2",
+      "A15"
+    ],
+    "hints": [
+      "Sorted order means duplicates sit side by side, so a single pass comparing each node with the one kept before it is enough.",
+      "Keep the first of each run and bypass the rest, fixing both next and previous links around every bypass."
+    ],
+    "pitfall": "Updating next pointers but not the previous pointer of the surviving node leaves the backward links corrupted.",
+    "moduleNum": 5,
+    "lc": null
+  },
+  {
+    "name": "Find Pairs with Given Sum in a Doubly Linked List",
+    "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/find-pairs-with-given-sum-in-doubly-linked-list",
+    "difficulty": "Medium",
+    "ask": "In a sorted doubly linked list, find all pairs of distinct nodes whose values add up to a given target sum.",
+    "concepts": [
+      "sorted doubly linked list",
+      "converging two pointers",
+      "pair sum"
+    ],
+    "atlas": [
+      "A1",
+      "A15"
+    ],
+    "hints": [
+      "Sorted order plus links in both directions allows starting one pointer at the head and the other at the tail.",
+      "Move the pointers inward: advance the left one when the sum is too small, retreat the right one when it is too large, and record exact matches."
+    ],
+    "pitfall": "Advancing both pointers after a match, or only one, changes which pairs are found; decide the duplicate-handling rule deliberately.",
+    "moduleNum": 5,
+    "lc": null
+  },
+  {
+    "name": "Check if the i-th Bit Is Set",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Given a number and a bit position i (counting from the least significant bit), determine whether that bit is 1 or 0.",
+    "concepts": [
+      "bit testing",
+      "right shift",
+      "masking"
+    ],
+    "atlas": [
+      "J3"
+    ],
+    "hints": [
+      "Isolate the bit of interest instead of examining the whole number.",
+      "Shift the number right by i positions and look only at its lowest bit, or mask with a single 1 shifted to position i."
+    ],
+    "pitfall": "Counting positions from the left, or forgetting that i is usually 0-based, flips the answer on edge cases.",
+    "moduleNum": 27,
+    "lc": null
+  },
+  {
+    "name": "Check if a Number Is Odd",
+    "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/bit-manipulation/check-even-or-odd",
+    "difficulty": "Easy",
+    "ask": "Determine whether a given integer is odd or even, classically by inspecting its least significant bit.",
+    "concepts": [
+      "least significant bit",
+      "parity",
+      "bitwise AND"
+    ],
+    "atlas": [
+      "J3"
+    ],
+    "hints": [
+      "Parity lives entirely in the lowest bit: odd numbers end in 1, even numbers end in 0.",
+      "Mask the number with 1; a nonzero result means odd."
+    ],
+    "pitfall": "Assuming this fails for negative numbers in a mathematical sense — in two's complement the lowest bit still encodes parity correctly.",
+    "moduleNum": 27,
+    "lc": null
+  },
+  {
+    "name": "Set the Rightmost Unset Bit",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given a number, turn its rightmost 0 bit into 1 and return the resulting number.",
+    "concepts": [
+      "bit tricks",
+      "lowest clear bit",
+      "bitwise OR"
+    ],
+    "atlas": [
+      "J3"
+    ],
+    "hints": [
+      "Adding 1 to a number flips its trailing ones to zero and the first zero above them to one — exactly the bit you want.",
+      "OR the original number with itself-plus-one to guarantee that rightmost unset bit becomes set while nothing else changes."
+    ],
+    "pitfall": "If the number has no unset bit within the considered width (for example all ones), the trick needs a width assumption stated explicitly.",
+    "moduleNum": 27,
+    "lc": null
+  },
+  {
+    "name": "Swap Two Numbers",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Exchange the values of two numbers, typically without using a third temporary variable, using XOR or arithmetic identities.",
+    "concepts": [
+      "XOR swap",
+      "arithmetic swap",
+      "no temporary"
+    ],
+    "atlas": [
+      "J1",
+      "J3"
+    ],
+    "hints": [
+      "XOR is its own inverse: combining a value with itself cancels it out.",
+      "XOR both variables in the right sequence to swap them with no extra storage; the arithmetic add/subtract version works the same way."
+    ],
+    "pitfall": "XOR-swapping a variable with itself zeroes it, and the arithmetic version can overflow where XOR cannot.",
+    "moduleNum": 27,
+    "lc": null
+  },
+  {
+    "name": "XOR of Numbers in a Range",
+    "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/bit-manipulation/xor-of-numbers-in-a-range-l-to-r",
+    "difficulty": "Medium",
+    "ask": "Compute the XOR of all integers from L to R inclusive, without iterating over every number in the range.",
+    "concepts": [
+      "prefix XOR",
+      "XOR cancellation",
+      "range query"
+    ],
+    "atlas": [
+      "J1",
+      "J3"
+    ],
+    "hints": [
+      "Numbers that appear twice cancel under XOR, so build a prefix function: XOR from 0 up to n follows a simple repeating pattern of period four.",
+      "The XOR over [L, R] is the prefix XOR up to R combined with the prefix XOR up to L-1, since the shared part cancels."
+    ],
+    "pitfall": "Forgetting to exclude L-1, or mishandling the L = 0 case where there is no prefix before the range.",
+    "moduleNum": 27,
+    "lc": null
+  },
+  {
+    "name": "Fractional Knapsack",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given items with weights and values and a knapsack of fixed capacity, maximise total value when any fraction of an item may be taken.",
+    "concepts": [
+      "greedy choice",
+      "value density",
+      "sorting by ratio"
+    ],
+    "atlas": [
+      "F4",
+      "F3"
+    ],
+    "hints": [
+      "Unlike 0/1 knapsack, fractions make a greedy choice optimal: always take the best value per unit weight first.",
+      "Sort items by value-to-weight ratio descending, fill the knapsack greedily, and take a partial piece of the first item that does not fully fit."
+    ],
+    "pitfall": "Reaching for 0/1-knapsack DP here — divisibility is exactly what removes the need for DP, and DP would give the wrong model.",
+    "moduleNum": 11,
+    "lc": null
+  },
+  {
+    "name": "Shortest Job First",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given processes with burst times (and possibly arrival times), schedule them shortest-burst-first and compute the average waiting or turnaround time.",
+    "concepts": [
+      "CPU scheduling",
+      "shortest processing time",
+      "waiting time"
+    ],
+    "atlas": [
+      "F4",
+      "C4"
+    ],
+    "hints": [
+      "Shortest-job-first is a greedy rule: among ready jobs, running the shortest burst first minimises average waiting.",
+      "Without arrivals, sort by burst time and accumulate waiting times; with arrival times, only jobs already arrived are eligible at each decision point."
+    ],
+    "pitfall": "Ignoring arrival times and sorting all jobs up front, which schedules a job before it has even arrived.",
+    "moduleNum": 11,
+    "lc": null
+  },
+  {
+    "name": "Job Sequencing Problem",
+    "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/greedy/job-sequencing-problem",
+    "difficulty": "Medium",
+    "ask": "Given jobs with deadlines and profits, schedule at most one unit-time job per slot before its deadline to maximise total profit.",
+    "concepts": [
+      "deadline scheduling",
+      "greedy by profit",
+      "slot assignment"
+    ],
+    "atlas": [
+      "F4"
+    ],
+    "hints": [
+      "Think of each deadline as the last permissible slot; profitable jobs deserve priority.",
+      "Sort jobs by profit descending and place each in the latest free slot at or before its deadline; skip it if none is free."
+    ],
+    "pitfall": "Placing a job in the earliest free slot wastes early slots that tighter-deadline jobs may need.",
+    "moduleNum": 11,
+    "lc": null
+  },
+  {
+    "name": "N Meetings in One Room",
+    "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/greedy/n-meetings-in-one-room",
+    "difficulty": "Easy",
+    "ask": "Given n meetings with start and finish times in one room, find the maximum number of meetings that can be held without overlap.",
+    "concepts": [
+      "interval scheduling",
+      "greedy by finish time",
+      "sorting intervals"
+    ],
+    "atlas": [
+      "F1",
+      "F4"
+    ],
+    "hints": [
+      "Picking the meeting that ends earliest leaves the most room for everything after it — this greedy choice is provably optimal.",
+      "Sort meetings by finish time, then scan keeping a meeting whenever its start is at or after the last selected finish."
+    ],
+    "pitfall": "Sorting by start time instead of finish time, which can block the room with one long early meeting.",
+    "moduleNum": 11,
+    "lc": null
+  },
+  {
+    "name": "Implement Stack Using Arrays",
+    "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/stacks-and-queues/implement-a-stack-using-an-array",
+    "difficulty": "Easy",
+    "ask": "Implement push, pop, peek and is-empty operations of a LIFO stack backed by a fixed array.",
+    "concepts": [
+      "stack implementation",
+      "array as stack",
+      "top pointer"
+    ],
+    "atlas": [
+      "A10"
+    ],
+    "hints": [
+      "All stack action happens at one end, so keep a top index pointing at the most recent element.",
+      "Push writes at top-plus-one and advances it, pop reads and retreats it; check overflow and underflow at the boundaries."
+    ],
+    "pitfall": "Confusing the top index convention (index of top element versus next free slot), which causes off-by-one errors on the first push.",
+    "moduleNum": 18,
+    "lc": null
+  },
+  {
+    "name": "Implement Queue Using Arrays",
+    "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/stacks-and-queues/implement-a-queue-using-an-array",
+    "difficulty": "Easy",
+    "ask": "Implement enqueue, dequeue, peek and is-empty operations of a FIFO queue backed by an array, efficiently handling wrap-around.",
+    "concepts": [
+      "queue implementation",
+      "front and rear pointers",
+      "circular buffer"
+    ],
+    "atlas": [
+      "I6"
+    ],
+    "hints": [
+      "Keep explicit front and rear indices; enqueue advances the rear, dequeue advances the front.",
+      "Advance indices modulo the array length (circular buffer) so freed slots are reused, and track size or sacrifice one slot to distinguish full from empty."
+    ],
+    "pitfall": "Letting the rear reach the end and declaring the queue full while freed slots sit unused at the front.",
+    "moduleNum": 18,
+    "lc": null
+  },
+  {
+    "name": "Implement Stack Using a Linked List",
+    "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/implement-a-stack-using-a-linked-list",
+    "difficulty": "Easy",
+    "ask": "Implement a LIFO stack where push and pop operate at the head of a singly linked list.",
+    "concepts": [
+      "stack implementation",
+      "linked list head",
+      "LIFO"
+    ],
+    "atlas": [
+      "A10"
+    ],
+    "hints": [
+      "The head of the list is the natural top: insertion and removal there are both constant time.",
+      "Push prepends a node, pop unlinks and returns the head node, peek just reads it."
+    ],
+    "pitfall": "Adding at the tail instead, which forces a full traversal on every operation.",
+    "moduleNum": 18,
+    "lc": null
+  },
+  {
+    "name": "Implement Queue Using a Linked List",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Implement a FIFO queue where enqueue adds at the tail and dequeue removes from the head of a linked list.",
+    "concepts": [
+      "queue implementation",
+      "head and tail pointers",
+      "FIFO"
+    ],
+    "atlas": [
+      "I6"
+    ],
+    "hints": [
+      "Keep both head (front) and tail (back) references so neither operation needs a traversal.",
+      "Enqueue attaches after the tail and moves the tail; dequeue unlinks the head and advances it, resetting the tail when the list empties."
+    ],
+    "pitfall": "Forgetting to reset the tail to null when the last element is dequeued, leaving a dangling tail pointer.",
+    "moduleNum": 18,
+    "lc": null
+  },
+  {
+    "name": "Infix to Postfix Conversion",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Convert an infix expression with operands, operators and parentheses into postfix (reverse Polish) notation, where each operator follows its two operands.",
+    "concepts": [
+      "operator precedence",
+      "shunting-yard",
+      "stack of operators"
+    ],
+    "atlas": [
+      "A10"
+    ],
+    "hints": [
+      "Operands go straight to the output; operators wait on a stack until something of higher or equal precedence forces them out.",
+      "Push opening parentheses without outputting them, flush operators whose precedence beats the incoming one, and empty the stack at the end."
+    ],
+    "pitfall": "Treating left-associative operators as right-associative (or vice versa for exponentiation) reverses the output order.",
+    "moduleNum": 18,
+    "lc": null
+  },
+  {
+    "name": "Infix to Prefix Conversion",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Convert an infix expression into prefix notation, where each operator precedes its two operands.",
+    "concepts": [
+      "operator precedence",
+      "reverse scan",
+      "stack of operators"
+    ],
+    "atlas": [
+      "A10"
+    ],
+    "hints": [
+      "Reverse the infix string (swapping parentheses) and convert it as if making postfix, then reverse the result.",
+      "During the reversed scan, pop operators of strictly greater precedence so equal-precedence operators keep left-to-right meaning."
+    ],
+    "pitfall": "Forgetting to swap parentheses when reversing, or using the wrong strictness when popping operators of equal precedence.",
+    "moduleNum": 18,
+    "lc": null
+  },
+  {
+    "name": "Prefix to Infix Conversion",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Convert a prefix expression, where operators precede their operands, back into a fully parenthesised infix expression.",
+    "concepts": [
+      "prefix notation",
+      "operand stack",
+      "parenthesisation"
+    ],
+    "atlas": [
+      "A10"
+    ],
+    "hints": [
+      "Scan from right to left: operands are pushed, and each operator combines the top two stack items.",
+      "When combining, wrap the result in parentheses so precedence is preserved unambiguously."
+    ],
+    "pitfall": "Popping operands in the wrong order — the first popped item is the operator's left operand when scanning prefix from the right.",
+    "moduleNum": 18,
+    "lc": null
+  },
+  {
+    "name": "Prefix to Postfix Conversion",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Convert a prefix expression into postfix notation by rearranging operators to follow their operands.",
+    "concepts": [
+      "prefix notation",
+      "operand stack",
+      "reverse scan"
+    ],
+    "atlas": [
+      "A10"
+    ],
+    "hints": [
+      "Scan the prefix expression from right to left, pushing operands onto a stack.",
+      "On meeting an operator, pop its two operands, push back the postfix form (left operand, right operand, operator)."
+    ],
+    "pitfall": "Reversing the two popped operands, which swaps the meaning of non-commutative operators like subtraction and division.",
+    "moduleNum": 18,
+    "lc": null
+  },
+  {
+    "name": "Postfix to Infix Conversion",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Convert a postfix expression, where operators follow their operands, into a fully parenthesised infix expression.",
+    "concepts": [
+      "postfix notation",
+      "operand stack",
+      "parenthesisation"
+    ],
+    "atlas": [
+      "A10"
+    ],
+    "hints": [
+      "Scan left to right: push operands, and on an operator pop two operands and push the combined parenthesised string.",
+      "The operand pushed earlier is the left operand of the operator being processed."
+    ],
+    "pitfall": "Swapping the popped operands, which silently changes subtraction and division into their inverses.",
+    "moduleNum": 18,
+    "lc": null
+  },
+  {
+    "name": "Postfix to Prefix Conversion",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Convert a postfix expression into prefix notation by moving each operator ahead of its two operands.",
+    "concepts": [
+      "postfix notation",
+      "operand stack",
+      "expression conversion"
+    ],
+    "atlas": [
+      "A10"
+    ],
+    "hints": [
+      "Scan left to right pushing operands; on an operator, pop two items and push back operator-then-operands.",
+      "Keep the earlier-pushed operand on the left of the later one in the prefix form."
+    ],
+    "pitfall": "Putting the operands after the operator in popped order rather than original order, corrupting non-commutative operations.",
+    "moduleNum": 18,
+    "lc": null
+  },
+  {
+    "name": "Next Smaller Element",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "For each element of an array, find the first element to its right that is strictly smaller, or report -1 if none exists.",
+    "concepts": [
+      "monotonic stack",
+      "next smaller",
+      "right-to-left scan"
+    ],
+    "atlas": [
+      "A10"
+    ],
+    "hints": [
+      "Scanning from right to left, the stack holds candidates in increasing order, all smaller-or-equal questions already resolved.",
+      "Pop everything greater than or equal to the current element; the stack top, if any, is the next smaller, then push the current element."
+    ],
+    "pitfall": "Popping strictly-greater instead of greater-or-equal elements, which answers with an equal element instead of a smaller one.",
+    "moduleNum": 30,
+    "lc": null
+  },
+  {
+    "name": "Number of Greater Elements to the Right",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "For each position in an array, count how many elements to its right are greater than the element at that position.",
+    "concepts": [
+      "count greater to right",
+      "coordinate compression",
+      "Fenwick tree"
+    ],
+    "atlas": [
+      "B12",
+      "B7"
+    ],
+    "hints": [
+      "Process elements from right to left so everything already seen lies to the right of the current element.",
+      "Maintain frequencies of seen values in a Fenwick tree over compressed ranks; the count to the right that are greater is total-seen minus prefix-up-to-current."
+    ],
+    "pitfall": "Counting equal elements as greater (rank boundary error), or forgetting compression when values are large or negative.",
+    "moduleNum": 34,
+    "lc": null
+  },
+  {
+    "name": "Children Sum Property in a Binary Tree",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Check whether every node in a binary tree equals the sum of its children, treating a missing child as 0 (a leaf trivially satisfies the property).",
+    "concepts": [
+      "binary tree validation",
+      "post-order check",
+      "sum of children"
+    ],
+    "atlas": [
+      "G1",
+      "E10"
+    ],
+    "hints": [
+      "The property is local, so a bottom-up traversal can verify each node once its children are known good.",
+      "At each node compare its value with the sum of both children's values (0 for null) and combine the children's verdicts."
+    ],
+    "pitfall": "Passing a null child as a failure instead of 0, which wrongly rejects leaves and single-child chains.",
+    "moduleNum": 20,
+    "lc": null
+  },
+  {
+    "name": "Top View of a Binary Tree",
+    "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/top-view-of-binary-tree",
+    "difficulty": "Medium",
+    "ask": "Print the nodes visible from above the tree: for each vertical column (horizontal distance from the root), the first node encountered at the shallowest depth.",
+    "concepts": [
+      "horizontal distance",
+      "level-order traversal",
+      "column map"
+    ],
+    "atlas": [
+      "G6",
+      "G2"
+    ],
+    "hints": [
+      "Assign each node a horizontal distance: root 0, left child minus one, right child plus one.",
+      "Breadth-first order visits shallowest nodes first, so the first node recorded per column is the visible one; output columns in increasing distance."
+    ],
+    "pitfall": "Using DFS order or overwriting a column entry, which lets a deeper node hide the one actually visible from above.",
+    "moduleNum": 21,
+    "lc": null
+  },
+  {
+    "name": "Bottom View of a Binary Tree",
+    "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/bottom-view-of-binary-tree",
+    "difficulty": "Medium",
+    "ask": "Print the nodes visible from below the tree: for each vertical column (horizontal distance from the root), the deepest node in that column.",
+    "concepts": [
+      "horizontal distance",
+      "level-order traversal",
+      "column map"
+    ],
+    "atlas": [
+      "G6",
+      "G2"
+    ],
+    "hints": [
+      "Assign each node a horizontal distance: root 0, left child minus one, right child plus one.",
+      "Walk breadth-first and keep overwriting each column's entry, so the last (deepest) node per column — the one seen from below — survives; output by increasing distance."
+    ],
+    "pitfall": "Keeping the first node per column (that is the top view); bottom view needs the deepest node, so later visits must overwrite.",
+    "moduleNum": 21,
+    "lc": null
+  },
+  {
+    "name": "Print Root-to-Leaf Paths in a Binary Tree",
+    "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/print-root-to-leaf-path-in-binary-tree",
+    "difficulty": "Easy",
+    "ask": "Print every path from the root down to a leaf, listing the node values along each root-to-leaf route.",
+    "concepts": [
+      "root-to-leaf path",
+      "backtracking",
+      "DFS traversal"
+    ],
+    "atlas": [
+      "G5",
+      "G1"
+    ],
+    "hints": [
+      "Carry the current path down a depth-first walk, adding a node on entry and removing it on exit.",
+      "Whenever a leaf is reached, the accumulated list is one complete root-to-leaf path to output."
+    ],
+    "pitfall": "Mutating and sharing the path list across branches without undoing the addition, which corrupts sibling subtrees' paths.",
+    "moduleNum": 20,
+    "lc": null
+  },
+  {
+    "name": "Minimum Time to Burn a Binary Tree from a Given Node",
+    "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/minimum-time-burn-binary-tree",
+    "difficulty": "Medium",
+    "ask": "Fire starts at a given node of a binary tree and spreads to neighbouring nodes (children and parent) each second; find the time until the whole tree burns.",
+    "concepts": [
+      "tree distance",
+      "burning from a node",
+      "bottom-up heights"
+    ],
+    "atlas": [
+      "E10",
+      "G1"
+    ],
+    "hints": [
+      "Fire spreads along every edge, so the answer is the maximum distance from the source node to any other node.",
+      "If the source's parent is found, do a bottom-up pass returning distances: for the target, combine the tallest downward height with the best answer coming from above."
+    ],
+    "pitfall": "Only considering descendants of the target — fire also travels upward through the parent, often giving the longest route.",
+    "moduleNum": 20,
+    "lc": null
+  },
+  {
+    "name": "Requirements Needed to Construct a Unique Binary Tree",
+    "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/requirements-needed-to-construct-a-unique-binary-tree",
+    "difficulty": "Medium",
+    "ask": "Determine which combinations of traversals are sufficient to reconstruct a binary tree uniquely, and which combinations leave the structure ambiguous.",
+    "concepts": [
+      "tree reconstruction",
+      "traversal uniqueness",
+      "inorder requirement"
+    ],
+    "atlas": [
+      "G3",
+      "G1"
+    ],
+    "hints": [
+      "A traversal that fixes left-versus-right ordering (inorder, for general trees) must be paired with one that fixes the root and levels.",
+      "Preorder plus inorder, or postorder plus inorder, determine the tree; preorder plus postorder alone does not, because left and right subtrees can swap."
+    ],
+    "pitfall": "Claiming preorder plus postorder suffices — it fixes structure only up to swapping single-child subtrees, so it is not unique in general.",
+    "moduleNum": 20,
+    "lc": null
+  },
+  {
+    "name": "Floor and Ceil in a BST",
+    "url": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search-trees/floor-and-ceil-in-a-bst",
+    "difficulty": "Medium",
+    "ask": "Given a binary search tree and a target key, find the floor (largest value at most the key) and the ceil (smallest value at least the key).",
+    "concepts": [
+      "BST search walk",
+      "floor and ceil",
+      "candidate tracking"
+    ],
+    "atlas": [
+      "G4"
+    ],
+    "hints": [
+      "Walk the single search path for the key, remembering the best candidate seen so far at each branch.",
+      "Going right past a smaller node makes it a floor candidate; going left past a larger node makes it a ceil candidate; an exact match is both."
+    ],
+    "pitfall": "Collecting all values and scanning, or returning the last node visited instead of the tracked candidates when the key is absent.",
+    "moduleNum": 20,
+    "lc": null
+  },
+  {
+    "name": "Minimum and Maximum in a BST",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Find the smallest and largest values stored in a binary search tree.",
+    "concepts": [
+      "BST extremes",
+      "leftmost and rightmost nodes",
+      "ordered property"
+    ],
+    "atlas": [
+      "G4"
+    ],
+    "hints": [
+      "BST ordering puts the minimum at the end of the left spine and the maximum at the end of the right spine.",
+      "Walk left until no left child remains for the minimum, and symmetrically right for the maximum — no full traversal needed."
+    ],
+    "pitfall": "Traversing the whole tree (or assuming the root's children hold the extremes) instead of following the spines.",
+    "moduleNum": 20,
+    "lc": null
+  },
+  {
+    "name": "Heapify",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Restore the heap property at a given node in an array-based heap by sifting it down until it is at least as large (max-heap) or at most as large (min-heap) as its children.",
+    "concepts": [
+      "heapify down",
+      "sift-down",
+      "array heap"
+    ],
+    "atlas": [
+      "C1"
+    ],
+    "hints": [
+      "Assume both subtrees already satisfy the heap property; only the chosen root may violate it.",
+      "Compare the node with its children, swap with the more extreme child if needed, and continue sifting down from that child."
+    ],
+    "pitfall": "Swapping with only one fixed child, or stopping after one swap instead of continuing until the heap property holds.",
+    "moduleNum": 8,
+    "lc": null
+  },
+  {
+    "name": "Build Heap from a Given Array",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Convert an arbitrary array into a valid heap (max-heap or min-heap) in place, preserving all elements.",
+    "concepts": [
+      "heap construction",
+      "bottom-up heapify",
+      "linear-time build"
+    ],
+    "atlas": [
+      "C1"
+    ],
+    "hints": [
+      "Inserting elements one by one works but is O(n log n); bottom-up heapify does it in O(n).",
+      "Start from the last parent and heapify down each node moving toward the root, so every subtree is a valid heap before its parent is processed."
+    ],
+    "pitfall": "Starting heapify from the root or from index 0 — children subtrees must be valid heaps first, so the order must be bottom-up.",
+    "moduleNum": 8,
+    "lc": null
+  },
+  {
+    "name": "Implement Min Heap",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Design a min-heap supporting insert, extract-min, peek and size operations, typically backed by an array with bubble-up and sift-down.",
+    "concepts": [
+      "min heap implementation",
+      "bubble up",
+      "sift down"
+    ],
+    "atlas": [
+      "C1"
+    ],
+    "hints": [
+      "Store the heap in an array where a node's children sit at indices 2i+1 and 2i+2.",
+      "Insert appends then bubbles up while smaller than its parent; extract-min swaps the root with the last element, shrinks, then sifts down."
+    ],
+    "pitfall": "Breaking the parent-child index arithmetic on extraction, or forgetting to sift down after moving the last element to the root.",
+    "moduleNum": 8,
+    "lc": null
+  }
+]

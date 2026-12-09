@@ -1,0 +1,527 @@
+[
+  {
+    "name": "Minimum Removals to Get Difference at Most K",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Remove as few elements as possible so that the difference between the largest and smallest remaining elements is at most K.",
+    "concepts": ["sorting", "sliding window", "longest valid stretch"],
+    "atlas": ["A7", "B8"],
+    "hints": [
+      "Sorting first is the recognition move: any good kept set becomes a contiguous stretch, so the problem is the longest stretch whose ends differ by at most K.",
+      "Slide a window over the sorted order, shrinking from the left whenever the end difference exceeds K, and keep the longest window seen; the answer is n minus that length."
+    ],
+    "pitfall": "Working in the original order misses that the optimal kept set is only contiguous after sorting.",
+    "moduleNum": 3,
+    "lc": null
+  },
+  {
+    "name": "Minimum Steps to Reach Target Using a Knight",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "On an otherwise empty chessboard, a knight moves in its usual L shape; find the fewest moves needed to go from a start square to a target square.",
+    "concepts": ["BFS", "grid as graph", "visited states"],
+    "atlas": ["H6", "H3", "H5"],
+    "hints": [
+      "Every move costs one, squares are nodes and knight jumps are edges, so the first time a breadth-first search reaches the target it has found the minimum.",
+      "Generate the eight L-shaped neighbours, mark squares visited when enqueued, and bound the search to a region around the start and target so the infinite board stays tractable."
+    ],
+    "pitfall": "Restricting the search to only the rectangle between start and target misses shorter paths that swing outside it.",
+    "moduleNum": 37,
+    "lc": null
+  },
+  {
+    "name": "Minimum Sum of Two Numbers Formed from Digits",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Given digits, use all of them to form two numbers; find the minimum possible sum of the two numbers.",
+    "concepts": ["sorting digits", "greedy construction", "digit placement"],
+    "atlas": ["F4", "F7"],
+    "hints": [
+      "The most significant digits matter most, so the smallest digits should occupy the earliest, most significant positions.",
+      "Sort the digits ascending and deal them alternately to the two numbers, so neither number gets a head start with the larger digits."
+    ],
+    "pitfall": "Giving all the smallest digits to one number leaves the other number starting with a large leading digit.",
+    "moduleNum": 11,
+    "lc": null
+  },
+  {
+    "name": "Minimum Swaps to Convert a Binary Tree to a BST",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given a binary tree, swap values between nodes as few times as possible so that the tree satisfies the binary search tree property.",
+    "concepts": ["inorder traversal", "permutation cycles", "minimum swaps"],
+    "atlas": ["G1", "G4", "A13"],
+    "hints": [
+      "A BST is exactly a tree whose inorder walk is sorted, so flatten the tree in-order and compare that sequence with its sorted version.",
+      "Treat the sequence-to-sorted mapping as a permutation and count its cycles; a cycle of length L needs L minus 1 swaps."
+    ],
+    "pitfall": "Trying to swap parent and child nodes locally ignores that only the inorder sequence decides BST validity.",
+    "moduleNum": 20,
+    "lc": null
+  },
+  {
+    "name": "Minimum Swaps to Balance Brackets",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "A bracket expression has equal numbers of opening and closing brackets but may be unbalanced; find the minimum swaps of characters needed to balance it.",
+    "concepts": ["bracket balance", "unbalanced closings", "counting swaps"],
+    "atlas": ["A10", "F7"],
+    "hints": [
+      "Scan once tracking balance: a closing bracket arriving when the balance is zero is an unbalanced closing and must move.",
+      "Two unbalanced closings can be fixed by one swap, so the answer is the ceiling of the unbalanced count divided by two."
+    ],
+    "pitfall": "Counting every mismatched position instead of only the unbalanced closings overcounts the swaps.",
+    "moduleNum": 18,
+    "lc": null
+  },
+  {
+    "name": "Minimum Swaps to Sort",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given an array, find the minimum number of swaps of any two elements needed to sort the array in ascending order.",
+    "concepts": ["permutation cycles", "target positions", "minimum swaps"],
+    "atlas": ["A13", "B8"],
+    "hints": [
+      "Pair each element with the position it occupies in the sorted array; following those pointers decomposes the rearrangement into cycles.",
+      "A cycle of length L can be sorted in L minus 1 swaps, and already-correct elements (cycles of length 1) cost nothing."
+    ],
+    "pitfall": "Adding up individual misplacements double-counts, because one swap inside a cycle fixes progress for the whole cycle.",
+    "moduleNum": 14,
+    "lc": null
+  },
+  {
+    "name": "Minimum Swaps to Bring All Elements at Most K Together",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "By swapping any two elements, bring all elements less than or equal to K into one contiguous block using as few swaps as possible.",
+    "concepts": ["fixed-size window", "counting good elements", "contiguous block"],
+    "atlas": ["A6", "A7"],
+    "hints": [
+      "If c elements are at most K, the final block has size exactly c, so look for a window of size c containing as many good elements as possible.",
+      "The minimum swaps equals c minus the maximum number of good elements already inside any size-c window."
+    ],
+    "pitfall": "Using a variable-size window forgets the block size is fixed by the count of eligible elements.",
+    "moduleNum": 3,
+    "lc": null
+  },
+  {
+    "name": "Minimum Time Taken by Each Job with Two Workers",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Jobs with given durations are shared between two workers working in parallel; assign the jobs so both finish as early as possible and find that minimum finishing time.",
+    "concepts": ["partition into two sets", "subset sum", "makespan balance"],
+    "atlas": ["E1", "D8"],
+    "hints": [
+      "The total time is fixed, so choosing one worker's jobs determines the other's; the finishing time is the larger of the two sums.",
+      "Find a subset sum as close as possible to half the total (every achievable sum for one worker), then the answer is total minus the best such sum."
+    ],
+    "pitfall": "Greedily giving each job to the currently freer worker is not always optimal; individual job sizes can force a worse split.",
+    "moduleNum": 13,
+    "lc": null
+  },
+  {
+    "name": "Convert Min Heap to Max Heap",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given an array that forms a min-heap, rearrange its elements in place so it forms a max-heap instead, keeping the same elements.",
+    "concepts": ["heapify", "bottom-up construction", "array heap layout"],
+    "atlas": ["C1"],
+    "hints": [
+      "Leaf nodes already satisfy the max-heap property alone, so only internal nodes can violate it.",
+      "Heapify each internal node from the last parent back to the root, sifting the largest child value upward at each step."
+    ],
+    "pitfall": "Heapifying top-down from the root only fixes the top levels and leaves lower subtrees invalid.",
+    "moduleNum": 6,
+    "lc": null
+  },
+  {
+    "name": "Mirror a Binary Tree",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Transform a binary tree into its mirror image by swapping the left and right children of every node.",
+    "concepts": ["recursive traversal", "child swap", "tree modification"],
+    "atlas": ["G10", "G1"],
+    "hints": [
+      "Mirroring is local: at each node, its own left and right subtrees must exchange places, and each subtree must itself be mirrored.",
+      "Recurse into both children and swap the child pointers at every node on the way."
+    ],
+    "pitfall": "Swapping children only at the root leaves all deeper nodes unmirrored.",
+    "moduleNum": 20,
+    "lc": null
+  },
+  {
+    "name": "Mobile Numeric Keyboard",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Count the distinct sequences of length N that can be typed on a phone keypad where each press must be on the same key as the previous press or on a neighbouring key.",
+    "concepts": ["keypad adjacency", "DP by last key", "counting sequences"],
+    "atlas": ["E8", "D8"],
+    "hints": [
+      "Only the last pressed key matters for what can come next, so the state is (length so far, last key).",
+      "Extend every sequence by the same key and each neighbouring key, summing the counts; initialise length one with one sequence per pressable key."
+    ],
+    "pitfall": "Treating all keys as mutually reachable overcounts, and forgetting the same key is allowed undercounts.",
+    "moduleNum": 13,
+    "lc": null
+  },
+  {
+    "name": "Morris Traversal",
+    "url": "",
+    "difficulty": "Hard",
+    "ask": "Traverse a binary tree in-order (left, node, right) using no stack in ordinary terms and O(1) auxiliary space, by temporarily threading predecessor nodes.",
+    "concepts": ["threaded binary tree", "inorder predecessor", "O(1) space traversal"],
+    "atlas": ["G1", "G4"],
+    "hints": [
+      "Without a stack you need a way back to the current node after finishing its left subtree; a threaded predecessor link provides that return path.",
+      "For each node with a left subtree, find its inorder predecessor, point the predecessor's empty right link at the current node, and visit on the second encounter, removing the thread."
+    ],
+    "pitfall": "Not removing temporary threads corrupts the tree and breaks every later traversal.",
+    "moduleNum": 20,
+    "lc": null
+  },
+  {
+    "name": "Move Negative Numbers to the Beginning",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Rearrange an array in place so all negative numbers come before the non-negative numbers, without using extra space beyond O(1).",
+    "concepts": ["in-place partition", "two pointers", "sign separation"],
+    "atlas": ["A3", "A2"],
+    "hints": [
+      "This is a partition by sign: negatives belong in the front segment and the rest in the back segment.",
+      "Move inward pointers from both ends, swapping whenever a negative is found on the right side and a non-negative on the left, until they meet."
+    ],
+    "pitfall": "Preserving the original relative order is not required here, but assuming it is can lead to needlessly complex stable-partition approaches.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Multiply Two Linked Lists",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Two linked lists represent non-negative integers digit by digit; compute their product and return it as a linked list, often modulo 1e9+7.",
+    "concepts": ["list to number", "digit order", "modular multiplication"],
+    "atlas": ["A14", "J6"],
+    "hints": [
+      "Digits are usually stored most-significant first, so convert each list to its numeric value (applying the modulus as you go if required) in one pass.",
+      "Multiply the two values, then rebuild the answer list digit by digit from the product, handling zero separately."
+    ],
+    "pitfall": "Reading the digits in reverse order silently computes a different pair of numbers.",
+    "moduleNum": 5,
+    "lc": null
+  },
+  {
+    "name": "Implement N Queues in One Array",
+    "url": "",
+    "difficulty": "Hard",
+    "ask": "Design N queues that share a single fixed array, supporting enqueue and dequeue on any queue without wasting space or shifting another queue when one grows.",
+    "concepts": ["shared array design", "free list", "linked storage in an array"],
+    "atlas": ["I6", "I5"],
+    "hints": [
+      "Pre-partitioning the array into N fixed slices wastes space because one queue may need more room while another sits empty.",
+      "Store elements in a free list of array slots linked by next-pointers, with per-queue head and tail slot indices, so any free slot can serve any queue."
+    ],
+    "pitfall": "Fixed per-queue slices report overflow while the shared array still has plenty of free slots.",
+    "moduleNum": 26,
+    "lc": null
+  },
+  {
+    "name": "Number of Conflicts",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given items with pairwise conflict or overlap relations, count or resolve how many conflicts occur between them under the stated constraints.",
+    "concepts": ["conflict checking", "overlap relations", "pair counting"],
+    "atlas": ["A20", "A19"],
+    "hints": [
+      "First pin down what conflict means in this instance: overlapping intervals, incompatible pairs, or items competing for the same resource.",
+      "Sweep items in sorted order tracking how many are currently active, so each new item's conflicts are counted against active items only."
+    ],
+    "pitfall": "Checking every pair blindly is quadratic and also double-counts symmetric conflicts if direction is not handled.",
+    "moduleNum": 29,
+    "lc": null
+  },
+  {
+    "name": "N Meetings in One Room",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Given start and end times of N meetings, find the maximum number of meetings that can be held in one room without overlapping.",
+    "concepts": ["activity selection", "earliest finish greedy", "interval scheduling"],
+    "atlas": ["F1", "F4"],
+    "hints": [
+      "Sorting by start time is the trap; the greedy choice that never hurts is the meeting that finishes earliest.",
+      "Sort meetings by end time, take the earliest-finishing one, then repeatedly take the next meeting that starts at or after the last taken meeting's end."
+    ],
+    "pitfall": "Sorting by start time or by duration picks a popular long meeting and blocks several shorter ones.",
+    "moduleNum": 11,
+    "lc": null
+  },
+  {
+    "name": "Number of Triangles from Sticks",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given stick lengths, count how many triples of sticks can form a non-degenerate triangle.",
+    "concepts": ["triangle inequality", "sorting", "two pointers counting"],
+    "atlas": ["B8", "A1"],
+    "hints": [
+      "After sorting, for the longest side of a triple only the two previous sticks matter, and the triangle inequality reduces to their sum exceeding it.",
+      "Fix the longest stick as the right end and move two pointers inward, adding whole ranges of valid pairs at once when the sum condition holds."
+    ],
+    "pitfall": "Counting triples with a plus b equal to c as triangles: degenerate triples do not form a triangle.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Search in a Sorted 2D Matrix",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given a matrix whose rows and columns are each in increasing order, determine whether a target value is present and where.",
+    "concepts": ["staircase search", "sorted matrix", "elimination"],
+    "atlas": ["B1", "A1"],
+    "hints": [
+      "Start at a corner (top-right or bottom-left) where moving one way increases values and the other way decreases them.",
+      "Compare with the target: too small means move toward larger values, too big means move toward smaller ones, eliminating a whole row or column each step."
+    ],
+    "pitfall": "Starting at the top-left eliminates nothing, because both available moves increase the value.",
+    "moduleNum": 9,
+    "lc": null
+  },
+  {
+    "name": "N-Queens",
+    "url": "",
+    "difficulty": "Hard",
+    "ask": "Place N queens on an N by N board so no two attack each other, and count or list all such arrangements.",
+    "concepts": ["backtracking", "constraint pruning", "diagonals"],
+    "atlas": ["D5", "D6"],
+    "hints": [
+      "Place one queen per row, so only column and the two diagonals need checking for the next row.",
+      "Try each free column in the current row, mark its column and both diagonals as attacked, recurse, then undo the marks on backtrack."
+    ],
+    "pitfall": "Checking only rows and columns lets queens attack each other diagonally.",
+    "moduleNum": 12,
+    "lc": null
+  },
+  {
+    "name": "Implement N Stacks in One Array",
+    "url": "",
+    "difficulty": "Hard",
+    "ask": "Design N stacks that share a single array, supporting push and pop on any stack without wasting space when one stack grows.",
+    "concepts": ["shared array design", "free list", "top pointers"],
+    "atlas": ["I6", "I5"],
+    "hints": [
+      "Fixed equal slices for each stack waste space, because one stack may overflow while its neighbours sit empty.",
+      "Keep a free list of array slots linked by next-pointers plus a top slot index per stack; push takes any free slot and pop returns its slot to the free list."
+    ],
+    "pitfall": "Dividing the array into N equal parts fails exactly when stack sizes are uneven, which is the point of the problem.",
+    "moduleNum": 26,
+    "lc": null
+  },
+  {
+    "name": "Nth Root of an Integer",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given integers a and n, find the largest integer r such that r raised to n is at most a (the floor of the nth root).",
+    "concepts": ["binary search on answer", "monotonic feasibility", "overflow-safe power"],
+    "atlas": ["B3", "B1"],
+    "hints": [
+      "Feasibility is monotone: if r to the n is at most a, every smaller value also works, so binary-search the candidate root.",
+      "When testing a mid value, multiply with an early stop once the running power exceeds a, so overflow never occurs."
+    ],
+    "pitfall": "Computing mid to the n directly overflows for large inputs and corrupts the comparison.",
+    "moduleNum": 9,
+    "lc": null
+  },
+  {
+    "name": "Minimum Number of Coins",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Given coin denominations (unlimited supply of each) and a target amount, find the minimum number of coins that sum to the amount, or report impossible.",
+    "concepts": ["unbounded knapsack", "DP on amount", "minimum coins"],
+    "atlas": ["E2", "D8"],
+    "hints": [
+      "Greedy by largest denomination fails in general, so let the state be the amount and try every coin as the last coin used.",
+      "The best count for an amount is one plus the best count for amount minus a coin, over all coins that fit; unreachable amounts stay impossible."
+    ],
+    "pitfall": "Assuming the greedy largest-first choice is optimal misses cases like amount 30 with coins 25, 10, 10, 10.",
+    "moduleNum": 13,
+    "lc": null
+  },
+  {
+    "name": "Strings from a Numeric Pad",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Each digit maps to letters on a phone keypad (2 gives ABC, 3 gives DEF, and so on); generate all letter strings corresponding to a given digit sequence.",
+    "concepts": ["backtracking", "keypad mapping", "choice per position"],
+    "atlas": ["D3", "D2"],
+    "hints": [
+      "Each position independently chooses one of its digit's letters, so building the string left to right and branching on letters enumerates everything.",
+      "Recurse position by position trying every letter for that digit, collecting the string when all positions are filled; handle digits with no letters according to the statement."
+    ],
+    "pitfall": "Permuting letters with swaps misses that positions are tied to specific digits and their letter sets.",
+    "moduleNum": 12,
+    "lc": null
+  },
+  {
+    "name": "Oliver and Bob Game",
+    "url": "",
+    "difficulty": "Hard",
+    "ask": "In a tree game, Oliver and Bob move alternately along edges from their starting nodes toward a destination; determine the winner under optimal play.",
+    "concepts": ["tree paths", "lowest common ancestor", "subtree sizes"],
+    "atlas": ["G7", "G5", "E10"],
+    "hints": [
+      "Both players' routes funnel through their lowest common ancestor, so compare each player's distance to that meeting point first.",
+      "Whoever is closer to the ancestor controls the tempo; subtree sizes around the path decide how many safe moves each player has left."
+    ],
+    "pitfall": "Comparing raw distances to the destination ignores that the paths merge at the ancestor and the race is decided before it.",
+    "moduleNum": 20,
+    "lc": null
+  },
+  {
+    "name": "Optimal Strategy for a Game",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "A row of coins is shared by two players who alternately take a coin from either end; both play optimally, so find the maximum amount the first player can guarantee.",
+    "concepts": ["interval DP", "minimax", "optimal play"],
+    "atlas": ["E6", "D8"],
+    "hints": [
+      "The state is a shrinking interval: taking an end hands the rest of the row to the opponent, who will maximise their own eventual total.",
+      "For each interval compute the best guaranteed total as the better of taking the left end plus what remains after the opponent's best reply, and symmetrically for the right end."
+    ],
+    "pitfall": "Greedily taking the larger end each turn is not optimal play, because it can expose a valuable coin next turn.",
+    "moduleNum": 13,
+    "lc": null
+  },
+  {
+    "name": "Page Faults with LRU Replacement",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Simulate page replacement with a fixed number of frames and a reference sequence; count the page faults when the least recently used page is evicted.",
+    "concepts": ["LRU eviction", "page replacement", "recency ordering"],
+    "atlas": ["I4", "I1"],
+    "hints": [
+      "A hit makes its page the most recently used, and a miss with full frames evicts the page unused for longest.",
+      "Maintain the resident pages in recency order (hash map plus ordering structure): move hits to the most-recent end and evict from the least-recent end on a miss."
+    ],
+    "pitfall": "Evicting the least frequently used page instead of the least recently used page answers a different replacement policy.",
+    "moduleNum": 26,
+    "lc": null
+  },
+  {
+    "name": "Painter Partition Problem",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "K painters paint boards of given lengths, each taking a contiguous segment and painting simultaneously at one unit of length per unit time; minimise the time to paint all boards.",
+    "concepts": ["binary search on answer", "contiguous partition", "greedy feasibility"],
+    "atlas": ["B3", "F4"],
+    "hints": [
+      "Feasibility is monotone in the time limit: if a time T works, every larger T works too, while the largest single board is a lower bound.",
+      "For a candidate T, greedily assign boards to painters, starting a new painter whenever the next board would exceed T for the current one; T is feasible if K painters suffice."
+    ],
+    "pitfall": "Allowing a painter to skip boards breaks contiguity; segments must be unbroken runs of the board order.",
+    "moduleNum": 9,
+    "lc": null
+  },
+  {
+    "name": "Count Pairs with Difference Less Than K",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Given an array and K, count the pairs of elements whose difference is less than K.",
+    "concepts": ["sorting", "two pointers", "pair counting"],
+    "atlas": ["B8", "A1"],
+    "hints": [
+      "After sorting, pairs with small difference must be close in the sorted order, which turns counting into a window problem.",
+      "For each left element, advance a right pointer as far as the difference stays below K and add all those partners at once instead of pairs one by one."
+    ],
+    "pitfall": "Counting each qualifying pair individually is quadratic; the sorted window lets you add a whole range of partners per step.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Palindrome Checker",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Given a string, check whether it reads the same forwards and backwards.",
+    "concepts": ["two pointers", "string scanning", "mirror comparison"],
+    "atlas": ["A1"],
+    "hints": [
+      "Mirror positions must match: the first and last characters, then inward one step at a time.",
+      "Move one pointer from each end toward the middle and stop at the first mismatch; reaching the middle means it is a palindrome."
+    ],
+    "pitfall": "Building a reversed copy uses extra space and hides the in-place two-pointer idea the problem is testing.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Palindromic Sequences",
+    "url": "",
+    "difficulty": "Hard",
+    "ask": "Count or list the palindromic subsequences that can be formed from a given string, reading the same forwards and backwards.",
+    "concepts": ["palindromic subsequences", "subsequence generation", "duplicate handling"],
+    "atlas": ["E5", "D2"],
+    "hints": [
+      "A palindromic subsequence is built from the outside in: matching end characters wrap an inner palindromic subsequence.",
+      "Generate subsequences (or count with DP over intervals) pruning duplicates, and treat single characters and matching pairs as base cases."
+    ],
+    "pitfall": "Generating all subsequences and filtering palindromes is exponential waste and also counts duplicates repeatedly.",
+    "moduleNum": 13,
+    "lc": null
+  },
+  {
+    "name": "Palindromic Partitioning",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Partition a string into substrings so that every piece is a palindrome, and return all such partitions (or the minimum pieces in the optimisation variant).",
+    "concepts": ["partition backtracking", "palindrome check", "string splitting"],
+    "atlas": ["D7", "E5"],
+    "hints": [
+      "At each position try every end point for the next piece, keep it only if that piece is a palindrome, then continue with the rest of the string.",
+      "Undo each chosen piece before trying the next end point so all combinations are explored exactly once."
+    ],
+    "pitfall": "Trying non-palindromic pieces wastes the whole subtree; pruning them immediately is the main optimisation.",
+    "moduleNum": 12,
+    "lc": null
+  },
+  {
+    "name": "Parenthesis Checker",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Given an expression of brackets such as (), {} and [], check whether they are balanced and correctly nested.",
+    "concepts": ["stack matching", "bracket nesting", "LIFO order"],
+    "atlas": ["A10"],
+    "hints": [
+      "The innermost open bracket must close first, which is exactly last-in-first-out behaviour.",
+      "Push opening brackets; when a closing bracket appears it must match the stack top, otherwise the expression is invalid, and the stack must end empty."
+    ],
+    "pitfall": "Merely counting opens and closes accepts wrongly nested sequences like ([)] that a stack rejects.",
+    "moduleNum": 18,
+    "lc": null
+  },
+  {
+    "name": "Partition into Sum K",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Count the ways to split a given total into parts so that the parts sum to K, with the order of parts treated according to the problem's counting rule.",
+    "concepts": ["combinatorial partitioning", "DP counting", "coin-change style states"],
+    "atlas": ["E2", "J7"],
+    "hints": [
+      "Decide first whether order matters: combinations and permutations of the same parts need different recurrences.",
+      "Build the count amount by amount, adding one part size at a time; for combinations iterate part sizes in the outer loop to avoid counting reorderings."
+    ],
+    "pitfall": "Looping amounts in the outer loop counts the same multiset of parts many times in different orders.",
+    "moduleNum": 28,
+    "lc": null
+  },
+  {
+    "name": "Permutations",
+    "url": "",
+    "difficulty": "Medium",
+    "ask": "Generate all permutations of a given set of distinct elements in any order.",
+    "concepts": ["backtracking", "swap or used flags", "factorial growth"],
+    "atlas": ["D3"],
+    "hints": [
+      "Fix the first position with each unused element in turn, then solve the smaller problem on the remaining elements.",
+      "Swap-based recursion (choose an index, swap it into place, recurse on the rest, swap back) or a used-flag array both enumerate each ordering exactly once."
+    ],
+    "pitfall": "Forgetting to undo the choice on backtrack corrupts sibling branches and duplicates or drops permutations.",
+    "moduleNum": 12,
+    "lc": null
+  }
+]

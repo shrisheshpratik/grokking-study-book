@@ -48,6 +48,12 @@ for key, ent in ladder.items():
     n = str(lc["n"]); book_by_num[n] = key
     if ent.get("tier") == "core": core_by_num.setdefault(n, []).append(ent.get("pattern"))
 core_nums = set(core_by_num); book_nums = set(book_by_num)
+extras_path = R + r"\content\problems-extra.json"
+if glob.os.path.exists(extras_path):
+    for ex in json.load(io.open(extras_path, encoding="utf-8")):
+        lc = ex.get("lc")
+        if lc and lc.get("n") is not None:
+            book_nums.add(str(lc["n"]))
 core_entries = sum(1 for v in ladder.values() if v.get("tier") == "core")
 
 # guides stats

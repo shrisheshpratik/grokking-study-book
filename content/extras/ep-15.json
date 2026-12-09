@@ -1,0 +1,470 @@
+[
+  {
+    "name": "Pattern 1: Rectangular Star Square",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a solid square of stars where every row has the same number of stars as there are rows. The shape is a full rectangle with no gaps or tapering.",
+    "concepts": [
+      "nested loops",
+      "square grid",
+      "fixed row width"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Recognise a rectangle when every row looks identical and has full width.",
+      "Use an outer loop for rows and an inner loop that always runs the full size, whatever the row number."
+    ],
+    "pitfall": "Tying the inner count to the row number turns the square into a triangle.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 2: Right-Angled Star Triangle",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a left-aligned right-angled triangle of stars that grows by one star on each successive row. The first row has a single star and the last row is the widest.",
+    "concepts": [
+      "nested loops",
+      "growing rows",
+      "star triangle"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Recognise the triangle by counting stars per row: it increases by exactly one each time.",
+      "Let the outer loop count rows and make the inner loop run once per star, up to the current row number."
+    ],
+    "pitfall": "An off-by-one in the inner bound adds or drops a star from every row.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 3: Increasing Number Triangle",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a left-aligned triangle of numbers where each row counts upward from the start. Row one shows just the first number, row two shows the first two numbers, and so on.",
+    "concepts": [
+      "nested loops",
+      "row-wise numbers",
+      "growing rows"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Recognise it when each row is a prefix of the counting sequence and rows get longer.",
+      "Nest the value loop inside the row loop and print the column position rather than a fixed symbol."
+    ],
+    "pitfall": "Printing the row number instead of the column position repeats one value across the whole row.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 4: Row-Number Triangle",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a left-aligned triangle where row one repeats its row number once, row two repeats it twice, and each later row repeats its own number more times. Every row is flat, with a single repeated value.",
+    "concepts": [
+      "nested loops",
+      "repeated value",
+      "growing rows"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Recognise it because the value only changes at row boundaries, never inside a row.",
+      "Use the outer row loop for the value to repeat and the inner loop only for how many times to print it."
+    ],
+    "pitfall": "Letting the value change inside the row gives the increasing-number triangle instead.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 5: Inverted Right-Angled Star Triangle",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a left-aligned triangle of stars that starts widest on the first row and loses one star per row. The final row holds a single star.",
+    "concepts": [
+      "nested loops",
+      "shrinking rows",
+      "reverse counting"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Recognise the inverted triangle because rows shorten steadily from the top.",
+      "Make the inner loop run from the full size down to the current row, so each row is one shorter than the one above."
+    ],
+    "pitfall": "Counting the inner loop from the row number upward grows the shape instead of shrinking it.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 6: Decreasing Number Triangle",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a left-aligned triangle of numbers that begins with a full count up to the size on the first row. Each following row stops one number earlier, ending with just the first number.",
+    "concepts": [
+      "nested loops",
+      "shrinking rows",
+      "row-wise numbers"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Recognise it as the number version of the inverted star triangle: long first row, short last row.",
+      "Bound the inner value loop by the remaining count for that row, not by the row number itself."
+    ],
+    "pitfall": "Bounding by the row number shrinks from the wrong end and reverses the whole shape.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 7: Star Pyramid",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a centred pyramid of stars where each row has an odd number of stars, growing by two per row. Leading spaces shrink each row so the stars stay centred.",
+    "concepts": [
+      "nested loops",
+      "centred pyramid",
+      "leading spaces"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Recognise the pyramid by the single star on top and two extra stars added per row.",
+      "Nest three passes per row: shrinking leading spaces first, then the growing star run, with a fresh line after each row."
+    ],
+    "pitfall": "Forgetting to shrink the leading spaces leaves the pyramid hugging the left edge instead of centring.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 8: Inverted Star Pyramid",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print an upside-down centred pyramid of stars where the first row is widest and each row has two fewer stars than the row above. Leading spaces grow each row so the shape stays centred and ends in one star.",
+    "concepts": [
+      "nested loops",
+      "inverted pyramid",
+      "leading spaces"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Recognise it as the pyramid flipped vertically, with the single star now at the bottom.",
+      "Grow the leading-space pass per row while the star pass shrinks by two, keeping the total width constant."
+    ],
+    "pitfall": "Shrinking the stars without growing the spaces drifts the tip away from the centre.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 9: Star Diamond",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a centred diamond of stars by first growing a pyramid row by row, then shrinking it back down. The widest middle row is followed by rows that mirror the top half in reverse.",
+    "concepts": [
+      "nested loops",
+      "centred diamond",
+      "mirror rows"
+    ],
+    "atlas": [
+      "A2",
+      "A1"
+    ],
+    "hints": [
+      "Recognise the diamond as two pyramids joined at their wide bases.",
+      "Run the growing centred pattern for the top half, then the shrinking centred pattern for the bottom half without repeating the widest row."
+    ],
+    "pitfall": "Repeating the widest middle row twice makes a doubled waist instead of a pointed diamond.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 10: Half Diamond",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a left-aligned half diamond of stars that grows by one star per row up to the full size, then shrinks back down row by row. The widest row appears once, in the middle of the shape.",
+    "concepts": [
+      "nested loops",
+      "grow then shrink",
+      "star triangle"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Recognise it as a triangle that keeps growing, then reverses and shortens, all against the left edge.",
+      "First loop the inner count upward to the size, then loop it downward again for the lower half."
+    ],
+    "pitfall": "Printing the widest row in both halves doubles the middle row and bulges the shape.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 11: Binary Triangle",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a left-aligned triangle of alternating ones and zeros where each row has one more entry than the row above. The first row starts with one, and each new row starts with the opposite digit to the row before.",
+    "concepts": [
+      "nested loops",
+      "alternating values",
+      "parity of position"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Recognise it because the digits strictly alternate with no two neighbours alike.",
+      "Decide each digit from the combined parity of the row and column positions so the alternation carries across the row."
+    ],
+    "pitfall": "Restarting every row with the same digit breaks the flip between consecutive rows.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 12: Number Crown",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print rows that show numbers counting up from the start, then a shrinking gap of spaces, then the same numbers counting back down in mirror image. Each row is longer than the one above and perfectly symmetric.",
+    "concepts": [
+      "nested loops",
+      "mirrored numbers",
+      "central gap"
+    ],
+    "atlas": [
+      "A2",
+      "A1"
+    ],
+    "hints": [
+      "Recognise the crown by the ascending run on the left mirrored by a descending run on the right.",
+      "Per row print the ascending run, then the gap sized from the row, then the descending run to close the mirror."
+    ],
+    "pitfall": "A gap that shrinks by the wrong step skews the crown so the two sides stop lining up.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 13: Consecutive Number Triangle",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a left-aligned triangle filled with consecutive numbers running left to right and top to bottom without restarting. Each row holds one more number than the row above, continuing where the last row stopped.",
+    "concepts": [
+      "nested loops",
+      "running counter",
+      "growing rows"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Recognise it because numbers never repeat or reset from row to row.",
+      "Keep a single counter outside the row loop, advancing it once per printed number inside the inner loop."
+    ],
+    "pitfall": "Resetting the counter each row turns this into the increasing-number triangle with repeated prefixes.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 14: Increasing Letter Triangle",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a left-aligned triangle of letters where every row starts from the first letter and counts upward. Row one shows a single letter and each row adds one more letter.",
+    "concepts": [
+      "nested loops",
+      "letter sequences",
+      "growing rows"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Recognise the letter version of the increasing number triangle: every row begins the same way.",
+      "Nest the letter loop inside the row loop and derive each letter from its column position."
+    ],
+    "pitfall": "Deriving the letter from the row instead of the column repeats one letter across the row.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 15: Reverse Letter Triangle",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a left-aligned triangle of letters that starts with the full alphabet run up to the size on the first row. Each following row drops the last letter, ending with just the first letter.",
+    "concepts": [
+      "nested loops",
+      "letter sequences",
+      "shrinking rows"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Recognise it as the inverted letter triangle, widest at the top.",
+      "Bound the inner letter loop by the remaining count for the row so letters fall away from the right end."
+    ],
+    "pitfall": "Shortening from the left instead of the right drops the first letter and shifts every row.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 16: Alpha Ramp",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a left-aligned triangle where each row repeats a single letter. The first row repeats the first letter once, the second row repeats the next letter twice, and so on.",
+    "concepts": [
+      "nested loops",
+      "repeated letter",
+      "growing rows"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Recognise it because each row is one letter repeated, and the letter advances only between rows.",
+      "Take the letter to repeat from the outer row loop and use the inner loop purely for the repeat count."
+    ],
+    "pitfall": "Advancing the letter inside the row produces the increasing letter triangle instead.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 17: Alpha Hill Pyramid",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a centred pyramid of letters where each row climbs from the first letter up to that row's letter and then descends symmetrically. Leading spaces shrink each row so the letters stay centred.",
+    "concepts": [
+      "nested loops",
+      "centred pyramid",
+      "mirrored letters"
+    ],
+    "atlas": [
+      "A2",
+      "A1"
+    ],
+    "hints": [
+      "Recognise the hill because each row peaks at its row letter and mirrors back down.",
+      "Per row print shrinking leading spaces, then the ascending run to the peak, then the descending run."
+    ],
+    "pitfall": "Printing the peak letter twice makes an even-width row that no longer mirrors cleanly.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 18: Alpha Triangle",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a left-aligned triangle of letters where each row ends with that row's letter in the alphabet. The first row shows just its letter, the next row counts up from the first letter to its own letter, and rows grow downward.",
+    "concepts": [
+      "nested loops",
+      "letter sequences",
+      "growing rows"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Recognise it because the rightmost letter of each row is also the row's name in the sequence.",
+      "Let the inner loop count up from the first letter to the current row's end letter for that row."
+    ],
+    "pitfall": "Counting letters from the row's own letter downward reverses every row.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 19: Symmetric Void with Shrinking Gap",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a symmetric pattern of stars on both edges with a widening void of spaces in the middle. The top half has a wide star block narrowing toward the centre, and the bottom half mirrors it back out again.",
+    "concepts": [
+      "nested loops",
+      "symmetric void",
+      "mirrored halves"
+    ],
+    "atlas": [
+      "A2",
+      "A1"
+    ],
+    "hints": [
+      "Recognise the void because stars sit only at the two edges and spaces fill the middle.",
+      "Per row print a run of stars, the middle space gap, then the mirrored star run, shrinking the outer runs toward the centre."
+    ],
+    "pitfall": "Letting the middle gap and the outer runs drift out of step breaks the left-right symmetry.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 20: Symmetric Void with Growing Gap",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a symmetric pattern of stars on both edges where the middle void starts absent at the top. The star runs grow row by row so the central gap widens to its maximum, then the bottom half mirrors the top back to the start.",
+    "concepts": [
+      "nested loops",
+      "symmetric void",
+      "mirrored halves"
+    ],
+    "atlas": [
+      "A2",
+      "A1"
+    ],
+    "hints": [
+      "Recognise it as the reverse of the shrinking-gap void: stars start as one block and split apart.",
+      "Grow the star runs on both sides per row while the middle gap widens, then repeat the rows in reverse for the bottom half."
+    ],
+    "pitfall": "Mirroring the halves with an extra widest row doubles the middle instead of closing the shape.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 21: Hollow Star Square",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a hollow square of stars where only the border positions hold stars and the interior is spaces. The first and last rows are solid, and middle rows have stars only at the two edges.",
+    "concepts": [
+      "nested loops",
+      "hollow border",
+      "edge check"
+    ],
+    "atlas": [
+      "A2"
+    ],
+    "hints": [
+      "Recognise the hollow square because rows differ only between the top, middle, and bottom.",
+      "Decide each cell by whether it sits on an edge of the square, printing a star there and a space otherwise."
+    ],
+    "pitfall": "Testing only the first and last rows leaves stray stars inside the middle rows.",
+    "moduleNum": 1,
+    "lc": null
+  },
+  {
+    "name": "Pattern 22: Concentric Number Square",
+    "url": "",
+    "difficulty": "Easy",
+    "ask": "Print a square of concentric number rings where the outermost ring shows the largest value and values step down by one per inner ring. The centre holds the smallest value, making the whole square symmetric in every direction.",
+    "concepts": [
+      "nested loops",
+      "concentric rings",
+      "distance to edge"
+    ],
+    "atlas": [
+      "A2",
+      "A1"
+    ],
+    "hints": [
+      "Recognise the rings because the value depends only on how far a cell sits from the nearest edge.",
+      "For each cell take the smallest of its distances to the four edges and subtract that from the outer value."
+    ],
+    "pitfall": "Using distance to only one edge creates stripes instead of closed concentric rings.",
+    "moduleNum": 1,
+    "lc": null
+  }
+]
