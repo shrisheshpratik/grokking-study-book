@@ -195,6 +195,7 @@ const planOut = { intro: plan.intro, phases: (plan.phases || []).map(p => ({ tit
 const metaRulesHtml = "<ul>" + (meta.rules || []).map(r => `<li>${md(r).replace(/^<p>|<\/p>$/g, "")}</li>`).join("") + "</ul>";
 
 const DATA = { foundations, atlas, modules, plan: planOut, metaRulesHtml, search };
+DATA.leetcodeSolved = existsSync(join(ROOT, "content/leetcode-solved.json")) ? read("content/leetcode-solved.json") : { numbers: [], slugs: [], ts: null, count: 0 };
 const atlasCounts = {};
 for (const m of modules) for (const p of m.problems || []) for (const a of p.atlas || []) atlasCounts[a] = (atlasCounts[a] || 0) + 1;
 DATA.atlasCounts = atlasCounts;

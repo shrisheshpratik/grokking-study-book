@@ -89,7 +89,7 @@
           "a": "The sorted order proves one half cannot contain the answer."
         }
       ],
-      "palace": "In the Observatory Tower, you stand before a giant open phone book on a brass stand, and a bright searchlight slices the pages exactly in half. You guess a name, test whether the middle page is at or before your target, and keep only the half that could hold it, discarding the other half like a warning sign reading 'Do not scan from A to Z.' Each step halves the tower of pages until one name remains, just like the phone-book mnemonic of opening the middle and keeping the half that fits.",
+      "palace": "Floor one: you hold your brass lantern over the giant star chart and test the middle name; if it is at or before your target you keep that half, else the other. The warning sign reads 'Do not scan from A to Z.' You head up the stairs to the next floor.",
       "edges": [
         "Empty array: lower bound returns 0 (insert at front) and upper bound returns 0.",
         "Target smaller than all values: both bounds are 0.",
@@ -175,7 +175,7 @@
           "a": "The sorted-half test becomes ambiguous, so you shrink by one."
         }
       ],
-      "palace": "In the Observatory Tower's card-deck chamber, a giant deck of cards has been cut and restacked, and one half still runs in order while the other wraps around. You peek at the middle, spot which half behaves like a sorted stack, and keep that half while the searchlight throws the other half into shadow. The trap warning sign says 'Never assume the whole deck is sorted - one half is, the other is not.' Like the mnemonic of a deck cut and restacked, one peek tells which stack to follow.",
+      "palace": "Floor two: your star chart was spun, so with your brass lantern you peek at the middle and spot which half still runs in order; you keep that half and let the searchlight throw the other into shadow. The warning sign reads 'Never assume the whole chart is sorted.' You head up the stairs to the next floor.",
       "edges": [
         "Single element: returns that element or its index.",
         "No rotation (pivot at 0): behaves like ordinary binary search.",
@@ -269,7 +269,7 @@
           "a": "A greedy simulation of the job for one candidate value."
         }
       ],
-      "palace": "In the Observatory Tower's kitchen lab, a row of pots of every size lines the wall, and a giant halving telescope aims at the middle pot. You guess a capacity, run the job to see if the soup fits, and if it fits you move to smaller pots while if it fails you move to bigger ones; the warning sign reads 'If one pot works, every bigger pot works too.' Like the mnemonic of the smallest pot that holds all the soup, each test throws away half the candidate pots.",
+      "palace": "Floor three: you guess a brightness for your brass lantern, run the job to see if it fits, and if it fits you try smaller, if it fails you try bigger. The warning sign reads 'If one brightness works, every brighter one works too.' You head up the stairs to the next floor.",
       "edges": [
         "Single pile or single package: the answer is that element (the maximum).",
         "All equal values: any candidate in range may be the answer, but the bounds still converge.",
@@ -355,7 +355,7 @@
           "a": "When maxLeftA <= minRightB and maxLeftB <= minRightA."
         }
       ],
-      "palace": "In the Observatory Tower's bakery hall, two long loaves of bread sit side by side on a marble table, and a giant knife cuts both at once. You slide the knife until the left pieces together hold half the slices, checking that every left slice is no bigger than the matching right slice; the warning sign reads 'Never cut one loaf alone - the other cut is forced.' Like the mnemonic of slicing two loaves side by side so each left half stays smaller than the other's right half.",
+      "palace": "Floor four: two star charts lie side by side and your knife cuts both at once; you slide the cut until the left pieces hold half the stars, checking each left star is no bigger than the matching right one. The warning sign reads 'Never cut one chart alone.' You head up the stairs to the next floor.",
       "edges": [
         "One array empty: the median is the median of the other; sentinels -inf/inf handle the empty side.",
         "All elements of one array smaller than the other: the cut lands at 0 or at m.",
@@ -442,7 +442,7 @@
           "a": "The first index where pairs stop aligning."
         }
       ],
-      "palace": "In the Observatory Tower's mountain observatory, a rocky trail rises then falls across the floor, and periscopes point at neighboring rocks. You compare two neighboring stones: if the trail still rises, the peak is to the right, and if it falls, the peak is to the left; the warning sign reads 'Do not climb every stone - one glance uphill or downhill halves the path.' Like the mnemonic of finding the high point of a trail that only goes up then only goes down.",
+      "palace": "Floor five: a rocky trail rises then falls across the floor, and you compare two neighboring stones by your brass lantern's light; if the trail still rises the peak is right, if it falls the peak is left. The warning sign reads 'Do not climb every stone.' You head up the stairs to the next floor.",
       "edges": [
         "Single element: it is the peak.",
         "Two elements: the larger one is a peak (boundary peaks count).",
@@ -531,7 +531,7 @@
           "a": "Randomizing the pivot."
         }
       ],
-      "palace": "In the Observatory Tower's tournament bracket hall, a giant scoreboard lists every contestant, and one act steps forward as judge. After the judge, everyone splits into above-the-line and below-the-line groups, and you only visit the group holding your target; the warning sign reads 'Do not sort the whole list - only the side with your answer matters.' Like the mnemonic of a talent show where one act judges all others and you only visit one group.",
+      "palace": "Floor six: you shine your brass lantern on the giant scoreboard and one contestant steps forward as judge, splitting everyone into above-the-line and below-the-line groups; you only visit the group holding your target. The warning sign reads 'Do not sort the whole list.' You head up the stairs to the next floor.",
       "edges": [
         "k out of range: undefined; validate 1 <= k <= n.",
         "All elements equal: partition places the pivot at hi and recursion terminates.",
@@ -618,7 +618,7 @@
           "a": "One jump counts many pairs at once."
         }
       ],
-      "palace": "In the Observatory Tower's name hall, two sorted lists of names hang on opposite walls, and a giant elevator shelf merges them. Every time a name from the second list jumps ahead of the leftovers on the first, you instantly count the whole group it outranks; the warning sign reads 'Do not compare every pair - one jump counts many.' Like the mnemonic of two sorted name lists where pulling from the second instantly counts first-list names it outranks.",
+      "palace": "Floor seven: two sorted name lists hang on the walls beside your star chart and a giant shelf merges them; every time a name from the second list jumps ahead of the leftovers on the first, you count the whole group at once. The warning sign reads 'Do not compare every pair.' You head up the stairs to the next floor.",
       "edges": [
         "Empty array or single element: zero inversions.",
         "All increasing: zero inversions; all decreasing: n(n-1)/2 inversions.",
@@ -709,7 +709,7 @@
           "a": "Left up when the sum is too small, right down when too big."
         }
       ],
-      "palace": "In the Observatory Tower's card gallery, a long sorted row of cards stretches across the floor, and two searchlights - one at each end - walk inward. When their sum is too small, the left card cannot pair with anything to its right's left, so the left light moves up; when too big, the right light moves down; the warning sign reads 'Do not try every pair - one comparison rules out a whole batch.' Like the mnemonic of two people sliding along a sorted row of cards from each end, meeting in the middle.",
+      "palace": "Floor eight: a long sorted row of cards stretches across the floor and two searchlights, lit by your brass lantern, walk inward from each end; when their sum is too small the left card moves up, when too big the right moves down. The warning sign reads 'Do not try every pair.' You head up the stairs to the next floor.",
       "edges": [
         "Fewer than 2 (or 3) elements: no valid group; return empty.",
         "Duplicates: skip equal values for the fixed element and after a found group to avoid duplicate results.",
@@ -794,7 +794,7 @@
           "a": "Largest value below X, smallest above X, or k-th smallest."
         }
       ],
-      "palace": "In the Observatory Tower's elevator of sorted shelves, books stay in perfect order even as new ones arrive and old ones leave. You ask for the book just before a given title, and the shelf answers in a few steps; the warning sign reads 'Do not re-sort the whole shelf after every change.' Like the mnemonic of a library shelf that stays in order when you add or remove a book.",
+      "palace": "Floor nine: books stay in perfect order on the shelf even as new ones arrive and old ones leave, and by your brass lantern's light you ask for the book just before a given title and the shelf answers in a few steps. The warning sign reads 'Do not re-sort the whole shelf.' You head up the stairs to the next floor.",
       "edges": [
         "Empty structure: predecessor/successor queries return none; handle with sentinels.",
         "Duplicate inserts: depending on the structure, duplicates may be allowed or rejected.",
@@ -867,7 +867,7 @@
           "a": "So value-indexed structures fit when values are huge."
         }
       ],
-      "palace": "In the Observatory Tower's scoreboard room, giant starting times fill the wall, but only finishing places fit on the small board. You replace each huge time with its rank among distinct finishers, keeping the same order on a board everyone can read; the warning sign reads 'Do not build an array as big as the biggest value - rank is enough.' Like the mnemonic of giving every runner their finishing place instead of their starting time.",
+      "palace": "Floor ten: giant starting times fill the wall but only finishing places fit on the small board, and you use your star chart to replace each huge time with its rank among distinct finishers, keeping the same order. The warning sign reads 'Do not build an array as big as the biggest value.' You head up the stairs to the next floor.",
       "edges": [
         "Empty array: returns empty.",
         "Single distinct value: all ranks are 1.",
@@ -959,7 +959,7 @@
           "a": "Only the intervals containing the changed position are updated."
         }
       ],
-      "palace": "In the Observatory Tower's table-of-contents room, every chapter line also shows the total for everything under it. When one page changes, only the lines above it update, and any question reads just a few lines; the warning sign reads 'Do not recompute the whole stretch for every question.' Like the mnemonic of a table of contents where every line shows the total for everything under it.",
+      "palace": "Floor eleven: by your brass lantern's light every chapter line shows the total for everything under it; when one page changes only the lines above update, and any question reads just a few lines. The warning sign reads 'Do not recompute the whole stretch.' You head up the stairs to the next floor.",
       "edges": [
         "Single element: the tree has one leaf and the query returns it.",
         "Empty array: building is not meaningful; handle n = 0.",
@@ -1050,7 +1050,7 @@
           "a": "Compress values to ranks."
         }
       ],
-      "palace": "In the Observatory Tower's tally room, a running tally is kept for blocks of 2, 4, 8 and so on, and any stretch's total is assembled from a few of those blocks. One change only touches the few blocks that contain it; the warning sign reads 'Do not sum the prefix from scratch each time.' Like the mnemonic of a running tally kept for blocks of 2, 4, 8, so any stretch's total comes from a few blocks.",
+      "palace": "Floor twelve: a running tally is kept for blocks of 2, 4, 8 and so on, and any stretch's total is assembled from a few of those blocks; one change only touches the few blocks that contain it, and your brass lantern marks the last stair. The warning sign reads 'Do not sum the prefix from scratch.' You head up the stairs to the next floor.",
       "edges": [
         "Index 0: Fenwick trees are 1-based, so index 0 is unused; add 1 to positions.",
         "Single element: tree size 2 and it works.",

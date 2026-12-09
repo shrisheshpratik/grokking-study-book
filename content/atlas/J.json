@@ -31,7 +31,7 @@
         "odd one out"
       ],
       "mnemonic": "Like light switches: flipping twice returns to start, so only the unpaired flip stays.",
-      "palace": "Memory palace: The Light-Switch Laboratory wall of toggle switches. Flip a switch twice and it clicks back to start, so paired flips cancel and only the unpaired one stays lit. A small warning sign reads: do not confuse flip-twice (cancel) with flip-once (stay); for triples, count each bit column mod 3 instead of simple flipping. The mnemonic lives here: flipping twice returns to start, so only the unpaired flip stays.",
+      "palace": "Memory palace: You shine your flashlight on the wall of toggle switches and flip each one with your toolbox screwdriver; flip a switch twice and it clicks back to start, so pairs cancel and only the unpaired one stays lit. A warning sign says do not confuse flip-twice (cancel) with flip-once (stay); for triples, count each bit column mod 3. You walk to the next bench as the lights come back on, flashlight and toolbox in hand.",
       "proof": "XOR is addition in GF(2): a xor a = 0 and a xor 0 = a, so pairing equal values cancels exactly and the XOR of a multiset depends only on the parity of each value's count. With two singletons, their XOR is nonzero wherever they differ; picking any set bit (lowbit) partitions values into two groups each containing one singleton plus pairs, reducing each to the singleton case. For triples, a bit column sums to 0 mod 3 when all three copies are present, so counting each column mod 3 recovers the lone value; the two-mask state machine tracks residues 0/1/2 per bit.",
       "edges": [
         "empty array returns 0 (identity element of XOR); singleton array returns that value",
@@ -118,7 +118,7 @@
         "lowbit"
       ],
       "mnemonic": "Like a checklist of yes/no choices: each bit says include or skip.",
-      "palace": "Memory palace: A strainer-sieve bench holds 20 tiny toggle switches. Each is either included or skipped. Walking every on/off combination (2^n masks) tries every subset. A warning sign says n must stay 20 or fewer or the bench overflows with too many combos. Lowbit (m & -m) plucks one chosen item at a time without rescanning. The mnemonic lives here: a checklist of yes/no choices, each bit include or skip.",
+      "palace": "Memory palace: You sweep your flashlight across the strainer bench with twenty tiny switches; each switch is either in or out, and you try every on/off combo. A warning sign says keep n at twenty or fewer or the bench overflows with too many combos. You walk to the next bench as the lights come back on, flashlight and toolbox in hand.",
       "proof": "A subset of an n-element set bijects with an n-bit string where bit i is 1 iff item i is chosen, so there are exactly 2^n subsets and masks 0..2^n-1 enumerate them all without omission or duplication. The submask loop sub = (sub-1) & mask visits each submask of mask exactly once in decreasing order because decrementing then ANDing with mask is the standard submask enumeration. Lowbit m & -m isolates the lowest set bit (exact in two's complement) and m & (m-1) clears it, so transitions cost O(1).",
       "edges": [
         "n = 0: only the empty subset (mask 0); 2^0 = 1",
@@ -206,7 +206,7 @@
         "add without +"
       ],
       "mnemonic": "Like removing one lit bulb at a time instead of scanning the whole row.",
-      "palace": "Memory palace: A row of lit bulbs. Instead of scanning the whole row, pop one lit bulb at a time with n & (n-1) to count them. A warning sign says check n=0 and negatives. A power of two has exactly one lit bulb. Adding without plus splits into sum (XOR) and carry (AND shifted left). The mnemonic lives here: removing one lit bulb at a time instead of scanning the whole row.",
+      "palace": "Memory palace: You hold your flashlight over the row of lit bulbs and pop one lit bulb at a time with n and (n minus 1) to count them. A warning sign says check n equals zero and negatives. You walk to the next bench as the lights come back on, flashlight and toolbox in hand.",
       "proof": "For n > 0, n & (n-1) clears the lowest set bit because subtracting 1 borrows through the trailing zeros turning them to ones and the lowest 1 to 0, and AND keeps higher bits. Repeating until zero counts set bits, each step removing one 1, so popcount is exact. A number is a power of two iff it has exactly one set bit, i.e. n > 0 and n & (n-1) == 0. Addition decomposes into sum without carry (a xor b) plus carry (a & b) << 1; the carry shifts left and eventually vanishes, so the loop terminates with the exact sum. Negative inputs require a fixed width: mask to 32 bits and convert the result from two's complement.",
       "edges": [
         "n = 0: not a power of two; n & (n-1) = 0 but the n > 0 guard rejects it",
@@ -292,7 +292,7 @@
         "p*p"
       ],
       "mnemonic": "Like a strainer: composites get caught by their smallest factor, leaving primes.",
-      "palace": "Memory palace: A strainer sieve bench over the primes. Pour numbers through and composites get caught by their smallest factor. Cross off multiples starting at p*p. A warning sign: start at p*p or you re-mark composites already caught by smaller primes. Whatever survives unmarked is prime. The mnemonic lives here: composites get caught by their smallest factor, leaving primes.",
+      "palace": "Memory palace: You pour numbers through the strainer bench and cross off multiples starting at p times p. A warning sign says start at p*p or you re-mark composites already caught by smaller primes. Whatever survives unmarked is prime. You walk to the next bench as the lights come back on, flashlight and toolbox in hand.",
       "proof": "By the fundamental theorem of arithmetic every composite m has a smallest prime factor p <= sqrt(m), so marking multiples of each prime p from p^2 upward removes every composite at least once. Starting at p^2 is valid because any smaller multiple k*p (k < p) has smallest factor a prime <= p already marked. After processing all p <= sqrt(n), an index i >= 2 is unmarked iff no prime <= sqrt(i) divides it, which for i < n means i is prime. Time O(n log log n) by Mertens; space O(n).",
       "edges": [
         "n < 2: no primes; n = 2 or 3 handled separately to avoid empty sieve ranges",
@@ -377,7 +377,7 @@
         "divisibility"
       ],
       "mnemonic": "Like finding the biggest tile that fits both floors by cutting the larger by the smaller.",
-      "palace": "Memory palace: A measuring-jug bench. Pour 12 and 18 into jugs. Repeatedly cut the larger by the smaller (Euclid) until they match. The leftover is the biggest shared tile. A warning sign says the target must be divisible by the gcd and not exceed x+y. The mnemonic lives here: finding the biggest tile that fits both floors by cutting the larger by the smaller.",
+      "palace": "Memory palace: You pour 12 and 18 into the measuring jugs and cut the larger by the smaller until they match. A warning sign says the target must divide by the gcd and not exceed x plus y. You walk to the next bench as the lights come back on, flashlight and toolbox in hand.",
       "proof": "If d divides both a and b then d divides a - q*b for any q, in particular a mod b = a - floor(a/b)*b, so gcd(a, b) = gcd(b, a mod b); the common-divisor set is invariant. The second argument strictly decreases each step and is nonnegative, so Euclid terminates with gcd(a, 0) = a. Bezout: there exist integers x, y with a*x + b*y = gcd(a, b), so a target T is reachable with jugs of sizes x and y iff gcd(x, y) divides T and T <= x + y (capacity).",
       "edges": [
         "gcd(0, 0) = 0 by convention; gcd(a, 0) = |a|; handle zero inputs",
@@ -464,7 +464,7 @@
         "Fermat"
       ],
       "mnemonic": "Like a clock: wrap around M so numbers never grow.",
-      "palace": "Memory palace: A clock face on the wall wraps every result around modulus M. Numbers never grow. A square-and-multiply dial spins in steps. A warning sign says reduce mod M each step. Use Fermat's trick (x^(M-2)) to divide when M is prime. The mnemonic lives here: wrapping around M so numbers never grow.",
+      "palace": "Memory palace: You turn the clock face on the wall to wrap every result around modulus M. A warning sign says reduce mod M each step. You walk to the next bench as the lights come back on, flashlight and toolbox in hand.",
       "proof": "Congruence is a ring homomorphism: (a + b) mod M = ((a mod M) + (b mod M)) mod M and (a * b) mod M = ((a mod M) * (b mod M)) mod M, so reducing after each operation preserves the final remainder and keeps values < M^2. Binary exponentiation writes n in binary and computes x^n by squaring the base for each bit and multiplying into the result for set bits, giving O(log n) multiplications. When M is prime and gcd(x, M) = 1, Fermat gives x^(M-1) congruent 1 mod M, hence x^(-1) congruent x^(M-2) mod M, so division becomes multiplication by the inverse.",
       "edges": [
         "negative base or exponent: convert x mod M to [0, M) via (x % M + M) % M; negative exponent requires invertible base",
@@ -550,7 +550,7 @@
         "pigeonhole"
       ],
       "mnemonic": "Like counting grid paths by choosing which steps are right.",
-      "palace": "Memory palace: A corner-surveying terrace with a grid floor. Count paths by choosing which steps are right (C(m+n-2, m-1)). A warning sign says subtract forbidden sets then add back overlaps (inclusion-exclusion). It also says n+1 items in n boxes force a repeat. The mnemonic lives here: counting grid paths by choosing which steps are right.",
+      "palace": "Memory palace: You stand on the corner-surveying terrace and count grid paths by choosing which steps are right. A warning sign says subtract forbidden sets then add back overlaps. You walk to the next bench as the lights come back on, flashlight and toolbox in hand.",
       "proof": "A monotone path from (0, 0) to (m-1, n-1) consists of exactly m-1 downs and n-1 rights in any order, so the count is C(m+n-2, m-1) by choosing positions of the downs. Inclusion-exclusion: |union A_i| = sum |A_i| - sum |A_i intersect A_j| + ..., alternating, so complement counts = total - forbidden + overlaps. Pigeonhole: if n+1 objects are placed into n boxes, at least one box holds >= 2 objects, forcing a repeat (used by Floyd's cycle view of duplicate-number problems).",
       "edges": [
         "m = 1 or n = 1: exactly one path; C(0, 0) = 1 handles it",
@@ -638,7 +638,7 @@
         "convex hull"
       ],
       "mnemonic": "Like measuring a field by walking its fence: signed triangles sum to area.",
-      "palace": "Memory palace: A corner-surveying terrace. Walk the polygon fence. The shoelace sums signed triangles for area. The cross product sign shows turn direction. Rectangle overlap comes straight from corner coordinates. A warning sign says take the absolute value for area and keep vertices in consistent order. The mnemonic lives here: measuring a field by walking its fence, signed triangles summing to area.",
+      "palace": "Memory palace: You walk the polygon fence on the terrace, summing signed triangles for area. A warning sign says take the absolute value and keep vertices in order. You walk to the next bench as the lights come back on, flashlight and toolbox in hand.",
       "proof": "Shoelace: area = 1/2 * |sum (x_i * y_{i+1} - x_{i+1} * y_i)| because each term is the signed area of the triangle (0, (x_i, y_i), (x_{i+1}, y_{i+1})); summing around the closed polygon gives twice the signed area. Cross product cross(a, b, c) = (b - a) x (c - a) has sign positive iff the turn a -> b -> c is counter-clockwise, zero iff collinear. Rectangle overlap width = max(0, min(rights) - max(lefts)) and height similarly; area = product, with zero when disjoint. Monotone chain hull: sort points, build lower and upper chains popping while cross <= 0 (or < 0) to enforce strict convexity.",
       "edges": [
         "collinear consecutive vertices: cross = 0; decide <= vs < in hull to include or exclude collinear boundary points",
@@ -714,7 +714,7 @@
         "overflow check"
       ],
       "mnemonic": "Like the bulb switcher: only perfect squares toggle an odd number of times.",
-      "palace": "Memory palace: A bulb-switcher panel in the lab. Only perfect squares toggle an odd number of times, so count square roots. Fast doubling skips long loops. A warning sign says check overflow before multiplying when reversing an integer. The mnemonic lives here: only perfect squares toggle an odd number of times.",
+      "palace": "Memory palace: You flip the bulb-switcher panel and count square roots. A warning sign says check overflow before multiplying when reversing an integer. You walk to the next bench as the lights come back on, flashlight and toolbox in hand.",
       "proof": "Divisors pair up as (d, n/d) except when d = sqrt(n), so n has an odd divisor count iff n is a perfect square; thus bulb n is toggled an odd number of times iff n is a square, giving floor(sqrt(n)) lit bulbs. Fast doubling uses F(2k) = F(k)*(2*F(k+1) - F(k)) and F(2k+1) = F(k)^2 + F(k+1)^2, halving n each recursion for O(log n). For reverse integer, the new value rev*10 + digit overflows 32-bit when rev > INT_MAX // 10 or (rev == INT_MAX // 10 and digit > 7); check before multiplying.",
       "edges": [
         "overflow reverse integer: detect before multiplying; INT_MIN / INT_MAX bounds (e.g. 2^31 - 1); Python has no overflow but problem expects 0 on overflow",
@@ -801,7 +801,7 @@
         "collision check"
       ],
       "mnemonic": "Like a fingerprint: matching hashes likely mean same text, then confirm.",
-      "palace": "Memory palace: A fingerprint-then-face-check security desk. Hash each window like a fingerprint. Slide it in constant time. Then face-check (compare strings) to avoid collisions. A warning sign says always verify on a hash match. The mnemonic lives here: matching fingerprints likely mean same text, then confirm.",
+      "palace": "Memory palace: You sit at the fingerprint-then-face-check security desk and hash each window like a fingerprint. A warning sign says always verify on a hash match. You walk to the next bench as the lights come back on, flashlight and toolbox in hand.",
       "proof": "A polynomial hash H(s) = sum c_i * B^(L-1-i) mod M maps a length-L string to an integer in [0, M). Sliding the window: H_new = (H_old - c_out * B^(L-1)) * B + c_in, all mod M, which is O(1) instead of O(L). Collisions are possible by pigeonhole (M fingerprints for B^L strings), so any hash match must be verified by direct string comparison. Longest duplicate substring binary-searches the length and uses a hash set of windows for O(n log n).",
       "edges": [
         "collision: hash equality does not imply string equality; always verify with direct compare on match",

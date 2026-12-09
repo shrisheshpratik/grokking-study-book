@@ -87,7 +87,7 @@
           "a": "An implicit graph where cells are nodes and side-neighbors are edges."
         }
       ],
-      "palace": "In the City Map Room, the wall map shows cities as dots and roads as lines, and you choose whether to store neighbors in a contacts-style list or a full table. A list keeps only real roads, so walking a neighborhood touches just the links that exist; a table answers whether two cities are directly connected in one glance but wastes paper. Some maps hide the graph entirely: grid squares, word ladders, or course lists all become cities and roads once you spot them. TRAP warning sign: if you treat a one-way street as two-way, your whole walk lies. Remember: store friendships in a contacts list, not a giant table, unless you need instant edge checks."
+      "palace": "You arrive at the City Map Room and pick up the glowing parcel; first you learn the roads, storing neighbors in a contacts-style list for fast walking or a full table for instant edge checks. Some maps hide the graph entirely—grids, word ladders, and course lists all become cities and roads once you spot them. TRAP warning sign: treat a one-way street as two-way and your whole walk lies. Then head to the next district to check which cities connect."
     },
     {
       "id": "H2",
@@ -176,7 +176,7 @@
           "a": "It is on the current recursion path; an edge into it means a directed cycle."
         }
       ],
-      "palace": "In the Map Room, you walk deep down one street before turning back, marking each room with chalk so you never count a wing twice. Each unmarked room starts a new neighborhood (component), and a hallway back to a room you are still standing in means a loop. For bipartite (two teams), color rooms two colors as you go; a conflict means an odd loop and the map cannot be split. TRAP warning sign: in an undirected map, a visited neighbor that is your parent is normal, only a visited neighbor that is NOT your parent is a loop. Remember: a hallway back to a room you are still in means a loop."
+      "palace": "You walk deep down one street before turning back, marking each room with chalk so you never count a wing twice; each unmarked room starts a new neighborhood, and a hallway back to a room you are still in means a loop. For two teams, color rooms two colors as you go, and a conflict means an odd loop. TRAP warning sign: a visited neighbor that is your parent is normal, only a non-parent visited neighbor is a loop. Then head to the district that races by fewest streets."
     },
     {
       "id": "H3",
@@ -266,7 +266,7 @@
           "a": "Seed all of them into the queue at distance 0."
         }
       ],
-      "palace": "In the Map Room, rumor spreads one street per day, and the map layers show who learns it on day one, day two, and so on. You always handle the closest cities first using a queue (a first-in-first-out line), so the first time you reach a city is the fewest steps. Seed every rotten-orange source at day zero to spread them all at once. For 0/1 toll roads, push zero-toll moves to the front of a double-ended queue (a line you can add to either end) and one-toll moves to the back. Remember: everyone reached on day d is exactly d steps away."
+      "palace": "Rumor spreads one street per day, and you always handle the closest cities first using a queue (a first-in-first-out line), so the first time you reach a city is the fewest steps. Seed every rotten-orange source at day zero to spread them all at once, and for 0/1 toll roads push zero-toll moves to the front of a double-ended queue (a line you can add to either end) and one-toll moves to the back. TRAP warning sign: 0/1 weights need the double-ended queue, a normal queue breaks the order. Then head to the district that searches from both ends."
     },
     {
       "id": "H4",
@@ -352,7 +352,7 @@
           "a": "From b^d to roughly 2*b^(d/2)."
         }
       ],
-      "palace": "In the Map Room, two search parties walk toward each other, one from the start city and one from the goal, and they stop the moment their paths bump. Growing two frontiers (search fronts) shrinks the work from branching to the depth down to about two times branching to the half-depth. This only works when roads are reversible (two-way) and the target city is known. TRAP warning sign: if roads are one-way, the two parties may never meet on the same map. Remember: two search parties walking toward each other and stopping when they bump."
+      "palace": "Two search parties walk toward each other, one from the start city and one from the goal, and they stop the moment their paths bump, shrinking the work from branching to the depth down to about two times branching to the half-depth. This only works when roads are reversible (two-way) and the target city is known. TRAP warning sign: if roads are one-way, the two parties may never meet on the same map. Then head to the district of lock-combination states."
     },
     {
       "id": "H5",
@@ -440,7 +440,7 @@
           "a": "Build a BFS distance map, then DFS backtrack along distance-decreasing edges."
         }
       ],
-      "palace": "In the Map Room, each city is a full lock combination, and each legal move is a one-click wheel turn. You never repeat a combination you have already seen, using a visited set (a checklist of seen states). Breadth-first search (BFS) by layers gives the fewest moves because every move costs one. For word ladders, build a distance map then backtrack to list all shortest paths. Remember: turning one lock combination into another by one wheel click at a time, never repeating a combination."
+      "palace": "Each city is a full lock combination, and each legal move is a one-click wheel turn; you never repeat a combination you have already seen, using a visited set (a checklist of seen states). Breadth-first search (BFS) by layers gives the fewest moves because every move costs one. TRAP warning sign: a state space too large to enumerate runs out of memory; bidirectional search or IDA* is needed. Then head to the grid district of islands."
     },
     {
       "id": "H6",
@@ -529,7 +529,7 @@
           "a": "Border O cells, working inward."
         }
       ],
-      "palace": "In the Map Room, the wall map is a grid of squares, and each square is a city connected to its side-neighbors. Islands are groups of connected land squares, found by flood fill (coloring one whole island at a time). For border-reachability (surrounded regions, ocean flow), start the search from the map edges and work inward. TRAP warning sign: mark visited squares in place or you will count the same island twice. Remember: land squares touch by sides, and flood fill colors each island one color."
+      "palace": "The wall map is a grid of squares, and each square is a city connected to its side-neighbors; islands are groups of connected land squares found by flood fill (coloring one whole island at a time). For border-reachability, start the search from the map edges and work inward. TRAP warning sign: mark visited squares in place or you will count the same island twice. Then head to the district with the prerequisite bulletin board."
     },
     {
       "id": "H7",
@@ -622,7 +622,7 @@
           "a": "Add an edge from the first differing character of adjacent words, then topologically sort."
         }
       ],
-      "palace": "In the Map Room, the course-prerequisite bulletin board lists which courses must come before others, and you need a valid taking order. Kahn's method (remove courses with no remaining prerequisites one at a time) builds that order; if anything is left, the rules contradict (a cycle). Parallel scheduling counts how many rounds (layers) it takes, and alien dictionary adds an edge from the first differing letter of adjacent words. TRAP warning sign: a cycle in prerequisites means impossible. Remember: you can only take a course after all its prerequisites, and a cycle means impossible."
+      "palace": "The course-prerequisite bulletin board lists which courses must come before others, and you need a valid taking order; Kahn's method (remove courses with no remaining prerequisites one at a time) builds that order, and if anything is left the rules contradict (a cycle). Parallel scheduling counts how many rounds (layers) it takes, and alien dictionary adds an edge from the first differing letter of adjacent words. TRAP warning sign: a cycle in prerequisites means impossible. Then head to the district where friend groups merge."
     },
     {
       "id": "H8",
@@ -715,7 +715,7 @@
           "a": "If union finds both nodes already share a root, that edge creates a cycle."
         }
       ],
-      "palace": "In the Map Room, friend-group clubhouses merge: when two clubs join, everyone shares one leader (root), and asking same club is just comparing leaders. A notebook (parent array) tracks each city's group, with path compression (flattening the tree on lookup) and union by rank (attaching shorter trees under taller ones) keeping merges nearly instant. Merging emails that share an account or checking equality equations works the same way. TRAP warning sign: if two cities already share a leader, adding that road creates a cycle (redundant connection). Remember: when two clubs join, everyone shares one leader."
+      "palace": "Friend-group clubhouses merge: when two clubs join, everyone shares one leader (root), and asking same club is just comparing leaders. A notebook (parent array) tracks each city's group, with path compression (flattening the tree on lookup) and union by rank (attaching shorter trees under taller ones) keeping merges nearly instant. TRAP warning sign: if two cities already share a leader, adding that road creates a cycle (redundant connection). Then head to the district of cheapest tolls."
     },
     {
       "id": "H9",
@@ -809,7 +809,7 @@
           "a": "Relaxation uses max instead of plus."
         }
       ],
-      "palace": "In the Map Room, toll roads have non-negative prices, and you always expand the cheapest known city next using a priority queue (a min-heap that always gives the smallest). Once a city is popped, its cost is final; stale duplicate entries are skipped. The same idea handles minimum effort along a path (use max instead of plus in the update) and highest probability (use multiplication). TRAP warning sign: tolls cannot be negative, negative edges break this method. Remember: choosing the cheapest toll route, always expanding the cheapest known city next, and tolls cannot be negative."
+      "palace": "Toll roads have non-negative prices, and you always expand the cheapest known city next using a priority queue (a min-heap that always gives the smallest); once a city is popped, its cost is final, and stale duplicate entries are skipped. The same idea handles minimum effort along a path (use max instead of plus in the update) and highest probability (use multiplication). TRAP warning sign: tolls cannot be negative, negative edges break this method. Then head to the district of flights with stop limits."
     },
     {
       "id": "H10",
@@ -897,7 +897,7 @@
           "a": "If any edge can still be relaxed after V-1 passes."
         }
       ],
-      "palace": "In the Map Room, cheapest flights with at most K stops: each round lets you use one more flight, so copy distances per round (a snapshot) to avoid cascading. This also handles negative-weight edges and detects negative cycles (a route that pays you to loop). A V-th pass (V = number of cities) that still improves proves a negative cycle (arbitrage). TRAP warning sign: forgetting the snapshot lets updates cascade and breaks the stop limit. Remember: each round lets you use one more flight, so copy distances per round."
+      "palace": "Cheapest flights with at most K stops: each round lets you use one more flight, so copy distances per round (a snapshot) to avoid cascading; this also handles negative-weight edges and detects negative cycles (a route that pays you to loop). A V-th pass (V = number of cities) that still improves proves a negative cycle (arbitrage). TRAP warning sign: forgetting the snapshot lets updates cascade and breaks the stop limit. Then head to the district of the all-pairs distance table."
     },
     {
       "id": "H11",
@@ -984,7 +984,7 @@
           "a": "When you need all-pairs paths and n is small."
         }
       ],
-      "palace": "In the Map Room, the distance table between all cities: allow one more city as a waypoint each round (triple loop with the waypoint as the outer loop). After all rounds, every pair has its best route, even with negative edges (no negative cycles). Boolean version (OR instead of min) gives reachability between all pairs. Remember: a distance table between all cities, allowing one more city as a waypoint each round."
+      "palace": "The distance table between all cities: allow one more city as a waypoint each round (triple loop with the waypoint as the outer loop); after all rounds, every pair has its best route, even with negative edges (no negative cycles). The boolean version (OR instead of min) gives reachability between all pairs. TRAP warning sign: k must be the outermost loop or intermediate sets are wrong. Then head to the district of connecting houses with pipes."
     },
     {
       "id": "H12",
@@ -1072,7 +1072,7 @@
           "a": "When choosing between a direct cost (well) and connection costs (pipes)."
         }
       ],
-      "palace": "In the Map Room, connecting houses with pipes at minimum total cost: always add the cheapest road that joins two separate groups (components), skipping roads that would form a loop, until all cities connect (V-1 roads). A virtual source node handles choices like wells versus pipes. Kruskal (sort roads, add if separate) and Prim (grow one tree with a min-heap of crossing roads) both do this. TRAP warning sign: MST connects everyone with minimum total cost, not the shortest path between any two. Remember: connecting houses with pipes at minimum total cost, always adding the cheapest edge joining two separate components."
+      "palace": "Connecting houses with pipes at minimum total cost: always add the cheapest road that joins two separate groups (components), skipping roads that would form a loop, until all cities connect (V-1 roads). A virtual source node handles choices like wells versus pipes; Kruskal (sort roads, add if separate) and Prim (grow one tree with a min-heap of crossing roads) both do this. TRAP warning sign: MST connects everyone with minimum total cost, not the shortest path between any two. Then head to the district of friend circles."
     },
     {
       "id": "H13",
@@ -1158,7 +1158,7 @@
           "a": "One SCC per DFS tree."
         }
       ],
-      "palace": "In the Map Room, friend circles where everyone can reach everyone: compress each circle to one dot, and connections between circles form a graph with no cycles (a directed acyclic graph, DAG). Kosaraju's method (finish-order DFS on the original map, then DFS on the reversed map) finds these circles. Tarjan does it in one pass with discovery and low-link values. Then you can reason about groups instead of individual cities. Remember: friend circles where everyone can reach everyone, compress each circle to one dot."
+      "palace": "Friend circles where everyone can reach everyone: compress each circle to one dot, and connections between circles form a graph with no cycles (a directed acyclic graph, DAG). Kosaraju's method (finish-order DFS on the original map, then DFS on the reversed map) finds these circles; Tarjan does it in one pass with discovery and low-link values. TRAP warning sign: this applies to directed graphs only. Then head to the bridge inspector's district."
     },
     {
       "id": "H14",
@@ -1244,7 +1244,7 @@
           "a": "When it has at least 2 DFS children."
         }
       ],
-      "palace": "In the Map Room, the bridge inspector uses a low-link magnifier: an edge is a critical road (bridge) if its child subtree has no back edge reaching the parent or above (low[v] greater than disc[u]). A node is a critical junction (articulation point) if a child cannot reach above it, or the root has two or more branches. TRAP warning sign: skip the parent edge by id in multigraphs or you will mislabel bridges. Remember: a bridge whose removal splits a city in two, check if any subtree has no back edge reaching above."
+      "palace": "The bridge inspector uses a low-link magnifier: an edge is a critical road (bridge) if its child subtree has no back edge reaching the parent or above (low[v] greater than disc[u]). A node is a critical junction (articulation point) if a child cannot reach above it, or the root has two or more branches. TRAP warning sign: skip the parent edge by id in multigraphs or you will mislabel bridges. Then head to the district of the night postal route."
     },
     {
       "id": "H15",
@@ -1330,7 +1330,7 @@
           "a": "Nodes are recorded on exit after all outgoing edges are used."
         }
       ],
-      "palace": "In the Map Room, the night postal route must use every road exactly once; this is possible only if every city has an even number of roads, except the start (+1) and end (-1) cities. Hierholzer's method (walk consuming roads, record cities on the way out, then reverse) gives the route. For lexicographic order, sort adjacency descending and pop from the end. TRAP warning sign: if degree counts do not balance, no such route exists. Remember: using every road exactly once on a trip, possible only if every city has an even number of roads except start and end."
+      "palace": "The night postal route must use every road exactly once; this is possible only if every city has an even number of roads, except the start (+1) and end (-1) cities. Hierholzer's method (walk consuming roads, record cities on the way out, then reverse) gives the route; for lexicographic order, sort adjacency descending and pop from the end. TRAP warning sign: if degree counts do not balance, no such route exists. Then head back to headquarters with the glowing parcel delivered."
     },
     {
       "id": "H16",
@@ -1417,7 +1417,7 @@
           "a": "When matching size equals the left side size."
         }
       ],
-      "palace": "In the Map Room, matching workers to jobs by compatibility: find the largest set of non-overlapping pairs between two sides. Kuhn's method tries an augmenting path (a path that flips matched and unmatched edges) for each left-side city to grow the matching by one. Project selection with prerequisites reduces to min-cut (maximum flow minimum cut). TRAP warning sign: this is rare in interviews; know the idea and library names, implement only if asked. Remember: matching workers to jobs by compatibility, finding the largest set of non-overlapping pairs."
+      "palace": "Matching workers to jobs by compatibility: find the largest set of non-overlapping pairs between two sides; Kuhn's method tries an augmenting path (a path that flips matched and unmatched edges) for each left-side city to grow the matching by one. Project selection with prerequisites reduces to min-cut (maximum flow minimum cut). TRAP warning sign: this is rare in interviews; know the idea and library names, implement only if asked. Then the night courier returns to headquarters, delivery complete."
     }
   ]
 }

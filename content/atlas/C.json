@@ -77,7 +77,7 @@
         "kth largest"
       ],
       "mnemonic": "A VIP club with exactly k seats and a bouncer: you get in only if you are better than the weakest member inside, who then leaves.",
-      "palace": "In the Market Square, a velvet-roped VIP club holds exactly k seats and a bouncer at the door: a new arrival enters only if they outshine the weakest guest inside, who is then shown out. The bouncer keeps a priority picker (a heap) that always hands him the weakest member first, so he never sorts the whole crowd. A painted warning sign reads 'Sorting everyone costs what you throw away — track only the elite.' The median is the middle value when all are lined up, but here we only guard the top group, not the middle.",
+      "palace": "You walk up to the VIP club door with your market basket, where a strict bouncer guards exactly a few velvet seats. The bouncer keeps a priority picker (a heap) that always hands him the weakest guest first, so you enter only if you outshine that weakest guest, who is then shown out. A warning sign reads 'Sorting everyone costs what you throw away — track only the elite.' With the top group safe in your basket and the golden token in sight at the far gate, you walk on to the tournament gate.",
       "proof": "A min-heap always keeps the smallest item at its top, so with k items inside, the top is the weakest member of the best k. A new item enters only when it beats that top, and the old top leaves, so the heap always holds the best k seen so far. Every item smaller than the current top is discarded forever, because it can never belong to the top k later. This costs log k per item instead of sorting all n items, and the final top is the kth best.",
       "edges": [
         "k = 0: no elite exists; avoid reading the root or return an empty answer.",
@@ -169,7 +169,7 @@
         "kth smallest"
       ],
       "mnemonic": "A tournament of k queue fronts: the smallest front wins, steps forward, and its queue sends the next runner.",
-      "palace": "At the market gate, k queue fronts race in a tournament: the smallest front steps through first, then its queue sends the next runner, and a priority picker (heap) always names the global next in one peek. A banner warns that comparing every front by hand each round wastes steps. The line moves in sorted order because one candidate from each non-empty queue stays in the picker at all times. Like the VIP club's priority picker, the heap hands you the smallest item first.",
+      "palace": "At the tournament gate, your market basket in hand, k queue fronts race: the smallest front steps through first, then its queue sends the next runner. A priority picker (heap) always names the global next in one peek, so the line moves in sorted order without comparing every front by hand. A warning sign reads 'Comparing every front each round wastes steps.' With your basket full of the sorted order and the golden token still in sight at the far gate, you walk on to the great balance scales in the middle.",
       "proof": "A heap is a priority list that always hands you the smallest item first. It holds one candidate from each non-empty list, so its top is the smallest remaining item anywhere. Popping that item and pushing the same list's next item keeps one candidate per list, so the popped order is globally sorted. This avoids comparing all k fronts by hand each step and costs log k per item.",
       "edges": [
         "An empty list among the k: skip it when seeding so the heap never holds a sentinel.",
@@ -261,7 +261,7 @@
         "lower and upper half"
       ],
       "mnemonic": "Two balanced scales: the lower half on one side and the upper half on the other, with the median where they meet.",
-      "palace": "Two great balance scales stand in the square, the left holding the lower half of numbers and the right the upper half, with the middle value — the median — resting where they meet. Each scale is a priority picker (heap): the left scale always lifts its largest, the right its smallest, so the middle sits at a top. A warning sign cautions that re-sorting the whole pile for every new arrival is too slow. When a number arrives, it steps onto one scale and only one item may cross between them to keep the halves balanced.",
+      "palace": "At the great balance scales in the middle of the square, your market basket rests beside the lower-half and upper-half pans, and the middle weight — the median — wins. Each scale is a priority picker (heap): the left scale always lifts its largest, the right its smallest, so the middle sits at a top. A warning sign reads 'Re-sorting the whole pile for every new arrival is too slow.' You let one number cross between the pans to keep the halves balanced, then walk on to the packing stall with the golden token in sight at the far gate.",
       "proof": "A max-heap keeps the smaller half so its top is the largest of the lower half, and a min-heap keeps the larger half so its top is the smallest of the upper half. The median is the middle value when the numbers are lined up in order. Keeping all lower values below all upper values puts that middle value at a root, so it is read in constant time, and each insert only moves one item between the heaps.",
       "edges": [
         "No numbers yet: median is undefined; guard before reading a root.",
@@ -350,7 +350,7 @@
         "undo worst"
       ],
       "mnemonic": "Packing a suitcase by importance, but when it overflows you pull out the bulkiest item already packed.",
-      "palace": "At the packing stall, parcels are loaded by importance until the suitcase overflows, then the bulkiest parcel already packed is swapped out for the newcomer. A priority picker (heap) acts as the undo button, always handing over the worst offender to drop. A warning sign reads 'A greedy order alone fails — keep the right to regret.' The kept set stays optimal for everything packed so far, because dropping the largest frees the most space for the smallest loss.",
+      "palace": "At the packing stall, your market basket overflows, so you swap out the bulkiest parcel already packed for the newcomer. A priority picker (heap) acts as the undo button, always handing over the worst offender to drop. A warning sign reads 'A greedy order alone fails — keep the right to regret.' The kept set stays optimal for everything packed so far, and with the golden token in sight at the far gate you walk on to the pigeonhole post office.",
       "proof": "A heap is a priority list that always hands you the largest item first, so it acts as an undo button that always finds the worst earlier choice to drop. Swapping that out for the new item never hurts, by an exchange argument. This turns a failing greedy order into an optimal one while keeping the kept set optimal for everything processed so far.",
       "edges": [
         "No items fit: the kept set stays empty and the answer is zero.",
@@ -437,7 +437,7 @@
         "frequency"
       ],
       "mnemonic": "Sorting mail by floor number into pigeonholes, then walking the floors in order.",
-      "palace": "The mail room sorts letters into pigeonholes by floor number, then the postman walks the floors in order, never comparing two letters. A warning sign reads 'Comparison sorting is overkill when the key is a small whole number.' Each pigeonhole's index is the exact count or frequency, so reading top-down gives sorted order in one straight pass. Like the priority picker in other stalls, the key itself chooses the slot.",
+      "palace": "At the pigeonhole post office, you sort letters into pigeonholes by floor number, then walk the floors in order, never comparing two letters. A warning sign reads 'Comparison sorting is overkill when the key is a small whole number.' Each pigeonhole's index is the exact count, so reading top-down gives sorted order in one straight pass. With your basket light and the golden token in sight at the far gate, you reach the far gate.",
       "proof": "Comparison sorting is overkill when keys are small integers. Each item goes into the slot equal to its key, so the bucket index is the exact value. Reading buckets from top to bottom gives sorted order in one straight pass, with no item-to-item comparisons, in linear time and space.",
       "edges": [
         "Empty input: buckets are empty and the result is empty.",

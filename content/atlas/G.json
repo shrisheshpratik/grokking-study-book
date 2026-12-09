@@ -82,7 +82,7 @@
           "a": "After all its children have been processed."
         }
       ],
-      "palace": "Station G1 stands at the great branching tree's gossip trunk: down-carried gossip is announced before the children (pre), spoken between siblings (in), and only gathered up after everyone below has spoken (post). A sign on the trunk warns: announcing a node after its children is post-order, not pre-order. The mnemonic lives here too - pre announces before the kids, in speaks between them, post waits until everyone below has spoken. Picture the stack as the branches still holding pending right subtrees as you walk.",
+      "palace": "You stand at the great tree's gossip trunk with your reunion notebook. Grandparents at the root pass news downward, and you may announce a person before, between, or after their children. You write each order in your notebook and walk to the next spot. A sign warns: post-order waits until everyone below has spoken.",
       "edges": [
         "empty tree returns an empty list",
         "single node returns one element",
@@ -172,7 +172,7 @@
           "a": "At the first leaf node, not the first empty child."
         }
       ],
-      "palace": "Station G2 is the terraced garden's stair: each floor is one level, and you finish a whole floor before stepping to the next. The queue snapshot at the gate marks exactly where one floor ends and the next begins, so levels never mix. A warning sign reads: minimum depth stops at the first leaf, not the first empty child. Remember - a queue line where each grade graduates together before the next grade starts.",
+      "palace": "You stand on the terraced beds with your reunion notebook. Each floor is one generation, and you finish a whole floor before stepping to the next. You write the level boundary in your notebook and walk to the next spot. A sign warns: minimum depth stops at the first leaf, not the first empty child.",
       "edges": [
         "empty tree returns [] (no levels)",
         "single node gives one level with one value",
@@ -261,7 +261,7 @@
           "a": "Pick the middle element as the root each time."
         }
       ],
-      "palace": "Station G3 is the rebuild bench in the garden: the first name in the preorder list becomes the trunk, and the inorder list splits children into left and right branches. Each recursive step owns a clean slice of both lists, so the rebuilt tree keeps its shape. A sign warns: a slice that drifts out of bounds rebuilds the wrong family. The mnemonic: one guest list names the oldest person; another sorts the children into left and right branches.",
+      "palace": "You sit at the rebuild bench with your reunion notebook. The first name in the list becomes the trunk, and the other list splits children into left and right branches. You rebuild the family tree in your notebook and walk to the next spot. A sign warns: a slice that drifts out of bounds rebuilds the wrong family.",
       "edges": [
         "empty tree serializes to an empty marker and deserializes to None",
         "duplicate values break the value-to-index map (use index ranges or positions instead)",
@@ -350,7 +350,7 @@
           "a": "Walk inorder and count until reaching k."
         }
       ],
-      "palace": "Station G4 is the dictionary vault's thumb-index: each letter range is a tunnel, and a value must fit inside the bounds carried down from ancestors. Down-carried bounds, not just a comparison with the parent, decide whether a node belongs. A warning sign reads: comparing only to the parent lets bad values slip through. The mnemonic: a dictionary's thumb-index tells you exactly which section to open next.",
+      "palace": "You stand by the neatly sorted branch with your reunion notebook. Bounds come down from ancestors, and a value must fit inside them. You check the branch in your notebook and walk to the next spot. A sign warns: comparing only to the parent lets bad values slip through.",
       "edges": [
         "empty tree is a valid BST",
         "a node equal to an ancestor bound is invalid under strict BST (≤/≥ changes the rule)",
@@ -440,7 +440,7 @@
           "a": "Both child branches."
         }
       ],
-      "palace": "Station G5 is the trailhead where a running climb is carried down to each peak and checked at the leaf. The best trail may bend at a junction, using left gain plus the junction plus right gain, while the value carried up uses only one branch. A warning sign reads: the returned gain may use only one child branch, even though the global answer may use both. The mnemonic: one trail checks the total climb at the peak; another finds the best trail that can turn at any junction.",
+      "palace": "You stand at the trailhead with your reunion notebook. You carry a running climb down to each peak and check it at the leaf, or find the best trail that bends at a junction. You mark the path in your notebook and walk to the next spot. A sign warns: the gain you carry up may use only one branch, even though the best path may use both.",
       "edges": [
         "empty tree: path sum with target 0 is false unless defined otherwise; max path sum is -inf",
         "all-negative values: max path sum is the largest single node (skipping negatives)",
@@ -528,7 +528,7 @@
           "a": "Left spine, leaves, and reversed right spine."
         }
       ],
-      "palace": "Station G6 is the garden's side path: from there you see only the first or last tree in each column, and the outer rim is the boundary. Each node carries a row and column, and nodes are grouped by column and ordered by row. A warning sign reads: in vertical order, ties break by value, not by arrival. The mnemonic: like looking at a forest from the side, only the tallest tree in each column, or the rim trees, can be seen.",
+      "palace": "You stand on the side path with your reunion notebook. From here you see only the first or last tree in each column, and the outer rim is the boundary. You sketch the view in your notebook and walk to the next spot. A sign warns: in vertical order, ties break by value, not by arrival.",
       "edges": [
         "empty tree returns []",
         "single node: boundary is just [root], vertical order is one column",
@@ -616,7 +616,7 @@
           "a": "Walk down one path using value ranges until the targets split across sides."
         }
       ],
-      "palace": "Station G7 is the family-tree meeting point: walk up from two people until their lines meet at the closest common ancestor. In a plain tree you combine results from both sides; in a search tree, value ranges decide which side to walk. A warning sign reads: the lowest common ancestor is the deepest node whose subtree contains both targets, not just any shared ancestor. The mnemonic: like finding the closest common ancestor in a family tree: walk up from both people until their lines meet.",
+      "palace": "You stand at the family-tree meeting point with your reunion notebook. You walk up from two people until their lines meet at the closest common ancestor. You note the meeting in your notebook and walk to the next spot. A sign warns: the lowest common ancestor is the deepest shared ancestor, not just any shared one.",
       "edges": [
         "one target is an ancestor of the other → that ancestor is the LCA",
         "targets not present → return None (or handle as specified)",
@@ -709,7 +709,7 @@
           "a": "No, it only needs the walk to succeed."
         }
       ],
-      "palace": "Station G8 is the vault's word-tunnel: each letter is one step, and a complete word is marked by a door at the end. Adding, finding, and prefix-checking all follow the same chain of characters. A warning sign reads: startsWith needs only the walk to succeed; it never checks the end door. The mnemonic: a phone's autocomplete - each letter narrows you down one step.",
+      "palace": "You descend into the word vault with your reunion notebook. Each letter is one step in a tunnel, and a complete word is marked by a door at the end. You trace the letters in your notebook and walk to the next spot. A sign warns: startsWith needs only the walk to succeed; it never checks the end door.",
       "edges": [
         "empty string insertion: root's end flag becomes True",
         "searching a prefix that exists but is not a complete word returns False",
@@ -799,7 +799,7 @@
           "a": "By greedily choosing the opposite bit at each level."
         }
       ],
-      "palace": "Station G9 is the puzzle table where a dictionary in hand prunes every path that is not a real prefix. The grid walk and the word tree move together, shrinking a huge search space. A warning sign reads: for maximum XOR, greedily take the opposite bit at each level. The mnemonic: searching a word-search puzzle with a dictionary in hand - you only keep going if the letters so far form a real prefix.",
+      "palace": "You sit at the puzzle table in the vault with your reunion notebook. A dictionary in hand prunes every path that is not a real prefix. You write the pruned paths in your notebook and walk to the next spot. A sign warns: for maximum XOR, greedily take the opposite bit at each level.",
       "edges": [
         "empty word list → empty result",
         "board with no matching letters → empty result",
@@ -888,7 +888,7 @@
           "a": "When it becomes a zero leaf after its children are removed."
         }
       ],
-      "palace": "Station G10 is the pruning shears bench: rewire links in bottom-up or reverse order while values stay the same. Flatten threads nodes with reverse preorder, invert swaps children, and the shears cut branches that become zero leaves. A warning sign reads: pruning happens only after a node's children are removed. The mnemonic: like rearranging a family-tree diagram - flip it, flatten it into a line, merge diagrams, or cut empty branches.",
+      "palace": "You stand at the pruning shears bench with your reunion notebook. You rewire links in bottom-up or reverse order while values stay the same. You note the new shape in your notebook and walk to the next spot. A sign warns: pruning happens only after a node's children are removed.",
       "edges": [
         "empty tree → no change / None",
         "single node: flatten yields one node, invert is itself, prune removes it if zero",

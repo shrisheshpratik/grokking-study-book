@@ -6,8 +6,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 /* ---------- progress ---------- */
 const PKEY = "gsb-progress-v2";
-let PROG = { read: {}, solved: {}, readDates: {}, stage: {}, palace: {} };
-try { const _p = JSON.parse(localStorage.getItem(PKEY) || "{}"); PROG = { ...PROG, ..._p, readDates: _p.readDates || {}, stage: _p.stage || {}, palace: _p.palace || {} }; } catch {}
+let PROG = { read: {}, solved: {}, readDates: {}, stage: {}, palace: {}, lcManual: [] };
+try { const _p = JSON.parse(localStorage.getItem(PKEY) || "{}"); PROG = { ...PROG, ..._p, readDates: _p.readDates || {}, stage: _p.stage || {}, palace: _p.palace || {}, lcManual: _p.lcManual || [] }; } catch {}
 const saveProg = () => { try { localStorage.setItem(PKEY, JSON.stringify(PROG)); } catch {} updateProgressPill(); };
 
 /* ---------- book structure ---------- */
@@ -15,6 +15,12 @@ const CHAPTERS = DATA.atlas.families.flatMap(f => f.patterns.map(p => ({ ...p, p
 const CH_BY_ID = Object.fromEntries(CHAPTERS.map(c => [c.id, c]));
 const PROBLEMS = DATA.modules.flatMap(m => (m.problems || []).map(p => ({ ...p, mod: m.id, modNum: m.num, modTitle: m.title })));
 const problemsFor = id => PROBLEMS.filter(p => (p.atlas || []).includes(id));
+const LC_SOLVED = new Set([...(((DATA.leetcodeSolved || {}).numbers) || []).map(String), ...(((DATA.leetcodeSolved || {}).slugs) || [])]);
+const lcSolved = p => !!p.lc && (LC_SOLVED.has(String(p.lc.n)) || LC_SOLVED.has(p.lc.slug));
+const manualSolved = p => !!p.lc && ((PROG.lcManual || []).includes(String(p.lc.n)) || (PROG.lcManual || []).includes(p.lc.slug));
+const P_BY_KEY = {};
+for (const p of PROBLEMS) P_BY_KEY[p.mod + ":" + p.name] = p;
+const isSolvedKey = k => !!PROG.solved[k] || !!(P_BY_KEY[k] && (lcSolved(P_BY_KEY[k]) || manualSolved(P_BY_KEY[k])));
 /* pattern -> module visualization mapping [moduleNum, vizIndex] */
 const PVIZ = {
   A1: [1, 0], A2: [1, 1], A4: [2, 0], A5: [2, 0], A7: [3, 0], A8: [3, 0], A13: [14, 0], A14: [5, 0], A15: [5, 0],
@@ -490,17 +496,17 @@ function viewChapter(ch) {
 
 function problemCard(ctx, p, i) {
   const key = (p.mod || ctx.mod || ctx.id) + ":" + (p.name || i);
-  const on = PROG.solved[key];
+  const on = isSolvedKey(key);
   const tags = ctx.num ? (p.atlas || []).map(a => `<a class="chip cy" href="#/read/${a}">chapter ${a} ↗</a>`).join("") : "";
   return `<div class="card problem">
     <div class="p-head"><h4>${esc(p.name)}</h4>${p.difficulty ? `<span class="diff ${p.difficulty.toLowerCase()}">${esc(p.difficulty)}</span>` : ""}</div>
     <div class="ask">${p.ask || ""}</div>
-    <div class="chips">${p.tier === "core" && ctx.id === p.corePattern ? `<span class="chip gr" title="${esc(p.coreReason || "")}">★ Core ladder${p._ladderN ? " #" + p._ladderN : ""}</span>` : ""}${tags}${(p.concepts || []).map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
+    <div class="chips">${p.tier === "core" && ctx.id === p.corePattern ? `<span class="chip gr" title="${esc(p.coreReason || "")}">★ Core ladder${p._ladderN ? " #" + p._ladderN : ""}</span>` : ""}${lcSolved(p) ? `<span class="chip gr">✓ Solved on LeetCode</span>` : ""}${tags}${(p.concepts || []).map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
     <div class="hints">${(p.hints || []).map((h, j) => `<details><summary>Hint ${j + 1}</summary><div class="h-body">${h}</div></details>`).join("")}
     ${p.pitfall ? `<details><summary>Trap to avoid</summary><div class="h-body">${p.pitfall}</div></details>` : ""}</div>
     <div class="p-foot">${p.url ? `<a href="${esc(p.url)}" target="_blank">Open in course ↗</a>` : ""}
       ${p.lc ? `<a class="chip" href="${esc(p.lc.url)}" target="_blank" title="${esc("LeetCode #" + p.lc.n + " · " + p.lc.title)}">LeetCode #${esc(p.lc.n)}${p.lc.paid ? " · Premium" : ""} ↗</a>` : ""}
-      <button class="solved-toggle ${on ? "on" : ""}" data-solved="${esc(key)}">${on ? "✓ Solved" : "Mark solved"}</button></div>
+      <button class="solved-toggle ${on ? "on" : ""}" data-solved="${esc(key)}"${lcSolved(p) ? ' title="Solved on LeetCode (synced)"' : ""}>${on ? "✓ Solved" : "Mark solved"}</button></div>
   </div>`;
 }
 
@@ -573,6 +579,8 @@ function viewReview() {
   }
   due.sort((a, b) => a.dueAt - b.dueAt);
   upcoming.sort((a, b) => a.dueAt - b.dueAt);
+  const lcData = DATA.leetcodeSolved || {};
+  const lcMatched = PROBLEMS.filter(p => lcSolved(p) || manualSolved(p)).length;
   const fmt = t => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" });
   const card = x => `<div class="card srs-card">
     <div class="p-head"><h4><a href="#/read/${x.c.id}">${esc(x.c.id + " · " + x.c.name)}</a></h4><span class="chip am">step ${x.st + 1}/5 · due ${fmt(x.dueAt)}</span></div>
@@ -584,6 +592,10 @@ function viewReview() {
     <h1 class="ch-title">Review queue</h1>
     <p class="ch-lede">Patterns stick when you revisit them just as you are about to forget — after 1 day, then 3, 7, 14, 30. Mark a chapter read and it enters this queue automatically. Due: <b>${due.length}</b> · mastered: <b>${mastered}</b> · started: <b>${started}/${CHAPTERS.length}</b>.</p>
     <div class="cover-cta"><button class="btn-primary" id="anki-export">Export Anki deck (.tsv)</button><a class="btn-ghost" href="#/quiz">Train recall with the pattern quiz →</a></div>
+    <div class="card"><span class="k">LEETCODE SYNC</span><h4>${lcMatched} solved on LeetCode reflected here</h4>
+    <p>${lcData.ts ? `Auto-synced ${new Date(lcData.ts).toLocaleString()} · ${lcData.count || 0} accepted on LeetCode. Problems you solve there turn green here automatically.` : "Not auto-synced yet: run the one-time LeetCode login + `sync_leetcode.mjs` on the PC (see DELIVERY.md), or import manually below."}</p>
+    <textarea id="lc-import" rows="3" placeholder="Paste LeetCode problem numbers (e.g. 1, 49, 300) or slugs (two-sum), comma or newline separated"></textarea>
+    <div class="p-foot"><button class="solved-toggle" id="lc-import-btn">Import solved list</button><span id="lc-import-msg" style="color:var(--text3);font-size:12px"></span></div></div>
     <h2 class="ch-h"><span class="hnum">!</span>Due now (${due.length})</h2>
     ${due.length ? due.map(card).join("") : `<p class="practice-lede">Nothing due. Read a chapter and mark it read — it will appear here tomorrow. ${started ? "" : "Tip: finish one chapter, then start its core ladder."}</p>`}
     <h2 class="ch-h"><span class="hnum">»</span>Coming up</h2>
@@ -669,16 +681,16 @@ function exportAnki() {
 
 /* ---------- memory palace ---------- */
 const PALACE_THEMES = {
-  A: { name: "The Grand Library", intro: "Ten aisles of shelved lists. Librarians squeeze from both shelf-ends, rubber-band windows glide along the stacks, and chains of boxes run down the aisles." },
-  B: { name: "The Observatory Tower", intro: "A tower of sorted shelves under a giant halving telescope. Every search cuts the view in half; every guess is settled by a yes/no lantern." },
-  C: { name: "The Market Square", intro: "A VIP club with velvet seats, a tournament gate of queue fronts, and two great balance scales that always agree on the middle." },
-  D: { name: "The Wardrobe Maze", intro: "Walk-in racks of outfits where every combination gets its turn. Chalk marks show the path; erasing a mark means backtrack." },
-  E: { name: "The Suitcase Factory", intro: "Packing benches labeled by items-so-far and space-left. No suitcase is ever packed twice — finished labels feed the next bench." },
-  F: { name: "The Scheduler's Office & Rope Workshop", intro: "A booking desk whose wall calendar is sorted by finishing time; out back, workers always merge the two smallest rope piles first." },
-  G: { name: "The Family Garden & Dictionary Vault", intro: "One great branching tree where gossip flows down and reports flow up; below it, word-tunnels branch one letter at a time." },
-  H: { name: "The City Map Room", intro: "A wall-sized map of cities and roads. Rumors spread street by street, and toll dispatch always sends the cheapest known route first." },
-  I: { name: "The Coat-Check & Notebook Archive", intro: "A clerk whose ticket notebook recalls any coat instantly, while the newest-first shelf quietly retires the stalest coat." },
-  J: { name: "The Light-Switch Laboratory", intro: "Walls of toggle switches — flip twice, back to start — beside a strainer bench and a corner-surveying terrace." }
+  A: { name: "The Grand Library", story: "The Locked Reading Room", premise: "You are the new librarian. The reading-room key is hidden somewhere in the library; twenty clues along the shelves lead from the entrance to the locked door — each station is the next clue.", intro: "Ten aisles of shelved lists. Librarians squeeze from both shelf-ends, rubber-band windows glide along the stacks, and chains of boxes run down the aisles." },
+  B: { name: "The Observatory Tower", story: "The Astronomer's Ascent", premise: "Tonight a comet passes. Climb the observatory floor by floor, halving your search at every level, and reach the telescope before it fades.", intro: "A tower of sorted shelves under a giant halving telescope. Every search cuts the view in half; every guess is settled by a yes/no lantern." },
+  C: { name: "The Market Square", story: "Market Day: Win the Golden Token", premise: "One market day, one golden token at the far gate. Your basket fills and empties as you pass the club door, the tournament, the great scales, and the packing stall.", intro: "A VIP club with velvet seats, a tournament gate of queue fronts, and two great balance scales that always agree on the middle." },
+  D: { name: "The Wardrobe Maze", story: "Dressing for the Royal Ball", premise: "The ball is tonight. In the wardrobe maze you try outfit after outfit, chalk-marking turns and erasing dead ends until the perfect combination stands in the mirror.", intro: "Walk-in racks of outfits where every combination gets its turn. Chalk marks show the path; erasing a mark means backtrack." },
+  E: { name: "The Suitcase Factory", story: "Packing for the Expedition", premise: "Tomorrow you leave. Bench by bench through the factory, your suitcase fills using labels from earlier benches — nothing is ever packed twice.", intro: "Packing benches labeled by items-so-far and space-left. No suitcase is ever packed twice — finished labels feed the next bench." },
+  F: { name: "The Scheduler's Office & Rope Workshop", story: "Running Festival Day", premise: "You are today's festival manager: bookings by finishing time, farthest-leap corridors, cookie jars, rope piles, and the swap desk — every greedy call, acted live.", intro: "A booking desk whose wall calendar is sorted by finishing time; out back, workers always merge the two smallest rope piles first." },
+  G: { name: "The Family Garden & Dictionary Vault", story: "The Family Reunion", premise: "The whole family gathers under the great tree: news flows down, reports flow up, generations stand on terraced floors — and below the garden, word-tunnels branch letter by letter.", intro: "One great branching tree where gossip flows down and reports flow up; below it, word-tunnels branch one letter at a time." },
+  H: { name: "The City Map Room", story: "The Night Courier", premise: "One glowing parcel, one night, a wall-sized city map. Street by street you race for fewest steps, then cheapest tolls, then the route that uses every road once.", intro: "A wall-sized map of cities and roads. Rumors spread street by street, and toll dispatch always sends the cheapest known route first." },
+  I: { name: "The Coat-Check & Notebook Archive", story: "The Lost Red Coat Mystery", premise: "A red coat vanished from the coat-check tonight. Ticket notebook in hand, you trace it station by station through the archive's shelves and ledgers.", intro: "A clerk whose ticket notebook recalls any coat instantly, while the newest-first shelf quietly retires the stalest coat." },
+  J: { name: "The Light-Switch Laboratory", story: "Restoring Power After the Blackout", premise: "The lab went dark at midnight. Bench by bench — toggle walls, strainer, measuring jugs, surveying terrace — you bring every system back to life.", intro: "Walls of toggle switches — flip twice, back to start — beside a strainer bench and a corner-surveying terrace." }
 };
 let PAL = { part: null, sel: 0, recall: false, timer: null };
 function palVisited(f) { return f.patterns.filter(p => PROG.palace[p.id]).length }
@@ -688,7 +700,7 @@ function viewPalaceIndex() {
     <h1 class="ch-title">The Memory Palace</h1>
     <p class="ch-lede">Ancient memory champions memorize hundreds of items by placing each one in a vivid scene along a familiar walk. Here, each of the ten Parts is a place, and every pattern is a station on its journey — with the mechanism acted out by people and objects you can picture. Walk a palace once to learn it, walk it again in <b>Recall mode</b> (names hidden) to lock it in, and revisit on the spaced schedule. Click any station on the map, or press <b>Walk me through</b> and follow the tour.</p>
     <div class="toc-parts">
-      ${DATA.atlas.families.map(f => { const t = PALACE_THEMES[f.id], v = palVisited(f); return `<a class="toc-part" href="#/palace/${f.id}"><span class="tp-id">${f.id}</span><span class="tp-body"><b>${esc(t.name)} <span style="color:var(--text3);font-weight:600">· ${esc(f.name)}</span></b><i>${f.patterns.length} stations · ${v} visited</i></span><span class="tp-arrow">→</span></a>` }).join("")}
+      ${DATA.atlas.families.map(f => { const t = PALACE_THEMES[f.id], v = palVisited(f); return `<a class="toc-part" href="#/palace/${f.id}"><span class="tp-id">${f.id}</span><span class="tp-body"><b>${esc(t.name)} <span style="color:var(--violet);font-weight:600">· ${esc(t.story || "")}</span> <span style="color:var(--text3);font-weight:600">· ${esc(f.name)}</span></b><i>${f.patterns.length} stations · ${v} visited</i></span><span class="tp-arrow">→</span></a>` }).join("")}
     </div>
     <div class="prose"><p><strong>How to walk:</strong> open a palace, press <em>Walk me through</em> and just follow the scenes station by station — say each trigger sentence out loud as its station appears. When the walk feels familiar, switch on <em>Recall mode</em>: station names vanish, and you must name the pattern (and its first move) before revealing it. Stations you visit turn green; finish a palace and its whole pattern family is one mental stroll away.</p></div>
   </div>`;
@@ -742,6 +754,7 @@ function viewPalace(fam) {
     <div class="ch-kicker">MEMORY PALACE · PART ${fam.id} <a class="ch-partname" href="#/part/${fam.id}">${esc(fam.name)} ↗</a></div>
     <h1 class="ch-title">${esc(t.name)}</h1>
     <p class="ch-lede">${esc(t.intro)}</p>
+    <div class="palace-story"><b>The story: ${esc(t.story || "")}</b><p>${esc(t.premise || "")}</p></div>
     <div class="pal-controls">
       <button data-palstep="-1">‹ Prev station</button>
       <button data-palstep="1" class="play">Walk me through →</button>
@@ -811,13 +824,14 @@ function bindPage() {
     b.textContent = PROG.read[k] ? (k.startsWith("chap:") ? "✓ Chapter read" : "✓ Marked as read") : (k.startsWith("chap:") ? "Mark chapter read" : "Mark this chapter as read");
     markActive();
   }));
-  $$("[data-solved]").forEach(b => b.addEventListener("click", () => {
+  $$("[data-solved]").forEach(b => { b.dataset.bound = "1"; b.addEventListener("click", () => {
     const k = b.dataset.solved;
     if (PROG.solved[k]) delete PROG.solved[k]; else PROG.solved[k] = 1;
     saveProg();
-    b.classList.toggle("on", !!PROG.solved[k]);
-    b.textContent = PROG.solved[k] ? "✓ Solved" : "Mark solved";
-  }));
+    const nowOn = isSolvedKey(k);
+    b.classList.toggle("on", nowOn);
+    b.textContent = nowOn ? "✓ Solved" : "Mark solved";
+  }) });
   $$("[data-filter]").forEach(b => b.addEventListener("click", () => {
     practiceFilter = b.dataset.filter;
     const y = window.scrollY;
@@ -833,6 +847,18 @@ function bindPage() {
   }));
   const ax = $("#anki-export");
   if (ax) ax.addEventListener("click", exportAnki);
+  const li = $("#lc-import-btn");
+  if (li) li.addEventListener("click", () => {
+    const raw = ($("#lc-import") || {}).value || "";
+    const tokens = raw.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
+    const nums = tokens.filter(t => /^\d+$/.test(t));
+    const slugs = tokens.filter(t => /^[a-z0-9][a-z0-9-]*$/.test(t) && !/^\d+$/.test(t));
+    PROG.lcManual = [...new Set([...(PROG.lcManual || []), ...nums, ...slugs])];
+    saveProg();
+    const m = $("#lc-import-msg");
+    if (m) m.textContent = `Imported ${nums.length + slugs.length} entries — ${PROBLEMS.filter(p => manualSolved(p)).length} book problems now marked solved.`;
+    render();
+  });
   bindQuiz();
   bindPalace();
   bindSolved();
@@ -915,8 +941,8 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- in-app update check (Android APK builds only) ---------- */
-const APP_VERSION_CODE = 6;
-const APP_VERSION_NAME = "1.5";
+const APP_VERSION_CODE = 7;
+const APP_VERSION_NAME = "1.6";
 async function installUpdate(url) {
   const bar = document.querySelector(".app-update");
   const setStatus = t => { const s = bar && bar.querySelector(".upd-status"); if (s) s.textContent = t; };
