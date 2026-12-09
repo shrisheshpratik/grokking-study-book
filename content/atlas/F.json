@@ -26,6 +26,7 @@
     "cue": "When you need the most non-overlapping intervals, sort by end time and keep the earliest-finishing one.",
     "keys": ["sort by end", "earliest finish", "exchange swap", "one pass"],
     "mnemonic": "The earliest finisher leaves the most room — like booking the shortest meeting first.",
+    "palace": "At the booking desk, the wall calendar is sorted by finishing time, so you always pick the meeting that ends earliest — it leaves the most open slots for everything after. That is the safe choice because finishing earliest never blocks more than a later finish would, and an exchange swap proves no better plan exists. Warning sign: if meetings carry different weights or profits, earliest-finish can skip a big-value one — then the desk needs a different (DP) plan.",
     "proof": "The greedy picks the interval that finishes earliest. Swap it into any optimal solution in place of that solution's first interval: since it finishes no later, it leaves at least as much room for everything after, so the count cannot drop. Thus no optimal solution beats the greedy.",
     "selfcheck": [{"q": "What do you sort intervals by?", "a": "By their end (finish) time."}, {"q": "When does this greedy fail here?", "a": "When intervals have different weights or profits — then finishing earliest may skip a high-value interval, so use DP instead."}],
    "when": [
@@ -93,6 +94,7 @@
     "cue": "Track the farthest index you can reach, and jump only when you hit the current layer's end.",
     "keys": ["farthest reach", "one pass", "layer jump", "gas total"],
     "mnemonic": "You only ever need the farthest lily pad you can reach — smaller jumps never beat it.",
+    "palace": "In the stepping-stone corridor, each stone tells how far you can leap next; you only track the farthest stone you can reach, so smaller jumps never beat it. That is safe because every path can only land within that farthest point, so no route needs more jumps. Warning sign: if jumps carry costs or you must minimize something other than count, simple reachability is not enough.",
     "proof": "Keeping the farthest reachable index means no path can beat its reach with fewer jumps, because every path can only land within that farthest point. For gas station, a prefix whose running tank goes negative can never be part of a valid start, so resetting loses nothing. Total gas versus total cost decides whether any start exists at all.",
     "selfcheck": [{"q": "What single value do you track for Jump Game I?", "a": "The farthest index reachable so far."}, {"q": "When does this greedy fail here?", "a": "When you must minimize something other than jump count, or when jumps carry costs or weights — then simple reachability is not enough."}],
    "when": [
@@ -163,6 +165,7 @@
     "cue": "Sort both groups, then pair smallest-with-smallest-that-fits (or lightest-with-heaviest).",
     "keys": ["sort both", "smallest fits", "lightest+heaviest", "swap proof"],
     "mnemonic": "Like handing out cookies: give the smallest cookie that still satisfies the smallest child — no need to try every assignment.",
+    "palace": "At the cookie-jar counter, sort children and cookies, then give the smallest cookie that still satisfies the smallest child — bigger cookies stay for greedier children. That is safe because swapping this first pair into any best plan never lowers how many children get fed. Warning sign: if pairing has a fixed order or hidden constraints sorting cannot capture, the jar plan fails — try a table of saved answers.",
     "proof": "Pair the greedy's first choice with the optimal's first choice and swap. The greedy pair fits at least as well, leaving no worse remainder, so the swap never reduces the count. Repeating turns any optimal solution into the greedy one.",
     "selfcheck": [{"q": "What is the proof template for this family?", "a": "Swap the greedy's first pair into an optimal solution and show the count or feasibility never worsens."}, {"q": "When does this greedy fail here?", "a": "When pairing has a fixed order or hidden constraints that sorting cannot capture — then try DP or backtracking."}],
    "when": [
@@ -233,6 +236,7 @@
     "cue": "Pick the sort key that encodes the processing order, then scan once with a small invariant.",
     "keys": ["sort key", "one scan", "small invariant", "processing order"],
     "mnemonic": "Like lining people up by height then inserting each into their spot — the order makes the single scan work.",
+    "palace": "In the filing room, the sort key is the plan: sort by start time and keep a small room counter; each decision only affects later meetings, so nothing must be undone. That is safe because processing in sorted order means a choice never has to be reversed. Warning sign: sorting by the wrong key makes the whole scan wrong.",
     "proof": "Sorting so each decision only affects later items means a choice never has to be undone. The small running value (counter, used set, inserted list) captures everything needed from the past. So one scan after sorting is enough.",
     "selfcheck": [{"q": "What makes the single scan work?", "a": "The sort order ensures each decision only constrains the future, never the past."}, {"q": "When does this greedy fail here?", "a": "When the sort key is wrong or a decision depends on future items not yet seen — then the scan gives the wrong answer."}],
    "when": [
@@ -301,6 +305,7 @@
     "cue": "Always merge the two smallest piles first using a min-heap.",
     "keys": ["merge two smallest", "min-heap", "big stays shallow", "no fixed order"],
     "mnemonic": "Like always tying together the two shortest ropes first so short ropes get tied many times.",
+    "palace": "In the rope workshop, always tie the two shortest ropes first; their sum goes back on the bench, so short ropes get tied many times and big piles stay shallow. That is safe because merging larger piles first would only add their weight more times. Warning sign: if the merge order is fixed (like cutting a stick in a given order), smallest-first fails — use a table of saved answers instead.",
     "proof": "Merging the two smallest keeps larger sums from being added many times. Swapping any merge of larger items into the smallest pair's place can only increase or keep the cost. So smallest-first is optimal.",
     "selfcheck": [{"q": "What data structure do you use?", "a": "A min-heap of current piece sizes."}, {"q": "When does this greedy fail here?", "a": "When the merge order is fixed (for example cutting a stick in a given order) — then use interval DP instead."}],
    "when": [
@@ -369,6 +374,7 @@
     "cue": "Greedy in order, but keep a heap of past choices so you can undo the worst when resources run out.",
     "keys": ["regret heap", "undo worst", "kept set optimal", "swap equal-or-worse"],
     "mnemonic": "Like building a bridge and, when bricks run out, swapping a past small gap for a bigger one you now need bricks for.",
+    "palace": "At the swap-desk, build the bridge in order but keep a heap of past climbs; when bricks run out, swap the biggest brick climb for a ladder and reuse those bricks. That is safe because swaps exchange equal-or-worse for better and never reduce reach. Warning sign: if there is no meaningful undo or past choices cannot be swapped, pure greedy or DP may be needed.",
     "proof": "The kept set stays best for the processed part. When resources run out, evicting the worst past choice and replacing it never reduces reach or count. Swaps exchange equal-or-worse for better.",
     "selfcheck": [{"q": "Why use a heap here?", "a": "To track the worst kept item so it can be removed when resources run out."}, {"q": "When does this greedy fail here?", "a": "When there is no meaningful undo or past choices cannot be swapped — then pure greedy or DP may be needed."}],
    "when": [
@@ -438,6 +444,7 @@
     "cue": "Build the answer left to right while keeping a safety rule that keeps it completable.",
     "keys": ["left to right", "last occurrence", "remaining quota", "monotonic stack"],
     "mnemonic": "Like painting a fence segment: extend it until every color inside has been fully covered, then cut.",
+    "palace": "In the paint bay, build the answer left to right: extend a fence segment until every color inside has been fully covered, then cut; deletions only happen while enough characters remain. That is safe because each prefix stays completable to a best answer. Warning sign: deleting without checking remaining quota, or cutting before reaching last occurrences, leaks letters or breaks validity.",
     "proof": "Extending a partition to the last occurrence of every letter inside guarantees no letter leaks across parts. For deletions, popping larger earlier digits only while enough characters remain keeps the result completable. Each prefix stays completable to a best answer.",
     "selfcheck": [{"q": "What is the safety rule for partition labels?", "a": "Extend the current part to the last occurrence of every letter inside it."}, {"q": "When does this greedy fail here?", "a": "When you delete without checking enough characters remain, or extend without reaching last occurrences — then letters leak or the result is invalid."}],
    "when": [

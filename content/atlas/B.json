@@ -88,7 +88,8 @@
           "q": "Why can we throw away half each step?",
           "a": "The sorted order proves one half cannot contain the answer."
         }
-      ]
+      ],
+      "palace": "In the Observatory Tower, you stand before a giant open phone book on a brass stand, and a bright searchlight slices the pages exactly in half. You guess a name, test whether the middle page is at or before your target, and keep only the half that could hold it, discarding the other half like a warning sign reading 'Do not scan from A to Z.' Each step halves the tower of pages until one name remains, just like the phone-book mnemonic of opening the middle and keeping the half that fits."
     },
     {
       "id": "B2",
@@ -167,7 +168,8 @@
           "q": "What breaks with duplicates?",
           "a": "The sorted-half test becomes ambiguous, so you shrink by one."
         }
-      ]
+      ],
+      "palace": "In the Observatory Tower's card-deck chamber, a giant deck of cards has been cut and restacked, and one half still runs in order while the other wraps around. You peek at the middle, spot which half behaves like a sorted stack, and keep that half while the searchlight throws the other half into shadow. The trap warning sign says 'Never assume the whole deck is sorted - one half is, the other is not.' Like the mnemonic of a deck cut and restacked, one peek tells which stack to follow."
     },
     {
       "id": "B3",
@@ -254,7 +256,8 @@
           "q": "What does the check usually do?",
           "a": "A greedy simulation of the job for one candidate value."
         }
-      ]
+      ],
+      "palace": "In the Observatory Tower's kitchen lab, a row of pots of every size lines the wall, and a giant halving telescope aims at the middle pot. You guess a capacity, run the job to see if the soup fits, and if it fits you move to smaller pots while if it fails you move to bigger ones; the warning sign reads 'If one pot works, every bigger pot works too.' Like the mnemonic of the smallest pot that holds all the soup, each test throws away half the candidate pots."
     },
     {
       "id": "B4",
@@ -333,7 +336,8 @@
           "q": "When is a cut valid?",
           "a": "When maxLeftA <= minRightB and maxLeftB <= minRightA."
         }
-      ]
+      ],
+      "palace": "In the Observatory Tower's bakery hall, two long loaves of bread sit side by side on a marble table, and a giant knife cuts both at once. You slide the knife until the left pieces together hold half the slices, checking that every left slice is no bigger than the matching right slice; the warning sign reads 'Never cut one loaf alone - the other cut is forced.' Like the mnemonic of slicing two loaves side by side so each left half stays smaller than the other's right half."
     },
     {
       "id": "B5",
@@ -413,7 +417,8 @@
           "q": "What invariant finds the single element?",
           "a": "The first index where pairs stop aligning."
         }
-      ]
+      ],
+      "palace": "In the Observatory Tower's mountain observatory, a rocky trail rises then falls across the floor, and periscopes point at neighboring rocks. You compare two neighboring stones: if the trail still rises, the peak is to the right, and if it falls, the peak is to the left; the warning sign reads 'Do not climb every stone - one glance uphill or downhill halves the path.' Like the mnemonic of finding the high point of a trail that only goes up then only goes down."
     },
     {
       "id": "B6",
@@ -495,7 +500,8 @@
           "q": "What avoids worst-case inputs?",
           "a": "Randomizing the pivot."
         }
-      ]
+      ],
+      "palace": "In the Observatory Tower's tournament bracket hall, a giant scoreboard lists every contestant, and one act steps forward as judge. After the judge, everyone splits into above-the-line and below-the-line groups, and you only visit the group holding your target; the warning sign reads 'Do not sort the whole list - only the side with your answer matters.' Like the mnemonic of a talent show where one act judges all others and you only visit one group."
     },
     {
       "id": "B7",
@@ -575,7 +581,8 @@
           "q": "Why is this faster than checking all pairs?",
           "a": "One jump counts many pairs at once."
         }
-      ]
+      ],
+      "palace": "In the Observatory Tower's name hall, two sorted lists of names hang on opposite walls, and a giant elevator shelf merges them. Every time a name from the second list jumps ahead of the leftovers on the first, you instantly count the whole group it outranks; the warning sign reads 'Do not compare every pair - one jump counts many.' Like the mnemonic of two sorted name lists where pulling from the second instantly counts first-list names it outranks."
     },
     {
       "id": "B8",
@@ -659,7 +666,8 @@
           "q": "How do pointers move?",
           "a": "Left up when the sum is too small, right down when too big."
         }
-      ]
+      ],
+      "palace": "In the Observatory Tower's card gallery, a long sorted row of cards stretches across the floor, and two searchlights - one at each end - walk inward. When their sum is too small, the left card cannot pair with anything to its right's left, so the left light moves up; when too big, the right light moves down; the warning sign reads 'Do not try every pair - one comparison rules out a whole batch.' Like the mnemonic of two people sliding along a sorted row of cards from each end, meeting in the middle."
     },
     {
       "id": "B9",
@@ -737,7 +745,8 @@
           "q": "What questions suit this?",
           "a": "Largest value below X, smallest above X, or k-th smallest."
         }
-      ]
+      ],
+      "palace": "In the Observatory Tower's elevator of sorted shelves, books stay in perfect order even as new ones arrive and old ones leave. You ask for the book just before a given title, and the shelf answers in a few steps; the warning sign reads 'Do not re-sort the whole shelf after every change.' Like the mnemonic of a library shelf that stays in order when you add or remove a book."
     },
     {
       "id": "B10",
@@ -803,7 +812,8 @@
           "q": "Why compress at all?",
           "a": "So value-indexed structures fit when values are huge."
         }
-      ]
+      ],
+      "palace": "In the Observatory Tower's scoreboard room, giant starting times fill the wall, but only finishing places fit on the small board. You replace each huge time with its rank among distinct finishers, keeping the same order on a board everyone can read; the warning sign reads 'Do not build an array as big as the biggest value - rank is enough.' Like the mnemonic of giving every runner their finishing place instead of their starting time."
     },
     {
       "id": "B11",
@@ -888,7 +898,8 @@
           "q": "Why is an update fast?",
           "a": "Only the intervals containing the changed position are updated."
         }
-      ]
+      ],
+      "palace": "In the Observatory Tower's table-of-contents room, every chapter line also shows the total for everything under it. When one page changes, only the lines above it update, and any question reads just a few lines; the warning sign reads 'Do not recompute the whole stretch for every question.' Like the mnemonic of a table of contents where every line shows the total for everything under it."
     },
     {
       "id": "B12",
@@ -972,7 +983,8 @@
           "q": "What must you do before using it for large values?",
           "a": "Compress values to ranks."
         }
-      ]
+      ],
+      "palace": "In the Observatory Tower's tally room, a running tally is kept for blocks of 2, 4, 8 and so on, and any stretch's total is assembled from a few of those blocks. One change only touches the few blocks that contain it; the warning sign reads 'Do not sum the prefix from scratch each time.' Like the mnemonic of a running tally kept for blocks of 2, 4, 8, so any stretch's total comes from a few blocks."
     }
   ]
 }

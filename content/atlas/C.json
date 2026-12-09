@@ -77,6 +77,8 @@
         "kth largest"
       ],
       "mnemonic": "A VIP club with exactly k seats and a bouncer: you get in only if you are better than the weakest member inside, who then leaves.",
+      "palace": "In the Market Square, a velvet-roped VIP club holds exactly k seats and a bouncer at the door: a new arrival enters only if they outshine the weakest guest inside, who is then shown out. The bouncer keeps a priority picker (a heap) that always hands him the weakest member first, so he never sorts the whole crowd. A painted warning sign reads 'Sorting everyone costs what you throw away — track only the elite.' The median is the middle value when all are lined up, but here we only guard the top group, not the middle."
+,
       "proof": "A heap is a priority list that always hands you the smallest item first, so the top of a min-heap is the weakest of the kept best k. A new item replaces it only when it is larger, which means every kept item stays among the best k seen so far. This costs log k per item instead of sorting everything. The median is the middle value when numbers are lined up in order, but here we only track the elite group, not the middle.",
       "selfcheck": [
         {
@@ -162,6 +164,8 @@
         "kth smallest"
       ],
       "mnemonic": "A tournament of k queue fronts: the smallest front wins, steps forward, and its queue sends the next runner.",
+      "palace": "At the market gate, k queue fronts race in a tournament: the smallest front steps through first, then its queue sends the next runner, and a priority picker (heap) always names the global next in one peek. A banner warns that comparing every front by hand each round wastes steps. The line moves in sorted order because one candidate from each non-empty queue stays in the picker at all times. Like the VIP club's priority picker, the heap hands you the smallest item first."
+,
       "proof": "A heap is a priority list that always hands you the smallest item first. The heap holds one candidate from each non-empty list, so its top is the smallest remaining item anywhere. Popping it and pushing that list's next item keeps one candidate per list, so the popped order is globally sorted. This avoids comparing all k fronts by hand each step.",
       "selfcheck": [
         {
@@ -247,6 +251,8 @@
         "lower and upper half"
       ],
       "mnemonic": "Two balanced scales: the lower half on one side and the upper half on the other, with the median where they meet.",
+      "palace": "Two great balance scales stand in the square, the left holding the lower half of numbers and the right the upper half, with the middle value — the median — resting where they meet. Each scale is a priority picker (heap): the left scale always lifts its largest, the right its smallest, so the middle sits at a top. A warning sign cautions that re-sorting the whole pile for every new arrival is too slow. When a number arrives, it steps onto one scale and only one item may cross between them to keep the halves balanced."
+,
       "proof": "A heap is a priority list that always hands you the smallest (or largest) item first. A max-heap keeps the smaller half so its top is the largest of the lower half, and a min-heap keeps the larger half so its top is the smallest of the upper half. The median is the middle value when the numbers are lined up in order. Keeping all lower values below all upper values puts that middle value at a root, so it is read in constant time, and each insert only moves one item between the heaps.",
       "selfcheck": [
         {
@@ -329,6 +335,8 @@
         "undo worst"
       ],
       "mnemonic": "Packing a suitcase by importance, but when it overflows you pull out the bulkiest item already packed.",
+      "palace": "At the packing stall, parcels are loaded by importance until the suitcase overflows, then the bulkiest parcel already packed is swapped out for the newcomer. A priority picker (heap) acts as the undo button, always handing over the worst offender to drop. A warning sign reads 'A greedy order alone fails — keep the right to regret.' The kept set stays optimal for everything packed so far, because dropping the largest frees the most space for the smallest loss."
+,
       "proof": "A heap is a priority list that always hands you the largest item first, so it acts as an undo button that always finds the worst earlier choice to drop. Swapping that out for the new item never hurts, by an exchange argument. This turns a failing greedy order into an optimal one.",
       "selfcheck": [
         {
@@ -409,6 +417,8 @@
         "frequency"
       ],
       "mnemonic": "Sorting mail by floor number into pigeonholes, then walking the floors in order.",
+      "palace": "The mail room sorts letters into pigeonholes by floor number, then the postman walks the floors in order, never comparing two letters. A warning sign reads 'Comparison sorting is overkill when the key is a small whole number.' Each pigeonhole's index is the exact count or frequency, so reading top-down gives sorted order in one straight pass. Like the priority picker in other stalls, the key itself chooses the slot."
+,
       "proof": "Comparison sorting is overkill when keys are small integers. Each item goes into the slot equal to its key, so the bucket index is the exact value. Reading buckets from top to bottom gives sorted order in one straight pass, with no item-to-item comparisons.",
       "selfcheck": [
         {

@@ -439,3 +439,19 @@ table.md tr:hover td { background: rgba(34,211,238,.03); }
 .srs-up { display: flex; justify-content: space-between; gap: 12px; padding: 9px 14px; margin: 6px 0; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; }
 .srs-up span { color: var(--text3); white-space: nowrap; }
 @media (max-width: 640px) { .quiz-opts { grid-template-columns: 1fr; } }
+.pal-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+.pal-controls button { background: var(--panel2); color: var(--text); border: 1px solid var(--border2); border-radius: 9px; padding: 8px 14px; cursor: pointer; font: 600 13px/1 var(--sans); }
+.pal-controls button:hover { border-color: var(--cyan); color: var(--cyan); }
+.pal-controls button.on { background: rgba(167,139,250,.14); border-color: var(--violet); color: var(--violet); }
+.pal-progress { font: 600 12px var(--mono); color: var(--text3); margin-left: auto; }
+.pal-stage { background: linear-gradient(180deg, #0d1420, #0a0f1a); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 8px 4px; margin: 14px 0; }
+.pal-stage svg { width: 100%; height: auto; }
+.pal-node { cursor: pointer; }
+.pal-node circle { fill: #131c30; stroke: #2a3b5e; stroke-width: 1.6; transition: fill .15s, stroke .15s; }
+.pal-node:hover circle { stroke: var(--cyan); }
+.pal-node.vis circle { fill: rgba(52,211,153,.16); stroke: var(--green); }
+.pal-node.sel circle { stroke: var(--cyan); stroke-width: 3; fill: rgba(56,189,248,.16); }
+.pal-num { fill: #dbe7f5; font: 700 12px var(--mono); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.pal-lbl { fill: #8fa3bf; font: 600 11px var(--mono); text-anchor: middle; paint-order: stroke; stroke: #0a0f1c; stroke-width: 4px; pointer-events: none; }
+.pal-detail { margin-top: 16px; }
+.pal-scene { font-family: var(--serif); font-size: 17.5px; line-height: 1.8; color: #dde7f0; margin: 10px 0; }

@@ -26,6 +26,7 @@
       "cue": "XOR every value together to cancel pairs and reveal the odd one out.",
       "keys": ["XOR", "cancel pairs", "parity", "odd one out"],
       "mnemonic": "Like light switches: flipping twice returns to start, so only the unpaired flip stays.",
+      "palace": "Memory palace: The Light-Switch Laboratory wall of toggle switches. Flip a switch twice and it clicks back to start, so paired flips cancel and only the unpaired one stays lit. A small warning sign reads: do not confuse flip-twice (cancel) with flip-once (stay); for triples, count each bit column mod 3 instead of simple flipping. The mnemonic lives here: flipping twice returns to start, so only the unpaired flip stays.",
       "proof": "XOR flips a bit only when the two bits differ, so two equal values cancel to zero. Values appearing twice disappear, leaving only the one with odd count. For triples, count each bit column modulo 3 so three equal bits cancel.",
       "selfcheck": [
         {"q": "Why does XOR find a single number among pairs?", "a": "Equal pairs cancel to 0, leaving the lone value."},
@@ -95,6 +96,7 @@
       "cue": "When n is 20 or fewer, use a bitmask to try every subset and keep the best.",
       "keys": ["bitmask", "subsets", "n <= 20", "lowbit"],
       "mnemonic": "Like a checklist of yes/no choices: each bit says include or skip.",
+      "palace": "Memory palace: A strainer-sieve bench holds 20 tiny toggle switches. Each is either included or skipped. Walking every on/off combination (2^n masks) tries every subset. A warning sign says n must stay 20 or fewer or the bench overflows with too many combos. Lowbit (m & -m) plucks one chosen item at a time without rescanning. The mnemonic lives here: a checklist of yes/no choices, each bit include or skip.",
       "proof": "Each item is either in or out, so a mask of n bits represents one complete choice. Walking all 2^n masks tries every subset exactly once. Lowbit and clear-lowbit tricks move between related masks without rescanning.",
       "selfcheck": [
         {"q": "What does one bit in the mask mean?", "a": "Whether that item is chosen."},
@@ -165,6 +167,7 @@
       "cue": "Clear the lowest set bit with n & (n-1) to count or test bits quickly.",
       "keys": ["popcount", "lowbit", "power of two", "add without +"],
       "mnemonic": "Like removing one lit bulb at a time instead of scanning the whole row.",
+      "palace": "Memory palace: A row of lit bulbs. Instead of scanning the whole row, pop one lit bulb at a time with n & (n-1) to count them. A warning sign says check n=0 and negatives. A power of two has exactly one lit bulb. Adding without plus splits into sum (XOR) and carry (AND shifted left). The mnemonic lives here: removing one lit bulb at a time instead of scanning the whole row.",
       "proof": "n & (n-1) wipes out the lowest 1-bit, so repeating it counts set bits one by one. A power of two has exactly one 1-bit, so clearing it leaves zero. Adding without plus splits the work: XOR carries no carry, and AND shifted left carries the carry.",
       "selfcheck": [
         {"q": "How does n & (n-1) help count bits?", "a": "It clears the lowest set bit each step."},
@@ -233,6 +236,7 @@
       "cue": "Cross off multiples of each prime starting at p*p to find all primes up to N.",
       "keys": ["sieve", "primes", "multiples", "p*p"],
       "mnemonic": "Like a strainer: composites get caught by their smallest factor, leaving primes.",
+      "palace": "Memory palace: A strainer sieve bench over the primes. Pour numbers through and composites get caught by their smallest factor. Cross off multiples starting at p*p. A warning sign: start at p*p or you re-mark composites already caught by smaller primes. Whatever survives unmarked is prime. The mnemonic lives here: composites get caught by their smallest factor, leaving primes.",
       "proof": "Every composite has a smallest prime factor, so crossing off multiples of primes removes all composites. Starting at p*p avoids re-marking composites already removed by smaller factors. Anything left unmarked is prime because no smaller prime divides it.",
       "selfcheck": [
         {"q": "Why start crossing off at p*p?", "a": "Smaller multiples were already removed by smaller primes."},
@@ -300,6 +304,7 @@
       "cue": "Replace (a, b) with (b, a mod b) until one is zero; the other is the GCD.",
       "keys": ["Euclid", "gcd", "mod", "divisibility"],
       "mnemonic": "Like finding the biggest tile that fits both floors by cutting the larger by the smaller.",
+      "palace": "Memory palace: A measuring-jug bench. Pour 12 and 18 into jugs. Repeatedly cut the larger by the smaller (Euclid) until they match. The leftover is the biggest shared tile. A warning sign says the target must be divisible by the gcd and not exceed x+y. The mnemonic lives here: finding the biggest tile that fits both floors by cutting the larger by the smaller.",
       "proof": "The common divisors of a and b are the same as those of b and a mod b, so the GCD does not change. Each step shrinks the numbers, and when one becomes zero the other is the largest shared divisor. For jugs, a target is reachable exactly when it is divisible by that GCD.",
       "selfcheck": [
         {"q": "What is the Euclid step?", "a": "(a, b) becomes (b, a mod b)."},
@@ -369,6 +374,7 @@
       "cue": "Wrap every result around a modulus M and use repeated squaring for powers.",
       "keys": ["mod", "repeated squaring", "clock", "Fermat"],
       "mnemonic": "Like a clock: wrap around M so numbers never grow.",
+      "palace": "Memory palace: A clock face on the wall wraps every result around modulus M. Numbers never grow. A square-and-multiply dial spins in steps. A warning sign says reduce mod M each step. Use Fermat's trick (x^(M-2)) to divide when M is prime. The mnemonic lives here: wrapping around M so numbers never grow.",
       "proof": "Modulo M keeps numbers small because (a*b) mod M equals ((a mod M)(b mod M)) mod M. Repeated squaring computes x^n by squaring the base each step and multiplying only set bits. When M is prime, dividing becomes multiplying by x^(M-2) mod M.",
       "selfcheck": [
         {"q": "Why reduce mod M each step?", "a": "It keeps numbers small without changing the final remainder."},
@@ -437,6 +443,7 @@
       "cue": "Count total arrangements, subtract forbidden ones, and add back overlaps.",
       "keys": ["combinations", "complement", "inclusion-exclusion", "pigeonhole"],
       "mnemonic": "Like counting grid paths by choosing which steps are right.",
+      "palace": "Memory palace: A corner-surveying terrace with a grid floor. Count paths by choosing which steps are right (C(m+n-2, m-1)). A warning sign says subtract forbidden sets then add back overlaps (inclusion-exclusion). It also says n+1 items in n boxes force a repeat. The mnemonic lives here: counting grid paths by choosing which steps are right.",
       "proof": "A grid path has a fixed number of right and down steps, so choosing positions of the right steps counts all paths. For constraints, subtract forbidden cases, then add back overlaps that were subtracted twice. Pigeonhole says n+1 items in n boxes force at least one repeat.",
       "selfcheck": [
         {"q": "Grid paths formula?", "a": "C(m+n-2, m-1)."},
@@ -507,6 +514,7 @@
       "cue": "Walk the polygon fence and sum cross products to get area and turns.",
       "keys": ["shoelace", "cross product", "overlap", "convex hull"],
       "mnemonic": "Like measuring a field by walking its fence: signed triangles sum to area.",
+      "palace": "Memory palace: A corner-surveying terrace. Walk the polygon fence. The shoelace sums signed triangles for area. The cross product sign shows turn direction. Rectangle overlap comes straight from corner coordinates. A warning sign says take the absolute value for area and keep vertices in consistent order. The mnemonic lives here: measuring a field by walking its fence, signed triangles summing to area.",
       "proof": "The shoelace formula adds signed cross products around vertices, and the total gives twice the area. The cross product sign tells whether you turn left or right. Rectangle overlap is the product of overlapping widths and heights from corner coordinates.",
       "selfcheck": [
         {"q": "What gives polygon area?", "a": "Half the absolute sum of cross products of consecutive vertices."},
@@ -565,6 +573,7 @@
       "cue": "Use closed forms or fast doubling instead of long loops.",
       "keys": ["fast doubling", "perfect squares", "modulus game", "overflow check"],
       "mnemonic": "Like the bulb switcher: only perfect squares toggle an odd number of times.",
+      "palace": "Memory palace: A bulb-switcher panel in the lab. Only perfect squares toggle an odd number of times, so count square roots. Fast doubling skips long loops. A warning sign says check overflow before multiplying when reversing an integer. The mnemonic lives here: only perfect squares toggle an odd number of times.",
       "proof": "Perfect squares have an odd number of divisors, so only square-numbered bulbs stay on. Fast doubling computes Fibonacci in logarithmic steps by halving n. When reversing an integer, check overflow before multiplying by 10.",
       "selfcheck": [
         {"q": "Bulb switcher answer?", "a": "floor(sqrt(n))."},
@@ -634,6 +643,7 @@
       "cue": "Hash each window like a fingerprint and slide it in constant time.",
       "keys": ["rolling hash", "window", "fingerprint", "collision check"],
       "mnemonic": "Like a fingerprint: matching hashes likely mean same text, then confirm.",
+      "palace": "Memory palace: A fingerprint-then-face-check security desk. Hash each window like a fingerprint. Slide it in constant time. Then face-check (compare strings) to avoid collisions. A warning sign says always verify on a hash match. The mnemonic lives here: matching fingerprints likely mean same text, then confirm.",
       "proof": "A rolling hash combines characters with a base and modulus so each window has a small numeric fingerprint. Sliding drops the leading term and appends the new one in constant time. On a hash match, compare the actual strings to rule out collisions.",
       "selfcheck": [
         {"q": "Why compare strings after a hash match?", "a": "To rule out hash collisions."},

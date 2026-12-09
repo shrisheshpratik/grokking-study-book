@@ -79,6 +79,7 @@
         "target"
       ],
       "mnemonic": "A suitcase: for each item you keep or leave, and the best packing for the first i items with some space left depends only on the first i-1 items.",
+      "palace": "At the packing bench, a half-packed suitcase is tagged 'first 5 items, 3 spaces left' - that tag is the table state dp[5][3]. The worker looks at the next shirt and either leaves the suitcase alone or folds it in, shrinking the space; a warning sign reads 'sweep the space downward or the same shirt gets packed twice.' The mnemonic lives here too: keep or leave each item, and tomorrow's packing depends only on today's tag.",
       "proof": "The table state is: which sums are reachable using the items seen so far. Adding one item either keeps the old reachable sums or adds the item's weight to previously reachable sums. Walking the sums downward keeps each item used at most once.",
       "selfcheck": [
         {
@@ -163,6 +164,7 @@
         "reuse"
       ],
       "mnemonic": "A cash register with unlimited coins: to make amount s, add one more coin to a smaller amount you already know.",
+      "palace": "At the same bench but with an endless bin of coins, a suitcase tagged 'amount 7' may be filled by adding one more coin to a smaller amount already packed. The tag is dp[s], the best or number of ways to make amount s, and because coins are unlimited the worker walks the amounts upward so a coin can be used again. The sign warns: 'items outer, amounts inner for combinations; swap them and you count orders instead.' The mnemonic: add one more coin to a smaller amount you already know.",
       "proof": "The table state is: the best (fewest coins or number of ways) to make each amount using coins seen so far. Because coins are reusable, a smaller amount may already include the same coin, so walking sums upward lets reuse happen naturally.",
       "selfcheck": [
         {
@@ -249,6 +251,7 @@
         "grid"
       ],
       "mnemonic": "Comparing two document versions line by line: each cell is the best edit cost for the prefixes so far.",
+      "palace": "At the comparison desk, two drafts lie side by side and each grid square is labeled 'first i lines of draft A, first j lines of draft B' - that label is dp[i][j], the edit cost so far. The worker only ever looks left, up, or diagonally, so a warning sign says 'a square only needs three neighbors.' The mnemonic: compare line by line, and each cell is the best edit cost for the prefixes so far.",
       "proof": "The table state is: the answer for the first i characters of one string and the first j of the other. Each cell depends only on the cell above, the cell to the left, and the diagonal, so filling the grid once covers all alignments.",
       "selfcheck": [
         {
@@ -334,6 +337,7 @@
         "length"
       ],
       "mnemonic": "Building the longest chain of envelopes that fit inside each other: you only need to remember the smallest tail that can end a chain of each length.",
+      "palace": "In the envelope cabinet, a row of slots holds the smallest possible tail for a chain of each length - slot k is tails[k], the smallest ending number for a chain of length k+1. A new envelope either extends the row or replaces the first slot it beats, found by halving search. The sign warns: 'tails is not a real chain, only lengths.' The mnemonic: you only need to remember the smallest tail that can end a chain of each length.",
       "proof": "The table state is: the smallest possible ending value for an increasing chain of each length. This list stays sorted, so each new number either extends the longest chain or replaces the first slot it beats, found by halving search.",
       "selfcheck": [
         {
@@ -418,6 +422,7 @@
         "length order"
       ],
       "mnemonic": "Checking if a word reads the same both ways: the whole is a palindrome only if the outer letters match and the middle is too.",
+      "palace": "At the mirror table, a substring tag reads 'letters 2 to 7' - is_pal[2][7] - and it is a palindrome only if the outer letters match and the inner tag is a palindrome too. The worker solves shorter spans first, so a sign says 'inner span must be solved before the outer.' The mnemonic: the whole reads the same both ways only if the outer letters match and the middle does too.",
       "proof": "The table state is: whether the substring from left to right is a palindrome. A substring is a palindrome when its ends match and its inner substring is a palindrome, so solving by increasing length ensures the inner answer exists first.",
       "selfcheck": [
         {
@@ -503,6 +508,7 @@
         "range"
       ],
       "mnemonic": "Bursting balloons or merging piles of stones: the cost of a range depends on the costs of its left and right halves, which are smaller ranges.",
+      "palace": "At the balloon bench, a range tag reads 'balloons 2 to 5' - dp[2][5] - and its best score depends on choosing the last balloon to burst, leaving smaller ranges on both sides. The sign warns: 'solve shorter ranges first; a range is not ready until its inner halves are.' The mnemonic: the cost of a range depends on the costs of its left and right halves, which are smaller ranges.",
       "proof": "The table state is: the best score or cost for the subarray from left to right. A range's answer is the best over split points, each combining two smaller ranges, so solving by increasing length ensures those smaller ranges are done first.",
       "selfcheck": [
         {
@@ -589,6 +595,7 @@
         "obstacles"
       ],
       "mnemonic": "Walking a grid of streets: to reach any corner you only ever came from the block above or the block to the left.",
+      "palace": "In the street-grid room, each corner is tagged with the number of ways or minimum cost to reach it - dp[r][c] - and every corner was reached only from the block above or the block to the left. The sign warns: 'dungeon-style stay-alive needs the reverse direction.' The mnemonic: to reach any corner you only ever came from the block above or the block to the left.",
       "proof": "The table state is: the number of ways or min cost to reach each cell. A cell is reached only from the cell above or to the left, so one sweep of the grid fills every cell from previously solved neighbors.",
       "selfcheck": [
         {
@@ -674,6 +681,7 @@
         "daily"
       ],
       "mnemonic": "A burglar deciding each house: the best if you robbed tonight vs. didn't, where robbing tonight forbids robbing yesterday.",
+      "palace": "In the control room, three panels glow HOLD, SOLD, REST - each panel's number is the best profit ending today in that state, updated together each day. A hold/sell switch board shows the legal moves, and a warning sign says 'update all panels at once or a state reuses today's value illegally.' The mnemonic: the best if you robbed tonight vs. didn't, where robbing tonight forbids robbing yesterday.",
       "proof": "The table state is: the best value ending today in each named state, such as holding stock or not. Each day's states are computed from the previous day's states using only the legal transitions, so one pass captures every valid path.",
       "selfcheck": [
         {
@@ -760,6 +768,7 @@
         "used items"
       ],
       "mnemonic": "Assigning tasks with a clipboard of which tasks are done: the clipboard (bitmask) is the whole state.",
+      "palace": "In the mask cabinet, twenty labeled drawers stand open and a clipboard shows which drawers are used - that clipboard bit pattern is the whole state, dp[mask]. Each move adds one unused drawer, and a sign warns: 'n over 20 makes the cabinet too big to enumerate.' The mnemonic: assigning tasks with a clipboard of which tasks are done: the clipboard (bitmask) is the whole state.",
       "proof": "The table state is: the best or feasible result for exactly the set of items marked used in the bitmask. Each mask is computed once by adding one unused item, so 2 to the n states cover all subsets.",
       "selfcheck": [
         {
@@ -845,6 +854,7 @@
         "reroot"
       ],
       "mnemonic": "A family-tree decision: each parent's best depends on the small summary each child sends up.",
+      "palace": "In the family-tree greenhouse, each plant sends up a small summary tuple to its parent - (robbed, not-robbed) - and the parent combines children's tuples to decide. A sign warns: 'children must be fully solved before the parent combines them.' The mnemonic: each parent's best depends on the small summary each child sends up.",
       "proof": "The table state is: a small tuple summarizing each subtree for the parent's decision, such as (robbed, not-robbed). A bottom-up pass combines children's tuples, and rerooting pushes parent-side info down for whole-tree answers.",
       "selfcheck": [
         {
@@ -928,6 +938,7 @@
         "property"
       ],
       "mnemonic": "Counting license plates with a rule: fill digits left to right, and remember whether you are still matching the upper bound's prefix.",
+      "palace": "At the license-plate counter, a digit is filled left to right and a tight flag shows whether the prefix still matches the upper bound - that flag plus the property mask is the state. A sign warns: 'count up to R, then subtract count up to L-1.' The mnemonic: fill digits left to right, and remember whether you are still matching the upper bound's prefix.",
       "proof": "The table state is: the count of valid ways to fill the remaining digits given the tight flag and the property so far. The tight flag records whether the prefix still equals the bound's prefix, limiting the next digit; once free, all digits are allowed.",
       "selfcheck": [
         {
@@ -1011,6 +1022,7 @@
         "memoized"
       ],
       "mnemonic": "Scheduling tasks with dependencies: once all predecessors are done, a task's best value is final.",
+      "palace": "On the scheduling board, each task node shows the best path value ending at it - dp[node] - and tasks are processed only after all predecessors are done. A sign warns: 'strictly increasing moves prevent cycles.' The mnemonic: once all predecessors are done, a task's best value is final.",
       "proof": "The table state is: the best path value ending at each node. Because a DAG has a topological order where every predecessor comes first, processing nodes once and relaxing edges gives the final answer without cycles.",
       "selfcheck": [
         {
@@ -1094,6 +1106,7 @@
         "weighted sum"
       ],
       "mnemonic": "A board game: the chance to win from a square is the average of chances from the squares you can roll to.",
+      "palace": "At the board-game table, each square's tag is the chance to win from it - dp[square] - computed as the average of chances from the squares you can roll to. A sign warns: 'probabilities run forward from the start; expectations run backward from absorbing squares.' The mnemonic: the chance to win from a square is the average of chances from the squares you can roll to.",
       "proof": "The table state is: the probability or expected value from each state. Probabilities spread forward from the start, while expectations are solved backward from absorbing terminal states whose value is zero.",
       "selfcheck": [
         {
@@ -1163,6 +1176,7 @@
         "optimization"
       ],
       "mnemonic": "Keeping a running best in a sliding window instead of rescanning every time.",
+      "palace": "At the sliding-window desk, a running best is kept instead of rescanning every recent entry - the same table state, just computed faster. A sign warns: 'verify against the naive method on small cases.' The mnemonic: keeping a running best in a sliding window instead of rescanning every time.",
       "proof": "The table state is the same as the original method, just stored more compactly or computed faster. A rolling array keeps only needed rows, and a monotonic deque keeps the window's best value updated in constant time per step.",
       "selfcheck": [
         {
@@ -1247,6 +1261,7 @@
         "root choice"
       ],
       "mnemonic": "Choosing a root for a tree: the left and right subtrees are independent smaller trees whose sizes add up.",
+      "palace": "At the root-choice tree, each size-n structure tag reads dp[n] - the count - built by choosing a root and multiplying independent left and right subtree counts. A sign warns: 'left and right are independent, so multiply, not add.' The mnemonic: the left and right subtrees are independent smaller trees whose sizes add up.",
       "proof": "The table state is: the number of valid structures of each size. A structure of size n splits into two independent smaller structures whose sizes sum to n-1, so summing their counts over all splits gives the recurrence.",
       "selfcheck": [
         {

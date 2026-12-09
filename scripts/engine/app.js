@@ -6,8 +6,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 /* ---------- progress ---------- */
 const PKEY = "gsb-progress-v2";
-let PROG = { read: {}, solved: {}, readDates: {}, stage: {} };
-try { const _p = JSON.parse(localStorage.getItem(PKEY) || "{}"); PROG = { ...PROG, ..._p, readDates: _p.readDates || {}, stage: _p.stage || {} }; } catch {}
+let PROG = { read: {}, solved: {}, readDates: {}, stage: {}, palace: {} };
+try { const _p = JSON.parse(localStorage.getItem(PKEY) || "{}"); PROG = { ...PROG, ..._p, readDates: _p.readDates || {}, stage: _p.stage || {}, palace: _p.palace || {} }; } catch {}
 const saveProg = () => { try { localStorage.setItem(PKEY, JSON.stringify(PROG)); } catch {} updateProgressPill(); };
 
 /* ---------- book structure ---------- */
@@ -51,7 +51,7 @@ function buildNav() {
   const g = [];
   g.push(group("The Book", [item("/", "✦", "Cover & Contents"), item("/plan", "➤", "How to read / Study plan")]));
   g.push(group("Front matter", DATA.foundations.map(f => item("/foundations/" + f.id, "§", f.title))));
-  g.push(group("Memory gym", [item("/review", "◷", "Review queue"), item("/quiz", "?", "Pattern quiz")]));
+  g.push(group("Memory gym", [item("/palace", "⌂", "Memory palace"), item("/review", "◷", "Review queue"), item("/quiz", "?", "Pattern quiz")]));
   for (const f of DATA.atlas.families) {
     g.push(group("Part " + f.id + " · " + f.name.split(" ")[0], f.patterns.map((p, i) =>
       item("/read/" + p.id, f.id + (i + 1), p.name))));
@@ -306,9 +306,12 @@ function render() {
   const c = $("#content");
   vizRegistry.forEach(v => v.stop && v.stop());
   vizRegistry.clear(); VIZID = 0;
+  if (PAL.timer) { clearInterval(PAL.timer); PAL.timer = null }
   let html = "", crumb = "";
   if (r === "/" || r === "") { html = viewCover(); crumb = "Cover & Contents"; }
   else if (r === "/plan") { html = viewPlan(); crumb = "How to read"; }
+  else if (r === "/palace") { html = viewPalaceIndex(); crumb = "Memory palace"; }
+  else if (r.startsWith("/palace/")) { const f = DATA.atlas.families.find(x => x.id === r.slice(8)); html = f ? viewPalace(f) : notFound(); crumb = "Memory palace / " + (f ? f.id : "?"); }
   else if (r === "/review") { html = viewReview(); crumb = "Review queue"; }
   else if (r === "/quiz") { html = viewQuiz(); crumb = "Pattern quiz"; }
   else if (r.startsWith("/foundations/")) { const f = DATA.foundations.find(x => x.id === r.slice(13)); html = f ? viewFoundations(f) : notFound(); crumb = "Front matter / " + (f ? f.title : "?"); }
@@ -364,6 +367,7 @@ function viewCover() {
     <div class="cardgrid">
       ${DATA.foundations.map(f => `<div class="card" data-nav="/foundations/${f.id}"><span class="k">FRONT MATTER</span><h4>${esc(f.title)}</h4><p>${esc(f.sub || "")}</p></div>`).join("")}
       <div class="card" data-nav="/plan"><span class="k">APPENDIX</span><h4>Study plan & recognition rules</h4><p>14 phases, constraint budgets, and the meta-rules that pick patterns for you.</p></div>
+      <div class="card" data-nav="/palace"><span class="k">MEMORY GYM</span><h4>Memory palace</h4><p>Walk ten themed palaces — every pattern is a vivid station on a journey you can tour, test yourself on, and revisit.</p></div>
       <div class="card" data-nav="/review"><span class="k">MEMORY GYM</span><h4>Review queue</h4><p>Spaced repetition (1→3→7→14→30 days) seeded by the chapters you mark read, plus one-click Anki export.</p></div>
       <div class="card" data-nav="/quiz"><span class="k">MEMORY GYM</span><h4>Pattern quiz</h4><p>See a real question, name its pattern. Recognition is the first interview skill — drill it cold.</p></div>
     </div>
@@ -655,6 +659,133 @@ function exportAnki() {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
 
+/* ---------- memory palace ---------- */
+const PALACE_THEMES = {
+  A: { name: "The Grand Library", intro: "Ten aisles of shelved lists. Librarians squeeze from both shelf-ends, rubber-band windows glide along the stacks, and chains of boxes run down the aisles." },
+  B: { name: "The Observatory Tower", intro: "A tower of sorted shelves under a giant halving telescope. Every search cuts the view in half; every guess is settled by a yes/no lantern." },
+  C: { name: "The Market Square", intro: "A VIP club with velvet seats, a tournament gate of queue fronts, and two great balance scales that always agree on the middle." },
+  D: { name: "The Wardrobe Maze", intro: "Walk-in racks of outfits where every combination gets its turn. Chalk marks show the path; erasing a mark means backtrack." },
+  E: { name: "The Suitcase Factory", intro: "Packing benches labeled by items-so-far and space-left. No suitcase is ever packed twice — finished labels feed the next bench." },
+  F: { name: "The Scheduler's Office & Rope Workshop", intro: "A booking desk whose wall calendar is sorted by finishing time; out back, workers always merge the two smallest rope piles first." },
+  G: { name: "The Family Garden & Dictionary Vault", intro: "One great branching tree where gossip flows down and reports flow up; below it, word-tunnels branch one letter at a time." },
+  H: { name: "The City Map Room", intro: "A wall-sized map of cities and roads. Rumors spread street by street, and toll dispatch always sends the cheapest known route first." },
+  I: { name: "The Coat-Check & Notebook Archive", intro: "A clerk whose ticket notebook recalls any coat instantly, while the newest-first shelf quietly retires the stalest coat." },
+  J: { name: "The Light-Switch Laboratory", intro: "Walls of toggle switches — flip twice, back to start — beside a strainer bench and a corner-surveying terrace." }
+};
+let PAL = { part: null, sel: 0, recall: false, timer: null };
+function palVisited(f) { return f.patterns.filter(p => PROG.palace[p.id]).length }
+function viewPalaceIndex() {
+  return `<div class="chapter">
+    <div class="ch-kicker">MEMORY GYM · METHOD OF LOCI</div>
+    <h1 class="ch-title">The Memory Palace</h1>
+    <p class="ch-lede">Ancient memory champions memorize hundreds of items by placing each one in a vivid scene along a familiar walk. Here, each of the ten Parts is a place, and every pattern is a station on its journey — with the mechanism acted out by people and objects you can picture. Walk a palace once to learn it, walk it again in <b>Recall mode</b> (names hidden) to lock it in, and revisit on the spaced schedule. Click any station on the map, or press <b>Walk me through</b> and follow the tour.</p>
+    <div class="toc-parts">
+      ${DATA.atlas.families.map(f => { const t = PALACE_THEMES[f.id], v = palVisited(f); return `<a class="toc-part" href="#/palace/${f.id}"><span class="tp-id">${f.id}</span><span class="tp-body"><b>${esc(t.name)} <span style="color:var(--text3);font-weight:600">· ${esc(f.name)}</span></b><i>${f.patterns.length} stations · ${v} visited</i></span><span class="tp-arrow">→</span></a>` }).join("")}
+    </div>
+    <div class="prose"><p><strong>How to walk:</strong> open a palace, press <em>Walk me through</em> and just follow the scenes station by station — say each trigger sentence out loud as its station appears. When the walk feels familiar, switch on <em>Recall mode</em>: station names vanish, and you must name the pattern (and its first move) before revealing it. Stations you visit turn green; finish a palace and its whole pattern family is one mental stroll away.</p></div>
+  </div>`;
+}
+function palacePos(i, cols) {
+  const r = Math.floor(i / cols); let c = i % cols;
+  if (r % 2) c = cols - 1 - c;
+  return [76 + c * 152, 58 + r * 108];
+}
+function palaceSVG(fam) {
+  const n = fam.patterns.length, cols = 5, rows = Math.ceil(n / cols);
+  const W = 760, H = 58 + (rows - 1) * 108 + 86;
+  const pts = fam.patterns.map((p, i) => palacePos(i, cols));
+  const path = pts.map(p => p.join(",")).join(" ");
+  let nodes = "";
+  fam.patterns.forEach((p, i) => {
+    const [x, y] = pts[i];
+    const vis = PROG.palace[p.id], sel = i === PAL.sel;
+    nodes += `<g class="pal-node ${vis ? "vis" : ""} ${sel ? "sel" : ""}" data-station="${i}"><circle cx="${x}" cy="${y}" r="25"/><text x="${x}" y="${y + 1}" class="pal-num">${PAL.recall ? "?" : i + 1}</text></g><text x="${x}" y="${y + 42}" class="pal-lbl">${PAL.recall ? "station" : p.id}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Memory palace map"><polyline points="${path}" fill="none" stroke="#33456b" stroke-width="2" stroke-dasharray="7 6"/>${nodes}</svg>`;
+}
+function palaceDetailHTML(ch, fam) {
+  const i = fam.patterns.findIndex(p => p.id === ch.id);
+  const nameInner = PAL.recall
+    ? `<span data-palname hidden><b>${esc(ch.id)} · ${esc(ch.name)}</b></span><button class="chip vi" data-reveal type="button">Reveal pattern — what is this station?</button>`
+    : `<b>${esc(ch.id)} · ${esc(ch.name)}</b>`;
+  return `<div class="p-head"><h4>Station ${i + 1} of ${fam.patterns.length} — ${nameInner}</h4></div>
+    <p class="pal-scene">${esc(ch.palace || ch.mnemonic || "")}</p>
+    ${ch.mnemonic ? `<div class="p-story">${esc(ch.mnemonic)}</div>` : ""}
+    <div class="chips">${(ch.keys || []).map(k => `<span class="chip cy">${esc(k)}</span>`).join("")}</div>
+    ${ch.cue ? `<p><strong>Trigger:</strong> ${esc(ch.cue)}</p>` : ""}
+    <div class="p-foot"><a class="btn-ghost" href="#/read/${ch.id}">Open chapter ${ch.id} ↗</a>
+    <button class="solved-toggle" data-palstep="-1" ${i === 0 ? "disabled" : ""}>← Previous station</button>
+    <button class="solved-toggle" data-palstep="1" ${i === fam.patterns.length - 1 ? "disabled" : ""}>Next station →</button></div>`;
+}
+function showStation(i, fam) {
+  PAL.sel = Math.max(0, Math.min(fam.patterns.length - 1, i));
+  const ch = fam.patterns[PAL.sel];
+  PROG.palace[ch.id] = 1; saveProg();
+  const st = $("#palace-stage"); if (st) st.innerHTML = palaceSVG(fam);
+  const dt = $("#palace-detail"); if (dt) dt.innerHTML = palaceDetailHTML(ch, fam);
+  const pr = $("#pal-progress"); if (pr) pr.textContent = `Visited ${palVisited(fam)}/${fam.patterns.length} stations`;
+  bindPalaceInner(fam);
+}
+function viewPalace(fam) {
+  const t = PALACE_THEMES[fam.id];
+  if (PAL.part !== fam.id) { PAL.part = fam.id; PAL.sel = 0 }
+  const ch = fam.patterns[PAL.sel];
+  return `<div class="chapter" id="palace-root" data-part="${fam.id}">
+    <div class="ch-kicker">MEMORY PALACE · PART ${fam.id} <a class="ch-partname" href="#/part/${fam.id}">${esc(fam.name)} ↗</a></div>
+    <h1 class="ch-title">${esc(t.name)}</h1>
+    <p class="ch-lede">${esc(t.intro)}</p>
+    <div class="pal-controls">
+      <button data-palstep="-1">‹ Prev station</button>
+      <button data-palstep="1" class="play">Walk me through ▸</button>
+      <button id="pal-recall" class="${PAL.recall ? "on" : ""}">Recall mode: ${PAL.recall ? "ON (names hidden)" : "OFF"}</button>
+      <span id="pal-progress" class="pal-progress">Visited ${palVisited(fam)}/${fam.patterns.length} stations</span>
+    </div>
+    <div id="palace-stage" class="pal-stage">${palaceSVG(fam)}</div>
+    <div class="card pal-detail" id="palace-detail">${palaceDetailHTML(ch, fam)}</div>
+    <p class="practice-lede">Hand-holding route: press <b>Walk me through</b> and follow the path station by station, saying each trigger sentence aloud. Then switch on <b>Recall mode</b> and name each station before revealing it. Green stations are ones you have stepped on. Finish the palace, then open the chapters themselves.</p>
+  </div>`;
+}
+function bindPalaceInner(fam) {
+  const root = $("#palace-root");
+  if (!root) return;
+  root.querySelectorAll("[data-station]").forEach(g => g.addEventListener("click", () => showStation(+g.dataset.station, fam)));
+  root.querySelectorAll("[data-palstep]").forEach(b => b.addEventListener("click", () => {
+    if (b.id === "pal-tour" || b.dataset.tour !== undefined) return;
+    if (b.disabled) return;
+    showStation(PAL.sel + (+b.dataset.palstep || 0), fam);
+  }));
+  const rv = root.querySelector("[data-reveal]");
+  if (rv) rv.addEventListener("click", () => { const s = root.querySelector("[data-palname]"); if (s) s.hidden = false; rv.remove() });
+}
+function bindPalace() {
+  const root = $("#palace-root");
+  if (!root) return;
+  const fam = DATA.atlas.families.find(f => f.id === root.dataset.part);
+  bindPalaceInner(fam);
+  const tourBtn = root.querySelector('[data-palstep="1"].play') || root.querySelector("[data-tour]");
+  const startTour = () => {
+    stopTour();
+    PAL.timer = setInterval(() => {
+      if (PAL.sel >= fam.patterns.length - 1) { stopTour(); return }
+      showStation(PAL.sel + 1, fam);
+    }, 4500);
+  };
+  const stopTour = () => { if (PAL.timer) { clearInterval(PAL.timer); PAL.timer = null } const b = $("#pal-tour-btn"); if (b) b.textContent = "Walk me through ▸" };
+  // tag the play button (the data-palstep=1 in controls) as tour toggle
+  const play = root.querySelector(".pal-controls [data-palstep='1']");
+  if (play) {
+    play.id = "pal-tour-btn"; play.dataset.tour = "1"; play.dataset.palstep = "";
+    play.addEventListener("click", () => {
+      if (PAL.timer) { stopTour() }
+      else { play.textContent = "❚❚ Pause tour"; if (PAL.sel >= fam.patterns.length - 1) showStation(0, fam); startTour() }
+    });
+  }
+  const rc = $("#pal-recall");
+  if (rc) rc.addEventListener("click", () => {
+    PAL.recall = !PAL.recall;
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+  });
+}
 /* ---------- bindings ---------- */
 function bindPage() {
   $$("[data-nav]").forEach(el => el.addEventListener("click", () => nav(el.dataset.nav)));
@@ -695,6 +826,7 @@ function bindPage() {
   const ax = $("#anki-export");
   if (ax) ax.addEventListener("click", exportAnki);
   bindQuiz();
+  bindPalace();
   bindSolved();
   $$(".cb-copy").forEach(b => b.addEventListener("click", () => {
     const pre = b.closest(".codeblock").querySelector("pre");

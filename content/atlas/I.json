@@ -76,6 +76,7 @@
         "one pass"
       ],
       "mnemonic": "Picture a coat-check ticket: hand over an item now, get a number you can cash in later.",
+      "palace": "In the coat-check archive, the clerk takes your coat and writes 'coat → ticket number' in a lookup notebook — a list where giving it a key returns its value instantly, with no searching the whole cloakroom. When a later coat arrives, one glance at the notebook says whether its partner was already checked in, so the whole pass finishes in one sweep. The trap sign on the wall warns: do not rummage through every coat by hand, or the O(1) speed promise breaks. Keep the notebook exact — it must hold exactly what has been checked in so far.",
       "proof": "You scan the list once. For each item, you check your lookup notebook to see if the answer is already there. If not, you write the item down. This avoids checking every pair by hand.",
       "selfcheck": [
         {
@@ -160,6 +161,7 @@
         "cycle"
       ],
       "mnemonic": "Like a notebook of last-seen pages: mark a page once, glance to know if visited.",
+      "palace": "In the archive, the clerk keeps a last-seen notebook that records only page names, not counts — a lookup notebook storing keys alone, so a glance says 'visited' or 'not' in an instant. Only sequence heads start a new count, so each coat-page is walked once. The trap sign warns: if you let the same page be counted again and again, the O(1) contract collapses into a slow scan.",
       "proof": "A set says yes or no instantly for any value. You add values as you meet them and check membership in one step. This spots repeats and chains without scanning history.",
       "selfcheck": [
         {
@@ -243,6 +245,7 @@
         "position"
       ],
       "mnemonic": "Like a VIP list keeping only the most recent visit time for each guest.",
+      "palace": "In the archive, the clerk's VIP list keeps only the most recent visit time for each guest — a last-seen ledger where only the latest position matters, saving space. When a guest returns, the clerk compares the new time to the stored one to see if the gap is small enough. The trap sign warns: storing every past visit wastes space and breaks the instant look-up; overwrite the old entry as you move forward.",
       "proof": "Storing every position wastes space. Keeping just the latest index is enough to measure gaps. You overwrite the old index as you move forward.",
       "selfcheck": [
         {
@@ -329,6 +332,7 @@
         "instant ops"
       ],
       "mnemonic": "Like a shelf where the most recently used book moves to the front and the oldest unused book leaves from the back.",
+      "palace": "In the archive's coat-check, a newest-first shelf keeps the most recently used coat at the front and evicts the stalest coat from the back when the rack is full — a map plus a recency list so lookup and reorder are both instant. The newest-first shelf and the lookup notebook must always agree on the same coats. The trap sign warns: a plain shelf is too slow to reorder; never let the rack grow past capacity without evicting the stalest.",
       "proof": "A plain list is too slow to reorder. A lookup notebook gives instant lookup, and a linked list gives instant reorder. Together they meet the speed promise while evicting by policy.",
       "selfcheck": [
         {
@@ -411,6 +415,7 @@
         "swap delete"
       ],
       "mnemonic": "Like a numbered coat rack where you swap a removed coat with the last one so every slot stays filled.",
+      "palace": "In the archive, a numbered coat rack keeps every slot filled by swapping a removed coat with the last one, while a lookup notebook remembers each coat's slot — so insert, remove, and lucky-dip pick are all instant. The rack prefix always holds exactly the live coats. The trap sign warns: leaving a hole on removal breaks random pick; never skip the swap.",
       "proof": "Deleting from an array leaves a hole. Swapping the target with the last element keeps the array packed. The lookup notebook is updated to match, so random pick stays instant.",
       "selfcheck": [
         {
@@ -494,6 +499,7 @@
         "binary search"
       ],
       "mnemonic": "Like a logbook where old records fall off the page and only recent ones stay in view.",
+      "palace": "In the archive, a timestamp ledger records each coat's check-in time; a sliding list keeps only events inside the window and drops expired ones from the front, so counts and lookups stay fast. Sorted timestamps plus binary search answer 'what was checked in at this hour' without scanning all. The trap sign warns: scanning every old record breaks the instant promise; let stale entries fall off.",
       "proof": "Scanning all events each time is slow. Sorted timestamps or a sliding list of recent events lets you drop expired ones. You answer from the kept records only.",
       "selfcheck": [
         {
@@ -578,6 +584,7 @@
         "flatten"
       ],
       "mnemonic": "Like reading a book with bookmarks: you only open the next page when asked.",
+      "palace": "In the archive, the clerk reads a book with bookmarks: a stack of pending sources — open containers not yet explored — means next surfaces one coat at a time, only opening the next page when asked. The stack top always holds the next unexplored source. The trap sign warns: flattening the whole archive upfront wastes memory; never open a chapter before it is needed.",
       "proof": "Flattening everything at once uses too much memory. A stack of pending sources lets next surface one item lazily. You only open the next piece when asked.",
       "selfcheck": [
         {
@@ -661,6 +668,7 @@
         "append-only"
       ],
       "mnemonic": "Like a notebook where each page is dated and you flip back to a given day's version.",
+      "palace": "In the archive, a photocopy wall keeps a dated snapshot of every coat-check page; append-only per-index histories mean past versions stay readable, and binary search finds the right snapshot without scanning. Past entries are never mutated. The trap sign warns: rewriting an old page destroys history; always append, never overwrite.",
       "proof": "Mutating in place loses the past. Append-only per-index histories keep every version. Binary search finds the right version without scanning all.",
       "selfcheck": [
         {
