@@ -414,9 +414,10 @@ function viewChapter(ch) {
   const probs = problemsFor(ch.id);
   const viz = vizFor(ch.id);
   const mod = modFor(ch.id);
-  const dRank = d => d === "easy" ? 0 : d === "medium" ? 1 : 2;
+  const dRank = d => { const x = String(d || "").toLowerCase(); return x === "easy" ? 0 : x === "medium" ? 1 : 2; };
   const numCmp = (a, b) => String((a.lc && a.lc.n) || 9999).localeCompare(String((b.lc && b.lc.n) || 9999), undefined, { numeric: true });
-  const core = probs.filter(p => p.tier === "core" && p.corePattern === ch.id).sort((a, b) => dRank(a.difficulty) - dRank(b.difficulty) || numCmp(a, b));
+  let core = probs.filter(p => p.tier === "core" && p.corePattern === ch.id).sort((a, b) => dRank(a.difficulty) - dRank(b.difficulty) || numCmp(a, b));
+  { const seenCore = new Set(); core = core.filter(p => { const k = (p.lc && p.lc.slug) || p.name.toLowerCase(); if (seenCore.has(k)) return false; seenCore.add(k); return true; }); }
   core.forEach((p, i) => p._ladderN = i + 1);
   const rest = probs.filter(p => !(p.tier === "core" && p.corePattern === ch.id)).sort((a, b) => dRank(a.difficulty) - dRank(b.difficulty) || numCmp(a, b));
   const applyF = arr => practiceFilter === "all" ? arr : arr.filter(p => (p.difficulty || "").toLowerCase() === practiceFilter);
@@ -955,8 +956,8 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- in-app update check (Android APK builds only) ---------- */
-const APP_VERSION_CODE = 12;
-const APP_VERSION_NAME = "2.1";
+const APP_VERSION_CODE = 13;
+const APP_VERSION_NAME = "2.2";
 async function installUpdate(url) {
   const bar = document.querySelector(".app-update");
   const setStatus = t => { const s = bar && bar.querySelector(".upd-status"); if (s) s.textContent = t; };
