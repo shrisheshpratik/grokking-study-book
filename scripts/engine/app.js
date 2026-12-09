@@ -915,8 +915,8 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- in-app update check (Android APK builds only) ---------- */
-const APP_VERSION_CODE = 2;
-const APP_VERSION_NAME = "1.1";
+const APP_VERSION_CODE = 3;
+const APP_VERSION_NAME = "1.2";
 async function installUpdate(url) {
   try {
     const p = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.ApkInstaller;
