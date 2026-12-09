@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Happy Number",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Near-duplicate easy Floyd rung; Linked List Cycle is cleaner."
+  },
+  {
+    "title": "Linked List Cycle",
+    "verdict": "core",
+    "pattern": "A4",
+    "reason": "Canonical Floyd cycle detection on linked list."
+  },
+  {
+    "title": "Middle of the Linked List",
+    "verdict": "core",
+    "pattern": "A5",
+    "reason": "Canonical fast/slow midpoint problem."
+  },
+  {
+    "title": "Circular Array Loop",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Adds direction validation; not minimal or canonical."
+  },
+  {
+    "title": "Find The Duplicate Number",
+    "verdict": "core",
+    "pattern": "A4",
+    "reason": "Classic Floyd entry-point detection via value-as-index."
+  },
+  {
+    "title": "Palindrome Linked List",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Composes midpoint with reversal; not minimal."
+  },
+  {
+    "title": "Linked List Cycle III",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Custom non-canonical cycle-length subproblem."
+  },
+  {
+    "title": "Linked List Cycle IV",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Custom cycle removal with extra rewiring."
+  },
+  {
+    "title": "Maximum Twin Sum of a Linked List",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Composes midpoint, reversal, and twin pairing."
+  },
+  {
+    "title": "Split a Circular Linked List",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Paid circular-list variant; not canonical."
+  },
+  {
+    "title": "Delete the Middle Node of a Linked List",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Newer midpoint deletion; lacks canonical status."
+  }
+]

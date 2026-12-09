@@ -19,7 +19,7 @@
         "Iterative Inorder",
         "N-ary Tree Traversals"
       ],
-      "md": "Pre = process before children; in = between (left, node, right); post = after children (aggregation). Iterative inorder: push left spine, pop-process-push right spine. Post-order iterative = reverse of a modified pre-order (node, right, left).\n\n**Invariant:** stack holds exactly the ancestors whose right subtrees are pending (inorder).",
+      "md": "Pre = process before children; in = between (left, node, right); post = after children (aggregation). Iterative inorder: push left spine, pop-process-push right spine. Post-order iterative = reverse of a modified pre-order (node, right, left).\n\n**Invariant:** stack holds exactly the ancestors whose right subtrees are pending (inorder).\n\n**Classroom notes:** Bounds-down argument: each recursive call owns a contiguous slice of the traversal, so index ranges never overlap or drift. Return-contract subtlety: post-order returns a subtree result upward while pre-order carries state downward—mixing the two directions is the common traversal bug. Trie space: not applicable to plain trees; a trie costs O(total characters), not O(number of words).",
       "boils": "The question asks you to walk through every node of a tree in a chosen order: visit a node before its children, between its children, or after all its children. Sometimes you also collect results on the way back up.",
       "story": "Like a family gossip round: you can announce someone before hearing their kids, between the kids, or only after everyone below has spoken.",
       "when": [
@@ -71,7 +71,7 @@
         "stack"
       ],
       "mnemonic": "Pre announces before the kids, in speaks between them, post waits until everyone below has spoken.",
-      "proof": "Down-flow carries a node's value as you step into it, and up-flow carries a subtree's result as you leave it. Inorder of a search tree comes out sorted because left is always smaller and right is always larger. A stack can replay the same order without recursion.",
+      "proof": "Preorder processes a node before its children, inorder between them, postorder after. For a BST, left < node < right, so inorder yields sorted order by induction on the BST property. A stack replays the same order by holding pending right spines, and each node is visited exactly once, giving O(n).",
       "selfcheck": [
         {
           "q": "Which traversal of a search tree gives sorted values?",
@@ -82,7 +82,13 @@
           "a": "After all its children have been processed."
         }
       ],
-      "palace": "Station G1 stands at the great branching tree's gossip trunk: down-carried gossip is announced before the children (pre), spoken between siblings (in), and only gathered up after everyone below has spoken (post). A sign on the trunk warns: announcing a node after its children is post-order, not pre-order. The mnemonic lives here too - pre announces before the kids, in speaks between them, post waits until everyone below has spoken. Picture the stack as the branches still holding pending right subtrees as you walk."
+      "palace": "Station G1 stands at the great branching tree's gossip trunk: down-carried gossip is announced before the children (pre), spoken between siblings (in), and only gathered up after everyone below has spoken (post). A sign on the trunk warns: announcing a node after its children is post-order, not pre-order. The mnemonic lives here too - pre announces before the kids, in speaks between them, post waits until everyone below has spoken. Picture the stack as the branches still holding pending right subtrees as you walk.",
+      "edges": [
+        "empty tree returns an empty list",
+        "single node returns one element",
+        "skewed tree (all left or all right children) makes recursion depth O(n) and the iterative stack O(n); recursion may overflow the call stack",
+        "duplicate keys in a BST make inorder non-decreasing rather than strictly sorted"
+      ]
     },
     {
       "id": "G2",
@@ -103,7 +109,7 @@
         "Minimum Depth",
         "Populating Next Right Pointers"
       ],
-      "md": "Queue; process exactly `len(queue)` nodes per level — that snapshot IS the level boundary. Variants only change what you record per level (last node = right view, reverse alternately = zigzag). Minimum depth stops at the first LEAF (not first null child).\n\n**Invariant:** at level start, queue holds exactly that level's nodes.",
+      "md": "Queue; process exactly `len(queue)` nodes per level — that snapshot IS the level boundary. Variants only change what you record per level (last node = right view, reverse alternately = zigzag). Minimum depth stops at the first LEAF (not first null child).\n\n**Invariant:** at level start, queue holds exactly that level's nodes.\n\n**Classroom notes:** Bounds-down argument: the level boundary is fixed by the queue-length snapshot taken before any child is enqueued, so the bound on the current level cannot grow mid-level. Return-contract subtlety: BFS returns levels (lists), not a single node—confusing per-node with per-level returns breaks zigzag and right-view variants. Trie space: not applicable; queue space is O(width).",
       "boils": "The question asks you to group nodes by how far they are from the top, level by level, like floors of a building. The trick is knowing exactly where one level ends and the next begins, so levels never mix. You walk one whole level before starting the next.",
       "story": "Like calling roll class by class in a school: finish one grade completely before starting the next.",
       "when": [
@@ -155,7 +161,7 @@
         "right view"
       ],
       "mnemonic": "A queue line where each grade graduates together before the next grade starts.",
-      "proof": "A queue holds nodes waiting to be visited, and the snapshot of its length at level start marks the exact boundary between levels. Children of the current level get added behind them, so levels never mix. Variants only change what you record per level, like the last node for right view.",
+      "proof": "A queue holds nodes in arrival order, and the snapshot of its length at level start marks the exact boundary between levels, so children added during the level stay behind it and levels never mix. Variants only change what is recorded per level. Minimum depth stops at the first leaf because that is the first node with no children. Each node is enqueued and dequeued once, so O(n).",
       "selfcheck": [
         {
           "q": "What marks the boundary between levels in BFS?",
@@ -166,7 +172,13 @@
           "a": "At the first leaf node, not the first empty child."
         }
       ],
-      "palace": "Station G2 is the terraced garden's stair: each floor is one level, and you finish a whole floor before stepping to the next. The queue snapshot at the gate marks exactly where one floor ends and the next begins, so levels never mix. A warning sign reads: minimum depth stops at the first leaf, not the first empty child. Remember - a queue line where each grade graduates together before the next grade starts."
+      "palace": "Station G2 is the terraced garden's stair: each floor is one level, and you finish a whole floor before stepping to the next. The queue snapshot at the gate marks exactly where one floor ends and the next begins, so levels never mix. A warning sign reads: minimum depth stops at the first leaf, not the first empty child. Remember - a queue line where each grade graduates together before the next grade starts.",
+      "edges": [
+        "empty tree returns [] (no levels)",
+        "single node gives one level with one value",
+        "skewed tree has width 1, so the queue holds at most one node per level and space is O(1)",
+        "minimum depth must stop at a leaf, not the first null child—otherwise a chain with one missing child reports depth 1 incorrectly"
+      ]
     },
     {
       "id": "G3",
@@ -186,7 +198,7 @@
         "Convert Sorted Array to BST",
         "Serialize and Deserialize Binary Tree"
       ],
-      "md": "Pre/post gives the root; inorder splits left/right sizes. Use a value→index map for O(1) splits. Sorted array → BST: mid as root, recurse halves (height-balanced). Serialization: preorder with null markers (or BFS) so structure is recoverable.\n\n**Invariant:** each recursive call owns a contiguous, correctly-sized slice of each traversal.",
+      "md": "Pre/post gives the root; inorder splits left/right sizes. Use a value→index map for O(1) splits. Sorted array → BST: mid as root, recurse halves (height-balanced). Serialization: preorder with null markers (or BFS) so structure is recoverable.\n\n**Invariant:** each recursive call owns a contiguous, correctly-sized slice of each traversal.\n\n**Classroom notes:** Bounds-down argument: each recursive call owns a contiguous slice of both traversals, so sizes stay correct and indices never drift out of range. Return-contract subtlety: the shared preorder iterator must be consumed in root-left-right order; consuming it in the wrong order rebuilds the wrong tree. Trie space: not applicable; construction uses O(n) extra space for the index map.",
       "boils": "The question asks you to rebuild a tree's shape from clues: which node is the root and how many nodes go on the left versus the right. The clues come from the order you walk the tree. Each step works on a slice of one list.",
       "story": "Like rebuilding a family tree from a guest list: one list names the oldest person (the root), and another splits children into left and right branches.",
       "when": [
@@ -238,7 +250,7 @@
         "serialize"
       ],
       "mnemonic": "One guest list names the oldest person; another sorts the children into left and right branches.",
-      "proof": "Preorder's first item is always the root, and inorder shows which items belong on each side of it. Each recursive step owns a slice of each list, so sizes stay correct. For a sorted list, picking the middle each time keeps the tree balanced.",
+      "proof": "Preorder's first item is always the root, and inorder splits items into left and right sizes, so each recursive call owns a contiguous, correctly-sized slice of each traversal; with a value-to-index map splits are O(1). For a sorted array, picking the middle each time balances the heights. Serialization with null markers or BFS makes structure recoverable because every child position is recorded.",
       "selfcheck": [
         {
           "q": "Which traversal's first element is the root?",
@@ -249,7 +261,13 @@
           "a": "Pick the middle element as the root each time."
         }
       ],
-      "palace": "Station G3 is the rebuild bench in the garden: the first name in the preorder list becomes the trunk, and the inorder list splits children into left and right branches. Each recursive step owns a clean slice of both lists, so the rebuilt tree keeps its shape. A sign warns: a slice that drifts out of bounds rebuilds the wrong family. The mnemonic: one guest list names the oldest person; another sorts the children into left and right branches."
+      "palace": "Station G3 is the rebuild bench in the garden: the first name in the preorder list becomes the trunk, and the inorder list splits children into left and right branches. Each recursive step owns a clean slice of both lists, so the rebuilt tree keeps its shape. A sign warns: a slice that drifts out of bounds rebuilds the wrong family. The mnemonic: one guest list names the oldest person; another sorts the children into left and right branches.",
+      "edges": [
+        "empty tree serializes to an empty marker and deserializes to None",
+        "duplicate values break the value-to-index map (use index ranges or positions instead)",
+        "sorted array with even length has two middles—either choice keeps balance",
+        "skewed input traversals (e.g., all left children) produce a chain and O(n) recursion depth"
+      ]
     },
     {
       "id": "G4",
@@ -269,7 +287,7 @@
         "Inorder Successor",
         "Convert BST to Greater Tree"
       ],
-      "md": "BST = inorder sorted + range property. Validate by passing (min, max) bounds DOWN (not just comparing to parent). Kth smallest = inorder walk with counter. LCA = walk down while both targets lie on one side. Greater tree = reverse inorder accumulating suffix sum.\n\n**Invariant:** every node's value lies strictly inside the bounds inherited from ancestors.",
+      "md": "BST = inorder sorted + range property. Validate by passing (min, max) bounds DOWN (not just comparing to parent). Kth smallest = inorder walk with counter. LCA = walk down while both targets lie on one side. Greater tree = reverse inorder accumulating suffix sum.\n\n**Invariant:** every node's value lies strictly inside the bounds inherited from ancestors.\n\n**Classroom notes:** Bounds-down argument: each node's value must lie strictly inside the (min, max) bounds carried down from ancestors, so the bound tightens on every step. Return-contract subtlety: validation returns a boolean, but the bound must still be passed down even after a failure is found—short-circuiting is fine only if the bound is computed before the recursive call. Trie space: not applicable.",
       "boils": "The question asks you to use the sorted order hidden in a search tree to skip whole sections: check that every value fits inside bounds from its ancestors, find the kth smallest, or walk one path toward a target. Value ranges from ancestors decide which side to go.",
       "story": "Like a dictionary's thumb-index: each letter range tells you exactly which section to open next.",
       "when": [
@@ -321,7 +339,7 @@
         "inorder sorted"
       ],
       "mnemonic": "A dictionary's thumb-index tells you exactly which section to open next.",
-      "proof": "In a search tree, left is smaller and right is larger, so inorder comes out sorted. Validity is a range from ancestors, not just a comparison with the parent. Finding the kth smallest just counts during that sorted walk.",
+      "proof": "In a BST left is smaller and right is larger, so inorder comes out sorted by induction. Validity is a range inherited from ancestors, not just a comparison with the parent, because a node must satisfy every ancestor's bound. Kth smallest counts during that sorted walk, stopping early. LCA walks one path using value ranges.",
       "selfcheck": [
         {
           "q": "What must be passed down to validate a BST?",
@@ -332,7 +350,13 @@
           "a": "Walk inorder and count until reaching k."
         }
       ],
-      "palace": "Station G4 is the dictionary vault's thumb-index: each letter range is a tunnel, and a value must fit inside the bounds carried down from ancestors. Down-carried bounds, not just a comparison with the parent, decide whether a node belongs. A warning sign reads: comparing only to the parent lets bad values slip through. The mnemonic: a dictionary's thumb-index tells you exactly which section to open next."
+      "palace": "Station G4 is the dictionary vault's thumb-index: each letter range is a tunnel, and a value must fit inside the bounds carried down from ancestors. Down-carried bounds, not just a comparison with the parent, decide whether a node belongs. A warning sign reads: comparing only to the parent lets bad values slip through. The mnemonic: a dictionary's thumb-index tells you exactly which section to open next.",
+      "edges": [
+        "empty tree is a valid BST",
+        "a node equal to an ancestor bound is invalid under strict BST (≤/≥ changes the rule)",
+        "duplicates allowed only with a consistent convention (left ≤ or right ≥); comparing only to the parent lets bad values slip through (e.g., a right descendant smaller than an ancestor)",
+        "skewed BST has height O(n), so recursion depth and search become O(n)"
+      ]
     },
     {
       "id": "G5",
@@ -353,7 +377,7 @@
         "Sum Root to Leaf Numbers",
         "Pseudo-Palindromic Paths"
       ],
-      "md": "Two families: (a) root-anchored paths — carry accumulated state down, check at leaves; (b) any-path — post-order returns the best ONE-SIDED gain to the parent while updating a global answer with left+node+right (the path that bends here). Path Sum III = prefix-sum-on-tree (A11 with a map of root-prefix counts, undo on backtrack).\n\n**Invariant:** returned gain uses at most one child branch; global answer may use both.",
+      "md": "Two families: (a) root-anchored paths — carry accumulated state down, check at leaves; (b) any-path — post-order returns the best ONE-SIDED gain to the parent while updating a global answer with left+node+right (the path that bends here). Path Sum III = prefix-sum-on-tree (A11 with a map of root-prefix counts, undo on backtrack).\n\n**Invariant:** returned gain uses at most one child branch; global answer may use both.\n\n**Classroom notes:** Bounds-down argument: the running sum is bounded by the path from root, so undoing on backtrack keeps the bound correct for siblings. Return-contract subtlety: the returned gain may use only one child branch even though the global answer may use both—returning the two-branch sum upward is the classic bug. Trie space: not applicable; prefix-sum map adds O(n) space.",
       "boils": "The question asks either to carry a running value down to the leaves and check it at the end, or to find the best path that can bend through a node using both children. Sometimes you also undo a step when you go back up.",
       "story": "Like a hike: one kind asks whether a trail reaches a peak with the right total climb; another asks for the best trail that can turn at any junction.",
       "when": [
@@ -405,7 +429,7 @@
         "prefix sums"
       ],
       "mnemonic": "A hike: one trail checks the total climb at the peak; another finds the best trail that can turn at any junction.",
-      "proof": "Down-flow carries the running value to leaves and checks it there, undoing steps on the way back up. Up-flow returns the best one-sided gain to the parent while a global answer may combine both sides. The path that bends at a node uses left gain plus node plus right gain.",
+      "proof": "Root-anchored paths carry the running value down to leaves and check it there, undoing steps on backtrack so siblings see correct state. Any-path (max path sum, diameter) returns the best one-sided gain upward while a global answer may combine both sides; the bend at a node uses left gain plus node plus right gain, and negative gains are skipped by max with zero. Prefix-sum-on-tree extends this with a map of root-prefix counts, undoing on backtrack.",
       "selfcheck": [
         {
           "q": "What does a recursive call return in the max-path-sum pattern?",
@@ -416,7 +440,13 @@
           "a": "Both child branches."
         }
       ],
-      "palace": "Station G5 is the trailhead where a running climb is carried down to each peak and checked at the leaf. The best trail may bend at a junction, using left gain plus the junction plus right gain, while the value carried up uses only one branch. A warning sign reads: the returned gain may use only one child branch, even though the global answer may use both. The mnemonic: one trail checks the total climb at the peak; another finds the best trail that can turn at any junction."
+      "palace": "Station G5 is the trailhead where a running climb is carried down to each peak and checked at the leaf. The best trail may bend at a junction, using left gain plus the junction plus right gain, while the value carried up uses only one branch. A warning sign reads: the returned gain may use only one child branch, even though the global answer may use both. The mnemonic: one trail checks the total climb at the peak; another finds the best trail that can turn at any junction.",
+      "edges": [
+        "empty tree: path sum with target 0 is false unless defined otherwise; max path sum is -inf",
+        "all-negative values: max path sum is the largest single node (skipping negatives)",
+        "skewed tree makes recursion depth O(n) and the path list O(n) per path",
+        "Path Sum III with negative values needs prefix-count undo to avoid false matches"
+      ]
     },
     {
       "id": "G6",
@@ -435,7 +465,7 @@
         "Boundary of Binary Tree",
         "Top/Bottom View (variant)"
       ],
-      "md": "Assign coordinates (row, col) via DFS/BFS; group by col, sort by row (and value for ties in vertical order). Boundary = left spine + leaves + reverse right spine, dedup corners. BFS guarantees top-view first-seen per column; bottom-view = last-seen.\n\n**Invariant:** column map holds nodes in top-to-bottom order per column.",
+      "md": "Assign coordinates (row, col) via DFS/BFS; group by col, sort by row (and value for ties in vertical order). Boundary = left spine + leaves + reverse right spine, dedup corners. BFS guarantees top-view first-seen per column; bottom-view = last-seen.\n\n**Invariant:** column map holds nodes in top-to-bottom order per column.\n\n**Classroom notes:** Bounds-down argument: column coordinates are assigned top-down, so a column's first/last seen is determined by row order. Return-contract subtlety: vertical order returns grouped lists per column, not a flat list—confusing the two breaks the tie-break rule. Trie space: not applicable.",
       "boils": "The question asks which node is visible from a side or angle: usually the first or last seen per column, or the outer rim of the tree. You give each node a row and column to decide. Nodes are grouped by column and ordered by row.",
       "story": "Like looking at a forest from the side: only the tallest tree in each column, or the rim trees, can be seen.",
       "when": [
@@ -487,7 +517,7 @@
         "coordinates"
       ],
       "mnemonic": "Like looking at a forest from the side: only the tallest tree in each column, or the rim trees, can be seen.",
-      "proof": "Each node gets a row and column coordinate, then nodes are grouped by column and ordered by row. Top view keeps the first seen per column; bottom view keeps the last. The boundary is just left spine plus leaves plus reversed right spine.",
+      "proof": "Each node gets a (row, col) coordinate, then nodes are grouped by column and ordered by row. Top view keeps the first seen per column; bottom view keeps the last. The boundary is left spine plus leaves plus reversed right spine, with corners deduplicated. BFS guarantees first-seen order for top view.",
       "selfcheck": [
         {
           "q": "What does top view keep for each column?",
@@ -498,7 +528,13 @@
           "a": "Left spine, leaves, and reversed right spine."
         }
       ],
-      "palace": "Station G6 is the garden's side path: from there you see only the first or last tree in each column, and the outer rim is the boundary. Each node carries a row and column, and nodes are grouped by column and ordered by row. A warning sign reads: in vertical order, ties break by value, not by arrival. The mnemonic: like looking at a forest from the side, only the tallest tree in each column, or the rim trees, can be seen."
+      "palace": "Station G6 is the garden's side path: from there you see only the first or last tree in each column, and the outer rim is the boundary. Each node carries a row and column, and nodes are grouped by column and ordered by row. A warning sign reads: in vertical order, ties break by value, not by arrival. The mnemonic: like looking at a forest from the side, only the tallest tree in each column, or the rim trees, can be seen.",
+      "edges": [
+        "empty tree returns []",
+        "single node: boundary is just [root], vertical order is one column",
+        "skewed tree has one node per column for vertical order and a single spine for boundary",
+        "ties in vertical order break by value, not arrival—BFS vs DFS arrival order differs only when ties exist"
+      ]
     },
     {
       "id": "G7",
@@ -517,7 +553,7 @@
         "LCA of BST",
         "LCA of Deepest Leaves"
       ],
-      "md": "Binary tree: recursive search returns the node if found in a subtree; a node whose two sides both return non-null is the LCA. Parent pointers: lift deeper node to equal depth, then walk up together (or intersect ancestor sets). BST: value ranges decide the side. Many queries → binary lifting / Euler tour + RMQ (awareness).\n\n**Invariant:** LCA = deepest node whose subtree contains both targets.",
+      "md": "Binary tree: recursive search returns the node if found in a subtree; a node whose two sides both return non-null is the LCA. Parent pointers: lift deeper node to equal depth, then walk up together (or intersect ancestor sets). BST: value ranges decide the side. Many queries → binary lifting / Euler tour + RMQ (awareness).\n\n**Invariant:** LCA = deepest node whose subtree contains both targets.\n\n**Classroom notes:** Bounds-down argument: in a BST the LCA is bounded by the two target values, so the search path is confined between them. Return-contract subtlety: the recursive search returns the node if found, None otherwise, and the parent must combine left/right results—returning early on one side misses the LCA. Trie space: not applicable.",
       "boils": "The question asks you to find the deepest node that is an ancestor of both given targets. That node is where their paths from the top first meet, and you can find it by walking down or up. Two target nodes are given.",
       "story": "Like finding the closest common ancestor in a family tree: walk up from both people until their lines meet.",
       "when": [
@@ -569,7 +605,7 @@
         "BST ranges"
       ],
       "mnemonic": "Like finding the closest common ancestor in a family tree: walk up from both people until their lines meet.",
-      "proof": "The lowest common ancestor is the deepest node whose subtree contains both targets. In a plain tree, combine results from both sides; in a search tree, value ranges decide which side to walk. With parent pointers, lift the deeper node to equal depth first.",
+      "proof": "The LCA is the deepest node whose subtree contains both targets. In a plain tree, combine results from both sides; the first node where both sides return non-null is the LCA. In a BST, value ranges decide the side, so it is found by walking one path. With parent pointers, lift the deeper node to equal depth first, then walk up together.",
       "selfcheck": [
         {
           "q": "What is the LCA in a plain binary tree?",
@@ -580,7 +616,13 @@
           "a": "Walk down one path using value ranges until the targets split across sides."
         }
       ],
-      "palace": "Station G7 is the family-tree meeting point: walk up from two people until their lines meet at the closest common ancestor. In a plain tree you combine results from both sides; in a search tree, value ranges decide which side to walk. A warning sign reads: the lowest common ancestor is the deepest node whose subtree contains both targets, not just any shared ancestor. The mnemonic: like finding the closest common ancestor in a family tree: walk up from both people until their lines meet."
+      "palace": "Station G7 is the family-tree meeting point: walk up from two people until their lines meet at the closest common ancestor. In a plain tree you combine results from both sides; in a search tree, value ranges decide which side to walk. A warning sign reads: the lowest common ancestor is the deepest node whose subtree contains both targets, not just any shared ancestor. The mnemonic: like finding the closest common ancestor in a family tree: walk up from both people until their lines meet.",
+      "edges": [
+        "one target is an ancestor of the other → that ancestor is the LCA",
+        "targets not present → return None (or handle as specified)",
+        "empty tree → None",
+        "skewed tree makes parent-pointer lifting O(n)"
+      ]
     },
     {
       "id": "G8",
@@ -600,7 +642,7 @@
         "Longest Word in Dictionary",
         "Map Sum Pairs"
       ],
-      "md": "Node = children map (or 26-array) + terminal flag (+ payload for Map Sum). Insert walks/creates chars; search walks and checks terminal; startsWith walks only. '.' wildcard = DFS over all children at that level. Replace words = walk until first terminal (shortest root).\n\n**Invariant:** path from root to node spells exactly the prefix stored there.",
+      "md": "Node = children map (or 26-array) + terminal flag (+ payload for Map Sum). Insert walks/creates chars; search walks and checks terminal; startsWith walks only. '.' wildcard = DFS over all children at that level. Replace words = walk until first terminal (shortest root).\n\n**Invariant:** path from root to node spells exactly the prefix stored there.\n\n**Classroom notes:** Bounds-down argument: the path from root to node spells exactly the prefix stored there, so the depth of a node is bounded by the word length. Return-contract subtlety: search checks the end flag, startsWith does not—swapping them is the classic trie bug. Trie space: a trie uses O(total characters) nodes in the worst case; with 26-array children that is O(26·total chars), and shared prefixes reduce it.",
       "template": {
         "title": "Trie core",
         "src": "class Trie:\n    def __init__(self):\n        self.ch = {}\n        self.end = False\n    def insert(self, w):\n        n = self\n        for c in w:\n            n = n.ch.setdefault(c, Trie())\n        n.end = True\n    def _walk(self, w):\n        n = self\n        for c in w:\n            if c not in n.ch:\n                return None\n            n = n.ch[c]\n        return n\n    def search(self, w):\n        n = self._walk(w)\n        return bool(n and n.end)\n    def startsWith(self, p):\n        return self._walk(p) is not None"
@@ -656,7 +698,7 @@
         "startsWith"
       ],
       "mnemonic": "A phone's autocomplete: each letter narrows you down one step.",
-      "proof": "Each node holds a map of child letters and a flag marking a complete word. Insert creates nodes along the character chain and sets the end flag; search and prefix checks follow the same chain. Operations cost one step per character, not per word.",
+      "proof": "Each node holds a map of child letters and a flag marking a complete word. Insert creates nodes along the character chain and sets the end flag; search and prefix checks follow the same chain. Operations cost one step per character, not per word, and shared prefixes are stored once.",
       "selfcheck": [
         {
           "q": "What does the end flag mark in a trie node?",
@@ -667,7 +709,13 @@
           "a": "No, it only needs the walk to succeed."
         }
       ],
-      "palace": "Station G8 is the vault's word-tunnel: each letter is one step, and a complete word is marked by a door at the end. Adding, finding, and prefix-checking all follow the same chain of characters. A warning sign reads: startsWith needs only the walk to succeed; it never checks the end door. The mnemonic: a phone's autocomplete - each letter narrows you down one step."
+      "palace": "Station G8 is the vault's word-tunnel: each letter is one step, and a complete word is marked by a door at the end. Adding, finding, and prefix-checking all follow the same chain of characters. A warning sign reads: startsWith needs only the walk to succeed; it never checks the end door. The mnemonic: a phone's autocomplete - each letter narrows you down one step.",
+      "edges": [
+        "empty string insertion: root's end flag becomes True",
+        "searching a prefix that exists but is not a complete word returns False",
+        "duplicate inserts are idempotent (end flag stays True)",
+        "single-character words and words that are prefixes of others (e.g., 'a' and 'abc') need the end flag to distinguish them"
+      ]
     },
     {
       "id": "G9",
@@ -688,7 +736,7 @@
         "Concatenated Words",
         "Stream of Characters"
       ],
-      "md": "Put all targets in a trie; one grid DFS walks the trie in parallel, pruning branches no word uses (and deleting found words to avoid repeats). Maximum XOR: bitwise trie of numbers, greedily walk the OPPOSITE bit at each level. Stream of characters: reverse trie + suffix checks.\n\n**Invariant:** trie position == exactly the prefix matched by the current path.",
+      "md": "Put all targets in a trie; one grid DFS walks the trie in parallel, pruning branches no word uses (and deleting found words to avoid repeats). Maximum XOR: bitwise trie of numbers, greedily walk the OPPOSITE bit at each level. Stream of characters: reverse trie + suffix checks.\n\n**Invariant:** trie position == exactly the prefix matched by the current path.\n\n**Classroom notes:** Bounds-down argument: the trie position is bounded to equal exactly the prefix matched by the current path, so pruning is safe. Return-contract subtlety: in Word Search II, found words must be removed from the trie (or marked) to avoid reporting duplicates; returning the word without removing it inflates the result. Trie space: the bitwise trie uses O(32·n) nodes; the word trie uses O(total characters).",
       "boils": "The question asks you to combine a word tree with a search over a grid or numbers, so you only explore paths that actually match a stored word or bit pattern. This prunes a large search space. Multiple target strings share prefixes.",
       "story": "Like searching a word-search puzzle with a dictionary in hand: you only keep going if the letters so far form a real prefix.",
       "when": [
@@ -740,7 +788,7 @@
         "pruning"
       ],
       "mnemonic": "Searching a word-search puzzle with a dictionary in hand: you only keep going if the letters so far form a real prefix.",
-      "proof": "All targets go into a trie first, then a search walks the trie in parallel with the board or number bits. Branches the trie does not contain are pruned, shrinking a large search space. For XOR, the trie lets each number greedily pick the opposite bit.",
+      "proof": "All targets go into a trie first, then a search walks the trie in parallel with the board or number bits. Branches the trie does not contain are pruned, shrinking a large search space. For XOR, the trie lets each number greedily pick the opposite bit at each level. Found words are deleted from the trie to avoid duplicate reporting.",
       "selfcheck": [
         {
           "q": "Why use a trie in Word Search II?",
@@ -751,7 +799,13 @@
           "a": "By greedily choosing the opposite bit at each level."
         }
       ],
-      "palace": "Station G9 is the puzzle table where a dictionary in hand prunes every path that is not a real prefix. The grid walk and the word tree move together, shrinking a huge search space. A warning sign reads: for maximum XOR, greedily take the opposite bit at each level. The mnemonic: searching a word-search puzzle with a dictionary in hand - you only keep going if the letters so far form a real prefix."
+      "palace": "Station G9 is the puzzle table where a dictionary in hand prunes every path that is not a real prefix. The grid walk and the word tree move together, shrinking a huge search space. A warning sign reads: for maximum XOR, greedily take the opposite bit at each level. The mnemonic: searching a word-search puzzle with a dictionary in hand - you only keep going if the letters so far form a real prefix.",
+      "edges": [
+        "empty word list → empty result",
+        "board with no matching letters → empty result",
+        "single number → XOR is 0",
+        "grid cell reuse in one path must be temporarily marked and restored (backtrack)"
+      ]
     },
     {
       "id": "G10",
@@ -771,7 +825,7 @@
         "Binary Tree Pruning",
         "Delete Node in BST"
       ],
-      "md": "Rewire pointers with a clear order: flatten = reverse-postorder (right, left, node) threading a global prev; invert = swap children recursively; prune = post-order drop children then self if zero-leaf; BST delete = replace with inorder successor and delete that leaf-ish node.\n\n**Invariant:** after each recursive call, the subtree satisfies the target shape.",
+      "md": "Rewire pointers with a clear order: flatten = reverse-postorder (right, left, node) threading a global prev; invert = swap children recursively; prune = post-order drop children then self if zero-leaf; BST delete = replace with inorder successor and delete that leaf-ish node.\n\n**Invariant:** after each recursive call, the subtree satisfies the target shape.\n\n**Classroom notes:** Bounds-down argument: each recursive call guarantees the subtree satisfies the target shape before returning, so the bound on correctness holds bottom-up. Return-contract subtlety: flatten returns None but mutates in place; invert returns the (possibly new) root—confusing in-place mutation with a returned root breaks the caller. Trie space: not applicable.",
       "boils": "The question asks you to rewire a tree's pointers into a new shape, like a list, a mirror, a merged tree, or a pruned tree, while keeping the right order. Values stay the same; only the links change. The structure changes but values stay.",
       "story": "Like rearranging a family-tree diagram: flip it, flatten it into a line, merge two diagrams, or cut empty branches.",
       "when": [
@@ -823,7 +877,7 @@
         "prune"
       ],
       "mnemonic": "Like rearranging a family-tree diagram: flip it, flatten it into a line, merge diagrams, or cut empty branches.",
-      "proof": "Values stay the same while only the links change, usually in bottom-up or reverse order. Flatten threads nodes via reverse preorder with a running pointer. Invert swaps children recursively; prune drops empty branches after checking children.",
+      "proof": "Values stay the same while only the links change, usually in bottom-up or reverse order. Flatten threads nodes via reverse preorder with a running pointer. Invert swaps children recursively. Prune drops branches that become zero leaves after checking children. BST delete replaces with the inorder successor then removes that node.",
       "selfcheck": [
         {
           "q": "What order does flatten use to thread nodes into a list?",
@@ -834,7 +888,13 @@
           "a": "When it becomes a zero leaf after its children are removed."
         }
       ],
-      "palace": "Station G10 is the pruning shears bench: rewire links in bottom-up or reverse order while values stay the same. Flatten threads nodes with reverse preorder, invert swaps children, and the shears cut branches that become zero leaves. A warning sign reads: pruning happens only after a node's children are removed. The mnemonic: like rearranging a family-tree diagram - flip it, flatten it into a line, merge diagrams, or cut empty branches."
+      "palace": "Station G10 is the pruning shears bench: rewire links in bottom-up or reverse order while values stay the same. Flatten threads nodes with reverse preorder, invert swaps children, and the shears cut branches that become zero leaves. A warning sign reads: pruning happens only after a node's children are removed. The mnemonic: like rearranging a family-tree diagram - flip it, flatten it into a line, merge diagrams, or cut empty branches.",
+      "edges": [
+        "empty tree → no change / None",
+        "single node: flatten yields one node, invert is itself, prune removes it if zero",
+        "BST delete of a node with two children uses the inorder successor (or predecessor); deleting the successor must handle its own children",
+        "skewed tree makes recursion depth O(n) and pointer rewiring O(n)"
+      ]
     }
   ]
 }

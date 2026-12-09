@@ -34,7 +34,7 @@
         "K Closest Points to Origin",
         "Sort Characters By Frequency"
       ],
-      "md": "For k LARGEST keep a MIN-heap of size k: the root is the weakest of the elite; a new element beats the root → replace. For k SMALLEST keep a MAX-heap (negate). Frequency variants: count first (hash), then heap over (count, item). Bucket sort over counts gives O(n) when counts ≤ n.\n\n**Invariant:** heap always holds the best k seen so far; root = the k-th best.",
+      "md": "For k LARGEST keep a MIN-heap of size k: the root is the weakest of the elite; a new element beats the root → replace. For k SMALLEST keep a MAX-heap (negate). Frequency variants: count first (hash), then heap over (count, item). Bucket sort over counts gives O(n) when counts ≤ n.\n\n**Invariant:** heap always holds the best k seen so far; root = the k-th best.\n\n**Classroom notes:** Heap invariant: in a min-heap the parent is <= both children and the root is the minimum of the kept set; heapreplace swaps the root and sifts down, restoring the invariant in O(log k). Lazy deletion correctness: top-k does not need lazy deletion because a rejected item is discarded immediately and can never re-enter, so logical size equals heap size. Bucket bound: when the sort key is a frequency bounded by n, bucket sort runs in O(n) and beats the heap's O(n log k) for top-k frequent; verify counts against n+1 buckets. Boundaries: k = 0, k = 1, k >= n, empty stream, all-equal values.",
       "template": {
         "title": "k largest via min-heap of size k",
         "src": "import heapq\ndef k_largest(stream, k):\n    h = []\n    for x in stream:\n        if len(h) < k:\n            heapq.heappush(h, x)\n        elif x > h[0]:\n            heapq.heapreplace(h, x)\n    return h[0]          # kth largest"
@@ -77,9 +77,14 @@
         "kth largest"
       ],
       "mnemonic": "A VIP club with exactly k seats and a bouncer: you get in only if you are better than the weakest member inside, who then leaves.",
-      "palace": "In the Market Square, a velvet-roped VIP club holds exactly k seats and a bouncer at the door: a new arrival enters only if they outshine the weakest guest inside, who is then shown out. The bouncer keeps a priority picker (a heap) that always hands him the weakest member first, so he never sorts the whole crowd. A painted warning sign reads 'Sorting everyone costs what you throw away — track only the elite.' The median is the middle value when all are lined up, but here we only guard the top group, not the middle."
-,
-      "proof": "A heap is a priority list that always hands you the smallest item first, so the top of a min-heap is the weakest of the kept best k. A new item replaces it only when it is larger, which means every kept item stays among the best k seen so far. This costs log k per item instead of sorting everything. The median is the middle value when numbers are lined up in order, but here we only track the elite group, not the middle.",
+      "palace": "In the Market Square, a velvet-roped VIP club holds exactly k seats and a bouncer at the door: a new arrival enters only if they outshine the weakest guest inside, who is then shown out. The bouncer keeps a priority picker (a heap) that always hands him the weakest member first, so he never sorts the whole crowd. A painted warning sign reads 'Sorting everyone costs what you throw away — track only the elite.' The median is the middle value when all are lined up, but here we only guard the top group, not the middle.",
+      "proof": "A min-heap always keeps the smallest item at its top, so with k items inside, the top is the weakest member of the best k. A new item enters only when it beats that top, and the old top leaves, so the heap always holds the best k seen so far. Every item smaller than the current top is discarded forever, because it can never belong to the top k later. This costs log k per item instead of sorting all n items, and the final top is the kth best.",
+      "edges": [
+        "k = 0: no elite exists; avoid reading the root or return an empty answer.",
+        "k larger than the stream length: every item stays in the heap and the root is the smallest seen.",
+        "All values equal: the root is that value and replacements never change it.",
+        "Frequency ties in top-k frequent: any k of the tied values is acceptable; fix a tie-break for deterministic output."
+      ],
       "selfcheck": [
         {
           "q": "For k largest, which heap do you keep?",
@@ -121,7 +126,7 @@
         "Smallest Range Covering Elements from K Lists",
         "Find Median from Data Stream (variant)"
       ],
-      "md": "Seed the heap with each list's head as (value, list_id, idx). Pop the global minimum, push that list's next element. The heap is a tournament of k fronts. For kth-smallest in a matrix, treat rows as sorted lists. For smallest covering range, track the current max as you pop — range = [popped, max].\n\n**Invariant:** heap holds exactly one candidate per non-exhausted list; the popped order is globally sorted.",
+      "md": "Seed the heap with each list's head as (value, list_id, idx). Pop the global minimum, push that list's next element. The heap is a tournament of k fronts. For kth-smallest in a matrix, treat rows as sorted lists. For smallest covering range, track the current max as you pop — range = [popped, max].\n\n**Invariant:** heap holds exactly one candidate per non-exhausted list; the popped order is globally sorted.\n\n**Classroom notes:** Heap invariant: the heap holds exactly one candidate per non-exhausted list and the root is the global minimum; pushing the successor after each pop keeps that invariant. Lazy deletion correctness: not used here; a list is removed from contention by simply not pushing its next element, which is equivalent and cheaper. Bucket bound: not applicable because merge keys are arbitrary values, not small integers. Boundaries: empty lists, exhausted lists, k = 1, duplicate values across lists.",
       "template": {
         "title": "Merge k sorted lists",
         "src": "import heapq\ndef merge_k(lists):\n    h = [(l[0], i, 0) for i, l in enumerate(lists) if l]\n    heapq.heapify(h)\n    out = []\n    while h:\n        v, i, j = heapq.heappop(h)\n        out.append(v)\n        if j + 1 < len(lists[i]):\n            heapq.heappush(h, (lists[i][j+1], i, j+1))\n    return out"
@@ -164,9 +169,14 @@
         "kth smallest"
       ],
       "mnemonic": "A tournament of k queue fronts: the smallest front wins, steps forward, and its queue sends the next runner.",
-      "palace": "At the market gate, k queue fronts race in a tournament: the smallest front steps through first, then its queue sends the next runner, and a priority picker (heap) always names the global next in one peek. A banner warns that comparing every front by hand each round wastes steps. The line moves in sorted order because one candidate from each non-empty queue stays in the picker at all times. Like the VIP club's priority picker, the heap hands you the smallest item first."
-,
-      "proof": "A heap is a priority list that always hands you the smallest item first. The heap holds one candidate from each non-empty list, so its top is the smallest remaining item anywhere. Popping it and pushing that list's next item keeps one candidate per list, so the popped order is globally sorted. This avoids comparing all k fronts by hand each step.",
+      "palace": "At the market gate, k queue fronts race in a tournament: the smallest front steps through first, then its queue sends the next runner, and a priority picker (heap) always names the global next in one peek. A banner warns that comparing every front by hand each round wastes steps. The line moves in sorted order because one candidate from each non-empty queue stays in the picker at all times. Like the VIP club's priority picker, the heap hands you the smallest item first.",
+      "proof": "A heap is a priority list that always hands you the smallest item first. It holds one candidate from each non-empty list, so its top is the smallest remaining item anywhere. Popping that item and pushing the same list's next item keeps one candidate per list, so the popped order is globally sorted. This avoids comparing all k fronts by hand each step and costs log k per item.",
+      "edges": [
+        "An empty list among the k: skip it when seeding so the heap never holds a sentinel.",
+        "A list exhausted during merge: do not push a successor; the heap simply shrinks.",
+        "Duplicate values across lists: ties are fine; include a list index in the key to avoid comparing nodes.",
+        "k = 1: the heap has one candidate and the merge is just that list."
+      ],
       "selfcheck": [
         {
           "q": "What does the heap hold at any moment?",
@@ -208,7 +218,7 @@
         "Sliding Window Median",
         "IPO"
       ],
-      "md": "Max-heap `lo` holds the smaller half, min-heap `hi` the larger half. Balance sizes to differ ≤ 1; median = root of the bigger (or average of roots). Every insert goes to one side then possibly transfers its root to the other — the **order invariant** (all lo ≤ all hi) is maintained by routing through the opposite heap. Sliding-window median adds lazy deletion (mark removed values, prune roots when they surface).\n\n**Invariant:** len(lo) − len(hi) ∈ {0, 1}; max(lo) ≤ min(hi).",
+      "md": "Max-heap `lo` holds the smaller half, min-heap `hi` the larger half. Balance sizes to differ ≤ 1; median = root of the bigger (or average of roots). Every insert goes to one side then possibly transfers its root to the other — the **order invariant** (all lo ≤ all hi) is maintained by routing through the opposite heap. Sliding-window median adds lazy deletion (mark removed values, prune roots when they surface).\n\n**Invariant:** len(lo) − len(hi) ∈ {0, 1}; max(lo) ≤ min(hi).\n\n**Classroom notes:** Heap invariant: max(lo) <= min(hi) and the size difference is at most one; routing each insert through the opposite heap (push then move the root) restores both properties. Lazy deletion correctness: in the sliding window, removed values are marked in a delayed map and pruned only when they surface at a heap root; logical sizes are tracked separately so the median reads the correct root. Bucket bound: not applicable to arbitrary numeric streams. Boundaries: empty stream, single value, even count, duplicate removals.",
       "template": {
         "title": "Streaming median",
         "src": "import heapq\nclass Median:\n    def __init__(self):\n        self.lo = []   # max-heap (negated)\n        self.hi = []   # min-heap\n    def add(self, x):\n        heapq.heappush(self.lo, -x)\n        heapq.heappush(self.hi, -heapq.heappop(self.lo))\n        if len(self.hi) > len(self.lo):\n            heapq.heappush(self.lo, -heapq.heappop(self.hi))\n    def median(self):\n        if len(self.lo) > len(self.hi):\n            return -self.lo[0]\n        return (-self.lo[0] + self.hi[0]) / 2"
@@ -251,9 +261,14 @@
         "lower and upper half"
       ],
       "mnemonic": "Two balanced scales: the lower half on one side and the upper half on the other, with the median where they meet.",
-      "palace": "Two great balance scales stand in the square, the left holding the lower half of numbers and the right the upper half, with the middle value — the median — resting where they meet. Each scale is a priority picker (heap): the left scale always lifts its largest, the right its smallest, so the middle sits at a top. A warning sign cautions that re-sorting the whole pile for every new arrival is too slow. When a number arrives, it steps onto one scale and only one item may cross between them to keep the halves balanced."
-,
-      "proof": "A heap is a priority list that always hands you the smallest (or largest) item first. A max-heap keeps the smaller half so its top is the largest of the lower half, and a min-heap keeps the larger half so its top is the smallest of the upper half. The median is the middle value when the numbers are lined up in order. Keeping all lower values below all upper values puts that middle value at a root, so it is read in constant time, and each insert only moves one item between the heaps.",
+      "palace": "Two great balance scales stand in the square, the left holding the lower half of numbers and the right the upper half, with the middle value — the median — resting where they meet. Each scale is a priority picker (heap): the left scale always lifts its largest, the right its smallest, so the middle sits at a top. A warning sign cautions that re-sorting the whole pile for every new arrival is too slow. When a number arrives, it steps onto one scale and only one item may cross between them to keep the halves balanced.",
+      "proof": "A max-heap keeps the smaller half so its top is the largest of the lower half, and a min-heap keeps the larger half so its top is the smallest of the upper half. The median is the middle value when the numbers are lined up in order. Keeping all lower values below all upper values puts that middle value at a root, so it is read in constant time, and each insert only moves one item between the heaps.",
+      "edges": [
+        "No numbers yet: median is undefined; guard before reading a root.",
+        "One number: the lower half holds it and the median is that number.",
+        "Sliding window with duplicates: lazy deletion must count occurrences, not just presence, or a root is pruned too early.",
+        "Even count: the median is the average of the two roots and may be a half-integer."
+      ],
       "selfcheck": [
         {
           "q": "Which heap holds the smaller half and which the larger?",
@@ -296,7 +311,7 @@
         "Reorganize String",
         "Task Scheduler (math variant)"
       ],
-      "md": "Greedy order + heap regret: process in deadline/height order, keep chosen items in a heap; when a constraint breaks, **evict the worst offender** (longest duration / bigger brick cost) — the exchange argument says swapping it out never hurts. Reorganize string: always place the most frequent remaining char (max-heap), cooling the previous one.\n\n**Invariant:** after each step, the kept set is optimal for the prefix processed.",
+      "md": "Greedy order + heap regret: process in deadline/height order, keep chosen items in a heap; when a constraint breaks, **evict the worst offender** (longest duration / bigger brick cost) — the exchange argument says swapping it out never hurts. Reorganize string: always place the most frequent remaining char (max-heap), cooling the previous one.\n\n**Invariant:** after each step, the kept set is optimal for the prefix processed.\n\n**Classroom notes:** Heap invariant: the heap holds the chosen items and its root is the worst offender (largest duration or cost); eviction swaps it for the newcomer and restores the heap in O(log n). Lazy deletion correctness: not used; evictions are eager and immediately remove the item from the kept set. Bucket bound: not applicable. Boundaries: empty input, no eviction needed, tie on worst offender, impossible reorganization.",
       "examples": [
         {
           "title": "Course Schedule III",
@@ -335,9 +350,14 @@
         "undo worst"
       ],
       "mnemonic": "Packing a suitcase by importance, but when it overflows you pull out the bulkiest item already packed.",
-      "palace": "At the packing stall, parcels are loaded by importance until the suitcase overflows, then the bulkiest parcel already packed is swapped out for the newcomer. A priority picker (heap) acts as the undo button, always handing over the worst offender to drop. A warning sign reads 'A greedy order alone fails — keep the right to regret.' The kept set stays optimal for everything packed so far, because dropping the largest frees the most space for the smallest loss."
-,
-      "proof": "A heap is a priority list that always hands you the largest item first, so it acts as an undo button that always finds the worst earlier choice to drop. Swapping that out for the new item never hurts, by an exchange argument. This turns a failing greedy order into an optimal one.",
+      "palace": "At the packing stall, parcels are loaded by importance until the suitcase overflows, then the bulkiest parcel already packed is swapped out for the newcomer. A priority picker (heap) acts as the undo button, always handing over the worst offender to drop. A warning sign reads 'A greedy order alone fails — keep the right to regret.' The kept set stays optimal for everything packed so far, because dropping the largest frees the most space for the smallest loss.",
+      "proof": "A heap is a priority list that always hands you the largest item first, so it acts as an undo button that always finds the worst earlier choice to drop. Swapping that out for the new item never hurts, by an exchange argument. This turns a failing greedy order into an optimal one while keeping the kept set optimal for everything processed so far.",
+      "edges": [
+        "No items fit: the kept set stays empty and the answer is zero.",
+        "All items fit without eviction: the heap only grows and never pops.",
+        "Tie on the worst offender: any of the tied items can be evicted without changing the count.",
+        "Reorganize string impossible: the most frequent count exceeds the rest combined; return an empty string."
+      ],
       "selfcheck": [
         {
           "q": "What does the heap let you do when a new item breaks a limit?",
@@ -380,7 +400,7 @@
         "Sort Array By Parity",
         "H-Index (counting variant)"
       ],
-      "md": "When the key range is bounded by n (frequencies, counts, small integers), skip comparison sorting: bucket[i] = items with key i, then read buckets in order. Top-k frequent = count with hash, bucket by count, read from the top bucket down until k collected.\n\n**Invariant:** bucket index == exact key; reading order == sorted order.",
+      "md": "When the key range is bounded by n (frequencies, counts, small integers), skip comparison sorting: bucket[i] = items with key i, then read buckets in order. Top-k frequent = count with hash, bucket by count, read from the top bucket down until k collected.\n\n**Invariant:** bucket index == exact key; reading order == sorted order.\n\n**Classroom notes:** Heap invariant: not a heap; the invariant is that bucket index equals the exact key, so reading buckets in order gives sorted order. Lazy deletion correctness: not used. Bucket bound: keys must be small nonnegative integers bounded by n (counts, frequencies), which gives O(n) time and O(n) space; for arbitrary keys fall back to comparison sorting. Boundaries: empty input, all identical, k = n, negative or non-integer keys.",
       "examples": [
         {
           "title": "Top K Frequent Elements",
@@ -417,9 +437,14 @@
         "frequency"
       ],
       "mnemonic": "Sorting mail by floor number into pigeonholes, then walking the floors in order.",
-      "palace": "The mail room sorts letters into pigeonholes by floor number, then the postman walks the floors in order, never comparing two letters. A warning sign reads 'Comparison sorting is overkill when the key is a small whole number.' Each pigeonhole's index is the exact count or frequency, so reading top-down gives sorted order in one straight pass. Like the priority picker in other stalls, the key itself chooses the slot."
-,
-      "proof": "Comparison sorting is overkill when keys are small integers. Each item goes into the slot equal to its key, so the bucket index is the exact value. Reading buckets from top to bottom gives sorted order in one straight pass, with no item-to-item comparisons.",
+      "palace": "The mail room sorts letters into pigeonholes by floor number, then the postman walks the floors in order, never comparing two letters. A warning sign reads 'Comparison sorting is overkill when the key is a small whole number.' Each pigeonhole's index is the exact count or frequency, so reading top-down gives sorted order in one straight pass. Like the priority picker in other stalls, the key itself chooses the slot.",
+      "proof": "Comparison sorting is overkill when keys are small integers. Each item goes into the slot equal to its key, so the bucket index is the exact value. Reading buckets from top to bottom gives sorted order in one straight pass, with no item-to-item comparisons, in linear time and space.",
+      "edges": [
+        "Empty input: buckets are empty and the result is empty.",
+        "All elements identical: one bucket holds all of them and reading is trivial.",
+        "Counts exceeding n: impossible because a value can appear at most n times, so n+1 buckets always suffice.",
+        "Negative or non-integer keys: bucket sort does not apply; use comparison sorting instead."
+      ],
       "selfcheck": [
         {
           "q": "Why can bucket sort beat comparison sort here?",

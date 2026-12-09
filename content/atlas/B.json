@@ -21,7 +21,7 @@
         "Search Insert Position",
         "Count of Matches"
       ],
-      "md": "Maintain the invariant **the answer lies in [lo, hi]**. Lower bound: move hi to mid when a[mid] >= x (mid might be the answer); move lo to mid+1 otherwise. Upper bound: move hi to mid when a[mid] > x. Loop while lo < hi; lo == hi is the answer. First/last occurrence = lower/upper bound − 1.\n\n**Invariant:** answer ∈ [lo, hi]; every discarded half is proven answer-free.",
+      "md": "Maintain the invariant **the answer lies in [lo, hi]**. Lower bound: move hi to mid when a[mid] >= x (mid might be the answer); move lo to mid+1 otherwise. Upper bound: move hi to mid when a[mid] > x. Loop while lo < hi; lo == hi is the answer. First/last occurrence = lower/upper bound − 1.\n\n**Invariant:** answer ∈ [lo, hi]; every discarded half is proven answer-free.\n\n**Classroom notes:** Textbook subtlety (paraphrased): binary search demands a sorted input, and many published implementations are wrong in subtle ways; the classic overflow trap is mid = (lo + hi) // 2, fixed by mid = lo + (hi - lo) // 2. Its recurrence T(n) = T(n/2) + O(1) solves to O(log n), far better than the O(n) needed for unsorted data, but sorting itself costs O(n log n), so binary search pays off only across many queries. Proving correctness rests on a loop invariant (the answer stays inside [lo, hi)) and on corner-case tests for empty, single-element, and boundary inputs.",
       "template": {
         "title": "Lower bound (first index with a[i] >= x)",
         "src": "def lower_bound(a, x):\n    lo, hi = 0, len(a)          # hi exclusive: answer may be len(a)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if a[mid] >= x:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo"
@@ -78,7 +78,7 @@
         "first/last position"
       ],
       "mnemonic": "Like a phone book: open the middle, then keep only the half that could hold the name.",
-      "proof": "Because the list is in order, one comparison tells which half cannot contain the answer, so you discard that half. Repeating this leaves a single spot, and each step cuts the remaining work in half. That is why a million items take only about twenty checks.",
+      "proof": "The array is in order, so comparing the middle element with the target proves one half cannot contain the answer: if the middle is already at least the target, every later element is too big, and if it is smaller, every earlier element is too small. Keeping only the half that could still hold the answer repeats until one index remains. Because the remaining range halves each step, even a million items take about twenty checks. The half-open bounds [lo, hi) also cover the case where the answer sits past the last element.",
       "selfcheck": [
         {
           "q": "What does lower bound return?",
@@ -89,7 +89,13 @@
           "a": "The sorted order proves one half cannot contain the answer."
         }
       ],
-      "palace": "In the Observatory Tower, you stand before a giant open phone book on a brass stand, and a bright searchlight slices the pages exactly in half. You guess a name, test whether the middle page is at or before your target, and keep only the half that could hold it, discarding the other half like a warning sign reading 'Do not scan from A to Z.' Each step halves the tower of pages until one name remains, just like the phone-book mnemonic of opening the middle and keeping the half that fits."
+      "palace": "In the Observatory Tower, you stand before a giant open phone book on a brass stand, and a bright searchlight slices the pages exactly in half. You guess a name, test whether the middle page is at or before your target, and keep only the half that could hold it, discarding the other half like a warning sign reading 'Do not scan from A to Z.' Each step halves the tower of pages until one name remains, just like the phone-book mnemonic of opening the middle and keeping the half that fits.",
+      "edges": [
+        "Empty array: lower bound returns 0 (insert at front) and upper bound returns 0.",
+        "Target smaller than all values: both bounds are 0.",
+        "Target larger than all values: both bounds are len(a).",
+        "Duplicates: lower bound points at the first occurrence and upper bound one past the last, so count is upper minus lower."
+      ]
     },
     {
       "id": "B2",
@@ -106,7 +112,7 @@
         "Search in Rotated Sorted Array I/II",
         "Find Minimum in Rotated Sorted Array I/II"
       ],
-      "md": "One half of any midpoint split is always sorted. Identify which (compare a[lo] vs a[mid]), check whether the target lies inside that sorted half's value range, and keep that half; otherwise keep the other. For the minimum: compare a[mid] with a[hi] — if a[mid] > a[hi] the pivot is right, else left (hi = mid). Duplicates break the sorted-half test → shrink hi by 1 in the ambiguous case (worst O(n)).\n\n**Invariant:** target (or pivot) remains in [lo, hi].",
+      "md": "One half of any midpoint split is always sorted. Identify which (compare a[lo] vs a[mid]), check whether the target lies inside that sorted half's value range, and keep that half; otherwise keep the other. For the minimum: compare a[mid] with a[hi] — if a[mid] > a[hi] the pivot is right, else left (hi = mid). Duplicates break the sorted-half test → shrink hi by 1 in the ambiguous case (worst O(n)).\n\n**Invariant:** target (or pivot) remains in [lo, hi].\n\n**Classroom notes:** Textbook subtlety (paraphrased): a rotated sorted array is two contiguous sorted blocks, and the key is that one half is always sorted. Duplicates break the test that identifies the sorted half because equal endpoints make it impossible to tell which side holds the pivot, forcing a one-step shrink. Variants (find target vs. find minimum) compare different pairs (lo vs. mid, or mid vs. hi), and each needs its own corner-case tests for empty, single, and unrotated inputs.",
       "boils": "The list used to be sorted and then got spun around, and now you must find a value or the smallest value. Guessing the wrong half costs the whole list. But at any middle point, one of the two halves still behaves like a sorted list, so one comparison tells you which half to keep and you throw away the other half each step.",
       "story": "Like a deck of cards that got cut and the two halves stacked together: one stack still runs in order, and one peek tells you which one.",
       "when": [
@@ -158,7 +164,7 @@
         "duplicates"
       ],
       "mnemonic": "Like a deck cut and restacked: one stack still runs in order, and one peek tells which one.",
-      "proof": "At any middle point, one of the two halves is still in normal order. Checking whether the target falls inside that ordered half tells you which half to keep. So each step discards one half, keeping the search fast.",
+      "proof": "At any midpoint, at least one of the two halves is still in normal sorted order, because a single rotation splits a sorted array into two sorted pieces. Comparing the left end with the middle reveals which half is sorted. A range check on that sorted half then decides whether the target can lie there; if not, it must be in the other half. For the minimum, comparing mid with hi locates the wrap point, and each step still discards one half.",
       "selfcheck": [
         {
           "q": "How do you tell which half is sorted?",
@@ -169,7 +175,13 @@
           "a": "The sorted-half test becomes ambiguous, so you shrink by one."
         }
       ],
-      "palace": "In the Observatory Tower's card-deck chamber, a giant deck of cards has been cut and restacked, and one half still runs in order while the other wraps around. You peek at the middle, spot which half behaves like a sorted stack, and keep that half while the searchlight throws the other half into shadow. The trap warning sign says 'Never assume the whole deck is sorted - one half is, the other is not.' Like the mnemonic of a deck cut and restacked, one peek tells which stack to follow."
+      "palace": "In the Observatory Tower's card-deck chamber, a giant deck of cards has been cut and restacked, and one half still runs in order while the other wraps around. You peek at the middle, spot which half behaves like a sorted stack, and keep that half while the searchlight throws the other half into shadow. The trap warning sign says 'Never assume the whole deck is sorted - one half is, the other is not.' Like the mnemonic of a deck cut and restacked, one peek tells which stack to follow.",
+      "edges": [
+        "Single element: returns that element or its index.",
+        "No rotation (pivot at 0): behaves like ordinary binary search.",
+        "All duplicates: the sorted-half test becomes ambiguous, so shrink hi by one, giving worst case O(n).",
+        "Target absent: search returns -1; the minimum variant still returns the smallest element."
+      ]
     },
     {
       "id": "B3",
@@ -189,7 +201,7 @@
         "Aggressive Cows",
         "Minimized Maximum of Products"
       ],
-      "md": "The answer is a number in [L, R]. Feasibility is **monotone**: if speed s works, every s' > s works. Binary search the boundary of that predicate; the check is usually a greedy simulation (O(n)). This converts optimization into decision — the single most under-recognized interview pattern.\n\n**Invariant:** predicate(lo−1) = false, predicate(hi) = true; converge to the first true.",
+      "md": "The answer is a number in [L, R]. Feasibility is **monotone**: if speed s works, every s' > s works. Binary search the boundary of that predicate; the check is usually a greedy simulation (O(n)). This converts optimization into decision — the single most under-recognized interview pattern.\n\n**Invariant:** predicate(lo−1) = false, predicate(hi) = true; converge to the first true.\n\n**Classroom notes:** Textbook subtlety (paraphrased): this converts an optimization into a decision problem via a monotone predicate, the single most under-recognized interview pattern. The check is usually a greedy simulation (O(n)), and convergence lands on the first true value, so the invariant is predicate(lo-1) = false and predicate(hi) = true. The predicate must be genuinely monotone; if it is not, binary search is invalid. Care is also needed with overflow in mid and in sums inside the check.",
       "template": {
         "title": "Minimize the maximum (generic)",
         "src": "def min_feasible(L, R, ok):\n    lo, hi = L, R\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if ok(mid):            # monotone: true stays true upward\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n\n# koko: ok(speed) = sum(ceil(p/speed) for p in piles) <= h"
@@ -246,7 +258,7 @@
         "monotone"
       ],
       "mnemonic": "Like finding the smallest pot that holds all the soup: if it fits in one pot, it fits in every bigger pot.",
-      "proof": "The yes/no test is one-way: if a candidate works, every larger one works too, and if it fails, every smaller one fails. So you test the middle candidate and discard half the candidates at once. Each check runs through the whole list once, but the number of candidates shrinks by half each step.",
+      "proof": "The candidate values are ordered, and feasibility is monotone: if a candidate works, every larger one works too, and if it fails, every smaller one fails. Testing the middle candidate therefore proves one entire side of candidates unusable. Repeating leaves the smallest working candidate. Each feasibility check scans the input once, and the number of candidates halves each step.",
       "selfcheck": [
         {
           "q": "What makes the check usable for binary search?",
@@ -257,7 +269,13 @@
           "a": "A greedy simulation of the job for one candidate value."
         }
       ],
-      "palace": "In the Observatory Tower's kitchen lab, a row of pots of every size lines the wall, and a giant halving telescope aims at the middle pot. You guess a capacity, run the job to see if the soup fits, and if it fits you move to smaller pots while if it fails you move to bigger ones; the warning sign reads 'If one pot works, every bigger pot works too.' Like the mnemonic of the smallest pot that holds all the soup, each test throws away half the candidate pots."
+      "palace": "In the Observatory Tower's kitchen lab, a row of pots of every size lines the wall, and a giant halving telescope aims at the middle pot. You guess a capacity, run the job to see if the soup fits, and if it fits you move to smaller pots while if it fails you move to bigger ones; the warning sign reads 'If one pot works, every bigger pot works too.' Like the mnemonic of the smallest pot that holds all the soup, each test throws away half the candidate pots.",
+      "edges": [
+        "Single pile or single package: the answer is that element (the maximum).",
+        "All equal values: any candidate in range may be the answer, but the bounds still converge.",
+        "Upper bound too low: ensure hi is a value that definitely works (for example sum of all, or max element).",
+        "Lower bound already works: the loop returns L immediately."
+      ]
     },
     {
       "id": "B4",
@@ -273,7 +291,7 @@
       "classics": [
         "Median of Two Sorted Arrays"
       ],
-      "md": "Cut both arrays so left parts hold half the elements. A cut is valid when maxLeftA ≤ minRightB and maxLeftB ≤ minRightA. Binary search the cut position in the shorter array; the other cut is forced by the half-size requirement. Adjust using the violated cross-inequality.\n\n**Invariant:** total left size = (m+n+1)//2; search keeps the valid cut inside the range.",
+      "md": "Cut both arrays so left parts hold half the elements. A cut is valid when maxLeftA ≤ minRightB and maxLeftB ≤ minRightA. Binary search the cut position in the shorter array; the other cut is forced by the half-size requirement. Adjust using the violated cross-inequality.\n\n**Invariant:** total left size = (m+n+1)//2; search keeps the valid cut inside the range.\n\n**Classroom notes:** Textbook subtlety (paraphrased): the cut must keep total left size = (m+n+1)//2, and the other cut is then forced. Sentinels represent empty sides cleanly. The cross-validity condition is maxLeftA <= minRightB and maxLeftB <= minRightA, and you adjust by whichever inequality is violated. Common off-by-one errors live in j = (m+n+1)//2 - i and in the even/odd median selection.",
       "boils": "You have two sorted lists and need the middle value of the combined data. Trying every pair of cut positions and re-checking the edges is slow. But once a cut is valid, only one direction of change is possible, so you keep the cut that is too early or too late and narrow the search.",
       "story": "Like slicing two loaves side by side so each loaf's left half stays smaller than the other loaf's right half, moving the knife one way at a time.",
       "when": [
@@ -326,7 +344,7 @@
         "cross check"
       ],
       "mnemonic": "Like slicing two loaves side by side so each left half stays smaller than the other's right half.",
-      "proof": "You need a cut in each array so the left parts hold half the elements. Once you fix one cut, the other is forced by the total size. A cut is valid when every left value is no bigger than the matching right value, and only one direction of fix is possible, so binary search finds it.",
+      "proof": "The combined left half must hold exactly half the elements, so fixing one cut forces the other. A cut is valid when every value on the left of either array is no larger than the corresponding right value. If a left value is too big, moving that cut left can only help; if a right value is too small, moving right helps. Thus one comparison gives a single direction to move, and binary search finds the valid cut.",
       "selfcheck": [
         {
           "q": "Why search only the shorter array?",
@@ -337,7 +355,13 @@
           "a": "When maxLeftA <= minRightB and maxLeftB <= minRightA."
         }
       ],
-      "palace": "In the Observatory Tower's bakery hall, two long loaves of bread sit side by side on a marble table, and a giant knife cuts both at once. You slide the knife until the left pieces together hold half the slices, checking that every left slice is no bigger than the matching right slice; the warning sign reads 'Never cut one loaf alone - the other cut is forced.' Like the mnemonic of slicing two loaves side by side so each left half stays smaller than the other's right half."
+      "palace": "In the Observatory Tower's bakery hall, two long loaves of bread sit side by side on a marble table, and a giant knife cuts both at once. You slide the knife until the left pieces together hold half the slices, checking that every left slice is no bigger than the matching right slice; the warning sign reads 'Never cut one loaf alone - the other cut is forced.' Like the mnemonic of slicing two loaves side by side so each left half stays smaller than the other's right half.",
+      "edges": [
+        "One array empty: the median is the median of the other; sentinels -inf/inf handle the empty side.",
+        "All elements of one array smaller than the other: the cut lands at 0 or at m.",
+        "Odd vs even total length: the median formula differs (single middle vs average of two middle values).",
+        "Duplicates across arrays: the cross inequalities still hold with <=."
+      ]
     },
     {
       "id": "B5",
@@ -356,7 +380,7 @@
         "Single Element in a Sorted Array",
         "Find in Mountain Array"
       ],
-      "md": "On a unimodal shape, comparing a[mid] with a[mid+1] tells you which side contains a peak: rising → peak right; falling → peak left (mid could be it). For single-element-in-pairs, use parity: the first index where the pair alignment breaks has even index; binary search on that parity invariant.\n\n**Invariant:** a peak exists in the kept half (boundary peaks count).",
+      "md": "On a unimodal shape, comparing a[mid] with a[mid+1] tells you which side contains a peak: rising → peak right; falling → peak left (mid could be it). For single-element-in-pairs, use parity: the first index where the pair alignment breaks has even index; binary search on that parity invariant.\n\n**Invariant:** a peak exists in the kept half (boundary peaks count).\n\n**Classroom notes:** Textbook subtlety (paraphrased): a peak always exists because boundary positions count as peaks, which is what makes the search well-defined. The mountain-array version is unimodal. The single-non-duplicate version rests on a parity invariant: the first index where pair alignment breaks is even. The simple neighbor comparison requires adjacent values to differ; with equal neighbors the rule and the invariant must be revisited.",
       "boils": "The question asks where the top of this hill shape is. Walking over every point is slow, but you can halve it. On a shape that only rises and then only falls, comparing two neighbors tells you which side the top is on, so each step can drop half of the range.",
       "story": "Like finding the high point of a trail that only goes up and then only goes down: one glance uphill or downhill tells you which way to walk next.",
       "when": [
@@ -407,7 +431,7 @@
         "parity"
       ],
       "mnemonic": "Like finding the high point of a trail that only goes up then only goes down.",
-      "proof": "On a shape that rises then falls, comparing two neighbors tells you which side the top is on, so you keep that half. For the single element among pairs, the pairing breaks at one spot, and parity tells you which half still has that break. Each step keeps a half that still contains what you seek.",
+      "proof": "On a sequence that only rises then only falls, comparing two neighbors tells which direction the peak lies: if it is still rising, the peak is to the right, otherwise to the left. So one comparison keeps a half that still contains a peak. For pairs, the pairing is aligned before the single element and broken after it, and parity reveals which half contains the break. Each step keeps a half still holding the target.",
       "selfcheck": [
         {
           "q": "How do you know which way to go on a mountain array?",
@@ -418,7 +442,13 @@
           "a": "The first index where pairs stop aligning."
         }
       ],
-      "palace": "In the Observatory Tower's mountain observatory, a rocky trail rises then falls across the floor, and periscopes point at neighboring rocks. You compare two neighboring stones: if the trail still rises, the peak is to the right, and if it falls, the peak is to the left; the warning sign reads 'Do not climb every stone - one glance uphill or downhill halves the path.' Like the mnemonic of finding the high point of a trail that only goes up then only goes down."
+      "palace": "In the Observatory Tower's mountain observatory, a rocky trail rises then falls across the floor, and periscopes point at neighboring rocks. You compare two neighboring stones: if the trail still rises, the peak is to the right, and if it falls, the peak is to the left; the warning sign reads 'Do not climb every stone - one glance uphill or downhill halves the path.' Like the mnemonic of finding the high point of a trail that only goes up then only goes down.",
+      "edges": [
+        "Single element: it is the peak.",
+        "Two elements: the larger one is a peak (boundary peaks count).",
+        "Strictly increasing or strictly decreasing array: an endpoint is a peak.",
+        "Plateaus or equal neighbors: the simple comparison assumes adjacent values differ."
+      ]
     },
     {
       "id": "B6",
@@ -438,7 +468,7 @@
         "Top K Frequent (variant)",
         "Wiggle Sort II (variant)"
       ],
-      "md": "Partition around a pivot (Lomuto/Hoare); the pivot lands at its final sorted index p. If p == k done; else recurse into ONLY the side containing k. Expected linear because the kept side halves on average. Randomize the pivot to defeat adversarial inputs.\n\n**Invariant:** after partition, everything left of p ≤ pivot ≤ everything right; k stays on one side.",
+      "md": "Partition around a pivot (Lomuto/Hoare); the pivot lands at its final sorted index p. If p == k done; else recurse into ONLY the side containing k. Expected linear because the kept side halves on average. Randomize the pivot to defeat adversarial inputs.\n\n**Invariant:** after partition, everything left of p ≤ pivot ≤ everything right; k stays on one side.\n\n**Classroom notes:** Textbook subtlety (paraphrased): partition schemes (Lomuto and Hoare) place the pivot at its final sorted index, and only the side containing k is recursed into. Expected linear time follows from T(n) = T(n/2) + O(n); the worst case O(n^2) occurs on already-sorted input with a fixed pivot. Randomization gives expected O(n) regardless of input. The sort is in-place and not stable; Hoare's scheme is more efficient but trickier to implement correctly.",
       "boils": "The question asks which number sits in a particular position once everything is sorted — the k-th smallest or k-th largest. Sorting the whole list costs far more than you need and hands you far more than you asked for. If you pick one element as judge, the numbers that belong before it and after it get separated at once, and you only keep the side that holds your answer.",
       "story": "Like a talent show where one act judges all the others: after that act everyone is split into above-the-line and below-the-line, and you only visit one group.",
       "when": [
@@ -490,7 +520,7 @@
         "top-k"
       ],
       "mnemonic": "Like a talent show where one act judges all others and you only visit one group.",
-      "proof": "Picking a judge (pivot) splits everything into below and above in one pass, and the pivot lands at its final sorted spot. If that spot is your target, you are done; otherwise only the side containing your target can hold it. On average each step halves the work, so it is fast.",
+      "proof": "Partitioning places the pivot at its final sorted position in one pass, with smaller values on one side and larger values on the other. If that position is the target, you are done. Otherwise the target can only be on the side that contains it, so the other side is discarded. On average each step halves the work, giving linear time; randomizing the pivot avoids adversarial worst cases.",
       "selfcheck": [
         {
           "q": "Why is quickselect faster than sorting for one value?",
@@ -501,7 +531,13 @@
           "a": "Randomizing the pivot."
         }
       ],
-      "palace": "In the Observatory Tower's tournament bracket hall, a giant scoreboard lists every contestant, and one act steps forward as judge. After the judge, everyone splits into above-the-line and below-the-line groups, and you only visit the group holding your target; the warning sign reads 'Do not sort the whole list - only the side with your answer matters.' Like the mnemonic of a talent show where one act judges all others and you only visit one group."
+      "palace": "In the Observatory Tower's tournament bracket hall, a giant scoreboard lists every contestant, and one act steps forward as judge. After the judge, everyone splits into above-the-line and below-the-line groups, and you only visit the group holding your target; the warning sign reads 'Do not sort the whole list - only the side with your answer matters.' Like the mnemonic of a talent show where one act judges all others and you only visit one group.",
+      "edges": [
+        "k out of range: undefined; validate 1 <= k <= n.",
+        "All elements equal: partition places the pivot at hi and recursion terminates.",
+        "Already-sorted input with a fixed pivot: O(n^2) worst case; a random pivot avoids this.",
+        "The input is mutated: copy it first if the caller needs the original."
+      ]
     },
     {
       "id": "B7",
@@ -520,7 +556,7 @@
         "Count of Smaller Numbers After Self",
         "Global Inversions"
       ],
-      "md": "During the merge step, when a right-half element is taken before remaining left-half elements, it forms inversions with ALL of them — add `len(left_remaining)` in O(1). The sort is a byproduct; the counting is the payload. Alternative: Fenwick tree over compressed values (B12).\n\n**Invariant:** cross-inversions are counted exactly when the right element jumps the left remainder.",
+      "md": "During the merge step, when a right-half element is taken before remaining left-half elements, it forms inversions with ALL of them — add `len(left_remaining)` in O(1). The sort is a byproduct; the counting is the payload. Alternative: Fenwick tree over compressed values (B12).\n\n**Invariant:** cross-inversions are counted exactly when the right element jumps the left remainder.\n\n**Classroom notes:** Textbook subtlety (paraphrased): merge combines two sorted subarrays in linear time, and cross-inversions are counted during that merge. The recurrence T(n) = 2T(n/2) + O(n) solves to O(n log n). The sort is stable. Correctness follows by induction on subarray size. An alternative is a Fenwick tree over compressed values, also O(n log n), useful when values are large.",
       "boils": "The question asks how many pairs are out of order — how many times a bigger number stands in front of a smaller one. Checking every pair is far too slow. But while sorting, the moment a value from the right half jumps ahead of the leftovers on the left, you already know it beats all of them, so you count a whole group in a single step.",
       "story": "Like two sorted lists of names: every time you pull a name from the second list, you can immediately count how many names in the first list it outranks.",
       "when": [
@@ -571,7 +607,7 @@
         "count groups"
       ],
       "mnemonic": "Like two sorted name lists: pulling from the second list instantly counts how many first-list names it outranks.",
-      "proof": "While merging two sorted halves, when a right-half value is taken before the left leftovers, it is smaller than all of those leftovers at once. So one step counts a whole group of pairs instead of one. The sort itself is just a byproduct; the counting is the answer.",
+      "proof": "When two halves are each sorted, merging takes the smaller front value. If a right-half value is taken while left values remain, it is smaller than all those remaining left values, so it forms a pair with each of them at once. Thus one merge step counts a whole group of inversions instead of one pair. The sort is only scaffolding; the counts are exact because every cross-pair is counted exactly when its right element jumps.",
       "selfcheck": [
         {
           "q": "When do you add to the count during merge?",
@@ -582,7 +618,13 @@
           "a": "One jump counts many pairs at once."
         }
       ],
-      "palace": "In the Observatory Tower's name hall, two sorted lists of names hang on opposite walls, and a giant elevator shelf merges them. Every time a name from the second list jumps ahead of the leftovers on the first, you instantly count the whole group it outranks; the warning sign reads 'Do not compare every pair - one jump counts many.' Like the mnemonic of two sorted name lists where pulling from the second instantly counts first-list names it outranks."
+      "palace": "In the Observatory Tower's name hall, two sorted lists of names hang on opposite walls, and a giant elevator shelf merges them. Every time a name from the second list jumps ahead of the leftovers on the first, you instantly count the whole group it outranks; the warning sign reads 'Do not compare every pair - one jump counts many.' Like the mnemonic of two sorted name lists where pulling from the second instantly counts first-list names it outranks.",
+      "edges": [
+        "Empty array or single element: zero inversions.",
+        "All increasing: zero inversions; all decreasing: n(n-1)/2 inversions.",
+        "Duplicates: the comparison must follow the problem's rule (strict > vs >=).",
+        "Large counts: use 64-bit integers (Python ints are unbounded)."
+      ]
     },
     {
       "id": "B8",
@@ -604,7 +646,7 @@
         "Boats to Save People",
         "Two Sum (index-free variant)"
       ],
-      "md": "Sorting costs O(n log n) but unlocks converging pointers and greedy pairing. For k-sum: fix k−2 outer loops (with duplicate skipping), then A1 inside. For pairing extremes (boats), lightest+heaviest together is provably safe by exchange argument.\n\n**Invariant:** sorted order makes the pointer decision rule valid (A1).",
+      "md": "Sorting costs O(n log n) but unlocks converging pointers and greedy pairing. For k-sum: fix k−2 outer loops (with duplicate skipping), then A1 inside. For pairing extremes (boats), lightest+heaviest together is provably safe by exchange argument.\n\n**Invariant:** sorted order makes the pointer decision rule valid (A1).\n\n**Classroom notes:** Textbook subtlety (paraphrased): sorting costs O(n log n) but unlocks converging pointers and greedy pairing. For k-sum, fix k-2 outer loops (with duplicate skipping), then apply the two-pointer scan. The two-pointer correctness relies entirely on sortedness. Pairing extremes (boats, cookies) is provably optimal by an exchange argument. Stability of the sort is not required.",
       "boils": "The question asks you to find small groups of numbers that together hit a target — two numbers summing to T, or three summing to zero. Trying every combination means trying every pair, which is far too slow. But once the list is sorted, one pointer at each end can walk inward and rule out whole batches of pairs at a time.",
       "story": "Like two people sliding along a sorted row of cards, one from the left and one from the right, meeting in the middle to find matching pairs.",
       "when": [
@@ -656,7 +698,7 @@
         "greedy pairing"
       ],
       "mnemonic": "Like two people sliding along a sorted row of cards, one from each end, meeting in the middle.",
-      "proof": "Sorting puts equal values together and makes the pointer rule valid. With one pointer at each end, a sum that is too small rules out the left value with every value to its left's right, and a too-big sum rules out the right value with everything to its right. So each comparison discards a whole batch of pairs.",
+      "proof": "Sorting makes equal values adjacent and gives the pointer rule meaning. With pointers at both ends, if their sum is too small, the left value is too small to pair with anything to the left of the right pointer, so moving left up discards a whole row of pairs; the too-big case is symmetric. Each comparison therefore removes many pairs at once, and duplicate skipping avoids repeated triplets. For extreme pairing, pairing lightest with heaviest is safe by an exchange argument.",
       "selfcheck": [
         {
           "q": "Why sort before two pointers?",
@@ -667,7 +709,13 @@
           "a": "Left up when the sum is too small, right down when too big."
         }
       ],
-      "palace": "In the Observatory Tower's card gallery, a long sorted row of cards stretches across the floor, and two searchlights - one at each end - walk inward. When their sum is too small, the left card cannot pair with anything to its right's left, so the left light moves up; when too big, the right light moves down; the warning sign reads 'Do not try every pair - one comparison rules out a whole batch.' Like the mnemonic of two people sliding along a sorted row of cards from each end, meeting in the middle."
+      "palace": "In the Observatory Tower's card gallery, a long sorted row of cards stretches across the floor, and two searchlights - one at each end - walk inward. When their sum is too small, the left card cannot pair with anything to its right's left, so the left light moves up; when too big, the right light moves down; the warning sign reads 'Do not try every pair - one comparison rules out a whole batch.' Like the mnemonic of two people sliding along a sorted row of cards from each end, meeting in the middle.",
+      "edges": [
+        "Fewer than 2 (or 3) elements: no valid group; return empty.",
+        "Duplicates: skip equal values for the fixed element and after a found group to avoid duplicate results.",
+        "Target not achievable: return an empty list.",
+        "Negative numbers: sorting still works and the pointer rule remains valid."
+      ]
     },
     {
       "id": "B9",
@@ -684,7 +732,7 @@
         "Count of Range Sum (BIT alternative)",
         "Sliding Window Median (ordered-set variant)"
       ],
-      "md": "When inserts/deletes interleave with order queries (predecessor, successor, rank), a hash map is useless and re-sorting is O(n log n) per query. A balanced BST / skip list / sorted container keeps order under updates. Python lacks a built-in → use `sortedcontainers.SortedList` if allowed, or bisect+insort (O(n) insert) when n is small, or a Fenwick over compressed coordinates.\n\n**Invariant:** structure always sorted; queries are binary searches over live data.",
+      "md": "When inserts/deletes interleave with order queries (predecessor, successor, rank), a hash map is useless and re-sorting is O(n log n) per query. A balanced BST / skip list / sorted container keeps order under updates. Python lacks a built-in → use `sortedcontainers.SortedList` if allowed, or bisect+insort (O(n) insert) when n is small, or a Fenwick over compressed coordinates.\n\n**Invariant:** structure always sorted; queries are binary searches over live data.\n\n**Classroom notes:** Textbook subtlety (paraphrased): dynamic order queries (predecessor, successor, rank) need a balanced BST, skip list, or sorted container; a hash map cannot answer them. Python lacks a built-in ordered set, so the practical choices are bisect on a list (O(n) insert), sortedcontainers.SortedList, or a Fenwick tree over compressed coordinates. My Calendar only checks predecessor and successor for overlap because intervals are sorted; sliding-window median needs deletion support.",
       "boils": "As numbers keep arriving and leaving, the question asks what is the biggest value smaller than X, or how many values sit below X right now. A plain list has to be re-sorted after every change, and searching it by hand is slow. A structure that stays sorted answers what is near this value in a few steps, even while the data is changing.",
       "story": "Like a library shelf that keeps the books in order even when you add or remove one, so you can find the book just before a given title without flipping the whole shelf.",
       "when": [
@@ -735,7 +783,7 @@
         "sorted structure"
       ],
       "mnemonic": "Like a library shelf that stays in order when you add or remove a book.",
-      "proof": "A plain list must be re-sorted after every change, which is slow. A structure that stays sorted lets you find the value just below or above a given one in a few steps, even as data changes. Each insert or removal keeps the order, so order questions stay fast.",
+      "proof": "A plain list must be re-sorted after every change, which is slow. A structure that stays sorted keeps each insert or removal in order, so finding the value just below or above a given one is a binary search over live data. Counts over ranges are then prefix queries on that same order. Thus order questions stay fast even as data changes.",
       "selfcheck": [
         {
           "q": "Why not just sort a list each time?",
@@ -746,7 +794,13 @@
           "a": "Largest value below X, smallest above X, or k-th smallest."
         }
       ],
-      "palace": "In the Observatory Tower's elevator of sorted shelves, books stay in perfect order even as new ones arrive and old ones leave. You ask for the book just before a given title, and the shelf answers in a few steps; the warning sign reads 'Do not re-sort the whole shelf after every change.' Like the mnemonic of a library shelf that stays in order when you add or remove a book."
+      "palace": "In the Observatory Tower's elevator of sorted shelves, books stay in perfect order even as new ones arrive and old ones leave. You ask for the book just before a given title, and the shelf answers in a few steps; the warning sign reads 'Do not re-sort the whole shelf after every change.' Like the mnemonic of a library shelf that stays in order when you add or remove a book.",
+      "edges": [
+        "Empty structure: predecessor/successor queries return none; handle with sentinels.",
+        "Duplicate inserts: depending on the structure, duplicates may be allowed or rejected.",
+        "Removing a value not present: no-op or error depending on the API.",
+        "Python has no built-in balanced BST: use bisect + insort, sortedcontainers, or a Fenwick tree."
+      ]
     },
     {
       "id": "B10",
@@ -765,7 +819,7 @@
         "Rectangle Area II",
         "Falling Squares"
       ],
-      "md": "Map the n distinct values to ranks 0..n−1 via sorted unique list + dict. All order relationships survive; array-indexed structures (BIT, segment tree, counting) become usable on values up to 10^9.\n\n**Invariant:** rank order == original value order.",
+      "md": "Map the n distinct values to ranks 0..n−1 via sorted unique list + dict. All order relationships survive; array-indexed structures (BIT, segment tree, counting) become usable on values up to 10^9.\n\n**Invariant:** rank order == original value order.\n\n**Classroom notes:** Textbook subtlety (paraphrased): coordinate compression maps values to 0..n-1 via a sorted unique list plus a dict or binary search. It preserves order (rank order == value order) and enables BIT, segment tree, and counting structures on values up to 1e9. It is common in rectangle area, skyline, and falling-squares problems. Only distinct values are ranked; memory is O(n).",
       "boils": "The question asks you to rank these numbers from smallest to largest. The numbers themselves are huge (up to 1000000000), so you cannot make an array as big as the biggest value. But only the order matters, so you replace each value with its position among the sorted distinct values — now everything fits in a small array you can index.",
       "story": "Like giving every runner their place in the finishing order instead of their starting time, so all the numbers fit on a small scoreboard.",
       "when": [
@@ -802,7 +856,7 @@
         "index by value"
       ],
       "mnemonic": "Like giving every runner their finishing place instead of their starting time.",
-      "proof": "Only the order of values matters, not their raw size. Replacing each value with its position among the sorted distinct values keeps the same order but shrinks everything to a small range. Then structures indexed by value, like running totals, fit in memory and stay fast.",
+      "proof": "Only the relative order of values matters, not their raw size. Sorting the distinct values and mapping each to its position preserves that order while shrinking everything to a small consecutive range. Structures indexed by value then fit in memory and run fast. The mapping is a bijection on distinct values, so no order information is lost.",
       "selfcheck": [
         {
           "q": "What is preserved by compression?",
@@ -813,7 +867,13 @@
           "a": "So value-indexed structures fit when values are huge."
         }
       ],
-      "palace": "In the Observatory Tower's scoreboard room, giant starting times fill the wall, but only finishing places fit on the small board. You replace each huge time with its rank among distinct finishers, keeping the same order on a board everyone can read; the warning sign reads 'Do not build an array as big as the biggest value - rank is enough.' Like the mnemonic of giving every runner their finishing place instead of their starting time."
+      "palace": "In the Observatory Tower's scoreboard room, giant starting times fill the wall, but only finishing places fit on the small board. You replace each huge time with its rank among distinct finishers, keeping the same order on a board everyone can read; the warning sign reads 'Do not build an array as big as the biggest value - rank is enough.' Like the mnemonic of giving every runner their finishing place instead of their starting time.",
+      "edges": [
+        "Empty array: returns empty.",
+        "Single distinct value: all ranks are 1.",
+        "All same value: one rank.",
+        "Duplicate values: must map to the same rank; build the map from the set of distinct values."
+      ]
     },
     {
       "id": "B11",
@@ -833,7 +893,7 @@
         "Falling Squares",
         "Count of Range Sum (variant)"
       ],
-      "md": "Binary tree over array intervals: node = aggregate of its segment; children split it. Point update walks one root→leaf path recomputing aggregates; range query decomposes into O(log n) canonical nodes. Lazy propagation defers range updates until a node is visited.\n\n**Invariant:** every node's value equals the aggregate of its interval under all applied updates.",
+      "md": "Binary tree over array intervals: node = aggregate of its segment; children split it. Point update walks one root→leaf path recomputing aggregates; range query decomposes into O(log n) canonical nodes. Lazy propagation defers range updates until a node is visited.\n\n**Invariant:** every node's value equals the aggregate of its interval under all applied updates.\n\n**Classroom notes:** Textbook subtlety (paraphrased): a segment tree is a binary tree over intervals, where each node holds the aggregate of its segment. Point update is O(log n); a range query decomposes into O(log n) canonical nodes. Lazy propagation defers range updates until a node is visited. Build is O(n) and space is O(n) (4n is a safe size). For prefix-style queries a Fenwick tree does the same job with less code.",
       "template": {
         "title": "Iterative point-update segment tree (sum)",
         "src": "class SegTree:\n    def __init__(self, a):\n        self.n = len(a)\n        self.t = [0] * self.n + a[:]          # leaves at [n, 2n)\n        for i in range(self.n - 1, 0, -1):\n            self.t[i] = self.t[2*i] + self.t[2*i+1]\n    def update(self, i, v):\n        i += self.n\n        self.t[i] = v\n        while i > 1:\n            i //= 2\n            self.t[i] = self.t[2*i] + self.t[2*i+1]\n    def query(self, l, r):                    # [l, r)\n        l += self.n; r += self.n; s = 0\n        while l < r:\n            if l & 1: s += self.t[l]; l += 1\n            if r & 1: r -= 1; s += self.t[r]\n            l //= 2; r //= 2\n        return s"
@@ -888,7 +948,7 @@
         "tree"
       ],
       "mnemonic": "Like a table of contents where every line shows the total for everything under it.",
-      "proof": "Storing an answer for every possible stretch would be huge. A tree stores one answer per interval, and each interval's parent combines its children. A change only updates the intervals containing it, and a question reads a handful of nodes. So both updates and questions stay fast.",
+      "proof": "Storing an answer for every possible stretch is too large. A tree stores one aggregate per interval, and each parent combines its children. A change only updates the intervals containing it, walking one path from leaf to root. A range question combines a handful of canonical intervals, so both updates and queries touch only O(log n) nodes.",
       "selfcheck": [
         {
           "q": "What does each node store?",
@@ -899,7 +959,13 @@
           "a": "Only the intervals containing the changed position are updated."
         }
       ],
-      "palace": "In the Observatory Tower's table-of-contents room, every chapter line also shows the total for everything under it. When one page changes, only the lines above it update, and any question reads just a few lines; the warning sign reads 'Do not recompute the whole stretch for every question.' Like the mnemonic of a table of contents where every line shows the total for everything under it."
+      "palace": "In the Observatory Tower's table-of-contents room, every chapter line also shows the total for everything under it. When one page changes, only the lines above it update, and any question reads just a few lines; the warning sign reads 'Do not recompute the whole stretch for every question.' Like the mnemonic of a table of contents where every line shows the total for everything under it.",
+      "edges": [
+        "Single element: the tree has one leaf and the query returns it.",
+        "Empty array: building is not meaningful; handle n = 0.",
+        "Range update (lazy propagation): needed when a whole range is incremented; a point-update tree is insufficient.",
+        "Empty or invalid query range (l > r): return the identity (0 for sum, +inf for min)."
+      ]
     },
     {
       "id": "B12",
@@ -918,7 +984,7 @@
         "Reverse Pairs",
         "Create Sorted Array through Instructions"
       ],
-      "md": "Array where index i stores the sum of a block of length `i & -i` (lowest set bit). Prefix sum jumps down by lowbit; update jumps up by lowbit. Half the code of a segment tree, same asymptotics for prefix-style queries; kth-order-statistic via binary lifting on the tree.\n\n**Invariant:** t[i] covers exactly (i − lowbit(i), i].",
+      "md": "Array where index i stores the sum of a block of length `i & -i` (lowest set bit). Prefix sum jumps down by lowbit; update jumps up by lowbit. Half the code of a segment tree, same asymptotics for prefix-style queries; kth-order-statistic via binary lifting on the tree.\n\n**Invariant:** t[i] covers exactly (i − lowbit(i), i].\n\n**Classroom notes:** Textbook subtlety (paraphrased): in a Fenwick tree, index i stores the sum of the range (i - lowbit(i), i], where lowbit = i & -i. Prefix queries subtract the low bit; updates add the low bit; both are O(log n) with O(n) space. It supports prefix sums and point updates. The kth element can be found by binary lifting. It is not well suited to arbitrary range aggregates such as min/max, since min works only if updates only decrease.",
       "template": {
         "title": "Fenwick tree",
         "src": "class BIT:\n    def __init__(self, n):\n        self.t = [0] * (n + 1)\n    def add(self, i, v):          # 1-based\n        while i < len(self.t):\n            self.t[i] += v\n            i += i & -i\n    def prefix(self, i):\n        s = 0\n        while i > 0:\n            s += self.t[i]\n            i -= i & -i\n        return s\n    def range(self, l, r):\n        return self.prefix(r) - self.prefix(l - 1)"
@@ -973,7 +1039,7 @@
         "BIT"
       ],
       "mnemonic": "Like a running tally kept for blocks of 2, 4, 8, so any stretch's total comes from a few blocks.",
-      "proof": "Summing a prefix from scratch means re-reading it every time. A running-totals tree stores totals for blocks whose sizes are powers of two. Any prefix total is assembled from a few stored blocks, and one change only touches the blocks containing it. It does the same job as a segment tree with less code for prefix-style questions.",
+      "proof": "Summing a prefix from scratch re-reads it every time. A Fenwick tree stores totals for blocks whose sizes are powers of two (the low bit). Any prefix total is the sum of O(log n) stored blocks reached by subtracting the low bit. One change only updates the blocks containing that position by adding the low bit, matching segment-tree asymptotics for prefix queries with less code.",
       "selfcheck": [
         {
           "q": "How is a prefix total computed?",
@@ -984,7 +1050,13 @@
           "a": "Compress values to ranks."
         }
       ],
-      "palace": "In the Observatory Tower's tally room, a running tally is kept for blocks of 2, 4, 8 and so on, and any stretch's total is assembled from a few of those blocks. One change only touches the few blocks that contain it; the warning sign reads 'Do not sum the prefix from scratch each time.' Like the mnemonic of a running tally kept for blocks of 2, 4, 8, so any stretch's total comes from a few blocks."
+      "palace": "In the Observatory Tower's tally room, a running tally is kept for blocks of 2, 4, 8 and so on, and any stretch's total is assembled from a few of those blocks. One change only touches the few blocks that contain it; the warning sign reads 'Do not sum the prefix from scratch each time.' Like the mnemonic of a running tally kept for blocks of 2, 4, 8, so any stretch's total comes from a few blocks.",
+      "edges": [
+        "Index 0: Fenwick trees are 1-based, so index 0 is unused; add 1 to positions.",
+        "Single element: tree size 2 and it works.",
+        "Large values: compress to ranks first.",
+        "Point set (not add): compute delta = new - old, then add the delta."
+      ]
     }
   ]
 }

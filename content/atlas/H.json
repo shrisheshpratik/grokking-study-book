@@ -19,7 +19,7 @@
         "Clone Graph",
         "Graph Valid Tree"
       ],
-      "md": "Adjacency list for sparse graphs and traversal; matrix for dense graphs / O(1) edge checks / Floyd–Warshall; edge list for Kruskal and union-find inputs. Many problems hide the graph: grids (cells=nodes), word ladders (words=nodes), courses (prerequisites=edges), equations (variables=nodes).\n\n**Invariant:** representation preserves exactly the adjacency the problem defines (direction matters!).",
+      "md": "Adjacency list for sparse graphs and traversal; matrix for dense graphs / O(1) edge checks / Floyd–Warshall; edge list for Kruskal and union-find inputs. Many problems hide the graph: grids (cells=nodes), word ladders (words=nodes), courses (prerequisites=edges), equations (variables=nodes).\n\n**Invariant:** representation preserves exactly the adjacency the problem defines (direction matters!).\n\n**Classroom notes:** Representation choice fixes both the complexity of neighbor enumeration and of edge tests. Kruskal needs an edge list sorted by weight; Floyd-Warshall needs a matrix; BFS/DFS need adjacency lists or an implicit neighbor function. When the graph is implicit (grid, word ladder, state space), the neighbor function is the representation and must be total and deterministic. Direction is part of the data: an undirected edge is two directed arcs, and omitting one breaks traversal.",
       "boils": "Are these things connected, and how do I walk through them without missing or repeating a link? The real work is picking a storage layout that makes neighbor walks fast. Sometimes the connections are hidden inside a grid, a word list, or a course list.",
       "story": "Like keeping a contacts list versus a full table: same friendships, but one is far faster for 'who are your friends?'.",
       "when": [
@@ -70,7 +70,13 @@
         "implicit graph"
       ],
       "mnemonic": "Store friendships in a contacts list, not a giant table, unless you need instant edge checks.",
-      "proof": "A neighbor list only stores real links, so walking neighbors touches exactly the links that exist. A table stores every possible link, which wastes space but answers 'are these two connected?' instantly. Pick the layout that makes your needed walk cheapest.",
+      "proof": "A traversal visits each node and edge according to the adjacency it stores, so correctness rests on the representation matching the problem's directedness and weights. An adjacency list enumerates exactly the outgoing neighbors, so DFS/BFS touches each vertex once and each edge once (O(V+E)); a matrix makes edge existence O(1) but costs O(V^2) space; an edge list is the input Kruskal and DSU need. Implicit graphs (grids, word ladders, state spaces) are the same algorithm with neighbors generated on the fly, so no representation is stored at all. The representation must preserve direction: an undirected edge is two directed entries, and omitting one silently changes reachability.",
+      "edges": [
+        "Self-loops and parallel edges: adjacency lists store duplicates; matrices need a count or boolean; decide whether they count as one link or many.",
+        "Disconnected graph: traversal from one source misses other components; an outer loop over all vertices is required.",
+        "Empty graph (no edges): every vertex is its own component; the representation still needs V entries.",
+        "Directed vs undirected: storing only one direction changes reachability and traversal results."
+      ],
       "selfcheck": [
         {
           "q": "When should you use an adjacency matrix instead of a list?",
@@ -102,7 +108,7 @@
         "Clone Graph",
         "Course Schedule (cycle variant)"
       ],
-      "md": "Undirected cycle: visited neighbor that is not your parent. Directed cycle: three colors (white/grey/black) — edge into GREY = back edge = cycle. Bipartite: 2-color during DFS/BFS, conflict = odd cycle. Components: outer loop over unvisited nodes.\n\n**Invariant:** grey set == current recursion path; black == fully explored.",
+      "md": "Undirected cycle: visited neighbor that is not your parent. Directed cycle: three colors (white/grey/black) — edge into GREY = back edge = cycle. Bipartite: 2-color during DFS/BFS, conflict = odd cycle. Components: outer loop over unvisited nodes.\n\n**Invariant:** grey set == current recursion path; black == fully explored.\n\n**Classroom notes:** The three-color invariant (white = undiscovered, grey = on the current recursion path, black = finished) is what makes cycle detection sound: a back edge exists iff there is an edge to a grey vertex. For undirected graphs the parent edge must be ignored, and parallel edges need edge-id handling. Bipartiteness is equivalent to 2-colorability and to having no odd cycle; DFS/BFS 2-coloring decides it in O(V+E).",
       "boils": "Under the story, the question asks: how many separate groups exist, and does any path loop back to itself? It also asks whether the graph can be split into two teams with no edge inside a team. You walk deep down one path first, then backtrack to explore other branches.",
       "story": "Like walking a maze and marking rooms: each unmarked room starts a new wing, and a hallway back to a room you are still in means a loop.",
       "when": [
@@ -153,7 +159,13 @@
         "three colors"
       ],
       "mnemonic": "Like walking a maze and marking rooms: a hallway back to a room you're still in means a loop.",
-      "proof": "DFS explores one whole branch before backtracking, so a neighbor already in your current path means a cycle. Coloring nodes two colors while walking catches an odd cycle, which means the graph cannot be split into two teams. An outer loop over unvisited nodes counts each separate group.",
+      "proof": "DFS colors a vertex white before exploring, grey while on the recursion stack, and black when finished. A grey neighbor means a back edge, hence a cycle in a directed graph; in an undirected graph a visited neighbor that is not the parent is a back/cross edge, hence a cycle. Every vertex is started once by the outer loop, so components are counted exactly once. Two-coloring during the walk assigns opposite colors to endpoints of every tree and cross edge; a conflict (same color on an edge) is an odd cycle, which is exactly non-bipartiteness, since a graph is bipartite iff it has no odd cycle.",
+      "edges": [
+        "Self-loop: a vertex with an edge to itself is a cycle in both directed and undirected cases.",
+        "Disconnected graph: the outer loop must start DFS from every unvisited vertex to count all components.",
+        "Multigraph with parallel edges between the same pair: in undirected DFS the first is a tree edge and the second is a cycle even though it is not a back edge in the simple sense.",
+        "Directed graph with a cross edge to a finished (black) vertex: not a cycle; only grey targets indicate cycles."
+      ],
       "selfcheck": [
         {
           "q": "How do you detect a cycle in an undirected graph during DFS?",
@@ -184,7 +196,7 @@
         "Word Ladder (see H5)",
         "Minimum Height Trees (peeling variant)"
       ],
-      "md": "Queue = frontier; first visit is the shortest distance (unweighted). Multi-source: seed ALL sources at distance 0 (rotting oranges, 01 matrix). 0/1 weights: deque — push 0-edges front, 1-edges back (0-1 BFS). BFS layers also give 'minimum steps' answers directly.\n\n**Invariant:** queue holds nodes in non-decreasing distance; dist set once, never improved.",
+      "md": "Queue = frontier; first visit is the shortest distance (unweighted). Multi-source: seed ALL sources at distance 0 (rotting oranges, 01 matrix). 0/1 weights: deque — push 0-edges front, 1-edges back (0-1 BFS). BFS layers also give 'minimum steps' answers directly.\n\n**Invariant:** queue holds nodes in non-decreasing distance; dist set once, never improved.\n\n**Classroom notes:** BFS shortest-path correctness rests on unit (or 0/1) edge weights and FIFO processing: every vertex is first reached along a shortest path because all edges have equal cost. Multi-source BFS is the same algorithm with several distance-0 seeds. For 0/1 weights, the deque variant preserves the sorted-by-distance property without a priority queue; weights outside {0,1} require Dijkstra.",
       "boils": "Fewest steps from start to target when every step costs the same. It also asks how to spread from many starting points at once, like rotting oranges spreading through a grid. You always handle the closest places first, so the first visit is the shortest.",
       "story": "Like a rumor spreading one layer per day: everyone reached on day d is exactly d steps away.",
       "when": [
@@ -237,7 +249,13 @@
         "queue"
       ],
       "mnemonic": "Like a rumor spreading one layer per day: everyone reached on day d is exactly d steps away.",
-      "proof": "BFS always finishes all nodes at distance d before touching distance d+1, so the first visit is the shortest. Seeding every source at distance 0 spreads them all at once. For 0/1 weights, pushing 0-cost moves to the front keeps the cheapest-first order.",
+      "proof": "BFS processes vertices in non-decreasing distance order: all vertices at distance d are dequeued before any at distance d+1. Therefore the first time a vertex is discovered, the path length is minimal. Multi-source seeding puts every source at distance 0, so the same layer argument applies from all sources at once. For 0-1 BFS, the deque keeps 0-cost edges at the front and 1-cost edges at the back, preserving non-decreasing distance with O(V+E) work (no heap needed) because weights are only 0 or 1.",
+      "edges": [
+        "Disconnected target: remains undiscovered; return -1 or infinity rather than a distance.",
+        "Source equals target: distance 0 with no edges traversed.",
+        "0-1 BFS with a 1-cost edge followed by a 0-cost edge: deque ordering (front for 0, back for 1) keeps distances sorted; a normal queue breaks it.",
+        "Graph with a single vertex and no edges: BFS returns distance 0 for the source."
+      ],
       "selfcheck": [
         {
           "q": "Why is the first BFS visit the shortest path in an unweighted graph?",
@@ -265,7 +283,7 @@
         "Open the Lock",
         "Sliding Puzzle"
       ],
-      "md": "Grow two frontiers (from start and from end), always expand the SMALLER one; stop when they intersect. Branching b, depth d → work drops from b^d to 2·b^(d/2). Requires reversible moves (undirected state graph) and a known target.\n\n**Invariant:** both visited maps hold exact distances from their own source; intersection gives d1+d2.",
+      "md": "Grow two frontiers (from start and from end), always expand the SMALLER one; stop when they intersect. Branching b, depth d → work drops from b^d to 2·b^(d/2). Requires reversible moves (undirected state graph) and a known target.\n\n**Invariant:** both visited maps hold exact distances from their own source; intersection gives d1+d2.\n\n**Classroom notes:** Bidirectional BFS is only valid on undirected (reversible-move) state graphs with a known target. The meet-in-the-middle argument: two depth-d/2 searches cost 2*b^(d/2) versus b^d. Always expand the smaller frontier to keep balance; the first intersection found along shortest paths gives the optimal distance.",
       "boils": "Shortest path, but the space of possible states is huge, so meet in the middle instead of expanding all the way. Grow one search from the start and one from the goal, and stop when they bump into each other. This only works when moves are reversible.",
       "story": "Like two search parties walking toward each other from start and goal and stopping when they bump into each other.",
       "when": [
@@ -317,7 +335,13 @@
         "huge state space"
       ],
       "mnemonic": "Like two search parties walking toward each other and stopping when they bump.",
-      "proof": "Growing two frontiers cuts the work from b^d to about 2 times b^(d/2). It only works when moves are reversible so both searches share the same graph. Always expand the smaller frontier to keep balance.",
+      "proof": "Each frontier expands in increasing distance from its source, so when the two frontiers meet at vertex m, the path length is dist_s(m)+dist_t(m). Because every edge is reversible, the target-side search is a valid forward search from target in the same graph. Expanding the smaller frontier keeps the two sides balanced, giving O(b^(d/2)) instead of O(b^d). The intersection vertex is discovered at its optimal distance from at least one side; combining the two distances yields the shortest path.",
+      "edges": [
+        "Directed (non-reversible) state graph: the two searches use different graphs, so meeting does not imply a valid path.",
+        "Target unreachable: frontiers exhaust without meeting; return no path.",
+        "Start equals target: distance 0, no expansion needed.",
+        "Very small state space: bidirectional overhead may not pay off; plain BFS is simpler."
+      ],
       "selfcheck": [
         {
           "q": "When does bidirectional BFS fail?",
@@ -347,7 +371,7 @@
         "Sliding Puzzle",
         "Bus Routes"
       ],
-      "md": "Define state encoding (string/tuple), neighbor generator (one move), visited set. BFS depth = fewest moves. Word Ladder II (all shortest paths) = BFS building a distance map + DFS backtracking along distance-decreasing edges. Bus routes: state = bus line, not stop.\n\n**Invariant:** visited == states already reached at their optimal depth.",
+      "md": "Define state encoding (string/tuple), neighbor generator (one move), visited set. BFS depth = fewest moves. Word Ladder II (all shortest paths) = BFS building a distance map + DFS backtracking along distance-decreasing edges. Bus routes: state = bus line, not stop.\n\n**Invariant:** visited == states already reached at their optimal depth.\n\n**Classroom notes:** The correctness of state-space BFS rests on two facts: (1) the state encoding is canonical (same configuration implies same key), and (2) every move has unit cost, so BFS layers are optimal depths. The visited set is safe because the first arrival at a state is along a shortest path. Bus Routes is the variant where the state is the bus line, not the stop.",
       "boils": "Fewest moves to reach a target configuration, where each move is a small legal change to the current state. You never repeat a configuration you have already seen. This handles word ladders, lock codes, and sliding puzzles, and every move costs one.",
       "story": "Like turning one lock combination into another by one wheel click at a time, never repeating a combination.",
       "when": [
@@ -399,7 +423,13 @@
         "word ladder"
       ],
       "mnemonic": "Like turning one lock combination into another by one wheel click at a time, never repeating a combination.",
-      "proof": "Encoding a configuration as a string or tuple lets a visited set prevent repeats. BFS depth is the fewest moves because every move costs one. Building a distance map then backtracking finds all shortest paths.",
+      "proof": "Encoding each configuration as a string or tuple makes equality and visited-checking exact. BFS by layers gives the fewest moves because every legal move costs one, so the first time the target configuration is generated it is at minimum depth. The visited set prevents re-expansion; since the first generation is optimal, later generations of the same state can be discarded. For all shortest paths (Word Ladder II), a BFS distance map plus DFS backtracking along edges that decrease distance by exactly one enumerates every shortest path.",
+      "edges": [
+        "Target not in the bank or reachable set: BFS exhausts; return -1 or 0.",
+        "Start equals target: 0 moves.",
+        "Duplicate states in the bank: a set deduplicates them.",
+        "State space too large to enumerate (15-puzzle): plain BFS runs out of memory; bidirectional or IDA* is needed."
+      ],
       "selfcheck": [
         {
           "q": "What prevents revisiting the same state in state-space BFS?",
@@ -430,7 +460,7 @@
         "Max Area of Island",
         "Shortest Bridge"
       ],
-      "md": "Cells = nodes, 4/8 neighbors = edges. Islands = components (DFS/BFS/UF). Boundary-reachability problems run BFS FROM the borders inward (pacific atlantic, surrounded regions) — reverse the direction of thought. Mark visited in-place or with a set; restore only if the problem needs the grid unchanged.\n\n**Invariant:** visited == exactly the cells of the processed region.",
+      "md": "Cells = nodes, 4/8 neighbors = edges. Islands = components (DFS/BFS/UF). Boundary-reachability problems run BFS FROM the borders inward (pacific atlantic, surrounded regions) — reverse the direction of thought. Mark visited in-place or with a set; restore only if the problem needs the grid unchanged.\n\n**Invariant:** visited == exactly the cells of the processed region.\n\n**Classroom notes:** Grid problems are graph problems with an implicit adjacency function (4 or 8 neighbors). In-place marking is safe only if the grid may be mutated; otherwise use a visited set and restore. Border-reachability reverses the search: instead of asking 'can this cell reach the border?' ask 'which cells can the border reach?', which is a multi-source BFS from all border cells. Consistency of the connectivity definition (4 vs 8) must hold across the whole algorithm.",
       "boils": "Regions of connected cells, or reachability from borders, on a 2D board. Each cell is a place and its neighbors are the cells next to it. You mark cells visited so you do not count the same region twice, and border-reachability problems start from the edges and work inward.",
       "story": "Like islands on a map: land cells touch by sides, and flood fill colors each island one color.",
       "when": [
@@ -482,7 +512,13 @@
         "visited in place"
       ],
       "mnemonic": "Like islands on a map: land cells touch by sides, and flood fill colors each island one color.",
-      "proof": "A grid is just a graph where nodes are cells and edges are adjacencies, so components become islands. Marking visited cells in place avoids recounting. For border reachability, start the search from the edges and work inward.",
+      "proof": "A grid is a graph whose vertices are cells and whose edges are adjacencies (4 or 8); therefore connected components of land cells are islands, found by the same DFS/BFS/DSU as any graph. Marking a visited cell (often by overwriting it) ensures each cell is processed once, so each component is counted once. For border reachability (surrounded regions, pacific/atlantic), reversing the search direction—starting from border cells and moving inward—finds exactly the cells that can reach the border, because reachability is transitive along undirected adjacency.",
+      "edges": [
+        "Empty grid: return 0 islands or an empty result.",
+        "All water or all land: one component or none; handle the all-land case without overflow.",
+        "Single row or single column: neighbor checks must not index out of bounds.",
+        "8-connectivity vs 4-connectivity: mixing them changes component counts; pick one and apply consistently."
+      ],
       "selfcheck": [
         {
           "q": "How do you count islands without counting the same one twice?",
@@ -513,7 +549,7 @@
         "Sequence Reconstruction",
         "Sort Items by Groups"
       ],
-      "md": "Kahn: repeatedly remove in-degree-0 nodes; if fewer than V removed → cycle. DFS: post-order reverse. Alien dictionary: derive edges from first differing char of adjacent words (and invalid prefix case). Parallel courses = number of Kahn layers.\n\n**Invariant:** emitted order respects every edge; queue holds exactly the currently-free nodes.",
+      "md": "Kahn: repeatedly remove in-degree-0 nodes; if fewer than V removed → cycle. DFS: post-order reverse. Alien dictionary: derive edges from first differing char of adjacent words (and invalid prefix case). Parallel courses = number of Kahn layers.\n\n**Invariant:** emitted order respects every edge; queue holds exactly the currently-free nodes.\n\n**Classroom notes:** Kahn's algorithm maintains the invariant that the queue contains exactly the vertices whose in-degree (within the remaining graph) is zero. Each removal decrements successors' in-degrees, so an edge u->v is respected because v cannot be removed before u. The cycle test (emitted count < V) is sound because a DAG always has at least one source. DFS post-order gives the same order reversed; either is O(V+E).",
       "template": {
         "title": "Kahn's algorithm",
         "src": "from collections import deque, defaultdict\ndef topo(n, edges):\n    adj = defaultdict(list)\n    indeg = [0] * n\n    for u, v in edges:\n        adj[u].append(v)\n        indeg[v] += 1\n    q = deque(i for i in range(n) if indeg[i] == 0)\n    order = []\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                q.append(v)\n    return order if len(order) == n else []   # [] = cycle"
@@ -569,7 +605,13 @@
         "layers"
       ],
       "mnemonic": "Like course prerequisites: you can only take a course after all its prerequisites, and a cycle means impossible.",
-      "proof": "Removing in-degree-zero nodes one at a time builds an order that respects every dependency. If fewer than all nodes are removed, a cycle exists. Kahn layers count parallel scheduling steps.",
+      "proof": "Kahn repeatedly removes vertices with in-degree 0. A vertex becomes removable exactly when all its predecessors have been removed, so the emitted sequence respects every edge. If fewer than V vertices are removed, the remaining subgraph has every vertex with in-degree at least 1 within it, which implies a directed cycle, so no topological order exists. Parallel scheduling counts Kahn layers: vertices removed in the same round can run concurrently. Alien Dictionary derives edges from the first differing character of adjacent words; an invalid input (a word that is a prefix of a shorter later word) is detected separately.",
+      "edges": [
+        "Cycle in dependencies: Kahn emits fewer than V nodes; return empty or impossible.",
+        "Disconnected graph with multiple components: Kahn still works; zero-in-degree nodes from all components seed the queue.",
+        "Single node with no edges: emitted trivially.",
+        "Alien Dictionary invalid prefix (a word longer than its prefix-identical shorter successor): must return empty before topo sort."
+      ],
       "selfcheck": [
         {
           "q": "How do you detect a cycle with Kahn's algorithm?",
@@ -601,7 +643,7 @@
         "Smallest String With Swaps",
         "Number of Islands II"
       ],
-      "md": "parent[] + rank/size; find with path compression, union by rank. Connectivity queries become same-root checks; merges are O(α(n)). Accounts merge: union emails sharing an account, then group by root. Equations: union equalities, then check inequalities cross-root.\n\n**Invariant:** root identifies the set; compression keeps trees flat.",
+      "md": "parent[] + rank/size; find with path compression, union by rank. Connectivity queries become same-root checks; merges are O(α(n)). Accounts merge: union emails sharing an account, then group by root. Equations: union equalities, then check inequalities cross-root.\n\n**Invariant:** root identifies the set; compression keeps trees flat.\n\n**Classroom notes:** DSU represents a partition into disjoint sets; the root is the set's canonical representative. The invariant is: parent[x] points up the tree to the root, and find with path compression flattens it. Union by rank (or size) keeps depth O(log n) worst case without compression and O(alpha(n)) with it. Same-root after union means the edge was redundant (cycle) in connectivity problems.",
       "template": {
         "title": "DSU with compression + rank",
         "src": "class DSU:\n    def __init__(self, n):\n        self.p = list(range(n))\n        self.r = [0] * n\n    def find(self, x):\n        while self.p[x] != x:\n            self.p[x] = self.p[self.p[x]]   # path halving\n            x = self.p[x]\n        return x\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False                    # already connected (cycle edge)\n        if self.r[ra] < self.r[rb]:\n            ra, rb = rb, ra\n        self.p[rb] = ra\n        if self.r[ra] == self.r[rb]:\n            self.r[ra] += 1\n        return True"
@@ -656,7 +698,13 @@
         "union by rank"
       ],
       "mnemonic": "Like clubs merging: when two clubs join, everyone shares one leader, and asking 'same club?' is just same leader.",
-      "proof": "Each set has one root leader; merging attaches one root under another. Path compression flattens future lookups. Checking same group is just comparing roots, and merges are nearly instant.",
+      "proof": "Initially each element is its own set root. find returns the representative; union attaches one root under another, so two elements are in the same set iff their roots are equal. Path compression makes find amortized nearly constant; union by rank keeps trees shallow, giving O(alpha(n)) per operation. Accounts Merge unions emails sharing an account, so emails in the same merged account share a root; Satisfiability of Equality Equations unions equalities and checks that no inequality has both sides in the same root.",
+      "edges": [
+        "Self-union (a,a): find returns the same root; union returns 'already connected'—treat as a no-op, not a new merge.",
+        "Disconnected elements: each remains its own singleton root.",
+        "Union by rank with path compression: skipping the rank update on union by size still works but loses the O(alpha) bound guarantee in the worst case.",
+        "Redundant connection in a graph with n nodes and n edges: exactly one edge has both endpoints already sharing a root."
+      ],
       "selfcheck": [
         {
           "q": "What does find with path compression do?",
@@ -687,7 +735,7 @@
         "Path with Maximum Probability",
         "Cheapest Flights (unconstrained)"
       ],
-      "md": "Min-heap of (dist, node); pop smallest, relax edges, skip stale entries (dist > recorded). Non-negative weights only. Minimax variants (minimum effort, swim) replace '+' with 'max' in the relaxation — the same algorithm works because max is monotone. Max-probability: max-heap with multiplication.\n\n**Invariant:** popped nodes have final distances; heap may hold stale duplicates.",
+      "md": "Min-heap of (dist, node); pop smallest, relax edges, skip stale entries (dist > recorded). Non-negative weights only. Minimax variants (minimum effort, swim) replace '+' with 'max' in the relaxation — the same algorithm works because max is monotone. Max-probability: max-heap with multiplication.\n\n**Invariant:** popped nodes have final distances; heap may hold stale duplicates.\n\n**Classroom notes:** Dijkstra's correctness depends on non-negative weights: the greedy choice (pop the smallest tentative distance) is safe because no future path through an unprocessed vertex can be cheaper. The heap may hold stale duplicates; the 'if d > dist[u]: continue' guard skips them. Minimax and max-probability variants replace the relaxation operator (+) with max or product while keeping the same heap structure, because the new operator is monotone.",
       "template": {
         "title": "Dijkstra",
         "src": "import heapq\ndef dijkstra(n, adj, src):\n    dist = [float('inf')] * n\n    dist[src] = 0\n    h = [(0, src)]\n    while h:\n        d, u = heapq.heappop(h)\n        if d > dist[u]:\n            continue                # stale\n        for v, w in adj[u]:\n            nd = d + w\n            if nd < dist[v]:\n                dist[v] = nd\n                heapq.heappush(h, (nd, v))\n    return dist"
@@ -744,7 +792,13 @@
         "max probability"
       ],
       "mnemonic": "Like choosing the cheapest toll route: always expand the cheapest known city next, and tolls cannot be negative.",
-      "proof": "A min-heap always gives the cheapest unfinished node, so once popped its distance is final. Relaxing edges updates neighbors only if cheaper. The same idea works with max for minimum effort or product for probability.",
+      "proof": "All edge weights are non-negative, so when a vertex is popped from the min-heap its distance is final: any other path to it would have to go through a vertex with distance at least the current one, plus a non-negative edge, so it cannot be shorter. Relaxation updates a neighbor only when a cheaper path is found. Stale heap entries (distance greater than recorded) are skipped. The same monotonicity holds for minimax (max instead of plus) and for max-probability (product, with a max-heap), because the combining operation is monotone and non-decreasing along paths.",
+      "edges": [
+        "Negative edge weight: a popped vertex's distance can later be improved; Dijkstra gives wrong answers—use Bellman-Ford.",
+        "Disconnected target: distance stays infinity; return -1.",
+        "Source equals target: distance 0.",
+        "Zero-weight edges: allowed and handled correctly; the algorithm still terminates because each pop finalizes one vertex."
+      ],
       "selfcheck": [
         {
           "q": "Why must Dijkstra weights be non-negative?",
@@ -773,7 +827,7 @@
         "Negative Cycle Detection",
         "Currency Arbitrage"
       ],
-      "md": "Relax ALL edges V−1 times; the i-th pass finalizes paths using ≤ i edges — so 'at most K stops' = K+1 passes over a SNAPSHOT of distances (copy per round to avoid cascading). A V-th improvement = negative cycle. BFS-by-layers is the equivalent queue formulation.\n\n**Invariant:** after pass i, dist[v] = best path with ≤ i edges.",
+      "md": "Relax ALL edges V−1 times; the i-th pass finalizes paths using ≤ i edges — so 'at most K stops' = K+1 passes over a SNAPSHOT of distances (copy per round to avoid cascading). A V-th improvement = negative cycle. BFS-by-layers is the equivalent queue formulation.\n\n**Invariant:** after pass i, dist[v] = best path with ≤ i edges.\n\n**Classroom notes:** The snapshot (copy of dist at the start of each round) is what enforces the edge-count budget: without it, a single pass could chain multiple edges and over-count. Bellman-Ford handles negative edges and detects negative cycles; SPFA (queue-based) is the same relaxation with pruning. Complexity O(V*E) versus Dijkstra's O((V+E) log V) is the price for generality.",
       "boils": "Cheapest route with a limit on number of edges or stops, or shortest path when some edges have negative weight, or detect a negative cycle. You relax all edges round by round, copying distances each round so limits are respected. One more round that still improves means a negative cycle exists.",
       "story": "Like finding cheapest flights with at most K stops: each round lets you use one more flight, so copy distances per round to avoid cascading.",
       "when": [
@@ -826,7 +880,13 @@
         "snapshot"
       ],
       "mnemonic": "Like finding cheapest flights with at most K stops: each round lets you use one more flight, so copy distances per round.",
-      "proof": "Each round allows one more edge, so a snapshot copy prevents cascading within a round. After K+1 rounds you have the best within the stop limit. One more improving pass proves a negative cycle.",
+      "proof": "After pass i, dist[v] equals the cheapest path using at most i edges: pass 0 is the source at cost 0; each pass relaxes all edges once, extending paths by one edge. A snapshot copy per round prevents an update from cascading within the same pass, which would violate the 'at most i edges' bound. After V-1 passes all simple paths (at most V-1 edges) are considered. A V-th pass that still improves implies a negative cycle, because a path can then be made arbitrarily cheap by looping.",
+      "edges": [
+        "Positive cycle: no effect on shortest paths; Bellman-Ford still correct.",
+        "Disconnected target: remains infinity.",
+        "Negative cycle reachable from source: distances become negative infinity; detect via the V-th pass.",
+        "K stops with K >= V-1: equivalent to unconstrained shortest path; snapshot still correct."
+      ],
       "selfcheck": [
         {
           "q": "Why copy distances each round in K stops?",
@@ -855,7 +915,7 @@
         "All-Pairs Shortest Paths",
         "Transitive Closure"
       ],
-      "md": "Triple loop k, i, j: dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]) — 'allow k as an intermediate'. Order matters: k outermost. Handles negative edges (no negative cycles); diagonal detects cycles.\n\n**Invariant:** after round k, dist uses intermediates ⊆ {0..k}.",
+      "md": "Triple loop k, i, j: dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]) — 'allow k as an intermediate'. Order matters: k outermost. Handles negative edges (no negative cycles); diagonal detects cycles.\n\n**Invariant:** after round k, dist uses intermediates ⊆ {0..k}.\n\n**Classroom notes:** Floyd-Warshall's triple loop order (k outermost) is essential: it ensures the subpaths dist[i][k] and dist[k][j] are final for intermediates up to k before they are combined. The algorithm computes all-pairs shortest paths in O(V^3) and also transitive closure by replacing min/+ with OR/AND. It is preferred over running Dijkstra V times when V is small or edges are negative.",
       "boils": "Shortest path between every pair of nodes, for small graphs. Allow one more city as a waypoint each round, and after all rounds you have the best route between any two. This also handles reachability between all pairs and negative edges.",
       "story": "Like a distance table between all cities: allow one more city as a waypoint each round.",
       "when": [
@@ -907,7 +967,13 @@
         "triple loop"
       ],
       "mnemonic": "Like a distance table between all cities: allow one more city as a waypoint each round.",
-      "proof": "Each round k allows city k as an intermediate, so after all rounds every pair has its best route. The k loop must be outermost. It also computes reachability with boolean OR.",
+      "proof": "Invariant: after processing intermediate k, dist[i][j] is the shortest path from i to j using intermediate vertices only from {0,...,k}. Base k=-1: direct edges (and 0 on the diagonal). Step k: either the best path does not use k (unchanged) or it goes i to k to j, costing dist[i][k]+dist[k][j] with both subpaths using intermediates subset of {0,...,k-1}. The k loop must be outermost so that when dist[i][k] and dist[k][j] are combined, they already allow k as an intermediate consistently. Negative edges are fine; a negative diagonal after all rounds signals a negative cycle.",
+      "edges": [
+        "Negative cycle: dist[i][i] < 0 after the algorithm; paths through it are unbounded.",
+        "Disconnected pair: distance remains infinity.",
+        "n = 1: trivially 0 on the diagonal.",
+        "Negative edge without negative cycle: handled correctly; Dijkstra would fail here."
+      ],
       "selfcheck": [
         {
           "q": "Why must k be the outermost loop in Floyd-Warshall?",
@@ -937,7 +1003,7 @@
         "Optimize Water Distribution",
         "Connecting Cities With Minimum Cost"
       ],
-      "md": "Kruskal: sort edges, add if it joins two DSU components (skip cycles) until V−1 edges. Prim: grow one tree with a min-heap of crossing edges (Dijkstra-shaped). Virtual node trick: wells vs pipes = connect each house to a 'water source' node with well cost.\n\n**Invariant:** chosen edges form a forest; cut property guarantees each greedy addition is safe.",
+      "md": "Kruskal: sort edges, add if it joins two DSU components (skip cycles) until V−1 edges. Prim: grow one tree with a min-heap of crossing edges (Dijkstra-shaped). Virtual node trick: wells vs pipes = connect each house to a 'water source' node with well cost.\n\n**Invariant:** chosen edges form a forest; cut property guarantees each greedy addition is safe.\n\n**Classroom notes:** The cut property (and cycle property: the heaviest edge on any cycle is never in an MST) are the correctness foundations. Kruskal needs edges sorted and a DSU; Prim needs a min-heap of crossing edges. Both are O(E log E) / O(E log V). MST minimizes total weight of a connecting tree, not pairwise distances—do not confuse with shortest paths.",
       "boils": "Cheapest set of edges that connects all nodes into one tree with no cycles, possibly with a virtual source node. Always add the cheapest edge that joins two separate groups, and stop when everything is connected. This is not about shortest paths between pairs.",
       "story": "Like connecting houses with pipes at minimum total cost: always add the cheapest edge that joins two separate components.",
       "when": [
@@ -989,7 +1055,13 @@
         "virtual node"
       ],
       "mnemonic": "Like connecting houses with pipes at minimum total cost: always add the cheapest edge that joins two separate components.",
-      "proof": "Always adding the cheapest edge that joins two separate groups is safe by the cut property. Stop when V-1 edges connect everything. A virtual source node handles choices like wells versus pipes.",
+      "proof": "Cut property: for any cut (S, V\\S), the minimum-weight edge crossing the cut is safe to add to the MST—there exists an MST containing it. Kruskal considers edges in increasing weight and adds one iff it joins two different components; each added edge is the lightest crossing the cut between its component and the rest, so it is safe. Prim grows one tree and always adds the cheapest edge crossing from the tree to outside, equally safe. After V-1 additions the result is a tree connecting all vertices with minimum total weight. The virtual-source trick turns 'well vs pipe' into an MST edge choice.",
+      "edges": [
+        "Disconnected graph: no spanning tree exists; MST undefined—detect via fewer than V-1 edges added.",
+        "Tie weights: multiple MSTs possible; any is optimal; Kruskal's order among ties determines which.",
+        "Single vertex: MST has 0 edges and cost 0.",
+        "Negative edge weights: MST still well-defined; Kruskal sorts and adds as usual (unlike Dijkstra)."
+      ],
       "selfcheck": [
         {
           "q": "What is the cut property in MST?",
@@ -1017,7 +1089,7 @@
         "Critical Connections (bridge cousin)",
         "Reachability in condensation"
       ],
-      "md": "Kosaraju: DFS finish order, reverse graph, DFS in reverse-finish order → each tree is an SCC. Tarjan: one DFS with discovery/low-link values and an on-stack set; low[u] == disc[u] pops an SCC. Condensation (SCCs as nodes) is a DAG → DP on it.\n\n**Invariant:** low-link = earliest discovery reachable via subtree + one back/cross edge to stack.",
+      "md": "Kosaraju: DFS finish order, reverse graph, DFS in reverse-finish order → each tree is an SCC. Tarjan: one DFS with discovery/low-link values and an on-stack set; low[u] == disc[u] pops an SCC. Condensation (SCCs as nodes) is a DAG → DP on it.\n\n**Invariant:** low-link = earliest discovery reachable via subtree + one back/cross edge to stack.\n\n**Classroom notes:** SCCs partition a directed graph into maximal mutually reachable sets. Kosaraju needs two DFS passes (original then reversed) plus finish order; Tarjan does it in one pass with an explicit stack and low-link values. The condensation (SCCs as nodes) is always a DAG, enabling DP over components. Both run in O(V+E).",
       "boils": "Which nodes can reach each other both ways, and collapse each such group into one node to get a graph with no cycles. Then you can reason about the groups instead of individual nodes. This matters for directed graphs only.",
       "story": "Like friend circles where everyone can reach everyone: compress each circle to one dot, then connections between circles have no cycles.",
       "when": [
@@ -1069,7 +1141,13 @@
         "condensation DAG"
       ],
       "mnemonic": "Like friend circles where everyone can reach everyone: compress each circle to one dot.",
-      "proof": "SCCs are groups with mutual reachability in directed graphs. Kosaraju uses finish order on the original graph then DFS on the reversed graph. Condensing SCCs gives a graph with no cycles for DP.",
+      "proof": "Kosaraju: the first DFS records vertices in order of finishing time. In the reversed graph, a DFS started from the vertex with the latest finish time cannot leave its SCC, because any edge leaving the SCC would have been explored and would have produced a later finish time in the source SCC—contradiction. Thus each second-pass tree is exactly one SCC. Tarjan's single-pass version uses discovery time and low-link (earliest discovery reachable via subtree plus one back/cross edge to a vertex on the stack); a vertex whose low equals its discovery is an SCC root, and popping the stack yields that SCC. Condensing SCCs yields a DAG.",
+      "edges": [
+        "Single vertex with no edges: it is its own SCC.",
+        "Already strongly connected whole graph: one SCC.",
+        "Disconnected graph: SCCs are computed per weak component; condensation has multiple sources.",
+        "Self-loop on a vertex: does not change its SCC (it was already in it)."
+      ],
       "selfcheck": [
         {
           "q": "What is the condensation of a directed graph?",
@@ -1097,7 +1175,7 @@
         "Articulation Points",
         "Min Steps to Disconnect Graph"
       ],
-      "md": "Tarjan low-link: edge (u,v) is a bridge iff low[v] > disc[u] (no back edge from v's subtree reaches u or above). Articulation: non-root u with a child v where low[v] ≥ disc[u]; root with ≥ 2 DFS children. Skip the parent edge correctly (by edge id for multigraphs).\n\n**Invariant:** low[v] > disc[u] ⇔ removing (u,v) separates v's subtree.",
+      "md": "Tarjan low-link: edge (u,v) is a bridge iff low[v] > disc[u] (no back edge from v's subtree reaches u or above). Articulation: non-root u with a child v where low[v] ≥ disc[u]; root with ≥ 2 DFS children. Skip the parent edge correctly (by edge id for multigraphs).\n\n**Invariant:** low[v] > disc[u] ⇔ removing (u,v) separates v's subtree.\n\n**Classroom notes:** The low-link invariant is low[v] = min(disc[v], min low[child], min disc[w] for back edge v->w). Bridge condition low[v] > disc[u] and articulation condition low[v] >= disc[u] differ by strictness: a back edge reaching exactly u keeps connectivity for bridges (>) but not for articulation (>=, because u itself can still be removed). Handle multigraphs by edge id.",
       "boils": "Which single edge or node, if removed, disconnects the graph? You check whether any subtree has no back edge reaching above its parent. This finds the weak points in a network, and you must skip the parent edge correctly when there are multiple edges.",
       "story": "Like a bridge whose removal splits a city in two: check if any subtree has no back edge reaching above.",
       "when": [
@@ -1149,7 +1227,13 @@
         "Tarjan"
       ],
       "mnemonic": "Like a bridge whose removal splits a city in two: check if any subtree has no back edge reaching above.",
-      "proof": "An edge is a bridge when its child subtree has no back edge reaching the parent or above. A node is an articulation point when a child cannot reach above it. Skip the parent edge by id in multigraphs.",
+      "proof": "In Tarjan DFS, disc[u] is discovery time and low[u] is the earliest discovery reachable from u's subtree using tree edges plus at most one back edge. An edge (u,v) (tree edge) is a bridge iff low[v] > disc[u]: v's subtree has no back edge reaching u or above, so removing (u,v) separates it. A non-root u is an articulation point iff some child v has low[v] >= disc[u]; the root is one iff it has at least 2 DFS children. In multigraphs the parent edge must be skipped by edge id, not by vertex, otherwise parallel edges are misclassified.",
+      "edges": [
+        "Multigraph with parallel edges between u and v: neither is a bridge; skip parent edge by id, not by vertex.",
+        "Disconnected graph: run DFS from every unvisited vertex; bridges and articulation points are per component.",
+        "Single vertex or single edge: an edge in a 2-vertex graph is a bridge; no articulation point.",
+        "Graph with a back edge forming a cycle: edges on that cycle are not bridges."
+      ],
       "selfcheck": [
         {
           "q": "When is edge (u,v) a bridge?",
@@ -1177,7 +1261,7 @@
         "Valid Arrangement of Pairs",
         "Cracking the Safe (de Bruijn variant)"
       ],
-      "md": "Directed Euler path exists iff degree balance: all equal except start (+1) and end (−1). Hierholzer: DFS consuming edges (pop from adjacency), append node on the way OUT; reverse the result. Lexicographic itinerary: sort adjacency descending and pop from the end.\n\n**Invariant:** post-order append records nodes after all their outgoing edges are used.",
+      "md": "Directed Euler path exists iff degree balance: all equal except start (+1) and end (−1). Hierholzer: DFS consuming edges (pop from adjacency), append node on the way OUT; reverse the result. Lexicographic itinerary: sort adjacency descending and pop from the end.\n\n**Invariant:** post-order append records nodes after all their outgoing edges are used.\n\n**Classroom notes:** Hierholzer's post-order append records a vertex only after all its outgoing edges are consumed, so reversing yields a valid Euler trail. The degree-balance check (start +1, end -1, rest 0) is both necessary and sufficient for directed graphs. For undirected graphs, balance means even degrees except at most two odd-degree vertices. Complexity O(V+E) with adjacency as stacks.",
       "boils": "Can you traverse every edge exactly once, and in what order? This is possible only if degree counts balance: all even except start and end. You walk and consume edges, then reverse the recorded order to get the route. This handles itineraries and ticket chains.",
       "story": "Like using every road exactly once on a trip: possible only if every city has an even number of roads, except the start and end cities.",
       "when": [
@@ -1229,7 +1313,13 @@
         "itinerary"
       ],
       "mnemonic": "Like using every road exactly once on a trip: possible only if every city has an even number of roads, except start and end.",
-      "proof": "A directed Euler path needs balanced degrees: start +1, end -1, rest 0. Hierholzer walks consuming edges and records nodes on exit, then reverses. Lexicographic order uses sorted adjacency popped from the end.",
+      "proof": "A directed Euler path uses every edge once. Degree balance is necessary: every intermediate vertex has equal in/out degree; the start has one more out than in, the end one more in than out. It is also sufficient (Euler's theorem). Hierholzer's algorithm removes cycles greedily: DFS consumes edges and appends a vertex when it has no outgoing edges left; reversing gives an Euler trail because each maximal cycle is spliced into the trail at the vertex where it was entered. Lexicographic order is achieved by sorting adjacency descending and popping from the end.",
+      "edges": [
+        "Degree imbalance beyond start/end: no Euler path exists.",
+        "Disconnected edges (graph not weakly connected on used edges): no Euler path even with balanced degrees.",
+        "Euler circuit (start equals end): all degrees balanced; Hierholzer still works.",
+        "Lexicographic tie: sort adjacency descending and pop from end to get the smallest lexicographic route."
+      ],
       "selfcheck": [
         {
           "q": "What degree balance is needed for a directed Euler path?",
@@ -1258,7 +1348,7 @@
         "Assignment problems",
         "Project selection / closure (flow)"
       ],
-      "md": "Recognize the shape: two sides with compatibility edges, maximize pairs → augmenting-path matching (Kuhn) or Hopcroft–Karp. 'Select items with prerequisites, maximize profit' → min-cut closure. Rare in interviews; know the reduction and the library-level algorithm names, implement only if asked.\n\n**Invariant:** augmenting path flips matched/unmatched edges, increasing matching by exactly 1.",
+      "md": "Recognize the shape: two sides with compatibility edges, maximize pairs → augmenting-path matching (Kuhn) or Hopcroft–Karp. 'Select items with prerequisites, maximize profit' → min-cut closure. Rare in interviews; know the reduction and the library-level algorithm names, implement only if asked.\n\n**Invariant:** augmenting path flips matched/unmatched edges, increasing matching by exactly 1.\n\n**Classroom notes:** This is awareness-level: recognize the shape (two sides plus compatibility, or selection with prerequisites) and the library algorithms (Kuhn/Hopcroft-Karp for matching, Dinic for flow, Hungarian for assignment, min-cut for closure). Implement only when asked. Augmenting-path (Berge) and max-flow min-cut theorems are the correctness foundations.",
       "boils": "Maximum number of pairs or assignments between two sides, or max profit selection with prerequisites. Find the largest set of non-overlapping compatible pairs. This comes up rarely in interviews; know the idea and library names, and implement only if asked. An augmenting path flips matched and unmatched edges to grow the matching by one.",
       "story": "Like matching workers to jobs by compatibility: find largest set of non-overlapping pairs.",
       "when": [
@@ -1310,7 +1400,13 @@
         "min-cut"
       ],
       "mnemonic": "Like matching workers to jobs by compatibility: find largest set of non-overlapping pairs.",
-      "proof": "Each augmenting path flips matched and unmatched edges to grow the matching by one. Kuhn tries this for each left node. Project selection with prerequisites reduces to min-cut.",
+      "proof": "Kuhn's algorithm finds an augmenting path (alternating matched and unmatched edges) from an unmatched left vertex; flipping it increases the matching by exactly one. By Berge's theorem, a matching is maximum iff no augmenting path exists, so trying augmenting paths for every left vertex yields a maximum matching. Project selection with prerequisites reduces to min-cut: include a project iff its profit is positive after considering closure constraints.",
+      "edges": [
+        "Left side larger than right side: perfect matching impossible; maximum is at most right side size.",
+        "No compatibility edges: matching is 0.",
+        "Disconnected bipartite graph: matching computed per component; total is the sum.",
+        "Flow with negative capacities: invalid input; min-cut reductions assume non-negative profits."
+      ],
       "selfcheck": [
         {
           "q": "What does an augmenting path do to matching size?",

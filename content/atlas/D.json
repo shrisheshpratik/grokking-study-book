@@ -3,13 +3,709 @@
   "name": "Recursion, Backtracking & Subsets",
   "blurb": "Choose â†’ recurse â†’ undo. The art is in dedup rules, pruning, and knowing when the exponential cost is the intended cost.",
   "patterns": [
-    { "id": "D1", "cue": "List every subset by doubling your answer list for each new item.", "keys": ["power set", "iterative", "doubling", "no recursion"], "mnemonic": "Start with one empty basket; every new item either stays out or joins a copy of every basket so far.","palace": "In a long walk-in wardrobe, you start with one empty hanger rack. For each new garment, you either leave it out or hang a copy on every rack so far, doubling the racks down the aisle. Chalk on the floor counts them: after i garments there are exactly 2^i racks, each holding one subset. A warning sign at the door reads: the output is huge on purpose, since 2^n outfits is the real answer count, so only small wardrobes fit.", "proof": "Each step doubles the list because every old subset can either include the new item or not. After processing i items you have exactly all 2^i subsets of those items, so nothing is missing and nothing repeats. The big output is unavoidable because there really are 2^n subsets.", "selfcheck": [{"q": "What do you start with before adding any item?", "a": "A list containing one empty subset."}, {"q": "Why is the large output acceptable?", "a": "Because there truly are 2^n subsets, so listing them all costs that much."}], "name": "Cascading / iterative subsets", "trigger": "all subsets / power set without recursion", "modules": ["subsets"], "complexity": ["O(n Â· 2^n) time", "O(n Â· 2^n) space"], "classics": ["Subsets", "Subsets II (with dedup)", "Letter Combinations (variant)"], "md": "Start with [[]]; for each element, double the list by appending element-added copies of every existing subset. Iterative, no stack, easy to reason about; the output size nÂ·2^n is inherent.\n\n**Invariant:** after processing i elements, the list holds exactly all 2^i subsets of the prefix.", "boils": "The question secretly asks you to list every possible group you can make from the items. There can be 2^n groups, so the big output is unavoidable and is the intended cost when the input is tiny. You grow the answer: start with one empty group, then for each item copy every group and add the item to the copy.", "story": "Like growing a family tree: each new person either joins an existing group or starts a new branch, and you keep both versions.", "when": ["The question says list ALL subsets / power set.", "n is tiny (about 20 or less) because output is 2^n.", "Duplicates may exist and answers must be unique.", "No recursion or stack is wanted."], "looks": ["Given an array of distinct integers, return all possible subsets.", "Given a set with duplicates, return all unique subsets.", "Print every subset of a given set of characters."] ,"examples":[{"title":"Subsets","difficulty":"Medium","ask":"Given an array of distinct integers, return all possible subsets (the power set).","walk":["Start with one subset: the empty set.","For each number, every existing subset can either include it or not, so copy each subset and add the number.","Doubling the list each step builds all 2^n subsets without recursion.","The output size is unavoidable, so this is optimal."],"code":"def subsets(nums):\n    res = [[]]\n    for x in nums:\n        res += [s + [x] for s in res]\n    return res","complexity":"O(n * 2^n) time, O(n * 2^n) space","why":"After processing i elements, the list holds exactly all 2^i subsets of the prefix, so doubling is safe and complete."},{"title":"Subsets II","difficulty":"Medium","ask":"Given an array that may contain duplicates, return all unique subsets.","walk":["Sort first so duplicates are adjacent.","Iterate; when the current value equals the previous, only extend the subsets created in the previous step.","This avoids generating the same subset twice without a set.","Otherwise extend every existing subset."],"code":"def subsetsWithDup(nums):\n    nums.sort()\n    res = [[]]\n    prev_len = 0\n    for i, v in enumerate(nums):\n        start = prev_len if (i > 0 and v == nums[i-1]) else 0\n        prev_len = len(res)\n        for j in range(start, len(res)):\n            res.append(res[j] + [v])\n    return res","complexity":"O(n * 2^n) time, O(n * 2^n) space","why":"Extending only the newest subsets when a duplicate appears forbids choosing the second copy before the first, killing duplicate branches."}]},
-    { "id": "D2", "cue": "Sort first, then skip a value equal to the previous one at the same tree level.", "keys": ["dedup", "sort first", "skip equal", "backtrack"], "mnemonic": "Treat identical twins as one person in line: always pick the first twin before thinking about the second.","palace": "You stand before clothing racks sorted by color so identical twins hang side by side. At each rack you chalk take and recurse deeper, then erase the chalk when you backtrack. The dedup rule: at the same rack level, skip a twin matching the previous twin; you may only pick the first twin before considering the second. A chalkboard on the wall warns: forget to erase chalk and the same outfit is listed twice.", "proof": "Sorting puts duplicates next to each other so you can spot them. At the same depth you skip a value equal to the previous one, which stops you from picking a copy before its original. This removes whole duplicate branches without needing a set to clean up later. Undoing each choice with pop keeps the path honest.", "selfcheck": [{"q": "What must you do before dedup backtracking?", "a": "Sort the array so duplicates are adjacent."}, {"q": "When do you skip a duplicate value?", "a": "When it equals the previous value at the same tree depth."}], "name": "Backtracking subsets + dedup", "trigger": "subsets/combinations with duplicates; combination sum II/III", "modules": ["subsets", "backtracking"], "complexity": ["O(n Â· 2^n) time", "O(n) stack"], "classics": ["Subsets II", "Combinations", "Combination Sum II/III"], "md": "DFS over 'take / skip' or 'start-index loop'. With duplicates: **sort first**, and at the same tree depth skip a value equal to the previous one (`if i > start and a[i] == a[i-1]: continue`) â€” this forbids choosing the second copy before the first, killing duplicate branches without a set.\n\n**Invariant:** each distinct multiset is generated exactly once; path always non-decreasing in index.", "template": { "title": "Subsets with duplicates", "src": "def subsets_dup(a):\n    a.sort()\n    res, path = [], []\n    def dfs(start):\n        res.append(path[:])\n        for i in range(start, len(a)):\n            if i > start and a[i] == a[i-1]:\n                continue          # same depth, same value\n            path.append(a[i])\n            dfs(i + 1)\n            path.pop()\n    dfs(0)\n    return res" }, "boils": "The question secretly asks you to list every unique group when items can repeat. Listing everything then removing duplicates wastes work. Sort first, then at each level skip a value that equals the previous one at that same level, so you never pick a copy before its original. This prunes whole duplicate branches.", "story": "Like choosing team members from a bag where identical twins are indistinguishable: pick the first twin before considering the second, or you list the same team twice.", "when": ["Duplicates exist but answers must be unique.", "The question says list all subsets or combinations.", "n is small (about 20 or less).", "Order within each answer does not matter."], "looks": ["Given an array with duplicate numbers, return all unique subsets.", "Find all unique combinations that sum to a target (no reuse).", "List all combinations of k numbers chosen from 1..n."] ,"examples":[{"title":"Subsets II","difficulty":"Medium","ask":"Given an array that may contain duplicates, return all unique subsets using backtracking.","walk":["Sort the array so duplicates are adjacent.","DFS from a start index; at each level append a copy of the current path.","Skip a value equal to the previous one at the same depth to avoid duplicate branches.","Append, recurse, then pop to undo."],"code":"def subsetsWithDup(nums):\n    nums.sort()\n    res, path = [], []\n    def dfs(start):\n        res.append(path[:])\n        for i in range(start, len(nums)):\n            if i > start and nums[i] == nums[i-1]:\n                continue\n            path.append(nums[i])\n            dfs(i + 1)\n            path.pop()\n    dfs(0)\n    return res","complexity":"O(n * 2^n) time, O(n) stack","why":"Each distinct multiset is generated exactly once because the path stays non-decreasing in index and duplicates are skipped at the same depth."},{"title":"Combination Sum II","difficulty":"Medium","ask":"Given candidates that may contain duplicates and a target, find all unique combinations that sum to the target with no reuse.","walk":["Sort candidates so duplicates are adjacent and you can prune by size.","DFS with a start index; when the remaining target is zero, record the path.","Skip duplicates at the same level and break when a candidate exceeds the remainder.","Undo each choice with pop."],"code":"def combinationSum2(candidates, target):\n    candidates.sort()\n    res, path = [], []\n    def dfs(start, remaining):\n        if remaining == 0:\n            res.append(path[:]); return\n        for i in range(start, len(candidates)):\n            if i > start and candidates[i] == candidates[i-1]:\n                continue\n            if candidates[i] > remaining:\n                break\n            path.append(candidates[i])\n            dfs(i + 1, remaining - candidates[i])\n            path.pop()\n    dfs(0, target)\n    return res","complexity":"O(n * 2^n) time, O(n) stack","why":"The dedup skip rule forbids choosing a duplicate before its first copy at the same level, so each distinct multiset appears once."}]},
-    { "id": "D3", "cue": "Fix positions one at a time by swapping a candidate in, or track used items, then undo.", "keys": ["permutations", "swap", "used array", "undo"], "mnemonic": "Arrange people in a line by deciding who stands first, then second, erasing and retrying when stuck.","palace": "In the maze of racks, you fix one person's spot at a time, deciding who stands first, then second, swapping them into place. A used chalk mark tags each person already placed; when a dead end appears you erase and retry. Identical twins need the rule: skip a twin whose earlier copy is unchalked at this level. A warning sign reads: n factorial grows fast, so only tiny lines of about 8 to 10 fit through the maze.", "proof": "You build orderings position by position, trying each available item at the next spot. Undoing each choice restores the remaining items so the next candidate can be tried. With duplicates you skip equal values whose earlier copy is unused, preventing the same ordering twice.", "selfcheck": [{"q": "What are two common ways to generate permutations?", "a": "Swap-based fixing positions, or a used array tracking chosen items."}, {"q": "How do you avoid duplicate permutations?", "a": "Skip equal values whose previous copy is unused at the same depth."}], "name": "Permutations (swap / used[])", "trigger": "all permutations; permutations II; next permutation; permutation sequence", "modules": ["backtracking", "subsets"], "complexity": ["O(n Â· n!) time", "O(n) stack"], "classics": ["Permutations I/II", "Next Permutation", "Permutation Sequence", "Letter Case Permutation"], "md": "Two styles: swap-based (fix position i by swapping each candidate into it) or used[]-based (append any unused element). Duplicates: sort + skip equal values whose previous copy is unused at this depth. Next Permutation is a separate O(n) scan: find rightmost ascent, swap with rightmost larger, reverse suffix.\n\n**Invariant:** positions < i are fixed; the suffix holds exactly the remaining multiset.", "boils": "The question secretly asks you to list every possible ordering of all items. There are n! orderings, so the huge output is the intended cost when the list is small. Fix positions one at a time by swapping a candidate into place, or track which items are used, then undo each choice to try the next.", "story": "Like arranging people in a line: decide who stands first, then second, and so on, erasing and trying the next candidate when a dead end appears.", "when": ["The question says list ALL permutations or orderings.", "n is tiny (about 8-10 or less) because output is n!.", "Duplicates may exist and answers must be unique.", "You may also need the next permutation in linear time."], "looks": ["Given distinct numbers, return all possible permutations.", "Given numbers with duplicates, return all unique permutations.", "Find the next lexicographic permutation of an array."] ,"examples":[{"title":"Permutations","difficulty":"Medium","ask":"Given an array of numbers, return all possible permutations.","walk":["Track which indices are already used.","When the path length equals n, record a copy.","Try every unused index; append, recurse, then undo.","Skip equal values whose previous copy is unused to avoid duplicates."],"code":"def permute(nums):\n    nums.sort()\n    res, path, used = [], [], [False] * len(nums)\n    def dfs():\n        if len(path) == len(nums):\n            res.append(path[:]); return\n        for i in range(len(nums)):\n            if used[i]:\n                continue\n            if i > 0 and nums[i] == nums[i-1] and not used[i-1]:\n                continue\n            used[i] = True\n            path.append(nums[i])\n            dfs()\n            path.pop()\n            used[i] = False\n    dfs()\n    return res","complexity":"O(n * n!) time, O(n) stack","why":"Positions before i are fixed and the suffix holds exactly the remaining multiset, so each undo restores the invariant."},{"title":"Next Permutation","difficulty":"Medium","ask":"Rearrange an array into the next lexicographically greater permutation in place.","walk":["Scan from the right for the first ascent where nums[i] < nums[i+1].","If none exists, reverse the whole array to the smallest order.","Otherwise swap nums[i] with the smallest larger value to its right.","Reverse the suffix after i to make it the smallest possible."],"code":"def nextPermutation(nums):\n    n = len(nums)\n    i = n - 2\n    while i >= 0 and nums[i] >= nums[i+1]:\n        i -= 1\n    if i >= 0:\n        j = n - 1\n        while nums[j] <= nums[i]:\n            j -= 1\n        nums[i], nums[j] = nums[j], nums[i]\n    nums[i+1:] = reversed(nums[i+1:])","complexity":"O(n) time, O(1) space","why":"The suffix is always in non-increasing order, so reversing it yields the smallest arrangement and preserves the fixed prefix."}]},
-    { "id": "D4", "cue": "Try groups that add to the target, reusing or not based on the rule, and undo each choice.", "keys": ["combination sum", "reuse", "single-use", "prune"], "mnemonic": "Like making change: add a coin, recurse on the rest, and undo when you overshoot.","palace": "At the split-ribbon cutting table, you try adding a coin, recurse on the rest, and undo when you overshoot the target. Reuse allowed means stay at the same ribbon; single-use means move to the next. Candidates sorted by size let you stop early when a ribbon exceeds the remainder. A chalk notebook on the table holds already-computed answer counts when only the total matters and order counts.", "proof": "You try each candidate in order so combinations stay sorted and avoid duplicates. Reuse is allowed by recursing at the same index; single use moves to the next index. Sorting lets you stop early when a candidate exceeds the remaining target. If only a count is asked and order matters, use a table of already computed answers instead.", "selfcheck": [{"q": "How do you allow reusing a candidate?", "a": "Recurse with the same start index."}, {"q": "When should you use a table instead of listing groups?", "a": "When only a count is asked and order matters."}], "name": "Combination sum family", "trigger": "candidates summing to target; reuse allowed vs single-use; count vs list", "modules": ["backtracking", "dynamic-programming"], "complexity": ["exponential to list", "O(nÂ·target) to count (DP)"], "classics": ["Combination Sum I/II/III/IV"], "md": "Reuse allowed â†’ recurse with same start index; single-use â†’ start+1; duplicates â†’ D2 skip rule. If only the COUNT is asked (Combination Sum IV), order matters â†’ it is a DP (unbounded knapsack permutation count), not backtracking.\n\n**Invariant:** path sum â‰¤ target (prune when exceeding, after sorting); candidates considered in non-decreasing index order.", "boils": "The question secretly asks which groups of candidates add up to a target. Reuse allowed means you may stay at the same item; single-use means move forward; duplicates need the skip rule from the dedup pattern. If only the count is asked and order matters, use a notebook of answers already computed instead of listing groups.", "story": "Like making change with coins: try adding a coin, recurse on the remaining amount, and undo when you overshoot.", "when": ["The question asks for combinations (not permutations) summing to a target.", "Reuse allowed vs single-use is stated.", "n and target are small enough to try every group.", "Only a count is asked, so use a table of already-computed answers instead."], "looks": ["Given candidates and a target, find all unique combinations that sum to target (reuse allowed).", "Find combinations that sum to target with no reuse and no duplicates.", "How many ways can you make amount T with given coins (order matters)?"] ,"examples":[{"title":"Combination Sum","difficulty":"Medium","ask":"Given candidates and a target, find all unique combinations that sum to the target where each candidate may be reused.","walk":["Sort candidates so you can prune when a value exceeds the remainder.","DFS with a start index; when the remainder is zero, record the path.","Recurse with the same start index to allow reuse of the same candidate.","Undo each choice with pop."],"code":"def combinationSum(candidates, target):\n    candidates.sort()\n    res, path = [], []\n    def dfs(start, remaining):\n        if remaining == 0:\n            res.append(path[:]); return\n        for i in range(start, len(candidates)):\n            if candidates[i] > remaining:\n                break\n            path.append(candidates[i])\n            dfs(i, remaining - candidates[i])\n            path.pop()\n    dfs(0, target)\n    return res","complexity":"O(n * 2^n) time, O(n) stack","why":"Candidates are considered in non-decreasing index order and the path sum never exceeds the target, so pruning is safe."},{"title":"Combination Sum II","difficulty":"Medium","ask":"Given candidates that may contain duplicates and a target, find all unique combinations that sum to the target with no reuse.","walk":["Sort candidates so duplicates are adjacent and you can prune by size.","DFS with a start index; record the path when the remainder hits zero.","Skip duplicates at the same level and break when a candidate exceeds the remainder.","Undo each choice with pop."],"code":"def combinationSum2(candidates, target):\n    candidates.sort()\n    res, path = [], []\n    def dfs(start, remaining):\n        if remaining == 0:\n            res.append(path[:]); return\n        for i in range(start, len(candidates)):\n            if i > start and candidates[i] == candidates[i-1]:\n                continue\n            if candidates[i] > remaining:\n                break\n            path.append(candidates[i])\n            dfs(i + 1, remaining - candidates[i])\n            path.pop()\n    dfs(0, target)\n    return res","complexity":"O(n * 2^n) time, O(n) stack","why":"The dedup skip rule forbids choosing a duplicate before its first copy at the same level, so each distinct multiset appears once."}]},
-    { "id": "D5", "cue": "Place one constrained item per level and stop instantly when a conflict appears.", "keys": ["N-Queens", "Sudoku", "pruning", "bitmask"], "mnemonic": "Fill a chessboard one row at a time, checking a queen attacks nothing already placed before committing.","palace": "Mirrors wear attack masks for queens, each tracking columns and diagonals with instant chalk masks. You place one queen per row, checking she attacks nothing already placed before committing; the moment a conflict appears you stop and never enter a dead state. Undo each placement on the way back. A warning sign reads: n about 16 or less, or the maze explodes.", "proof": "You place one item per recursion level so each level handles one row or one cell. Conflict checks use sets or bitmasks to stay instant. The moment a constraint breaks you stop, never entering a dead state, and you undo each placement on the way back.", "selfcheck": [{"q": "Why place one item per recursion level?", "a": "So each level handles one row or cell and conflicts are checked before descending."}, {"q": "How do you make conflict checks fast?", "a": "Use sets or bitmasks for columns and diagonals."}], "name": "Constraint satisfaction + pruning", "trigger": "N-Queens; Sudoku; crossword; exact cover", "modules": ["backtracking"], "complexity": ["exponential worst", "pruning makes it practical"], "classics": ["N-Queens I/II", "Sudoku Solver", "Word Search (see D6)"], "md": "Place one constrained item per recursion level; maintain O(1) conflict checks with sets/bitmasks (columns, diagonals râˆ’c and r+c for queens; row/col/box masks for Sudoku). Prune the instant a constraint breaks â€” never descend into a dead state. Bitmask N-Queens: `avail = ~(cols|d1|d2) & mask`, take lowbit per branch.\n\n**Invariant:** partial placement is conflict-free; masks describe exactly the attacked squares.", "boils": "The question secretly asks you to place items so no two conflict, like queens on a chessboard or digits in Sudoku. Try every placement, but place one item per level and stop the instant a conflict appears. Use sets or bitmasks so each conflict check is instant.", "story": "Like filling a chessboard one row at a time: before placing a queen, check it attacks nothing already placed; if it does, skip that square.", "when": ["The question is N-Queens, Sudoku, exact cover, or crossword.", "Partial placements must stay conflict-free.", "n is small (about 16 or less for bitmask N-Queens).", "Pruning is what makes it practical."], "looks": ["Place N queens on an N x N board so none attack each other.", "Solve a Sudoku puzzle.", "Determine if a word exists in a grid following rules."] ,"examples":[{"title":"N-Queens","difficulty":"Hard","ask":"Place N queens on an N x N board so that no two queens attack each other.","walk":["Place one queen per row, so rows never conflict.","Track occupied columns and both diagonals with sets.","Prune the instant a square is attacked.","Undo each placement when backtracking."],"code":"def solveNQueens(n):\n    res = []\n    cols, d1, d2 = set(), set(), set()\n    board = [['.'] * n for _ in range(n)]\n    def dfs(r):\n        if r == n:\n            res.append([''.join(row) for row in board]); return\n        for c in range(n):\n            if c in cols or r - c in d1 or r + c in d2:\n                continue\n            cols.add(c); d1.add(r - c); d2.add(r + c)\n            board[r][c] = 'Q'\n            dfs(r + 1)\n            board[r][c] = '.'\n            cols.discard(c); d1.discard(r - c); d2.discard(r + c)\n    dfs(0)\n    return res","complexity":"O(n!) time, O(n) stack","why":"Partial placements stay conflict-free because columns and diagonals are checked in O(1) before each descent."},{"title":"Sudoku Solver","difficulty":"Hard","ask":"Fill a 9 x 9 Sudoku board so every row, column, and 3 x 3 box contains digits 1-9.","walk":["Collect empty cells first to avoid scanning the whole board each step.","Try digits 1-9 in each empty cell.","Use row, column, and box sets for O(1) conflict checks.","Prune immediately on conflict and undo on failure."],"code":"def solveSudoku(board):\n    rows = [set() for _ in range(9)]\n    cols = [set() for _ in range(9)]\n    boxes = [set() for _ in range(9)]\n    empties = []\n    for r in range(9):\n        for c in range(9):\n            v = board[r][c]\n            if v != '.':\n                rows[r].add(v); cols[c].add(v); boxes[(r//3)*3+c//3].add(v)\n            else:\n                empties.append((r, c))\n    def dfs(k):\n        if k == len(empties):\n            return True\n        r, c = empties[k]\n        b = (r//3)*3 + c//3\n        for d in '123456789':\n            if d not in rows[r] and d not in cols[c] and d not in boxes[b]:\n                board[r][c] = d\n                rows[r].add(d); cols[c].add(d); boxes[b].add(d)\n                if dfs(k+1): return True\n                board[r][c] = '.'\n                rows[r].discard(d); cols[c].discard(d); boxes[b].discard(d)\n        return False\n    dfs(0)","complexity":"O(9^m) time, O(m) stack","why":"Masks describe exactly the attacked squares, so a partial placement is never allowed to become invalid."}]},
-    { "id": "D6", "cue": "Mark the cell visited, move to neighbors, then unmark it on the way out.", "keys": ["grid", "visited", "restore", "word search"], "mnemonic": "Leave breadcrumbs in a maze: drop one on entry and pick it up on exit so no cell is reused.","palace": "In the maze of racks, leave breadcrumbs when you enter a cell and pick them up on exit, so no cell is reused on the current path. Forgetting to pick up the crumb is the classic trap, warned by a sign at the maze entrance. For many target words at once, a tree of all words lets one walk cover them all.", "proof": "Marking a cell visited prevents reusing it on the current path. Restoring it on the way out frees it for other paths, which keeps the visited set equal to the current path. Forgetting the restore is the classic bug. For many words at once, a tree of all targets lets one walk cover them all.", "selfcheck": [{"q": "What is the classic bug in grid backtracking?", "a": "Forgetting to restore the cell after recursing."}, {"q": "How does Word Search II handle many words?", "a": "It builds a trie of targets so one DFS walks all words at once."}], "name": "Grid backtracking / word search", "trigger": "word search in grid; Hamiltonian-style paths; visit-once constraints", "modules": ["backtracking", "grid-graph"], "complexity": ["O(cells Â· 4^L) worst", "O(L) stack"], "classics": ["Word Search I/II", "Unique Paths III", "Path with Maximum Gold"], "md": "Mark the cell visited (in-place sentinel or set), recurse 4 neighbors, **restore on the way out** â€” forgetting the restore is the classic bug. Word Search II upgrades to a trie of targets so one DFS walks all words at once (G9).\n\n**Invariant:** visited set == exactly the cells on the current path.", "boils": "The question secretly asks you to find a path in a grid that visits cells once. Mark a cell visited, move to neighbors, then unmark it on the way out so other paths can use it; forgetting to unmark is the classic bug. For many words at once, build a tree of all target words so one walk covers them all.", "story": "Like a maze with breadcrumbs: drop a crumb when you enter a cell, pick it up when you leave, so you never reuse a cell.", "when": ["The grid is small and paths must not reuse cells.", "The question says find ALL paths, words, or Hamiltonian paths.", "Movement is 4-directional (or 8).", "A tree of target words is mentioned for multiple words (Word Search II)."], "looks": ["Given a grid of letters and a word, return true if the word exists.", "Find all words in a board given a dictionary.", "Find a path in a grid visiting every cell exactly once."] ,"examples":[{"title":"Word Search","difficulty":"Medium","ask":"Given a grid of letters and a word, return true if the word can be found along adjacent cells without reusing a cell.","walk":["Start DFS from every cell that matches the first letter.","Mark the current cell visited with a sentinel.","Recurse to all four neighbors for the next letter.","Restore the cell on the way out so other paths can use it."],"code":"def exist(board, word):\n    m, n = len(board), len(board[0])\n    def dfs(r, c, i):\n        if i == len(word):\n            return True\n        if r < 0 or r >= m or c < 0 or c >= n or board[r][c] != word[i]:\n            return False\n        tmp = board[r][c]\n        board[r][c] = '#'\n        found = (dfs(r+1, c, i+1) or dfs(r-1, c, i+1)\n                 or dfs(r, c+1, i+1) or dfs(r, c-1, i+1))\n        board[r][c] = tmp\n        return found\n    for r in range(m):\n        for c in range(n):\n            if dfs(r, c, 0):\n                return True\n    return False","complexity":"O(m * n * 4^L) time, O(L) stack","why":"The visited set equals exactly the cells on the current path, so restoring on the way out keeps the invariant intact."},{"title":"Word Search II","difficulty":"Hard","ask":"Given a grid of letters and a list of words, find all words that can be formed along adjacent cells without reusing a cell.","walk":["Build a trie of all target words.","DFS from every cell, walking the trie as you go.","When a node marks a complete word, record it and remove it to avoid duplicates.","Restore the cell on the way out."],"code":"def findWords(board, words):\n    trie = {}\n    for w in words:\n        node = trie\n        for ch in w:\n            node = node.setdefault(ch, {})\n        node['#'] = w\n    m, n = len(board), len(board[0])\n    res = []\n    def dfs(r, c, node):\n        ch = board[r][c]\n        if ch not in node:\n            return\n        node = node[ch]\n        if '#' in node:\n            res.append(node['#'])\n            del node['#']\n        tmp = board[r][c]\n        board[r][c] = '#'\n        for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)):\n            nr, nc = r+dr, c+dc\n            if 0 <= nr < m and 0 <= nc < n and board[nr][nc] != '#':\n                dfs(nr, nc, node)\n        board[r][c] = tmp\n    for r in range(m):\n        for c in range(n):\n            dfs(r, c, trie)\n    return res","complexity":"O(m * n * 4^L) time, O(L) stack","why":"One DFS walks all words at once because the trie encodes the set of valid next letters along the current path."}]},
-    { "id": "D7", "cue": "At each index try every valid next piece, recurse on the rest, and undo.", "keys": ["partition", "palindrome", "IP address", "valid piece"], "mnemonic": "Cut a sentence into valid words: try a cut after each prefix that forms a valid piece, then continue on the remainder.","palace": "At the split-ribbon cutting table, at each position try every valid next piece, a palindrome or IP segment, then continue on the remainder, undoing each cut on the way out. A precomputed chalk table of which ribbons read the same both ways makes each check instant. A warning sign reads: n about 20 or less, else too many cuts.", "proof": "You try every valid next piece at the current position, then solve the smaller remainder. Undoing each piece restores the state for the next try. Precomputing which substrings are palindromes makes each validity check instant instead of scanning repeatedly.", "selfcheck": [{"q": "What makes a piece valid in palindrome partitioning?", "a": "The substring reads the same forwards and backwards."}, {"q": "Why precompute a palindrome table?", "a": "So each validity check is instant."}], "name": "Partition backtracking", "trigger": "palindrome partitioning; restore IP addresses; split string into valid pieces", "modules": ["backtracking"], "complexity": ["O(n Â· 2^n) worst"], "classics": ["Palindrome Partitioning", "Restore IP Addresses", "Different Ways to Add Parentheses"], "md": "At each index, try every valid next piece (prefix palindrome / 0â€“255 segment / operator split), recurse on the remainder, undo. Precompute palindrome table (E5) to make the validity check O(1). Different Ways to Add Parentheses is interval DP in disguise (E6) â€” memoize by substring.\n\n**Invariant:** pieces so far are valid and concatenate to the consumed prefix.", "boils": "The question secretly asks you to split a string into valid pieces, like palindromes or IP segments. At each position try every valid next piece, then continue on the rest, undoing each piece on the way out. Precompute a table of which pieces read the same forwards and backwards so each check is instant.", "story": "Like cutting a sentence into valid words: try a cut after each prefix that forms a valid piece, then continue on the remainder.", "when": ["The question asks to split a string into valid pieces.", "Pieces must be palindromes, valid IP segments, or valid expressions.", "n is small (about 20 or less).", "A precomputed validity table is suggested."], "looks": ["Partition a string so every substring is a palindrome.", "Restore a string into a valid IP address.", "Add parentheses in all ways to evaluate an expression."] ,"examples":[{"title":"Palindrome Partitioning","difficulty":"Medium","ask":"Partition a string so that every substring is a palindrome, and return all possible partitions.","walk":["Precompute a palindrome table so validity checks are O(1).","At each start index, try every end index whose substring is a palindrome.","Record the path when you reach the end of the string.","Undo each piece on the way out."],"code":"def partition(s):\n    n = len(s)\n    pal = [[False]*n for _ in range(n)]\n    for i in range(n):\n        pal[i][i] = True\n    for length in range(2, n+1):\n        for i in range(n-length+1):\n            j = i+length-1\n            if length == 2:\n                pal[i][j] = (s[i] == s[j])\n            else:\n                pal[i][j] = (s[i] == s[j]) and pal[i+1][j-1]\n    res, path = [], []\n    def dfs(start):\n        if start == n:\n            res.append(path[:]); return\n        for end in range(start, n):\n            if pal[start][end]:\n                path.append(s[start:end+1])\n                dfs(end+1)\n                path.pop()\n    dfs(0)\n    return res","complexity":"O(n * 2^n) time, O(n^2) space","why":"Pieces so far are valid and concatenate to the consumed prefix, so each recursion only extends a valid partial partition."},{"title":"Restore IP Addresses","difficulty":"Medium","ask":"Insert three dots into a digit string to form a valid IP address, and return all possibilities.","walk":["At each position try a segment of length 1 to 3.","Validate: no leading zero unless the segment is exactly zero, and value at most 255.","Record when four valid segments consume the whole string.","Undo each segment on the way out."],"code":"def restoreIpAddresses(s):\n    res = []\n    def valid(seg):\n        if not seg or len(seg) > 3:\n            return False\n        if seg[0] == '0' and len(seg) > 1:\n            return False\n        return int(seg) <= 255\n    def dfs(start, parts):\n        if len(parts) == 4:\n            if start == len(s):\n                res.append('.'.join(parts))\n            return\n        for end in range(start+1, min(start+4, len(s)+1)):\n            seg = s[start:end]\n            if valid(seg):\n                parts.append(seg)\n                dfs(end, parts)\n                parts.pop()\n    dfs(0, [])\n    return res","complexity":"O(1) time, O(1) space","why":"Each piece is valid and concatenates to the consumed prefix, so the search only extends valid partial addresses."}]},
-    { "id": "D8", "cue": "Write the brute-force recursion, add a cache keyed by state, and count states times work per state.", "keys": ["memoization", "DP", "cache", "overlapping subproblems"], "mnemonic": "Notice you already computed a sub-problem and write the answer in a notebook instead of recomputing.","palace": "In the wardrobe maze, you notice you already computed a sub-problem and write the answer in a memo notebook keyed by the state signature instead of recomputing. The new cost is states times work per state. If the notebook never helps, there is no overlap, so keep the choose-recurse-undo path without a cache. A warning sign reads: the state must be pure, same state same answer, else your state is missing information.", "proof": "If the same state is reached multiple times, the cache returns the stored answer instead of redoing work. The new cost is states times work per state. If the cache never helps, there is no overlap, so keep backtracking without a cache.", "selfcheck": [{"q": "When does memoization help?", "a": "When the same state is reached multiple times."}, {"q": "How do you check if there is no overlap?", "a": "If the cache never hits, keep backtracking."}], "name": "Memoized recursion â†’ DP bridge", "trigger": "recursive brute force whose call tree repeats states", "modules": ["dynamic-programming", "backtracking"], "complexity": ["states Ã— transition"], "classics": ["Fibonacci", "Climbing Stairs", "House Robber", "Word Break", "Target Sum"], "md": "Write the brute-force recursion with an explicit state signature; add a cache keyed by that signature; count states Ã— work-per-state = new complexity; optionally flip to bottom-up table and roll space. If the cache never hits, there is no overlap â€” keep backtracking.\n\n**Invariant:** solve(state) is pure: same state â‡’ same answer (else your state is missing information).", "boils": "The question secretly asks you to solve a problem whose call tree repeats the same states. Write the plain try-everything version with a clear state description, then keep a notebook of answers already computed keyed by that state. Count states times work per state for the new cost. If the notebook never helps, there is no overlap, so keep trying every choice and undoing.", "story": "Like noticing you have computed the same sub-problem before and writing the answer in a notebook instead of recomputing.", "when": ["The brute-force recursion repeats identical states.", "The question asks for a count or optimal value, not all solutions.", "A state signature can be written down.", "Overlapping subproblems exist (cache hits)."], "looks": ["How many ways to climb n stairs taking 1 or 2 steps?", "Maximum money you can rob from houses without robbing adjacent ones.", "Can a string be segmented into dictionary words?"] ,"examples":[{"title":"Climbing Stairs","difficulty":"Easy","ask":"How many distinct ways can you climb n stairs if you can take 1 or 2 steps at a time?","walk":["Notice the count for n equals the sum of counts for n-1 and n-2.","Write the brute-force recursion with a clear state n.","Add a memo keyed by n so repeated states are not recomputed.","Return the memoized result."],"code":"from functools import lru_cache\n\ndef climbStairs(n):\n    @lru_cache(None)\n    def dfs(i):\n        if i <= 2:\n            return i\n        return dfs(i-1) + dfs(i-2)\n    return dfs(n)","complexity":"O(n) time, O(n) space","why":"solve(state) is pure, so caching by n gives overlapping subproblems and turns exponential recursion into linear time."},{"title":"House Robber","difficulty":"Medium","ask":"Given an array of house values, find the maximum money you can rob without robbing two adjacent houses.","walk":["At each house, either skip it or rob it plus the best up to two houses back.","Write the memoized recursion first to expose the overlapping subproblems.","Flip to a bottom-up table and roll it to two variables.","Return the last computed value."],"code":"def rob(nums):\n    prev, curr = 0, 0\n    for x in nums:\n        prev, curr = curr, max(curr, prev + x)\n    return curr","complexity":"O(n) time, O(1) space","why":"The state is pure, so the memo becomes a table and the space rolls down to two variables without changing the answer."}]}
+    {
+      "id": "D1",
+      "cue": "List every subset by doubling your answer list for each new item.",
+      "keys": [
+        "power set",
+        "iterative",
+        "doubling",
+        "no recursion"
+      ],
+      "mnemonic": "Start with one empty basket; every new item either stays out or joins a copy of every basket so far.",
+      "palace": "In a long walk-in wardrobe, you start with one empty hanger rack. For each new garment, you either leave it out or hang a copy on every rack so far, doubling the racks down the aisle. Chalk on the floor counts them: after i garments there are exactly 2^i racks, each holding one subset. A warning sign at the door reads: the output is huge on purpose, since 2^n outfits is the real answer count, so only small wardrobes fit.",
+      "proof": "Every subset of the first i items is built by either keeping or dropping item i, so processing items one by one and doubling the list cannot skip or duplicate any subset. After i items the list contains exactly all 2^i subsets. The output size is unavoidable because there are 2^n subsets, so no algorithm can be asymptotically smaller.",
+      "selfcheck": [
+        {
+          "q": "What do you start with before adding any item?",
+          "a": "A list containing one empty subset."
+        },
+        {
+          "q": "Why is the large output acceptable?",
+          "a": "Because there truly are 2^n subsets, so listing them all costs that much."
+        }
+      ],
+      "name": "Cascading / iterative subsets",
+      "trigger": "all subsets / power set without recursion",
+      "modules": [
+        "subsets"
+      ],
+      "complexity": [
+        "O(n Â· 2^n) time",
+        "O(n Â· 2^n) space"
+      ],
+      "classics": [
+        "Subsets",
+        "Subsets II (with dedup)",
+        "Letter Combinations (variant)"
+      ],
+      "md": "Start with [[]]; for each element, double the list by appending element-added copies of every existing subset. Iterative, no stack, easy to reason about; the output size nÂ·2^n is inherent.\n\n**Invariant:** after processing i elements, the list holds exactly all 2^i subsets of the prefix.\n\n**Classroom notes:** Dedup invariant: none in the plain version—every subset of the prefix appears once by construction, but duplicate input values create duplicate subsets. State-space size: 2^n subsets, n·2^n total output. Memoization does not apply because this is enumeration, not a repeated-state optimization problem.",
+      "boils": "The question secretly asks you to list every possible group you can make from the items. There can be 2^n groups, so the big output is unavoidable and is the intended cost when the input is tiny. You grow the answer: start with one empty group, then for each item copy every group and add the item to the copy.",
+      "story": "Like growing a family tree: each new person either joins an existing group or starts a new branch, and you keep both versions.",
+      "when": [
+        "The question says list ALL subsets / power set.",
+        "n is tiny (about 20 or less) because output is 2^n.",
+        "Duplicates may exist and answers must be unique.",
+        "No recursion or stack is wanted."
+      ],
+      "looks": [
+        "Given an array of distinct integers, return all possible subsets.",
+        "Given a set with duplicates, return all unique subsets.",
+        "Print every subset of a given set of characters."
+      ],
+      "examples": [
+        {
+          "title": "Subsets",
+          "difficulty": "Medium",
+          "ask": "Given an array of distinct integers, return all possible subsets (the power set).",
+          "walk": [
+            "Start with one subset: the empty set.",
+            "For each number, every existing subset can either include it or not, so copy each subset and add the number.",
+            "Doubling the list each step builds all 2^n subsets without recursion.",
+            "The output size is unavoidable, so this is optimal."
+          ],
+          "code": "def subsets(nums):\n    res = [[]]\n    for x in nums:\n        res += [s + [x] for s in res]\n    return res",
+          "complexity": "O(n * 2^n) time, O(n * 2^n) space",
+          "why": "After processing i elements, the list holds exactly all 2^i subsets of the prefix, so doubling is safe and complete."
+        },
+        {
+          "title": "Subsets II",
+          "difficulty": "Medium",
+          "ask": "Given an array that may contain duplicates, return all unique subsets.",
+          "walk": [
+            "Sort first so duplicates are adjacent.",
+            "Iterate; when the current value equals the previous, only extend the subsets created in the previous step.",
+            "This avoids generating the same subset twice without a set.",
+            "Otherwise extend every existing subset."
+          ],
+          "code": "def subsetsWithDup(nums):\n    nums.sort()\n    res = [[]]\n    prev_len = 0\n    for i, v in enumerate(nums):\n        start = prev_len if (i > 0 and v == nums[i-1]) else 0\n        prev_len = len(res)\n        for j in range(start, len(res)):\n            res.append(res[j] + [v])\n    return res",
+          "complexity": "O(n * 2^n) time, O(n * 2^n) space",
+          "why": "Extending only the newest subsets when a duplicate appears forbids choosing the second copy before the first, killing duplicate branches."
+        }
+      ],
+      "edges": [
+        "Empty input: the result is [[]], the one empty subset.",
+        "n = 1: after one doubling the result is [[], [x]].",
+        "Duplicates: plain doubling does not dedup; sort and use D2's skip rule when answers must be unique.",
+        "Large n: there are 2^n subsets, so n must stay small (about 20 or less)."
+      ]
+    },
+    {
+      "id": "D2",
+      "cue": "Sort first, then skip a value equal to the previous one at the same tree level.",
+      "keys": [
+        "dedup",
+        "sort first",
+        "skip equal",
+        "backtrack"
+      ],
+      "mnemonic": "Treat identical twins as one person in line: always pick the first twin before thinking about the second.",
+      "palace": "You stand before clothing racks sorted by color so identical twins hang side by side. At each rack you chalk take and recurse deeper, then erase the chalk when you backtrack. The dedup rule: at the same rack level, skip a twin matching the previous twin; you may only pick the first twin before considering the second. A chalkboard on the wall warns: forget to erase chalk and the same outfit is listed twice.",
+      "proof": "Sorting makes equal values adjacent. At a given depth, skipping a value equal to the previous one at that same depth means the second copy is never chosen unless the first copy was already chosen earlier on the path. Thus every distinct multiset has exactly one construction path, and undoing each choice keeps the path honest. Pruning by value never removes a valid branch because it only removes branches that repeat an already-generated multiset.",
+      "selfcheck": [
+        {
+          "q": "What must you do before dedup backtracking?",
+          "a": "Sort the array so duplicates are adjacent."
+        },
+        {
+          "q": "When do you skip a duplicate value?",
+          "a": "When it equals the previous value at the same tree depth."
+        }
+      ],
+      "name": "Backtracking subsets + dedup",
+      "trigger": "subsets/combinations with duplicates; combination sum II/III",
+      "modules": [
+        "subsets",
+        "backtracking"
+      ],
+      "complexity": [
+        "O(n Â· 2^n) time",
+        "O(n) stack"
+      ],
+      "classics": [
+        "Subsets II",
+        "Combinations",
+        "Combination Sum II/III"
+      ],
+      "md": "DFS over 'take / skip' or 'start-index loop'. With duplicates: **sort first**, and at the same tree depth skip a value equal to the previous one (`if i > start and a[i] == a[i-1]: continue`) â€” this forbids choosing the second copy before the first, killing duplicate branches without a set.\n\n**Invariant:** each distinct multiset is generated exactly once; path always non-decreasing in index.\n\n**Classroom notes:** Dedup invariant: at each depth, choose copies of an equal value in increasing index order; never pick a later copy before an earlier one. State-space size: up to 2^n subsets, but duplicates collapse many branches. Memoization does not apply because each distinct multiset is generated once and there are no overlapping subproblems to reuse.",
+      "template": {
+        "title": "Subsets with duplicates",
+        "src": "def subsets_dup(a):\n    a.sort()\n    res, path = [], []\n    def dfs(start):\n        res.append(path[:])\n        for i in range(start, len(a)):\n            if i > start and a[i] == a[i-1]:\n                continue          # same depth, same value\n            path.append(a[i])\n            dfs(i + 1)\n            path.pop()\n    dfs(0)\n    return res"
+      },
+      "boils": "The question secretly asks you to list every unique group when items can repeat. Listing everything then removing duplicates wastes work. Sort first, then at each level skip a value that equals the previous one at that same level, so you never pick a copy before its original. This prunes whole duplicate branches.",
+      "story": "Like choosing team members from a bag where identical twins are indistinguishable: pick the first twin before considering the second, or you list the same team twice.",
+      "when": [
+        "Duplicates exist but answers must be unique.",
+        "The question says list all subsets or combinations.",
+        "n is small (about 20 or less).",
+        "Order within each answer does not matter."
+      ],
+      "looks": [
+        "Given an array with duplicate numbers, return all unique subsets.",
+        "Find all unique combinations that sum to a target (no reuse).",
+        "List all combinations of k numbers chosen from 1..n."
+      ],
+      "examples": [
+        {
+          "title": "Subsets II",
+          "difficulty": "Medium",
+          "ask": "Given an array that may contain duplicates, return all unique subsets using backtracking.",
+          "walk": [
+            "Sort the array so duplicates are adjacent.",
+            "DFS from a start index; at each level append a copy of the current path.",
+            "Skip a value equal to the previous one at the same depth to avoid duplicate branches.",
+            "Append, recurse, then pop to undo."
+          ],
+          "code": "def subsetsWithDup(nums):\n    nums.sort()\n    res, path = [], []\n    def dfs(start):\n        res.append(path[:])\n        for i in range(start, len(nums)):\n            if i > start and nums[i] == nums[i-1]:\n                continue\n            path.append(nums[i])\n            dfs(i + 1)\n            path.pop()\n    dfs(0)\n    return res",
+          "complexity": "O(n * 2^n) time, O(n) stack",
+          "why": "Each distinct multiset is generated exactly once because the path stays non-decreasing in index and duplicates are skipped at the same depth."
+        },
+        {
+          "title": "Combination Sum II",
+          "difficulty": "Medium",
+          "ask": "Given candidates that may contain duplicates and a target, find all unique combinations that sum to the target with no reuse.",
+          "walk": [
+            "Sort candidates so duplicates are adjacent and you can prune by size.",
+            "DFS with a start index; when the remaining target is zero, record the path.",
+            "Skip duplicates at the same level and break when a candidate exceeds the remainder.",
+            "Undo each choice with pop."
+          ],
+          "code": "def combinationSum2(candidates, target):\n    candidates.sort()\n    res, path = [], []\n    def dfs(start, remaining):\n        if remaining == 0:\n            res.append(path[:]); return\n        for i in range(start, len(candidates)):\n            if i > start and candidates[i] == candidates[i-1]:\n                continue\n            if candidates[i] > remaining:\n                break\n            path.append(candidates[i])\n            dfs(i + 1, remaining - candidates[i])\n            path.pop()\n    dfs(0, target)\n    return res",
+          "complexity": "O(n * 2^n) time, O(n) stack",
+          "why": "The dedup skip rule forbids choosing a duplicate before its first copy at the same level, so each distinct multiset appears once."
+        }
+      ],
+      "edges": [
+        "No duplicates: the skip condition never triggers, so it behaves like plain subsets.",
+        "All elements equal: only n + 1 distinct subsets are produced, not 2^n.",
+        "Empty array: dfs(0) immediately records [[]].",
+        "Combination Sum II variant: break when a candidate exceeds the remainder only after sorting; without sorting, break is unsafe."
+      ]
+    },
+    {
+      "id": "D3",
+      "cue": "Fix positions one at a time by swapping a candidate in, or track used items, then undo.",
+      "keys": [
+        "permutations",
+        "swap",
+        "used array",
+        "undo"
+      ],
+      "mnemonic": "Arrange people in a line by deciding who stands first, then second, erasing and retrying when stuck.",
+      "palace": "In the maze of racks, you fix one person's spot at a time, deciding who stands first, then second, swapping them into place. A used chalk mark tags each person already placed; when a dead end appears you erase and retry. Identical twins need the rule: skip a twin whose earlier copy is unchalked at this level. A warning sign reads: n factorial grows fast, so only tiny lines of about 8 to 10 fit through the maze.",
+      "proof": "You fix positions from left to right. At each position you try every still-unused item, so every complete ordering is reachable. The used array ensures no item appears twice, and undoing each choice restores the remaining multiset for the next candidate. For duplicates, skipping an equal value whose previous copy is unused at the same depth forces equal items to be used in index order, so each distinct ordering is generated exactly once. Next Permutation is the separate O(n) scan: find the rightmost ascent, swap with the smallest larger value to its right, then reverse the suffix.",
+      "selfcheck": [
+        {
+          "q": "What are two common ways to generate permutations?",
+          "a": "Swap-based fixing positions, or a used array tracking chosen items."
+        },
+        {
+          "q": "How do you avoid duplicate permutations?",
+          "a": "Skip equal values whose previous copy is unused at the same depth."
+        }
+      ],
+      "name": "Permutations (swap / used[])",
+      "trigger": "all permutations; permutations II; next permutation; permutation sequence",
+      "modules": [
+        "backtracking",
+        "subsets"
+      ],
+      "complexity": [
+        "O(n Â· n!) time",
+        "O(n) stack"
+      ],
+      "classics": [
+        "Permutations I/II",
+        "Next Permutation",
+        "Permutation Sequence",
+        "Letter Case Permutation"
+      ],
+      "md": "Two styles: swap-based (fix position i by swapping each candidate into it) or used[]-based (append any unused element). Duplicates: sort + skip equal values whose previous copy is unused at this depth. Next Permutation is a separate O(n) scan: find rightmost ascent, swap with rightmost larger, reverse suffix.\n\n**Invariant:** positions < i are fixed; the suffix holds exactly the remaining multiset.\n\n**Classroom notes:** Dedup invariant: equal items must be consumed in index order; a later copy is allowed only after its earlier copy is used. State-space size: n! permutations, fewer with duplicates. Memoization does not apply to full enumeration; it applies only to counting variants where state can be summarized, and only if subproblems overlap.",
+      "boils": "The question secretly asks you to list every possible ordering of all items. There are n! orderings, so the huge output is the intended cost when the list is small. Fix positions one at a time by swapping a candidate into place, or track which items are used, then undo each choice to try the next.",
+      "story": "Like arranging people in a line: decide who stands first, then second, and so on, erasing and trying the next candidate when a dead end appears.",
+      "when": [
+        "The question says list ALL permutations or orderings.",
+        "n is tiny (about 8-10 or less) because output is n!.",
+        "Duplicates may exist and answers must be unique.",
+        "You may also need the next permutation in linear time."
+      ],
+      "looks": [
+        "Given distinct numbers, return all possible permutations.",
+        "Given numbers with duplicates, return all unique permutations.",
+        "Find the next lexicographic permutation of an array."
+      ],
+      "examples": [
+        {
+          "title": "Permutations",
+          "difficulty": "Medium",
+          "ask": "Given an array of numbers, return all possible permutations.",
+          "walk": [
+            "Track which indices are already used.",
+            "When the path length equals n, record a copy.",
+            "Try every unused index; append, recurse, then undo.",
+            "Skip equal values whose previous copy is unused to avoid duplicates."
+          ],
+          "code": "def permute(nums):\n    nums.sort()\n    res, path, used = [], [], [False] * len(nums)\n    def dfs():\n        if len(path) == len(nums):\n            res.append(path[:]); return\n        for i in range(len(nums)):\n            if used[i]:\n                continue\n            if i > 0 and nums[i] == nums[i-1] and not used[i-1]:\n                continue\n            used[i] = True\n            path.append(nums[i])\n            dfs()\n            path.pop()\n            used[i] = False\n    dfs()\n    return res",
+          "complexity": "O(n * n!) time, O(n) stack",
+          "why": "Positions before i are fixed and the suffix holds exactly the remaining multiset, so each undo restores the invariant."
+        },
+        {
+          "title": "Next Permutation",
+          "difficulty": "Medium",
+          "ask": "Rearrange an array into the next lexicographically greater permutation in place.",
+          "walk": [
+            "Scan from the right for the first ascent where nums[i] < nums[i+1].",
+            "If none exists, reverse the whole array to the smallest order.",
+            "Otherwise swap nums[i] with the smallest larger value to its right.",
+            "Reverse the suffix after i to make it the smallest possible."
+          ],
+          "code": "def nextPermutation(nums):\n    n = len(nums)\n    i = n - 2\n    while i >= 0 and nums[i] >= nums[i+1]:\n        i -= 1\n    if i >= 0:\n        j = n - 1\n        while nums[j] <= nums[i]:\n            j -= 1\n        nums[i], nums[j] = nums[j], nums[i]\n    nums[i+1:] = reversed(nums[i+1:])",
+          "complexity": "O(n) time, O(1) space",
+          "why": "The suffix is always in non-increasing order, so reversing it yields the smallest arrangement and preserves the fixed prefix."
+        }
+      ],
+      "edges": [
+        "n = 0 or 1: returns [[]] or one permutation.",
+        "All elements equal: only one distinct permutation is produced.",
+        "Duplicates: the skip rule requires sorting and checking the previous copy's used flag; omitting it duplicates whole subtrees.",
+        "Next Permutation with no ascent: reverse the whole array to the smallest order."
+      ]
+    },
+    {
+      "id": "D4",
+      "cue": "Try groups that add to the target, reusing or not based on the rule, and undo each choice.",
+      "keys": [
+        "combination sum",
+        "reuse",
+        "single-use",
+        "prune"
+      ],
+      "mnemonic": "Like making change: add a coin, recurse on the rest, and undo when you overshoot.",
+      "palace": "At the split-ribbon cutting table, you try adding a coin, recurse on the rest, and undo when you overshoot the target. Reuse allowed means stay at the same ribbon; single-use means move to the next. Candidates sorted by size let you stop early when a ribbon exceeds the remainder. A chalk notebook on the table holds already-computed answer counts when only the total matters and order counts.",
+      "proof": "Candidates are considered in non-decreasing index order, so each combination is built in sorted order and cannot be generated twice in different orders. Reuse is allowed by recursing at the same index; single use moves to the next index. Sorting makes the break safe: once a candidate exceeds the remainder, all later candidates also exceed it. If only a count is requested and order matters, the problem becomes unbounded knapsack counting, which has overlapping subproblems and should use a table instead of backtracking.",
+      "selfcheck": [
+        {
+          "q": "How do you allow reusing a candidate?",
+          "a": "Recurse with the same start index."
+        },
+        {
+          "q": "When should you use a table instead of listing groups?",
+          "a": "When only a count is asked and order matters."
+        }
+      ],
+      "name": "Combination sum family",
+      "trigger": "candidates summing to target; reuse allowed vs single-use; count vs list",
+      "modules": [
+        "backtracking",
+        "dynamic-programming"
+      ],
+      "complexity": [
+        "exponential to list",
+        "O(nÂ·target) to count (DP)"
+      ],
+      "classics": [
+        "Combination Sum I/II/III/IV"
+      ],
+      "md": "Reuse allowed â†’ recurse with same start index; single-use â†’ start+1; duplicates â†’ D2 skip rule. If only the COUNT is asked (Combination Sum IV), order matters â†’ it is a DP (unbounded knapsack permutation count), not backtracking.\n\n**Invariant:** path sum â‰¤ target (prune when exceeding, after sorting); candidates considered in non-decreasing index order.\n\n**Classroom notes:** Dedup invariant: combinations are generated in non-decreasing candidate index order, so each multiset has one canonical order. State-space size: exponential in the number of candidates and the target. Memoization applies only to the counting version (Combination Sum IV), where order matters and states repeat; listing all combinations has no useful overlap.",
+      "boils": "The question secretly asks which groups of candidates add up to a target. Reuse allowed means you may stay at the same item; single-use means move forward; duplicates need the skip rule from the dedup pattern. If only the count is asked and order matters, use a notebook of answers already computed instead of listing groups.",
+      "story": "Like making change with coins: try adding a coin, recurse on the remaining amount, and undo when you overshoot.",
+      "when": [
+        "The question asks for combinations (not permutations) summing to a target.",
+        "Reuse allowed vs single-use is stated.",
+        "n and target are small enough to try every group.",
+        "Only a count is asked, so use a table of already-computed answers instead."
+      ],
+      "looks": [
+        "Given candidates and a target, find all unique combinations that sum to target (reuse allowed).",
+        "Find combinations that sum to target with no reuse and no duplicates.",
+        "How many ways can you make amount T with given coins (order matters)?"
+      ],
+      "examples": [
+        {
+          "title": "Combination Sum",
+          "difficulty": "Medium",
+          "ask": "Given candidates and a target, find all unique combinations that sum to the target where each candidate may be reused.",
+          "walk": [
+            "Sort candidates so you can prune when a value exceeds the remainder.",
+            "DFS with a start index; when the remainder is zero, record the path.",
+            "Recurse with the same start index to allow reuse of the same candidate.",
+            "Undo each choice with pop."
+          ],
+          "code": "def combinationSum(candidates, target):\n    candidates.sort()\n    res, path = [], []\n    def dfs(start, remaining):\n        if remaining == 0:\n            res.append(path[:]); return\n        for i in range(start, len(candidates)):\n            if candidates[i] > remaining:\n                break\n            path.append(candidates[i])\n            dfs(i, remaining - candidates[i])\n            path.pop()\n    dfs(0, target)\n    return res",
+          "complexity": "O(n * 2^n) time, O(n) stack",
+          "why": "Candidates are considered in non-decreasing index order and the path sum never exceeds the target, so pruning is safe."
+        },
+        {
+          "title": "Combination Sum II",
+          "difficulty": "Medium",
+          "ask": "Given candidates that may contain duplicates and a target, find all unique combinations that sum to the target with no reuse.",
+          "walk": [
+            "Sort candidates so duplicates are adjacent and you can prune by size.",
+            "DFS with a start index; record the path when the remainder hits zero.",
+            "Skip duplicates at the same level and break when a candidate exceeds the remainder.",
+            "Undo each choice with pop."
+          ],
+          "code": "def combinationSum2(candidates, target):\n    candidates.sort()\n    res, path = [], []\n    def dfs(start, remaining):\n        if remaining == 0:\n            res.append(path[:]); return\n        for i in range(start, len(candidates)):\n            if i > start and candidates[i] == candidates[i-1]:\n                continue\n            if candidates[i] > remaining:\n                break\n            path.append(candidates[i])\n            dfs(i + 1, remaining - candidates[i])\n            path.pop()\n    dfs(0, target)\n    return res",
+          "complexity": "O(n * 2^n) time, O(n) stack",
+          "why": "The dedup skip rule forbids choosing a duplicate before its first copy at the same level, so each distinct multiset appears once."
+        }
+      ],
+      "edges": [
+        "Target 0: record the current path immediately as the empty combination.",
+        "Candidate larger than target: no combination is possible with it or any later candidate after sorting.",
+        "Duplicates with no reuse: apply D2's same-depth skip rule.",
+        "Reuse allowed with a candidate equal to 0: handle zero candidates separately to avoid an infinite loop."
+      ]
+    },
+    {
+      "id": "D5",
+      "cue": "Place one constrained item per level and stop instantly when a conflict appears.",
+      "keys": [
+        "N-Queens",
+        "Sudoku",
+        "pruning",
+        "bitmask"
+      ],
+      "mnemonic": "Fill a chessboard one row at a time, checking a queen attacks nothing already placed before committing.",
+      "palace": "Mirrors wear attack masks for queens, each tracking columns and diagonals with instant chalk masks. You place one queen per row, checking she attacks nothing already placed before committing; the moment a conflict appears you stop and never enter a dead state. Undo each placement on the way back. A warning sign reads: n about 16 or less, or the maze explodes.",
+      "proof": "Placing one item per recursion level means each level owns one row or one cell, so a partial solution is always well-formed by construction. Conflict checks using sets or bitmasks are O(1) and test exactly the attacked lines; pruning before descending guarantees no invalid partial placement is ever extended. Undoing each placement restores the exact prior state, so siblings are independent. Bitmasking does not change correctness; it only packs the same sets into integers.",
+      "selfcheck": [
+        {
+          "q": "Why place one item per recursion level?",
+          "a": "So each level handles one row or cell and conflicts are checked before descending."
+        },
+        {
+          "q": "How do you make conflict checks fast?",
+          "a": "Use sets or bitmasks for columns and diagonals."
+        }
+      ],
+      "name": "Constraint satisfaction + pruning",
+      "trigger": "N-Queens; Sudoku; crossword; exact cover",
+      "modules": [
+        "backtracking"
+      ],
+      "complexity": [
+        "exponential worst",
+        "pruning makes it practical"
+      ],
+      "classics": [
+        "N-Queens I/II",
+        "Sudoku Solver",
+        "Word Search (see D6)"
+      ],
+      "md": "Place one constrained item per recursion level; maintain O(1) conflict checks with sets/bitmasks (columns, diagonals râˆ’c and r+c for queens; row/col/box masks for Sudoku). Prune the instant a constraint breaks â€” never descend into a dead state. Bitmask N-Queens: `avail = ~(cols|d1|d2) & mask`, take lowbit per branch.\n\n**Invariant:** partial placement is conflict-free; masks describe exactly the attacked squares.\n\n**Classroom notes:** Dedup invariant: not applicable; validity is enforced by conflict-free partial placements. State-space size: factorial or exponential worst case, reduced by pruning. Memoization does not apply because each partial placement is unique and there are no repeated states to cache.",
+      "boils": "The question secretly asks you to place items so no two conflict, like queens on a chessboard or digits in Sudoku. Try every placement, but place one item per level and stop the instant a conflict appears. Use sets or bitmasks so each conflict check is instant.",
+      "story": "Like filling a chessboard one row at a time: before placing a queen, check it attacks nothing already placed; if it does, skip that square.",
+      "when": [
+        "The question is N-Queens, Sudoku, exact cover, or crossword.",
+        "Partial placements must stay conflict-free.",
+        "n is small (about 16 or less for bitmask N-Queens).",
+        "Pruning is what makes it practical."
+      ],
+      "looks": [
+        "Place N queens on an N x N board so none attack each other.",
+        "Solve a Sudoku puzzle.",
+        "Determine if a word exists in a grid following rules."
+      ],
+      "examples": [
+        {
+          "title": "N-Queens",
+          "difficulty": "Hard",
+          "ask": "Place N queens on an N x N board so that no two queens attack each other.",
+          "walk": [
+            "Place one queen per row, so rows never conflict.",
+            "Track occupied columns and both diagonals with sets.",
+            "Prune the instant a square is attacked.",
+            "Undo each placement when backtracking."
+          ],
+          "code": "def solveNQueens(n):\n    res = []\n    cols, d1, d2 = set(), set(), set()\n    board = [['.'] * n for _ in range(n)]\n    def dfs(r):\n        if r == n:\n            res.append([''.join(row) for row in board]); return\n        for c in range(n):\n            if c in cols or r - c in d1 or r + c in d2:\n                continue\n            cols.add(c); d1.add(r - c); d2.add(r + c)\n            board[r][c] = 'Q'\n            dfs(r + 1)\n            board[r][c] = '.'\n            cols.discard(c); d1.discard(r - c); d2.discard(r + c)\n    dfs(0)\n    return res",
+          "complexity": "O(n!) time, O(n) stack",
+          "why": "Partial placements stay conflict-free because columns and diagonals are checked in O(1) before each descent."
+        },
+        {
+          "title": "Sudoku Solver",
+          "difficulty": "Hard",
+          "ask": "Fill a 9 x 9 Sudoku board so every row, column, and 3 x 3 box contains digits 1-9.",
+          "walk": [
+            "Collect empty cells first to avoid scanning the whole board each step.",
+            "Try digits 1-9 in each empty cell.",
+            "Use row, column, and box sets for O(1) conflict checks.",
+            "Prune immediately on conflict and undo on failure."
+          ],
+          "code": "def solveSudoku(board):\n    rows = [set() for _ in range(9)]\n    cols = [set() for _ in range(9)]\n    boxes = [set() for _ in range(9)]\n    empties = []\n    for r in range(9):\n        for c in range(9):\n            v = board[r][c]\n            if v != '.':\n                rows[r].add(v); cols[c].add(v); boxes[(r//3)*3+c//3].add(v)\n            else:\n                empties.append((r, c))\n    def dfs(k):\n        if k == len(empties):\n            return True\n        r, c = empties[k]\n        b = (r//3)*3 + c//3\n        for d in '123456789':\n            if d not in rows[r] and d not in cols[c] and d not in boxes[b]:\n                board[r][c] = d\n                rows[r].add(d); cols[c].add(d); boxes[b].add(d)\n                if dfs(k+1): return True\n                board[r][c] = '.'\n                rows[r].discard(d); cols[c].discard(d); boxes[b].discard(d)\n        return False\n    dfs(0)",
+          "complexity": "O(9^m) time, O(m) stack",
+          "why": "Masks describe exactly the attacked squares, so a partial placement is never allowed to become invalid."
+        }
+      ],
+      "edges": [
+        "n = 1: one queen gives one solution.",
+        "No solution: the search exhausts all placements and correctly returns empty.",
+        "Pruning must happen before recursion; checking after descending can leave dead states in the path.",
+        "Sudoku: collecting empty cells first avoids scanning the board each step but does not change the result."
+      ]
+    },
+    {
+      "id": "D6",
+      "cue": "Mark the cell visited, move to neighbors, then unmark it on the way out.",
+      "keys": [
+        "grid",
+        "visited",
+        "restore",
+        "word search"
+      ],
+      "mnemonic": "Leave breadcrumbs in a maze: drop one on entry and pick it up on exit so no cell is reused.",
+      "palace": "In the maze of racks, leave breadcrumbs when you enter a cell and pick them up on exit, so no cell is reused on the current path. Forgetting to pick up the crumb is the classic trap, warned by a sign at the maze entrance. For many target words at once, a tree of all words lets one walk cover them all.",
+      "proof": "Marking a cell visited prevents using it twice on the current path, and restoring it on the way out makes it available to other paths. The visited set always equals exactly the cells on the current path, so a found word or path is real and no valid path is missed. Forgetting the restore is the classic bug because it shrinks the reachable space for siblings. Word Search II's trie does not change correctness; it only shares the walk across many targets.",
+      "selfcheck": [
+        {
+          "q": "What is the classic bug in grid backtracking?",
+          "a": "Forgetting to restore the cell after recursing."
+        },
+        {
+          "q": "How does Word Search II handle many words?",
+          "a": "It builds a trie of targets so one DFS walks all words at once."
+        }
+      ],
+      "name": "Grid backtracking / word search",
+      "trigger": "word search in grid; Hamiltonian-style paths; visit-once constraints",
+      "modules": [
+        "backtracking",
+        "grid-graph"
+      ],
+      "complexity": [
+        "O(cells Â· 4^L) worst",
+        "O(L) stack"
+      ],
+      "classics": [
+        "Word Search I/II",
+        "Unique Paths III",
+        "Path with Maximum Gold"
+      ],
+      "md": "Mark the cell visited (in-place sentinel or set), recurse 4 neighbors, **restore on the way out** â€” forgetting the restore is the classic bug. Word Search II upgrades to a trie of targets so one DFS walks all words at once (G9).\n\n**Invariant:** visited set == exactly the cells on the current path.\n\n**Classroom notes:** Dedup invariant: visited set equals exactly the cells on the current path; restoring on backtrack keeps this true. State-space size: up to 4^L paths of length L in an m×n grid. Memoization generally does not apply because paths are unique sequences of cells; a trie only shares prefix work across multiple targets.",
+      "boils": "The question secretly asks you to find a path in a grid that visits cells once. Mark a cell visited, move to neighbors, then unmark it on the way out so other paths can use it; forgetting to unmark is the classic bug. For many words at once, build a tree of all target words so one walk covers them all.",
+      "story": "Like a maze with breadcrumbs: drop a crumb when you enter a cell, pick it up when you leave, so you never reuse a cell.",
+      "when": [
+        "The grid is small and paths must not reuse cells.",
+        "The question says find ALL paths, words, or Hamiltonian paths.",
+        "Movement is 4-directional (or 8).",
+        "A tree of target words is mentioned for multiple words (Word Search II)."
+      ],
+      "looks": [
+        "Given a grid of letters and a word, return true if the word exists.",
+        "Find all words in a board given a dictionary.",
+        "Find a path in a grid visiting every cell exactly once."
+      ],
+      "examples": [
+        {
+          "title": "Word Search",
+          "difficulty": "Medium",
+          "ask": "Given a grid of letters and a word, return true if the word can be found along adjacent cells without reusing a cell.",
+          "walk": [
+            "Start DFS from every cell that matches the first letter.",
+            "Mark the current cell visited with a sentinel.",
+            "Recurse to all four neighbors for the next letter.",
+            "Restore the cell on the way out so other paths can use it."
+          ],
+          "code": "def exist(board, word):\n    m, n = len(board), len(board[0])\n    def dfs(r, c, i):\n        if i == len(word):\n            return True\n        if r < 0 or r >= m or c < 0 or c >= n or board[r][c] != word[i]:\n            return False\n        tmp = board[r][c]\n        board[r][c] = '#'\n        found = (dfs(r+1, c, i+1) or dfs(r-1, c, i+1)\n                 or dfs(r, c+1, i+1) or dfs(r, c-1, i+1))\n        board[r][c] = tmp\n        return found\n    for r in range(m):\n        for c in range(n):\n            if dfs(r, c, 0):\n                return True\n    return False",
+          "complexity": "O(m * n * 4^L) time, O(L) stack",
+          "why": "The visited set equals exactly the cells on the current path, so restoring on the way out keeps the invariant intact."
+        },
+        {
+          "title": "Word Search II",
+          "difficulty": "Hard",
+          "ask": "Given a grid of letters and a list of words, find all words that can be formed along adjacent cells without reusing a cell.",
+          "walk": [
+            "Build a trie of all target words.",
+            "DFS from every cell, walking the trie as you go.",
+            "When a node marks a complete word, record it and remove it to avoid duplicates.",
+            "Restore the cell on the way out."
+          ],
+          "code": "def findWords(board, words):\n    trie = {}\n    for w in words:\n        node = trie\n        for ch in w:\n            node = node.setdefault(ch, {})\n        node['#'] = w\n    m, n = len(board), len(board[0])\n    res = []\n    def dfs(r, c, node):\n        ch = board[r][c]\n        if ch not in node:\n            return\n        node = node[ch]\n        if '#' in node:\n            res.append(node['#'])\n            del node['#']\n        tmp = board[r][c]\n        board[r][c] = '#'\n        for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)):\n            nr, nc = r+dr, c+dc\n            if 0 <= nr < m and 0 <= nc < n and board[nr][nc] != '#':\n                dfs(nr, nc, node)\n        board[r][c] = tmp\n    for r in range(m):\n        for c in range(n):\n            dfs(r, c, trie)\n    return res",
+          "complexity": "O(m * n * 4^L) time, O(L) stack",
+          "why": "One DFS walks all words at once because the trie encodes the set of valid next letters along the current path."
+        }
+      ],
+      "edges": [
+        "Single-cell grid or word length 1: mark, record, then restore correctly.",
+        "No path: exhaustive search returns false or empty without false positives.",
+        "Forgetting restore: siblings fail to find valid paths; this is a correctness bug, not just slow code.",
+        "Word Search II: deleting a found word from the trie prevents duplicate reports without affecting other words."
+      ]
+    },
+    {
+      "id": "D7",
+      "cue": "At each index try every valid next piece, recurse on the rest, and undo.",
+      "keys": [
+        "partition",
+        "palindrome",
+        "IP address",
+        "valid piece"
+      ],
+      "mnemonic": "Cut a sentence into valid words: try a cut after each prefix that forms a valid piece, then continue on the remainder.",
+      "palace": "At the split-ribbon cutting table, at each position try every valid next piece, a palindrome or IP segment, then continue on the remainder, undoing each cut on the way out. A precomputed chalk table of which ribbons read the same both ways makes each check instant. A warning sign reads: n about 20 or less, else too many cuts.",
+      "proof": "At each position, every valid next piece is tried, then the problem reduces to the unconsumed suffix. Because pieces are tried in increasing end position, each partition is generated in a unique left-to-right order. Undoing each piece restores the exact state for the next candidate. Precomputing palindrome validity makes each check O(1) but does not change which pieces are valid. Restore IP Addresses adds format rules (no leading zeros except zero, value at most 255) that are checked before recursing.",
+      "selfcheck": [
+        {
+          "q": "What makes a piece valid in palindrome partitioning?",
+          "a": "The substring reads the same forwards and backwards."
+        },
+        {
+          "q": "Why precompute a palindrome table?",
+          "a": "So each validity check is instant."
+        }
+      ],
+      "name": "Partition backtracking",
+      "trigger": "palindrome partitioning; restore IP addresses; split string into valid pieces",
+      "modules": [
+        "backtracking"
+      ],
+      "complexity": [
+        "O(n Â· 2^n) worst"
+      ],
+      "classics": [
+        "Palindrome Partitioning",
+        "Restore IP Addresses",
+        "Different Ways to Add Parentheses"
+      ],
+      "md": "At each index, try every valid next piece (prefix palindrome / 0â€“255 segment / operator split), recurse on the remainder, undo. Precompute palindrome table (E5) to make the validity check O(1). Different Ways to Add Parentheses is interval DP in disguise (E6) â€” memoize by substring.\n\n**Invariant:** pieces so far are valid and concatenate to the consumed prefix.\n\n**Classroom notes:** Dedup invariant: partitions are generated in unique left-to-right piece order; no two different recursion paths produce the same partition. State-space size: up to 2^(n-1) splits. Memoization applies to Different Ways to Add Parentheses (interval DP by substring), but not to listing all partitions because each partition is distinct.",
+      "boils": "The question secretly asks you to split a string into valid pieces, like palindromes or IP segments. At each position try every valid next piece, then continue on the rest, undoing each piece on the way out. Precompute a table of which pieces read the same forwards and backwards so each check is instant.",
+      "story": "Like cutting a sentence into valid words: try a cut after each prefix that forms a valid piece, then continue on the remainder.",
+      "when": [
+        "The question asks to split a string into valid pieces.",
+        "Pieces must be palindromes, valid IP segments, or valid expressions.",
+        "n is small (about 20 or less).",
+        "A precomputed validity table is suggested."
+      ],
+      "looks": [
+        "Partition a string so every substring is a palindrome.",
+        "Restore a string into a valid IP address.",
+        "Add parentheses in all ways to evaluate an expression."
+      ],
+      "examples": [
+        {
+          "title": "Palindrome Partitioning",
+          "difficulty": "Medium",
+          "ask": "Partition a string so that every substring is a palindrome, and return all possible partitions.",
+          "walk": [
+            "Precompute a palindrome table so validity checks are O(1).",
+            "At each start index, try every end index whose substring is a palindrome.",
+            "Record the path when you reach the end of the string.",
+            "Undo each piece on the way out."
+          ],
+          "code": "def partition(s):\n    n = len(s)\n    pal = [[False]*n for _ in range(n)]\n    for i in range(n):\n        pal[i][i] = True\n    for length in range(2, n+1):\n        for i in range(n-length+1):\n            j = i+length-1\n            if length == 2:\n                pal[i][j] = (s[i] == s[j])\n            else:\n                pal[i][j] = (s[i] == s[j]) and pal[i+1][j-1]\n    res, path = [], []\n    def dfs(start):\n        if start == n:\n            res.append(path[:]); return\n        for end in range(start, n):\n            if pal[start][end]:\n                path.append(s[start:end+1])\n                dfs(end+1)\n                path.pop()\n    dfs(0)\n    return res",
+          "complexity": "O(n * 2^n) time, O(n^2) space",
+          "why": "Pieces so far are valid and concatenate to the consumed prefix, so each recursion only extends a valid partial partition."
+        },
+        {
+          "title": "Restore IP Addresses",
+          "difficulty": "Medium",
+          "ask": "Insert three dots into a digit string to form a valid IP address, and return all possibilities.",
+          "walk": [
+            "At each position try a segment of length 1 to 3.",
+            "Validate: no leading zero unless the segment is exactly zero, and value at most 255.",
+            "Record when four valid segments consume the whole string.",
+            "Undo each segment on the way out."
+          ],
+          "code": "def restoreIpAddresses(s):\n    res = []\n    def valid(seg):\n        if not seg or len(seg) > 3:\n            return False\n        if seg[0] == '0' and len(seg) > 1:\n            return False\n        return int(seg) <= 255\n    def dfs(start, parts):\n        if len(parts) == 4:\n            if start == len(s):\n                res.append('.'.join(parts))\n            return\n        for end in range(start+1, min(start+4, len(s)+1)):\n            seg = s[start:end]\n            if valid(seg):\n                parts.append(seg)\n                dfs(end, parts)\n                parts.pop()\n    dfs(0, [])\n    return res",
+          "complexity": "O(1) time, O(1) space",
+          "why": "Each piece is valid and concatenates to the consumed prefix, so the search only extends valid partial addresses."
+        }
+      ],
+      "edges": [
+        "Empty string: record only if the whole string has been consumed; otherwise no partition.",
+        "Single character: it is always a palindrome, so there is one partition.",
+        "Leading zero in an IP segment: invalid unless the segment is exactly '0'.",
+        "Palindrome table: include the length-1 and length-2 base cases or validity checks fail."
+      ]
+    },
+    {
+      "id": "D8",
+      "cue": "Write the brute-force recursion, add a cache keyed by state, and count states times work per state.",
+      "keys": [
+        "memoization",
+        "DP",
+        "cache",
+        "overlapping subproblems"
+      ],
+      "mnemonic": "Notice you already computed a sub-problem and write the answer in a notebook instead of recomputing.",
+      "palace": "In the wardrobe maze, you notice you already computed a sub-problem and write the answer in a memo notebook keyed by the state signature instead of recomputing. The new cost is states times work per state. If the notebook never helps, there is no overlap, so keep the choose-recurse-undo path without a cache. A warning sign reads: the state must be pure, same state same answer, else your state is missing information.",
+      "proof": "If solve(state) is pure, meaning the same state always yields the same answer, then storing the first computed answer is safe and later calls can reuse it. The new cost is the number of distinct states times the work per state, because each state is solved once. If the cache never hits, the subproblems do not overlap, so memoization adds overhead without benefit and plain backtracking is better. The state signature must include every input that affects the answer; missing information makes the cache return wrong answers.",
+      "selfcheck": [
+        {
+          "q": "When does memoization help?",
+          "a": "When the same state is reached multiple times."
+        },
+        {
+          "q": "How do you check if there is no overlap?",
+          "a": "If the cache never hits, keep backtracking."
+        }
+      ],
+      "name": "Memoized recursion â†’ DP bridge",
+      "trigger": "recursive brute force whose call tree repeats states",
+      "modules": [
+        "dynamic-programming",
+        "backtracking"
+      ],
+      "complexity": [
+        "states Ã— transition"
+      ],
+      "classics": [
+        "Fibonacci",
+        "Climbing Stairs",
+        "House Robber",
+        "Word Break",
+        "Target Sum"
+      ],
+      "md": "Write the brute-force recursion with an explicit state signature; add a cache keyed by that signature; count states Ã— work-per-state = new complexity; optionally flip to bottom-up table and roll space. If the cache never hits, there is no overlap â€” keep backtracking.\n\n**Invariant:** solve(state) is pure: same state â‡’ same answer (else your state is missing information).\n\n**Classroom notes:** Dedup invariant: not applicable to distinct solutions; the invariant is purity—same state implies same answer. State-space size: number of distinct states, which determines the memoized complexity. Memoization applies exactly when subproblems overlap (cache hits); otherwise plain backtracking is the right tool.",
+      "boils": "The question secretly asks you to solve a problem whose call tree repeats the same states. Write the plain try-everything version with a clear state description, then keep a notebook of answers already computed keyed by that state. Count states times work per state for the new cost. If the notebook never helps, there is no overlap, so keep trying every choice and undoing.",
+      "story": "Like noticing you have computed the same sub-problem before and writing the answer in a notebook instead of recomputing.",
+      "when": [
+        "The brute-force recursion repeats identical states.",
+        "The question asks for a count or optimal value, not all solutions.",
+        "A state signature can be written down.",
+        "Overlapping subproblems exist (cache hits)."
+      ],
+      "looks": [
+        "How many ways to climb n stairs taking 1 or 2 steps?",
+        "Maximum money you can rob from houses without robbing adjacent ones.",
+        "Can a string be segmented into dictionary words?"
+      ],
+      "examples": [
+        {
+          "title": "Climbing Stairs",
+          "difficulty": "Easy",
+          "ask": "How many distinct ways can you climb n stairs if you can take 1 or 2 steps at a time?",
+          "walk": [
+            "Notice the count for n equals the sum of counts for n-1 and n-2.",
+            "Write the brute-force recursion with a clear state n.",
+            "Add a memo keyed by n so repeated states are not recomputed.",
+            "Return the memoized result."
+          ],
+          "code": "from functools import lru_cache\n\ndef climbStairs(n):\n    @lru_cache(None)\n    def dfs(i):\n        if i <= 2:\n            return i\n        return dfs(i-1) + dfs(i-2)\n    return dfs(n)",
+          "complexity": "O(n) time, O(n) space",
+          "why": "solve(state) is pure, so caching by n gives overlapping subproblems and turns exponential recursion into linear time."
+        },
+        {
+          "title": "House Robber",
+          "difficulty": "Medium",
+          "ask": "Given an array of house values, find the maximum money you can rob without robbing two adjacent houses.",
+          "walk": [
+            "At each house, either skip it or rob it plus the best up to two houses back.",
+            "Write the memoized recursion first to expose the overlapping subproblems.",
+            "Flip to a bottom-up table and roll it to two variables.",
+            "Return the last computed value."
+          ],
+          "code": "def rob(nums):\n    prev, curr = 0, 0\n    for x in nums:\n        prev, curr = curr, max(curr, prev + x)\n    return curr",
+          "complexity": "O(n) time, O(1) space",
+          "why": "The state is pure, so the memo becomes a table and the space rolls down to two variables without changing the answer."
+        }
+      ],
+      "edges": [
+        "Base cases must be defined before the memo lookup to avoid infinite recursion.",
+        "State missing information: the cache returns wrong answers; fix the signature, not the cache.",
+        "No overlap: the cache never hits, so keep plain backtracking.",
+        "Bottom-up flip: use the same recurrence, but compute states in dependency order and roll space if possible."
+      ]
+    }
   ]
 }

@@ -1,0 +1,12 @@
+[
+  {"title": "Contain Virus", "verdict": "extended", "pattern": null, "reason": "complex simulation, not a single essential pattern"},
+  {"title": "Number of Enclaves", "verdict": "core", "pattern": "H6", "reason": "canonical border-reachability flood fill"},
+  {"title": "Number of Closed Islands", "verdict": "extended", "pattern": null, "reason": "near-dup of border-reachability core"},
+  {"title": "Detect Cycles in 2D Grid", "verdict": "core", "pattern": "H2", "reason": "canonical grid cycle detection with parent tracking"},
+  {"title": "Shortest Path to Get Food", "verdict": "extended", "pattern": null, "reason": "paid, non-canonical BFS shortest path"},
+  {"title": "Count Sub Islands", "verdict": "extended", "pattern": null, "reason": "niche dual-grid containment variant"},
+  {"title": "Minimum Number of Visited Cells in a Grid", "verdict": "extended", "pattern": null, "reason": "niche Dijkstra with range jumps"},
+  {"title": "Maximum Number of Fish in a Grid", "verdict": "extended", "pattern": null, "reason": "component-sum variant of island counting"},
+  {"title": "Count Islands With Total Value Divisible by K", "verdict": "extended", "pattern": null, "reason": "niche modulo component-sum variant"},
+  {"title": "Check if There is a Valid Path in a Grid", "verdict": "extended", "pattern": null, "reason": "niche directed segment connectivity"}
+]

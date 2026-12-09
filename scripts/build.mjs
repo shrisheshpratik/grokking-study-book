@@ -181,7 +181,10 @@ for (const m of modules) {
   for (const s of m.sections || []) if (s.h) S(s.h, "CONCEPT", "/module/" + m.id, m.title);
   (m.problems || []).forEach((p, i) => {
     p.lc = lcMap[String(m.num).padStart(2, "0") + "|" + p.name] || null;
-    p.tier = ladderMap[String(m.num).padStart(2, "0") + "|" + p.name] || null;
+    const _le = ladderMap[String(m.num).padStart(2, "0") + "|" + p.name];
+    p.tier = _le ? _le.tier : null;
+    p.corePattern = _le ? (_le.pattern || null) : null;
+    p.coreReason = _le ? (_le.reason || "") : "";
     p.ask = md(p.ask);
     p.hints = (p.hints || []).map(md);
     p.pitfall = p.pitfall ? md(p.pitfall) : null;

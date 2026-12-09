@@ -1,0 +1,248 @@
+[
+  {
+    "title": "Network Delay Time",
+    "verdict": "core",
+    "pattern": "H9",
+    "reason": "Classic Dijkstra SSSP with non-negative weights."
+  },
+  {
+    "title": "Paths in Maze That Lead to Same Room",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Obscure paid path-following, not canonical."
+  },
+  {
+    "title": "Clone Graph",
+    "verdict": "core",
+    "pattern": "H1",
+    "reason": "Canonical graph traversal and deep-copy pattern."
+  },
+  {
+    "title": "Graph Valid Tree",
+    "verdict": "core",
+    "pattern": "H8",
+    "reason": "Canonical DSU/DFS tree validation."
+  },
+  {
+    "title": "Bus Routes",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Complex modeling, not minimal pattern essence."
+  },
+  {
+    "title": "Reconstruct Itinerary",
+    "verdict": "core",
+    "pattern": "H15",
+    "reason": "Canonical Eulerian path (Hierholzer) problem."
+  },
+  {
+    "title": "Lucky Numbers in a Matrix",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Matrix scan, low interview value."
+  },
+  {
+    "title": "Path with Maximum Probability",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Dijkstra variant, near-duplicate of core."
+  },
+  {
+    "title": "Reorder Routes to Make All Paths Lead to the City Zero",
+    "verdict": "core",
+    "pattern": "H2",
+    "reason": "Canonical tree DFS edge orientation."
+  },
+  {
+    "title": "Tree Diameter",
+    "verdict": "core",
+    "pattern": "H2",
+    "reason": "Canonical tree diameter via two DFS."
+  },
+  {
+    "title": "Find the Town Judge",
+    "verdict": "core",
+    "pattern": "H1",
+    "reason": "Canonical in/out-degree judge pattern."
+  },
+  {
+    "title": "Find Center of Star Graph",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Trivial star center, no new rung."
+  },
+  {
+    "title": "Longest Cycle in a Graph",
+    "verdict": "core",
+    "pattern": "H2",
+    "reason": "Canonical functional-graph cycle detection."
+  },
+  {
+    "title": "Minimum Cost to Make at Least One Valid Path in a Grid",
+    "verdict": "core",
+    "pattern": "H3",
+    "reason": "Canonical 0-1 BFS grid shortest path."
+  },
+  {
+    "title": "Shortest Cycle in a Graph",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Niche shortest-cycle variant."
+  },
+  {
+    "title": "Shortest Path Visiting All Nodes",
+    "verdict": "core",
+    "pattern": "H5",
+    "reason": "Canonical bitmask state-space BFS."
+  },
+  {
+    "title": "Max Area of Island",
+    "verdict": "core",
+    "pattern": "H6",
+    "reason": "Canonical grid connected-components."
+  },
+  {
+    "title": "Shortest Path in a Grid with Obstacles Elimination",
+    "verdict": "core",
+    "pattern": "H5",
+    "reason": "Canonical state-space BFS with budget."
+  },
+  {
+    "title": "Snakes and Ladders",
+    "verdict": "core",
+    "pattern": "H5",
+    "reason": "Canonical board state-space BFS."
+  },
+  {
+    "title": "Walls and Gates",
+    "verdict": "core",
+    "pattern": "H3",
+    "reason": "Canonical multi-source BFS."
+  },
+  {
+    "title": "The Maze",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Rolling-ball reachability, niche variant."
+  },
+  {
+    "title": "Shortest Path in Binary Matrix",
+    "verdict": "core",
+    "pattern": "H3",
+    "reason": "Canonical grid BFS shortest path."
+  },
+  {
+    "title": "Making A Large Island",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "DSU grid variant, near-duplicate."
+  },
+  {
+    "title": "Minimum Edge Reversals So Every Node Is Reachable",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Niche rerooting, extra concepts."
+  },
+  {
+    "title": "Keys and Rooms",
+    "verdict": "core",
+    "pattern": "H2",
+    "reason": "Canonical reachability traversal."
+  },
+  {
+    "title": "Minimum Knight Moves",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "State-space variant, not minimal."
+  },
+  {
+    "title": "Sliding Puzzle",
+    "verdict": "core",
+    "pattern": "H5",
+    "reason": "Canonical permutation state-space BFS."
+  },
+  {
+    "title": "Minimum Genetic Mutation",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Word-ladder variant, not minimal."
+  },
+  {
+    "title": "Validate Binary Tree Nodes",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Tree validation near-duplicate."
+  },
+  {
+    "title": "Find Closest Node to Given Two Nodes",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Niche functional-graph minimax."
+  },
+  {
+    "title": "Shortest Path With K Consecutive Identical Characters",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Niche state-space Dijkstra variant."
+  },
+  {
+    "title": "Minimum Time to Break Locks II",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "No atlas, not graph pattern."
+  },
+  {
+    "title": "Maximize Value of Function in a Ball Passing Game",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Niche binary lifting variant."
+  },
+  {
+    "title": "Maximum Sum of Edge Values in a Graph",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Niche degree-constrained optimization."
+  },
+  {
+    "title": "Smallest Greater Multiple Made of Two Digits",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Niche modular BFS variant."
+  },
+  {
+    "title": "Minimum Generations to Target Point",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Niche point-generation BFS."
+  },
+  {
+    "title": "Surrounded Regions",
+    "verdict": "core",
+    "pattern": "H6",
+    "reason": "Canonical boundary flood fill."
+  },
+  {
+    "title": "Minimum Cost to Buy Apples",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Paid multi-source variant, not minimal."
+  },
+  {
+    "title": "Minimum Time to Reach Target With Limited Power",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Niche resource-constrained Dijkstra."
+  },
+  {
+    "title": "Maximize Amount After Two Days of Conversions",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Niche two-day maximization."
+  },
+  {
+    "title": "Minimum Operations to Equalize Binary String",
+    "verdict": "extended",
+    "pattern": null,
+    "reason": "Parity/sliding-window, not graph core."
+  }
+]

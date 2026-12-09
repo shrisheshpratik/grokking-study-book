@@ -405,9 +405,9 @@ function viewChapter(ch) {
   const mod = modFor(ch.id);
   const dRank = d => d === "easy" ? 0 : d === "medium" ? 1 : 2;
   const numCmp = (a, b) => String((a.lc && a.lc.n) || 9999).localeCompare(String((b.lc && b.lc.n) || 9999), undefined, { numeric: true });
-  const core = probs.filter(p => p.tier === "core").sort((a, b) => dRank(a.difficulty) - dRank(b.difficulty) || numCmp(a, b));
+  const core = probs.filter(p => p.tier === "core" && p.corePattern === ch.id).sort((a, b) => dRank(a.difficulty) - dRank(b.difficulty) || numCmp(a, b));
   core.forEach((p, i) => p._ladderN = i + 1);
-  const rest = probs.filter(p => p.tier !== "core").sort((a, b) => dRank(a.difficulty) - dRank(b.difficulty) || numCmp(a, b));
+  const rest = probs.filter(p => !(p.tier === "core" && p.corePattern === ch.id)).sort((a, b) => dRank(a.difficulty) - dRank(b.difficulty) || numCmp(a, b));
   const applyF = arr => practiceFilter === "all" ? arr : arr.filter(p => (p.difficulty || "").toLowerCase() === practiceFilter);
   const read = PROG.read["chap:" + ch.id];
   const hasEx = (ch.examples || []).length > 0;
@@ -488,7 +488,7 @@ function problemCard(ctx, p, i) {
   return `<div class="card problem">
     <div class="p-head"><h4>${esc(p.name)}</h4>${p.difficulty ? `<span class="diff ${p.difficulty.toLowerCase()}">${esc(p.difficulty)}</span>` : ""}</div>
     <div class="ask">${p.ask || ""}</div>
-    <div class="chips">${p.tier === "core" ? `<span class="chip gr">★ Core ladder${p._ladderN ? " #" + p._ladderN : ""}</span>` : ""}${tags}${(p.concepts || []).map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
+    <div class="chips">${p.tier === "core" && ctx.id === p.corePattern ? `<span class="chip gr" title="${esc(p.coreReason || "")}">★ Core ladder${p._ladderN ? " #" + p._ladderN : ""}</span>` : ""}${tags}${(p.concepts || []).map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
     <div class="hints">${(p.hints || []).map((h, j) => `<details><summary>Hint ${j + 1}</summary><div class="h-body">${h}</div></details>`).join("")}
     ${p.pitfall ? `<details><summary>Trap to avoid</summary><div class="h-body">${p.pitfall}</div></details>` : ""}</div>
     <div class="p-foot">${p.url ? `<a href="${esc(p.url)}" target="_blank">Open in course ↗</a>` : ""}
@@ -546,6 +546,7 @@ function drillHTML(ch) {
     <div class="chips">${(ch.keys || []).map(k => `<span class="chip cy">${esc(k)}</span>`).join("")}</div>
     ${ch.mnemonic ? `<div class="p-story">${esc(ch.mnemonic)}</div>` : ""}
     ${ch.proof ? `<p><strong>Why it works:</strong> ${esc(ch.proof)}</p>` : ""}
+    ${(ch.edges || []).length ? `<p><strong>Edges to check:</strong> ${(ch.edges || []).map(e => esc(e)).join(" · ")}</p>` : ""}
   </div>
   ${(ch.selfcheck || []).map((s, i) => `<div class="card"><p><strong>Recall ${i + 1}.</strong> ${esc(s.q)}</p><details><summary style="cursor:pointer;color:var(--cyan)">Reveal answer</summary><p style="margin-top:8px">${esc(s.a)}</p></details></div>`).join("")}`;
 }

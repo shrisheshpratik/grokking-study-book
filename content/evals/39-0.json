@@ -1,0 +1,16 @@
+[
+  {"title":"The Maze II","verdict":"core","pattern":"H9","reason":"Canonical weighted-grid Dijkstra with rolling moves."},
+  {"title":"Reachable Nodes In Subdivided Graph","verdict":"extended","pattern":null,"reason":"Niche subdivided-edge counting; not core."},
+  {"title":"Minimum Cost to Reach Destination in Time","verdict":"extended","pattern":null,"reason":"Two-resource constrained path; not minimal."},
+  {"title":"Number of Ways to Arrive at Destination","verdict":"core","pattern":"H9","reason":"Canonical counting of minimum-time routes."},
+  {"title":"Minimum Cost to Reach City With Discounts","verdict":"extended","pattern":null,"reason":"Paid discount-state variant; not core."},
+  {"title":"Minimum Cost of a Path With Special Roads","verdict":"extended","pattern":null,"reason":"Implicit-graph variant; not canonical classic."},
+  {"title":"Find Shortest Path with K Hops","verdict":"core","pattern":"H10","reason":"Canonical Bellman-Ford K-edge limit."},
+  {"title":"Minimum Time to Visit Disappearing Nodes","verdict":"extended","pattern":null,"reason":"Deadline-node variant; not core."},
+  {"title":"Minimum Time to Reach Destination in Directed Graph","verdict":"extended","pattern":null,"reason":"Time-window variant; not core."},
+  {"title":"Minimum Cost Path with Edge Reversals","verdict":"extended","pattern":null,"reason":"Reverse-edge variant; not core."},
+  {"title":"Minimum Obstacle Removal to Reach Corner","verdict":"core","pattern":"H9","reason":"Canonical 0-1 BFS obstacle removal."},
+  {"title":"Number of Restricted Paths From First to Last Node","verdict":"extended","pattern":null,"reason":"Combines Dijkstra with topo counting."},
+  {"title":"Find Minimum Time to Reach Last Room I","verdict":"extended","pattern":null,"reason":"Time-gated grid variant; not core."},
+  {"title":"Minimum Distance Excluding One Maximum Weighted Edge","verdict":"extended","pattern":null,"reason":"Max-edge subtraction variant; not core."}
+]
