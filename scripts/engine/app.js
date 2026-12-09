@@ -6,8 +6,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 /* ---------- progress ---------- */
 const PKEY = "gsb-progress-v2";
-let PROG = { read: {}, solved: {}, readDates: {}, stage: {}, palace: {}, lcManual: [] };
-try { const _p = JSON.parse(localStorage.getItem(PKEY) || "{}"); PROG = { ...PROG, ..._p, readDates: _p.readDates || {}, stage: _p.stage || {}, palace: _p.palace || {}, lcManual: _p.lcManual || [] }; } catch {}
+let PROG = { read: {}, solved: {}, readDates: {}, stage: {}, palace: {}, lcManual: [], dismissedUpdate: 0 };
+try { const _p = JSON.parse(localStorage.getItem(PKEY) || "{}"); PROG = { ...PROG, ..._p, readDates: _p.readDates || {}, stage: _p.stage || {}, palace: _p.palace || {}, lcManual: _p.lcManual || [], dismissedUpdate: _p.dismissedUpdate || 0 }; } catch {}
 const saveProg = () => { try { localStorage.setItem(PKEY, JSON.stringify(PROG)); } catch {} updateProgressPill(); };
 
 /* ---------- book structure ---------- */
@@ -941,8 +941,8 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- in-app update check (Android APK builds only) ---------- */
-const APP_VERSION_CODE = 7;
-const APP_VERSION_NAME = "1.6";
+const APP_VERSION_CODE = 8;
+const APP_VERSION_NAME = "1.7";
 async function installUpdate(url) {
   const bar = document.querySelector(".app-update");
   const setStatus = t => { const s = bar && bar.querySelector(".upd-status"); if (s) s.textContent = t; };
@@ -970,6 +970,8 @@ async function checkForUpdate() {
   try {
     if (!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) return;
     document.body.classList.add("native-app");
+    const pill = document.querySelector(".ver-pill");
+    if (pill) pill.textContent = "APP v" + APP_VERSION_NAME;
     try {
       const SB = window.Capacitor.Plugins && window.Capacitor.Plugins.StatusBar;
       if (SB) {
@@ -978,15 +980,20 @@ async function checkForUpdate() {
         if (SB.setBackgroundColor) await SB.setBackgroundColor({ color: "#0a0c12" });
       }
     } catch (e) {}
-    const res = await fetch("https://shrisheshpratik.github.io/grokking-study-book/version.json", { cache: "no-store" });
+    const res = await fetch("https://shrisheshpratik.github.io/grokking-study-book/version.json?t=" + Date.now(), { cache: "no-store" });
     if (!res.ok) return;
     const v = await res.json();
-    if (!v || !(v.versionCode > APP_VERSION_CODE) || !v.apkUrl) return;
+    if (!v || !v.apkUrl) return;
+    if (!(v.versionCode > APP_VERSION_CODE)) {
+      if (pill) { pill.textContent = "APP v" + APP_VERSION_NAME + " \u00b7 LATEST"; pill.classList.add("ver-ok"); }
+      return;
+    }
+    if (PROG.dismissedUpdate && PROG.dismissedUpdate >= v.versionCode) return;
     const bar = document.createElement("div");
     bar.className = "app-update";
-    bar.innerHTML = `<span><b>Update available:</b> v${v.versionName || ""}${v.notes ? " — " + v.notes : ""} <span class="upd-status"></span></span><button type="button" class="upd-btn">Download & install</button><button type="button" class="upd-x" aria-label="Dismiss">\u00d7</button>`;
-    bar.querySelector(".upd-btn").addEventListener("click", () => installUpdate(v.apkUrl));
-    bar.querySelector(".upd-x").addEventListener("click", () => bar.remove());
+    bar.innerHTML = `<span><b>Update available:</b> v${v.versionName || ""}${v.notes ? " \u2014 " + v.notes : ""} <span class="upd-status"></span></span><button type="button" class="upd-btn">Download & install</button><button type="button" class="upd-x" aria-label="Dismiss">\u00d7</button>`;
+    bar.querySelector(".upd-btn").addEventListener("click", () => { bar.remove(); installUpdate(v.apkUrl); });
+    bar.querySelector(".upd-x").addEventListener("click", () => { PROG.dismissedUpdate = v.versionCode; saveProg(); bar.remove(); });
     document.body.appendChild(bar);
     try {
       const LN = window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
