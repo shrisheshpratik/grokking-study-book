@@ -14,8 +14,8 @@
   --bg2: #0f1620;
   --panel: #121a26;
   --panel2: #182233;
-  --border: #223048;
-  --border2: #2f4361;
+  --border: rgba(255,255,255,.08);
+  --border2: rgba(255,255,255,.16);
   --text: #e9eef5;
   --text2: #a9b7c9;
   --text3: #8494ab;
@@ -66,7 +66,10 @@ a:hover { text-decoration: underline; }
   display: flex; flex-direction: column; z-index: 50;
   transition: transform .25s ease;
 }
-#sidebar .brand { padding: 20px 20px 14px; border-bottom: 1px solid var(--border); }
+#sidebar .brand { padding: 18px 20px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+#sidebar .brand .logo-mark { flex: 0 0 36px; height: 36px; border-radius: 10px; background: var(--grad); display: flex; align-items: center; justify-content: center; font-size: 17px; color: #06101c; box-shadow: 0 4px 16px rgba(56,189,248,.35); }
+#sidebar .brand .brand-txt { min-width: 0; }
+.ver-pill { display: inline-block; margin-top: 4px; font: 700 9.5px/1 var(--mono); letter-spacing: .08em; color: var(--violet); border: 1px solid rgba(167,139,250,.45); background: rgba(167,139,250,.1); padding: 3px 7px; border-radius: 999px; }
 #sidebar .brand h1 {
   font-size: 17px; font-weight: 800; letter-spacing: -.02em;
   background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -91,7 +94,7 @@ a:hover { text-decoration: underline; }
   border: 1px solid transparent; transition: background .12s, color .12s;
 }
 .nav-item:hover { background: var(--panel); color: var(--text); text-decoration: none; }
-.nav-item.active { background: linear-gradient(90deg, rgba(34,211,238,.14), rgba(129,140,248,.10)); border-color: rgba(34,211,238,.35); color: var(--text); }
+.nav-item.active { background: linear-gradient(90deg, rgba(56,189,248,.16), rgba(129,140,248,.08)); border-color: rgba(56,189,248,.35); color: var(--text); box-shadow: inset 3px 0 0 var(--cyan); }
 .nav-item .n {
   flex: 0 0 auto; min-width: 24px; height: 20px; padding: 0 5px; border-radius: 6px;
   display: inline-flex; align-items: center; justify-content: center;
@@ -449,6 +452,25 @@ table.md tr:hover td { background: rgba(34,211,238,.03); }
 .srs-up { display: flex; justify-content: space-between; gap: 12px; padding: 9px 14px; margin: 6px 0; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; }
 .srs-up span { color: var(--text3); white-space: nowrap; }
 @media (max-width: 640px) { .quiz-opts { grid-template-columns: 1fr; } }
+
+/* ============ v4: on-this-page rail + topbar polish ============ */
+#onpage { display: none; }
+@media (min-width: 1560px) {
+  body.has-onpage #onpage { display: block; position: fixed; right: 26px; top: 92px; width: 204px; z-index: 30; }
+}
+#onpage .op-title { font: 700 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--text3); margin-bottom: 10px; }
+#onpage a { display: block; font-size: 13px; color: var(--text3); padding: 5px 0 5px 12px; border-left: 2px solid rgba(255,255,255,.12); line-height: 1.45; }
+#onpage a:hover { color: var(--text); text-decoration: none; }
+#onpage a.active { color: var(--cyan); border-left-color: var(--cyan); font-weight: 600; }
+.gh-link { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--sans); color: var(--text2); background: var(--panel); border: 1px solid var(--border); padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+.gh-link:hover { color: var(--cyan); border-color: var(--cyan); text-decoration: none; }
+#side-progress { padding: 12px 20px; border-top: 1px solid var(--border); font: 600 11.5px var(--mono); color: var(--text3); }
+.cover { position: relative; }
+.cover::before { content: ""; position: absolute; top: -70px; right: -120px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(56,189,248,.14), transparent 65%); pointer-events: none; }
+.toc-part, .toc-ch { transition: transform .16s ease, border-color .16s ease, background .16s ease; }
+.cardgrid .card { transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
+.cardgrid .card:hover { box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+
 .pal-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
 .pal-controls button { background: var(--panel2); color: var(--text); border: 1px solid var(--border2); border-radius: 9px; padding: 8px 14px; cursor: pointer; font: 600 13px/1 var(--sans); }
 .pal-controls button:hover { border-color: var(--cyan); color: var(--cyan); }
@@ -464,26 +486,36 @@ table.md tr:hover td { background: rgba(34,211,238,.03); }
 .pal-num { fill: #dbe7f5; font: 700 12px var(--mono); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .pal-lbl { fill: #8fa3bf; font: 600 11px var(--mono); text-anchor: middle; paint-order: stroke; stroke: #0a0f1c; stroke-width: 4px; pointer-events: none; }
 .pal-detail { margin-top: 16px; }
-.pal-scene { font-family: var(--serif); font-size: 17.5px; line-height: 1.8; color: #dde7f0; margin: 10px 0; }</style>
+.pal-scene { font-family: var(--serif); font-size: 17.5px; line-height: 1.8; color: #dde7f0; margin: 10px 0; }
+.app-update { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 400; display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--cyan); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; color: var(--text2); box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+.app-update a { color: var(--cyan); font-weight: 700; white-space: nowrap; }
+.app-update button { margin-left: auto; background: none; border: 0; color: var(--text3); font-size: 18px; cursor: pointer; padding: 2px 6px; }</style>
 </head>
 <body>
 <div id="read-progress"></div>
 <aside id="sidebar">
   <div class="brand">
-    <h1>Grokking Study Book</h1>
-    <div class="sub">PATTERNS · THEORY · QUESTION GUIDES</div>
+    <span class="logo-mark">✦</span>
+    <div class="brand-txt">
+      <h1>Grokking Study Book</h1>
+      <div class="sub">PATTERNS · THEORY · QUESTION GUIDES</div>
+      <span class="ver-pill">111 PATTERNS EDITION</span>
+    </div>
   </div>
   <div id="nav"></div>
+  <div id="side-progress"></div>
 </aside>
 <div id="main">
   <div id="topbar">
     <button id="menu-btn">☰</button>
     <button id="search-btn">🔍 Search patterns, concepts, questions… <kbd>Ctrl K</kbd></button>
     <span class="crumb"></span>
+    <a class="gh-link" href="https://github.com/shrisheshpratik/grokking-study-book" target="_blank" rel="noopener">GitHub ↗</a>
     <span id="progress-pill"></span>
   </div>
   <div id="content"></div>
 </div>
+<aside id="onpage" aria-label="On this page"></aside>
 <div id="search-overlay">
   <div id="search-box">
     <input id="search-input" placeholder="Search… (↑↓ navigate, Enter open, Esc close)" autocomplete="off">
@@ -583,6 +615,8 @@ function updateProgressPill() {
   const solved = Object.keys(PROG.solved).length;
   const pct = Math.round(read / CHAPTERS.length * 100);
   $("#progress-pill").innerHTML = `<span>${read}/${CHAPTERS.length} chapters</span><span class="bar"><i style="width:${pct}%"></i></span><span>${solved} solved</span>`;
+  const sp = $("#side-progress");
+  if (sp) sp.textContent = `${read}/${CHAPTERS.length} chapters read · ${solved} solved`;
 }
 
 /* ---------- viz stepper (unchanged engine) ---------- */
@@ -821,6 +855,7 @@ function render() {
   $("#topbar .crumb").innerHTML = `<b>${esc(crumb)}</b>`;
   mountViz();
   bindPage();
+  buildOnpage();
   markActive();
   updateProgressPill();
   window.scrollTo({ top: 0 });
@@ -959,10 +994,12 @@ function viewChapter(ch) {
     ${H(`Practice — problems of this pattern <span class="ch-count">${probs.length}</span>`, "", "practice")}
     ${probs.length ? `<p class="practice-lede">These are exactly the ${probs.length} course questions tagged with this pattern. Read the concepts above first. Open a problem in your course — or on LeetCode where a twin exists (linked on each card) — attempt it cold for at least 10 minutes before any hint: struggling first is what makes the hint stick afterward. Mark solved when done.</p>` : `<p class="practice-lede">This is an <b>awareness pattern</b>: the course has no direct problem for it, which is itself useful knowledge — interviews expect recognition and the reduction, not a from-scratch implementation. Practice with the worked examples above, then try the related chapters: ${({"H16": ["H2", "H8", "C4"], "F5": ["F6", "C4"]}[ch.id] || []).map(r => `<a href="#/read/${r}">chapter ${r}</a>`).join(", ")}.</p>`}
     ${probs.length ? `<div class="chips filter">
-      ${["all", "easy", "medium", "hard"].map(d => `<button class="chip ${practiceFilter === d ? "cy" : ""}" data-filter="${d}">${d === "all" ? "All (" + probs.length + ")" : d[0].toUpperCase() + d.slice(1) + " (" + probs.filter(p => (p.difficulty || "").toLowerCase() === d).length + ")"}</button>`).join("")}
+      ${["all", "core", "easy", "medium", "hard"].map(d => `<button class="chip ${practiceFilter === d ? "cy" : ""}" data-filter="${d}">${d === "all" ? "All (" + probs.length + ")" : d === "core" ? "★ Core ladder (" + core.length + ")" : d[0].toUpperCase() + d.slice(1) + " (" + probs.filter(p => (p.difficulty || "").toLowerCase() === d).length + ")"}</button>`).join("")}
     </div>` : ""}
     <div id="practice-list">
-    ${practiceFilter === "all" ? `
+    ${practiceFilter === "core" ? `
+      ${core.length ? `<h3 class="sub ladder-h">★ Core ladder — the minimum set, in order (${core.length})</h3><p class="practice-lede">Just the core set for this pattern — solve top to bottom.</p>` + core.map((p, i) => problemCard(ch, p, i)).join("") : '<p class="page-sub">No core-ladder problems assigned to this pattern — evaluators placed its problems in better-fit patterns\' ladders. Use All to browse them as Extended.</p>'}
+    ` : practiceFilter === "all" ? `
       ${core.length ? `<h3 class="sub ladder-h">★ Core ladder — the minimum set, in order (${core.length})</h3><p class="practice-lede">Solve these first, top to bottom. They are the most-asked, pure-pattern problems (drawn from Blind 75 + NeetCode 150 frequency lists) arranged Easy → Medium → Hard so each step feels like a small lift from the last.</p>` + core.map((p, i) => problemCard(ch, p, i)).join("") : ""}
       ${rest.length ? `<h3 class="sub ladder-h">Extended practice (${rest.length})</h3>` + rest.map((p, i) => problemCard(ch, p, i)).join("") : ""}
       ${probs.length ? "" : '<p class="page-sub">No course problems tagged with this pattern yet — see the awareness note above.</p>'}
@@ -1329,6 +1366,29 @@ function bindPage() {
     navigator.clipboard?.writeText(pre.innerText).then(() => { b.textContent = "copied ✓"; setTimeout(() => b.textContent = "copy", 1200); });
   }));
 }
+function buildOnpage() {
+  const rail = $("#onpage");
+  if (window._spyObs) { window._spyObs.disconnect(); window._spyObs = null }
+  const heads = $$("#content h2[id]");
+  document.body.classList.toggle("has-onpage", heads.length >= 2);
+  if (!rail || heads.length < 2) return;
+  rail.innerHTML = `<div class="op-title">On this page</div>` + heads.map(h =>
+    `<a href="#${h.id}" data-scroll="${h.id}" data-spy="${h.id}">${esc(h.textContent.replace(/#$/, "").trim().replace(/^\d+\s*/, ""))}</a>`).join("");
+  $$("[data-scroll]", rail).forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    document.getElementById(a.dataset.scroll)?.scrollIntoView({ behavior: "smooth" });
+  }));
+  const links = Object.fromEntries($$("[data-spy]", rail).map(a => [a.dataset.spy, a]));
+  window._spyObs = new IntersectionObserver(entries => {
+    for (const en of entries) {
+      if (en.isIntersecting) {
+        $$("#onpage a").forEach(a => a.classList.remove("active"));
+        links[en.target.id]?.classList.add("active");
+      }
+    }
+  }, { rootMargin: "-70px 0px -60% 0px" });
+  heads.forEach(h => window._spyObs.observe(h));
+}
 function bindSolved() {
   $$("[data-solved]").forEach(b => {
     if (b.dataset.bound) return;
@@ -1379,6 +1439,25 @@ document.addEventListener("keydown", e => {
   }
 });
 
+/* ---------- in-app update check (Android APK builds only) ---------- */
+const APP_VERSION_CODE = 1;
+const APP_VERSION_NAME = "1.0";
+async function checkForUpdate() {
+  try {
+    if (!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) return;
+    const res = await fetch("https://shrisheshpratik.github.io/grokking-study-book/version.json", { cache: "no-store" });
+    if (!res.ok) return;
+    const v = await res.json();
+    if (v && v.versionCode > APP_VERSION_CODE && v.apkUrl) {
+      const bar = document.createElement("div");
+      bar.className = "app-update";
+      bar.innerHTML = `<span>Update available: v${v.versionName || ""} — ${v.notes || ""}</span><a href="${v.apkUrl}" target="_blank" rel="noopener">Download APK</a><button type="button" aria-label="Dismiss">×</button>`;
+      bar.querySelector("button").addEventListener("click", () => bar.remove());
+      document.body.appendChild(bar);
+    }
+  } catch {}
+}
+
 /* ---------- boot ---------- */
 buildNav();
 $("#search-btn").addEventListener("click", openSearch);
@@ -1391,6 +1470,7 @@ addEventListener("scroll", () => {
   const max = h.scrollHeight - h.clientHeight;
   if (_rp) _rp.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + "%";
 }, { passive: true });
+checkForUpdate();
 render();
 </script>
 </body>

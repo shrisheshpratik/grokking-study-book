@@ -1,0 +1,52 @@
+# Build + release a new Android APK and publish the in-app update manifest.
+# Prereqs (one-time): scripts\setup_android.ps1 done; mobile\release.keystore + mobile\android\keystore.properties exist.
+# Usage: powershell -File scripts\publish-app.ps1 -VersionName "1.1" -VersionCode 2 -Notes "What changed"
+param(
+  [Parameter(Mandatory=$true)][string]$VersionName,
+  [Parameter(Mandatory=$true)][int]$VersionCode,
+  [string]$Notes = "Book update"
+)
+$ErrorActionPreference = 'Stop'
+$root = Join-Path $PSScriptRoot '..'
+Set-Location $root
+$gh = "C:\Program Files\GitHub CLI\gh.exe"
+
+# 1) Bump embedded app version so the update checker compares correctly
+$appJs = Join-Path $root 'scripts\engine\app.js'
+(Get-Content $appJs -Raw) -replace 'const APP_VERSION_CODE = \d+;', "const APP_VERSION_CODE = $VersionCode;" -replace 'const APP_VERSION_NAME = "[^"]+";', "const APP_VERSION_NAME = `"$VersionName`";" | Set-Content $appJs -Encoding UTF8
+
+# 2) Build site -> sync into APK www
+node scripts\build.mjs
+Copy-Item site\index.html mobile\www\index.html -Force
+Push-Location mobile
+npx cap sync android
+Pop-Location
+
+# 3) Stamp gradle versions
+$gradle = Join-Path $root 'mobile\android\app\build.gradle'
+(Get-Content $gradle -Raw) -replace 'versionCode \d+', "versionCode $VersionCode" -replace 'versionName "[^"]+"', "versionName `"$VersionName`"" | Set-Content $gradle -Encoding UTF8
+
+# 4) Toolchain env + release build
+$jdk = Get-ChildItem "C:\Program Files\Eclipse Adoptium" -Directory | Sort-Object Name -Descending | Select-Object -First 1
+$env:JAVA_HOME = $jdk.FullName
+$env:ANDROID_HOME = "C:\Android\Sdk"
+$env:Path = "$env:JAVA_HOME\bin;$env:ANDROID_HOME\platform-tools;$env:Path"
+Push-Location mobile\android
+.\gradlew.bat assembleRelease
+Pop-Location
+
+# 5) GitHub Release with the APK
+$apkSrc = Join-Path $root 'mobile\android\app\build\outputs\apk\release\app-release.apk'
+$apkDst = Join-Path $root 'mobile\grokking-study.apk'
+Copy-Item $apkSrc $apkDst -Force
+& $gh release create "v$VersionName" $apkDst --title "Grokking DSA v$VersionName" --notes $Notes
+$apkUrl = "https://github.com/shrisheshpratik/grokking-study-book/releases/download/v$VersionName/grokking-study.apk"
+
+# 6) Update manifest on Pages + site, commit everything
+@{ versionCode = $VersionCode; versionName = $VersionName; apkUrl = $apkUrl; notes = $Notes } | ConvertTo-Json | Set-Content docs\version.json -Encoding UTF8
+Copy-Item site\index.html docs\index.html -Force
+git add -A
+git commit -m "Release app v$VersionName"
+git push
+Write-Host "Released v$VersionName. APK: $apkUrl"
+Write-Host "In-app update check reads docs/version.json after Pages redeploys (~1 min)."

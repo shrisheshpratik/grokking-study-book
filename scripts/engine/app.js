@@ -88,6 +88,8 @@ function updateProgressPill() {
   const solved = Object.keys(PROG.solved).length;
   const pct = Math.round(read / CHAPTERS.length * 100);
   $("#progress-pill").innerHTML = `<span>${read}/${CHAPTERS.length} chapters</span><span class="bar"><i style="width:${pct}%"></i></span><span>${solved} solved</span>`;
+  const sp = $("#side-progress");
+  if (sp) sp.textContent = `${read}/${CHAPTERS.length} chapters read · ${solved} solved`;
 }
 
 /* ---------- viz stepper (unchanged engine) ---------- */
@@ -326,6 +328,7 @@ function render() {
   $("#topbar .crumb").innerHTML = `<b>${esc(crumb)}</b>`;
   mountViz();
   bindPage();
+  buildOnpage();
   markActive();
   updateProgressPill();
   window.scrollTo({ top: 0 });
@@ -464,10 +467,12 @@ function viewChapter(ch) {
     ${H(`Practice — problems of this pattern <span class="ch-count">${probs.length}</span>`, "", "practice")}
     ${probs.length ? `<p class="practice-lede">These are exactly the ${probs.length} course questions tagged with this pattern. Read the concepts above first. Open a problem in your course — or on LeetCode where a twin exists (linked on each card) — attempt it cold for at least 10 minutes before any hint: struggling first is what makes the hint stick afterward. Mark solved when done.</p>` : `<p class="practice-lede">This is an <b>awareness pattern</b>: the course has no direct problem for it, which is itself useful knowledge — interviews expect recognition and the reduction, not a from-scratch implementation. Practice with the worked examples above, then try the related chapters: ${({"H16": ["H2", "H8", "C4"], "F5": ["F6", "C4"]}[ch.id] || []).map(r => `<a href="#/read/${r}">chapter ${r}</a>`).join(", ")}.</p>`}
     ${probs.length ? `<div class="chips filter">
-      ${["all", "easy", "medium", "hard"].map(d => `<button class="chip ${practiceFilter === d ? "cy" : ""}" data-filter="${d}">${d === "all" ? "All (" + probs.length + ")" : d[0].toUpperCase() + d.slice(1) + " (" + probs.filter(p => (p.difficulty || "").toLowerCase() === d).length + ")"}</button>`).join("")}
+      ${["all", "core", "easy", "medium", "hard"].map(d => `<button class="chip ${practiceFilter === d ? "cy" : ""}" data-filter="${d}">${d === "all" ? "All (" + probs.length + ")" : d === "core" ? "★ Core ladder (" + core.length + ")" : d[0].toUpperCase() + d.slice(1) + " (" + probs.filter(p => (p.difficulty || "").toLowerCase() === d).length + ")"}</button>`).join("")}
     </div>` : ""}
     <div id="practice-list">
-    ${practiceFilter === "all" ? `
+    ${practiceFilter === "core" ? `
+      ${core.length ? `<h3 class="sub ladder-h">★ Core ladder — the minimum set, in order (${core.length})</h3><p class="practice-lede">Just the core set for this pattern — solve top to bottom.</p>` + core.map((p, i) => problemCard(ch, p, i)).join("") : '<p class="page-sub">No core-ladder problems assigned to this pattern — evaluators placed its problems in better-fit patterns\' ladders. Use All to browse them as Extended.</p>'}
+    ` : practiceFilter === "all" ? `
       ${core.length ? `<h3 class="sub ladder-h">★ Core ladder — the minimum set, in order (${core.length})</h3><p class="practice-lede">Solve these first, top to bottom. They are the most-asked, pure-pattern problems (drawn from Blind 75 + NeetCode 150 frequency lists) arranged Easy → Medium → Hard so each step feels like a small lift from the last.</p>` + core.map((p, i) => problemCard(ch, p, i)).join("") : ""}
       ${rest.length ? `<h3 class="sub ladder-h">Extended practice (${rest.length})</h3>` + rest.map((p, i) => problemCard(ch, p, i)).join("") : ""}
       ${probs.length ? "" : '<p class="page-sub">No course problems tagged with this pattern yet — see the awareness note above.</p>'}
@@ -834,6 +839,29 @@ function bindPage() {
     navigator.clipboard?.writeText(pre.innerText).then(() => { b.textContent = "copied ✓"; setTimeout(() => b.textContent = "copy", 1200); });
   }));
 }
+function buildOnpage() {
+  const rail = $("#onpage");
+  if (window._spyObs) { window._spyObs.disconnect(); window._spyObs = null }
+  const heads = $$("#content h2[id]");
+  document.body.classList.toggle("has-onpage", heads.length >= 2);
+  if (!rail || heads.length < 2) return;
+  rail.innerHTML = `<div class="op-title">On this page</div>` + heads.map(h =>
+    `<a href="#${h.id}" data-scroll="${h.id}" data-spy="${h.id}">${esc(h.textContent.replace(/#$/, "").trim().replace(/^\d+\s*/, ""))}</a>`).join("");
+  $$("[data-scroll]", rail).forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    document.getElementById(a.dataset.scroll)?.scrollIntoView({ behavior: "smooth" });
+  }));
+  const links = Object.fromEntries($$("[data-spy]", rail).map(a => [a.dataset.spy, a]));
+  window._spyObs = new IntersectionObserver(entries => {
+    for (const en of entries) {
+      if (en.isIntersecting) {
+        $$("#onpage a").forEach(a => a.classList.remove("active"));
+        links[en.target.id]?.classList.add("active");
+      }
+    }
+  }, { rootMargin: "-70px 0px -60% 0px" });
+  heads.forEach(h => window._spyObs.observe(h));
+}
 function bindSolved() {
   $$("[data-solved]").forEach(b => {
     if (b.dataset.bound) return;
@@ -884,6 +912,25 @@ document.addEventListener("keydown", e => {
   }
 });
 
+/* ---------- in-app update check (Android APK builds only) ---------- */
+const APP_VERSION_CODE = 1;
+const APP_VERSION_NAME = "1.0";
+async function checkForUpdate() {
+  try {
+    if (!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) return;
+    const res = await fetch("https://shrisheshpratik.github.io/grokking-study-book/version.json", { cache: "no-store" });
+    if (!res.ok) return;
+    const v = await res.json();
+    if (v && v.versionCode > APP_VERSION_CODE && v.apkUrl) {
+      const bar = document.createElement("div");
+      bar.className = "app-update";
+      bar.innerHTML = `<span>Update available: v${v.versionName || ""} — ${v.notes || ""}</span><a href="${v.apkUrl}" target="_blank" rel="noopener">Download APK</a><button type="button" aria-label="Dismiss">×</button>`;
+      bar.querySelector("button").addEventListener("click", () => bar.remove());
+      document.body.appendChild(bar);
+    }
+  } catch {}
+}
+
 /* ---------- boot ---------- */
 buildNav();
 $("#search-btn").addEventListener("click", openSearch);
@@ -896,4 +943,5 @@ addEventListener("scroll", () => {
   const max = h.scrollHeight - h.clientHeight;
   if (_rp) _rp.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + "%";
 }, { passive: true });
+checkForUpdate();
 render();
