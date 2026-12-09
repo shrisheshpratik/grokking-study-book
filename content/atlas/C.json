@@ -52,7 +52,7 @@
           ],
           "code": "import heapq\n\nclass KthLargest:\n    def __init__(self, k, nums):\n        self.k = k\n        self.h = []\n        for n in nums:\n            self.add(n)\n    def add(self, val):\n        if len(self.h) < self.k:\n            heapq.heappush(self.h, val)\n        elif val > self.h[0]:\n            heapq.heapreplace(self.h, val)\n        return self.h[0]\n",
           "complexity": "O(n log k) time, O(k) space",
-          "why": "The heap always holds the best k seen so far, so its root is the kth largest â€” the size-k heap invariant."
+          "why": "The heap always holds the best k seen so far, so its root is the kth largest — the size-k heap invariant."
         },
         {
           "title": "Top K Frequent Elements",
@@ -66,7 +66,7 @@
           ],
           "code": "import heapq\nfrom collections import Counter\n\ndef topKFrequent(nums, k):\n    counts = Counter(nums)\n    h = []\n    for val, c in counts.items():\n        if len(h) < k:\n            heapq.heappush(h, (c, val))\n        elif c > h[0][0]:\n            heapq.heapreplace(h, (c, val))\n    return [v for _, v in h]\n",
           "complexity": "O(n log k) time, O(n) space",
-          "why": "Only the elite k frequencies are kept; the root is the weakest member â€” exactly the size-k heap invariant."
+          "why": "Only the elite k frequencies are kept; the root is the weakest member — exactly the size-k heap invariant."
         }
       ],
       "cue": "When you only need the best k items, keep a min-heap of size k and let a new item in only if it beats the weakest member.",
@@ -144,7 +144,7 @@
           ],
           "code": "import heapq\n\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef mergeKLists(lists):\n    h = []\n    for i, l in enumerate(lists):\n        if l:\n            heapq.heappush(h, (l.val, i, l))\n    dummy = ListNode(0)\n    cur = dummy\n    while h:\n        v, i, node = heapq.heappop(h)\n        cur.next = node\n        cur = cur.next\n        if node.next:\n            heapq.heappush(h, (node.next.val, i, node.next))\n    return dummy.next\n",
           "complexity": "O(N log k) time, O(k) space",
-          "why": "The heap is a tournament of k list fronts; popping always yields the global next element â€” the k-way merge invariant."
+          "why": "The heap is a tournament of k list fronts; popping always yields the global next element — the k-way merge invariant."
         },
         {
           "title": "Kth Smallest Element in a Sorted Matrix",
@@ -158,7 +158,7 @@
           ],
           "code": "import heapq\n\ndef kthSmallest(matrix, k):\n    n = len(matrix)\n    h = [(matrix[i][0], i, 0) for i in range(n)]\n    heapq.heapify(h)\n    for _ in range(k - 1):\n        v, r, c = heapq.heappop(h)\n        if c + 1 < n:\n            heapq.heappush(h, (matrix[r][c + 1], r, c + 1))\n    return h[0][0]\n",
           "complexity": "O(k log n) time, O(n) space",
-          "why": "One candidate per row keeps the heap a tournament of sorted fronts â€” the k-way merge invariant."
+          "why": "One candidate per row keeps the heap a tournament of sorted fronts — the k-way merge invariant."
         }
       ],
       "cue": "When k sorted lists need merging or the kth smallest across them, seed a min-heap with each list's first item.",
@@ -236,7 +236,7 @@
           ],
           "code": "import heapq\n\nclass MedianFinder:\n    def __init__(self):\n        self.lo = []  # max-heap (negated)\n        self.hi = []  # min-heap\n    def addNum(self, num):\n        heapq.heappush(self.lo, -num)\n        heapq.heappush(self.hi, -heapq.heappop(self.lo))\n        if len(self.hi) > len(self.lo):\n            heapq.heappush(self.lo, -heapq.heappop(self.hi))\n    def findMedian(self):\n        if len(self.lo) > len(self.hi):\n            return -self.lo[0]\n        return (-self.lo[0] + self.hi[0]) / 2\n",
           "complexity": "O(log n) time per insert, O(n) space",
-          "why": "The two heaps keep all lower values below all upper values, so the middle sits at a root â€” the two-heap invariant."
+          "why": "The two heaps keep all lower values below all upper values, so the middle sits at a root — the two-heap invariant."
         },
         {
           "title": "Sliding Window Median",
@@ -250,7 +250,7 @@
           ],
           "code": "import heapq\nfrom collections import defaultdict\n\nclass SlidingWindowMedian:\n    def __init__(self, k):\n        self.k = k\n        self.lo = []\n        self.hi = []\n        self.delayed = defaultdict(int)\n        self.lo_size = 0\n        self.hi_size = 0\n    def _prune(self, heap):\n        while heap:\n            num = -heap[0] if heap is self.lo else heap[0]\n            if self.delayed[num]:\n                heapq.heappop(heap)\n                self.delayed[num] -= 1\n                if self.delayed[num] == 0:\n                    del self.delayed[num]\n            else:\n                break\n    def _balance(self):\n        if self.lo_size > self.hi_size + 1:\n            self._prune(self.lo)\n            val = -heapq.heappop(self.lo)\n            self.lo_size -= 1\n            heapq.heappush(self.hi, val)\n            self.hi_size += 1\n            self._prune(self.lo)\n        elif self.hi_size > self.lo_size:\n            self._prune(self.hi)\n            val = heapq.heappop(self.hi)\n            self.hi_size -= 1\n            heapq.heappush(self.lo, -val)\n            self.lo_size += 1\n            self._prune(self.hi)\n    def add(self, num):\n        if not self.lo or num <= -self.lo[0]:\n            heapq.heappush(self.lo, -num)\n            self.lo_size += 1\n        else:\n            heapq.heappush(self.hi, num)\n            self.hi_size += 1\n        self._balance()\n    def remove(self, num):\n        self.delayed[num] += 1\n        if num <= -self.lo[0]:\n            self.lo_size -= 1\n            if num == -self.lo[0]:\n                self._prune(self.lo)\n        else:\n            self.hi_size -= 1\n            if self.hi and num == self.hi[0]:\n                self._prune(self.hi)\n        self._balance()\n    def median(self):\n        if self.k % 2:\n            self._prune(self.lo)\n            return -self.lo[0]\n        self._prune(self.lo)\n        self._prune(self.hi)\n        return (-self.lo[0] + self.hi[0]) / 2\n\ndef slidingWindowMedian(nums, k):\n    swm = SlidingWindowMedian(k)\n    res = []\n    for i, x in enumerate(nums):\n        swm.add(x)\n        if i >= k:\n            swm.remove(nums[i - k])\n        if i >= k - 1:\n            res.append(swm.median())\n    return res\n",
           "complexity": "O(n log k) time, O(k) space",
-          "why": "Lazy deletion keeps the two-heap order invariant while the window slides â€” the two-heap invariant."
+          "why": "Lazy deletion keeps the two-heap order invariant while the window slides — the two-heap invariant."
         }
       ],
       "cue": "When numbers arrive one by one and you must report the median, split them into a lower half and an upper half, each kept in a heap.",
@@ -325,7 +325,7 @@
           ],
           "code": "import heapq\n\ndef scheduleCourse(courses):\n    courses.sort(key=lambda c: c[1])\n    h = []  # max-heap of durations (negated)\n    time = 0\n    for dur, last in courses:\n        heapq.heappush(h, -dur)\n        time += dur\n        if time > last:\n            biggest = -heapq.heappop(h)\n            time -= biggest\n    return len(h)\n",
           "complexity": "O(n log n) time, O(n) space",
-          "why": "The heap is the undo button: dropping the worst offender keeps the kept set optimal â€” the greedy-regret invariant."
+          "why": "The heap is the undo button: dropping the worst offender keeps the kept set optimal — the greedy-regret invariant."
         },
         {
           "title": "Reorganize String",
@@ -339,7 +339,7 @@
           ],
           "code": "import heapq\nfrom collections import Counter\n\ndef reorganizeString(s):\n    counts = Counter(s)\n    h = [(-c, ch) for ch, c in counts.items()]\n    heapq.heapify(h)\n    res = []\n    prev = None\n    while h or prev:\n        if prev and not h:\n            return \"\"\n        c, ch = heapq.heappop(h)\n        res.append(ch)\n        if prev:\n            heapq.heappush(h, prev)\n            prev = None\n        if c + 1 < 0:\n            prev = (c + 1, ch)\n    return \"\".join(res)\n",
           "complexity": "O(n log n) time, O(n) space",
-          "why": "The max-heap always serves the most frequent remaining char â€” the greedy-regret invariant."
+          "why": "The max-heap always serves the most frequent remaining char — the greedy-regret invariant."
         }
       ],
       "cue": "When a greedy choice can be undone, process items in order and use a max-heap to drop the worst offender when a limit breaks.",

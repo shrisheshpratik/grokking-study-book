@@ -418,7 +418,7 @@
           ],
           "code": "from math import gcd\n\ndef can_measure_water(x, y, target):\n    if target > x + y:\n        return False\n    if target == 0:\n        return True\n    return target % gcd(x, y) == 0",
           "complexity": "O(log min(x, y)) time, O(1) space",
-          "why": "BÃ©zout's identity reduces reachability to a gcd divisibility test."
+          "why": "Bézout's identity reduces reachability to a gcd divisibility test."
         },
         {
           "title": "GCD of Strings",

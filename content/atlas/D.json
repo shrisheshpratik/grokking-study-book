@@ -31,15 +31,15 @@
         "subsets"
       ],
       "complexity": [
-        "O(n Â· 2^n) time",
-        "O(n Â· 2^n) space"
+        "O(n · 2^n) time",
+        "O(n · 2^n) space"
       ],
       "classics": [
         "Subsets",
         "Subsets II (with dedup)",
         "Letter Combinations (variant)"
       ],
-      "md": "Start with [[]]; for each element, double the list by appending element-added copies of every existing subset. Iterative, no stack, easy to reason about; the output size nÂ·2^n is inherent.\n\n**Invariant:** after processing i elements, the list holds exactly all 2^i subsets of the prefix.\n\n**Classroom notes:** Dedup invariant: none in the plain version—every subset of the prefix appears once by construction, but duplicate input values create duplicate subsets. State-space size: 2^n subsets, n·2^n total output. Memoization does not apply because this is enumeration, not a repeated-state optimization problem.",
+      "md": "Start with [[]]; for each element, double the list by appending element-added copies of every existing subset. Iterative, no stack, easy to reason about; the output size n·2^n is inherent.\n\n**Invariant:** after processing i elements, the list holds exactly all 2^i subsets of the prefix.\n\n**Classroom notes:** Dedup invariant: none in the plain version—every subset of the prefix appears once by construction, but duplicate input values create duplicate subsets. State-space size: 2^n subsets, n·2^n total output. Memoization does not apply because this is enumeration, not a repeated-state optimization problem.",
       "boils": "The question secretly asks you to list every possible group you can make from the items. There can be 2^n groups, so the big output is unavoidable and is the intended cost when the input is tiny. You grow the answer: start with one empty group, then for each item copy every group and add the item to the copy.",
       "story": "Like growing a family tree: each new person either joins an existing group or starts a new branch, and you keep both versions.",
       "when": [
@@ -119,7 +119,7 @@
         "backtracking"
       ],
       "complexity": [
-        "O(n Â· 2^n) time",
+        "O(n · 2^n) time",
         "O(n) stack"
       ],
       "classics": [
@@ -127,7 +127,7 @@
         "Combinations",
         "Combination Sum II/III"
       ],
-      "md": "DFS over 'take / skip' or 'start-index loop'. With duplicates: **sort first**, and at the same tree depth skip a value equal to the previous one (`if i > start and a[i] == a[i-1]: continue`) â€” this forbids choosing the second copy before the first, killing duplicate branches without a set.\n\n**Invariant:** each distinct multiset is generated exactly once; path always non-decreasing in index.\n\n**Classroom notes:** Dedup invariant: at each depth, choose copies of an equal value in increasing index order; never pick a later copy before an earlier one. State-space size: up to 2^n subsets, but duplicates collapse many branches. Memoization does not apply because each distinct multiset is generated once and there are no overlapping subproblems to reuse.",
+      "md": "DFS over 'take / skip' or 'start-index loop'. With duplicates: **sort first**, and at the same tree depth skip a value equal to the previous one (`if i > start and a[i] == a[i-1]: continue`) — this forbids choosing the second copy before the first, killing duplicate branches without a set.\n\n**Invariant:** each distinct multiset is generated exactly once; path always non-decreasing in index.\n\n**Classroom notes:** Dedup invariant: at each depth, choose copies of an equal value in increasing index order; never pick a later copy before an earlier one. State-space size: up to 2^n subsets, but duplicates collapse many branches. Memoization does not apply because each distinct multiset is generated once and there are no overlapping subproblems to reuse.",
       "template": {
         "title": "Subsets with duplicates",
         "src": "def subsets_dup(a):\n    a.sort()\n    res, path = [], []\n    def dfs(start):\n        res.append(path[:])\n        for i in range(start, len(a)):\n            if i > start and a[i] == a[i-1]:\n                continue          # same depth, same value\n            path.append(a[i])\n            dfs(i + 1)\n            path.pop()\n    dfs(0)\n    return res"
@@ -211,7 +211,7 @@
         "subsets"
       ],
       "complexity": [
-        "O(n Â· n!) time",
+        "O(n · n!) time",
         "O(n) stack"
       ],
       "classics": [
@@ -301,7 +301,7 @@
       ],
       "complexity": [
         "exponential to list",
-        "O(nÂ·target) to count (DP)"
+        "O(n·target) to count (DP)"
       ],
       "classics": [
         "Combination Sum I/II/III/IV"
@@ -393,7 +393,7 @@
         "Sudoku Solver",
         "Word Search (see D6)"
       ],
-      "md": "Place one constrained item per recursion level; maintain O(1) conflict checks with sets/bitmasks (columns, diagonals râˆ’c and r+c for queens; row/col/box masks for Sudoku). Prune the instant a constraint breaks â€” never descend into a dead state. Bitmask N-Queens: `avail = ~(cols|d1|d2) & mask`, take lowbit per branch.\n\n**Invariant:** partial placement is conflict-free; masks describe exactly the attacked squares.\n\n**Classroom notes:** Dedup invariant: not applicable; validity is enforced by conflict-free partial placements. State-space size: factorial or exponential worst case, reduced by pruning. Memoization does not apply because each partial placement is unique and there are no repeated states to cache.",
+      "md": "Place one constrained item per recursion level; maintain O(1) conflict checks with sets/bitmasks (columns, diagonals r−c and r+c for queens; row/col/box masks for Sudoku). Prune the instant a constraint breaks — never descend into a dead state. Bitmask N-Queens: `avail = ~(cols|d1|d2) & mask`, take lowbit per branch.\n\n**Invariant:** partial placement is conflict-free; masks describe exactly the attacked squares.\n\n**Classroom notes:** Dedup invariant: not applicable; validity is enforced by conflict-free partial placements. State-space size: factorial or exponential worst case, reduced by pruning. Memoization does not apply because each partial placement is unique and there are no repeated states to cache.",
       "boils": "The question secretly asks you to place items so no two conflict, like queens on a chessboard or digits in Sudoku. Try every placement, but place one item per level and stop the instant a conflict appears. Use sets or bitmasks so each conflict check is instant.",
       "story": "Like filling a chessboard one row at a time: before placing a queen, check it attacks nothing already placed; if it does, skip that square.",
       "when": [
@@ -473,7 +473,7 @@
         "grid-graph"
       ],
       "complexity": [
-        "O(cells Â· 4^L) worst",
+        "O(cells · 4^L) worst",
         "O(L) stack"
       ],
       "classics": [
@@ -481,7 +481,7 @@
         "Unique Paths III",
         "Path with Maximum Gold"
       ],
-      "md": "Mark the cell visited (in-place sentinel or set), recurse 4 neighbors, **restore on the way out** â€” forgetting the restore is the classic bug. Word Search II upgrades to a trie of targets so one DFS walks all words at once (G9).\n\n**Invariant:** visited set == exactly the cells on the current path.\n\n**Classroom notes:** Dedup invariant: visited set equals exactly the cells on the current path; restoring on backtrack keeps this true. State-space size: up to 4^L paths of length L in an m×n grid. Memoization generally does not apply because paths are unique sequences of cells; a trie only shares prefix work across multiple targets.",
+      "md": "Mark the cell visited (in-place sentinel or set), recurse 4 neighbors, **restore on the way out** — forgetting the restore is the classic bug. Word Search II upgrades to a trie of targets so one DFS walks all words at once (G9).\n\n**Invariant:** visited set == exactly the cells on the current path.\n\n**Classroom notes:** Dedup invariant: visited set equals exactly the cells on the current path; restoring on backtrack keeps this true. State-space size: up to 4^L paths of length L in an m×n grid. Memoization generally does not apply because paths are unique sequences of cells; a trie only shares prefix work across multiple targets.",
       "boils": "The question secretly asks you to find a path in a grid that visits cells once. Mark a cell visited, move to neighbors, then unmark it on the way out so other paths can use it; forgetting to unmark is the classic bug. For many words at once, build a tree of all target words so one walk covers them all.",
       "story": "Like a maze with breadcrumbs: drop a crumb when you enter a cell, pick it up when you leave, so you never reuse a cell.",
       "when": [
@@ -560,14 +560,14 @@
         "backtracking"
       ],
       "complexity": [
-        "O(n Â· 2^n) worst"
+        "O(n · 2^n) worst"
       ],
       "classics": [
         "Palindrome Partitioning",
         "Restore IP Addresses",
         "Different Ways to Add Parentheses"
       ],
-      "md": "At each index, try every valid next piece (prefix palindrome / 0â€“255 segment / operator split), recurse on the remainder, undo. Precompute palindrome table (E5) to make the validity check O(1). Different Ways to Add Parentheses is interval DP in disguise (E6) â€” memoize by substring.\n\n**Invariant:** pieces so far are valid and concatenate to the consumed prefix.\n\n**Classroom notes:** Dedup invariant: partitions are generated in unique left-to-right piece order; no two different recursion paths produce the same partition. State-space size: up to 2^(n-1) splits. Memoization applies to Different Ways to Add Parentheses (interval DP by substring), but not to listing all partitions because each partition is distinct.",
+      "md": "At each index, try every valid next piece (prefix palindrome / 0–255 segment / operator split), recurse on the remainder, undo. Precompute palindrome table (E5) to make the validity check O(1). Different Ways to Add Parentheses is interval DP in disguise (E6) — memoize by substring.\n\n**Invariant:** pieces so far are valid and concatenate to the consumed prefix.\n\n**Classroom notes:** Dedup invariant: partitions are generated in unique left-to-right piece order; no two different recursion paths produce the same partition. State-space size: up to 2^(n-1) splits. Memoization applies to Different Ways to Add Parentheses (interval DP by substring), but not to listing all partitions because each partition is distinct.",
       "boils": "The question secretly asks you to split a string into valid pieces, like palindromes or IP segments. At each position try every valid next piece, then continue on the rest, undoing each piece on the way out. Precompute a table of which pieces read the same forwards and backwards so each check is instant.",
       "story": "Like cutting a sentence into valid words: try a cut after each prefix that forms a valid piece, then continue on the remainder.",
       "when": [
@@ -647,7 +647,7 @@
         "backtracking"
       ],
       "complexity": [
-        "states Ã— transition"
+        "states × transition"
       ],
       "classics": [
         "Fibonacci",
@@ -656,7 +656,7 @@
         "Word Break",
         "Target Sum"
       ],
-      "md": "Write the brute-force recursion with an explicit state signature; add a cache keyed by that signature; count states Ã— work-per-state = new complexity; optionally flip to bottom-up table and roll space. If the cache never hits, there is no overlap â€” keep backtracking.\n\n**Invariant:** solve(state) is pure: same state â‡’ same answer (else your state is missing information).\n\n**Classroom notes:** Dedup invariant: not applicable to distinct solutions; the invariant is purity—same state implies same answer. State-space size: number of distinct states, which determines the memoized complexity. Memoization applies exactly when subproblems overlap (cache hits); otherwise plain backtracking is the right tool.",
+      "md": "Write the brute-force recursion with an explicit state signature; add a cache keyed by that signature; count states × work-per-state = new complexity; optionally flip to bottom-up table and roll space. If the cache never hits, there is no overlap — keep backtracking.\n\n**Invariant:** solve(state) is pure: same state ⇒ same answer (else your state is missing information).\n\n**Classroom notes:** Dedup invariant: not applicable to distinct solutions; the invariant is purity—same state implies same answer. State-space size: number of distinct states, which determines the memoized complexity. Memoization applies exactly when subproblems overlap (cache hits); otherwise plain backtracking is the right tool.",
       "boils": "The question secretly asks you to solve a problem whose call tree repeats the same states. Write the plain try-everything version with a clear state description, then keep a notebook of answers already computed keyed by that state. Count states times work per state for the new cost. If the notebook never helps, there is no overlap, so keep trying every choice and undoing.",
       "story": "Like noticing you have computed the same sub-problem before and writing the answer in a notebook instead of recomputing.",
       "when": [

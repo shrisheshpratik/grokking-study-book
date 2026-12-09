@@ -14,7 +14,7 @@
       "I8"
     ],
     "hints": [
-      "Which operation's cost is the bottleneckâ€”random get across versions or recording a write?",
+      "Which operation's cost is the bottleneck—random get across versions or recording a write?",
       "Store per-index (snap_id, value) lists; set appends, get binary-searches the last snap <= query. Never mutate past entries."
     ],
     "pitfall": "Mutating a stored past value instead of appending a new (snap_id, value) entry corrupts every earlier snapshot."
@@ -34,7 +34,7 @@
       "I8"
     ],
     "hints": [
-      "The query is 'latest value no later than t'â€”what ordering primitive makes that O(log n)?",
+      "The query is 'latest value no later than t'—what ordering primitive makes that O(log n)?",
       "Keep each key's history sorted by timestamp and bisect_right-1; timestamps are monotonic so appends stay sorted."
     ],
     "pitfall": "Returning the first timestamp >= query instead of the last <= query, or assuming get's timestamp exists exactly."
@@ -91,7 +91,7 @@
       "I4"
     ],
     "hints": [
-      "The min only changes on push/popâ€”what cheap structure can track the running minimum alongside the main stack?",
+      "The min only changes on push/pop—what cheap structure can track the running minimum alongside the main stack?",
       "Pair each pushed value with the current min (or keep a parallel min-stack pushed only when a new min appears); pop both together."
     ],
     "pitfall": "Pushing to min-stack on every push (wastes space) or popping min-stack only when popped value equals top without handling duplicates."
@@ -110,7 +110,7 @@
       "I4"
     ],
     "hints": [
-      "Overlaps force merging; removals force splittingâ€”what ordered structure makes find-neighbor O(log n)?",
+      "Overlaps force merging; removals force splitting—what ordered structure makes find-neighbor O(log n)?",
       "Keep disjoint intervals in an ordered map keyed by start; add merges neighbors, remove splits at boundaries, query checks one covering interval."
     ],
     "pitfall": "Treating intervals as closed, or mutating an interval in place so overlaps leave stale entries."
@@ -167,7 +167,7 @@
       "I6"
     ],
     "hints": [
-      "Only the last size values matterâ€”what cheap state tracks the window and its sum?",
+      "Only the last size values matter—what cheap state tracks the window and its sum?",
       "Keep a queue (or circular buffer) of the last size values and a running sum; subtract the evicted value on overflow."
     ],
     "pitfall": "Dividing by the number of values seen instead of min(count, size), or not evicting the oldest value."
@@ -205,7 +205,7 @@
       "I6"
     ],
     "hints": [
-      "Repeated range sums over an immutable array suggest a precomputed aggregateâ€”what prefix lets sum(i..j) be one subtraction?",
+      "Repeated range sums over an immutable array suggest a precomputed aggregate—what prefix lets sum(i..j) be one subtraction?",
       "Build prefix sums where pref[k]=sum of first k; answer = pref[j+1]-pref[i]."
     ],
     "pitfall": "Off-by-one in prefix indexing (using pref[j]-pref[i] instead of pref[j+1]-pref[i])."
@@ -224,7 +224,7 @@
       "I4"
     ],
     "hints": [
-      "No built-in hash table allowedâ€”what primitive array plus collision strategy gives O(1) average?",
+      "No built-in hash table allowed—what primitive array plus collision strategy gives O(1) average?",
       "Use an array of buckets (chaining) or a bitset over the key range; hash key to bucket and scan only that bucket."
     ],
     "pitfall": "Assuming keys are unique per bucket without handling collisions, or using a hash that doesn't cover the key range."
@@ -243,7 +243,7 @@
       "I4"
     ],
     "hints": [
-      "peekMax is easy with a running max; popMax must remove an interior elementâ€”what structure supports that?",
+      "peekMax is easy with a running max; popMax must remove an interior element—what structure supports that?",
       "Keep a doubly linked list plus a max-stack of node references (or a TreeMap of value->stack of nodes); popMax removes the topmost max node in O(1) amortized."
     ],
     "pitfall": "popMax removing the first max instead of the topmost one, or leaving stale max-stack entries."
@@ -281,7 +281,7 @@
       "I4"
     ],
     "hints": [
-      "getMax/getMin in O(1) needs the extremes always at handâ€”how do buckets stay ordered by count?",
+      "getMax/getMin in O(1) needs the extremes always at hand—how do buckets stay ordered by count?",
       "Doubly linked list of frequency buckets (each with a set of keys) plus key->bucket pointer; inc/dec move keys between adjacent buckets, creating/removing buckets as needed."
     ],
     "pitfall": "Updating a bucket's key set but not fixing bucket links, or returning stale extremes after a bucket empties."
@@ -300,7 +300,7 @@
       "I6"
     ],
     "hints": [
-      "Dropping k extremes of the last m needs order statistics over a sliding windowâ€”what structure gives rank in O(log n)?",
+      "Dropping k extremes of the last m needs order statistics over a sliding window—what structure gives rank in O(log n)?",
       "Maintain the last m in an ordered multiset (or two heaps/buckets) with running sum; on each add evict oldest; query sums the middle after removing extremes."
     ],
     "pitfall": "Not evicting the oldest element when the window slides, or dropping extremes from the wrong end."
@@ -338,7 +338,7 @@
       "I6"
     ],
     "hints": [
-      "The window is the last 300 secondsâ€”what structure evicts old events in O(1) amortized?",
+      "The window is the last 300 seconds—what structure evicts old events in O(1) amortized?",
       "Keep a deque of hit timestamps; getHits pops from front while timestamp <= t-300, then returns deque size (or prefix sums for counts)."
     ],
     "pitfall": "Using t-300 instead of t-299 boundary, or not handling multiple hits per timestamp."
@@ -376,7 +376,7 @@
       "I7"
     ],
     "hints": [
-      "Alternating needs to skip exhausted listsâ€”what small state tracks which list is next?",
+      "Alternating needs to skip exhausted lists—what small state tracks which list is next?",
       "Keep indices/queues for both arrays and a turn flag; next pulls from the current non-empty list and advances; hasNext checks either has remaining."
     ],
     "pitfall": "hasNext consuming an element, or not handling the case where one array is empty from the start."
