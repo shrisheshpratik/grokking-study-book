@@ -3,6 +3,11 @@
 ## 🌐 Live site & repo (deployed)
 - **Website:** https://shrisheshpratik.github.io/grokking-study-book/
 - **Repo:** https://github.com/shrisheshpratik/grokking-study-book (public, GitHub Pages from `docs/` on `main`)
+- **Android app (APK):** https://github.com/shrisheshpratik/grokking-study-book/releases/download/v1.0/grokking-study.apk
+  (signed release build; install by opening the link on Android and allowing installs from your browser/files app)
+- **App updates:** the app checks `docs/version.json` on launch; when a newer `versionCode` exists it shows a banner + system notification — tap **Download & install** and Android's installer prompt finishes the update (silent installs aren't permitted for sideloaded apps).
+- **Release a new app version:** `powershell -File scripts\publish-app.ps1 -VersionName "1.1" -VersionCode 2 -Notes "what changed"`
+  (builds site → syncs WebView → signed APK → GitHub Release → version.json → push; keep `mobile\release.keystore` + password backed up privately — without them future updates can't be signed for existing installs)
 - **Update flow:** edit anything under `content/` (or `scripts/engine/`), then run
   `powershell -File scripts\publish.ps1` — it rebuilds, copies `site/index.html` → `docs/index.html`,
   commits, and pushes; Pages redeploys automatically in ~1 minute.
