@@ -152,6 +152,13 @@ if (existsSync(probDir)) {
     if (existsSync(pf)) m.problems = JSON.parse(readFileSync(pf, "utf8"));
   }
 }
+const extrasPath = join(ROOT, "content/problems-extra.json");
+if (existsSync(extrasPath)) {
+  for (const ex of JSON.parse(readFileSync(extrasPath, "utf8"))) {
+    const m = modules.find(x => x.num === Number(ex.moduleNum));
+    if (m) (m.problems = m.problems || []).push(ex);
+  }
+}
 
 /* ---------------- transform ---------------- */
 const search = [];
@@ -172,6 +179,14 @@ for (const fam of atlas.families) {
   }
 }
 const lcMap = existsSync(join(ROOT, "content/leetcode-map.json")) ? read("content/leetcode-map.json") : {};
+const striverVids = existsSync(join(ROOT, "content/striver-videos.json")) ? read("content/striver-videos.json") : [];
+const vidBySlug = new Map(), vidByTitle = new Map();
+for (const v of striverVids) {
+  if (!v.videoUrl) continue;
+  if (v.lcSlug) vidBySlug.set(v.lcSlug, v.videoUrl);
+  vidByTitle.set(String(v.title).toLowerCase().replace(/[^a-z0-9]/g, ""), v.videoUrl);
+}
+const normT = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const ladderMap = existsSync(join(ROOT, "content/ladder-map.json")) ? read("content/ladder-map.json") : {};
 for (const m of modules) {
   m.sections = (m.sections || []).map(s => ({ h: s.h, html: md(s.md), viz: s.viz || null, code: codeObj(s.code) }));
@@ -180,7 +195,8 @@ for (const m of modules) {
   S(m.title, "MODULE", "/module/" + m.id, "Module " + m.num, m.tagline);
   for (const s of m.sections || []) if (s.h) S(s.h, "CONCEPT", "/module/" + m.id, m.title);
   (m.problems || []).forEach((p, i) => {
-    p.lc = lcMap[String(m.num).padStart(2, "0") + "|" + p.name] || null;
+    p.lc = lcMap[String(m.num).padStart(2, "0") + "|" + p.name] || p.lc || null;
+    p.videoUrl = (p.lc && vidBySlug.get(p.lc.slug)) || vidByTitle.get(normT(p.name)) || p.videoUrl || null;
     const _le = ladderMap[String(m.num).padStart(2, "0") + "|" + p.name];
     p.tier = _le ? _le.tier : null;
     p.corePattern = _le ? (_le.pattern || null) : null;

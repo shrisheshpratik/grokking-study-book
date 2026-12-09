@@ -37,6 +37,14 @@ for key, ent in ladder.items():
     book_by_num[n] = key
     if ent.get("tier") == "core":
         core_by_num.setdefault(n, []).append(ent.get("pattern"))
+# extras (sheet problems added as guides carry their own lc field)
+import os
+extras_path = R + r"\content\problems-extra.json"
+if os.path.exists(extras_path):
+    for ex in json.load(io.open(extras_path, encoding="utf-8")):
+        lc = ex.get("lc")
+        if lc and lc.get("n") is not None:
+            book_by_num.setdefault(str(lc["n"]), "extra|" + ex.get("name", "?"))
 core_nums = set(core_by_num)
 book_nums = set(book_by_num)
 core_entries = sum(1 for v in ladder.values() if v.get("tier") == "core")

@@ -504,8 +504,9 @@ function problemCard(ctx, p, i) {
     <div class="chips">${p.tier === "core" && ctx.id === p.corePattern ? `<span class="chip gr" title="${esc(p.coreReason || "")}">★ Core ladder${p._ladderN ? " #" + p._ladderN : ""}</span>` : ""}${lcSolved(p) ? `<span class="chip gr">✓ Solved on LeetCode</span>` : ""}${tags}${(p.concepts || []).map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
     <div class="hints">${(p.hints || []).map((h, j) => `<details><summary>Hint ${j + 1}</summary><div class="h-body">${h}</div></details>`).join("")}
     ${p.pitfall ? `<details><summary>Trap to avoid</summary><div class="h-body">${p.pitfall}</div></details>` : ""}</div>
-    <div class="p-foot">${p.url ? `<a href="${esc(p.url)}" target="_blank">Open in course ↗</a>` : ""}
+    <div class="p-foot">${p.url ? `<a href="${esc(p.url)}" target="_blank">Open problem ↗</a>` : ""}
       ${p.lc ? `<a class="chip" href="${esc(p.lc.url)}" target="_blank" title="${esc("LeetCode #" + p.lc.n + " · " + p.lc.title)}">LeetCode #${esc(p.lc.n)}${p.lc.paid ? " · Premium" : ""} ↗</a>` : ""}
+      ${p.videoUrl ? `<a class="chip" href="${esc(p.videoUrl)}" target="_blank">Watch video ↗</a>` : ""}
       <button class="solved-toggle ${on ? "on" : ""}" data-solved="${esc(key)}"${lcSolved(p) ? ' title="Solved on LeetCode (synced)"' : ""}>${on ? "✓ Solved" : "Mark solved"}</button></div>
   </div>`;
 }

@@ -1,50 +1,50 @@
-# Core Ladder Analytics — coverage of popular DSA sheets
+# Final Analytics — sheets, core ladder, LeetCode links, Striver videos
 
-Core ladder: **545 guide entries** covering **543 unique LeetCode problems** (primary-pattern assignment; per-pattern cap 9 with Easy→Medium→Hard ramps). Book total: 3006 unique LeetCode problems across 3,025 guides.
+Generated from ladder-map + leetcode-map + sheet parses. Core ladder: **545 entries / 543 unique LeetCode problems**. Guides with LeetCode link: **3009** (premium: 380). LeetCode solved sync: **59** accepted reflected in book.
 
-## Sheet coverage
+## 1. Sheet coverage in the CORE ladder
 
-| Sheet | LC-mappable size | In core ladder | % of sheet in core | In book (extended) | Not in course |
+| Sheet | LC-mappable size | In core | % of sheet | In book total | Absent from book |
 |---|---:|---:|---:|---:|---:|
-| Blind 75 | 71 | 71 | 100% | 0 | 0 |
-| NeetCode 150 | 146 | 120 | 82% | 26 | 0 |
-| Grind 75 | 75 | 62 | 83% | 13 | 0 |
-| Striver A2Z (LeetCode subset) | 273 | 149 | 55% | 106 | 18 |
+| Blind 75 | 71 | 71 | 100% | 71 | 0 |
+| NeetCode 150 | 150 | 124 | 83% | 150 | 0 |
+| Grind 75 | 75 | 62 | 83% | 75 | 0 |
+| Striver A2Z (LC subset) | 273 | 149 | 55% | 255 | 18 |
+| Love Babbar 450 (LC-matched subset) | 49 | 25 | 51% | 43 | 6 |
 
-## Core composition (by sheet memberships)
+## 2. Striver YouTube coverage
 
-| Sheets a core problem belongs to | Count |
-|---|---:|
-| 0 | 354 |
-| 1 | 78 |
-| 2 | 42 |
-| 3 | 36 |
-| 4 | 33 |
+- Striver A2Z items parsed: **444**; with a YouTube lecture link: **338 (76%)**.
+- LeetCode items on the sheet: **286**; with video: **230 (80%)**.
+- Book problems carrying a **Watch video** link today: **206** (matched by LeetCode slug / title). Rises when the Striver-only extras land (their guides inherit video links at build time).
+- Remaining Striver items without a video link (106): the sheet page embeds no lecture URL for them — guides link to the takeuforward editorial page instead.
 
-## Core by Part (unique LC problems; sheet hits)
+## 3. Core by Part (unique LC problems)
 
-| Part | Core | Blind75 | NeetCode150 | Grind75 | Striver |
+| Part | Core unique | Blind75 | NeetCode150 | Grind75 | Striver |
 |---|---:|---:|---:|---:|---:|
 | A | 114 | 21 | 30 | 19 | 34 |
 | B | 35 | 3 | 8 | 4 | 14 |
 | C | 20 | 1 | 5 | 3 | 6 |
 | D | 30 | 5 | 14 | 8 | 13 |
-| E | 108 | 10 | 12 | 3 | 23 |
+| E | 108 | 10 | 15 | 3 | 23 |
 | F | 43 | 2 | 5 | 1 | 8 |
 | G | 52 | 12 | 16 | 12 | 23 |
 | H | 51 | 9 | 18 | 7 | 16 |
 | I | 39 | 4 | 7 | 5 | 5 |
-| J | 51 | 4 | 5 | 0 | 7 |
+| J | 51 | 4 | 6 | 0 | 7 |
 
-## Blind 75 problems NOT in core ladder
+## 4. Inclusion status of all sheet questions
 
+- LeetCode-mappable questions from Blind 75 / NeetCode 150 / Grind 75: **100% already in the book** (355 unique problems union; see missing analysis).
+- Striver A2Z LeetCode subset: 255 of 273 in book today; the remaining 18 are written as new guides in the extras pass (in progress: 508 sheet-only guides being authored — 24 LeetCode-missing + 484 non-LeetCode Striver/Love Babbar GFG/CF + 22 pattern-printing exercises; Striver non-LC guides link directly to their takeuforward pages).
+- Love Babbar 450: LC-matched subset counted above; its GFG-only questions are included via the extras pass (titles from solution-repo filenames, deduplicated against Striver's list).
+- Grind 169: official page renders client-side with no static list; enumerated via mirrors (111 LC problems identified) — all but 1 already in book, the last in the extras pass.
 
-## Notes on sources
+## 5. Method & caveats
 
-- Blind 75: parsed list (71 unique LeetCode problems; canonical sheet has 75 with a few premium duplicates merged).
-- NeetCode 150: numbers parsed from its printable PDF (146 cleanly parsed of 150; remainder lost to line wraps).
-- Grind 75: slugs parsed from techinterviewhandbook.org (75/75). Grind 169 omitted: its page renders client-side and exposes no problem list in static HTML.
-- Striver A2Z: LeetCode-mappable subset (274 slugs) parsed from the official A2Z sheet page; the full A2Z sheet also includes GFG/Codeforces problems not counted here.
-- Love Babbar 450: excluded from numeric comparison — public mirrors list GFG-style names without LeetCode IDs, so an exact join isn't reliable; its overlap with above sheets is high by construction.
-- Join by LeetCode problem number via content/leetcode-map.json (3,009/3,025 guides matched).
+- Joins are by LeetCode problem number (content/leetcode-map.json, 3,009/3,025 guides matched).
+- Blind 75 parsed as 71 unique (canonical 75 has premium duplicates merged); NeetCode 150 parsed complete via LeetCode's official list (150); Grind 75 parsed 75/75 from the Handbook page; Striver LC subset = 273–286 depending on slug-vs-URL classification (report uses URL-based 273 in the pre-extras analytics; item parse finds 286 LC-linked items incl. duplicates across topics).
+- Love Babbar has no canonical LeetCode-numbered list; its subset here is title-matched (≥0.55 Jaccard) from a solutions repo — treat as approximate.
+- Regenerate: `python scripts/analytics_core.py` (core-vs-sheets) and this script for video/link counts.
 
