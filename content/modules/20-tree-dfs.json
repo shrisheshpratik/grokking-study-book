@@ -1,64 +1,269 @@
 {
-  "num": 20,
-  "id": "tree-dfs",
-  "title": "Tree Depth-First Search",
-  "tagline": "Carry information DOWN the recursion, aggregate information UP the returns: every tree DFS problem is one of those two flows.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["G1", "G4", "G5", "G7", "G10", "E10"],
-  "sections": [
-    {
-      "h": "The two flows",
-      "md": "**Down-flow**: parameters carry context (remaining sum, path so far, min/max bounds, depth). Check/record at leaves or at every node. Examples: Path Sum I/II, validate BST bounds, root-to-leaf numbers, pseudopalindromic parity mask.\n\n**Up-flow**: return values summarize subtrees (height, gain, count, robbed/not tuple); parent combines children's returns and possibly updates a GLOBAL answer with a 'bent' combination (max path sum, diameter). Examples: height, diameter, max path sum, tree DP (E10), prune.\n\nMost problems mix both: carry down, aggregate up. Write the return contract first: 'this function returns X for the subtree rooted here, assuming children return theirs.'"
-    },
-    {
-      "h": "Traversal orders and their meanings",
-      "md": "- **Pre-order** (node, left, right): copy/serialize/flatten — process before descendants.\n- **In-order** (left, node, right): BST sorted order; kth smallest; validate via prev pointer; greater-tree via REVERSE in-order with running sum.\n- **Post-order** (left, right, node): delete/prune/aggregate — children finished first.\n\nIterative versions use an explicit stack: inorder pushes the left spine; post-order = reverse of (node, right, left) pre-order variant. Morris traversal achieves O(1) space via temporary threading (awareness).",
-      "viz": {
-        "type": "tree",
-        "title": "Post-order aggregation: subtree gains",
-        "height": 230,
-        "speed": 1500,
-        "frames": [
-          { "nodes": [{ "id": 1, "x": 380, "y": 40, "v": 1 }, { "id": 2, "x": 220, "y": 110, "v": 2 }, { "id": 3, "x": 540, "y": 110, "v": 3 }, { "id": 4, "x": 140, "y": 180, "v": 4, "s": "hl" }, { "id": 5, "x": 300, "y": 180, "v": 5, "s": "hl" }], "edges": [[1, 2], [1, 3], [2, 4], [2, 5]], "note": "Leaves return their values first (4, 5)." },
-          { "nodes": [{ "id": 1, "x": 380, "y": 40, "v": 1 }, { "id": 2, "x": 220, "y": 110, "v": 2, "s": "hl", "lbl": "returns 2+max(4,5)=7", "lc": "cy" }, { "id": 3, "x": 540, "y": 110, "v": 3 }, { "id": 4, "x": 140, "y": 180, "v": 4, "s": "ok" }, { "id": 5, "x": 300, "y": 180, "v": 5, "s": "ok" }], "edges": [[1, 2], [1, 3], [2, 4, "hl"], [2, 5, "hl"]], "note": "Node 2 combines children: one-sided gain up = 7; bent candidate 4+2+5=11 updates global." },
-          { "nodes": [{ "id": 1, "x": 380, "y": 40, "v": 1, "s": "hl", "lbl": "global = max(11, 7+1+3)=11", "lc": "gr" }, { "id": 2, "x": 220, "y": 110, "v": 2, "s": "ok" }, { "id": 3, "x": 540, "y": 110, "v": 3, "s": "ok", "lbl": "returns 3", "lc": "cy" }, { "id": 4, "x": 140, "y": 180, "v": 4, "s": "ok" }, { "id": 5, "x": 300, "y": 180, "v": 5, "s": "ok" }], "edges": [[1, 2, "hl"], [1, 3, "hl"], [2, 4], [2, 5]], "note": "Root: gain up = 1+max(7,3)=8; bent = 7+1+3=11. <b>Return ≠ global answer</b> — the key distinction." }
-        ]
-      }
-    },
-    {
-      "h": "BST properties: bounds down, order across",
-      "md": "Validate BST by passing (low, high) bounds DOWN — comparing only to the parent misses cross-subtree violations. Kth smallest = inorder counter. LCA in BST = walk while both targets on one side. Inorder successor = first larger in inorder (or right-subtree leftmost). Convert to greater tree = reverse inorder accumulating suffix.\n\n**Path Sum III** (any downward path): prefix-sum-on-tree — map of root-prefix counts carried down, query prefix−target, UNDO the map entry on backtrack (A11 meets DFS)."
-    },
-    {
-      "h": "Construction, serialization, LCA",
-      "md": "- Build from pre+in / post+in: root from pre/post, split sizes from inorder index map (G3).\n- Serialize: preorder with null markers; deserialize with an iterator consuming tokens.\n- LCA binary tree: recursive returns — node found in both subtrees ⇒ LCA; with parent pointers: depth-align then walk up (G7).\n- Flatten to list: reverse post-order threading a prev pointer; invert: swap children; merge trees: pairwise combine with null handling.\n\n:::trap Global vs returned\nIn bent-path problems (diameter, max path sum), the value RETURNED to the parent must use at most ONE child branch; the global answer may use both. Returning the bent value breaks ancestors.\n:::"
-    },
-    {
-      "h": "Tree DP and rerooting",
-      "md": "House Robber III: return (robbed, not-robbed) per subtree; parent picks max combinations. Binary Tree Cameras: return (covered, has-camera, needs-camera) states. Sum of Distances: first pass subtree sizes/sums, second pass reroot pushing parent contribution down — O(n) for all-node answers (E10).\n\nRecognize 'answer for EVERY node as root' ⇒ rerooting, not n separate DFS runs."
-    }
-  ],
-  "template": {
-    "title": "Down-flow / up-flow / BST bounds",
-    "src": "def path_sum_ii(root, target):\n    res, path = [], []\n    def dfs(node, rem):\n        if not node: return\n        path.append(node.val)\n        if not node.left and not node.right and rem == node.val:\n            res.append(path[:])\n        dfs(node.left, rem - node.val)\n        dfs(node.right, rem - node.val)\n        path.pop()                      # restore\n    dfs(root, target)\n    return res\n\ndef max_path_sum(root):\n    best = -float('inf')\n    def gain(node):\n        nonlocal best\n        if not node: return 0\n        l = max(gain(node.left), 0)\n        r = max(gain(node.right), 0)\n        best = max(best, node.val + l + r)   # bent here\n        return node.val + max(l, r)          # one-sided up\n    gain(root)\n    return best\n\ndef validate_bst(root):\n    def ok(node, lo, hi):\n        if not node: return True\n        if not (lo < node.val < hi): return False\n        return ok(node.left, lo, node.val) and ok(node.right, node.val, hi)\n    return ok(root, -float('inf'), float('inf'))"
+ "num": 20,
+ "id": "tree-dfs",
+ "title": "Tree Depth-First Search",
+ "tagline": "Carry information DOWN the recursion, aggregate information UP the returns: every tree DFS problem is one of those two flows.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "G1",
+  "G4",
+  "G5",
+  "G7",
+  "G10",
+  "E10"
+ ],
+ "sections": [
+  {
+   "h": "The two flows",
+   "md": "Pip climbs the Family Garden tree where gossip is carried down from the root to the leaves and reports are carried up from the leaves to the root, and a parcel must reach a leaf whose numbers sum exactly to twelve. Visiting every root-to-leaf path separately means re-climbing shared branches for every leaf, so a twenty-leaf tree can cost a hundred footsteps or more. Pip notices one trip can do both jobs if each visit knows its contract: carry the remaining sum down, and report one honest summary up. Walking 5 at the root, then 4, then 3 down one branch, the remaining need falls 12, 7, 3, 0 exactly at the leaf, so no other branch can reuse those footsteps. The parent's report must stay one-sided, passing up only the better single branch, while a bent-through-me path, using both branches, is judged at the bend and kept in the garden's global notebook. One descent plus one ascent thus visits each branch once.\n\n**Down-flow**: parameters carry context (remaining sum, path so far, min/max bounds, depth). Check/record at leaves or at every node. Examples: Path Sum I/II, validate BST bounds, root-to-leaf numbers, pseudopalindromic parity mask.\n\n**Up-flow**: return values summarize subtrees (height, gain, count, robbed/not tuple); parent combines children's returns and possibly updates a GLOBAL answer with a 'bent' combination (max path sum, diameter). Examples: height, diameter, max path sum, tree DP (E10), prune.\n\nMost problems mix both: carry down, aggregate up. Write the return contract first: 'this function returns X for the subtree rooted here, assuming children return theirs.'\n\n**Invariant:** parameters carry only ancestor context (remaining sum, path, bounds), while each call returns one summary of its subtree computed solely from its children's summaries; any bent combination that uses both children updates a separate global answer instead. **Why it works:** down-flow information is unavailable bottom-up and up-flow summaries are unavailable top-down, so mixing the two channels, with the return contract written first, covers every tree DFS in one visit per node. **Complexity:** (O(n)) node visits and (O(h)) recursion stack for height (h). **Classroom notes:** returning the bent value to the parent breaks every ancestor, because a path through a node may use both branches but a path leaving the subtree may use only one. Skewed trees make (h = n)."
   },
-  "complexity": [
-    ["Traversal / paths / BST ops", "O(n)", "O(h) stack"],
-    ["Path Sum III (prefix map)", "O(n)", "O(h)"],
-    ["Rerooting", "O(n)", "O(h)"]
+  {
+   "h": "Traversal orders and their meanings",
+   "md": "Pip's garden rounds happen in three orders: greeting the branch before its children, between them, or only after both children report back. The timing of the greeting decides what the visit can know: copying needs the branch early, BST order needs it in the middle, and aggregation needs it last.\n\n- **Pre-order** (node, left, right): copy/serialize/flatten — process before descendants.\n- **In-order** (left, node, right): BST sorted order; kth smallest; validate via prev pointer; greater-tree via REVERSE in-order with running sum.\n- **Post-order** (left, right, node): delete/prune/aggregate — children finished first.\n\nIterative versions use an explicit stack: inorder pushes the left spine; post-order = reverse of (node, right, left) pre-order variant. Morris traversal achieves O(1) space via temporary threading (awareness).\n\n**Invariant:** pre-order visits a node before its descendants, in-order visits left subtree, node, right subtree (sorted order on a BST), and post-order visits a node only after both subtrees finish. **Why it works:** the order determines what is known when a node is processed, which is why copy/serialize is pre-order, kth-smallest and greater-tree are in-order (reverse in-order for the latter), and aggregation is post-order. **Complexity:** (O(n)) time, (O(h)) stack; Morris traversal trades (O(1)) auxiliary space for temporary threads that must be removed again. **Classroom notes:** iterative post-order is the reverse of a `(node, right, left)` pre-order walk for binary trees; Morris traversal mutates the tree while it runs, so do not use it when the tree must stay untouched.",
+   "viz": {
+    "type": "tree",
+    "title": "Post-order aggregation: subtree gains",
+    "height": 230,
+    "speed": 1500,
+    "frames": [
+     {
+      "nodes": [
+       {
+        "id": 1,
+        "x": 380,
+        "y": 40,
+        "v": 1
+       },
+       {
+        "id": 2,
+        "x": 220,
+        "y": 110,
+        "v": 2
+       },
+       {
+        "id": 3,
+        "x": 540,
+        "y": 110,
+        "v": 3
+       },
+       {
+        "id": 4,
+        "x": 140,
+        "y": 180,
+        "v": 4,
+        "s": "hl"
+       },
+       {
+        "id": 5,
+        "x": 300,
+        "y": 180,
+        "v": 5,
+        "s": "hl"
+       }
+      ],
+      "edges": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      "note": "Leaves return their values first (4, 5)."
+     },
+     {
+      "nodes": [
+       {
+        "id": 1,
+        "x": 380,
+        "y": 40,
+        "v": 1
+       },
+       {
+        "id": 2,
+        "x": 220,
+        "y": 110,
+        "v": 2,
+        "s": "hl",
+        "lbl": "returns 2+max(4,5)=7",
+        "lc": "cy"
+       },
+       {
+        "id": 3,
+        "x": 540,
+        "y": 110,
+        "v": 3
+       },
+       {
+        "id": 4,
+        "x": 140,
+        "y": 180,
+        "v": 4,
+        "s": "ok"
+       },
+       {
+        "id": 5,
+        "x": 300,
+        "y": 180,
+        "v": 5,
+        "s": "ok"
+       }
+      ],
+      "edges": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        4,
+        "hl"
+       ],
+       [
+        2,
+        5,
+        "hl"
+       ]
+      ],
+      "note": "Node 2 combines children: one-sided gain up = 7; bent candidate 4+2+5=11 updates global."
+     },
+     {
+      "nodes": [
+       {
+        "id": 1,
+        "x": 380,
+        "y": 40,
+        "v": 1,
+        "s": "hl",
+        "lbl": "global = max(11, 7+1+3)=11",
+        "lc": "gr"
+       },
+       {
+        "id": 2,
+        "x": 220,
+        "y": 110,
+        "v": 2,
+        "s": "ok"
+       },
+       {
+        "id": 3,
+        "x": 540,
+        "y": 110,
+        "v": 3,
+        "s": "ok",
+        "lbl": "returns 3",
+        "lc": "cy"
+       },
+       {
+        "id": 4,
+        "x": 140,
+        "y": 180,
+        "v": 4,
+        "s": "ok"
+       },
+       {
+        "id": 5,
+        "x": 300,
+        "y": 180,
+        "v": 5,
+        "s": "ok"
+       }
+      ],
+      "edges": [
+       [
+        1,
+        2,
+        "hl"
+       ],
+       [
+        1,
+        3,
+        "hl"
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      "note": "Root: gain up = 1+max(7,3)=8; bent = 7+1+3=11. <b>Return ≠ global answer</b> — the key distinction."
+     }
+    ]
+   }
+  },
+  {
+   "h": "BST properties: bounds down, order across",
+   "md": "Pip searches the Dictionary Vault shelves, where every letter in the left tunnel must stay below the shelf sign and every letter in the right tunnel above it. Carrying both signs down the tunnel, not merely comparing with the shelf just passed, catches a letter that breaks a grandparent's promise.\n\nValidate BST by passing (low, high) bounds DOWN — comparing only to the parent misses cross-subtree violations. Kth smallest = inorder counter. LCA in BST = walk while both targets on one side. Inorder successor = first larger in inorder (or right-subtree leftmost). Convert to greater tree = reverse inorder accumulating suffix.\n\n**Path Sum III** (any downward path): prefix-sum-on-tree — map of root-prefix counts carried down, query prefix−target, UNDO the map entry on backtrack (A11 meets DFS).\n\n**Invariant:** every node satisfies `lo < val < hi` for bounds inherited from ALL ancestors, with the left descent tightening `hi` and the right descent tightening `lo`. **Why it works:** a node deep in the tree must respect every ancestor's constraint, which a parent-only comparison misses: in a tree rooted at 5, a right grandchild 6 under the left child 1 violates the root's bound. **Complexity:** validation and kth-smallest are (O(n)) worst-case time with (O(h)) stack; Path Sum III's prefix map holds one entry per ancestor, (O(n)) expected time and (O(h)) space. **Classroom notes:** strictness follows the problem's definition (duplicates are not a valid strict BST); Path Sum III must decrement or remove its prefix entry on backtrack so sibling subtrees never inherit this branch's counts."
+  },
+  {
+   "h": "Construction, serialization, LCA",
+   "md": "Pip rebuilds the Family Garden tree from two visit lists, using the first list to name each root and the second list's positions to measure left and right subtrees. For the lowest common mailbox, two marked reports climbing from below meet exactly at the first branch both travellers share.\n\n- Build from pre+in / post+in: root from pre/post, split sizes from inorder index map (G3).\n- Serialize: preorder with null markers; deserialize with an iterator consuming tokens.\n- LCA binary tree: recursive returns — node found in both subtrees ⇒ LCA; with parent pointers: depth-align then walk up (G7).\n- Flatten to list: reverse post-order threading a prev pointer; invert: swap children; merge trees: pairwise combine with null handling.\n\n:::trap Global vs returned\nIn bent-path problems (diameter, max path sum), the value RETURNED to the parent must use at most ONE child branch; the global answer may use both. Returning the bent value breaks ancestors.\n:::\n\n**Invariant:** in a contiguous segment, the pre/post-order head is the subtree root and the in-order index map measures the left segment's size, splitting both traversals recursively. **Why it works:** the root's in-order position fixes exactly how many nodes belong to each side, so segment arithmetic rebuilds the unique tree, provided values are distinct. **Complexity:** (O(n)) time and space with an index map, (O(h)) recursion stack for height (h). **Classroom notes:** duplicate values make pre+in reconstruction ambiguous since one index map cannot name a position per value; serialization needs explicit null markers or the shape is unrecoverable; in LCA recursion the current node is the answer exactly when the target is found in both its subtrees."
+  },
+  {
+   "h": "Tree DP and rerooting",
+   "md": "Pip the gardener asks each Family Garden branch for two reports at once, fruit taken here or fruit left here, so the parent can choose without re-climbing. When every branch needs an answer as if it were the root, Pip makes one downward pass with subtree counts, then pushes the parent's contribution back down instead of re-climbing the whole tree for each branch.\n\nHouse Robber III: return (robbed, not-robbed) per subtree; parent picks max combinations. Binary Tree Cameras: return (covered, has-camera, needs-camera) states. Sum of Distances: first pass subtree sizes/sums, second pass reroot pushing parent contribution down — O(n) for all-node answers (E10).\n\nRecognize 'answer for EVERY node as root' ⇒ rerooting, not n separate DFS runs.\n\n**Invariant:** each node returns a constant-size state tuple (robbed / not robbed, camera states, subtree size and distance sum) that is optimal for its subtree under each state, because children's subtrees are disjoint. **Why it works:** a parent combines independent child optima by trying the finitely many compatible state pairs, and rerooting passes the parent's contribution down as one extra neighbour so every node can be answered as if it were the root. **Complexity:** (O(n)) time for a constant number of states per node; rerooting is two (O(n)) passes whose stored per-node sizes and sums cost (O(n)) space, plus the (O(h)) recursion stack. **Classroom notes:** running a fresh DFS from every node is (O(n^2)), which is exactly what rerooting avoids; a root left in the 'needs camera' state still needs a camera placed on it."
+  }
+ ],
+ "template": {
+  "title": "Down-flow / up-flow / BST bounds",
+  "src": "def path_sum_ii(root, target):\n    res, path = [], []\n    def dfs(node, rem):\n        if not node: return\n        path.append(node.val)\n        if not node.left and not node.right and rem == node.val:\n            res.append(path[:])\n        dfs(node.left, rem - node.val)\n        dfs(node.right, rem - node.val)\n        path.pop()                      # restore\n    dfs(root, target)\n    return res\n\ndef max_path_sum(root):\n    best = -float('inf')\n    def gain(node):\n        nonlocal best\n        if not node: return 0\n        l = max(gain(node.left), 0)\n        r = max(gain(node.right), 0)\n        best = max(best, node.val + l + r)   # bent here\n        return node.val + max(l, r)          # one-sided up\n    gain(root)\n    return best\n\ndef validate_bst(root):\n    def ok(node, lo, hi):\n        if not node: return True\n        if not (lo < node.val < hi): return False\n        return ok(node.left, lo, node.val) and ok(node.right, node.val, hi)\n    return ok(root, -float('inf'), float('inf'))"
+ },
+ "complexity": [
+  [
+   "Traversal / paths / BST ops",
+   "O(n)",
+   "O(h) stack"
   ],
-  "pitfalls": [
-    "Returning bent-path value to parent (must be one-sided).",
-    "Validate BST comparing only to parent.",
-    "Missing path.pop() / map undo on backtrack.",
-    "Inorder successor: forgetting right-subtree-leftmost case.",
-    "Serialization without null markers (ambiguous shape).",
-    "Recursion depth on skewed trees (10^5 chain)."
+  [
+   "Path Sum III (prefix map)",
+   "O(n)",
+   "O(h)"
   ],
-  "selfTest": [
-    { "q": "Max Path Sum: what is returned vs what updates the global?", "a": "Return node.val + max(one child gain, 0) (one-sided); global updates with node.val + left + right (bent)." },
-    { "q": "Why does validate BST need bounds rather than parent comparisons?", "a": "A node must respect ALL ancestors' constraints (e.g., right subtree of a left child still bounded above by the root)." },
-    { "q": "Path Sum III on a tree: which array pattern transfers and what must be undone?", "a": "Prefix-sum + hash map of root-prefix counts; decrement/remove the current prefix on backtrack." }
-  ],
-  "problems": []
+  [
+   "Rerooting",
+   "O(n)",
+   "O(n)"
+  ]
+ ],
+ "pitfalls": [
+  "Returning bent-path value to parent (must be one-sided).",
+  "Validate BST comparing only to parent.",
+  "Missing path.pop() / map undo on backtrack.",
+  "Inorder successor: forgetting right-subtree-leftmost case.",
+  "Serialization without null markers (ambiguous shape).",
+  "Recursion depth on skewed trees (10^5 chain).",
+  "Rerooting stores per-node subtree sizes/sums: O(n) space, not just the O(h) recursion stack."
+ ],
+ "selfTest": [
+  {
+   "q": "Max Path Sum: what is returned vs what updates the global?",
+   "a": "Return node.val + max(one child gain, 0) (one-sided); global updates with node.val + left + right (bent)."
+  },
+  {
+   "q": "Why does validate BST need bounds rather than parent comparisons?",
+   "a": "A node must respect ALL ancestors' constraints (e.g., right subtree of a left child still bounded above by the root)."
+  },
+  {
+   "q": "Path Sum III on a tree: which array pattern transfers and what must be undone?",
+   "a": "Prefix-sum + hash map of root-prefix counts; decrement/remove the current prefix on backtrack."
+  }
+ ],
+ "problems": []
 }

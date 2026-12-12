@@ -1,58 +1,285 @@
 {
-  "num": 15,
-  "id": "topological-sort",
-  "title": "Topological Sort",
-  "tagline": "Order a DAG by dependencies: Kahn's peeling or DFS post-order; a leftover node means a cycle, and layers mean parallelism.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["H7", "H2", "E12"],
-  "sections": [
-    {
-      "h": "The idea: free nodes first",
-      "md": "A topological order lists every node after all its prerequisites. Two equivalent algorithms:\n\n- **Kahn (BFS peeling)**: compute in-degrees; queue all zero-in-degree nodes; pop, emit, decrement neighbors; newly-zero nodes join. If emitted count < V → cycle.\n- **DFS post-order**: finish times reversed give a topological order; a back edge (into a GREY node) detects a cycle.\n\nKahn is usually preferable in interviews: the queue is explicit, cycle detection is a count check, and **the number of peeling rounds = minimum parallel steps** (Parallel Courses).",
-      "viz": {
-        "type": "graph",
-        "title": "Kahn peeling: courses 0..4",
-        "height": 220,
-        "speed": 1500,
-        "frames": [
-          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "hl", "lbl": "indeg 0", "lc": "cy" }, { "id": 1, "x": 100, "y": 150, "v": 1, "s": "hl", "lbl": "indeg 0", "lc": "cy" }, { "id": 2, "x": 300, "y": 60, "v": 2, "lbl": "indeg 1" }, { "id": 3, "x": 300, "y": 150, "v": 3, "lbl": "indeg 2" }, { "id": 4, "x": 500, "y": 105, "v": 4, "lbl": "indeg 1" }], "edges": [[0, 2], [1, 3], [2, 3], [2, 4]], "labels": [{ "t": "queue = [0, 1]", "y": 200 }], "note": "Round 1: only 0 and 1 are free." },
-          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "ok" }, { "id": 1, "x": 100, "y": 150, "v": 1, "s": "ok" }, { "id": 2, "x": 300, "y": 60, "v": 2, "s": "hl", "lbl": "indeg 0 now", "lc": "cy" }, { "id": 3, "x": 300, "y": 150, "v": 3, "lbl": "indeg 1" }, { "id": 4, "x": 500, "y": 105, "v": 4, "lbl": "indeg 1" }], "edges": [[0, 2, "hl"], [1, 3, "hl"], [2, 3], [2, 4]], "labels": [{ "t": "emitted 0,1 → queue = [2]", "y": 200 }], "note": "Round 2: 2 becomes free." },
-          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "ok" }, { "id": 1, "x": 100, "y": 150, "v": 1, "s": "ok" }, { "id": 2, "x": 300, "y": 60, "v": 2, "s": "ok" }, { "id": 3, "x": 300, "y": 150, "v": 3, "s": "hl", "lbl": "indeg 0", "lc": "cy" }, { "id": 4, "x": 500, "y": 105, "v": 4, "s": "hl", "lbl": "indeg 0", "lc": "cy" }], "edges": [[0, 2, "hl"], [1, 3, "hl"], [2, 3, "hl"], [2, 4, "hl"]], "labels": [{ "t": "emitted 2 → queue = [3, 4]; order 0,1,2,3,4", "y": 200 }], "note": "Round 3: 3 and 4 free together → 3 parallel rounds total." }
-        ]
-      }
-    },
-    {
-      "h": "Building the graph is half the problem",
-      "md": "- **Course Schedule**: edges prereq → course; cycle check = can-finish.\n- **Alien Dictionary**: compare ADJACENT words; first differing char gives an edge; if word2 is a prefix of word1 → invalid immediately. Letters with no relations still appear (in-degree 0).\n- **Sequence Reconstruction**: topological order must be UNIQUE → queue size always exactly 1; also verify the given sequence is a valid order.\n- **Sort Items by Groups**: two-level topo (groups DAG + items DAG within groups).\n- **Build order / task sequencing**: same skeleton, different edge source.\n\n:::trap Direction matters\nEdge u→v means 'u before v'. In-degree counts prerequisites. Reversing edges silently produces reverse orders that still 'look plausible' on examples.\n:::"
-    },
-    {
-      "h": "Cycle detection: directed vs undirected",
-      "md": "Directed: Kahn leftover count, or DFS three-color (edge into GREY = cycle). Undirected: visited neighbor ≠ parent = cycle; or union-find (edge joining same root = cycle). Course Schedule is DIRECTED — using the undirected parent rule gives wrong answers.\n\nMinimum Height Trees is topo-peeling on an undirected tree: peel leaves layer by layer; last 1–2 nodes are the centers — a beautiful reuse of Kahn's shape."
-    },
-    {
-      "h": "Topological order as a DP substrate",
-      "md": "Once you have a DAG order, longest/shortest weighted paths and count-of-paths become one-pass DP (E12): process in topo order, relax edges. Parallel Courses II (min semesters with k-per-term) is topo + bitmask/greedy selection per layer. Recognize 'order + optimize' ⇒ topo first, DP second."
-    }
-  ],
-  "template": {
-    "title": "Kahn + cycle check + layers",
-    "src": "from collections import deque, defaultdict\ndef topo(n, edges):\n    adj = defaultdict(list); indeg = [0] * n\n    for u, v in edges:\n        adj[u].append(v); indeg[v] += 1\n    q = deque(i for i in range(n) if indeg[i] == 0)\n    order = []\n    while q:\n        u = q.popleft(); order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0: q.append(v)\n    return order if len(order) == n else []\n\ndef parallel_rounds(n, edges):\n    adj = defaultdict(list); indeg = [0] * n\n    for u, v in edges:\n        adj[u].append(v); indeg[v] += 1\n    q = deque(i for i in range(n) if indeg[i] == 0)\n    rounds = 0\n    while q:\n        rounds += 1\n        for _ in range(len(q)):          # snapshot = one layer\n            u = q.popleft()\n            for v in adj[u]:\n                indeg[v] -= 1\n                if indeg[v] == 0: q.append(v)\n    return rounds"
+ "num": 15,
+ "id": "topological-sort",
+ "title": "Topological Sort",
+ "tagline": "Order a DAG by dependencies: Kahn's peeling or DFS post-order; a leftover node means a cycle, and layers mean parallelism.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "H7",
+  "H2",
+  "E12"
+ ],
+ "sections": [
+  {
+   "h": "The idea: free nodes first",
+   "md": "Pip stands in the City Map Room before a wall map of glowing pins, where red thread runs from every prerequisite pin to the delivery it unlocks, and toll dispatch will not release a parcel until its thread is cut. Trying all 120 orders of five pins and checking each thread is hopeless before sunrise. Pip instead looks for a pin with no thread pointing at it — a free delivery — sends that parcel first, and erases its outgoing threads; deliveries downstream may become free in turn. Courses 0 and 1 are free, then 2, then 3 and 4 together, so three dispatch rounds suffice when couriers work in parallel. If pins remain but every one still has an incoming thread, the threads form a cycle and no order exists. Free pins first is the whole mechanism.\n\nA topological order lists every node after all its prerequisites. Two equivalent algorithms:\n\n- **Kahn (BFS peeling)**: compute in-degrees; queue all zero-in-degree nodes; pop, emit, decrement neighbors; newly-zero nodes join. If emitted count < V → cycle.\n- **DFS post-order**: finish times reversed give a topological order; a back edge (into a GREY node) detects a cycle.\n\nKahn is usually preferable in interviews: the queue is explicit, cycle detection is a count check, and **the number of peeling rounds = minimum parallel steps** (Parallel Courses).\n\n**Invariant:** the queue holds exactly the unemitted nodes whose residual in-degree is 0, and every emitted node has all of its prerequisites emitted before it.\n\n**Why it works / complexity:** a DAG always has a source (in-degree-0 node), so Kahn's peeling can always proceed on acyclic input; each node enters/leaves the queue once and each edge is relaxed once — O(V + E) time, O(V + E) space for adjacency plus in-degrees. DFS post-order (reverse finish times) gives the same class of orders, with a back edge into a grey node witnessing a cycle. **Classroom notes:** emitted count < V proves a cycle (a self-loop never reaches in-degree 0); peeling-round snapshots equal the longest prerequisite chain, i.e. the minimum number of parallel steps; deep DFS needs an iterative form or a raised recursion limit.",
+   "viz": {
+    "type": "graph",
+    "title": "Kahn peeling: courses 0..4",
+    "height": 220,
+    "speed": 1500,
+    "frames": [
+     {
+      "nodes": [
+       {
+        "id": 0,
+        "x": 100,
+        "y": 60,
+        "v": 0,
+        "s": "hl",
+        "lbl": "indeg 0",
+        "lc": "cy"
+       },
+       {
+        "id": 1,
+        "x": 100,
+        "y": 150,
+        "v": 1,
+        "s": "hl",
+        "lbl": "indeg 0",
+        "lc": "cy"
+       },
+       {
+        "id": 2,
+        "x": 300,
+        "y": 60,
+        "v": 2,
+        "lbl": "indeg 1"
+       },
+       {
+        "id": 3,
+        "x": 300,
+        "y": 150,
+        "v": 3,
+        "lbl": "indeg 2"
+       },
+       {
+        "id": 4,
+        "x": 500,
+        "y": 105,
+        "v": 4,
+        "lbl": "indeg 1"
+       }
+      ],
+      "edges": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      "labels": [
+       {
+        "t": "queue = [0, 1]",
+        "y": 200
+       }
+      ],
+      "note": "Round 1: only 0 and 1 are free."
+     },
+     {
+      "nodes": [
+       {
+        "id": 0,
+        "x": 100,
+        "y": 60,
+        "v": 0,
+        "s": "ok"
+       },
+       {
+        "id": 1,
+        "x": 100,
+        "y": 150,
+        "v": 1,
+        "s": "ok"
+       },
+       {
+        "id": 2,
+        "x": 300,
+        "y": 60,
+        "v": 2,
+        "s": "hl",
+        "lbl": "indeg 0 now",
+        "lc": "cy"
+       },
+       {
+        "id": 3,
+        "x": 300,
+        "y": 150,
+        "v": 3,
+        "lbl": "indeg 1"
+       },
+       {
+        "id": 4,
+        "x": 500,
+        "y": 105,
+        "v": 4,
+        "lbl": "indeg 1"
+       }
+      ],
+      "edges": [
+       [
+        0,
+        2,
+        "hl"
+       ],
+       [
+        1,
+        3,
+        "hl"
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      "labels": [
+       {
+        "t": "emitted 0,1 → queue = [2]",
+        "y": 200
+       }
+      ],
+      "note": "Round 2: 2 becomes free."
+     },
+     {
+      "nodes": [
+       {
+        "id": 0,
+        "x": 100,
+        "y": 60,
+        "v": 0,
+        "s": "ok"
+       },
+       {
+        "id": 1,
+        "x": 100,
+        "y": 150,
+        "v": 1,
+        "s": "ok"
+       },
+       {
+        "id": 2,
+        "x": 300,
+        "y": 60,
+        "v": 2,
+        "s": "ok"
+       },
+       {
+        "id": 3,
+        "x": 300,
+        "y": 150,
+        "v": 3,
+        "s": "hl",
+        "lbl": "indeg 0",
+        "lc": "cy"
+       },
+       {
+        "id": 4,
+        "x": 500,
+        "y": 105,
+        "v": 4,
+        "s": "hl",
+        "lbl": "indeg 0",
+        "lc": "cy"
+       }
+      ],
+      "edges": [
+       [
+        0,
+        2,
+        "hl"
+       ],
+       [
+        1,
+        3,
+        "hl"
+       ],
+       [
+        2,
+        3,
+        "hl"
+       ],
+       [
+        2,
+        4,
+        "hl"
+       ]
+      ],
+      "labels": [
+       {
+        "t": "emitted 2 → queue = [3, 4]; order 0,1,2,3,4",
+        "y": 200
+       }
+      ],
+      "note": "Round 3: 3 and 4 free together → 3 parallel rounds total."
+     }
+    ]
+   }
   },
-  "complexity": [
-    ["Kahn / DFS topo", "O(V + E)", "O(V + E)"],
-    ["Layers / parallel rounds", "O(V + E)", "O(V)"]
+  {
+   "h": "Building the graph is half the problem",
+   "md": "Before any pin moves, Pip must decide which way each red thread runs on the wall map. A thread sewn backwards still looks tidy, which is exactly why direction errors survive casual checks.\n\n- **Course Schedule**: edges prereq → course; cycle check = can-finish.\n- **Alien Dictionary**: compare ADJACENT words; first differing char gives an edge; if word2 is a prefix of word1 → invalid immediately. Letters with no relations still appear (in-degree 0).\n- **Sequence Reconstruction**: topological order must be UNIQUE → queue size always exactly 1; also verify the given sequence is a valid order.\n- **Sort Items by Groups**: two-level topo (groups DAG + items DAG within groups).\n- **Build order / task sequencing**: same skeleton, different edge source.\n\n:::trap Direction matters\nEdge u→v means 'u before v'. In-degree counts prerequisites. Reversing edges silently produces reverse orders that still 'look plausible' on examples.\n:::\n\n**Invariant:** every edge u → v encodes exactly one stated constraint 'u before v' from the problem source (prerequisite → course, adjacent-word first difference, adjacent sequence pair).\n\n**Why it works / complexity:** once edges faithfully encode the constraints, any topological order respects all of them and any violation shows up as a missing/reversed edge. Building costs O(V + E) for course-style inputs and O(total word length) for adjacent-word comparisons plus the distinct letters as nodes. **Classroom notes:** include isolated nodes — all letters in Alien Dictionary, all n nodes even with no edges; a word that is a prefix of the following word in Alien Dictionary is immediately invalid; Sequence Reconstruction additionally needs the given sequence checked (right length, no duplicates, valid order)."
+  },
+  {
+   "h": "Cycle detection: directed vs undirected",
+   "md": "Pip follows a red thread around the map: if it returns to a pin still on the current route, the deliveries chase each other forever. On two-way streets the same walk needs a different rule.\n\nDirected: Kahn leftover count, or DFS three-color (edge into GREY = cycle). Undirected: visited neighbor ≠ parent = cycle; or union-find (edge joining same root = cycle). Course Schedule is DIRECTED — using the undirected parent rule gives wrong answers.\n\nMinimum Height Trees is topo-peeling on an undirected tree: peel leaves layer by layer; last 1–2 nodes are the centers — a beautiful reuse of Kahn's shape.\n\n**Invariant:** in Kahn's algorithm the unemitted subgraph keeps its original residual in-degrees; in directed DFS the grey nodes are exactly the current recursion stack, so an edge into a grey node closes a directed cycle.\n\n**Why it works / complexity:** a finite directed graph where every remaining node has in-degree ≥ 1 must contain a cycle (follow predecessors until a node repeats), and conversely cyclic nodes never peel — hence the count check. Undirected DFS on a simple graph has no cross edges, so a visited neighbour that is not the parent is a back edge and witnesses a cycle; union-find reports a cycle when an edge joins already-connected nodes. All checks are O(V + E) (union-find: O(E · α(V))). **Classroom notes:** never apply the undirected parent rule to a directed graph (Course Schedule); the simple-graph parent rule also needs care with parallel edges, while directed self-loops are caught naturally by in-degree/ grey-node checks."
+  },
+  {
+   "h": "Topological order as a DP substrate",
+   "md": "Once toll dispatch has fixed a safe sending order, each pin's best cost can be computed when the pin is reached. Every prerequisite has already reported, so one left-to-right pass settles the whole map.\n\nOnce you have a DAG order, longest/shortest weighted paths and count-of-paths become one-pass DP (E12): process in topo order, relax edges. Parallel Courses II (min semesters with k-per-term) is topo + bitmask DP over taken sets, choosing up to k newly available courses per term — a plain greedy layer pick can be suboptimal. Recognize 'order + optimize' ⇒ topo first, DP second.\n\n**Invariant:** when a node is processed in topological order, all of its predecessors have final DP values, so relaxing its outgoing edges once is enough.\n\n**Why it works / complexity:** a DAG has no dependency cycles, so one pass in topo order computes longest/shortest weighted paths and path counts with each edge relaxed exactly once — O(V + E) time, O(V) DP space beyond the graph. Parallel Courses II is the same substrate with bitmask DP over taken sets (choosing up to k newly available courses per term, n ≤ 15), not a plain greedy layer pick. **Classroom notes:** negative edge weights are fine on a DAG but meaningless once a cycle exists — detect the cycle first; 'order + optimize' problems should name the topo order before writing the DP transition."
+  }
+ ],
+ "template": {
+  "title": "Kahn + cycle check + layers",
+  "src": "from collections import deque, defaultdict\ndef topo(n, edges):\n    adj = defaultdict(list); indeg = [0] * n\n    for u, v in edges:\n        adj[u].append(v); indeg[v] += 1\n    q = deque(i for i in range(n) if indeg[i] == 0)\n    order = []\n    while q:\n        u = q.popleft(); order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0: q.append(v)\n    return order if len(order) == n else []\n\ndef parallel_rounds(n, edges):\n    adj = defaultdict(list); indeg = [0] * n\n    for u, v in edges:\n        adj[u].append(v); indeg[v] += 1\n    q = deque(i for i in range(n) if indeg[i] == 0)\n    rounds = emitted = 0\n    while q:\n        rounds += 1\n        for _ in range(len(q)):          # snapshot = one layer\n            u = q.popleft(); emitted += 1\n            for v in adj[u]:\n                indeg[v] -= 1\n                if indeg[v] == 0: q.append(v)\n    return rounds if emitted == n else -1  # -1 = cycle"
+ },
+ "complexity": [
+  [
+   "Kahn / DFS topo",
+   "O(V + E)",
+   "O(V + E)"
   ],
-  "pitfalls": [
-    "Edge direction reversed (prereq → course, not course → prereq).",
-    "Alien dictionary: missing the prefix-invalid case; missing isolated letters.",
-    "Undirected cycle rule applied to a directed graph.",
-    "Unique-order check: forgetting queue-size-1 invariant.",
-    "Counting rounds by nodes instead of queue snapshots."
-  ],
-  "selfTest": [
-    { "q": "How does Kahn detect a cycle?", "a": "Nodes in a cycle never reach in-degree 0; emitted count < V proves a cycle exists." },
-    { "q": "Alien Dictionary: what edge does 'wrt' vs 'wrf' give, and what invalidates 'abc' before 'ab'?", "a": "t→f from first difference; a longer word preceding its own prefix is invalid (no ordering can fix it)." },
-    { "q": "Parallel Courses = what quantity of the Kahn run?", "a": "Number of peeling layers (queue snapshots), since each layer can run concurrently." }
-  ],
-  "problems": []
+  [
+   "Layers / parallel rounds",
+   "O(V + E)",
+   "O(V + E)"
+  ]
+ ],
+ "pitfalls": [
+  "Edge direction reversed (prereq → course, not course → prereq).",
+  "Alien dictionary: missing the prefix-invalid case; missing isolated letters.",
+  "Undirected cycle rule applied to a directed graph.",
+  "Unique-order check: forgetting queue-size-1 invariant.",
+  "Counting rounds by nodes instead of queue snapshots.",
+  "Parallel rounds on a cyclic graph: report impossible (−1) when emitted < n instead of returning the partial round count."
+ ],
+ "selfTest": [
+  {
+   "q": "How does Kahn detect a cycle?",
+   "a": "Nodes in a cycle never reach in-degree 0; emitted count < V proves a cycle exists."
+  },
+  {
+   "q": "Alien Dictionary: what edge does 'wrt' vs 'wrf' give, and what invalidates 'abc' before 'ab'?",
+   "a": "t→f from first difference; a longer word preceding its own prefix is invalid (no ordering can fix it)."
+  },
+  {
+   "q": "Parallel Courses = what quantity of the Kahn run?",
+   "a": "Number of peeling layers (queue snapshots), since each layer can run concurrently."
+  }
+ ],
+ "problems": []
 }

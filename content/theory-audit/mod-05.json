@@ -1,0 +1,48 @@
+{
+ "issues": [
+  {
+   "id": "trie",
+   "field": "template",
+   "problem": "Wildcard search slices rest[1:] at every recursion level, copying O(L) characters per level, so the Python template runs in O(sigma^dots * L^2) while the complexity table claims O(sigma^dots * L).",
+   "fix": "Rewrote _dfs to carry an index i into the word instead of slicing; each level is now O(1) work, matching the claimed O(26^dots * L) bound."
+  },
+  {
+   "id": "trie",
+   "field": "template",
+   "problem": "XorTrie.best(x) on an empty trie crashes with AttributeError ('NoneType' has no attribute 'ch'): the first iteration follows a missing child to None and the next iteration dereferences it. Verified by executing the template.",
+   "fix": "Guard at the top of best(): return 0 when both root children are absent; non-empty behaviour unchanged. Md also states the template's 31-bit non-negative input range."
+  },
+  {
+   "id": "hash-maps",
+   "field": "pitfalls",
+   "problem": "Pitfall list states 'Storing after querying in two-sum (misses pair...)' as a mistake, but query-then-store is the correct order (the module's own viz, template and self-test say so); storing BEFORE querying is what allows self-pairing when 2x == target.",
+   "fix": "Pitfall rewritten to: querying after storing the current element (self-pairing when 2x == target) - query first, then store."
+  },
+  {
+   "id": "hash-maps",
+   "field": "complexity",
+   "problem": "Longest-consecutive row claims plain O(n) time although its set probes are only expected/average O(1) (worst case Theta(n) per probe under collisions, CLRS 11.2) - contradicting the module's own pitfall about stating the average qualifier.",
+   "fix": "Complexity row changed to 'O(n) average' (full corrected table returned in the patch); section md now states the expected-time justification."
+  },
+  {
+   "id": "knowing-what-to-track",
+   "field": "template",
+   "problem": "max_subarray([]) raises IndexError (a[0] unguarded), and iterating a[1:] copies the whole tail list - O(n) extra space - contradicting the O(1)-space claim for single-variable trackers. Verified by executing the template.",
+   "fix": "Guard 'if not a: return 0' and iterate by index range(1, len(a)); all-negative and normal behaviour unchanged, O(1) extra space now true of the code as written."
+  },
+  {
+   "id": "knowing-what-to-track",
+   "field": "md",
+   "problem": "Catalog row for circular max subarray lists only total and min_end with update 'total - min', omitting the linear Kadane candidate: on [1,2,3] total-min gives 5, but the correct circular answer is 6. The all-negative special case alone does not repair this.",
+   "fix": "Row now tracks total, min_end and linear best with update max(linear best, total - min subarray), all-negative returning the linear best; max-product row likewise spells out the old-value swap update."
+  },
+  {
+   "id": "union-find",
+   "field": "template",
+   "problem": "accounts_merge returns [[accounts_name] + sorted(v) ...] where accounts_name is never defined (name lookup 'omitted for brevity'): NameError on any non-empty input. Verified by executing the template.",
+   "fix": "Implemented the name lookup with an owner map (email -> account name, recorded per account), emitting [owner[first email]] + sorted(emails) per root group; DSU class unchanged."
+  }
+ ],
+ "verified": 36,
+ "rewritten": 5
+}

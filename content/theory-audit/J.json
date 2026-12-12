@@ -1,0 +1,36 @@
+{
+ "issues": [
+  {
+   "id": "J2",
+   "field": "md",
+   "problem": "Submask loop as written (`while sub: ...; sub = (sub-1) & mask`) stops before sub=0, so it never visits the empty submask — contradicting the pattern's own invariant ('every submask visited exactly once'), its proof, and its edge note that the empty submask is valid. Code copied from this snippet would miss the empty subset.",
+   "fix": "Loop until after processing sub=0: `sub = mask; while True: ...; if sub == 0: break; sub = (sub-1) & mask`. Full corrected md returned in the patch."
+  },
+  {
+   "id": "J2",
+   "field": "examples[1].complexity",
+   "problem": "Partition to K Equal Subsets example claims O(k 2^n) time for its backtracking code, but duplicate-value permutations make the search far larger: on [5]*8+[1]*5+[4,3] with k=8 the code makes 9,034,262 dfs calls vs k*2^n = 262,144, and the ratio grows (m=6: 0.63, m=7: 3.84, m=8: 34.5 in the same family), so O(k 2^n) is false for this code (that bound belongs to bitmask DP over subsets, not this backtracker).",
+   "fix": "Drop the O(k 2^n) claim for this backtracking code; describe it as exponential backtracking whose worst case exceeds k*2^n on duplicate-heavy false instances (the measured family above). Example code itself returns correct answers."
+  },
+  {
+   "id": "J3",
+   "field": "md",
+   "problem": "Classroom-notes snippet lists `a = (a ^ b) & MASK, b = ((a & b) << 1) & MASK` in that order; transcribed sequentially into Python, the second line computes the carry from the NEW a, giving wrong addition (the worked example code correctly computes carry from the old a first). The bits DP identity also lacks its i>=1 domain (at i=0 it is circular).",
+   "fix": "Compute carry = ((a & b) << 1) & MASK from the old a first, then a = (a ^ b) & MASK, b = carry; state bits[i] = bits[i & (i-1)] + 1 for i ≥ 1. Full corrected md returned in the patch."
+  },
+  {
+   "id": "J6",
+   "field": "md",
+   "problem": "nCr mod p = fact[n]*invfact[r]*invfact[n-r] is stated unconditionally. For prime p it needs every factorial invertible mod p, i.e. n < p (at n >= p, fact[n] ≡ 0 mod p and invfact does not exist; e.g. C(p,1) mod p = 0 cannot be recovered this way).",
+   "fix": "Add the conditions 0 ≤ r ≤ n < p (and a not divisible by p for the Fermat inverse); for n ≥ p use Lucas's theorem. Full corrected md returned in the patch."
+  },
+  {
+   "id": "J10",
+   "field": "examples[1].code",
+   "problem": "Longest Duplicate Substring: on a hash match whose strings differ (false collision), the code verifies, fails, and then does not store the current index i (`else: seen[h] = i` only runs when the hash is unseen). A later true duplicate of the discarded window i, sharing that hash, is compared only against the first, different window and is missed.",
+   "fix": "Store a list of starting indices per hash and verify against every stored index on a hash hit, retaining i even when verification fails. The md patch adds the same rule ('keep every starting index under each hash')."
+  }
+ ],
+ "verified": 10,
+ "rewritten": 10
+}

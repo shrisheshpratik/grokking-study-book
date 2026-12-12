@@ -1,61 +1,251 @@
 {
-  "num": 22,
-  "id": "trie",
-  "title": "Trie",
-  "tagline": "A prefix tree turns dictionary questions into walks: insert/search/prefix in O(L), and combined with DFS it prunes whole search spaces.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["G8", "G9"],
-  "sections": [
-    {
-      "h": "Structure and the walk invariant",
-      "md": "Each node = children map (char → node) + terminal flag (+ optional payload: count, word index, sum). The path from root to a node spells exactly one prefix. Insert walks/creates; search walks and requires terminal; startsWith walks only. All O(L) in word length, independent of dictionary size — the reason tries beat hash sets for PREFIX queries (a hash set cannot enumerate completions).\n\nSpace: O(total characters × alphabet pointers). Use dict children for sparse alphabets, 26-array for speed when lowercase-only.\n\n**Map Sum Pairs**: store cumulative delta sums at nodes; insert adds val−old at each prefix node; prefix query reads the node's sum — O(L) both."
-    },
-    {
-      "h": "Wildcards, shortest roots, and streaming",
-      "md": "- **Add & Search Word with '.'**: at '.', DFS over all children at that level (branching ≤ 26, depth L).\n- **Replace Words**: walk until FIRST terminal → shortest root; replace sentence words.\n- **Longest Word in Dictionary**: every prefix must also be a word → BFS/DFS over trie requiring terminal at each step; tie-break lexicographic.\n- **Stream of Characters**: reverse trie of words; for each suffix of the stream check terminals — or Aho–Corasick awareness for many patterns.\n- **Concatenated Words**: trie + DFS splitting a word into ≥2 dictionary words (memoize by index)."
-    },
-    {
-      "h": "Trie + DFS: the pruning superpower",
-      "md": "**Word Search II**: put all targets in a trie; one grid DFS walks trie edges in parallel with cell moves. Branches die the moment no word uses that prefix — versus running Word Search I per word. Delete/prune found words (or mark terminal consumed) to avoid duplicate reports and to shrink the trie as you go.\n\n**Maximum XOR of Two Numbers**: bitwise trie (bits high→low); for each x walk preferring the OPPOSITE bit; greedy per-bit choice is optimal because higher bits dominate (G9/J1).\n\n**Word Break II / palindrome pairs** also reduce to trie walks + DFS.",
-      "viz": {
-        "type": "tree",
-        "title": "Trie of {cat, car, dog}: shared prefixes",
-        "height": 240,
-        "speed": 1500,
-        "frames": [
-          { "nodes": [{ "id": "r", "x": 380, "y": 30, "v": "•", "lbl": "root", "lc": "cy" }], "edges": [], "note": "Empty trie." },
-          { "nodes": [{ "id": "r", "x": 380, "y": 30, "v": "•" }, { "id": "c", "x": 240, "y": 90, "v": "c", "s": "hl" }, { "id": "ca", "x": 240, "y": 150, "v": "a", "s": "hl" }, { "id": "cat", "x": 180, "y": 210, "v": "t", "s": "ok", "lbl": "terminal", "lc": "gr" }, { "id": "car", "x": 300, "y": 210, "v": "r", "s": "ok", "lbl": "terminal", "lc": "gr" }], "edges": [["r", "c"], ["c", "ca"], ["ca", "cat"], ["ca", "car"]], "note": "insert 'cat' then 'car': 'ca' shared — one path, two terminals." },
-          { "nodes": [{ "id": "r", "x": 380, "y": 30, "v": "•" }, { "id": "c", "x": 240, "y": 90, "v": "c" }, { "id": "ca", "x": 240, "y": 150, "v": "a" }, { "id": "cat", "x": 180, "y": 210, "v": "t", "s": "ok" }, { "id": "car", "x": 300, "y": 210, "v": "r", "s": "ok" }, { "id": "d", "x": 520, "y": 90, "v": "d", "s": "hl" }, { "id": "do", "x": 520, "y": 150, "v": "o", "s": "hl" }, { "id": "dog", "x": 520, "y": 210, "v": "g", "s": "ok", "lbl": "terminal", "lc": "gr" }], "edges": [["r", "c"], ["c", "ca"], ["ca", "cat"], ["ca", "car"], ["r", "d"], ["d", "do"], ["do", "dog"]], "note": "insert 'dog'. startsWith('ca') = walk 2 steps, no terminal needed." }
-        ]
-      }
-    },
-    {
-      "h": "When a trie is overkill",
-      "md": "Exact-match dictionary only → hash set (simpler, O(L) hash). Prefix COUNTING with updates → trie with counts, or sorted list + bisect. Many pattern searches in one text → Aho–Corasick (awareness). Suffix queries → reverse trie or suffix automaton (awareness).\n\n:::idea Trigger\n'prefix', 'autocomplete', 'starts with', 'dictionary of words + grid/DFS', 'maximum XOR' ⇒ trie. Exact membership alone ⇒ hash.\n:::"
-    }
-  ],
-  "template": {
-    "title": "Trie + wildcard search + XOR trie",
-    "src": "class Trie:\n    def __init__(self):\n        self.ch = {}; self.end = False\n    def insert(self, w):\n        n = self\n        for c in w:\n            n = n.ch.setdefault(c, Trie())\n        n.end = True\n    def search(self, w):\n        return _dfs(self, w)\n\ndef _dfs(node, rest):\n    if not rest: return node.end\n    c, rest = rest[0], rest[1:]\n    if c == '.':\n        return any(_dfs(k, rest) for k in node.ch.values())\n    return c in node.ch and _dfs(node.ch[c], rest)\n\nclass XorTrie:\n    def __init__(self): self.ch = [None, None]\n    def insert(self, x):\n        n = self\n        for i in range(30, -1, -1):\n            b = x >> i & 1\n            if not n.ch[b]: n.ch[b] = XorTrie()\n            n = n.ch[b]\n    def best(self, x):\n        n = self; out = 0\n        for i in range(30, -1, -1):\n            b = x >> i & 1\n            want = 1 - b\n            if n.ch[want]:\n                out |= 1 << i; n = n.ch[want]\n            else:\n                n = n.ch[b]\n        return out"
+ "num": 22,
+ "id": "trie",
+ "title": "Trie",
+ "tagline": "A prefix tree turns dictionary questions into walks: insert/search/prefix in O(L), and combined with DFS it prunes whole search spaces.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "G8",
+  "G9"
+ ],
+ "sections": [
+  {
+   "h": "Structure and the walk invariant",
+   "md": "Pip crawls the Dictionary Vault's letter tunnels to learn whether a word or beginning is stored among a thousand words. Checking each word on a paper list could mean scanning all thousand for one answer, and a prefix question rescans them again. She notices words sharing a beginning can share the same tunnel doors, with a bell at each doorway where a complete word ends. Inserting cat, car and card builds one shared ca tunnel, with bells after t, after r and after d. Searching for car walks c-a-r to its bell in 3 steps; ca reaches a doorway but no bell, so it is only a prefix. A dot doorway opens every side tunnel at once, and stopping at the first bell while reading a longer word gives its shortest stored root. Each trip costs one step per letter, not one per stored word.\n\nEach node = children map (char → node) + terminal flag (+ optional payload: count, word index, sum). The path from root to a node spells exactly one prefix. Insert walks/creates; search walks and requires terminal; startsWith walks only. All O(L) in word length, independent of dictionary size — the reason tries beat hash sets for PREFIX queries (a hash set cannot enumerate completions).\n\nSpace: O(total characters × alphabet pointers). Use dict children for sparse alphabets, 26-array for speed when lowercase-only.\n\n**Map Sum Pairs**: store cumulative delta sums at nodes; insert adds val−old at each prefix node; prefix query reads the node's sum — O(L) both.\n\n**Invariant:** the path from the root to any node spells exactly the prefix stored at that node, and a node is terminal iff that prefix is a stored word (or has positive count/payload).\n\n**Classroom notes:** Why it works: shared prefixes share one physical path, so insert/search/startsWith each touch one node per character regardless of dictionary size - prefixes are enumerable by walking down, which a hash set cannot do. Complexity: O(L) time for a length-L word (dict children are expected O(1) per character); nodes number at most the total character count, so space is O(total chars) with dict children, while a 26-array multiplies per-node space by the alphabet. Edge cases: the empty word is terminal at the root; search checks the terminal flag, startsWith does not - swapping them is the classic bug; Map Sum insert adds val minus old value at every prefix node, so a prefix query reads one node's sum in O(L)."
   },
-  "complexity": [
-    ["Insert / search / prefix", "O(L)", "O(total chars)"],
-    ["Wildcard search", "O(26^dots · L)", "O(L) stack"],
-    ["Word Search II", "O(cells · 4^L) pruned by trie", "O(total chars)"],
-    ["Max XOR", "O(n · bits)", "O(n · bits)"]
+  {
+   "h": "Wildcards, shortest roots, and streaming",
+   "md": "In the Dictionary Vault a dot-marked doorway bursts into every side tunnel at once, while a bell rung early ends a long word at its shortest stored root. Pip follows tunnels only while the letters ahead can still lead somewhere stored. Dead tunnels are abandoned at the first missing door.\n\n- **Add & Search Word with '.'**: at '.', DFS over all children at that level (branching ≤ 26, depth L).\n- **Replace Words**: walk until FIRST terminal → shortest root; replace sentence words.\n- **Longest Word in Dictionary**: every prefix must also be a word → BFS/DFS over trie requiring terminal at each step; tie-break lexicographic.\n- **Stream of Characters**: reverse trie of words; for each suffix of the stream check terminals — or Aho–Corasick awareness for many patterns.\n- **Concatenated Words**: trie + DFS splitting a word into ≥2 dictionary words (memoize by index).\n\n**Invariant:** during any walk the current trie node corresponds to exactly the prefix matched so far; the first terminal met while consuming a word is its shortest stored root.\n\n**Classroom notes:** Why it works: Replace Words stops at that first terminal by definition of shortest; Longest Word requires a terminal at EVERY prefix step, so a missing bell kills that branch; a '.' matches any single existing child, so wildcard search branches only over stored children. Complexity: plain walks are O(L); wildcard search visits at most sigma^d root-to-leaf paths (d dots, sigma at most 26 lowercase, less whatever the trie lacks) at O(L) each, O(L) stack; stream checking tests at most max-word-length suffixes per character. Edge cases: '.' is never a literal child; concatenated-words splitting must require at least two dictionary words and memoize by split index to stay polynomial in word length."
+  },
+  {
+   "h": "Trie + DFS: the pruning superpower",
+   "md": "Pip lays every target word as a rope of tunnels across the letter-grid floor and walks board and rope together. A step survives only where the rope has that letter, so whole nonsense branches die at their first wrong door. The same tunnels, holding numbers bit by bit, let her greedily take the opposite door at every level.\n\n**Word Search II**: put all targets in a trie; one grid DFS walks trie edges in parallel with cell moves. Branches die the moment no word uses that prefix — versus running Word Search I per word. Clear each found word's terminal marker (never delete the node itself while longer words pass through it) to avoid duplicate reports and to shrink the search as you go.\n\n**Maximum XOR of Two Numbers**: bitwise trie (bits high→low); for each x walk preferring the OPPOSITE bit; greedy per-bit choice is optimal because higher bits dominate (G9/J1).\n\n**Word Break II / palindrome pairs** also reduce to trie walks + DFS.\n\n**Invariant:** during grid DFS the trie node on the walk equals exactly the prefix spelled by the current cell path; during XOR search the node equals the bit-prefix matched so far.\n\n**Classroom notes:** Why pruning/greedy is safe: no target word has a prefix absent from the trie, so pruned grid branches can only spell non-targets; for XOR, bit 2^i outweighs all lower bits combined (2^i > 2^i - 1), so greedily securing the opposite bit high-to-low is never regrettable. Complexity: Word Search II tries each cell as a start over paths of length at most L with branching at most 4, pruned by the trie, space O(total chars) for the word trie; the bitwise trie costs O(bits) per number, O(n * bits) time and nodes (31 bits in the template). Edge cases: clear a found word's terminal marker/output, never delete the node itself while longer words pass through it, and restore visited cells on backtrack; the XOR template assumes 31-bit non-negative inputs (bits 30..0) - widen the bit range for larger values.",
+   "viz": {
+    "type": "tree",
+    "title": "Trie of {cat, car, dog}: shared prefixes",
+    "height": 240,
+    "speed": 1500,
+    "frames": [
+     {
+      "nodes": [
+       {
+        "id": "r",
+        "x": 380,
+        "y": 30,
+        "v": "•",
+        "lbl": "root",
+        "lc": "cy"
+       }
+      ],
+      "edges": [],
+      "note": "Empty trie."
+     },
+     {
+      "nodes": [
+       {
+        "id": "r",
+        "x": 380,
+        "y": 30,
+        "v": "•"
+       },
+       {
+        "id": "c",
+        "x": 240,
+        "y": 90,
+        "v": "c",
+        "s": "hl"
+       },
+       {
+        "id": "ca",
+        "x": 240,
+        "y": 150,
+        "v": "a",
+        "s": "hl"
+       },
+       {
+        "id": "cat",
+        "x": 180,
+        "y": 210,
+        "v": "t",
+        "s": "ok",
+        "lbl": "terminal",
+        "lc": "gr"
+       },
+       {
+        "id": "car",
+        "x": 300,
+        "y": 210,
+        "v": "r",
+        "s": "ok",
+        "lbl": "terminal",
+        "lc": "gr"
+       }
+      ],
+      "edges": [
+       [
+        "r",
+        "c"
+       ],
+       [
+        "c",
+        "ca"
+       ],
+       [
+        "ca",
+        "cat"
+       ],
+       [
+        "ca",
+        "car"
+       ]
+      ],
+      "note": "insert 'cat' then 'car': 'ca' shared — one path, two terminals."
+     },
+     {
+      "nodes": [
+       {
+        "id": "r",
+        "x": 380,
+        "y": 30,
+        "v": "•"
+       },
+       {
+        "id": "c",
+        "x": 240,
+        "y": 90,
+        "v": "c"
+       },
+       {
+        "id": "ca",
+        "x": 240,
+        "y": 150,
+        "v": "a"
+       },
+       {
+        "id": "cat",
+        "x": 180,
+        "y": 210,
+        "v": "t",
+        "s": "ok"
+       },
+       {
+        "id": "car",
+        "x": 300,
+        "y": 210,
+        "v": "r",
+        "s": "ok"
+       },
+       {
+        "id": "d",
+        "x": 520,
+        "y": 90,
+        "v": "d",
+        "s": "hl"
+       },
+       {
+        "id": "do",
+        "x": 520,
+        "y": 150,
+        "v": "o",
+        "s": "hl"
+       },
+       {
+        "id": "dog",
+        "x": 520,
+        "y": 210,
+        "v": "g",
+        "s": "ok",
+        "lbl": "terminal",
+        "lc": "gr"
+       }
+      ],
+      "edges": [
+       [
+        "r",
+        "c"
+       ],
+       [
+        "c",
+        "ca"
+       ],
+       [
+        "ca",
+        "cat"
+       ],
+       [
+        "ca",
+        "car"
+       ],
+       [
+        "r",
+        "d"
+       ],
+       [
+        "d",
+        "do"
+       ],
+       [
+        "do",
+        "dog"
+       ]
+      ],
+      "note": "insert 'dog'. startsWith('ca') = walk 2 steps, no terminal needed."
+     }
+    ]
+   }
+  },
+  {
+   "h": "When a trie is overkill",
+   "md": "Some vault questions need only one exact word, never a list of completions sharing its beginning. For those, Pip uses a plain ticket book instead of crawling tunnels. Tunnels earn their keep only when beginnings themselves are the question.\n\nExact-match dictionary only → hash set (simpler, O(L) hash). Prefix COUNTING with updates → trie with counts, or sorted list + bisect. Many pattern searches in one text → Aho–Corasick (awareness). Suffix queries → reverse trie or suffix automaton (awareness).\n\n:::idea Trigger\n'prefix', 'autocomplete', 'starts with', 'dictionary of words + grid/DFS', 'maximum XOR' ⇒ trie. Exact membership alone ⇒ hash.\n:::\n\n**Invariant:** a trie is warranted exactly when the question enumerates prefixes, prunes by prefix, or greedily walks bits; pure exact membership needs only the word's hash.\n\n**Classroom notes:** Why: hashing destroys prefix structure, so enumerating completions from a hash set scans the whole dictionary, while a trie walk shares the prefix path. Complexity: hash-set membership is expected O(L) (hashing the word) with O(total chars) stored words; trie operations are O(L) with node overhead per character. Edge cases: sorted list plus bisect answers static prefix counts but updates cost O(n) shifts; many-pattern search in one text belongs to Aho-Corasick, suffix queries to a reverse trie or suffix automaton (awareness level)."
+  }
+ ],
+ "template": {
+  "title": "Trie + wildcard search + XOR trie",
+  "src": "class Trie:\n    def __init__(self):\n        self.ch = {}; self.end = False\n    def insert(self, w):\n        n = self\n        for c in w:\n            n = n.ch.setdefault(c, Trie())\n        n.end = True\n    def search(self, w):\n        return _dfs(self, w, 0)\n\ndef _dfs(node, w, i):\n    if i == len(w): return node.end\n    c = w[i]\n    if c == '.':\n        return any(_dfs(k, w, i + 1) for k in node.ch.values())\n    nxt = node.ch.get(c)\n    return nxt is not None and _dfs(nxt, w, i + 1)\n\nclass XorTrie:\n    def __init__(self): self.ch = [None, None]\n    def insert(self, x):\n        n = self\n        for i in range(30, -1, -1):\n            b = x >> i & 1\n            if not n.ch[b]: n.ch[b] = XorTrie()\n            n = n.ch[b]\n    def best(self, x):\n        n = self; out = 0\n        if n.ch[0] is None and n.ch[1] is None: return 0\n        for i in range(30, -1, -1):\n            b = x >> i & 1\n            want = 1 - b\n            if n.ch[want]:\n                out |= 1 << i; n = n.ch[want]\n            else:\n                n = n.ch[b]\n        return out"
+ },
+ "complexity": [
+  [
+   "Insert / search / prefix",
+   "O(L)",
+   "O(total chars)"
   ],
-  "pitfalls": [
-    "search vs startsWith: forgetting terminal check.",
-    "Wildcard '.' handled as a literal child.",
-    "Word Search II: not pruning found words (duplicate outputs).",
-    "XOR trie: bit order low→high (greedy needs high→low).",
-    "Replace Words: returning longest root instead of first terminal.",
-    "Memory: 26-array per node for huge sparse dictionaries."
+  [
+   "Wildcard search",
+   "O(26^dots · L)",
+   "O(L) stack"
   ],
-  "selfTest": [
-    { "q": "Why can't a hash set replace a trie for autocomplete?", "a": "Hashing destroys prefix structure; enumerating completions would scan the whole dictionary. Trie walks share prefixes." },
-    { "q": "Word Search II: what does the trie prune?", "a": "Grid DFS branches whose current path prefix no target word uses — entire subtrees of the search die in O(1)." },
-    { "q": "Maximum XOR: why is per-bit opposite-bit greedy optimal?", "a": "Higher bits outweigh all lower bits combined, so securing the top bit first is never regrettable." }
+  [
+   "Word Search II",
+   "O(cells · 4^L) pruned by trie",
+   "O(total chars)"
   ],
-  "problems": []
+  [
+   "Max XOR",
+   "O(n · bits)",
+   "O(n · bits)"
+  ]
+ ],
+ "pitfalls": [
+  "search vs startsWith: forgetting terminal check.",
+  "Wildcard '.' handled as a literal child.",
+  "Word Search II: not pruning found words (duplicate outputs).",
+  "XOR trie: bit order low→high (greedy needs high→low).",
+  "Replace Words: returning longest root instead of first terminal.",
+  "Memory: 26-array per node for huge sparse dictionaries."
+ ],
+ "selfTest": [
+  {
+   "q": "Why can't a hash set replace a trie for autocomplete?",
+   "a": "Hashing destroys prefix structure; enumerating completions would scan the whole dictionary. Trie walks share prefixes."
+  },
+  {
+   "q": "Word Search II: what does the trie prune?",
+   "a": "Grid DFS branches whose current path prefix no target word uses — entire subtrees of the search die in O(1)."
+  },
+  {
+   "q": "Maximum XOR: why is per-bit opposite-bit greedy optimal?",
+   "a": "Higher bits outweigh all lower bits combined, so securing the top bit first is never regrettable."
+  }
+ ],
+ "problems": []
 }

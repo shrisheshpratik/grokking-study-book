@@ -1,60 +1,318 @@
 {
-  "num": 40,
-  "id": "mst",
-  "title": "Minimum Spanning Trees",
-  "tagline": "Connect everything at minimum total cost: Kruskal's sorted-edge DSU sweep or Prim's growing-tree heap — the cut property makes both safe.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["H12", "H8", "H9"],
-  "sections": [
-    {
-      "h": "The cut property (why greedy is safe here)",
-      "viz": {
-        "type": "graph",
-        "title": "Kruskal: cheapest edges first, DSU rejects cycles",
-        "height": 210,
-        "speed": 1600,
-        "frames": [
-          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0 }, { "id": 1, "x": 260, "y": 60, "v": 1 }, { "id": 2, "x": 420, "y": 60, "v": 2 }, { "id": 3, "x": 260, "y": 150, "v": 3 }], "edges": [[0, 1, "hl"], [1, 3], [2, 3], [0, 3], [1, 2]], "labels": [{ "t": "sorted weights: 1,2,3,4,5", "y": 195 }], "note": "Edge (0,1,w1): different roots → ADD. Cheapest crossing cut is safe." },
-          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "ok" }, { "id": 1, "x": 260, "y": 60, "v": 1, "s": "ok" }, { "id": 2, "x": 420, "y": 60, "v": 2 }, { "id": 3, "x": 260, "y": 150, "v": 3 }], "edges": [[0, 1], [1, 3, "hl"], [2, 3], [0, 3], [1, 2]], "labels": [{ "t": "total = 1", "y": 195 }], "note": "Edge (1,3,w2): ADD." },
-          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "ok" }, { "id": 1, "x": 260, "y": 60, "v": 1, "s": "ok" }, { "id": 2, "x": 420, "y": 60, "v": 2, "s": "ok" }, { "id": 3, "x": 260, "y": 150, "v": 3, "s": "ok" }], "edges": [[0, 1], [1, 3], [2, 3, "hl"], [0, 3], [1, 2]], "labels": [{ "t": "total = 3; V−1 = 3 edges → STOP", "y": 195 }], "note": "Edge (2,3,w3): ADD → spanning tree complete, cost 6? (1+2+3=6)." },
-          { "nodes": [{ "id": 0, "x": 100, "y": 60, "v": 0, "s": "ok" }, { "id": 1, "x": 260, "y": 60, "v": 1, "s": "ok" }, { "id": 2, "x": 420, "y": 60, "v": 2, "s": "ok" }, { "id": 3, "x": 260, "y": 150, "v": 3, "s": "ok" }], "edges": [[0, 1], [1, 3], [2, 3], [0, 3], [1, 2]], "labels": [{ "t": "w4 (0,3) and w5 (1,2): same root → REJECT", "y": 195 }], "note": "DSU union returns False for cycle edges — they are never considered further. <b>MST cost = 6.</b>" }
-        ]
-      },
-      "md": "For ANY cut of the vertices, the cheapest edge crossing it belongs to some MST. Both algorithms are repeated applications:\n\n- **Kruskal**: consider edges globally cheapest-first; add if it joins two components (DSU); skip cycles. Each added edge is the cheapest crossing the cut between its two components.\n- **Prim**: grow one tree; always add the cheapest edge from tree to outside (min-heap of crossing edges). Same property, cut = tree vs rest.\n\nStop at V−1 edges; if fewer, graph disconnected → no spanning tree."
-    },
-    {
-      "h": "Kruskal vs Prim: choose by graph shape",
-      "md": "| | Kruskal | Prim |\n|---|---|---|\n| Structure | sort edges + DSU | heap of crossing edges |\n| Cost | O(E log E) | O(E log V) |\n| Best | sparse, edge list given | dense, adjacency given |\n| Extras | early stop at V−1; detects disconnect | gives tree edges directly |\n\nMin Cost to Connect All Points: complete graph of Manhattan distances → Prim O(n²) without heap (dense) or Kruskal O(n² log n). Optimize Water Distribution: virtual node 0 with well-cost edges to each house; pipe edges between houses; MST over n+1 nodes."
-    },
-    {
-      "h": "Modeling tricks and variants",
-      "md": "- **Virtual source/sink** for 'build or buy' choices (wells vs pipes, airports vs roads).\n- **MST with mandatory/forbidden edges**: pre-union mandatory, skip forbidden, then Kruskal.\n- **Second-best MST / bottleneck edge**: awareness — replace one tree edge with best non-tree edge.\n- **Minimax path = MST path**: the maximum edge on the MST path between u,v equals the minimax bottleneck over all paths (used by some 'minimum effort' variants).\n- **Directed** 'spanning arborescence' is NOT MST (Chu–Liu/Edmonds) — awareness; interviews mean undirected."
-    },
-    {
-      "h": "Implementation hygiene",
-      "md": "Kruskal: edges as (w, u, v); sort; DSU union returns False on cycle; accumulate w on success; count edges. Prim: dist-to-tree array + heap (or O(V²) scan for dense); mark in-tree at pop; relax crossing edges.\n\nReturn total cost or −1 if edges < V−1. State the cut property when asked 'why greedy?' — it is the one-sentence proof."
-    }
-  ],
-  "template": {
-    "title": "Kruskal + Prim (dense scan)",
-    "src": "class DSU:\n    def __init__(self, n): self.p = list(range(n))\n    def find(self, x):\n        while self.p[x] != x:\n            self.p[x] = self.p[self.p[x]]; x = self.p[x]\n        return x\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb: return False\n        self.p[rb] = ra; return True\n\ndef kruskal(n, edges):\n    dsu = DSU(n); total = used = 0\n    for w, u, v in sorted(edges):\n        if dsu.union(u, v):\n            total += w; used += 1\n            if used == n - 1: break\n    return total if used == n - 1 else -1\n\ndef prim_dense(n, w):\n    intree = [False] * n; d = [float('inf')] * n; d[0] = 0\n    total = 0\n    for _ in range(n):\n        u = min((i for i in range(n) if not intree[i]), key=lambda i: d[i])\n        if d[u] == float('inf'): return -1\n        intree[u] = True; total += d[u]\n        for v in range(n):\n            if not intree[v] and w[u][v] < d[v]:\n                d[v] = w[u][v]\n    return total"
+ "num": 40,
+ "id": "mst",
+ "title": "Minimum Spanning Trees",
+ "tagline": "Connect everything at minimum total cost: Kruskal's sorted-edge DSU sweep or Prim's growing-tree heap — the cut property makes both safe.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "H12",
+  "H8",
+  "H9"
+ ],
+ "sections": [
+  {
+   "h": "The cut property (why greedy is safe here)",
+   "viz": {
+    "type": "graph",
+    "title": "Kruskal: cheapest edges first, DSU rejects cycles",
+    "height": 210,
+    "speed": 1600,
+    "frames": [
+     {
+      "nodes": [
+       {
+        "id": 0,
+        "x": 100,
+        "y": 60,
+        "v": 0
+       },
+       {
+        "id": 1,
+        "x": 260,
+        "y": 60,
+        "v": 1
+       },
+       {
+        "id": 2,
+        "x": 420,
+        "y": 60,
+        "v": 2
+       },
+       {
+        "id": 3,
+        "x": 260,
+        "y": 150,
+        "v": 3
+       }
+      ],
+      "edges": [
+       [
+        0,
+        1,
+        "hl"
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "labels": [
+       {
+        "t": "sorted weights: 1,2,3,4,5",
+        "y": 195
+       }
+      ],
+      "note": "Edge (0,1,w1): different roots → ADD. Cheapest crossing cut is safe."
+     },
+     {
+      "nodes": [
+       {
+        "id": 0,
+        "x": 100,
+        "y": 60,
+        "v": 0,
+        "s": "ok"
+       },
+       {
+        "id": 1,
+        "x": 260,
+        "y": 60,
+        "v": 1,
+        "s": "ok"
+       },
+       {
+        "id": 2,
+        "x": 420,
+        "y": 60,
+        "v": 2
+       },
+       {
+        "id": 3,
+        "x": 260,
+        "y": 150,
+        "v": 3
+       }
+      ],
+      "edges": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        3,
+        "hl"
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "labels": [
+       {
+        "t": "total = 1",
+        "y": 195
+       }
+      ],
+      "note": "Edge (1,3,w2): ADD."
+     },
+     {
+      "nodes": [
+       {
+        "id": 0,
+        "x": 100,
+        "y": 60,
+        "v": 0,
+        "s": "ok"
+       },
+       {
+        "id": 1,
+        "x": 260,
+        "y": 60,
+        "v": 1,
+        "s": "ok"
+       },
+       {
+        "id": 2,
+        "x": 420,
+        "y": 60,
+        "v": 2,
+        "s": "ok"
+       },
+       {
+        "id": 3,
+        "x": 260,
+        "y": 150,
+        "v": 3,
+        "s": "ok"
+       }
+      ],
+      "edges": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3,
+        "hl"
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "labels": [
+       {
+        "t": "total = 3; V−1 = 3 edges → STOP",
+        "y": 195
+       }
+      ],
+      "note": "Edge (2,3,w3): ADD → spanning tree complete, cost 6? (1+2+3=6)."
+     },
+     {
+      "nodes": [
+       {
+        "id": 0,
+        "x": 100,
+        "y": 60,
+        "v": 0,
+        "s": "ok"
+       },
+       {
+        "id": 1,
+        "x": 260,
+        "y": 60,
+        "v": 1,
+        "s": "ok"
+       },
+       {
+        "id": 2,
+        "x": 420,
+        "y": 60,
+        "v": 2,
+        "s": "ok"
+       },
+       {
+        "id": 3,
+        "x": 260,
+        "y": 150,
+        "v": 3,
+        "s": "ok"
+       }
+      ],
+      "edges": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "labels": [
+       {
+        "t": "w4 (0,3) and w5 (1,2): same root → REJECT",
+        "y": 195
+       }
+      ],
+      "note": "DSU union returns False for cycle edges — they are never considered further. <b>MST cost = 6.</b>"
+     }
+    ]
+   },
+   "md": "Pip must lay cables between every pin on the City Map Room wall map so all pins can talk, spending as little as possible, with no loops wasting money. Laying every possible cable is far too costly, and even the cheapest cable overall is not obviously safe to keep. Then Pip spots the cut rule: draw any closed line on the map dividing pins into two camps, and the cheapest cable crossing that line belongs to some cheapest network — swapping it in for a dearer crossing cable never raises the cost. Try two camps joined by cables costing 2, 5 and 9: the 2-cable can always be kept. Pip therefore grows the network by repeatedly taking the cheapest cable across the boundary between network and the rest, or by adding globally cheapest cables that join separate groups. Every added cable is safe by the same swap argument.\n\n**Invariant:** the cables chosen so far can always be extended to a minimum spanning tree (a cheapest network joining all pins with no loops); each step preserves this by the cut property.\n\nFor ANY cut of the vertices, the cheapest edge crossing it belongs to some MST. Both algorithms are repeated applications:\n\n- **Kruskal**: consider edges globally cheapest-first; add if it joins two components (DSU); skip cycles. Each added edge is the cheapest crossing the cut between its two components.\n- **Prim**: grow one tree; always add the cheapest edge from tree to outside (min-heap of crossing edges). Same property, cut = tree vs rest.\n\nStop at V−1 edges; if fewer, graph disconnected → no spanning tree.\n\n**Why safe (cut-and-paste):** if some minimum spanning tree avoided a chosen lightest crossing cable, adding it would form a cycle containing a heavier-or-equal cable crossing the same cut; swapping them cannot increase total weight, so some minimum spanning tree contains the chosen cable (CLRS Theorem 21.1, the cut property)."
   },
-  "complexity": [
-    ["Kruskal", "O(E log E)", "O(V)"],
-    ["Prim heap / dense", "O(E log V) / O(V²)", "O(V)"]
+  {
+   "h": "Kruskal vs Prim: choose by graph shape",
+   "md": "| | Kruskal | Prim |\n|---|---|---|\n| Structure | sort edges + DSU | heap of crossing edges |\n| Cost | O(E log E) | O(E log V) |\n| Best | sparse, edge list given | dense, adjacency given |\n| Extras | early stop at V−1; detects disconnect | gives tree edges directly |\n\nMin Cost to Connect All Points: complete graph of Manhattan distances → Prim O(n²) without heap (dense) or Kruskal O(n² log n). Optimize Water Distribution: virtual node 0 with well-cost edges to each house; pipe edges between houses; MST over n+1 nodes."
+  },
+  {
+   "h": "Modeling tricks and variants",
+   "md": "Some houses want Pip to dig a well themselves, others want a shared pipe — so Pip pins a pretend depot on the map. Roads to the depot are priced exactly like wells, and the cheapest connecting network now chooses wells and pipes by the same safe cut rule.\n\n- **Virtual source/sink** for 'build or buy' choices (wells vs pipes, airports vs roads).\n- **MST with mandatory/forbidden edges**: pre-union mandatory, skip forbidden, then Kruskal.\n- **Second-best MST / bottleneck edge**: awareness — replace one tree edge with best non-tree edge.\n- **Minimax path = MST path**: the maximum edge on the MST path between u,v equals the minimax bottleneck over all paths (used by some 'minimum effort' variants).\n- **Directed** 'spanning arborescence' is NOT MST (Chu–Liu/Edmonds) — awareness; interviews mean undirected."
+  },
+  {
+   "h": "Implementation hygiene",
+   "md": "Kruskal: edges as (w, u, v); sort; DSU union returns False on cycle; accumulate w on success; count edges. Prim: dist-to-tree array + heap (or O(V²) scan for dense); mark in-tree at pop; relax crossing edges.\n\nReturn total cost or −1 if edges < V−1. State the cut property when asked 'why greedy?' — it is the one-sentence proof."
+  }
+ ],
+ "template": {
+  "title": "Kruskal + Prim (dense scan)",
+  "src": "class DSU:\n    def __init__(self, n): self.p = list(range(n))\n    def find(self, x):\n        while self.p[x] != x:\n            self.p[x] = self.p[self.p[x]]; x = self.p[x]\n        return x\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb: return False\n        self.p[rb] = ra; return True\n\ndef kruskal(n, edges):\n    dsu = DSU(n); total = used = 0\n    for w, u, v in sorted(edges):\n        if dsu.union(u, v):\n            total += w; used += 1\n            if used == n - 1: break\n    return total if used == n - 1 else -1\n\ndef prim_dense(n, w):\n    intree = [False] * n; d = [float('inf')] * n; d[0] = 0\n    total = 0\n    for _ in range(n):\n        u = min((i for i in range(n) if not intree[i]), key=lambda i: d[i])\n        if d[u] == float('inf'): return -1\n        intree[u] = True; total += d[u]\n        for v in range(n):\n            if not intree[v] and w[u][v] < d[v]:\n                d[v] = w[u][v]\n    return total"
+ },
+ "complexity": [
+  [
+   "Kruskal",
+   "O(E log E)",
+   "O(V)"
   ],
-  "pitfalls": [
-    "Stopping before V−1 edges or not detecting disconnect.",
-    "Kruskal without cycle check (DSU union result ignored).",
-    "Prim: relaxing from non-tree nodes or re-adding in-tree nodes.",
-    "Directed graph treated as undirected MST.",
-    "Virtual-node modeling forgotten for build-or-buy problems.",
-    "Complete-graph Kruskal when Prim dense scan is cheaper."
-  ],
-  "selfTest": [
-    { "q": "State the cut property.", "a": "The cheapest edge crossing any cut belongs to some MST; both algorithms repeatedly take such edges." },
-    { "q": "Water distribution: how do wells enter the MST?", "a": "Virtual node 0; edge (0, house) with well cost; pipes as house-house edges; MST over n+1 nodes chooses build-vs-connect optimally." },
-    { "q": "When is Prim's O(V²) scan preferable?", "a": "Dense/complete graphs (E ≈ V²): heap overhead loses to a simple scan, e.g., Min Cost to Connect All Points." }
-  ],
-  "problems": []
+  [
+   "Prim heap / dense",
+   "O(E log V) / O(V²)",
+   "O(V)"
+  ]
+ ],
+ "pitfalls": [
+  "Stopping before V−1 edges or not detecting disconnect.",
+  "Kruskal without cycle check (DSU union result ignored).",
+  "Prim: relaxing from non-tree nodes or re-adding in-tree nodes.",
+  "Directed graph treated as undirected MST.",
+  "Virtual-node modeling forgotten for build-or-buy problems.",
+  "Complete-graph Kruskal when Prim dense scan is cheaper."
+ ],
+ "selfTest": [
+  {
+   "q": "State the cut property.",
+   "a": "The cheapest edge crossing any cut belongs to some MST; both algorithms repeatedly take such edges."
+  },
+  {
+   "q": "Water distribution: how do wells enter the MST?",
+   "a": "Virtual node 0; edge (0, house) with well cost; pipes as house-house edges; MST over n+1 nodes chooses build-vs-connect optimally."
+  },
+  {
+   "q": "When is Prim's O(V²) scan preferable?",
+   "a": "Dense/complete graphs (E ≈ V²): heap overhead loses to a simple scan, e.g., Min Cost to Connect All Points."
+  }
+ ],
+ "problems": []
 }

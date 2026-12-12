@@ -1,0 +1,36 @@
+{
+  "issues": [
+    {
+      "id": "sort-and-search",
+      "field": "template.src (quickselect)",
+      "problem": "Two-way '< pivot' partition + recursion degenerates on duplicate-heavy input: on an all-equal array the pivot always lands at lo and the search shrinks by one element per pass (expected Theta(n^2)), contradicting the unqualified 'O(n) average' claim in the Quickselect section and complexity table (the linear expected bound needs distinct elements or an equal block discarded at once).",
+      "fix": "Replaced quickselect with an iterative three-way (< pivot | = pivot | > pivot) partition that discards the whole equal block, giving expected O(n) even with duplicates and O(1) auxiliary space (no recursion); added explicit IndexError validation for k outside 0..n-1. Cited in the section rewrite."
+    },
+    {
+      "id": "stacks",
+      "field": "sections[1].md (Matching and validation)",
+      "problem": "'Minimum add to make valid = leftover opens + unmatched closes' is stated right after the multi-type bracket mapping, but the formula is only valid for a single bracket type. Counterexample: '([)' scores 3 (1 unmatched close + 2 leftover opens) yet one inserted ']' (giving '([])') balances it.",
+      "fix": "Restricted the formula explicitly to a single bracket type with a counterexample note, and added a matching pitfalls entry."
+    },
+    {
+      "id": "stacks",
+      "field": "template.src (rpn)",
+      "problem": "RPN division uses int(a / b), which routes through float: 9007199254740993/1 evaluates to 9007199254740992, -10^20/3 truncates wrong, and huge operands raise OverflowError, instead of truncating integer division toward zero.",
+      "fix": "Replaced with float-free truncating division abs(a)//abs(b) re-signed toward zero; verified against big-integer cases (2^53+1, 10^20, 10^400)."
+    },
+    {
+      "id": "graphs",
+      "field": "template.src",
+      "problem": "Template title promises 'Build / DFS components / BFS distances / clone', but the src contains no clone implementation at all, while the Clone/validate section and pitfalls both rely on the old->new map technique.",
+      "fix": "Added clone_graph (old->new map, iterative DFS wiring neighbours) to the template src; title now matches contents."
+    },
+    {
+      "id": "tree-dfs",
+      "field": "complexity",
+      "problem": "Rerooting row claims O(h) space, but the two-pass algorithm described in Tree DP and rerooting stores subtree sizes/sums for every node (O(n) arrays); O(h) counts only the recursion stack.",
+      "fix": "Changed the Rerooting space entry to O(n) and added a pitfalls entry plus a depth-guard note in the section (stack remains O(h) on top of the O(n) arrays)."
+    }
+  ],
+  "verified": 39,
+  "rewritten": 24
+}

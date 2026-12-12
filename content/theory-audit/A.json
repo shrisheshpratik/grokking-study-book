@@ -1,0 +1,36 @@
+{
+ "issues": [
+  {
+   "id": "A10",
+   "field": "examples[0].walk[1]",
+   "problem": "Walk says a warmer day pops every 'cooler-or-equal' index, but the code pops only temps[st[-1]] < t (strictly cooler) and the problem requires a strictly warmer day, so an equal temperature must NOT resolve the wait.",
+   "fix": "Change walk wording to 'pop every strictly cooler index'; equal temperatures stay on the stack."
+  },
+  {
+   "id": "A10",
+   "field": "edges",
+   "problem": "Increasing/decreasing descriptions are reversed: a strictly increasing input pops the previous element at every step (only the last survives), while a strictly decreasing input pops nothing (all survive to the default).",
+   "fix": "Swap the two edge descriptions: increasing = every new item pops the previous one; decreasing = no pops, survivors get the default."
+  },
+  {
+   "id": "A15",
+   "field": "complexity",
+   "problem": "Pattern complexity claims O(n) time / O(1) space, but Sort List (listed classic and described in md as split + recursive sort + merge) is O(n log n) time with O(log n) recursion stack.",
+   "fix": "Qualify complexity: core split/reverse/merge/reorder O(n)/O(1); Sort List O(n log n) time, O(log n) stack. Patch complexity array accordingly and clarify in md."
+  },
+  {
+   "id": "A15",
+   "field": "edges",
+   "problem": "Edge says 'choose fast=head.next for the first half to be the shorter one', but that initialization (used in the Reorder List example) leaves the first half longer than or equal to the second; Reorder needs first >= second so alternating merge strands no node.",
+   "fix": "Correct edge wording to 'first half at least as long as the second'; clarified in patched md."
+  },
+  {
+   "id": "A17",
+   "field": "md",
+   "problem": "Classroom notes say the all-negative circular failure is fixed by 'take the max with the normal answer', but total-min_subarray = 0 in that case, so max(normal, 0) = 0 is wrong; the empty wrap-around must be excluded by special-casing all-negative inputs to return normal Kadane.",
+   "fix": "Replace that sentence in md with the special-case rule (patched md)."
+  }
+ ],
+ "verified": 20,
+ "rewritten": 20
+}

@@ -1,64 +1,366 @@
 {
-  "num": 31,
-  "id": "prefix-sum",
-  "title": "Prefix Sum",
-  "tagline": "Precompute running totals once; answer any range query in O(1) and count subarrays by hash-matching prefixes — negatives welcome.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["A11", "A12", "A17"],
-  "sections": [
-    {
-      "h": "The identity everything rests on",
-      "md": "Define P[0] = 0 and P[i+1] = P[i] + a[i]. Then **sum(a[l..r]) = P[r+1] − P[l]**. One O(n) precompute turns every range-sum query into O(1). This is the immutable-range-query answer (Range Sum Query Immutable) and the base layer for harder tricks.\n\nThe same identity run backwards is the counting trick: a subarray ending at r has sum k iff some earlier prefix equals P[r+1] − k. So sweep once, keep a hash map of prefix frequencies, and add `count[P − k]` at each step."
-    },
-    {
-      "h": "Counting subarrays with sum k — watched step by step",
-      "md": "a = [1, 2, 3, −2, 2], k = 3. Initialize the map with `{0: 1}` (the empty prefix, so subarrays starting at index 0 are counted). At each index: update P, look up P−k, THEN insert P (inserting after lookup prevents counting the empty subarray at the current position).",
-      "viz": {
-        "type": "table",
-        "title": "Prefix sweep: count subarrays with sum 3",
-        "height": 250,
-        "speed": 1600,
-        "frames": [
-          { "rows": [[{ "v": "start", "s": "hl" }, "—", "0", "—", "—", "0"]], "colLabels": ["step", "a[i]", "P", "P−3", "hits", "answer"], "note": "seen = {0:1}. The empty prefix is a legal 'earlier prefix'." },
-          { "rows": [["start", "—", "0", "—", "—", "0"], [{ "v": "i=0", "s": "hl" }, "1", "1", "−2", "0", "0"]], "colLabels": ["step", "a[i]", "P", "P−3", "hits", "answer"], "note": "P=1; need −2 → never seen. seen={0:1, 1:1}." },
-          { "rows": [["start", "—", "0", "—", "—", "0"], ["i=0", "1", "1", "−2", "0", "0"], [{ "v": "i=1", "s": "hl" }, "2", "3", "0", { "v": "1", "s": "ok" }, "1"]], "colLabels": ["step", "a[i]", "P", "P−3", "hits", "answer"], "note": "P=3; need 0 seen once → subarray <b>[1,2]</b>. answer=1." },
-          { "rows": [["start", "—", "0", "—", "—", "0"], ["i=0", "1", "1", "−2", "0", "0"], ["i=1", "2", "3", "0", "1", "1"], [{ "v": "i=2", "s": "hl" }, "3", "6", "3", { "v": "1", "s": "ok" }, "2"]], "colLabels": ["step", "a[i]", "P", "P−3", "hits", "answer"], "note": "P=6; need 3 seen once → <b>[3]</b>. answer=2." },
-          { "rows": [["start", "—", "0", "—", "—", "0"], ["i=0", "1", "1", "−2", "0", "0"], ["i=1", "2", "3", "0", "1", "1"], ["i=2", "3", "6", "3", "1", "2"], [{ "v": "i=3", "s": "hl" }, "−2", "4", "1", { "v": "1", "s": "ok" }, "3"]], "colLabels": ["step", "a[i]", "P", "P−3", "hits", "answer"], "note": "P=4; need 1 seen once → <b>[2,3,−2]</b>. Negatives handled naturally. answer=3." },
-          { "rows": [["start", "—", "0", "—", "—", "0"], ["i=0", "1", "1", "−2", "0", "0"], ["i=1", "2", "3", "0", "1", "1"], ["i=2", "3", "6", "3", "1", "2"], ["i=3", "−2", "4", "1", "1", "3"], [{ "v": "i=4", "s": "hl" }, "2", "6", "3", { "v": "1", "s": "ok" }, { "v": "4", "s": "ok" }]], "colLabels": ["step", "a[i]", "P", "P−3", "hits", "answer"], "note": "P=6 again; need 3 seen once → <b>[3,−2,2]</b>. <b>answer=4.</b> (P=6 stored with count 2 now.)" }
-        ]
-      }
-    },
-    {
-      "h": "Variants of the same sweep",
-      "md": "- **Divisible by k**: store prefixes mod k (normalize negatives: ((p % k) + k) % k); equal remainders ⇒ difference divisible by k.\n- **Equal 0s and 1s**: map 0 → −1, then 'sum 0' sweep.\n- **Longest subarray with sum k**: store FIRST index of each prefix (not counts); answer = i − first[P−k].\n- **Range updates, final read (difference array, A12)**: diff[l] += v, diff[r+1] −= v; one prefix pass reconstructs. Car pooling, flight bookings.\n- **2-D prefix**: P[r+1][c+1] = a[r][c] + P[r][c+1] + P[r+1][c] − P[r][c]; rectangle sum = four-corner inclusion–exclusion. Matrix block-sum problems."
-    },
-    {
-      "h": "Prefix sum vs sliding window — choose correctly",
-      "md": ":::idea The decision rule\nContiguous + aggregate + **non-negative / monotone** validity → sliding window (O(1) space). Contiguous + **count / negatives / exact equality** → prefix sum + hash (O(n) space). Window answers 'longest/shortest valid'; prefix-hash answers 'how many / does any exist'.\n:::\nKadane (A17) is the third cousin: when you want the MAX sum (not count), the prefix view becomes 'P[i] − min prefix so far' — one running minimum instead of a map. Recognizing these three as one family (window / prefix-hash / running-extreme) is a major recognition upgrade."
-    }
-  ],
-  "template": {
-    "title": "Count / longest / difference / 2-D",
-    "src": "def count_sum_k(a, k):\n    seen = {0: 1}; p = ans = 0\n    for x in a:\n        p += x\n        ans += seen.get(p - k, 0)\n        seen[p] = seen.get(p, 0) + 1\n    return ans\n\ndef longest_sum_k(a, k):\n    first = {0: -1}; p = best = 0\n    for i, x in enumerate(a):\n        p += x\n        if p - k in first:\n            best = max(best, i - first[p - k])\n        first.setdefault(p, i)\n    return best\n\ndef range_add(n, updates):\n    diff = [0] * (n + 1)\n    for l, r, v in updates:\n        diff[l] += v; diff[r + 1] -= v\n    out = []; p = 0\n    for i in range(n):\n        p += diff[i]; out.append(p)\n    return out"
+ "num": 31,
+ "id": "prefix-sum",
+ "title": "Prefix Sum",
+ "tagline": "Precompute running totals once; answer any range query in O(1) and count subarrays by hash-matching prefixes — negatives welcome.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "A11",
+  "A12",
+  "A17"
+ ],
+ "sections": [
+  {
+   "h": "The identity everything rests on",
+   "md": "In the Grand Library, Pip keeps a chain of delivery boxes, one for each day, and the librarian keeps asking: how many parcels arrived between day two and day five? Pip's first instinct is to recount every box in between, and with a hundred days that means opening dozens of boxes for every question, all morning long. Then Pip notices the ledger marks already written on the chain: after each day, the running total (the sum of everything so far) is chalked on the box. The boxes between two days are exactly what the later running total contains beyond the earlier one, so Pip subtracts the earlier mark from the later mark and never opens the middle boxes. With daily loads 2, 1, 4, and 1, the marks run 0, 2, 3, 7, 8; the middle stretch holding loads 1 and 4 is 7 − 2 = 5, counted in one subtraction instead of opening boxes one by one.\n\nDefine P[0] = 0 and P[i+1] = P[i] + a[i]. Then **sum(a[l..r]) = P[r+1] − P[l]**. One O(n) precompute turns every range-sum query into O(1). This is the immutable-range-query answer (Range Sum Query Immutable) and the base layer for harder tricks.\n\nThe same identity run backwards is the counting trick: a subarray ending at r has sum k iff some earlier prefix equals P[r+1] − k. So sweep once, keep a hash map of prefix frequencies, and add `count[P − k]` at each step.\n\n**Invariant:** after processing `i` elements, the prefix `P[i]` holds the sum of the first `i` elements (`P[0] = 0` before any element), so for `l ≤ r`, `P[r+1] − P[l]` sums exactly the disjoint stretch `a[l..r]` — the shared part cancels. **Why it works / complexity:** subtraction is safe because both prefixes sum from the same start; building touches each element once (O(n) time, O(n) space), each later query is one subtraction (O(1)), and the counting sweep is the same identity read backwards — a subarray ending at `r` sums to `k` exactly when an earlier prefix equals `P[r+1] − k`, with each prefix looked up and inserted once (expected O(n) with a hash map). Empty prefixes are real (`P[0] = 0`), which is why subarrays starting at index 0 need the seeded `{0:1}` / `{0:-1}` entries listed in the pitfalls."
   },
-  "complexity": [
-    ["Immutable range query", "O(n) build, O(1) query", "O(n)"],
-    ["Count / longest subarray sweep", "O(n)", "O(n)"],
-    ["Difference array (q updates)", "O(n + q)", "O(n)"],
-    ["2-D rectangle queries", "O(mn) build, O(1) query", "O(mn)"]
+  {
+   "h": "Counting subarrays with sum k — watched step by step",
+   "md": "a = [1, 2, 3, −2, 2], k = 3. Initialize the map with `{0: 1}` (the empty prefix, so subarrays starting at index 0 are counted). At each index: update P, look up P−k, THEN insert P (inserting after lookup prevents counting the empty subarray at the current position).",
+   "viz": {
+    "type": "table",
+    "title": "Prefix sweep: count subarrays with sum 3",
+    "height": 250,
+    "speed": 1600,
+    "frames": [
+     {
+      "rows": [
+       [
+        {
+         "v": "start",
+         "s": "hl"
+        },
+        "—",
+        "0",
+        "—",
+        "—",
+        "0"
+       ]
+      ],
+      "colLabels": [
+       "step",
+       "a[i]",
+       "P",
+       "P−3",
+       "hits",
+       "answer"
+      ],
+      "note": "seen = {0:1}. The empty prefix is a legal 'earlier prefix'."
+     },
+     {
+      "rows": [
+       [
+        "start",
+        "—",
+        "0",
+        "—",
+        "—",
+        "0"
+       ],
+       [
+        {
+         "v": "i=0",
+         "s": "hl"
+        },
+        "1",
+        "1",
+        "−2",
+        "0",
+        "0"
+       ]
+      ],
+      "colLabels": [
+       "step",
+       "a[i]",
+       "P",
+       "P−3",
+       "hits",
+       "answer"
+      ],
+      "note": "P=1; need −2 → never seen. seen={0:1, 1:1}."
+     },
+     {
+      "rows": [
+       [
+        "start",
+        "—",
+        "0",
+        "—",
+        "—",
+        "0"
+       ],
+       [
+        "i=0",
+        "1",
+        "1",
+        "−2",
+        "0",
+        "0"
+       ],
+       [
+        {
+         "v": "i=1",
+         "s": "hl"
+        },
+        "2",
+        "3",
+        "0",
+        {
+         "v": "1",
+         "s": "ok"
+        },
+        "1"
+       ]
+      ],
+      "colLabels": [
+       "step",
+       "a[i]",
+       "P",
+       "P−3",
+       "hits",
+       "answer"
+      ],
+      "note": "P=3; need 0 seen once → subarray <b>[1,2]</b>. answer=1."
+     },
+     {
+      "rows": [
+       [
+        "start",
+        "—",
+        "0",
+        "—",
+        "—",
+        "0"
+       ],
+       [
+        "i=0",
+        "1",
+        "1",
+        "−2",
+        "0",
+        "0"
+       ],
+       [
+        "i=1",
+        "2",
+        "3",
+        "0",
+        "1",
+        "1"
+       ],
+       [
+        {
+         "v": "i=2",
+         "s": "hl"
+        },
+        "3",
+        "6",
+        "3",
+        {
+         "v": "1",
+         "s": "ok"
+        },
+        "2"
+       ]
+      ],
+      "colLabels": [
+       "step",
+       "a[i]",
+       "P",
+       "P−3",
+       "hits",
+       "answer"
+      ],
+      "note": "P=6; need 3 seen once → <b>[3]</b>. answer=2."
+     },
+     {
+      "rows": [
+       [
+        "start",
+        "—",
+        "0",
+        "—",
+        "—",
+        "0"
+       ],
+       [
+        "i=0",
+        "1",
+        "1",
+        "−2",
+        "0",
+        "0"
+       ],
+       [
+        "i=1",
+        "2",
+        "3",
+        "0",
+        "1",
+        "1"
+       ],
+       [
+        "i=2",
+        "3",
+        "6",
+        "3",
+        "1",
+        "2"
+       ],
+       [
+        {
+         "v": "i=3",
+         "s": "hl"
+        },
+        "−2",
+        "4",
+        "1",
+        {
+         "v": "1",
+         "s": "ok"
+        },
+        "3"
+       ]
+      ],
+      "colLabels": [
+       "step",
+       "a[i]",
+       "P",
+       "P−3",
+       "hits",
+       "answer"
+      ],
+      "note": "P=4; need 1 seen once → <b>[2,3,−2]</b>. Negatives handled naturally. answer=3."
+     },
+     {
+      "rows": [
+       [
+        "start",
+        "—",
+        "0",
+        "—",
+        "—",
+        "0"
+       ],
+       [
+        "i=0",
+        "1",
+        "1",
+        "−2",
+        "0",
+        "0"
+       ],
+       [
+        "i=1",
+        "2",
+        "3",
+        "0",
+        "1",
+        "1"
+       ],
+       [
+        "i=2",
+        "3",
+        "6",
+        "3",
+        "1",
+        "2"
+       ],
+       [
+        "i=3",
+        "−2",
+        "4",
+        "1",
+        "1",
+        "3"
+       ],
+       [
+        {
+         "v": "i=4",
+         "s": "hl"
+        },
+        "2",
+        "6",
+        "3",
+        {
+         "v": "1",
+         "s": "ok"
+        },
+        {
+         "v": "4",
+         "s": "ok"
+        }
+       ]
+      ],
+      "colLabels": [
+       "step",
+       "a[i]",
+       "P",
+       "P−3",
+       "hits",
+       "answer"
+      ],
+      "note": "P=6 again; need 3 seen once → <b>[3,−2,2]</b>. <b>answer=4.</b> (P=6 stored with count 2 now.)"
+     }
+    ]
+   }
+  },
+  {
+   "h": "Variants of the same sweep",
+   "md": "- **Divisible by k**: store prefixes mod k (normalize negatives: ((p % k) + k) % k); equal remainders ⇒ difference divisible by k.\n- **Equal 0s and 1s**: map 0 → −1, then 'sum 0' sweep.\n- **Longest subarray with sum k**: store FIRST index of each prefix (not counts); answer = i − first[P−k].\n- **Range updates, final read (difference array, A12)**: diff[l] += v, diff[r+1] −= v; one prefix pass reconstructs. Car pooling, flight bookings.\n- **2-D prefix**: P[r+1][c+1] = a[r][c] + P[r][c+1] + P[r+1][c] − P[r][c]; rectangle sum = four-corner inclusion–exclusion. Matrix block-sum problems."
+  },
+  {
+   "h": "Prefix sum vs sliding window — choose correctly",
+   "md": ":::idea The decision rule\nContiguous + aggregate + **non-negative / monotone** validity → sliding window (O(1) space). Contiguous + **count / negatives / exact equality** → prefix sum + hash (O(n) space). Window answers 'longest/shortest valid'; prefix-hash answers 'how many / does any exist' — and, storing first indices instead of counts, 'longest with exact sum k' too (see Variants).\n:::\nKadane (A17) is the third cousin: when you want the MAX sum (not count), the prefix view is `P[j] − min(P[0], ..., P[j-1])` — the current prefix minus the smallest **strictly earlier** prefix (the minimum must precede the subarray; including `P[j]` itself would score the empty subarray at 0 and overstate all-negative arrays). One running minimum replaces the map. Recognizing these three as one family (window / prefix-hash / running-extreme) is a major recognition upgrade."
+  }
+ ],
+ "template": {
+  "title": "Count / longest / difference / 2-D",
+  "src": "def count_sum_k(a, k):\n    seen = {0: 1}; p = ans = 0\n    for x in a:\n        p += x\n        ans += seen.get(p - k, 0)\n        seen[p] = seen.get(p, 0) + 1\n    return ans\n\ndef longest_sum_k(a, k):\n    first = {0: -1}; p = best = 0\n    for i, x in enumerate(a):\n        p += x\n        if p - k in first:\n            best = max(best, i - first[p - k])\n        first.setdefault(p, i)\n    return best\n\ndef range_add(n, updates):\n    diff = [0] * (n + 1)\n    for l, r, v in updates:\n        diff[l] += v; diff[r + 1] -= v\n    out = []; p = 0\n    for i in range(n):\n        p += diff[i]; out.append(p)\n    return out\n\ndef build2d(a):\n    m = len(a); n = len(a[0]) if m else 0\n    P = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m):\n        for j in range(n):\n            P[i + 1][j + 1] = a[i][j] + P[i][j + 1] + P[i + 1][j] - P[i][j]\n    return P\n\ndef rect_sum(P, r1, c1, r2, c2):  # inclusive corners\n    return P[r2 + 1][c2 + 1] - P[r1][c2 + 1] - P[r2 + 1][c1] + P[r1][c1]"
+ },
+ "complexity": [
+  [
+   "Immutable range query",
+   "O(n) build, O(1) query",
+   "O(n)"
   ],
-  "pitfalls": [
-    "Forgetting {0:1} / {0:-1} initialization — loses subarrays starting at index 0.",
-    "Inserting P into the map BEFORE the lookup — counts the empty subarray.",
-    "Negative modulo in divisible-by-k variants.",
-    "Using counts when the question asks LONGEST (need first-index map).",
-    "Off-by-one: P[r+1] − P[l] for inclusive [l, r].",
-    "2-D formula missing the −P[r][c] overlap term."
+  [
+   "Count / longest subarray sweep",
+   "O(n)",
+   "O(n)"
   ],
-  "selfTest": [
-    { "q": "Why does prefix-hash handle negatives while sum-windows cannot?", "a": "The hash lookup is an exact equality on prefix values — no monotonicity assumption. Windows rely on 'adding elements moves validity one way', which negatives break." },
-    { "q": "Count vs longest subarray with sum k: what changes in the map?", "a": "Count stores frequencies of prefixes; longest stores the FIRST index of each prefix so i − first[P−k] is maximal." },
-    { "q": "1000 range increments on n=1e5, then read all values — approach?", "a": "Difference array: O(1) per update, one O(n) prefix pass at the end (A12)." }
+  [
+   "Difference array (q updates)",
+   "O(n + q)",
+   "O(n)"
   ],
-  "problems": []
+  [
+   "2-D rectangle queries",
+   "O(mn) build, O(1) query",
+   "O(mn)"
+  ]
+ ],
+ "pitfalls": [
+  "Forgetting {0:1} / {0:-1} initialization — loses subarrays starting at index 0.",
+  "Inserting P into the map BEFORE the lookup — counts the empty subarray.",
+  "Negative modulo in divisible-by-k variants.",
+  "Using counts when the question asks LONGEST (need first-index map).",
+  "Off-by-one: P[r+1] − P[l] for inclusive [l, r].",
+  "2-D formula missing the −P[r][c] overlap term."
+ ],
+ "selfTest": [
+  {
+   "q": "Why does prefix-hash handle negatives while sum-windows cannot?",
+   "a": "The hash lookup is an exact equality on prefix values — no monotonicity assumption. Windows rely on 'adding elements moves validity one way', which negatives break."
+  },
+  {
+   "q": "Count vs longest subarray with sum k: what changes in the map?",
+   "a": "Count stores frequencies of prefixes; longest stores the FIRST index of each prefix so i − first[P−k] is maximal."
+  },
+  {
+   "q": "1000 range increments on n=1e5, then read all values — approach?",
+   "a": "Difference array: O(1) per update, one O(n) prefix pass at the end (A12)."
+  }
+ ],
+ "problems": []
 }

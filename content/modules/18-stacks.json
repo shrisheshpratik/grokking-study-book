@@ -1,67 +1,142 @@
 {
-  "num": 18,
-  "id": "stacks",
-  "title": "Stacks",
-  "tagline": "LIFO = 'the most recent unfinished thing': matching, nesting, undo, and evaluation all reduce to one discipline.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["A10", "I7", "D6"],
-  "sections": [
-    {
-      "h": "The stack question: what is 'most recent unfinished'?",
-      "md": "A stack answers: which earlier open item does the current item close/resolve? Parentheses match the most recent unmatched opener; a function call returns to the most recent caller; an undo reverses the most recent action; a next-greater element resolves the most recent smaller waiting value (monotonic stack, A10).\n\nIf you can name the 'unfinished item' and its resolution rule, the stack design writes itself: push on open, pop-and-check on close, leftover stack = unmatched."
-    },
-    {
-      "h": "Matching and validation",
-      "md": "Valid parentheses: map close→open; on close, pop and compare (empty stack or mismatch = invalid); at end stack must be empty. Minimum add to make valid = leftover opens + unmatched closes counted during scan. Score of parentheses / nested structures: push markers or accumulate depth-weighted values.\n\n**Remove adjacent duplicates / decode string**: stack of (char, count) or (string-so-far, repeat-count); on ']' pop and expand. Decode String k[...] nests exactly like calls — a stack of contexts.",
-      "viz": {
-        "type": "stack",
-        "title": "Valid parentheses: { [ ( ) ] }",
-        "height": 230,
-        "speed": 1200,
-        "frames": [
-          { "cells": ["{"], "hl": [0], "note": "push '{'." },
-          { "cells": ["{", "["], "hl": [1], "note": "push '['." },
-          { "cells": ["{", "[", "("], "hl": [2], "note": "push '('." },
-          { "cells": ["{", "["], "hl": [1], "note": "')' closes '(' ✓ pop." },
-          { "cells": ["{"], "hl": [0], "note": "']' closes '[' ✓ pop." },
-          { "cells": [], "ok": [], "note": "'}' closes '{' ✓ pop. Stack empty → <b>valid</b>." }
-        ]
-      }
-    },
-    {
-      "h": "Evaluation and expression machines",
-      "md": "- **Postfix (RPN)**: push operands; on operator pop two (order matters: second-popped is left operand), push result.\n- **Infix with precedence**: two stacks (values, operators) or shunting-yard to postfix first; handle unary minus and parentheses.\n- **Basic Calculator I/II/III**: sign stack for nested +/-; or accumulate with a running sign and parenthesis context stack.\n- **Min Stack / Max Stack**: auxiliary stack of running extremes synchronized with pushes/pops (or store (value, min-so-far) pairs).\n- **Queue via two stacks**: amortized O(1) — pour only when output stack empties."
-    },
-    {
-      "h": "Monotonic stacks and stack-shaped DP",
-      "md": "Monotonic stack (A10, module 30) is the stack pattern with an ORDER invariant: waiting elements kept sorted so each new element resolves a suffix of them in O(1) amortized. Histogram rectangle, trapping rain water, next greater — all one skeleton.\n\nStack-shaped DP: **Asteroid Collisions** (stack of survivors, resolve while top conflicts), **Remove K Digits / smallest subsequence** (monotonic stack + quota), **Decode/encode nested contexts**. Recognize 'process left-to-right, resolve against recent history' ⇒ stack."
-    },
-    {
-      "h": "Iterative DFS = explicit stack",
-      "md": "Every recursion is a stack you didn't manage (Foundations → Recursion). Convert when depth may exceed Python's limit: tree traversals, graph DFS, backtracking with explicit state tuples. The iterative form pushes 'work items' (node, next-child-index) rather than relying on call frames — same invariant, controlled memory.\n\n:::trap Python list as stack is fine\nappend/pop are O(1). Only pop(0)/insert(0) are O(n) — that is a QUEUE need; use deque there.\n:::"
-    }
-  ],
-  "template": {
-    "title": "Validate / RPN / min-stack",
-    "src": "def valid(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    st = []\n    for c in s:\n        if c in pairs:\n            if not st or st.pop() != pairs[c]:\n                return False\n        else:\n            st.append(c)\n    return not st\n\ndef rpn(tokens):\n    st = []\n    for t in tokens:\n        if t in '+-*/':\n            b, a = st.pop(), st.pop()\n            st.append(int(a + b) if t == '+' else int(a - b) if t == '-' else int(a * b) if t == '*' else int(a / b))\n        else:\n            st.append(int(t))\n    return st[0]\n\nclass MinStack:\n    def __init__(self):\n        self.st = []\n    def push(self, x):\n        m = x if not self.st else min(x, self.st[-1][1])\n        self.st.append((x, m))\n    def pop(self): self.st.pop()\n    def top(self): return self.st[-1][0]\n    def getMin(self): return self.st[-1][1]"
+ "num": 18,
+ "id": "stacks",
+ "title": "Stacks",
+ "tagline": "LIFO = 'the most recent unfinished thing': matching, nesting, undo, and evaluation all reduce to one discipline.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "A10",
+  "I7",
+  "D6"
+ ],
+ "sections": [
+  {
+   "h": "The stack question: what is 'most recent unfinished'?",
+   "md": "Pip arrives at the Coat-Check Archive minutes before closing, holding a red umbrella, a blue scarf, and a green hat for three guests who return in reverse order. Hunting the whole newest-first shelf for each item means lifting every coat already placed on top, and with a hundred guests the last arrival is buried under ninety-nine peeks. The keeper's rule is the whole trick: the most recently checked item sits on top, so it is also the first that can come back. Pip stacks umbrella, then scarf, then hat, and when the hat's owner returns, one peek frees it while the scarf and umbrella stay untouched below. Try nested parentheses as coats: open, open, close. The close must match the newest open coat, never the oldest. That is why matching, undo, and function returns all keep the most recent unfinished thing on top: each close resolves exactly the item the shelf exposes.\n\nA stack answers: which earlier open item does the current item close/resolve? Parentheses match the most recent unmatched opener; a function call returns to the most recent caller; an undo reverses the most recent action; a next-greater element resolves the most recent smaller waiting value (monotonic stack, A10).\n\nIf you can name the 'unfinished item' and its resolution rule, the stack design writes itself: push on open, pop-and-check on close, leftover stack = unmatched.\n\n**Invariant:** the stack from bottom to top is exactly the unfinished items in the order they opened, so the top is always the most recent one. **Why it works:** well-nested work must resolve the newest open item before any older one can close, which is precisely last-in, first-out. **Complexity:** each item is pushed and popped at most once, (O(n)) time and (O(n)) worst-case space for `n` items. **Classroom notes:** a close arriving on an empty stack, or leftovers at the end, are unmatched by definition, not edge cases to ignore."
   },
-  "complexity": [
-    ["Matching / evaluation / min-stack", "O(n)", "O(n)"],
-    ["Monotonic stack", "O(n)", "O(n)"],
-    ["Queue via two stacks", "O(1) amortized", "O(n)"]
+  {
+   "h": "Matching and validation",
+   "md": "Pip works the Coat-Check Archive in first-in, last-out order: each closing ticket must meet the newest open ticket on the shelf. A mismatched ticket is caught at the top of the pile, and any tickets left standing at closing time are the unmatched opens.\n\nValid parentheses: map close→open; on close, pop and compare (empty stack or mismatch = invalid); at end stack must be empty. For a **single** bracket type, minimum additions = leftover opens + unmatched closes counted during scan. (For several bracket types that formula fails on mismatches: `([)` needs just one inserted `]`.) Score of parentheses / nested structures: push markers or accumulate depth-weighted values.\n\n**Remove adjacent duplicates / decode string**: stack of (char, count) or (string-so-far, repeat-count); on ']' pop and expand. Decode String k[...] nests exactly like calls — a stack of contexts.\n\n**Invariant:** after processing any prefix, the stack holds its unmatched openers in order, and every matched pair has been popped. **Why it works:** a closing bracket can only pair with the newest unmatched opener, so pop-and-compare decides validity; for a SINGLE bracket type each inserted counterpart fixes exactly one unmatched close or leftover open, giving the minimum-additions formula. **Complexity:** (O(n)) time and (O(n)) space. **Classroom notes:** the leftover-plus-unmatched formula does NOT extend to several bracket types: `([)` needs only one inserted `]` (giving `([])`), because the mismatched `)` matches the `(` underneath once the `[` is paired off. Multi-type minimum insertions is a separate problem.",
+   "viz": {
+    "type": "stack",
+    "title": "Valid parentheses: { [ ( ) ] }",
+    "height": 230,
+    "speed": 1200,
+    "frames": [
+     {
+      "cells": [
+       "{"
+      ],
+      "hl": [
+       0
+      ],
+      "note": "push '{'."
+     },
+     {
+      "cells": [
+       "{",
+       "["
+      ],
+      "hl": [
+       1
+      ],
+      "note": "push '['."
+     },
+     {
+      "cells": [
+       "{",
+       "[",
+       "("
+      ],
+      "hl": [
+       2
+      ],
+      "note": "push '('."
+     },
+     {
+      "cells": [
+       "{",
+       "["
+      ],
+      "hl": [
+       1
+      ],
+      "note": "')' closes '(' ✓ pop."
+     },
+     {
+      "cells": [
+       "{"
+      ],
+      "hl": [
+       0
+      ],
+      "note": "']' closes '[' ✓ pop."
+     },
+     {
+      "cells": [],
+      "ok": [],
+      "note": "'}' closes '{' ✓ pop. Stack empty → <b>valid</b>."
+     }
+    ]
+   }
+  },
+  {
+   "h": "Evaluation and expression machines",
+   "md": "Pip runs the Coat-Check notebook calculator by stacking operands as numbered tickets and popping two whenever an operator ticket arrives. The second ticket popped is the left operand, so subtraction and division respect the order the tickets were written.\n\n- **Postfix (RPN)**: push operands; on operator pop two (order matters: second-popped is left operand), push result.\n- **Infix with precedence**: two stacks (values, operators) or shunting-yard to postfix first; handle unary minus and parentheses.\n- **Basic Calculator I/II/III**: sign stack for nested +/-; or accumulate with a running sign and parenthesis context stack.\n- **Min Stack / Max Stack**: auxiliary stack of running extremes synchronized with pushes/pops (or store (value, min-so-far) pairs).\n- **Queue via two stacks**: amortized O(1) — pour only when output stack empties.\n\n**Invariant:** in postfix evaluation the stack holds exactly the values of already-processed subexpressions not yet consumed, and an operator consumes the right operand first, then the left. **Why it works:** postfix order is a flattened expression tree, so popping two values and pushing their result maintains one value per finished subtree; MinStack's pair invariant keeps the running minimum for the stack prefix ending at each element. **Complexity:** (O(n)) time and space per machine; a queue from two stacks is (O(1)) amortized because each element pours from input to output at most once. **Classroom notes:** division truncates toward zero and must be done with integers (`abs(a)//abs(b)` with sign), never through float division, which loses integer precision beyond 2^53; synchronize MinStack pops with pushes, and popping an empty stack means the input was malformed."
+  },
+  {
+   "h": "Monotonic stacks and stack-shaped DP",
+   "md": "Pip keeps waiting guests at the Coat-Check in decreasing height, newest on top, and each taller arrival resolves everyone shorter still waiting below. Nobody is asked twice: once resolved, a guest leaves the shelf, so a hundred guests cost at most a hundred pushes and a hundred pops.\n\nMonotonic stack (A10, module 30) is the stack pattern with an ORDER invariant: waiting elements kept sorted so each new element resolves a suffix of them in O(1) amortized. Histogram rectangle, trapping rain water, next greater — all one skeleton.\n\nStack-shaped DP: **Asteroid Collisions** (stack of survivors, resolve while top conflicts), **Remove K Digits / smallest subsequence** (monotonic stack + quota), **Decode/encode nested contexts**. Recognize 'process left-to-right, resolve against recent history' ⇒ stack.\n\n**Invariant:** the stack holds exactly the still-unresolved indices, in decreasing value order for next-greater problems, newest on top. **Why it works:** a new element resolves precisely the waiting suffix smaller than it (the pop condition), and every index is pushed once and popped once, so total work is linear. **Complexity:** (O(n)) time amortized (O(1)) per element, (O(n)) worst-case space (a strictly decreasing input pops nothing). **Classroom notes:** strict `<` versus non-strict `<=` in the pop condition decides whether equal temperatures/values resolve each other; survivors at the end take the default answer (-1, 0, and so on)."
+  },
+  {
+   "h": "Iterative DFS = explicit stack",
+   "md": "Pip carries a personal notebook instead of trusting memory when climbing the Coat-Check shelves, writing exactly where to resume. Each notebook entry is a paused visit, node plus next child to try, so deep climbs survive without leaning on an automatic call stack that can run out of room.\n\nEvery recursion is a stack you didn't manage (Foundations → Recursion). Convert when depth may exceed Python's limit: tree traversals, graph DFS, backtracking with explicit state tuples. The iterative form pushes 'work items' (node, next-child-index) rather than relying on call frames — same invariant, controlled memory.\n\n:::trap Python list as stack is fine\nappend/pop are O(1). Only pop(0)/insert(0) are O(n) — that is a QUEUE need; use deque there.\n:::\n\n**Invariant:** the explicit stack of frames `(node, next-child)` mirrors the recursion call stack: every unfinished node appears exactly once, pauses on top, in nesting order. **Why it works:** pushing a resumable frame instead of a bare node reproduces recursion's control flow while keeping the depth under the programmer's control. **Complexity:** (O(n)) visits with (O(h)) stack space for a tree of height (h) ((O(n)) on a chain). **Classroom notes:** Python list `append`/`pop` at the end are (O(1)); `pop(0)` is (O(n)) and belongs to queue problems, use `deque` there. Push children in reverse order if left-to-right visit order matters, and mark graph nodes visited when pushed."
+  }
+ ],
+ "template": {
+  "title": "Validate / RPN / min-stack",
+  "src": "def valid(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    st = []\n    for c in s:\n        if c in pairs:\n            if not st or st.pop() != pairs[c]:\n                return False\n        else:\n            st.append(c)\n    return not st\n\ndef rpn(tokens):\n    st = []\n    def trunc_div(a, b):   # toward zero, integer-only (no float precision loss)\n        q = abs(a) // abs(b)\n        return q if (a < 0) == (b < 0) else -q\n    for t in tokens:\n        if t in ('+', '-', '*', '/'):\n            b, a = st.pop(), st.pop()\n            st.append(a + b if t == '+' else a - b if t == '-' else a * b if t == '*' else trunc_div(a, b))\n        else:\n            st.append(int(t))\n    return st[0]\n\nclass MinStack:\n    def __init__(self):\n        self.st = []\n    def push(self, x):\n        m = x if not self.st else min(x, self.st[-1][1])\n        self.st.append((x, m))\n    def pop(self): self.st.pop()\n    def top(self): return self.st[-1][0]\n    def getMin(self): return self.st[-1][1]"
+ },
+ "complexity": [
+  [
+   "Matching / evaluation / min-stack",
+   "O(n)",
+   "O(n)"
   ],
-  "pitfalls": [
-    "RPN operand order reversed for − and /.",
-    "Valid parentheses: forgetting empty-stack check at end.",
-    "Min stack: aux stack not popped in sync.",
-    "Integer division truncation direction in RPN (toward zero).",
-    "Using list.pop(0) for queue behavior.",
-    "Monotonic stack: strict vs non-strict inequality choosing wrong duplicate handling."
+  [
+   "Monotonic stack",
+   "O(n)",
+   "O(n)"
   ],
-  "selfTest": [
-    { "q": "What is the 'unfinished item' in next-greater-element?", "a": "Indices whose next greater hasn't appeared; kept in decreasing value order so a new larger value resolves a suffix of them." },
-    { "q": "Why is queue-via-two-stacks amortized O(1)?", "a": "Each element moves input→output at most once; pours happen only when output empties, charging O(1) per element over the sequence." },
-    { "q": "Decode String k[...]: what does the stack hold?", "a": "Contexts (string built so far, repeat count) pushed at '[' and popped/expanded at ']' — nesting = call frames." }
-  ],
-  "problems": []
+  [
+   "Queue via two stacks",
+   "O(1) amortized",
+   "O(n)"
+  ]
+ ],
+ "pitfalls": [
+  "RPN operand order reversed for − and /.",
+  "Valid parentheses: forgetting empty-stack check at end.",
+  "Min stack: aux stack not popped in sync.",
+  "Integer division truncation direction in RPN (toward zero).",
+  "Using list.pop(0) for queue behavior.",
+  "Monotonic stack: strict vs non-strict inequality choosing wrong duplicate handling.",
+  "Minimum-additions formula (leftover opens + unmatched closes) is for a single bracket type only; multi-type mismatches (e.g. `([)`) need separate handling.",
+  "RPN division through float (`int(a / b)`) loses precision for large integers; truncate toward zero with integer arithmetic."
+ ],
+ "selfTest": [
+  {
+   "q": "What is the 'unfinished item' in next-greater-element?",
+   "a": "Indices whose next greater hasn't appeared; kept in decreasing value order so a new larger value resolves a suffix of them."
+  },
+  {
+   "q": "Why is queue-via-two-stacks amortized O(1)?",
+   "a": "Each element moves input→output at most once; pours happen only when output empties, charging O(1) per element over the sequence."
+  },
+  {
+   "q": "Decode String k[...]: what does the stack hold?",
+   "a": "Contexts (string built so far, repeat count) pushed at '[' and popped/expanded at ']' — nesting = call frames."
+  }
+ ],
+ "problems": []
 }

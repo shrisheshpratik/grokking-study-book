@@ -1,57 +1,179 @@
 {
-  "num": 29,
-  "id": "challenge",
-  "title": "Challenge Yourself",
-  "tagline": "Mixed problems with no pattern label — the real interview condition. Run the recognition scan cold, then commit.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["A1", "B3", "C3", "E6", "H5", "I4"],
-  "sections": [
-    {
-      "h": "How to use this module",
-      "md": "Everything before this point gave you the pattern name in the chapter title. Here you don't get it. Treat each problem as a cold interview:\n\n1. Read once; restate input shape, question shape, constraints (Foundations → Recognition).\n2. Say the budget aloud; eliminate impossible classes.\n3. Walk the fallback ladder: brute → sort? → hash? → pointers/window? → heap? → DFS/BFS on some graph? → overlapping substructure (DP)? → small-n backtracking/bitmask?\n4. Commit to ONE pattern and state its invariant before coding.\n5. Only after solving (or 15 stuck minutes), open the guide's hints and compare your recognition path — the MISS is the lesson, not the solution."
-    },
-    {
-      "h": "Cold-recognition drills",
-      "viz": {
-        "type": "table",
-        "title": "Disguise → structural question → pattern",
-        "height": 230,
-        "speed": 1700,
-        "frames": [
-          { "rows": [["Smallest range covering k lists", "one per list, min spread", "C2"], ["Median from data stream", "middle under inserts", "C3"], ["Burst balloons", "coupled neighbors, split choice", "E6"]], "colLabels": ["surface nouns", "structural question", "atlas"], "note": "The nouns mislead; the structural question identifies the pattern." },
-          { "rows": [["Smallest range covering k lists", "one per list, min spread", "C2"], ["Median from data stream", "middle under inserts", "C3"], ["Burst balloons", "coupled neighbors, split choice", "E6"], ["Word ladder", "configurations + moves, fewest", "H5"], ["Capacity to ship in D days", "monotone feasibility boundary", "B3"]], "colLabels": ["surface nouns", "structural question", "atlas"], "note": "Strings → state graph; simulation → binary search on answer." },
-          { "rows": [["Smallest range covering k lists", "one per list, min spread", "C2"], ["Median from data stream", "middle under inserts", "C3"], ["Burst balloons", "coupled neighbors, split choice", "E6"], ["Word ladder", "configurations + moves, fewest", "H5"], ["Capacity to ship in D days", "monotone feasibility boundary", "B3"], ["LRU cache", "O(1) order + lookup contract", "I4"], ["Course schedule", "dependencies + cycle", "H7"]], "colLabels": ["surface nouns", "structural question", "atlas"], "note": "Train until the middle column fires before you finish reading the statement." }
-        ]
-      },
-      "md": "Practice naming the pattern in ≤ 60 seconds for these disguised classics (answers in the guides):\n\n- 'Smallest range covering elements from k lists' → looks like intervals, is **k-way merge + running max** (C2).\n- 'Find median from data stream' → looks like sorting, is **two heaps** (C3).\n- 'Burst balloons' → looks like greedy/stack, is **interval DP with last-burst choice** (E6).\n- 'Word ladder' → looks like string manipulation, is **state-space BFS** (H5).\n- 'LRU cache' → looks like hashing, is **map + DLL composition** (I4).\n- 'Capacity to ship packages within D days' → looks like greedy/simulation, is **binary search on answer** (B3).\n- 'Course schedule' → looks like graph traversal, is **topological sort / cycle check** (H7).\n\nThe disguise is always the same trick: the surface nouns (strings, lists, caches) hide the structural question (order? middle? dependencies? states?)."
-    },
-    {
-      "h": "Time-boxing and hint discipline",
-      "md": "Set 20–25 minutes per challenge. At minute 10 with no invariant, reveal hint 1; at minute 15, hint 2; then finish the implementation yourself. Record for each miss: (a) which signal you ignored, (b) which atlas trigger should have fired. Review that trigger list weekly — recognition decays faster than understanding.\n\n:::tip The meta-goal\nAfter this module you should feel the atlas triggers firing BEFORE you finish reading the statement. That reflex is the entire point of the 111-pattern atlas.\n:::"
-    },
-    {
-      "h": "Mock-interview protocol",
-      "md": "Run the course's mock interviews (or a peer) with the full loop: clarify → bound → brute → match → design → code → verify (Foundations → Interview Loop). Speak continuously; write the invariant on the shared doc before code; dry-run your own example line by line; state final complexities and one follow-up optimization. Score yourself on communication as harshly as on correctness."
-    }
-  ],
-  "template": {
-    "title": "The cold-start checklist (paste in your notes)",
-    "src": "# 1 shape: sorted? contiguous? kth? all? count? shortest? deps? connect? prefix? stream? in-place?\n# 2 budget: n<=20 exp | n<=5e3 n^2 | n<=1e6 n log n | n>=1e9 log n\n# 3 ladder: brute -> sort -> hash -> pointers/window -> heap -> DFS/BFS -> DP -> backtrack/bits\n# 4 invariant sentence BEFORE code\n# 5 verify: own example + empty/single/all-equal/negatives/max-n"
+ "num": 29,
+ "id": "challenge",
+ "title": "Challenge Yourself",
+ "tagline": "Mixed problems with no pattern label — the real interview condition. Run the recognition scan cold, then commit.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "A1",
+  "B3",
+  "C3",
+  "E6",
+  "H5",
+  "I4"
+ ],
+ "sections": [
+  {
+   "h": "How to use this module",
+   "md": "Pip arrives at the Grand Library before sunrise with a parcel whose label has been torn away: strings of words, a demand for the fewest moves, and no pattern name anywhere. The librarian's naive habit is to shelve parcels by their surface nouns — strings with the string books, caches with the hardware manuals — and Pip wastes ten precious minutes opening three wrong shelves while the parcel clock ticks. Pip stops and asks the structural questions instead: what shape is the input, what is the budget, and what must stay true at every step? A word ladder parcel suddenly changes meaning: configurations are places, one-letter changes are roads, and fewest moves means the nearest road found first, so the state-space shelf is the right one. Pip commits to that single pattern, states its invariant on a slip before touching code, and only then opens the drawer. Misreading the parcel at minute two costs two minutes; misreading it at minute twenty costs the whole interview, so recognition first is not caution — it is the fastest route on the map.\n\nEverything before this point gave you the pattern name in the chapter title. Here you don't get it. Treat each problem as a cold interview:\n\n1. Read once; restate input shape, question shape, constraints (Foundations → Recognition).\n2. Say the budget aloud; eliminate impossible classes.\n3. Walk the fallback ladder: brute → sort? → hash? → pointers/window? → heap? → DFS/BFS on some graph? → overlapping substructure (DP)? → small-n backtracking/bitmask?\n4. Commit to ONE pattern and state its invariant before coding.\n5. Only after solving — or at the timed hint points (hint 1 at minute 10, hint 2 at minute 15; see 'Time-boxing' below) — compare your recognition path with the guide: the MISS is the lesson, not the solution.\n\n**Invariant:** one pattern is committed to, and its invariant is stated, before any code is written; the complexity of the attempt is inherited from that recognized pattern, not guessed per problem. **Why it works:** the constraint budget eliminates whole pattern classes at once, so the structural question — not the surface nouns — decides the shelf. **Edge check:** after committing, dry-run empty / single-element / all-equal / negatives / max-n inputs before declaring done (cold-start checklist)."
   },
-  "complexity": [
-    ["Depends on the recognized pattern", "—", "—"]
-  ],
-  "pitfalls": [
-    "Pattern-matching on surface nouns instead of structural question.",
-    "Coding before stating the invariant.",
-    "Revealing hints before attempting (kills the recognition training).",
-    "Skipping the miss-review (the actual learning step).",
-    "Silence during mock rounds."
-  ],
-  "selfTest": [
-    { "q": "Smallest Range Covering k Lists: why not interval merging?", "a": "You need one element per list minimizing max−min; the k-way merge pop order plus running max of fronts gives exactly the candidate ranges." },
-    { "q": "Burst Balloons: why does greedy fail?", "a": "Local choices change future neighbor products; only interval DP over last-burst splits captures the coupling." },
-    { "q": "What is the deliverable of a missed challenge?", "a": "A recorded ignored signal + the atlas trigger that should have fired, reviewed weekly." }
-  ],
-  "problems": []
+  {
+   "h": "Cold-recognition drills",
+   "viz": {
+    "type": "table",
+    "title": "Disguise → structural question → pattern",
+    "height": 230,
+    "speed": 1700,
+    "frames": [
+     {
+      "rows": [
+       [
+        "Smallest range covering k lists",
+        "one per list, min spread",
+        "C2"
+       ],
+       [
+        "Median from data stream",
+        "middle under inserts",
+        "C3"
+       ],
+       [
+        "Burst balloons",
+        "coupled neighbors, split choice",
+        "E6"
+       ]
+      ],
+      "colLabels": [
+       "surface nouns",
+       "structural question",
+       "atlas"
+      ],
+      "note": "The nouns mislead; the structural question identifies the pattern."
+     },
+     {
+      "rows": [
+       [
+        "Smallest range covering k lists",
+        "one per list, min spread",
+        "C2"
+       ],
+       [
+        "Median from data stream",
+        "middle under inserts",
+        "C3"
+       ],
+       [
+        "Burst balloons",
+        "coupled neighbors, split choice",
+        "E6"
+       ],
+       [
+        "Word ladder",
+        "configurations + moves, fewest",
+        "H5"
+       ],
+       [
+        "Capacity to ship in D days",
+        "monotone feasibility boundary",
+        "B3"
+       ]
+      ],
+      "colLabels": [
+       "surface nouns",
+       "structural question",
+       "atlas"
+      ],
+      "note": "Strings → state graph; simulation → binary search on answer."
+     },
+     {
+      "rows": [
+       [
+        "Smallest range covering k lists",
+        "one per list, min spread",
+        "C2"
+       ],
+       [
+        "Median from data stream",
+        "middle under inserts",
+        "C3"
+       ],
+       [
+        "Burst balloons",
+        "coupled neighbors, split choice",
+        "E6"
+       ],
+       [
+        "Word ladder",
+        "configurations + moves, fewest",
+        "H5"
+       ],
+       [
+        "Capacity to ship in D days",
+        "monotone feasibility boundary",
+        "B3"
+       ],
+       [
+        "LRU cache",
+        "O(1) order + lookup contract",
+        "I4"
+       ],
+       [
+        "Course schedule",
+        "dependencies + cycle",
+        "H7"
+       ]
+      ],
+      "colLabels": [
+       "surface nouns",
+       "structural question",
+       "atlas"
+      ],
+      "note": "Train until the middle column fires before you finish reading the statement."
+     }
+    ]
+   },
+   "md": "Practice naming the pattern in ≤ 60 seconds for these disguised classics (answers in the guides):\n\n- 'Smallest range covering elements from k lists' → looks like intervals, is **k-way merge + running max** (C2).\n- 'Find median from data stream' → looks like sorting, is **two heaps** (C3).\n- 'Burst balloons' → looks like greedy/stack, is **interval DP with last-burst choice** (E6).\n- 'Word ladder' → looks like string manipulation, is **state-space BFS** (H5).\n- 'LRU cache' → looks like hashing, is **map + DLL composition** (I4).\n- 'Capacity to ship packages within D days' → looks like greedy/simulation, is **binary search on answer** (B3).\n- 'Course schedule' → looks like graph traversal, is **topological sort / cycle check** (H7).\n\nThe disguise is always the same trick: the surface nouns (strings, lists, caches) hide the structural question (order? middle? dependencies? states?)."
+  },
+  {
+   "h": "Time-boxing and hint discipline",
+   "md": "Set 20–25 minutes per challenge. At minute 10 with no invariant, reveal hint 1; at minute 15, hint 2; then finish the implementation yourself. Record for each miss: (a) which signal you ignored, (b) which atlas trigger should have fired. Review that trigger list weekly — recognition decays faster than understanding.\n\n:::tip The meta-goal\nAfter this module you should feel the atlas triggers firing BEFORE you finish reading the statement. That reflex is the entire point of the 111-pattern atlas.\n:::"
+  },
+  {
+   "h": "Mock-interview protocol",
+   "md": "Run the course's mock interviews (or a peer) with the full loop: clarify → bound → brute → match → design → code → verify (Foundations → Interview Loop). Speak continuously; write the invariant on the shared doc before code; dry-run your own example line by line; state final complexities and one follow-up optimization. Score yourself on communication as harshly as on correctness."
+  }
+ ],
+ "template": {
+  "title": "The cold-start checklist (paste in your notes)",
+  "src": "# 1 shape: sorted? contiguous? kth? all? count? shortest? deps? connect? prefix? stream? in-place?\n# 2 budget: n<=20 exp | n<=5e3 n^2 | n<=1e6 n log n | n>=1e9 log n\n# 3 ladder: brute -> sort -> hash -> pointers/window -> heap -> DFS/BFS -> DP -> backtrack/bits\n# 4 invariant sentence BEFORE code\n# 5 verify: own example + empty/single/all-equal/negatives/max-n"
+ },
+ "complexity": [
+  [
+   "Depends on the recognized pattern",
+   "—",
+   "—"
+  ]
+ ],
+ "pitfalls": [
+  "Pattern-matching on surface nouns instead of structural question.",
+  "Coding before stating the invariant.",
+  "Revealing hints before attempting (kills the recognition training).",
+  "Skipping the miss-review (the actual learning step).",
+  "Silence during mock rounds."
+ ],
+ "selfTest": [
+  {
+   "q": "Smallest Range Covering k Lists: why not interval merging?",
+   "a": "You need one element per list minimizing max−min; the k-way merge pop order plus running max of fronts gives exactly the candidate ranges."
+  },
+  {
+   "q": "Burst Balloons: why does greedy fail?",
+   "a": "Local choices change future neighbor products; only interval DP over last-burst splits captures the coupling."
+  },
+  {
+   "q": "What is the deliverable of a missed challenge?",
+   "a": "A recorded ignored signal + the atlas trigger that should have fired, reviewed weekly."
+  }
+ ],
+ "problems": []
 }

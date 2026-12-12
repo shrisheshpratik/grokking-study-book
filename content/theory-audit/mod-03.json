@@ -1,0 +1,48 @@
+{
+  "issues": [
+    {
+      "id": "greedy",
+      "field": "sections[3].md (Greedy + heap: Furthest Building)",
+      "problem": "Furthest Building procedure is reversed: it says to keep brick costs in a min-heap and refund the smallest brick cost by swapping a ladder onto it. That strands reachable climbs — diffs [1, 2] with 1 brick and 1 ladder: paying both with bricks then refunding the smallest (1) leaves bricks at −1 and stops after one climb, while the optimum (ladder on the 2-climb, brick on the 1-climb) reaches the end. Exhaustive check vs brute force confirms the described strategy mismatches on thousands of small cases while the ladder-heap strategy matches everywhere.",
+      "fix": "Rewrote the bullet: maintain ladder-assigned climbs in a min-heap (at most `ladders`); when ladder climbs exceed the ladder count, pop the smallest ladder climb and pay it with bricks; stop before an unaffordable climb — ladders end on the largest climbs, as the original parenthetical claimed."
+    },
+    {
+      "id": "greedy",
+      "field": "template.src (jump_game_ii)",
+      "problem": "The Jump Game II template silently returns a jump count for unreachable inputs (e.g. [0, 1] returns 1, [2, 0, 0, 1] returns 2) because it never checks that the final layer reaches the last index; the md never states the reachable-only precondition either, despite describing the stuck case for Jump Game I.",
+      "fix": "Template now returns −1 when the final layer_end < len(a) − 1 (and 0 for an empty array); the section's depth notes state the reachability precondition explicitly."
+    },
+    {
+      "id": "backtracking",
+      "field": "template.src (combination_sum)",
+      "problem": "The template function is named combination_sum but recurses with dfs(i + 1, ...) — single-use semantics (Combination Sum II). A caller expecting the reuse variant (Combination Sum, dfs(i, ...)) gets wrong answers, e.g. candidates [2, 3, 6, 7], target 7: reuse allows [2, 2, 3], single-use does not.",
+      "fix": "Renamed the function to combination_sum_ii with an inline comment naming the reuse variant's recursion; depth notes record the positive-candidates precondition for the sorted prune."
+    },
+    {
+      "id": "dynamic-programming",
+      "field": "sections[5].md (State machines, trees, masks, digits — E13 bullet)",
+      "problem": "The expectation-DP bullet states 'E[terminal] = 0' unconditionally. That is the boundary only for expected-remaining-steps formulations; expected-payoff DP (e.g. probability-weighted terminal rewards) has given non-zero terminal values.",
+      "fix": "Rewrote the bullet: backward from absorbing states seeded with the problem's terminal conditions (0 steps remaining, or the terminal payoff); added a matching pitfalls entry."
+    },
+    {
+      "id": "cyclic-sort",
+      "field": "sections[2].md (The problem family it unlocks)",
+      "problem": "Find All Duplicates and Find the Duplicate are lumped together with 'missing = i+1'. That holds for the length-n shape (Find All Duplicates), but Find the Duplicate has length n+1 with values in 1..n: e.g. [1, 3, 4, 2, 2] cyclic-places to [1, 2, 3, 4, 2], whose only mismatch slot predicts 'missing 5' — outside the value range and meaningless.",
+      "fix": "Split the bullet into the two shapes: length-n Find All Duplicates reports missing = i+1 per mismatch; length-(n+1) Find the Duplicate reports only the duplicated value. Added a pitfalls entry on confusing the shapes."
+    },
+    {
+      "id": "topological-sort",
+      "field": "template.src (parallel_rounds)",
+      "problem": "parallel_rounds never checks for a cycle: a pure cycle [[0,1],[1,0]] returns 0 and a cycle with an acyclic prefix [[0,1],[1,2],[2,1]] returns 1, instead of signalling impossibility — unlike the sibling topo() in the same template, which returns [] when emitted < n.",
+      "fix": "Template now counts emitted nodes and returns −1 when emitted < n (cycle), matching topo()'s contract; added a pitfalls entry."
+    },
+    {
+      "id": "topological-sort",
+      "field": "complexity (Layers / parallel rounds row)",
+      "problem": "The layers row claims O(V) space, but the template's parallel_rounds builds an adjacency list and in-degree array exactly like topo() — whose row honestly says O(V + E). The two rows of the same template contradict each other.",
+      "fix": "Corrected the layers row space to O(V + E) to match the adjacency-building template."
+    }
+  ],
+  "verified": 77,
+  "rewritten": 25
+}

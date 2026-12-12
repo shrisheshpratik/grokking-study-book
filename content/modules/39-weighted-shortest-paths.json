@@ -1,65 +1,319 @@
 {
-  "num": 39,
-  "id": "weighted-shortest-paths",
-  "title": "Weighted Shortest Paths",
-  "tagline": "Dijkstra for non-negative weights, Bellman–Ford for negatives or stop-limits, Floyd–Warshall for all pairs — pick by weight structure.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["H9", "H10", "H11", "H3"],
-  "sections": [
-    {
-      "h": "Dijkstra: finalized pops and stale entries",
-      "viz": {
-        "type": "graph",
-        "title": "Dijkstra: pops finalize; stale heap entries skipped",
-        "height": 210,
-        "speed": 1600,
-        "frames": [
-          { "nodes": [{ "id": "s", "x": 80, "y": 100, "v": "s", "s": "hl", "lbl": "0", "lc": "gr" }, { "id": "a", "x": 240, "y": 50, "v": "a", "lbl": "2" }, { "id": "b", "x": 240, "y": 150, "v": "b", "lbl": "5" }, { "id": "t", "x": 420, "y": 100, "v": "t", "lbl": "∞" }], "edges": [["s", "a"], ["s", "b"], ["a", "b"], ["a", "t"], ["b", "t"]], "note": "Pop s(0): final. Relax a=2, b=5; push both." },
-          { "nodes": [{ "id": "s", "x": 80, "y": 100, "v": "s", "s": "ok" }, { "id": "a", "x": 240, "y": 50, "v": "a", "s": "hl", "lbl": "2", "lc": "gr" }, { "id": "b", "x": 240, "y": 150, "v": "b", "lbl": "3" }, { "id": "t", "x": 420, "y": 100, "v": "t", "lbl": "9" }], "edges": [["s", "a", "hl"], ["s", "b"], ["a", "b", "hl"], ["a", "t", "hl"], ["b", "t"]], "note": "Pop a(2): final (non-negative weights). Improve b to 3, t to 9; old b=5 entry now STALE in heap." },
-          { "nodes": [{ "id": "s", "x": 80, "y": 100, "v": "s", "s": "ok" }, { "id": "a", "x": 240, "y": 50, "v": "a", "s": "ok" }, { "id": "b", "x": 240, "y": 150, "v": "b", "s": "hl", "lbl": "3", "lc": "gr" }, { "id": "t", "x": 420, "y": 100, "v": "t", "lbl": "4" }], "edges": [["s", "a"], ["s", "b"], ["a", "b"], ["a", "t"], ["b", "t", "hl"]], "note": "Pop b(3): final. Improve t to 4. Stale b=5 pop will be skipped (d > dist[b])." },
-          { "nodes": [{ "id": "s", "x": 80, "y": 100, "v": "s", "s": "ok" }, { "id": "a", "x": 240, "y": 50, "v": "a", "s": "ok" }, { "id": "b", "x": 240, "y": 150, "v": "b", "s": "ok" }, { "id": "t", "x": 420, "y": 100, "v": "t", "s": "hl", "lbl": "4", "lc": "gr" }], "edges": [["s", "a"], ["s", "b"], ["a", "b"], ["a", "t"], ["b", "t"]], "note": "Pop t(4): final. <b>Shortest s→t = 4</b> via s-a-b-t. Popped = finalized; that is the invariant." }
-        ]
-      },
-      "md": "Min-heap of (dist, node). Pop smallest; if dist > recorded, skip (stale). Relax edges: nd = d + w; improve → push. **Popped nodes are final** because all weights ≥ 0: any alternative route through unpopped nodes costs ≥ current d.\n\nVariants that keep the proof:\n- **Minimax path** (Path With Minimum Effort, Swim in Rising Water): relaxation nd = max(d, w); monotone max preserves the argument.\n- **Max probability**: max-heap, nd = d · p (p ≤ 1).\n- **Grid effort**: neighbors implicit; same heap.\n\nComplexity O((V+E) log V) with binary heap; O(E + V log V) with Fibonacci (theory only)."
-    },
-    {
-      "h": "Bellman–Ford and stop-constrained paths",
-      "md": "Relax ALL edges V−1 times; pass i finalizes best paths with ≤ i edges. **Cheapest Flights Within K Stops** = K+1 passes over a SNAPSHOT copy of dist each round (prevents using two edges of the same round). A further improvement on pass V ⇒ negative cycle.\n\nQueue-based SPFA is the practical variant (awareness); worst case same O(VE).\n\n:::trap Snapshot vs in-place\nIn-place relaxation within a round lets a path use more edges than the round allows — the K-stops answer becomes wrong. Copy dist per round.\n:::"
-    },
-    {
-      "h": "Floyd–Warshall and all-pairs",
-      "md": "for k: for i: for j: d[i][j] = min(d[i][j], d[i][k] + d[k][j]). k OUTERMOST = 'allow intermediates ⊆ {0..k}'. O(V³), fine for V ≤ ~400. Handles negative edges (no negative cycles); d[i][i] < 0 detects one. Find-the-city-with-fewest-reachable-neighbors = count finite entries per row within threshold.\n\nTransitive closure (boolean version) answers reachability for all pairs."
-    },
-    {
-      "h": "Decision table and modeling tricks",
-      "md": "| Weights / constraint | Algorithm |\n|---|---|\n| all 1 | BFS |\n| 0/1 | deque BFS |\n| ≥ 0 | Dijkstra |\n| any, no neg cycle | Bellman–Ford |\n| ≤ K edges/stops | K+1 BF passes / layered BFS |\n| all pairs, small V | Floyd–Warshall |\n| minimax / max-prob | Dijkstra with max/· relaxation |\n\nModeling tricks: virtual source/sink (multi-source cheapest), node splitting for node costs, state = (node, stops_left) or (node, fuel) for constrained searches, edge reversal for 'to everyone from one' queries."
-    },
-    {
-      "h": "Implementation hygiene",
-      "md": "heapq with (dist, node) tuples; stale-skip line is mandatory. dist array ∞ init; src 0. Adjacency list of (v, w). For grid minimax, heap entries (effort, r, c). Return max(dist) for network delay (unreachable → −1).\n\nState complexities and the non-negativity assumption aloud; interviewers probe 'what if weights were negative?' — answer Bellman–Ford or reweighting (Johnson awareness)."
-    }
-  ],
-  "template": {
-    "title": "Dijkstra / K-stops BF / Floyd",
-    "src": "import heapq\ndef dijkstra(n, adj, src):\n    dist = [float('inf')] * n; dist[src] = 0\n    h = [(0, src)]\n    while h:\n        d, u = heapq.heappop(h)\n        if d > dist[u]: continue\n        for v, w in adj[u]:\n            if d + w < dist[v]:\n                dist[v] = d + w\n                heapq.heappush(h, (dist[v], v))\n    return dist\n\ndef cheapest_k(n, flights, src, dst, k):\n    dist = [float('inf')] * n; dist[src] = 0\n    for _ in range(k + 1):\n        nd = dist[:]\n        for u, v, w in flights:\n            if dist[u] + w < nd[v]:\n                nd[v] = dist[u] + w\n        dist = nd\n    return dist[dst] if dist[dst] < float('inf') else -1\n\ndef floyd(n, edges):\n    d = [[float('inf')] * n for _ in range(n)]\n    for i in range(n): d[i][i] = 0\n    for u, v, w in edges: d[u][v] = min(d[u][v], w)\n    for k in range(n):\n        for i in range(n):\n            for j in range(n):\n                if d[i][k] + d[k][j] < d[i][j]:\n                    d[i][j] = d[i][k] + d[k][j]\n    return d"
+ "num": 39,
+ "id": "weighted-shortest-paths",
+ "title": "Weighted Shortest Paths",
+ "tagline": "Dijkstra for non-negative weights, Bellman–Ford for negatives or stop-limits, Floyd–Warshall for all pairs — pick by weight structure.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "H9",
+  "H10",
+  "H11",
+  "H3"
+ ],
+ "sections": [
+  {
+   "h": "Dijkstra: finalized pops and stale entries",
+   "viz": {
+    "type": "graph",
+    "title": "Dijkstra: pops finalize; stale heap entries skipped",
+    "height": 210,
+    "speed": 1600,
+    "frames": [
+     {
+      "nodes": [
+       {
+        "id": "s",
+        "x": 80,
+        "y": 100,
+        "v": "s",
+        "s": "hl",
+        "lbl": "0",
+        "lc": "gr"
+       },
+       {
+        "id": "a",
+        "x": 240,
+        "y": 50,
+        "v": "a",
+        "lbl": "2"
+       },
+       {
+        "id": "b",
+        "x": 240,
+        "y": 150,
+        "v": "b",
+        "lbl": "5"
+       },
+       {
+        "id": "t",
+        "x": 420,
+        "y": 100,
+        "v": "t",
+        "lbl": "∞"
+       }
+      ],
+      "edges": [
+       [
+        "s",
+        "a"
+       ],
+       [
+        "s",
+        "b"
+       ],
+       [
+        "a",
+        "b"
+       ],
+       [
+        "a",
+        "t"
+       ],
+       [
+        "b",
+        "t"
+       ]
+      ],
+      "note": "Pop s(0): final. Relax a=2, b=5; push both."
+     },
+     {
+      "nodes": [
+       {
+        "id": "s",
+        "x": 80,
+        "y": 100,
+        "v": "s",
+        "s": "ok"
+       },
+       {
+        "id": "a",
+        "x": 240,
+        "y": 50,
+        "v": "a",
+        "s": "hl",
+        "lbl": "2",
+        "lc": "gr"
+       },
+       {
+        "id": "b",
+        "x": 240,
+        "y": 150,
+        "v": "b",
+        "lbl": "3"
+       },
+       {
+        "id": "t",
+        "x": 420,
+        "y": 100,
+        "v": "t",
+        "lbl": "9"
+       }
+      ],
+      "edges": [
+       [
+        "s",
+        "a",
+        "hl"
+       ],
+       [
+        "s",
+        "b"
+       ],
+       [
+        "a",
+        "b",
+        "hl"
+       ],
+       [
+        "a",
+        "t",
+        "hl"
+       ],
+       [
+        "b",
+        "t"
+       ]
+      ],
+      "note": "Pop a(2): final (non-negative weights). Improve b to 3, t to 9; old b=5 entry now STALE in heap."
+     },
+     {
+      "nodes": [
+       {
+        "id": "s",
+        "x": 80,
+        "y": 100,
+        "v": "s",
+        "s": "ok"
+       },
+       {
+        "id": "a",
+        "x": 240,
+        "y": 50,
+        "v": "a",
+        "s": "ok"
+       },
+       {
+        "id": "b",
+        "x": 240,
+        "y": 150,
+        "v": "b",
+        "s": "hl",
+        "lbl": "3",
+        "lc": "gr"
+       },
+       {
+        "id": "t",
+        "x": 420,
+        "y": 100,
+        "v": "t",
+        "lbl": "4"
+       }
+      ],
+      "edges": [
+       [
+        "s",
+        "a"
+       ],
+       [
+        "s",
+        "b"
+       ],
+       [
+        "a",
+        "b"
+       ],
+       [
+        "a",
+        "t"
+       ],
+       [
+        "b",
+        "t",
+        "hl"
+       ]
+      ],
+      "note": "Pop b(3): final. Improve t to 4. Stale b=5 pop will be skipped (d > dist[b])."
+     },
+     {
+      "nodes": [
+       {
+        "id": "s",
+        "x": 80,
+        "y": 100,
+        "v": "s",
+        "s": "ok"
+       },
+       {
+        "id": "a",
+        "x": 240,
+        "y": 50,
+        "v": "a",
+        "s": "ok"
+       },
+       {
+        "id": "b",
+        "x": 240,
+        "y": 150,
+        "v": "b",
+        "s": "ok"
+       },
+       {
+        "id": "t",
+        "x": 420,
+        "y": 100,
+        "v": "t",
+        "s": "hl",
+        "lbl": "4",
+        "lc": "gr"
+       }
+      ],
+      "edges": [
+       [
+        "s",
+        "a"
+       ],
+       [
+        "s",
+        "b"
+       ],
+       [
+        "a",
+        "b"
+       ],
+       [
+        "a",
+        "t"
+       ],
+       [
+        "b",
+        "t"
+       ]
+      ],
+      "note": "Pop t(4): final. <b>Shortest s→t = 4</b> via s-a-b-t. Popped = finalized; that is the invariant."
+     }
+    ]
+   },
+   "md": "Pip works the toll dispatch desk in the City Map Room, where every street carries a different toll and the cheapest route to each pin is wanted. Ring-by-ring walking fails here: a pin nine tolls away, reached by one direct street, is lit before a pin reached by two cheap streets costing one toll each. So Pip keeps a note with the best toll known so far for every pin, and always settles the pin whose note is smallest among unsettled pins. When a street improves a neighbour's note, Pip replaces the note and files a fresh slip. Try it: direct to A costs 9, but S-to-B costs 1 and B-to-A costs 1, so A settles at 2, not 9. Any rival route to the settled pin must leave through an unsettled pin whose note is no smaller — and tolls never shrink — so no rival can undercut it. Cheaper slips filed earlier may go stale harmlessly and are ignored.\n\n**Invariant:** when the smallest non-stale slip is taken, that pin's recorded toll is final (non-negative tolls only); any older, larger slip for the same pin is stale and skipped.\n\nMin-heap of (dist, node). Pop smallest; if dist > recorded, skip (stale). Relax edges: nd = d + w; improve → push. **Popped nodes are final** because all weights ≥ 0: any alternative route through unpopped nodes costs ≥ current d.\n\nVariants that keep the proof:\n- **Minimax path** (Path With Minimum Effort, Swim in Rising Water): relaxation nd = max(d, w); monotone max preserves the argument.\n- **Max probability**: max-heap, nd = d · p (p ≤ 1).\n- **Grid effort**: neighbors implicit; same heap.\n\nComplexity O((V+E) log V) with binary heap; O(E + V log V) with Fibonacci (theory only)."
   },
-  "complexity": [
-    ["Dijkstra", "O((V+E) log V)", "O(V)"],
-    ["Bellman–Ford / K stops", "O(V·E) / O(K·E)", "O(V)"],
-    ["Floyd–Warshall", "O(V³)", "O(V²)"]
+  {
+   "h": "Bellman–Ford and stop-constrained paths",
+   "md": "Relax ALL edges V−1 times; pass i finalizes best paths with ≤ i edges. **Cheapest Flights Within K Stops** = K+1 passes over a SNAPSHOT copy of dist each round (prevents using two edges of the same round). A further improvement on pass V ⇒ negative cycle.\n\nQueue-based SPFA is the practical variant (awareness); worst case same O(VE).\n\n:::trap Snapshot vs in-place\nIn-place relaxation within a round lets a path use more edges than the round allows — the K-stops answer becomes wrong. Copy dist per round.\n:::"
+  },
+  {
+   "h": "Floyd–Warshall and all-pairs",
+   "md": "Pip first allows no intermediate pins, then permits pin 0 as a stepping-stone, then pins 0 and 1, and so on. Each round can only improve routes through the newly allowed stepping-stone, so after the last pin every best route has had its chance.\n\nfor k: for i: for j: d[i][j] = min(d[i][j], d[i][k] + d[k][j]). k OUTERMOST = 'allow intermediates ⊆ {0..k}'. O(V³); ~400 is native-code guidance — this Python triple loop needs V kept modest (roughly ≤150–200) unless optimized. Handles negative edges (no negative cycles); d[i][i] < 0 detects one. Find-the-city-with-fewest-reachable-neighbors = count finite entries per row within threshold.\n\nTransitive closure (boolean version) answers reachability for all pairs."
+  },
+  {
+   "h": "Decision table and modeling tricks",
+   "md": "| Weights / constraint | Algorithm |\n|---|---|\n| all 1 | BFS |\n| 0/1 | deque BFS |\n| ≥ 0 | Dijkstra |\n| any, no neg cycle | Bellman–Ford |\n| ≤ K edges/stops | K+1 BF passes / layered BFS |\n| all pairs, small V | Floyd–Warshall |\n| minimax / max-prob | Dijkstra with max/· relaxation |\n\nModeling tricks: virtual source/sink (multi-source cheapest), node splitting for node costs, state = (node, stops_left) or (node, fuel) for constrained searches, edge reversal for 'to everyone from one' queries."
+  },
+  {
+   "h": "Implementation hygiene",
+   "md": "heapq with (dist, node) tuples; stale-skip line is mandatory. dist array ∞ init; src 0. Adjacency list of (v, w). For grid minimax, heap entries (effort, r, c). Return max(dist) for network delay (unreachable → −1).\n\nState complexities and the non-negativity assumption aloud; interviewers probe 'what if weights were negative?' — answer Bellman–Ford or reweighting (Johnson awareness)."
+  }
+ ],
+ "template": {
+  "title": "Dijkstra / K-stops BF / Floyd",
+  "src": "import heapq\ndef dijkstra(n, adj, src):\n    dist = [float('inf')] * n; dist[src] = 0\n    h = [(0, src)]\n    while h:\n        d, u = heapq.heappop(h)\n        if d > dist[u]: continue\n        for v, w in adj[u]:\n            if d + w < dist[v]:\n                dist[v] = d + w\n                heapq.heappush(h, (dist[v], v))\n    return dist\n\ndef cheapest_k(n, flights, src, dst, k):\n    dist = [float('inf')] * n; dist[src] = 0\n    for _ in range(k + 1):\n        nd = dist[:]\n        for u, v, w in flights:\n            if dist[u] + w < nd[v]:\n                nd[v] = dist[u] + w\n        dist = nd\n    return dist[dst] if dist[dst] < float('inf') else -1\n\ndef floyd(n, edges):\n    d = [[float('inf')] * n for _ in range(n)]\n    for i in range(n): d[i][i] = 0\n    for u, v, w in edges: d[u][v] = min(d[u][v], w)\n    for k in range(n):\n        for i in range(n):\n            for j in range(n):\n                if d[i][k] + d[k][j] < d[i][j]:\n                    d[i][j] = d[i][k] + d[k][j]\n    return d"
+ },
+ "complexity": [
+  [
+   "Dijkstra",
+   "O((V+E) log V)",
+   "O(V)"
   ],
-  "pitfalls": [
-    "Missing stale-entry skip (reprocessing finalized nodes).",
-    "Dijkstra with negative weights (proof breaks).",
-    "K-stops in-place relaxation (edge-count violation).",
-    "Floyd k loop innermost (wrong intermediate semantics).",
-    "Minimax variant using + instead of max.",
-    "Unreachable nodes left as ∞ in the returned answer."
+  [
+   "Bellman–Ford / K stops",
+   "O(V·E) / O(K·E)",
+   "O(V)"
   ],
-  "selfTest": [
-    { "q": "Why are Dijkstra pops final?", "a": "Non-negative weights: any route to a popped node via still-unpopped nodes costs at least the popped distance." },
-    { "q": "Cheapest Flights K Stops: why copy dist each round?", "a": "Round i must only extend paths of ≤ i−1 edges; in-place updates would chain multiple edges within one round." },
-    { "q": "Path With Minimum Effort: what changes in Dijkstra?", "a": "Relaxation becomes max(d, w) instead of d + w; monotonicity keeps the finalize-on-pop proof." }
-  ],
-  "problems": []
+  [
+   "Floyd–Warshall",
+   "O(V³)",
+   "O(V²)"
+  ]
+ ],
+ "pitfalls": [
+  "Missing stale-entry skip (reprocessing finalized nodes).",
+  "Dijkstra with negative weights (proof breaks).",
+  "K-stops in-place relaxation (edge-count violation).",
+  "Floyd k loop innermost (wrong intermediate semantics).",
+  "Minimax variant using + instead of max.",
+  "Unreachable nodes left as ∞ in the returned answer."
+ ],
+ "selfTest": [
+  {
+   "q": "Why are Dijkstra pops final?",
+   "a": "Non-negative weights: any route to a popped node via still-unpopped nodes costs at least the popped distance."
+  },
+  {
+   "q": "Cheapest Flights K Stops: why copy dist each round?",
+   "a": "Round i must only extend paths of ≤ i−1 edges; in-place updates would chain multiple edges within one round."
+  },
+  {
+   "q": "Path With Minimum Effort: what changes in Dijkstra?",
+   "a": "Relaxation becomes max(d, w) instead of d + w; monotonicity keeps the finalize-on-pop proof."
+  }
+ ],
+ "problems": []
 }

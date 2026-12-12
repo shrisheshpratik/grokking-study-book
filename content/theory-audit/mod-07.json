@@ -1,0 +1,60 @@
+{
+  "issues": [
+    {
+      "id": "prefix-sum",
+      "field": "Prefix sum vs sliding window — choose correctly (md)",
+      "problem": "Kadane stated as 'P[i] − min prefix so far'; if the minimum includes the current prefix, a new minimum scores the empty subarray at 0 and overstates all-negative arrays (e.g. [-5] gives 0 instead of -5). Same section also says prefix-hash answers only 'how many / does any exist', contradicting the Variants section where prefix-hash (first-index map) answers longest-with-sum-k.",
+      "fix": "Rewrote the section: Kadane is current prefix minus the smallest strictly earlier prefix; noted prefix-hash also answers longest exact-sum via first indices."
+    },
+    {
+      "id": "prefix-sum",
+      "field": "template",
+      "problem": "Template title is 'Count / longest / difference / 2-D' but src contained no 2-D implementation, despite the Variants section teaching the 2-D formula.",
+      "fix": "Appended tested build2d/rect_sum (inclusive corners) to the template src; title now matches contents."
+    },
+    {
+      "id": "ordered-set",
+      "field": "The gap hash maps and re-sorting leave (md)",
+      "problem": "Claimed a balanced BST / skip list / B-tree gives O(log n) rank and kth. A plain balanced BST (e.g. std::set) has no subtree sizes and cannot answer rank/kth in O(log n); augmentation is required (cf. CP4: 'augment balanced BST').",
+      "fix": "Qualified the claim to augmented balanced BST (order-statistics tree) / skip list with width links / B-tree with block counts / SortedList, and added an invariant paragraph stating the stored-count requirement."
+    },
+    {
+      "id": "ordered-set",
+      "field": "Operations and their meanings (md)",
+      "problem": "range count(l, r) given as rank(r+1) − rank(l) with rank(x) = count < x. This identity holds only for integer keys; for fractional keys (e.g. timestamps) rank(r+1) overcounts values in (r, r+1). kth(k) also left 0- vs 1-based ambiguous.",
+      "fix": "Replaced with rank_le(r) − rank(l), noting the rank(r+1) form is the integer-keys special case; defined kth(k) as 0-based (kth(0) = minimum)."
+    },
+    {
+      "id": "segment-tree",
+      "field": "Structure and the canonical decomposition (md/viz)",
+      "problem": "The viz for query [1,5) consumes node '4-5' as fully covered, but that node contains index 5, which lies outside the half-open query — the stated canonical set {1, 2-3, 4-5} tiles [1,6), not [1,5). (Template query code itself is correct for [l,r).)",
+      "fix": "First-section md now states the half-open convention explicitly and the correct tiling for [1,5): leaf 1, node 2-3, leaf 4; added invariant/why/complexity paragraph. Viz frame itself is outside the patch schema and should be corrected to match."
+    },
+    {
+      "id": "fenwick-tree",
+      "field": "Implementation hygiene (md)",
+      "problem": "'Build in O(n) by propagating each t[i] to parent(i) once (or n adds)' presents n point adds as an equivalent O(n) build; n adds cost O(n log n).",
+      "fix": "Rewrote the bullet: linear propagation is the O(n) build; n adds are correct but O(n log n)."
+    },
+    {
+      "id": "graph-dfs",
+      "field": "Low-link: bridges and articulation points (md)",
+      "problem": "'Min steps to disconnect = 1 if bridge/articulation exists else 2 (n>2)' conflates edge and vertex removal and is false for dense graphs: e.g. K4 has no bridge or articulation, yet removing any 2 edges or 2 vertices leaves it connected (edge-connectivity of K_n is n−1, not 2). An articulation point alone also does not imply a bridge (figure-eight graph).",
+      "fix": "Replaced with separate statements: min edge removals = 1 iff a bridge exists (otherwise edge-connectivity λ ≥ 2, unbounded above); min vertex removals = 1 iff an articulation point exists (κ general)."
+    },
+    {
+      "id": "graph-dfs",
+      "field": "pitfalls",
+      "problem": "Bridge-test pitfall was garbled/unresolved editorialising ('misses nothing? wrong: ...'), obscuring that using ≥ falsely reports a bridge when low[v] == disc[u].",
+      "fix": "Rewrote the pitfall: low[v] == disc[u] means the subtree reaches u itself, so (u,v) is not a bridge and ≥ falsely reports one."
+    },
+    {
+      "id": "graph-dfs",
+      "field": "template",
+      "problem": "has_cycle_directed expects adj[u] = plain neighbors while bridges expects adj[u] = (neighbor, edge_id) pairs; nothing in the template labelled the two different adjacency encodings, so reusing one adjacency for both fails.",
+      "fix": "Added a header comment to the template src stating each function's expected adjacency format. Code otherwise verified unchanged."
+    }
+  ],
+  "verified": 36,
+  "rewritten": 5
+}

@@ -1,0 +1,36 @@
+{
+ "issues": [
+  {
+   "id": "H3",
+   "field": "md",
+   "problem": "Invariant states dist is 'set once, never improved' for BFS generally, but in 0-1 BFS a tentative distance can be improved before the node is popped (verified: S->A cost 1, then S->B cost 0, B->A cost 0 improves A to 0). Only a popped distance is final.",
+   "fix": "Split the invariant: plain BFS sets dist once at discovery; 0-1 BFS may improve tentative dist in the deque, stale entries are skipped, and a popped distance is final."
+  },
+  {
+   "id": "H4",
+   "field": "md",
+   "problem": "'Stop when they intersect' / 'first intersection gives the optimal distance' is unsafe as stated: stopping mid-level at the first generated meeting node can return a meeting whose d1+d2 sum is not the smallest, since several meetings found in the same level have different sums.",
+   "fix": "Expand the smaller frontier by whole levels, evaluate all meetings at a level boundary, keep the minimum d1+d2, and stop only when the level-boundary depth test shows no unexplored meeting can beat that best sum."
+  },
+  {
+   "id": "H4",
+   "field": "examples",
+   "problem": "The Word Ladder example code implements plain unidirectional BFS (single queue and seen set, no backward frontier), while its walk and why fields describe bidirectional smaller-frontier search and claim the b^d -> 2*b^(d/2) gain for that code.",
+   "fix": "Replace the example with a true bidirectional implementation (two visited maps, expand the smaller frontier by levels, minimum meeting sum), or relabel walk/why as a plain-BFS illustration whose bound is the plain generation bound."
+  },
+  {
+   "id": "H15",
+   "field": "md",
+   "problem": "Claims a directed Euler path exists iff degree balance holds (necessary and sufficient), omitting connectivity. Two disjoint balanced cycles satisfy balance but admit no single trail using all edges (verified: JFK<->A plus X<->Y, Hierholzer from JFK returns only JFK-A-JFK). The Algorithm Design Manual requires the graph to be connected in addition to the degree conditions.",
+   "fix": "Add the condition that every vertex with nonzero degree lies in a single weakly connected component of the underlying undirected graph, in both the mechanism paragraph and the classroom notes."
+  },
+  {
+   "id": "H15",
+   "field": "complexity",
+   "problem": "Pattern complexity states O(E) time, but the headline lexicographic itinerary (Reconstruct Itinerary) sorts tickets/adjacency and its own example states O(E log E); sorting dominates the linear Hierholzer traversal.",
+   "fix": "State O(V+E) traversal time and O(E log E) when sorting is required for the lexicographically smallest itinerary."
+  }
+ ],
+ "verified": 16,
+ "rewritten": 16
+}

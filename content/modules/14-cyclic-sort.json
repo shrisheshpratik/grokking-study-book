@@ -1,60 +1,157 @@
 {
-  "num": 14,
-  "id": "cyclic-sort",
-  "title": "Cyclic Sort",
-  "tagline": "When values ARE indices (1..n / 0..n), the array becomes its own hash table: swap each value home, then read the mismatches.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["A13", "J1"],
-  "sections": [
-    {
-      "h": "The idea: value → home index",
-      "md": "If the array holds a permutation-ish multiset of 1..n (or 0..n), value v belongs at index v−1 (or v). Repeatedly swap a misplaced value to its home until the current slot is correct or holds something out of range. Every successful swap puts ONE value permanently home, so total swaps ≤ n → **O(n) time, O(1) space** — better than sorting and cheaper than a hash set.\n\nAfter placement, the mismatches tell the whole story: index i holding wrong value ⇒ i+1 is missing and a[i] is the duplicate (or the corrupt pair)."
-    },
-    {
-      "h": "The loop and its two guards",
-      "md": "```python\ni = 0\nwhile i < n:\n    j = a[i] - 1                 # home of a[i]\n    if 0 <= j < n and a[i] != a[j]:\n        a[i], a[j] = a[j], a[i]  # send it home; DON'T advance i\n    else:\n        i += 1\n```\nGuard 1 (`0 <= j < n`): out-of-range values (0 in a 1..n problem, n+1, negatives) have no home — leave them and advance. Guard 2 (`a[i] != a[j]`): the home already holds the same value (a duplicate) — swapping would loop forever; advance instead.\n\n**Not advancing i after a swap** is essential: the value swapped in is unexamined.",
-      "viz": {
-        "type": "array",
-        "title": "Cyclic sort of [3,1,2,5,4] (values 1..5)",
-        "height": 150,
-        "speed": 1300,
-        "frames": [
-          { "cells": [3, 1, 2, 5, 4], "hl": [0], "note": "i=0: a[0]=3, home=2. a[2]=2 ≠ 3 → swap." },
-          { "cells": [2, 1, 3, 5, 4], "hl": [0], "ok": [2], "note": "3 is home. i stays 0: a[0]=2, home=1 → swap." },
-          { "cells": [1, 2, 3, 5, 4], "hl": [0], "ok": [1, 2], "note": "a[0]=1, home=0 → correct, i→1… slot 1 also correct, i→2, i→3." },
-          { "cells": [1, 2, 3, 5, 4], "hl": [3], "ok": [0, 1, 2], "note": "i=3: a[3]=5, home=4 → swap." },
-          { "cells": [1, 2, 3, 4, 5], "ok": [0, 1, 2, 3, 4], "note": "All home. 4 swaps ≤ n. Now mismatches (if any) reveal missing/duplicate." }
-        ]
-      }
-    },
-    {
-      "h": "The problem family it unlocks",
-      "md": "- **Missing Number (0..n)**: cyclic-place, then first index i with a[i] != i ⇒ i missing; if none, n missing. (XOR or sum formula also work — know all three.)\n- **Find All Duplicates / Find the Duplicate**: after placement, slots where a[i] != i+1 hold duplicates a[i]; missing = i+1.\n- **Set Mismatch / Corrupt Pair**: exactly one such slot gives (duplicate, missing).\n- **First Missing Positive**: values outside 1..n are parked as 'no home'; first slot i with a[i] != i+1 ⇒ i+1.\n- **Find All Numbers Disappeared**: same scan, collect all mismatch indices.\n\n:::idea Recognition trigger\n'Array of n integers containing values in [1, n] (or [0, n])' + 'find missing/duplicate' + O(1) space ⇒ cyclic sort, almost always.\n:::"
-    },
-    {
-      "h": "Relation to in-place marking and XOR",
-      "md": "Cyclic sort is one of three 'index-as-hash' tricks:\n1. **Cyclic placement** (this module) — permutes values home; works with duplicates and gives both missing and duplicate.\n2. **Sign marking / index offsetting** — negate a[|v|−1] to mark presence; read signs afterwards. Needs values in range and destroys signs (restore if required).\n3. **XOR / sum identities** (J1) — O(1) space without touching the array; best for single missing/duplicate, not 'find all'.\n\nPick by what the question asks: all missing ⇒ placement or marking; one missing with read-only array ⇒ XOR or Floyd (A4)."
-    }
-  ],
-  "template": {
-    "title": "Placement + mismatch scan",
-    "src": "def cyclic_sort(a):\n    i = 0\n    while i < len(a):\n        j = a[i] - 1\n        if 0 <= j < len(a) and a[i] != a[j]:\n            a[i], a[j] = a[j], a[i]\n        else:\n            i += 1\n    return a\n\ndef find_corrupt_pair(a):\n    cyclic_sort(a)\n    for i, v in enumerate(a):\n        if v != i + 1:\n            return [v, i + 1]      # [duplicate, missing]\n    return []"
+ "num": 14,
+ "id": "cyclic-sort",
+ "title": "Cyclic Sort",
+ "tagline": "When values ARE indices (1..n / 0..n), the array becomes its own hash table: swap each value home, then read the mismatches.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "A13",
+  "J1"
+ ],
+ "sections": [
+  {
+   "h": "The idea: value → home index",
+   "md": "Pip is cataloguing returned books in the Grand Library, where shelves are numbered 1 to 5 and every book belongs on the shelf matching its number. A first pass that hunts through all five shelves for each of five books takes 25 checks, and a hundred books would take 10,000. Then Pip sees that the book's own number is its address: book 3 goes to shelf 3, so Pip swaps it straight home and examines the book that lands in Pip's hand next, without advancing. Each swap parks one book permanently, so five books need at most five swaps. Try 3, 1, 2, 5, 4: swapping 3 home brings 2, swapping 2 home brings 1, and the shelf fills in four moves. A second copy of a number finds its shelf already occupied, stays behind, and exposes the missing number.\n\nIf the array holds a permutation-ish multiset of 1..n (or 0..n), value v belongs at index v−1 (or v). Repeatedly swap a misplaced value to its home until the current slot is correct or holds something out of range. Every successful swap puts ONE value permanently home, so total swaps ≤ n → **O(n) time, O(1) space** — better than sorting and cheaper than a hash set.\n\nAfter placement, the mismatches tell the whole story: index i holding wrong value ⇒ i+1 is missing and a[i] is the duplicate (or the corrupt pair).\n\n**Invariant:** every index that already holds its home value is never touched again; each swap increases the number of permanently homed values by exactly one (its destination).\n\n**Why it works / complexity:** the value itself encodes its address, so swapping a value home is progress that cannot be undone by later steps — at most n swaps plus at most n pointer advances gives O(n) time and O(1) extra space. **Classroom notes:** this needs the 'values are (near-)indices' shape (permutation-ish 1..n or 0..n); duplicates and out-of-range values are parked by the guards rather than homed, and the array is mutated."
   },
-  "complexity": [
-    ["Placement", "O(n) (each swap homes one value)", "O(1)"],
-    ["Mismatch scan", "O(n)", "O(1)"]
+  {
+   "h": "The loop and its two guards",
+   "md": "The librarian shows Pip the two moments to stop swapping: a book whose number has no shelf, and a book whose shelf already holds its twin. Both guards are what keep the reshelving from spinning forever.\n\n```python\ni = 0\nwhile i < n:\n    j = a[i] - 1                 # home of a[i]\n    if 0 <= j < n and a[i] != a[j]:\n        a[i], a[j] = a[j], a[i]  # send it home; DON'T advance i\n    else:\n        i += 1\n```\nGuard 1 (`0 <= j < n`): out-of-range values (0 in a 1..n problem, n+1, negatives) have no home — leave them and advance. Guard 2 (`a[i] != a[j]`): the home already holds the same value (a duplicate) — swapping would loop forever; advance instead.\n\n**Not advancing i after a swap** is essential: the value swapped in is unexamined.\n\n**Invariant:** all indices before pointer i are final (correctly homed, a duplicate-parked slot, or an out-of-range value with no home); the value at a[i] after a swap is unexamined.\n\n**Why it works / complexity:** guard 1 parks values with no home index; guard 2 parks a value whose home already holds an identical value — without it the same pair would swap forever. Each iteration either homes one value (≤ n total) or advances i (≤ n total): O(n) time, O(1) space. **Classroom notes:** do not advance i after a swap; use home `v−1` for 1-based ranges and `v` for 0-based ranges — when home equals i, the equality guard advances instead of looping.",
+   "viz": {
+    "type": "array",
+    "title": "Cyclic sort of [3,1,2,5,4] (values 1..5)",
+    "height": 150,
+    "speed": 1300,
+    "frames": [
+     {
+      "cells": [
+       3,
+       1,
+       2,
+       5,
+       4
+      ],
+      "hl": [
+       0
+      ],
+      "note": "i=0: a[0]=3, home=2. a[2]=2 ≠ 3 → swap."
+     },
+     {
+      "cells": [
+       2,
+       1,
+       3,
+       5,
+       4
+      ],
+      "hl": [
+       0
+      ],
+      "ok": [
+       2
+      ],
+      "note": "3 is home. i stays 0: a[0]=2, home=1 → swap."
+     },
+     {
+      "cells": [
+       1,
+       2,
+       3,
+       5,
+       4
+      ],
+      "hl": [
+       0
+      ],
+      "ok": [
+       1,
+       2
+      ],
+      "note": "a[0]=1, home=0 → correct, i→1… slot 1 also correct, i→2, i→3."
+     },
+     {
+      "cells": [
+       1,
+       2,
+       3,
+       5,
+       4
+      ],
+      "hl": [
+       3
+      ],
+      "ok": [
+       0,
+       1,
+       2
+      ],
+      "note": "i=3: a[3]=5, home=4 → swap."
+     },
+     {
+      "cells": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "ok": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "note": "All home. 4 swaps ≤ n. Now mismatches (if any) reveal missing/duplicate."
+     }
+    ]
+   }
+  },
+  {
+   "h": "The problem family it unlocks",
+   "md": "Once every book is home, the gaps on the shelf tell the story at a glance. A wrong book in a numbered slot names both the intruder and the missing volume.\n\n- **Missing Number (0..n)**: cyclic-place, then first index i with a[i] != i ⇒ i missing; if none, n missing. (XOR or sum formula also work — know all three.)\n- **Find All Duplicates**: after placement (length n, values 1..n), slots where a[i] != i+1 hold duplicates a[i], and their expected values i+1 are missing.\n- **Find the Duplicate (single)**: for the length-(n+1), values-1..n shape, report the duplicated value from a mismatch slot; there is no in-range missing value to report.\n- **Set Mismatch / Corrupt Pair**: exactly one such slot gives (duplicate, missing).\n- **First Missing Positive**: values outside 1..n are parked as 'no home'; first slot i with a[i] != i+1 ⇒ i+1.\n- **Find All Numbers Disappeared**: same scan, collect all mismatch indices.\n\n:::idea Recognition trigger\n'Array of n integers containing values in [1, n] (or [0, n])' + 'find missing/duplicate' + O(1) space ⇒ cyclic sort, almost always.\n:::\n\n**Invariant:** after placement, slot i holds its expected value iff that value is present (under the problem's length/range shape); a mismatch slot's expected value is missing and its occupant is a duplicate.\n\n**Why it works / complexity:** with n slots and values drawn from an n-sized range, a duplicated value necessarily evicts exactly the missing one (pigeonhole) — one placement pass plus one scan reads off every missing/duplicate pair in O(n) time and O(1) extra space. **Classroom notes:** shapes differ per problem — Missing Number has length n with values 0..n (value n is parked out of range; if no mismatch exists, n is missing); Find the Duplicate has length n+1 with values 1..n, so there is no in-range missing value to report; First Missing Positive answers n+1 when every slot matches."
+  },
+  {
+   "h": "Relation to in-place marking and XOR",
+   "md": "Two other librarians work the same shelves differently — one stamps a presence mark under each shelf, the other adds shelf numbers into a running total. Pip picks by whether the shelves may be disturbed.\n\nCyclic sort is one of three 'index-as-hash' tricks:\n1. **Cyclic placement** (this module) — permutes values home; works with duplicates and gives both missing and duplicate.\n2. **Sign marking / index offsetting** — negate a[|v|−1] to mark presence; read signs afterwards. Needs values in range and destroys signs (restore if required).\n3. **XOR / sum identities** (J1) — O(1) space without touching the array; best for single missing/duplicate, not 'find all'.\n\nPick by what the question asks: all missing ⇒ placement or marking; one missing with read-only array ⇒ XOR or Floyd (A4).\n\n**Invariant:** all three methods encode 'value v is present' in index v (cyclic placement: a[v−1] == v; marking: a[|v|−1] < 0; XOR: the running XOR of indices and values).\n\n**Why it works / complexity:** each is O(n) time with O(1) extra space, but they differ in mutation and output: placement and marking give *all* missing/duplicate values yet permute or sign-flip the array, while XOR/sum identities leave the array untouched and suit a single missing/duplicate. **Classroom notes:** marking destroys original signs (restore them if the caller needs the array intact, and mind value 0); cyclic sort is never the choice for a read-only array — use XOR, the sum formula, or Floyd on the value graph there."
+  }
+ ],
+ "template": {
+  "title": "Placement + mismatch scan",
+  "src": "def cyclic_sort(a):\n    i = 0\n    while i < len(a):\n        j = a[i] - 1\n        if 0 <= j < len(a) and a[i] != a[j]:\n            a[i], a[j] = a[j], a[i]\n        else:\n            i += 1\n    return a\n\ndef find_corrupt_pair(a):\n    cyclic_sort(a)\n    for i, v in enumerate(a):\n        if v != i + 1:\n            return [v, i + 1]      # [duplicate, missing]\n    return []"
+ },
+ "complexity": [
+  [
+   "Placement",
+   "O(n) (each swap homes one value)",
+   "O(1)"
   ],
-  "pitfalls": [
-    "Advancing i after a swap (the incoming value is unexamined).",
-    "Missing the a[i] != a[j] guard → infinite swap loop on duplicates.",
-    "Wrong home offset (v vs v−1) for 0-based vs 1-based value ranges.",
-    "Assuming input is a clean permutation when duplicates/out-of-range values exist.",
-    "Using cyclic sort when the array must stay unchanged (it permutes!) — use XOR/marking-with-restore instead."
-  ],
-  "selfTest": [
-    { "q": "Why is cyclic sort O(n) despite the nested-looking while?", "a": "Each successful swap places one value permanently at its home; at most n such swaps exist, plus ≤ n advances of i." },
-    { "q": "After placement, a[2] == 5 in a 1..5 array with one duplicate — what do you know?", "a": "Value 3 is missing and 5 is duplicated (slot index 2 expects 3)." },
-    { "q": "Read-only array, one missing number in 0..n, O(1) space — cyclic sort?", "a": "No: it mutates. Use XOR of indices and values, or the sum formula, or Floyd on the value-graph." }
-  ],
-  "problems": []
+  [
+   "Mismatch scan",
+   "O(n)",
+   "O(1)"
+  ]
+ ],
+ "pitfalls": [
+  "Advancing i after a swap (the incoming value is unexamined).",
+  "Missing the a[i] != a[j] guard → infinite swap loop on duplicates.",
+  "Wrong home offset (v vs v−1) for 0-based vs 1-based value ranges.",
+  "Assuming input is a clean permutation when duplicates/out-of-range values exist.",
+  "Using cyclic sort when the array must stay unchanged (it permutes!) — use XOR/marking-with-restore instead.",
+  "Confusing length-n missing-value shapes with the length-(n+1) Find-the-Duplicate shape: the latter has no missing value in 1..n to report."
+ ],
+ "selfTest": [
+  {
+   "q": "Why is cyclic sort O(n) despite the nested-looking while?",
+   "a": "Each successful swap places one value permanently at its home; at most n such swaps exist, plus ≤ n advances of i."
+  },
+  {
+   "q": "After placement, a[2] == 5 in a 1..5 array with one duplicate — what do you know?",
+   "a": "Value 3 is missing and 5 is duplicated (slot index 2 expects 3)."
+  },
+  {
+   "q": "Read-only array, one missing number in 0..n, O(1) space — cyclic sort?",
+   "a": "No: it mutates. Use XOR of indices and values, or the sum formula, or Floyd on the value-graph."
+  }
+ ],
+ "problems": []
 }

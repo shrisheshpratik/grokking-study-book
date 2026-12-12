@@ -1,65 +1,331 @@
 {
-  "num": 36,
-  "id": "graph-bfs",
-  "title": "Graph Breadth-First Search",
-  "tagline": "Layers are distances: first visit is shortest in unweighted graphs; seed all sources at once for multi-source problems.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["H3", "H4", "H6"],
-  "sections": [
-    {
-      "h": "The distance invariant",
-      "md": "BFS visits nodes in non-decreasing distance from the source; the FIRST time a node is reached is via a shortest path (unweighted). Mark visited at ENQUEUE. The queue holds at most two adjacent layers at any moment.\n\nVariants that keep the invariant:\n- **Multi-source**: seed every source at distance 0 (rotting oranges, 01 matrix, walls-and-gates).\n- **0-1 BFS**: deque; 0-weight edges push front, 1-weight push back — order stays non-decreasing.\n- **Bidirectional (H4)**: two frontiers, expand the smaller, stop at intersection.\n- **Layer-counted BFS**: process len(q) snapshots when the answer is 'number of rounds/levels'."
-    },
-    {
-      "h": "Multi-source and reverse thinking",
-      "viz": {
-        "type": "grid",
-        "title": "Rotting oranges: seed ALL sources at t=0",
-        "height": 240,
-        "speed": 1600,
-        "frames": [
-          { "rows": [[{ "v": 2, "s": "hl" }, 1, 1, 1], [1, 1, 0, 1], [1, 0, 1, 1], [1, 1, 1, { "v": 2, "s": "hl" }]], "labels": [{ "t": "t=0: two rotten seeds enqueued together", "y": 14 }], "note": "Multi-source: both rotten cells start at distance 0." },
-          { "rows": [[{ "v": 2, "s": "ok" }, { "v": 2, "s": "hl" }, 1, 1], [{ "v": 2, "s": "hl" }, 1, 0, 1], [1, 0, 1, { "v": 2, "s": "hl" }], [1, 1, { "v": 2, "s": "hl" }, { "v": 2, "s": "ok" }]], "labels": [{ "t": "t=1: frontier spreads one layer", "y": 14 }], "note": "Each BFS layer = one minute; queue holds ≤2 adjacent layers." },
-          { "rows": [[{ "v": 2, "s": "ok" }, { "v": 2, "s": "ok" }, { "v": 2, "s": "hl" }, 1], [{ "v": 2, "s": "ok" }, { "v": 2, "s": "hl" }, 0, { "v": 2, "s": "hl" }], [{ "v": 2, "s": "hl" }, 0, { "v": 2, "s": "hl" }, { "v": 2, "s": "ok" }], [{ "v": 2, "s": "hl" }, { "v": 2, "s": "ok" }, { "v": 2, "s": "ok" }, { "v": 2, "s": "ok" }]], "labels": [{ "t": "t=2: wavefronts meet", "y": 14 }], "note": "Distances = min over sources automatically." },
-          { "rows": [[{ "v": 2, "s": "ok" }, { "v": 2, "s": "ok" }, { "v": 2, "s": "ok" }, { "v": 2, "s": "hl" }], [{ "v": 2, "s": "ok" }, { "v": 2, "s": "ok" }, 0, { "v": 2, "s": "ok" }], [{ "v": 2, "s": "ok" }, 0, { "v": 2, "s": "ok" }, { "v": 2, "s": "ok" }], [{ "v": 2, "s": "ok" }, { "v": 2, "s": "ok" }, { "v": 2, "s": "ok" }, { "v": 2, "s": "ok" }]], "labels": [{ "t": "t=3: last fresh cell rots → answer 3", "y": 14 }], "note": "Leftover fresh ⇒ −1. One BFS, O(mn) — not one BFS per cell." }
-        ]
-      },
-      "md": "Rotting Oranges: seed all rotten at t=0; last layer processed = minutes; leftover fresh = −1. 01 Matrix / Walls and Gates: seed zeros/gates; distances propagate outward. Pacific Atlantic (H6): seed from OCEANS inward instead of testing each cell outward — reverse the direction of the question.\n\n:::idea Reverse the sources\nIf the question asks 'for every cell, distance to nearest X', seed all X and run ONE BFS — not one BFS per cell.\n:::"
-    },
-    {
-      "h": "Shortest path flavors and when BFS fails",
-      "md": "- Unweighted edges → BFS.\n- Weights 0/1 → deque BFS.\n- General non-negative weights → Dijkstra (H9): BFS's 'first visit is best' breaks when a later path can be cheaper.\n- Negative weights → Bellman–Ford (H10).\n- 'At most K stops' → layer-limited BFS / Bellman–Ford passes (H10).\n- Grid with diagonals or 8-neighbors: still BFS if uniform cost.\n\nState the weight structure before choosing; it is the whole decision."
-    },
-    {
-      "h": "BFS on implicit state graphs",
-      "md": "Word ladder, open lock, sliding puzzle: nodes = configurations, edges = legal moves (H5). BFS depth = fewest moves.Visited set of encoded states prevents cycles. Bidirectional BFS cuts b^d to 2·b^(d/2) when both ends known and moves reversible.\n\nBus Routes: state = bus LINE (not stop); transfer count = layers − 1. Minimum Knight Moves: coordinates with symmetry pruning; BFS on infinite board bounded by target distance."
-    },
-    {
-      "h": "Implementation hygiene",
-      "md": "deque, not list.pop(0). dist dict/array initialized −1/∞; set at enqueue. For grids, encode (r,c) as tuple or r*C+c int. Snapshot loops for layer answers. Memory O(V) worst (wide graphs); DFS alternative when only reachability needed and width huge.\n\nEarly exit: return as soon as target dequeued (its distance is final at enqueue, so returning at enqueue is also safe)."
-    }
-  ],
-  "template": {
-    "title": "Multi-source / 0-1 BFS / layer count",
-    "src": "from collections import deque\ndef multi_source(grid, sources):\n    R, C = len(grid), len(grid[0])\n    dist = [[-1] * C for _ in range(R)]\n    q = deque()\n    for r, c in sources:\n        dist[r][c] = 0; q.append((r, c))\n    while q:\n        r, c = q.popleft()\n        for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)):\n            nr, nc = r+dr, c+dc\n            if 0 <= nr < R and 0 <= nc < C and dist[nr][nc] == -1:\n                dist[nr][nc] = dist[r][c] + 1\n                q.append((nr, nc))\n    return dist\n\ndef zero_one_bfs(n, adj, src):\n    dist = [float('inf')] * n; dist[src] = 0\n    dq = deque([src])\n    while dq:\n        u = dq.popleft()\n        for v, w in adj[u]:\n            if dist[u] + w < dist[v]:\n                dist[v] = dist[u] + w\n                dq.appendleft(v) if w == 0 else dq.append(v)\n    return dist"
+ "num": 36,
+ "id": "graph-bfs",
+ "title": "Graph Breadth-First Search",
+ "tagline": "Layers are distances: first visit is shortest in unweighted graphs; seed all sources at once for multi-source problems.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "H3",
+  "H4",
+  "H6"
+ ],
+ "sections": [
+  {
+   "h": "The distance invariant",
+   "md": "Pip stands in the City Map Room before a wall map where every street between pins costs exactly one minute, and the parcel must reach the far pin before sunrise. Pip's first instinct is to try every possible route, but on a map of twenty pins that means juggling hundreds of routes by hand. Then Pip notices the rings: all pins one minute away form the first ring, and every pin in the next ring is reached by stepping from that ring. So Pip queues the start pin, uncovers its neighbours, then uncovers their neighbours, never revisiting a pin. On a tiny map, start S beside A and B, with C beyond A and D beyond B, C and D light up at exactly two minutes, because no one-minute route to them exists. Walking ring by ring, the first lighting is always the cheapest, and each pin is lit once.\n\n**Invariant:** pins leave the queue in non-decreasing distance (the number of streets from the source); the distance written when a pin is first queued is final, because any shorter route would have lit it in an earlier ring.\n\nBFS visits nodes in non-decreasing distance from the source; the FIRST time a node is reached is via a shortest path (unweighted). Mark visited at ENQUEUE. The queue holds at most two adjacent layers at any moment.\n\nVariants that keep the invariant:\n- **Multi-source**: seed every source at distance 0 (rotting oranges, 01 matrix, walls-and-gates).\n- **0-1 BFS**: deque; 0-weight edges push front, 1-weight push back — order stays non-decreasing.\n- **Bidirectional (H4)**: two frontiers, expand the smaller; keep the best meeting route found (check frontier-crossing edges too, not only a shared pin) and stop only when the two frontier depths together cannot beat it.\n- **Layer-counted BFS**: process len(q) snapshots when the answer is 'number of rounds/levels'."
   },
-  "complexity": [
-    ["BFS / multi-source", "O(V + E)", "O(V)"],
-    ["0-1 BFS", "O(V + E)", "O(V)"],
-    ["Bidirectional", "O(b^(d/2))", "O(b^(d/2))"]
+  {
+   "h": "Multi-source and reverse thinking",
+   "viz": {
+    "type": "grid",
+    "title": "Rotting oranges: seed ALL sources at t=0",
+    "height": 240,
+    "speed": 1600,
+    "frames": [
+     {
+      "rows": [
+       [
+        {
+         "v": 2,
+         "s": "hl"
+        },
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        1,
+        1
+       ],
+       [
+        1,
+        1,
+        1,
+        {
+         "v": 2,
+         "s": "hl"
+        }
+       ]
+      ],
+      "labels": [
+       {
+        "t": "t=0: two rotten seeds enqueued together",
+        "y": 14
+       }
+      ],
+      "note": "Multi-source: both rotten cells start at distance 0."
+     },
+     {
+      "rows": [
+       [
+        {
+         "v": 2,
+         "s": "ok"
+        },
+        {
+         "v": 2,
+         "s": "hl"
+        },
+        1,
+        1
+       ],
+       [
+        {
+         "v": 2,
+         "s": "hl"
+        },
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        1,
+        {
+         "v": 2,
+         "s": "hl"
+        }
+       ],
+       [
+        1,
+        1,
+        {
+         "v": 2,
+         "s": "hl"
+        },
+        {
+         "v": 2,
+         "s": "ok"
+        }
+       ]
+      ],
+      "labels": [
+       {
+        "t": "t=1: frontier spreads one layer",
+        "y": 14
+       }
+      ],
+      "note": "Each BFS layer = one minute; queue holds ≤2 adjacent layers."
+     },
+     {
+      "rows": [
+       [
+        {
+         "v": 2,
+         "s": "ok"
+        },
+        {
+         "v": 2,
+         "s": "ok"
+        },
+        {
+         "v": 2,
+         "s": "hl"
+        },
+        1
+       ],
+       [
+        {
+         "v": 2,
+         "s": "ok"
+        },
+        {
+         "v": 2,
+         "s": "hl"
+        },
+        0,
+        {
+         "v": 2,
+         "s": "hl"
+        }
+       ],
+       [
+        {
+         "v": 2,
+         "s": "hl"
+        },
+        0,
+        {
+         "v": 2,
+         "s": "hl"
+        },
+        {
+         "v": 2,
+         "s": "ok"
+        }
+       ],
+       [
+        {
+         "v": 2,
+         "s": "hl"
+        },
+        {
+         "v": 2,
+         "s": "ok"
+        },
+        {
+         "v": 2,
+         "s": "ok"
+        },
+        {
+         "v": 2,
+         "s": "ok"
+        }
+       ]
+      ],
+      "labels": [
+       {
+        "t": "t=2: wavefronts meet",
+        "y": 14
+       }
+      ],
+      "note": "Distances = min over sources automatically."
+     },
+     {
+      "rows": [
+       [
+        {
+         "v": 2,
+         "s": "ok"
+        },
+        {
+         "v": 2,
+         "s": "ok"
+        },
+        {
+         "v": 2,
+         "s": "ok"
+        },
+        {
+         "v": 2,
+         "s": "hl"
+        }
+       ],
+       [
+        {
+         "v": 2,
+         "s": "ok"
+        },
+        {
+         "v": 2,
+         "s": "ok"
+        },
+        0,
+        {
+         "v": 2,
+         "s": "ok"
+        }
+       ],
+       [
+        {
+         "v": 2,
+         "s": "ok"
+        },
+        0,
+        {
+         "v": 2,
+         "s": "ok"
+        },
+        {
+         "v": 2,
+         "s": "ok"
+        }
+       ],
+       [
+        {
+         "v": 2,
+         "s": "ok"
+        },
+        {
+         "v": 2,
+         "s": "ok"
+        },
+        {
+         "v": 2,
+         "s": "ok"
+        },
+        {
+         "v": 2,
+         "s": "ok"
+        }
+       ]
+      ],
+      "labels": [
+       {
+        "t": "t=3: last fresh cell rots → answer 3",
+        "y": 14
+       }
+      ],
+      "note": "Leftover fresh ⇒ −1. One BFS, O(mn) — not one BFS per cell."
+     }
+    ]
+   },
+   "md": "Rotting Oranges: seed all rotten at t=0; last layer processed = minutes; leftover fresh = −1. 01 Matrix / Walls and Gates: seed zeros/gates; distances propagate outward. Pacific Atlantic (H6): seed from OCEANS inward instead of testing each cell outward — reverse the direction of the question.\n\n:::idea Reverse the sources\nIf the question asks 'for every cell, distance to nearest X', seed all X and run ONE BFS — not one BFS per cell.\n:::"
+  },
+  {
+   "h": "Shortest path flavors and when BFS fails",
+   "md": "Pip reads the toll signs painted on every street before choosing how to walk. If every block costs exactly one minute, rings of reachable pins work; if a shortcut carries a heavy toll, the first pin reached may be the expensive one, and Pip reaches for the priced dispatch instead.\n\n- Unweighted edges → BFS.\n- Weights 0/1 → deque BFS.\n- General non-negative weights → Dijkstra (H9): BFS's 'first visit is best' breaks when a later path can be cheaper.\n- Negative weights → Bellman–Ford (H10).\n- 'At most K stops' → layer-limited BFS / Bellman–Ford passes (H10).\n- Grid with diagonals or 8-neighbors: still BFS if uniform cost.\n\nState the weight structure before choosing; it is the whole decision."
+  },
+  {
+   "h": "BFS on implicit state graphs",
+   "md": "Word ladder, open lock, sliding puzzle: nodes = configurations, edges = legal moves (H5). BFS depth = fewest moves.Visited set of encoded states prevents cycles. Bidirectional BFS cuts b^d to 2·b^(d/2) when both ends known and moves reversible.\n\nBus Routes: state = bus LINE (not stop); transfer count = layers − 1. Minimum Knight Moves: coordinates with symmetry pruning; BFS on infinite board bounded by target distance."
+  },
+  {
+   "h": "Implementation hygiene",
+   "md": "deque, not list.pop(0). dist dict/array initialized −1/∞; set at enqueue. For grids, encode (r,c) as tuple or r*C+c int. Snapshot loops for layer answers. Memory O(V) worst (wide graphs); DFS alternative when only reachability needed and width huge.\n\nEarly exit: return as soon as target dequeued (its distance is final at enqueue, so returning at enqueue is also safe)."
+  }
+ ],
+ "template": {
+  "title": "Multi-source / 0-1 BFS / layer count",
+  "src": "from collections import deque\ndef multi_source(grid, sources):\n    if not grid or not grid[0]: return []\n    R, C = len(grid), len(grid[0])\n    dist = [[-1] * C for _ in range(R)]\n    q = deque()\n    for r, c in sources:\n        dist[r][c] = 0; q.append((r, c))\n    while q:\n        r, c = q.popleft()\n        for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)):\n            nr, nc = r+dr, c+dc\n            if 0 <= nr < R and 0 <= nc < C and dist[nr][nc] == -1:\n                dist[nr][nc] = dist[r][c] + 1\n                q.append((nr, nc))\n    return dist\n\ndef zero_one_bfs(n, adj, src):\n    dist = [float('inf')] * n; dist[src] = 0\n    dq = deque([src])\n    while dq:\n        u = dq.popleft()\n        for v, w in adj[u]:\n            if dist[u] + w < dist[v]:\n                dist[v] = dist[u] + w\n                dq.appendleft(v) if w == 0 else dq.append(v)\n    return dist"
+ },
+ "complexity": [
+  [
+   "BFS / multi-source",
+   "O(V + E)",
+   "O(V)"
   ],
-  "pitfalls": [
-    "list.pop(0) queue (O(n) per pop).",
-    "Marking visited at dequeue (duplicate enqueues).",
-    "BFS on weighted graphs (first visit not cheapest).",
-    "Per-cell BFS instead of multi-source seeding.",
-    "0-1 BFS: pushing 0-edges to back (order breaks).",
-    "Layer count off by one (rounds vs edges)."
+  [
+   "0-1 BFS",
+   "O(V + E)",
+   "O(V)"
   ],
-  "selfTest": [
-    { "q": "Why is first visit shortest in unweighted BFS?", "a": "Queue order is non-decreasing distance; any alternative path to a node has ≥ the layer at which it was first enqueued." },
-    { "q": "01 Matrix: why seed zeros instead of BFS per cell?", "a": "One multi-source BFS computes distance-to-nearest-zero for ALL cells in O(mn); per-cell BFS is O((mn)²)." },
-    { "q": "When does bidirectional BFS apply?", "a": "Known start AND goal, reversible moves, huge branching: expand smaller frontier, meet in middle." }
-  ],
-  "problems": []
+  [
+   "Bidirectional",
+   "O(b^(d/2))",
+   "O(b^(d/2))"
+  ]
+ ],
+ "pitfalls": [
+  "list.pop(0) queue (O(n) per pop).",
+  "Marking visited at dequeue (duplicate enqueues).",
+  "BFS on weighted graphs (first visit not cheapest).",
+  "Per-cell BFS instead of multi-source seeding.",
+  "0-1 BFS: pushing 0-edges to back (order breaks).",
+  "Layer count off by one (rounds vs edges)."
+ ],
+ "selfTest": [
+  {
+   "q": "Why is first visit shortest in unweighted BFS?",
+   "a": "Queue order is non-decreasing distance; any alternative path to a node has ≥ the layer at which it was first enqueued."
+  },
+  {
+   "q": "01 Matrix: why seed zeros instead of BFS per cell?",
+   "a": "One multi-source BFS computes distance-to-nearest-zero for ALL cells in O(mn); per-cell BFS is O((mn)²)."
+  },
+  {
+   "q": "When does bidirectional BFS apply?",
+   "a": "Known start AND goal, reversible moves, huge branching: expand smaller frontier, meet in middle."
+  }
+ ],
+ "problems": []
 }

@@ -3,83 +3,150 @@
     "name": "Check for Sum Tree",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Decide whether a binary tree is a sum tree, where every non-leaf node's value equals the sum of all values in its left and right subtrees. Empty trees and single leaves count as valid sum trees.",
-    "concepts": ["subtree sums", "post-order DFS", "leaf base case"],
-    "atlas": ["E10", "G1"],
-    "hints": ["Recognition: a node's correctness depends on totals in its whole subtrees, so children must be resolved before the node itself is judged.", "Key move: return the total sum of the current subtree upward while checking at each node whether its value matches the sum of both child subtrees."],
-    "pitfall": "Comparing a node only with its immediate children values misses descendants and gives false positives.",
+    "ask": "Determine whether a binary tree is a sum tree, meaning every non-leaf node's value equals the sum of all values in its left and right subtrees, with empty and single-node trees treated as valid.",
+    "concepts": [
+      "subtree sums",
+      "post-order DFS",
+      "leaf base case"
+    ],
+    "atlas": [
+      "E10",
+      "G1"
+    ],
+    "hints": [
+      "Recognition: a node's validity depends on the total of its entire subtrees, so children must be fully resolved before the node is judged.",
+      "Key move: compute each subtree's sum bottom-up and, at every node, verify its value equals the sum of both child subtree sums."
+    ],
+    "pitfall": "Comparing a node only with its immediate children's values ignores deeper descendants and yields false positives.",
     "moduleNum": 20,
     "lc": null
   },
   {
     "name": "Check Survival on Island",
     "url": "",
-    "difficulty": "Easy",
-    "ask": "A man must survive a given number of days eating a fixed amount daily, while his storage holds only a limited amount and the island supplies food on weekdays only. Decide whether he can survive without buying food and find the earliest day on which he would first need to buy some.",
-    "concepts": ["weekly counting", "ceiling division", "storage capacity"],
-    "atlas": ["J9"],
-    "hints": ["Recognition: there is no grid or graph here, only a calendar count of supply days versus total need.", "Key move: compare total food needed with what weekday supply can deliver under the storage cap, then locate the first week where the running stock runs out."],
-    "pitfall": "Assuming weekday food can be stockpiled without limit ignores the storage cap and the closed weekends.",
-    "moduleNum": 28,
+    "difficulty": "Medium",
+    "ask": "Given a grid representing an island with passable and blocked cells, decide whether a path exists from the start cell to the target under the allowed moves.",
+    "concepts": [
+      "grid reachability",
+      "DFS/BFS on cells",
+      "visited tracking"
+    ],
+    "atlas": [
+      "H6"
+    ],
+    "hints": [
+      "Recognition: the board is an implicit graph where each cell connects to its neighbors, so reachability reduces to graph traversal.",
+      "Key move: flood-fill from the start cell, marking visited cells, and check whether the target is reached."
+    ],
+    "pitfall": "Forgetting to mark cells visited leads to infinite loops and incorrect region counts.",
+    "moduleNum": 38,
     "lc": null
   },
   {
-    "name": "Chocolate Distribution",
+    "name": "Chocolate Distribution Problem",
     "url": "",
-    "difficulty": "Easy",
-    "ask": "Packets contain different numbers of chocolates and each of M children must receive one packet. Distribute packets so the difference between the largest and smallest gift is as small as possible, and return that minimum difference.",
-    "concepts": ["sorting", "fixed-size window", "minimum range"],
-    "atlas": ["A6", "B8"],
-    "hints": ["Recognition: after sorting, any sensible gift set for M children is a contiguous block of M packets.", "Key move: slide a window of exactly M packets over the sorted list and track the smallest last-minus-first value seen."],
-    "pitfall": "Trying every subset of packets is exponential when sorted contiguous windows already contain the optimum.",
-    "moduleNum": 3,
+    "difficulty": "Medium",
+    "ask": "Given a chocolate bar split into segments with sweetness values and K people, split it into K contiguous pieces so the minimum total sweetness among the pieces is as large as possible.",
+    "concepts": [
+      "binary search on answer",
+      "feasibility check",
+      "contiguous segments"
+    ],
+    "atlas": [
+      "B3"
+    ],
+    "hints": [
+      "Recognition: the answer is a single threshold value and feasibility is monotonic in it.",
+      "Key move: binary search the candidate minimum piece value and verify a valid K-way contiguous split exists for it."
+    ],
+    "pitfall": "Using a non-monotonic feasibility predicate breaks binary search; ensure larger thresholds only get harder.",
+    "moduleNum": 9,
     "lc": null
   },
   {
     "name": "Circular Tour with Petrol",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Petrol pumps sit around a circle, each giving some petrol and costing some to reach the next pump. Find a starting pump from which a vehicle starting empty can complete the full circle, or report that no such start exists.",
-    "concepts": ["greedy tank tracking", "total surplus", "circular tour"],
-    "atlas": ["F2", "A18"],
-    "hints": ["Recognition: feasibility of a start is decided by whether the running tank ever drops below zero along the way.", "Key move: drive from a candidate start, and whenever the tank goes negative reset the start to the next pump while keeping the total petrol versus distance check."],
-    "pitfall": "Resetting the start without checking total petrol against total distance can loop forever on impossible tours.",
-    "moduleNum": 11,
+    "ask": "Given petrol pumps arranged in a circle, each with some petrol and a distance to the next pump, find a starting pump from which a truck can complete the full circuit without running out of fuel.",
+    "concepts": [
+      "circular array",
+      "greedy reset",
+      "fuel balance"
+    ],
+    "atlas": [
+      "A1",
+      "F2"
+    ],
+    "hints": [
+      "Recognition: a fuel deficit over a prefix means no start within that prefix can succeed, so the search can skip ahead.",
+      "Key move: scan once tracking current fuel; when it drops below zero, reset the start to the next pump and clear the balance."
+    ],
+    "pitfall": "Resetting the balance but not the start index, or vice versa, loses the skip optimization.",
+    "moduleNum": 1,
     "lc": null
   },
   {
-    "name": "Circular Order Checker",
+    "name": "Check if Array Is Sorted and Rotated",
     "url": "",
     "difficulty": "Easy",
-    "ask": "Decide whether an array is a rotation of a sorted array, meaning it reads in non-decreasing order when wrapped around from the end back to the start.",
-    "concepts": ["sorted rotation", "wrap-around check", "drop counting"],
-    "atlas": ["B2", "B8"],
-    "hints": ["Recognition: a rotated sorted array has at most one place where order drops, including the seam between last and first elements.", "Key move: count drops between consecutive elements cyclically and accept only when the count fits a single rotation."],
-    "pitfall": "Checking only linear adjacent pairs misses the wrap-around seam and misjudges valid rotations.",
+    "ask": "Determine whether a given array can be obtained by rotating a non-decreasing sorted array, allowing equal adjacent values.",
+    "concepts": [
+      "rotation point",
+      "sorted check",
+      "circular array"
+    ],
+    "atlas": [
+      "B2",
+      "B8"
+    ],
+    "hints": [
+      "Recognition: a sorted-then-rotated array has at most one drop where the next element is smaller.",
+      "Key move: count such drops; zero or one drop with the last element no greater than the first means valid."
+    ],
+    "pitfall": "All-equal arrays have zero drops but are valid; handle that edge case explicitly.",
     "moduleNum": 16,
     "lc": null
   },
   {
-    "name": "Maximum Clique Problem",
+    "name": "Maximum Overlapping Intervals",
     "url": "",
-    "difficulty": "Hard",
-    "ask": "In an undirected graph, find the largest set of vertices in which every pair of vertices is directly connected by an edge. Such a worst-case search grows exponentially, so pruning is essential.",
-    "concepts": ["complete subgraph", "backtracking search", "branch and bound"],
-    "atlas": ["D5", "E9"],
-    "hints": ["Recognition: a clique restricts which candidates can extend the current set, since every candidate must be adjacent to all members.", "Key move: grow a candidate clique one vertex at a time, keep only vertices adjacent to every chosen vertex, and prune branches that cannot beat the best found."],
-    "pitfall": "Greedy expansion finds some clique but not necessarily the maximum, and plain subset enumeration explodes.",
-    "moduleNum": 12,
+    "difficulty": "Medium",
+    "ask": "Given a set of intervals, find the maximum number of intervals overlapping at any single point, i.e., the largest clique in the interval graph.",
+    "concepts": [
+      "sweep line",
+      "event points",
+      "overlap count"
+    ],
+    "atlas": [
+      "A20"
+    ],
+    "hints": [
+      "Recognition: the overlap count changes only at interval endpoints, so only endpoints need checking.",
+      "Key move: create +1/-1 events at starts and ends, sort by coordinate, and sweep to track the running maximum."
+    ],
+    "pitfall": "At a shared coordinate, processing starts before ends (or vice versa) can be off by one.",
+    "moduleNum": 4,
     "lc": null
   },
   {
     "name": "Clone Linked List with Random Pointer",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Each node of a linked list has next and random pointers. Build a deep copy with entirely new nodes that preserves both pointer relationships without sharing nodes with the original.",
-    "concepts": ["deep copy", "interleaved nodes", "random pointer rewiring"],
-    "atlas": ["A15"],
-    "hints": ["Recognition: a copy's random target is reachable in constant time if the copy sits right next to its original node.", "Key move: weave each clone in after its original, set clone random pointers through the originals' random targets, then split the two lists apart."],
-    "pitfall": "Forgetting to separate the interleaved lists leaves the original corrupted and the copy still pointing into it.",
+    "ask": "Create a deep copy of a linked list where each node has a next and a random pointer, without corrupting the original list.",
+    "concepts": [
+      "deep copy",
+      "random pointer",
+      "hash map or interleaving"
+    ],
+    "atlas": [
+      "A15",
+      "I1"
+    ],
+    "hints": [
+      "Recognition: each new node must be created once and then wired to copies of both next and random, requiring a lookup from old to new.",
+      "Key move: either store old-to-new in a hash map, or interleave copies and split them apart in a second pass."
+    ],
+    "pitfall": "Modifying random pointers during interleaving and forgetting to restore them corrupts the input.",
     "moduleNum": 5,
     "lc": null
   },
@@ -87,35 +154,63 @@
     "name": "Coin Game Winner",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Two players alternately take a small number of coins from a pile, and the player taking the last coin wins. Determine the winner under optimal play without simulating every possible game.",
-    "concepts": ["impartial game", "losing positions", "modulo pattern"],
-    "atlas": ["J9"],
-    "hints": ["Recognition: optimal play in a take-away game depends only on pile size, so winning and losing sizes repeat in a pattern.", "Key move: mark small pile sizes as losing when every legal take reaches a winning size for the opponent, then read off the pattern for the given size."],
-    "pitfall": "Simulating the full game tree repeats the same pile sizes exponentially often instead of reusing the pattern.",
-    "moduleNum": 28,
+    "ask": "Two players alternately take a coin from either end of a row; decide whether the first player can guarantee a win assuming both play optimally.",
+    "concepts": [
+      "game DP",
+      "optimal play",
+      "interval DP"
+    ],
+    "atlas": [
+      "E6"
+    ],
+    "hints": [
+      "Recognition: the remaining coins form a contiguous interval, so the state is just (left, right).",
+      "Key move: compute the best score difference the current player can achieve over each interval using smaller intervals."
+    ],
+    "pitfall": "Greedy picking the larger end ignores the opponent's reply and can lose winning positions.",
+    "moduleNum": 13,
     "lc": null
   },
   {
     "name": "nCr (Combination)",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Compute the number of ways to choose r items from n distinct items, for given n and r. Large inputs are typically required modulo a prime.",
-    "concepts": ["binomial coefficient", "factorials", "modular inverses"],
-    "atlas": ["J6", "J7"],
-    "hints": ["Recognition: nCr counts unordered choices, so order of selection must not be counted multiple times.", "Key move: use factorials with modular inverses modulo a prime, or Pascal's recurrence when n is small enough for a table."],
-    "pitfall": "Plain factorial division breaks under modulo arithmetic unless inverses exist and are actually used.",
+    "ask": "Compute the binomial coefficient C(n, r) modulo a prime, efficiently for many queries.",
+    "concepts": [
+      "modular arithmetic",
+      "factorials",
+      "combinatorics"
+    ],
+    "atlas": [
+      "J6",
+      "J7"
+    ],
+    "hints": [
+      "Recognition: the formula n!/(r!(n-r)!) needs division modulo a prime, so precompute factorials and inverses.",
+      "Key move: precompute factorial and inverse factorial arrays up to n, then answer each query in O(1)."
+    ],
+    "pitfall": "Computing inverse factorials per query is too slow; precompute them with Fermat's little theorem.",
     "moduleNum": 28,
     "lc": null
   },
   {
-    "name": "Common Elements",
+    "name": "Common Elements in Two Arrays",
     "url": "",
     "difficulty": "Easy",
-    "ask": "Given sorted arrays, list the values that appear in every array, with each common value reported once. The classic form uses three sorted arrays.",
-    "concepts": ["sorted intersection", "multi-pointer walk", "deduplication"],
-    "atlas": ["I2"],
-    "hints": ["Recognition: every array must contain a value for it to qualify, so a value lagging behind in one array cannot be common yet.", "Key move: walk the sorted arrays together, advancing whichever pointer holds the smallest current value and collecting matches while skipping duplicates."],
-    "pitfall": "Reporting a repeated common value once per occurrence violates the distinct-output requirement.",
+    "ask": "Given two arrays, return the elements common to both, handling duplicates according to the stated rule.",
+    "concepts": [
+      "hash set",
+      "intersection",
+      "duplicate handling"
+    ],
+    "atlas": [
+      "I2"
+    ],
+    "hints": [
+      "Recognition: membership testing in one set can be answered in O(1) with a hash set.",
+      "Key move: insert the smaller array into a set, then scan the other array collecting matches."
+    ],
+    "pitfall": "If duplicates must be counted, a set loses counts; use a frequency map instead.",
     "moduleNum": 23,
     "lc": null
   },
@@ -123,23 +218,43 @@
     "name": "Common Elements in All Rows",
     "url": "",
     "difficulty": "Medium",
-    "ask": "In a matrix whose rows are sorted, find the smallest value that appears in every row, or report that no such value exists.",
-    "concepts": ["matrix rows", "row pointers", "value counting"],
-    "atlas": ["I1", "I2"],
-    "hints": ["Recognition: a qualifying value must be present once per row, so tracking how many distinct rows have produced a value is the central signal.", "Key move: advance the row pointer sitting at the smallest current value, counting distinct rows per value until a value reaches all rows."],
-    "pitfall": "Counting duplicate occurrences within one row inflates the row count and can fake a common element.",
+    "ask": "Given a matrix where each row is sorted, find the smallest element common to every row.",
+    "concepts": [
+      "frequency counting",
+      "hash map",
+      "sorted rows"
+    ],
+    "atlas": [
+      "I1",
+      "I2"
+    ],
+    "hints": [
+      "Recognition: an element is common iff it appears in all rows, so counting occurrences across rows identifies candidates.",
+      "Key move: count each value's row presence with a hash map and return the first value reaching the row count."
+    ],
+    "pitfall": "Counting duplicate occurrences within the same row inflates counts; count each value once per row.",
     "moduleNum": 23,
     "lc": null
   },
   {
-    "name": "Connect Ropes",
+    "name": "Connect Ropes with Minimum Cost",
     "url": "",
-    "difficulty": "Medium",
-    "ask": "Given ropes of various lengths, repeatedly join two ropes at a cost equal to their total length, where the joined rope can be reused. Find the minimum total cost to connect all ropes into one.",
-    "concepts": ["optimal merge", "min-heap", "greedy smallest first"],
-    "atlas": ["F5", "C4"],
-    "hints": ["Recognition: joining larger ropes early makes their length pay repeatedly in later joins.", "Key move: repeatedly merge the two shortest available ropes using a min-heap and push the combined rope back."],
-    "pitfall": "Merging in input order or largest-first inflates total cost because big ropes get counted many times.",
+    "difficulty": "Easy",
+    "ask": "Given several ropes of different lengths, connect them into one rope with minimum total cost, where connecting two ropes costs their combined length.",
+    "concepts": [
+      "Huffman merge",
+      "min-heap",
+      "greedy"
+    ],
+    "atlas": [
+      "F5",
+      "C4"
+    ],
+    "hints": [
+      "Recognition: merging smaller ropes first minimizes how many times large lengths are paid.",
+      "Key move: repeatedly extract the two smallest ropes, merge them, and push the result back into a min-heap."
+    ],
+    "pitfall": "Merging in input order or largest-first maximizes cost; only smallest-first is optimal.",
     "moduleNum": 6,
     "lc": null
   },
@@ -147,23 +262,43 @@
     "name": "Construct BST from Preorder Traversal",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Given the preorder traversal of a binary search tree with distinct values, rebuild the original tree and return its root.",
-    "concepts": ["preorder split", "BST bounds", "index pointer"],
-    "atlas": ["G3", "G4"],
-    "hints": ["Recognition: the first remaining preorder value is the root of the current subtree, and BST ordering decides which values belong left or right.", "Key move: consume preorder values with a shared index while passing down allowed min and max bounds for each subtree."],
-    "pitfall": "Splitting by sorted positions without bounds lets right-subtree values leak into the left subtree.",
+    "ask": "Rebuild a binary search tree from its preorder traversal alone.",
+    "concepts": [
+      "BST property",
+      "preorder",
+      "range bounds"
+    ],
+    "atlas": [
+      "G3",
+      "G4"
+    ],
+    "hints": [
+      "Recognition: in a BST preorder, the first element is the root and the rest splits into values less than and greater than it.",
+      "Key move: recursively build using a (min, max) valid value range to place each next preorder element."
+    ],
+    "pitfall": "Assuming the split point by scanning for the first larger value works but is O(n^2); bounds avoid repeated scans.",
     "moduleNum": 20,
     "lc": null
   },
   {
-    "name": "Construct Tree from Inorder and Preorder Traversal",
+    "name": "Construct Binary Tree from Inorder and Preorder",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Given a binary tree's inorder and preorder traversals, rebuild the original tree and return its root.",
-    "concepts": ["root identification", "traversal slices", "value index map"],
-    "atlas": ["G3", "G1"],
-    "hints": ["Recognition: preorder lists each root before its descendants, while inorder fixes how many nodes fall on each side of that root.", "Key move: take the next preorder value as the root, locate it in the inorder slice, and recurse on the left and right slices it defines."],
-    "pitfall": "Searching the whole inorder array for every root makes construction quadratic when a position map gives instant locations.",
+    "ask": "Rebuild a binary tree given its inorder and preorder traversals.",
+    "concepts": [
+      "tree construction",
+      "inorder split",
+      "preorder root"
+    ],
+    "atlas": [
+      "G3",
+      "G1"
+    ],
+    "hints": [
+      "Recognition: preorder's first element is the root, and inorder locates how many nodes belong to the left subtree.",
+      "Key move: map inorder values to indices, then recursively build left and right subtrees using the counts."
+    ],
+    "pitfall": "Without an index map, finding the root in inorder each time costs O(n^2).",
     "moduleNum": 20,
     "lc": null
   },
@@ -171,59 +306,108 @@
     "name": "Convert BST to Min Heap",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Rearrange the nodes of a binary search tree into a min-heap, where every parent is smaller than its children, while preserving the tree's inorder sequence.",
-    "concepts": ["inorder sequence", "heap property", "level-order filling"],
-    "atlas": ["G4", "G10"],
-    "hints": ["Recognition: preserving inorder means the sorted values must stay in the same left-to-right order, only their positions in the heap shape change.", "Key move: collect values in inorder, then refill the heap-shaped tree level by level from that ordered sequence."],
-    "pitfall": "Simply sorting values into level order destroys the inorder sequence the conversion must preserve.",
+    "ask": "Transform a binary search tree into a min-heap preserving the original node set and shape constraints.",
+    "concepts": [
+      "inorder traversal",
+      "heap property",
+      "tree flattening"
+    ],
+    "atlas": [
+      "G4",
+      "G10"
+    ],
+    "hints": [
+      "Recognition: the BST's inorder traversal is sorted, and a heap needs the smallest at the root.",
+      "Key move: collect inorder values, then fill the tree in level order with those sorted values."
+    ],
+    "pitfall": "Filling in preorder instead of level order breaks the heap's complete-tree shape.",
     "moduleNum": 20,
     "lc": null
   },
   {
-    "name": "Convert Tree into Sum Tree",
+    "name": "Convert Binary Tree to Sum Tree",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Change every node of a binary tree into the sum of all original values in its left and right subtrees. Leaf nodes become zero under this rule.",
-    "concepts": ["post-order conversion", "subtree sums", "in-place update"],
-    "atlas": ["G10", "G1"],
-    "hints": ["Recognition: a node's new value is built entirely from original values below it, so descendants must be read before they are overwritten.", "Key move: post-order traverse, returning each subtree's original total upward while writing the children's total into the current node."],
-    "pitfall": "Updating nodes top-down overwrites values that ancestors still need for their own sums.",
+    "ask": "Replace each node's value with the sum of all values in its left and right subtrees, with leaves becoming zero.",
+    "concepts": [
+      "post-order DFS",
+      "subtree sums",
+      "in-place update"
+    ],
+    "atlas": [
+      "G10",
+      "G1"
+    ],
+    "hints": [
+      "Recognition: a node's new value depends on its children's old values, so children must be processed first.",
+      "Key move: recursively convert children, then set the node to the sum of their original values."
+    ],
+    "pitfall": "Updating a node before reading its children's sums loses the original values.",
     "moduleNum": 20,
     "lc": null
   },
   {
-    "name": "Copy Set Bits in Range",
+    "name": "Copy Set Bits in a Range",
     "url": "",
     "difficulty": "Easy",
-    "ask": "Given two numbers and a bit range, copy every set bit of the second number that lies inside the range into the first number. Bits outside the range in the first number stay unchanged.",
-    "concepts": ["bitmask construction", "range masking", "bitwise OR"],
-    "atlas": ["J3"],
-    "hints": ["Recognition: only positions inside the given range may change, so isolating that range with a mask is the whole job.", "Key move: build a mask covering exactly the range, AND it with the second number, then OR the result into the first number."],
-    "pitfall": "Off-by-one errors in the inclusive range shift the mask and corrupt neighboring bits.",
+    "ask": "Copy the set bits of one number into another number within a given bit range [left, right].",
+    "concepts": [
+      "bit masking",
+      "bitwise operations",
+      "range of bits"
+    ],
+    "atlas": [
+      "J3"
+    ],
+    "hints": [
+      "Recognition: only bits within [left, right] should be affected, so mask both numbers to that range.",
+      "Key move: create a mask for the range, clear those bits in the target, then OR in the masked source bits."
+    ],
+    "pitfall": "Off-by-one in the mask range (inclusive endpoints) is the common error.",
     "moduleNum": 27,
     "lc": null
   },
   {
     "name": "Count BST Nodes in a Given Range",
     "url": "",
-    "difficulty": "Medium",
-    "ask": "Given a binary search tree and lower and upper bounds, count how many node values lie between the bounds inclusive.",
-    "concepts": ["BST pruning", "range count", "inorder property"],
-    "atlas": ["G4", "G1"],
-    "hints": ["Recognition: BST ordering lets whole subtrees be skipped when their values cannot fall inside the range.", "Key move: at each node go left only when values above the lower bound may exist there, right only when values below the upper bound may exist, and prune otherwise."],
-    "pitfall": "Traversing every node ignores the BST ordering that makes pruning possible.",
+    "difficulty": "Easy",
+    "ask": "Given a BST and a range [low, high], count how many node values lie within it.",
+    "concepts": [
+      "BST pruning",
+      "range query",
+      "DFS"
+    ],
+    "atlas": [
+      "G4",
+      "G1"
+    ],
+    "hints": [
+      "Recognition: BST ordering lets you skip entire subtrees outside the range.",
+      "Key move: recurse only into children that can contain in-range values based on the node's value."
+    ],
+    "pitfall": "Visiting every node ignores the BST property and wastes time on large trees.",
     "moduleNum": 20,
     "lc": null
   },
   {
-    "name": "Count Balanced Binary Trees",
+    "name": "Count Balanced Binary Trees of Height h",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Count the height-balanced binary trees of a given height, where the heights of the two subtrees of every node differ by at most one.",
-    "concepts": ["height recurrence", "tree counting", "memoized heights"],
-    "atlas": ["E10", "D8"],
-    "hints": ["Recognition: whether a tree is balanced is decided by the heights of its root's subtrees, so counts by height are the needed states.", "Key move: let F(h) be the count for height h and combine F(h-1) with F(h-2) for the only allowed height pairings at the root."],
-    "pitfall": "Counting trees by structure directly double-counts or misses the height-difference condition at deeper nodes.",
+    "ask": "Count how many height-balanced binary trees can be formed with exactly h height (or n nodes), modulo a prime.",
+    "concepts": [
+      "Catalan-like recurrence",
+      "tree DP",
+      "modular arithmetic"
+    ],
+    "atlas": [
+      "E15",
+      "J7"
+    ],
+    "hints": [
+      "Recognition: a balanced tree's root combines a left and right subtree whose heights differ by at most one.",
+      "Key move: define dp[h] from dp[h-1] and dp[h-2] with multiplicity, applying modulo."
+    ],
+    "pitfall": "Forgetting that left and right can be swapped doubles or misses cases; multiply by 2 when heights differ.",
     "moduleNum": 13,
     "lc": null
   },
@@ -231,11 +415,21 @@
     "name": "Counting Bits",
     "url": "",
     "difficulty": "Easy",
-    "ask": "For every number from zero up to n, count how many set bits it has, and return all counts as a list.",
-    "concepts": ["popcount", "bit DP recurrence", "highest power of two"],
-    "atlas": ["D8", "J3"],
-    "hints": ["Recognition: popcount of i relates to popcount of i with its lowest set bit removed, so earlier answers can be reused.", "Key move: build counts in increasing order using the recurrence that clears the lowest set bit, or split at the highest power of two below n."],
-    "pitfall": "Counting bits from scratch for every number wastes the repeated substructure across consecutive values.",
+    "ask": "For every integer from 0 to n, compute the number of 1-bits in its binary representation.",
+    "concepts": [
+      "dynamic programming",
+      "bit manipulation",
+      "recurrence"
+    ],
+    "atlas": [
+      "D8",
+      "J3"
+    ],
+    "hints": [
+      "Recognition: bits[i] relates to bits[i >> 1], differing only by the last bit.",
+      "Key move: fill an array where bits[i] = bits[i >> 1] + (i & 1)."
+    ],
+    "pitfall": "Recomputing popcount per number is O(n log n); use the recurrence for O(n).",
     "moduleNum": 13,
     "lc": null
   },
@@ -243,11 +437,21 @@
     "name": "Count Derangements",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Count the permutations of n distinct items in which no item remains in its original position, usually modulo 1e9+7.",
-    "concepts": ["permutation counting", "linear recurrence", "modular arithmetic"],
-    "atlas": ["D8", "J7"],
-    "hints": ["Recognition: placing the first item forces a two-case split on what swaps into its spot, giving a recurrence in smaller derangement counts.", "Key move: use D(n) = (n-1) * (D(n-1) + D(n-2)) with D(0)=1 and D(1)=0, taking the modulo at each step."],
-    "pitfall": "Using factorials with inclusion-exclusion signs casually leads to off-by-one and negative-modulo errors.",
+    "ask": "Count permutations of n distinct items where no item appears in its original position.",
+    "concepts": [
+      "combinatorics",
+      "DP recurrence",
+      "modular arithmetic"
+    ],
+    "atlas": [
+      "D8",
+      "J7"
+    ],
+    "hints": [
+      "Recognition: the nth derangement can be built by considering where the first item is sent and whether that displaced item takes the first slot.",
+      "Key move: use D(n) = (n-1)(D(n-1)+D(n-2)) with base cases."
+    ],
+    "pitfall": "Forgetting the D(n-2) case when the displaced item takes the first position undercounts.",
     "moduleNum": 13,
     "lc": null
   },
@@ -255,95 +459,174 @@
     "name": "Count Pairs with Given Sum",
     "url": "",
     "difficulty": "Easy",
-    "ask": "Given an array and a target sum, count the pairs of distinct indices whose values add up to the target.",
-    "concepts": ["pair counting", "two pointers", "complement lookup"],
-    "atlas": ["B8", "A1"],
-    "hints": ["Recognition: each value needs its complement, so sorted order or a frequency lookup turns pair search into a linear scan.", "Key move: sort and converge two pointers on the target, adding block sizes when equal values pair across the pointers."],
-    "pitfall": "Counting (i, j) and (j, i) separately double-counts unordered index pairs.",
+    "ask": "Count pairs of array elements whose sum equals a target value.",
+    "concepts": [
+      "sorting",
+      "two pointers",
+      "frequency"
+    ],
+    "atlas": [
+      "B8",
+      "A1"
+    ],
+    "hints": [
+      "Recognition: after sorting, the sum of the two ends tells you which side to move.",
+      "Key move: sort, then use converging pointers, adding (right-left) when duplicates allow multiple pairs."
+    ],
+    "pitfall": "With duplicates, advancing one pointer at a time undercounts pairs; skip equal runs.",
     "moduleNum": 16,
     "lc": null
   },
   {
-    "name": "Count Pairs from Two BSTs",
+    "name": "Count Pairs from Two BSTs with Given Sum",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Given two binary search trees and a target sum, count the pairs with one node from each tree whose values add up to the target.",
-    "concepts": ["BST inorder traversal", "two pointers", "pair counting"],
-    "atlas": ["B8", "A1"],
-    "hints": ["Recognition: inorder walks turn both BSTs into sorted lists, which is exactly what converging two pointers require.", "Key move: flatten both trees in inorder, then move one pointer from the start and one from the end based on whether the current sum is below or above target."],
-    "pitfall": "Using preorder or arbitrary node order breaks the sorted assumption the two-pointer scan relies on.",
+    "ask": "Given two BSTs, count pairs (one node from each) whose values sum to a target.",
+    "concepts": [
+      "BST traversal",
+      "two pointers",
+      "inorder sortedness"
+    ],
+    "atlas": [
+      "G4",
+      "B8"
+    ],
+    "hints": [
+      "Recognition: inorder traversals of BSTs are sorted, enabling two-pointer pairing across them.",
+      "Key move: generate both inorders and count pairs summing to the target with converging pointers."
+    ],
+    "pitfall": "Building arrays loses the BST advantage but is simplest; in-place iterators save space.",
     "moduleNum": 16,
     "lc": null
   },
   {
     "name": "Count Palindromic Subsequences",
     "url": "",
-    "difficulty": "Hard",
-    "ask": "Given a string, count all subsequences that read the same forwards and backwards, taken modulo 1e9+7. Subsequences are distinguished by the positions chosen, not only by their resulting strings.",
-    "concepts": ["palindrome DP", "interval states", "subsequence counting"],
-    "atlas": ["E5", "E6"],
-    "hints": ["Recognition: a palindromic subsequence is decided from both ends of an interval, so the state is a substring range.", "Key move: for interval [i, j], combine inside counts when ends differ, and when ends match add the inside count doubled plus the empty and pair choices."],
-    "pitfall": "Counting distinct palindromic strings instead of position-based subsequences gives a different answer.",
+    "difficulty": "Medium",
+    "ask": "Count the number of palindromic subsequences (not necessarily contiguous) in a string.",
+    "concepts": [
+      "interval DP",
+      "palindrome",
+      "subsequence counting"
+    ],
+    "atlas": [
+      "E5",
+      "E6"
+    ],
+    "hints": [
+      "Recognition: palindromic subsequences of a substring depend on its ends and inner substring.",
+      "Key move: DP over intervals using the standard palindrome recurrence with modulo."
+    ],
+    "pitfall": "Overcounting empty or single-character cases; establish base cases carefully.",
     "moduleNum": 13,
     "lc": null
   },
   {
-    "name": "Count Subsequences with Product Less Than K",
+    "name": "Count Subarrays with Product Less Than K",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Given positive numbers and a limit K, count the non-empty subsequences whose product of chosen elements is strictly less than K.",
-    "concepts": ["subset counting", "sorted pruning", "product bounds"],
-    "atlas": ["D2", "B8"],
-    "hints": ["Recognition: subsequences need not be contiguous, and positive sorted values make products grow monotonically as elements are added.", "Key move: sort ascending and recursively include or exclude elements, pruning any branch whose running product reaches K and adding whole valid branches at once."],
-    "pitfall": "Applying a contiguous-subarray sliding window undercounts because subsequences may skip elements.",
-    "moduleNum": 12,
+    "ask": "Count contiguous subarrays whose product of elements is strictly less than K (positive integers).",
+    "concepts": [
+      "sliding window",
+      "product",
+      "two pointers"
+    ],
+    "atlas": [
+      "A7",
+      "A6"
+    ],
+    "hints": [
+      "Recognition: as the right end grows, the product grows, so the left boundary only moves right.",
+      "Key move: maintain a window product and, for each right, advance left until product < K, adding (right-left+1)."
+    ],
+    "pitfall": "K <= 1 yields zero subarrays; handle that before the loop.",
+    "moduleNum": 3,
     "lc": null
   },
   {
-    "name": "Count Reversals to Balance Expression",
+    "name": "Count Reversals to Balance Brackets",
     "url": "",
     "difficulty": "Medium",
-    "ask": "An expression contains only opening and closing curly braces. Find the minimum number of braces to reverse, flipping one type into the other, so the expression becomes balanced, or report impossible when its length is odd.",
-    "concepts": ["bracket cancellation", "stack scanning", "unbalanced counts"],
-    "atlas": ["A10", "I1"],
-    "hints": ["Recognition: matched pairs cancel out, leaving only a run of closers followed by a run of openers to fix.", "Key move: cancel balanced pairs with a stack scan, then reverse half of the leftover closers and half of the leftover openers, rounding up each half."],
-    "pitfall": "Forgetting the odd-length impossibility check produces a numeric answer where none exists.",
+    "ask": "Find the minimum number of bracket reversals needed to make an expression of '{' and '}' balanced.",
+    "concepts": [
+      "stack",
+      "unmatched brackets",
+      "reversal counting"
+    ],
+    "atlas": [
+      "I1",
+      "A10"
+    ],
+    "hints": [
+      "Recognition: after removing matched pairs, only unmatched brackets remain in a pattern like }...}{...{.",
+      "Key move: count unmatched open and close; answer is (open+1)/2 + (close+1)/2."
+    ],
+    "pitfall": "Odd total unmatched count means balancing is impossible; return -1.",
     "moduleNum": 24,
     "lc": null
   },
   {
-    "name": "Count Squares",
+    "name": "Count Squares in a Matrix",
     "url": "",
-    "difficulty": "Easy",
-    "ask": "Count how many perfect squares lie between 1 and n inclusive.",
-    "concepts": ["perfect squares", "integer square root", "number pattern"],
-    "atlas": ["J9"],
-    "hints": ["Recognition: squares in range are exactly 1², 2², 3² and so on up to n, so the count is the largest integer whose square fits.", "Key move: take the integer square root of n and adjust by checking neighbouring integers to avoid floating-point errors."],
-    "pitfall": "Floating-point square root can be off by one for very large n unless the result is verified by multiplication.",
-    "moduleNum": 28,
+    "difficulty": "Medium",
+    "ask": "Count all square submatrices that consist entirely of 1s in a binary matrix.",
+    "concepts": [
+      "dynamic programming",
+      "square submatrices",
+      "grid DP"
+    ],
+    "atlas": [
+      "E7"
+    ],
+    "hints": [
+      "Recognition: a square ending at (i, j) can extend the smaller square ending at its top-left neighbor.",
+      "Key move: dp[i][j] = min of three neighbors + 1 when cell is 1, and sum all dp values."
+    ],
+    "pitfall": "Using max instead of min of neighbors overcounts squares with holes.",
+    "moduleNum": 13,
     "lc": null
   },
   {
-    "name": "Count String Occurrences in 2D Array",
+    "name": "Count Occurrences of a Word in 2D Grid",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Given a grid of characters and a target string, count how many times the string occurs starting at any cell and proceeding in any of the eight directions. Overlapping occurrences count separately.",
-    "concepts": ["grid search", "eight directions", "path matching"],
-    "atlas": ["H6", "D6"],
-    "hints": ["Recognition: every border cell can start a match, and the string must be followed step by step in one fixed direction.", "Key move: from each matching start cell, walk each of the eight directions while characters match and count a hit when the whole string is consumed."],
-    "pitfall": "Marking cells visited globally blocks overlapping matches that legitimately reuse cells in other directions.",
-    "moduleNum": 38,
+    "ask": "Count how many times a given word appears in a 2D grid of characters, moving in any of the 8 directions.",
+    "concepts": [
+      "grid backtracking",
+      "DFS",
+      "word search"
+    ],
+    "atlas": [
+      "D6",
+      "H6"
+    ],
+    "hints": [
+      "Recognition: from each starting cell matching the first letter, explore all 8 directions for the rest.",
+      "Key move: DFS with visited marking, backtracking when a path fails."
+    ],
+    "pitfall": "Not unmarking visited cells on backtrack prevents finding overlapping occurrences.",
+    "moduleNum": 12,
     "lc": null
   },
   {
-    "name": "Count Total Set Bits Until N",
+    "name": "Count Total Set Bits from 1 to N",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Sum the numbers of set bits in the binary representations of all integers from 1 up to n.",
-    "concepts": ["per-bit counting", "binary cycles", "large input handling"],
-    "atlas": ["J3"],
-    "hints": ["Recognition: summing popcounts number by number is too slow for large n, but each bit position cycles independently.", "Key move: count ones contributed by each bit position using its cycle length of zeros and ones, then add the contributions over all positions."],
-    "pitfall": "Iterating every integer up to n times out when n is huge, even though only logarithmically many bit positions exist.",
+    "ask": "Compute the total number of set bits in the binary representations of all integers from 1 to N.",
+    "concepts": [
+      "bit counting",
+      "recurrence",
+      "most significant bit"
+    ],
+    "atlas": [
+      "J3",
+      "J9"
+    ],
+    "hints": [
+      "Recognition: numbers group by their highest set bit, enabling a recurrence instead of iterating.",
+      "Key move: find the largest power of two <= N and use counts for the lower half plus the MSB contributions."
+    ],
+    "pitfall": "Iterating and counting bits per number is too slow for large N.",
     "moduleNum": 27,
     "lc": null
   },
@@ -351,11 +634,21 @@
     "name": "Count Triplets with Given Sum",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Given an array and a target sum, count the triples of distinct indices whose values add up to the target.",
-    "concepts": ["triplet counting", "sorted two pointers", "duplicate handling"],
-    "atlas": ["B8", "A1"],
-    "hints": ["Recognition: after sorting, fixing the first element reduces the problem to finding pairs that reach the remaining target.", "Key move: converge two pointers on the remaining sum for each fixed first element, adding run lengths when equal values pair up."],
-    "pitfall": "Counting distinct value triples instead of index triples undercounts when values repeat.",
+    "ask": "Count triplets in an array whose sum equals a target value.",
+    "concepts": [
+      "sorting",
+      "two pointers",
+      "triplet counting"
+    ],
+    "atlas": [
+      "B8",
+      "A1"
+    ],
+    "hints": [
+      "Recognition: after sorting, for each element as the first of the triplet, the other two can be found with two pointers.",
+      "Key move: fix one element, then use converging pointers on the remainder, skipping duplicates."
+    ],
+    "pitfall": "Not skipping duplicate values when counting distinct-index triplets causes overcount.",
     "moduleNum": 16,
     "lc": null
   },
@@ -363,11 +656,21 @@
     "name": "Count Triplets with Sum Less Than K",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Given an array and a limit, count the triples of distinct indices whose values sum to strictly less than the limit.",
-    "concepts": ["triplet counting", "sorted order", "two pointers"],
-    "atlas": ["B8", "A1"],
-    "hints": ["Recognition: sorted order makes the third element's feasible range a prefix, so counts can be added in blocks.", "Key move: fix positions with converging pointers and, whenever a triple fits under the limit, add the whole block of valid third choices at once."],
-    "pitfall": "Enumerating every triple is cubic when sorted pointers can count whole blocks of valid choices together.",
+    "ask": "Count triplets in an array whose sum is strictly less than a given value.",
+    "concepts": [
+      "sorting",
+      "two pointers",
+      "triplet counting"
+    ],
+    "atlas": [
+      "B8",
+      "A1"
+    ],
+    "hints": [
+      "Recognition: sorted order lets you count all valid third elements at once for a fixed pair.",
+      "Key move: for each i, use two pointers from i+1 and end; when sum < K, all elements between pointers work."
+    ],
+    "pitfall": "Using <= instead of < in the comparison miscounts boundary triplets.",
     "moduleNum": 16,
     "lc": null
   },
@@ -375,35 +678,63 @@
     "name": "Create Binary Tree from Parenthesized String",
     "url": "",
     "difficulty": "Medium",
-    "ask": "Given a string that encodes a tree with parentheses, such as a root value followed by parenthesized left and right subtrees, rebuild the binary tree it describes.",
-    "concepts": ["string parsing", "recursive descent", "index pointer"],
-    "atlas": ["G3", "G1"],
-    "hints": ["Recognition: each node value is followed by up to two parenthesized child groups, which a recursive parser can consume in order.", "Key move: parse a number, skip its opening parenthesis, recursively parse the left subtree, then the right subtree, sharing one index through the string."],
-    "pitfall": "Assuming both child groups always exist misaligns the index when only one subtree is present.",
+    "ask": "Construct a binary tree from a string where a node is followed by '(' left-subtree ')' and '(' right-subtree ')'.",
+    "concepts": [
+      "parsing",
+      "recursion",
+      "tree construction"
+    ],
+    "atlas": [
+      "G3",
+      "G1"
+    ],
+    "hints": [
+      "Recognition: parentheses delimit subtrees, so a recursive descent parser naturally builds the tree.",
+      "Key move: parse a node value, then recursively parse optional left and right subtrees inside matching parentheses."
+    ],
+    "pitfall": "Not handling missing children (empty parentheses) produces spurious nodes.",
     "moduleNum": 20,
     "lc": null
   },
   {
-    "name": "First Customer Without a Computer",
+    "name": "Richest Customer Wealth",
     "url": "",
-    "difficulty": "Medium",
-    "ask": "Customers use computers in a cafe with a fixed number of machines, and each customer's arrival and departure are recorded in one sequence of visits. Simulate occupancy to find the first customer who arrives when every computer is taken, or report that everyone was served.",
-    "concepts": ["occupancy simulation", "hash set tracking", "arrival departure toggling"],
-    "atlas": ["I2", "I1"],
-    "hints": ["Recognition: a customer's second appearance frees the machine taken at the first, so active customers form a togglable set.", "Key move: scan the sequence, adding arriving customers and removing departing ones, and stop at the first arrival that would exceed capacity."],
-    "pitfall": "Treating every appearance as a new arrival double-counts departures and reports phantom failures.",
-    "moduleNum": 23,
+    "difficulty": "Easy",
+    "ask": "Given a 2D array where each row is a customer and each column is an account balance, return the maximum total wealth among all customers.",
+    "concepts": [
+      "row sums",
+      "2D arrays",
+      "max tracking"
+    ],
+    "atlas": [
+      "A18"
+    ],
+    "hints": [
+      "Recognition: each customer's wealth is the sum of their row, and only the maximum matters.",
+      "Key move: accumulate each row's sum and track the running maximum."
+    ],
+    "pitfall": "Returning the maximum single account instead of the maximum row sum is a common mistake.",
+    "moduleNum": 17,
     "lc": null
   },
   {
     "name": "Cut Board into Squares",
     "url": "",
-    "difficulty": "Medium",
-    "ask": "Given a rectangular board, find the minimum number of cuts along full lines needed to cut it entirely into square pieces of any sizes.",
-    "concepts": ["rectangle DP", "recursive splitting", "memoized subboards"],
-    "atlas": ["E6", "D8"],
-    "hints": ["Recognition: the optimal first cut of a rectangle splits it into two independent subboards, so rectangle dimensions are the state.", "Key move: memoize the best cost for each (height, width) pair, trying every horizontal and vertical cut position and taking the minimum total."],
-    "pitfall": "Assuming all squares must be equal in size solves a different gcd problem instead of minimizing cuts.",
+    "difficulty": "Hard",
+    "ask": "Given a board of size M x N, cut it into squares with minimum total cost, where cutting along a line costs its length.",
+    "concepts": [
+      "interval DP",
+      "cutting",
+      "memoization"
+    ],
+    "atlas": [
+      "E6"
+    ],
+    "hints": [
+      "Recognition: the cost of a cut depends on the remaining piece dimensions, suggesting memoized recursion over (m, n).",
+      "Key move: try every possible horizontal and vertical cut, take the minimum cost plus subproblem costs."
+    ],
+    "pitfall": "Ignoring that cuts create independent subproblems leads to exponential recomputation.",
     "moduleNum": 13,
     "lc": null
   },
@@ -411,11 +742,20 @@
     "name": "Cyclically Rotate an Array",
     "url": "",
     "difficulty": "Easy",
-    "ask": "Shift the elements of an array cyclically by a given number of positions, wrapping elements that move past one end back to the other end.",
-    "concepts": ["cyclic shift", "wrap-around", "reversal trick"],
-    "atlas": ["A1"],
-    "hints": ["Recognition: a cyclic rotation preserves a single circular sequence, only the starting point changes.", "Key move: rotate by reversing segments — reverse the whole array, then reverse the two parts defined by the rotation amount — or save the wrapping segment and shift the rest."],
-    "pitfall": "Shifting without saving the elements that wrap around loses them and corrupts the rotation.",
+    "ask": "Rotate an array to the right by K positions in place.",
+    "concepts": [
+      "array rotation",
+      "reversal",
+      "in-place"
+    ],
+    "atlas": [
+      "A1"
+    ],
+    "hints": [
+      "Recognition: rotating by K is equivalent to reversing segments of the array.",
+      "Key move: reverse the whole array, then reverse the first K and the remaining elements."
+    ],
+    "pitfall": "Not reducing K modulo n causes unnecessary full rotations or errors.",
     "moduleNum": 1,
     "lc": null
   }

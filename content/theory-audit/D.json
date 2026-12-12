@@ -1,0 +1,12 @@
+{
+ "issues": [
+  {
+   "id": "D4",
+   "field": "examples[Combination Sum].complexity",
+   "problem": "The reuse (Combination Sum I) example claims O(n * 2^n) time, but with reuse the work is not bounded by single-use subsets: candidates 1..10 with target 100 already have 81,963,928 multisets with sum <= 100 (6,292,069 summing to exactly 100), dwarfing the O(n*2^n) = 10,240 scale. The bound must depend on target (exponential/pseudo-polynomial in target/min(candidates)); the pattern-level 'exponential to list' is correct.",
+   "fix": "Correct the example complexity to exponential in target/min(candidates) for listing (keeping O(n*target) DP only for counting); the D4 md supplement now states the corrected bound and the distinct/positive-candidate preconditions."
+  }
+ ],
+ "verified": 8,
+ "rewritten": 8
+}

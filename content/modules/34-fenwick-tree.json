@@ -1,62 +1,162 @@
 {
-  "num": 34,
-  "id": "fenwick-tree",
-  "title": "Binary Indexed Tree",
-  "tagline": "Fenwick: prefix sums and point updates in O(log n) with ten lines — lowbit arithmetic replaces an explicit tree.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["B12", "B7", "B10"],
-  "sections": [
-    {
-      "h": "The lowbit block invariant",
-      "md": "t[i] stores the sum of a block of length `lowbit(i) = i & -i` ending at i: the interval (i − lowbit(i), i]. Prefix sum jumps DOWN by lowbit (i -= i&-i), covering disjoint blocks; point update jumps UP (i += i&-i), touching every block containing i. Both O(log n).\n\nThe blocks form an implicit forest: parent(i) = i + lowbit(i). No pointers, no recursion — just an array and bit arithmetic. 1-based indexing is essential (lowbit(0) = 0 loops forever)."
-    },
-    {
-      "h": "What it answers",
-      "md": "- prefix(i), range(l, r) = prefix(r) − prefix(l−1), point add.\n- **Count of Smaller Numbers After Self / Reverse Pairs**: sweep right-to-left (or left-to-right with offsets), add 1 at value-rank, query prefix(rank−1) — inversions become prefix counts (B7 alternative).\n- **Create Sorted Array through Instructions**: cost = min(count smaller, count greater) via prefix queries.\n- **kth order statistic**: binary lifting over blocks (descend powers of two while accumulated count < k).\n- **Range-update + point-query** variant: keep a DIFFERENCE array in the BIT (add v at l, −v at r+1; point query = prefix).\n- Range-update + range-query: two BITs (maintain Σd and Σd·i) — awareness.\n\n:::idea Fenwick vs segment tree\nPrefix-style + point updates ⇒ Fenwick (less code, fewer bugs). Arbitrary ranges/min/max/lazy ⇒ segment tree. Both O(log n); choose by query shape, not habit.\n:::"
-    },
-    {
-      "h": "Compression and counting inversions watched",
-      "md": "Values may be huge/negative → compress to ranks 1..m (B10). Then 'how many seen values < x' = prefix(rank(x)−1). Sweep direction decides whether you count smaller-after-self or inversions-before.",
-      "viz": {
-        "type": "array",
-        "title": "BIT blocks: t[i] covers (i−lowbit(i), i]",
-        "height": 170,
-        "speed": 1500,
-        "frames": [
-          { "cells": ["t1:1", "t2:1-2", "t3:3", "t4:1-4", "t5:5", "t6:5-6", "t7:7", "t8:1-8"], "hl": [3], "note": "lowbit(4)=4 → t4 covers indices 1..4." },
-          { "cells": ["t1:1", "t2:1-2", "t3:3", "t4:1-4", "t5:5", "t6:5-6", "t7:7", "t8:1-8"], "hl": [6, 5, 3], "note": "prefix(7) = t7 + t6 + t4 (7→6→4→0): blocks 7, 5-6, 1-4." },
-          { "cells": ["t1:1", "t2:1-2", "t3:3", "t4:1-4", "t5:5", "t6:5-6", "t7:7", "t8:1-8"], "hl2": [2, 3, 7], "note": "add at 3 touches t3 → t4 → t8 (3→4→8): every block containing 3." },
-          { "cells": ["t1:1", "t2:1-2", "t3:3", "t4:1-4", "t5:5", "t6:5-6", "t7:7", "t8:1-8"], "ok": [0, 1, 2, 3, 4, 5, 6, 7], "note": "Disjoint blocks for queries; nested responsibility for updates. O(log n) both." }
-        ]
-      }
-    },
-    {
-      "h": "Implementation hygiene",
-      "md": "- 1-based; size m+1.\n- Build in O(n) by propagating each t[i] to parent(i) once (or n adds).\n- kth lifting: start pos=0, for pw from high to low: if pos+2^pw ≤ m and t[pos+2^pw] < k: pos += 2^pw, k -= t[pos]; answer pos+1.\n- Duplicate values: ranks shared; 'strictly smaller' = prefix(rank−1); '≤' = prefix(rank).\n- Negative/zero values fine after compression; BIT stores counts or sums, never raw values as indices."
-    }
-  ],
-  "template": {
-    "title": "BIT + smaller-after-self",
-    "src": "class BIT:\n    def __init__(self, n): self.t = [0] * (n + 1)\n    def add(self, i, v):\n        while i < len(self.t):\n            self.t[i] += v; i += i & -i\n    def prefix(self, i):\n        s = 0\n        while i > 0:\n            s += self.t[i]; i -= i & -i\n        return s\n\ndef smaller_after_self(a):\n    ranks = {v: i + 1 for i, v in enumerate(sorted(set(a)))}\n    bit = BIT(len(ranks))\n    out = [0] * len(a)\n    for i in range(len(a) - 1, -1, -1):\n        r = ranks[a[i]]\n        out[i] = bit.prefix(r - 1)\n        bit.add(r, 1)\n    return out"
+ "num": 34,
+ "id": "fenwick-tree",
+ "title": "Binary Indexed Tree",
+ "tagline": "Fenwick: prefix sums and point updates in O(log n) with ten lines — lowbit arithmetic replaces an explicit tree.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "B12",
+  "B7",
+  "B10"
+ ],
+ "sections": [
+  {
+   "h": "The lowbit block invariant",
+   "md": "In the Dictionary Vault, Pip stores counted bundles in letter tunnels numbered 1 to 8, and needs two things all day: the total number of bundles up to any tunnel, and adding one bundle at a tunnel without recounting the whole vault. Counting from tunnel 1 every time costs up to eight visits for tunnel 8 — and a thousand visits in a bigger vault. Then Pip notices the tunnels form blocks of lengths 8, 4, 2, and 1 ending at their numbered doors: the block at door 6 holds tunnels 5–6, the block at door 7 holds only tunnel 7, and the block at door 4 holds tunnels 1–4. A prefix question jumps downward, door to door, adding disjoint blocks that exactly tile the prefix: tunnel 7's total is block 7 + block 6 + block 4. Adding a bundle jumps upward to every larger block containing that tunnel, so no block total is ever stale. Each jump at least halves the distance left, so a thousand tunnels need about ten jumps, not a thousand counts.\n\nt[i] stores the sum of a block of length `lowbit(i) = i & -i` ending at i: the interval (i − lowbit(i), i]. Prefix sum jumps DOWN by lowbit (i -= i&-i), covering disjoint blocks; point update jumps UP (i += i&-i), touching every block containing i. Both O(log n).\n\nThe blocks form an implicit forest: parent(i) = i + lowbit(i). No pointers, no recursion — just an array and bit arithmetic. 1-based indexing is essential (lowbit(0) = 0 loops forever).\n\n**Invariant:** when a query jumps `i -= i & -i`, the blocks visited are pairwise disjoint and their union is exactly `(0, i]`; when an update jumps `i += i & -i`, it visits exactly the blocks whose intervals contain the updated position, so every block total that should include the change does. **Why it works / complexity:** each downward jump clears the lowest set bit of `i`, and each upward jump reaches a block whose lowbit is a strictly larger power of two, so at most O(log n) blocks are touched, each in O(1) work. 1-based indices are what make `lowbit(i) > 0` for every valid `i ≥ 1` (at `i = 0`, lowbit is 0 and an update loop never advances)."
   },
-  "complexity": [
-    ["add / prefix", "O(log n)", "O(n)"],
-    ["Build", "O(n)", "O(n)"],
-    ["kth lifting", "O(log n)", "—"],
-    ["Inversion-style sweeps", "O(n log n)", "O(n)"]
+  {
+   "h": "What it answers",
+   "md": "- prefix(i), range(l, r) = prefix(r) − prefix(l−1), point add.\n- **Count of Smaller Numbers After Self / Reverse Pairs**: sweep right-to-left (or left-to-right with offsets), add 1 at value-rank, query prefix(rank−1) — inversions become prefix counts (B7 alternative).\n- **Create Sorted Array through Instructions**: cost = min(count smaller, count greater) via prefix queries.\n- **kth order statistic**: binary lifting over blocks (descend powers of two while accumulated count < k).\n- **Range-update + point-query** variant: keep a DIFFERENCE array in the BIT (add v at l, −v at r+1; point query = prefix).\n- Range-update + range-query: two BITs (maintain Σd and Σd·i) — awareness.\n\n:::idea Fenwick vs segment tree\nPrefix-style + point updates ⇒ Fenwick (less code, fewer bugs). Arbitrary ranges/min/max/lazy ⇒ segment tree. Both O(log n); choose by query shape, not habit.\n:::"
+  },
+  {
+   "h": "Compression and counting inversions watched",
+   "md": "Values may be huge/negative → compress to ranks 1..m (B10). Then 'how many seen values < x' = prefix(rank(x)−1). Sweep direction decides whether you count smaller-after-self or inversions-before.",
+   "viz": {
+    "type": "array",
+    "title": "BIT blocks: t[i] covers (i−lowbit(i), i]",
+    "height": 170,
+    "speed": 1500,
+    "frames": [
+     {
+      "cells": [
+       "t1:1",
+       "t2:1-2",
+       "t3:3",
+       "t4:1-4",
+       "t5:5",
+       "t6:5-6",
+       "t7:7",
+       "t8:1-8"
+      ],
+      "hl": [
+       3
+      ],
+      "note": "lowbit(4)=4 → t4 covers indices 1..4."
+     },
+     {
+      "cells": [
+       "t1:1",
+       "t2:1-2",
+       "t3:3",
+       "t4:1-4",
+       "t5:5",
+       "t6:5-6",
+       "t7:7",
+       "t8:1-8"
+      ],
+      "hl": [
+       6,
+       5,
+       3
+      ],
+      "note": "prefix(7) = t7 + t6 + t4 (7→6→4→0): blocks 7, 5-6, 1-4."
+     },
+     {
+      "cells": [
+       "t1:1",
+       "t2:1-2",
+       "t3:3",
+       "t4:1-4",
+       "t5:5",
+       "t6:5-6",
+       "t7:7",
+       "t8:1-8"
+      ],
+      "hl2": [
+       2,
+       3,
+       7
+      ],
+      "note": "add at 3 touches t3 → t4 → t8 (3→4→8): every block containing 3."
+     },
+     {
+      "cells": [
+       "t1:1",
+       "t2:1-2",
+       "t3:3",
+       "t4:1-4",
+       "t5:5",
+       "t6:5-6",
+       "t7:7",
+       "t8:1-8"
+      ],
+      "ok": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "note": "Disjoint blocks for queries; nested responsibility for updates. O(log n) both."
+     }
+    ]
+   }
+  },
+  {
+   "h": "Implementation hygiene",
+   "md": "- 1-based; size m+1.\n- Build in O(n) by propagating each `t[i]` into `parent(i) = i + lowbit(i)` once for `i = 1..m` (each block sends its total upward once). Doing `n` point `add`s instead also builds a correct tree but costs O(n log n), not O(n).\n- kth lifting: start pos=0, for pw from high to low: if pos+2^pw ≤ m and t[pos+2^pw] < k: pos += 2^pw, k -= t[pos]; answer pos+1.\n- Duplicate values: ranks shared; 'strictly smaller' = prefix(rank−1); '≤' = prefix(rank).\n- Negative/zero values fine after compression; BIT stores counts or sums, never raw values as indices."
+  }
+ ],
+ "template": {
+  "title": "BIT + smaller-after-self",
+  "src": "class BIT:\n    def __init__(self, n): self.t = [0] * (n + 1)\n    def add(self, i, v):\n        while i < len(self.t):\n            self.t[i] += v; i += i & -i\n    def prefix(self, i):\n        s = 0\n        while i > 0:\n            s += self.t[i]; i -= i & -i\n        return s\n\ndef smaller_after_self(a):\n    ranks = {v: i + 1 for i, v in enumerate(sorted(set(a)))}\n    bit = BIT(len(ranks))\n    out = [0] * len(a)\n    for i in range(len(a) - 1, -1, -1):\n        r = ranks[a[i]]\n        out[i] = bit.prefix(r - 1)\n        bit.add(r, 1)\n    return out"
+ },
+ "complexity": [
+  [
+   "add / prefix",
+   "O(log n)",
+   "O(n)"
   ],
-  "pitfalls": [
-    "0-based indexing (lowbit(0)=0 infinite loop).",
-    "Strictly-smaller vs ≤ boundary (rank−1 vs rank).",
-    "Sweep direction wrong for the asked pair orientation.",
-    "Using raw values as indices without compression.",
-    "Range-update+range-query attempted with one BIT (needs two).",
-    "kth lifting forgetting the final +1."
+  [
+   "Build",
+   "O(n)",
+   "O(n)"
   ],
-  "selfTest": [
-    { "q": "What interval does t[i] cover?", "a": "(i − lowbit(i), i] — length lowbit(i), ending at i." },
-    { "q": "Why does update jump UP by lowbit?", "a": "parent(i) = i + lowbit(i) is exactly the next block whose interval contains i; all ancestors must include the change." },
-    { "q": "Smaller-after-self: why sweep right-to-left?", "a": "The BIT then holds exactly elements to the RIGHT of i; prefix(rank−1) counts those strictly smaller." }
+  [
+   "kth lifting",
+   "O(log n)",
+   "—"
   ],
-  "problems": []
+  [
+   "Inversion-style sweeps",
+   "O(n log n)",
+   "O(n)"
+  ]
+ ],
+ "pitfalls": [
+  "0-based indexing (lowbit(0)=0 infinite loop).",
+  "Strictly-smaller vs ≤ boundary (rank−1 vs rank).",
+  "Sweep direction wrong for the asked pair orientation.",
+  "Using raw values as indices without compression.",
+  "Range-update+range-query attempted with one BIT (needs two).",
+  "kth lifting forgetting the final +1."
+ ],
+ "selfTest": [
+  {
+   "q": "What interval does t[i] cover?",
+   "a": "(i − lowbit(i), i] — length lowbit(i), ending at i."
+  },
+  {
+   "q": "Why does update jump UP by lowbit?",
+   "a": "parent(i) = i + lowbit(i) is exactly the next block whose interval contains i; all ancestors must include the change."
+  },
+  {
+   "q": "Smaller-after-self: why sweep right-to-left?",
+   "a": "The BIT then holds exactly elements to the RIGHT of i; prefix(rank−1) counts those strictly smaller."
+  }
+ ],
+ "problems": []
 }

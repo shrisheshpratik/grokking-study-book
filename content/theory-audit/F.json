@@ -1,0 +1,12 @@
+{
+ "issues": [
+  {
+   "id": "F7",
+   "field": "examples[1].code",
+   "problem": "Trailing trim `while k: stack.pop()` crashes with IndexError when k > len(num) (e.g. removeKdigits('123',4) -> 'pop from empty list') or num is empty with k>0, despite the pattern edges claiming empty string / k>=len are handled (result '0').",
+   "fix": "Guard the trailing trim as `while k and stack:` and return '0' for an empty result; corrected code returned in the F7 patch template and the guard noted in md. In-range cases (0<=k<=len) already verified against brute force."
+  }
+ ],
+ "verified": 7,
+ "rewritten": 7
+}

@@ -1,0 +1,42 @@
+{
+ "issues": [
+  {
+   "id": "G4",
+   "field": "md",
+   "problem": "Classroom note claimed the (min,max) bound must still be passed down after a validation failure and that short-circuiting is only fine if the bound is computed first; once a node violates its bounds the answer is already False and descendants need no bounds.",
+   "fix": "Replaced with: short-circuiting is safe on failure; bounds are passed only to children of a node that still passes."
+  },
+  {
+   "id": "G5",
+   "field": "complexity",
+   "problem": "Pattern claimed plain O(n) time / O(h) space, omitting that Path Sum II copies each reported path (O(total output size) extra time/space) and Path Sum III's prefix map costs O(n).",
+   "fix": "Complexity changed to qualified O(n) traversal (Path Sum II adds O(total output size)) / O(h) aux (outputs/prefix map extra); md gained the same justification."
+  },
+  {
+   "id": "G7",
+   "field": "complexity",
+   "problem": "'O(log n) with lifting' omitted the O(n log n) time/space preprocessing binary lifting needs before per-query O(log n).",
+   "fix": "Complexity now reads O(n) naive per query and O(log n) per query after O(n log n) preprocessing; md states the preprocessing cost."
+  },
+  {
+   "id": "G7",
+   "field": "md",
+   "problem": "Edge note says absent targets return None, but the plain-tree recursive code (which assumes the classic present-targets guarantee) returns the one target it finds.",
+   "fix": "Md now clarifies the worked code assumes both targets present and absent-target variants must check presence first."
+  },
+  {
+   "id": "G9",
+   "field": "examples",
+   "problem": "find_words indexes board[0] unguarded, so an empty board raises IndexError instead of returning [].",
+   "fix": "Guard with 'if not board or not board[0]: return []' before computing rows/cols (noted in md; example code is outside the patch schema)."
+  },
+  {
+   "id": "G9",
+   "field": "md",
+   "problem": "Md/proof claimed found words are deleted from the trie, but the worked code never deletes or marks the terminal; it dedups via a result set and re-explores the word.",
+   "fix": "Md wording changed to result-set marking or terminal-marker deletion, still walking through terminals toward longer words."
+  }
+ ],
+ "verified": 10,
+ "rewritten": 10
+}

@@ -6,11 +6,11 @@
   "sections": [
    {
     "h": "Why this is the first skill",
-    "md": "Every interview problem hides a **budget**: the input size tells you how many operations you can afford. Candidates who start coding immediately burn that budget blindly. Candidates who read `n <= 10^5` first know instantly that an O(n²) double loop (~10^10 operations) is dead on arrival, and that the answer must be O(n log n) or better. Complexity is not a topic you discuss at the end — it is the **filter you apply at the beginning**.\n\nBig-O describes how the operation count grows as the input grows, ignoring constants and lower-order terms. O(2n + 5) is O(n). O(n² + n log n) is O(n²). We care about growth because interview inputs are large enough that growth dominates everything else."
+    "md": "In the Scheduler's Office, Pip unrolls a finish-time calendar and a measuring rope, and a clerk stamps one number on his parcel slip: n = 100,000 parcels wait for delivery before sunrise. Pip's first instinct is to check every parcel against every other parcel — but 100,000 squared is ten billion handshakes, and at ten million handshakes a second the sun is up long before he finishes. Then the clerk shows him the rope: doubling the parcels does not double his work, it quadruples the pairing work, while work that touches each parcel once merely doubles. That gap is the whole lesson — growth, not speed, decides who finishes. So Pip reads n before he touches a parcel, strikes whole families of plans off the calendar, and only then picks a method whose growth fits the rope he has.\n\nEvery interview problem hides a **budget**: the input size tells you how many operations you can afford. Candidates who start coding immediately burn that budget blindly. Candidates who read `n <= 10^5` first know instantly that an O(n²) double loop (~10^10 operations) is dead on arrival, and that the answer must be O(n log n) or better. Complexity is not a topic you discuss at the end — it is the **filter you apply at the beginning**.\n\nBig-O describes how the operation count grows as the input grows, ignoring constants and lower-order terms. O(2n + 5) is O(n). O(n² + n log n) is O(n²). We care about growth because interview inputs are large enough that growth dominates everything else."
    },
    {
     "h": "The growth ladder",
-    "md": "Memorize this ladder until you can recite it backwards. For each class, the table shows roughly how many operations you get at various n — assume a judge/interview machine does ~10^8 simple operations per second.",
+    "md": "Pip lays his measuring rope along the library steps: one step for constant work, an ever-widening tread for growth that doubles, squares, or explodes. The table below is that rope photographed at four step-widths — read across a row to feel one method as the crowd grows.\n\nMemorize this ladder until you can recite it backwards. For each class, the table shows roughly how many operations you get at various n — assume a judge/interview machine does ~10^8 simple operations per second.\n\n| Class | n = 10 | n = 1,000 | n = 100,000 | n = 1,000,000 |\n|---|---|---|---|---|\n| O(1) | 1 | 1 | 1 | 1 |\n| O(log n) | ≈4 | ≈10 | ≈17 | ≈20 |\n| O(n) | 10 | 1,000 | 100,000 | 1,000,000 |\n| O(n log n) | ≈33 | ≈10,000 | ≈1,660,000 | ≈20,000,000 |\n| O(n²) | 100 | 1,000,000 | 10^10 | 10^12 |\n| O(n³) | 1,000 | 10^9 | 10^15 | 10^18 |\n| O(2^n) | 1,024 | 2^1000 ≈ 10^301 | — | — |\n\nCounts use log base 2. At ~10^8 simple operations per second, a method fits only if its count stays near that budget — Python loop iterations run slower than this ceiling model, so treat the budget as a ceiling, not a promise.",
     "viz": {
      "type": "table",
      "title": "Operation counts per complexity class",
@@ -26,34 +26,34 @@
          "1"
         ],
         [
+         "4",
          "10",
-         "100",
-         "1,000",
-         "10,000"
-        ],
-        [
-         "10",
-         "1,000",
-         "100,000",
-         "1,000,000"
-        ],
-        [
          "17",
+         "20"
+        ],
+        [
+         "10",
          "1,000",
          "100,000",
          "1,000,000"
+        ],
+        [
+         "33",
+         "10,000",
+         "1.7M",
+         "20M"
         ],
         [
          "100",
          "10,000",
-         "1,000,000",
-         "10,000,000"
+         "10^10",
+         "10^12"
         ],
         [
          "1,000",
-         "1,000,000",
-         "10^10",
-         "10^12"
+         "10^9",
+         "10^15",
+         "10^18"
         ],
         [
          "2^10=1,024",
@@ -88,22 +88,22 @@
          "1"
         ],
         [
+         "4",
          "10",
-         "100",
-         "1,000",
-         "10,000"
-        ],
-        [
-         "10",
-         "1,000",
-         "100,000",
-         "1,000,000"
-        ],
-        [
          "17",
+         "20"
+        ],
+        [
+         "10",
          "1,000",
          "100,000",
          "1,000,000"
+        ],
+        [
+         "33",
+         "10,000",
+         "1.7M",
+         "20M"
         ],
         [
          {
@@ -115,19 +115,19 @@
           "s": "ok"
          },
          {
-          "v": "1,000,000",
-          "s": "ok"
+          "v": "10^10",
+          "s": "bad"
          },
          {
-          "v": "10,000,000",
-          "s": "ok"
+          "v": "10^12",
+          "s": "bad"
          }
         ],
         [
          "1,000",
-         "1,000,000",
-         "10^10",
-         "10^12"
+         "10^9",
+         "10^15",
+         "10^18"
         ],
         [
          "2^10=1,024",
@@ -162,10 +162,10 @@
          "1"
         ],
         [
+         "4",
          "10",
-         "100",
-         "1,000",
-         "10,000"
+         "17",
+         "20"
         ],
         [
          {
@@ -187,33 +187,33 @@
         ],
         [
          {
-          "v": "17",
+          "v": "33",
           "s": "ok"
          },
          {
-          "v": "1,000",
+          "v": "10,000",
           "s": "ok"
          },
          {
-          "v": "100,000",
+          "v": "1.7M",
           "s": "ok"
          },
          {
-          "v": "1,000,000",
+          "v": "20M",
           "s": "ok"
          }
         ],
         [
          "100",
          "10,000",
-         "1,000,000",
-         "10,000,000"
+         "10^10",
+         "10^12"
         ],
         [
          "1,000",
-         "1,000,000",
-         "10^10",
-         "10^12"
+         "10^9",
+         "10^15",
+         "10^18"
         ],
         [
          "2^10=1,024",
@@ -248,28 +248,28 @@
          "1"
         ],
         [
+         "4",
          "10",
-         "100",
-         "1,000",
-         "10,000"
-        ],
-        [
-         "10",
-         "1,000",
-         "100,000",
-         "1,000,000"
-        ],
-        [
          "17",
+         "20"
+        ],
+        [
+         "10",
          "1,000",
          "100,000",
          "1,000,000"
+        ],
+        [
+         "33",
+         "10,000",
+         "1.7M",
+         "20M"
         ],
         [
          "100",
          "10,000",
-         "1,000,000",
-         "10,000,000"
+         "10^10",
+         "10^12"
         ],
         [
          {
@@ -277,15 +277,15 @@
           "s": "hl"
          },
          {
-          "v": "1,000,000",
+          "v": "10^9",
           "s": "hl"
          },
          {
-          "v": "10^10",
+          "v": "10^15",
           "s": "bad"
          },
          {
-          "v": "10^12",
+          "v": "10^18",
           "s": "bad"
          }
         ],
@@ -330,23 +330,23 @@
    },
    {
     "h": "Reading constraints like a detective",
-    "md": "The constraint line is the problem author telling you the intended complexity. Decode it:\n\n| Input size | Affordable complexity | Typical intended pattern |\n|---|---|---|\n| n ≤ 10–12 | O(n!) | permutations, brute-force search |\n| n ≤ 20–25 | O(2^n), O(2^n · n) | subsets, bitmask DP, meet-in-the-middle |\n| n ≤ 100–500 | O(n³) | interval DP, Floyd–Warshall |\n| n ≤ 1,000–5,000 | O(n²) | 2-D DP, all-pairs scans |\n| n ≤ 10^5–10^6 | O(n log n), O(n) | sorting + sweep, heaps, two pointers, sliding window, prefix sums |\n| n ≤ 10^7–10^8 | O(n) with tiny constants | single pass, counting, math |\n| n up to 10^9 or 10^18 | O(log n), O(1) | binary search on answer, math formulas, digit DP |\n\n:::idea The constraint is a hint, not a decoration\nIf a problem says `n <= 20`, stop looking for a greedy trick — the author **wants** exponential search with pruning or bitmask DP. If it says `n <= 10^5` and asks about subarrays, the answer is almost never O(n²): think window, prefix sum, or monotonic stack.\n:::"
+    "md": "A clerk in the Scheduler's Office reads the constraint slip the way Pip reads a delivery window: the number on it is never decoration, it is the author's promise of how much rope you may spend. Read n first, and whole families of methods leave the calendar before Pip lifts a parcel.\n\nThe constraint line is the problem author telling you the intended complexity. Decode it:\n\n| Input size | Affordable complexity | Typical intended pattern |\n|---|---|---|\n| n ≤ 10–12 | O(n!) | permutations, brute-force search |\n| n ≤ 20–25 | O(2^n), O(2^n · n) | subsets, bitmask DP, meet-in-the-middle |\n| n ≤ 100–500 | O(n³) | interval DP, Floyd–Warshall |\n| n ≤ 1,000–5,000 | O(n²) | 2-D DP, all-pairs scans |\n| n ≤ 10^5–10^6 | O(n log n), O(n) | sorting + sweep, heaps, two pointers, sliding window, prefix sums |\n| n ≤ 10^7–10^8 | O(n) with tiny constants | single pass, counting, math |\n| n up to 10^9 or 10^18 | O(log n), O(1) | binary search on answer, math formulas, digit DP |\n\n:::idea The constraint is a hint, not a decoration\nIf a problem says `n <= 20`, stop looking for a greedy trick — the author **wants** exponential search with pruning or bitmask DP. If it says `n <= 10^5` and asks about subarrays, the answer is almost never O(n²): think window, prefix sum, or monotonic stack.\n:::"
    },
    {
     "h": "Counting loops correctly",
-    "md": "Three rules cover 95% of interview analysis:\n\n1. **Sequential loops add; nested loops multiply.** Two separate O(n) passes are O(n). A loop inside a loop over the same n is O(n²).\n2. **Halving is logarithmic.** Any loop that cuts the remaining work in half each step (binary search) runs O(log n) times.\n3. **A inner `while` does not automatically mean O(n²).** If a pointer only ever moves forward, the total work of the inner loop across the *whole* outer loop is bounded by n — that is amortized O(n). Sliding window and two-pointer patterns live on this rule.",
+    "md": "Pip walks the shelf with two fingers: the right finger advances across every book, while the left finger only ever moves forward to retire books that no longer fit. Because the left finger never walks backward, its total steps across the whole walk stay under n — the inner while looks nested but is paid for once.\n\nThree rules cover 95% of interview analysis:\n\n1. **Sequential loops add; nested loops multiply.** Two separate O(n) passes are O(n). A loop inside a loop over the same n is O(n²).\n2. **Halving is logarithmic.** Any loop that cuts the remaining work in half each step (binary search) runs O(log n) times.\n3. **An inner `while` does not automatically mean O(n²).** If a pointer only ever moves forward, the total work of the inner loop across the *whole* outer loop is bounded by n — that is amortized O(n). Sliding window and two-pointer patterns live on this rule.",
     "code": {
      "title": "The amortized window: inner while, linear total",
-     "src": "left = 0\ntotal = 0\nfor right in range(n):          # right moves n times\n    total += a[right]\n    while total > target:       # left ALSO moves at most n times total\n        total -= a[left]\n        left += 1\n# right: n steps. left: <= n steps across ALL iterations.\n# Total work O(n), not O(n^2)."
+     "src": "a = [2, 1, 5, 2, 3]; target = 7\nn = len(a)\nleft = 0\ntotal = 0\nfor right in range(n):          # right moves n times\n    total += a[right]\n    while total > target:       # left ALSO moves at most n times total\n        total -= a[left]\n        left += 1\n# right: n steps. left: <= n steps across ALL iterations.\n# Total work O(n), not O(n^2)."
     }
    },
    {
     "h": "Amortized analysis in one paragraph",
-    "md": "Amortized cost = total cost of a sequence of operations divided by the number of operations. Appending to a Python list is O(1) *amortized*: occasionally the backing array doubles and copies n elements, but that expensive step happens rarely enough that the average stays constant. The same accounting explains why a sliding window's shrink-loop is free in aggregate, why union-find with path compression is nearly O(1) per operation, and why a monotonic stack pushes and pops each element at most once.\n\n:::tip Interview phrasing\nSay \"each element enters and leaves the window at most once, so the two pointers together do O(n) work\" — that sentence is the whole proof, and interviewers love it.\n:::"
+    "md": "Pip's satchel grows by a factor just over one each time it fills (about 1.125x in CPython), so the expensive re-copying happens rarer and rarer. Charge each cheap append a few coins toward the next re-copy, and the average cost per append stays constant even though one append in a while pays for copying everything.\n\nAmortized cost = total cost of a sequence of operations divided by the number of operations. Appending to a Python list is O(1) *amortized*: occasionally the backing array grows (by a factor above 1 — about 1.125x in CPython) and copies n elements, but that expensive step happens rarely enough that the average stays constant. The same accounting explains why a sliding window's shrink-loop is free in aggregate, why union-find with path compression is nearly O(1) per operation, and why a monotonic stack pushes and pops each element at most once.\n\n:::tip Interview phrasing\nSay \"each element enters and leaves the window at most once, so the two pointers together do O(n) work\" — that sentence is the whole proof, and interviewers love it.\n:::"
    },
    {
     "h": "Space complexity & the hidden recursion stack",
-    "md": "Space counts **extra** memory beyond the input: hash maps, copies, output arrays, and — the one everyone forgets — the **call stack**. A recursion of depth d costs O(d) space even if it allocates nothing else. A balanced tree recursion is O(log n) deep; a skewed tree or a naive Fibonacci recursion is O(n) deep (or worse in call count).\n\nRules of thumb:\n- In-place array rewiring: O(1) extra space.\n- Hash map of frequencies: O(k) where k = distinct keys (O(n) worst case).\n- Sorting in Python: O(n) extra (Timsort), even though `list.sort()` feels in-place.\n- Recursion: O(depth) stack; Python's default limit is ~1000 frames — deep recursion on n = 10^5 will crash unless you convert to iteration or raise the limit.\n\n:::trap The classic space trap\n\"Reverse a linked list in O(1) space\" forbids building a new list or an array of values. Pointer rewiring is the only legal move. Likewise \"O(1) space\" on an array usually forbids hash maps — reach for two pointers, cyclic sort, or XOR instead.\n:::"
+    "md": "Pip's notebook stack is the space nobody budgets for: each nested hand-off leaves one waiting note on the desk, so depth itself costs memory even when the notes carry almost nothing. Count the desk pile, not just the parcels.\n\nSpace counts **extra** memory beyond the input: hash maps, copies, output arrays, and — the one everyone forgets — the **call stack**. A recursion of depth d costs O(d) space even if it allocates nothing else. A balanced tree recursion is O(log n) deep; a skewed tree or a naive Fibonacci recursion is O(n) deep (or worse in call count).\n\nRules of thumb:\n- In-place array rewiring: O(1) extra space.\n- Hash map of frequencies: O(k) where k = distinct keys (O(n) worst case).\n- Sorting in Python: O(n) extra (Timsort), even though `list.sort()` feels in-place.\n- Recursion: O(depth) stack; Python's default limit is ~1000 frames — deep recursion on n = 10^5 will crash unless you convert to iteration or raise the limit.\n\n:::trap The classic space trap\n\"Reverse a linked list in O(1) space\" forbids building a new list or an array of values. Pointer rewiring is the only legal move. Likewise \"O(1) space\" on an array usually forbids hash maps — reach for two pointers, cyclic sort, or XOR instead.\n:::"
    }
   ]
  },
@@ -357,23 +357,23 @@
   "sections": [
    {
     "h": "The core containers",
-    "md": "| Structure | Import | Key ops & cost | Use when |\n|---|---|---|---|\n| `list` | built-in | index O(1), append O(1)*, pop() O(1), pop(0)/insert(0) **O(n)** | dynamic array, stack |\n| `deque` | `collections` | append/appendleft/pop/popleft all O(1) | queue, BFS, sliding-window monotonic deque |\n| `dict` | built-in | get/set/delete O(1) average | frequency maps, memo, index tracking |\n| `set` | built-in | add/in/discard O(1) average | visited sets, dedup, existence checks |\n| `heapq` | `heapq` | push/pop O(log n), peek O(1), heapify O(n) | top-k, k-way merge, Dijkstra |\n| `Counter` | `collections` | dict of counts, `.most_common(k)` | frequency problems |\n| `defaultdict` | `collections` | auto-creates missing keys | adjacency lists, grouping |\n| `OrderedDict` | `collections` | dict + `move_to_end`, `popitem(last=False)` | LRU cache |\n| `bisect` | `bisect` | `bisect_left/right` O(log n), `insort` O(n) | sorted-list searches |\n\n:::trap heapq is a MIN-heap only\nPython has no max-heap. Standard trick: push **negated** values (`heappush(h, -x)`) and negate on pop. For tuples, the first element is the priority; ties compare the second element — make sure it is comparable (an index is a safe tiebreaker).\n:::",
+    "md": "In the Coat-Check and Notebook Archive, Pip faces a river of travellers before sunrise and must choose the right counter for each job. For the ticket line, people arrive at the back and leave at the front, so Pip wants both ends instant — a list fails here, because popping from the front shifts a hundred thousand tickets. For nested luggage, the last case taken is the first case returned, so the pile works: put on top, take from the top. For finding a traveller by ticket number, Pip jumps straight to the hook instead of scanning the room. And when the smallest waiting parcel must always go next, a bracket keeps it at the front without sorting everyone. The container is never a habit; it is the answer to one question — which operation will you do a hundred thousand times?\n\n| Structure | Import | Key ops & cost | Use when |\n|---|---|---|---|\n| `list` | built-in | index O(1), append O(1)*, pop() O(1), pop(0)/insert(0) **O(n)** | dynamic array, stack |\n| `deque` | `collections` | append/appendleft/pop/popleft all O(1) | queue, BFS, sliding-window monotonic deque |\n| `dict` | built-in | get/set/delete O(1) average | frequency maps, memo, index tracking |\n| `set` | built-in | add/in/discard O(1) average | visited sets, dedup, existence checks |\n| `heapq` | `heapq` | push/pop O(log n), peek O(1), heapify O(n) | top-k, k-way merge, Dijkstra |\n| `Counter` | `collections` | dict of counts, `.most_common(k)` | frequency problems |\n| `defaultdict` | `collections` | auto-creates missing keys | adjacency lists, grouping |\n| `OrderedDict` | `collections` | dict + `move_to_end`, `popitem(last=False)` | LRU cache |\n| `bisect` | `bisect` | `bisect_left/right` O(log n), `insort` O(n) | sorted-list searches |\n\n:::trap heapq is a MIN-heap only\nPython has no max-heap. Standard trick: push **negated** values (`heappush(h, -x)`) and negate on pop. For tuples, the first element is the priority; ties compare the second element — make sure it is comparable (an index is a safe tiebreaker).\n:::",
     "code": {
      "title": "Heap idioms you must type without thinking",
-     "src": "import heapq\n\nh = [5, 1, 4]\nheapq.heapify(h)              # O(n), in place\nheapq.heappush(h, 2)          # O(log n)\nsmallest = heapq.heappop(h)   # O(log n)\n\n# max-heap via negation\nmaxh = []\nheapq.heappush(maxh, -7)\nlargest = -heapq.heappop(maxh)\n\n# top-k without sorting everything\nk_largest = heapq.nlargest(3, nums)     # O(n log k)\nk_smallest = heapq.nsmallest(3, nums)\n\n# k-way merge seed: (value, list_index, element_index)\nheap = [(lists[i][0], i, 0) for i in range(len(lists))]\nheapq.heapify(heap)"
+     "src": "nums = [5, 1, 4, 2, 7]\nlists = [[1, 4], [2, 5], [3, 6]]\nimport heapq\n\nh = [5, 1, 4]\nheapq.heapify(h)              # O(n), in place\nheapq.heappush(h, 2)          # O(log n)\nsmallest = heapq.heappop(h)   # O(log n)\n\n# max-heap via negation\nmaxh = []\nheapq.heappush(maxh, -7)\nlargest = -heapq.heappop(maxh)\n\n# top-k without sorting everything\nk_largest = heapq.nlargest(3, nums)     # O(n log k)\nk_smallest = heapq.nsmallest(3, nums)\n\n# k-way merge seed: (value, list_index, element_index)\nheap = [(lists[i][0], i, 0) for i in range(len(lists))]\nheapq.heapify(heap)"
     }
    },
    {
     "h": "Sorting & searching",
-    "md": "`sorted(iterable, key=..., reverse=...)` returns a new list, O(n log n), **stable** (equal keys keep original order — exploited by sort-by-frequency-then-value tricks). `list.sort()` sorts in place with the same cost.\n\n`bisect_left(a, x)` = first index where `a[i] >= x` (lower bound). `bisect_right(a, x)` = first index where `a[i] > x` (upper bound). The count of `x` in a sorted list is `right - left`. These two functions are the entire \"modified binary search\" module in library form — but interviews usually make you write the loop yourself, so know both.",
+    "md": "In the Grand Library, Pip keeps the shelf sorted so the right book sits findable by halving instead of scanning. Sorting buys that order once (stably, so equal keys keep their shelf order), then bisect does the halving in library form.\n\n`sorted(iterable, key=..., reverse=...)` returns a new list, O(n log n), **stable** (equal keys keep original order — exploited by sort-by-frequency-then-value tricks). `list.sort()` sorts in place with the same cost.\n\n`bisect_left(a, x)` = first index where `a[i] >= x` (lower bound). `bisect_right(a, x)` = first index where `a[i] > x` (upper bound). The count of `x` in a sorted list is `right - left`. These two functions are the entire \"modified binary search\" module in library form — but interviews usually make you write the loop yourself, so know both.",
     "code": {
      "title": "Sorting idioms",
-     "src": "words.sort(key=lambda w: (-len(w), w))   # longest first, ties alphabetical\npairs.sort(key=lambda p: p[1])           # by second element\nintervals.sort(key=lambda iv: iv[0])     # by start time\n\nfrom bisect import bisect_left, bisect_right\ni = bisect_left(a, x)        # lower bound\nj = bisect_right(a, x)       # upper bound\ncount_of_x = j - i"
+     "src": "words = [\"bb\", \"a\", \"ccc\"]\npairs = [(1, 9), (2, 3)]\nintervals = [[3, 4], [1, 2]]\na = [1, 3, 3, 5]; x = 3\nwords.sort(key=lambda w: (-len(w), w))   # longest first, ties alphabetical\npairs.sort(key=lambda p: p[1])           # by second element\nintervals.sort(key=lambda iv: iv[0])     # by start time\n\nfrom bisect import bisect_left, bisect_right\ni = bisect_left(a, x)        # lower bound\nj = bisect_right(a, x)       # upper bound\ncount_of_x = j - i"
     }
    },
    {
     "h": "Idioms that save minutes",
-    "md": "- `enumerate(a)` → `(index, value)`; `zip(a, b)` → pairs; `zip(*matrix)` → transpose.\n- Slices copy: `a[::-1]` reversed copy, `a[l:r]` sub-copy — each O(len). Inside a loop they silently add a factor of n.\n- `float('inf')` / `-float('inf')` for sentinel minima/maxima.\n- `divmod(a, b)` → `(quotient, remainder)`; `a // b` floor division (careful with negatives: `-7 // 2 == -4`).\n- `collections.deque` for BFS queues — `list.pop(0)` is O(n) and will TLE your BFS.\n- `functools.lru_cache(None)` on a recursive function = instant memoization (arguments must be hashable: tuples, not lists).\n- `set(a) & set(b)`, `|`, `-` for intersection/union/difference.\n- String building: `''.join(parts)` — never `s += ch` in a loop (O(n²)).",
+    "md": "Pip's satchel holds a dozen small shortcuts that save minutes at the counter. There is a numbered ticket for each position, pairs tied together with zip, and slips joined once instead of rewritten letter by letter.\n\n- `enumerate(a)` → `(index, value)`; `zip(a, b)` → pairs; `zip(*matrix)` → transpose.\n- Slices copy: `a[::-1]` reversed copy, `a[l:r]` sub-copy — each O(len). Inside a loop they silently add a factor of n.\n- `float('inf')` / `-float('inf')` for sentinel minima/maxima.\n- `divmod(a, b)` → `(quotient, remainder)`; `a // b` floor division (careful with negatives: `-7 // 2 == -4`).\n- `collections.deque` for BFS queues — `list.pop(0)` is O(n) and will TLE your BFS.\n- `functools.lru_cache(None)` on a recursive function = instant memoization (arguments must be hashable: tuples, not lists).\n- `set(a) & set(b)`, `|`, `-` for intersection/union/difference.\n- String building: `''.join(parts)` — never `s += ch` in a loop (O(n²)).",
     "code": {
      "title": "Memoization in one decorator",
      "src": "from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\n# grid DP with tuple state\n@lru_cache(None)\ndef ways(r, c):\n    if r == 0 or c == 0:\n        return 1\n    return ways(r - 1, c) + ways(r, c - 1)"
@@ -381,7 +381,7 @@
    },
    {
     "h": "Traps that cost real interviews",
-    "md": ":::trap Mutable aliasing\n`grid = [[0] * m] * n` makes n references to ONE row — editing one edits all. Build with `[[0] * m for _ in range(n)]`. Same class of bug: `b = a` on lists copies the reference, not the data; use `a[:]` or `list(a)`.\n:::\n:::trap Mutable default arguments\n`def f(x, acc=[])` shares one list across calls. Use `acc=None` then `acc = [] if acc is None else acc`.\n:::\n:::warn Recursion limit\nDefault ~1000 frames. DFS on a 10^5-node chain crashes. Either iterate with an explicit stack, or `sys.setrecursionlimit(10**6)` (and say so out loud in the interview).\n:::\n- Dict/set operations are O(1) **average**, O(n) worst case under adversarial hashing — fine to state as O(1) in interviews.\n- `in` on a list is O(n); on a set/dict O(1). Converting once (`s = set(a)`) before a loop of membership tests is the difference between O(n²) and O(n)."
+    "md": "Pip learns these traps by losing parcels to each one exactly once: a row of boxes sharing one lid, a default satchel shared between deliveries, and a corridor of hand-offs deeper than the desk. Name the trap before it springs, and it costs nothing.\n\n:::trap Mutable aliasing\n`grid = [[0] * m] * n` makes n references to ONE row — editing one edits all. Build with `[[0] * m for _ in range(n)]`. Same class of bug: `b = a` on lists copies the reference, not the data; use `a[:]` or `list(a)`.\n:::\n:::trap Mutable default arguments\n`def f(x, acc=[])` shares one list across calls. Use `acc=None` then `acc = [] if acc is None else acc`.\n:::\n:::warn Recursion limit\nDefault ~1000 frames. DFS on a 10^5-node chain crashes. Either iterate with an explicit stack, or raise the limit modestly for a depth you KNOW fits (and say so out loud) — setting it astronomically high without enough native stack can crash the interpreter instead of saving you.\n:::\n- Dict/set operations are O(1) **average**, O(n) worst case under adversarial hashing — fine to state as O(1) in interviews.\n- `in` on a list is O(n); on a set/dict O(1). Converting once (`s = set(a)`) before a loop of membership tests is the difference between O(n²) and O(n)."
    }
   ]
  },
@@ -408,7 +408,7 @@
    },
    {
     "h": "str and tuple — the immutable cousins",
-    "md": "**Plain words:** a `str` is an immutable sequence of characters; a `tuple` is an immutable sequence of anything. Immutable means every \"change\" actually builds a new object — which is exactly why they can be hashed and used as dict keys and set members, while lists cannot.\n\n**Mental picture:** a printed ticket. You can read any character instantly, you can compare two tickets, you can file them by their exact content — but you cannot edit one in place. To \"edit\", you print a new ticket.\n\n**Reach for it when:** compound dict keys (`seen[(r, c)]`), returning multiple values, fixed records, string building via `join`, palindrome/two-pointer work on characters.\n\n**Avoid when:** you need many in-place edits (build a list of chars, edit, `\"\".join` at the end).\n\n| Operation | Cost | Note |\n|---|---|---|\n| `s[i]`, `len(s)` | O(1) | |\n| `s + t`, `s += ch` | O(len) | copies — never in a loop |\n| `\"\".join(parts)` | O(total) | the right way to build strings |\n| `s[a:b]`, `s[::-1]` | O(k) | copies |\n| `x in s` (substring) | O(n·m) worst | fine for short needles |\n| tuple as dict key | O(len) hash | hash computed once, cached |\n\n:::tip The char-list trick\nFor in-place string problems (reverse, remove, partition): `chars = list(s)` → work on `chars` with array patterns → `return \"\".join(chars)`. You get O(1) slot writes instead of O(n) copies.\n:::\n\n**Seen in:** Valid Palindrome (LC 125), Reverse String (LC 344), Group Anagrams keys (LC 49 — sorted-string or count-tuple keys), Longest Common Prefix (LC 14).",
+    "md": "**Plain words:** a `str` is an immutable sequence of characters; a `tuple` is an immutable sequence of anything. Immutable means every \"change\" actually builds a new object — which is exactly why they can be hashed and used as dict keys and set members, while lists cannot.\n\n**Mental picture:** a printed ticket. You can read any character instantly, you can compare two tickets, you can file them by their exact content — but you cannot edit one in place. To \"edit\", you print a new ticket.\n\n**Reach for it when:** compound dict keys (`seen[(r, c)]`), returning multiple values, fixed records, string building via `join`, palindrome/two-pointer work on characters.\n\n**Avoid when:** you need many in-place edits (build a list of chars, edit, `\"\".join` at the end).\n\n| Operation | Cost | Note |\n|---|---|---|\n| `s[i]`, `len(s)` | O(1) | |\n| `s + t`, `s += ch` | O(len) | copies — never in a loop |\n| `\"\".join(parts)` | O(total) | the right way to build strings |\n| `s[a:b]`, `s[::-1]` | O(k) | copies |\n| `x in s` (substring) | O(n·m) worst | fine for short needles |\n| tuple as dict key | O(len) hash | recomputed from the elements on each lookup (strings, by contrast, cache theirs) |\n\n:::tip The char-list trick\nFor in-place string problems (reverse, remove, partition): `chars = list(s)` → work on `chars` with array patterns → `return \"\".join(chars)`. You get O(1) slot writes instead of O(n) copies.\n:::\n\n**Seen in:** Valid Palindrome (LC 125), Reverse String (LC 344), Group Anagrams keys (LC 49 — sorted-string or count-tuple keys), Longest Common Prefix (LC 14).",
     "code": {
      "title": "str / tuple syntax that matters",
      "src": "s = \"interview\"\ns[0], s[-1]          # 'i', 'w'\ns[2:5]               # 'ter'\ns[::-1]              # 'weivretni'\ns.split(\"e\")         # ['int', 'rvi', 'w']\n\"-\".join([\"a\", \"b\"]) # 'a-b'\ns.replace(\"e\", \"3\")  # 'int3rvi3w' — NEW string\ns.find(\"ter\")        # 2 (-1 if absent)\ns.startswith(\"in\"), s.endswith(\"ew\")   # True, True\nord('a'), chr(97)    # 97, 'a'  — letter <-> number\n\"\".join(list(\"abc\")[::-1])   # 'cba'\n\nt = (1, \"a\", 2)      # immutable record\nd = {}\nd[(0, 1)] = \"cell\"   # tuple key: hashable, unlike [0, 1]\nx, y, z = t          # unpacking\nfirst, *rest = [1, 2, 3, 4]   # first=1, rest=[2,3,4]\na, b = 1, 2\na, b = b, a          # swap via tuple — no temp variable (a=2, b=1)\n# Building strings the RIGHT way:\nparts = []\nfor ch in \"hello\":\n    parts.append(ch.upper())\nout = \"\".join(parts)   # 'HELLO' — one allocation, O(n)\n"
@@ -464,7 +464,7 @@
    },
    {
     "h": "OrderedDict and LRU — hash plus order",
-    "md": "**Plain words:** `OrderedDict` is a dict that remembers insertion order AND lets you move a key to either end in O(1) (`move_to_end`). That combination — O(1) lookup plus O(1) reordering — is exactly what an LRU cache needs: every access marks the key \"newest\", and eviction takes the oldest end.\n\n**Mental picture:** the coat-check from the hashing section, but the hooks are also a conveyor belt: touching a coat slides it to the front; when the room is full, the coat at the far end leaves.\n\n**Reach for it when:** LRU/LFU-style caches, \"first unique character\" queues, any design problem combining a hash map with recency order. Plain dict preserves insertion order but cannot move a key to the end in O(1) — that is the difference.\n\n**Avoid when:** you only need insertion order (plain dict is enough) or sorted-by-key order (use bisect/SortedList).\n\n| Operation | Cost |\n|---|---|\n| get / put | O(1) avg |\n| `move_to_end(k)` | O(1) |\n| `popitem(last=False)` | O(1) — evicts oldest |\n\n:::tip The from-scratch version\nInterviews may ban OrderedDict: pair a `dict` (key → node) with a **doubly linked list** (recency order). get = dict lookup + splice node to head; put = insert at head, evict tail when over capacity, delete its dict entry. Same O(1), and it shows you understand WHY the order lives in a list.\n:::\n\n**Seen in:** LRU Cache (LC 146), First Unique Character (LC 387), Design Twitter (LC 355 — recency feeds), LFU Cache (LC 460 — one step further).",
+    "md": "**Plain words:** `OrderedDict` is a dict that remembers insertion order AND lets you move a key to either end in O(1) (`move_to_end`). That combination — O(1) lookup plus O(1) reordering — is exactly what an LRU cache needs: every access marks the key \"newest\", and eviction takes the oldest end.\n\n**Mental picture:** the coat-check from the hashing section, but the hooks are also a conveyor belt: touching a coat slides it to the front; when the room is full, the coat at the far end leaves.\n\n**Reach for it when:** LRU/LFU-style caches, \"first unique character\" queues, any design problem combining a hash map with recency order. Plain dict preserves insertion order but has no one-step move-to-end operation (delete-and-reinsert works in O(1) average, but OrderedDict's built-in `move_to_end` is the guaranteed O(1) primitive) — that convenience is the difference.\n\n**Avoid when:** you only need insertion order (plain dict is enough) or sorted-by-key order (use bisect/SortedList).\n\n| Operation | Cost |\n|---|---|\n| get / put | O(1) avg |\n| `move_to_end(k)` | O(1) |\n| `popitem(last=False)` | O(1) — evicts oldest |\n\n:::tip The from-scratch version\nInterviews may ban OrderedDict: pair a `dict` (key → node) with a **doubly linked list** (recency order). get = dict lookup + splice node to head; put = insert at head, evict tail when over capacity, delete its dict entry. Same O(1), and it shows you understand WHY the order lives in a list.\n:::\n\n**Seen in:** LRU Cache (LC 146), First Unique Character (LC 387), Design Twitter (LC 355 — recency feeds), LFU Cache (LC 460 — one step further).",
     "code": {
      "title": "LRU cache in 20 lines",
      "src": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.cap = capacity\n        self.od = OrderedDict()      # oldest -> newest\n\n    def get(self, key):\n        if key not in self.od:\n            return -1\n        self.od.move_to_end(key)     # touched = newest\n        return self.od[key]\n\n    def put(self, key, value):\n        if key in self.od:\n            self.od.move_to_end(key)\n        self.od[key] = value\n        if len(self.od) > self.cap:\n            self.od.popitem(last=False)   # evict OLDEST\n\n# get/put both O(1) average.\nc = LRUCache(2)\nc.put(1, 'a'); c.put(2, 'b')\nc.get(1)          # 'a' — 1 becomes newest\nc.put(3, 'c')     # evicts 2 (oldest)\nc.get(2)          # -1\n\n# Without OrderedDict: dict + doubly linked list.\n# dict: key -> node; list: head=newest, tail=oldest.\n# get: splice node to head. put: new node at head;\n# over capacity: unlink tail, del dict[tail.key].\n"
@@ -547,14 +547,18 @@
     "md": "**Plain words:** a matrix is a list of equal-length rows. Most grid problems are graph problems in disguise: cells are nodes, 4/8 directions are edges. You rarely build an explicit graph — you compute neighbours on the fly and mark visited **in place** (change the cell's value) or with a parallel set/mask.\n\n**Mental picture:** the city map again, but drawn as graph paper. Walking is stepping to adjacent squares; \"visited\" is a chalk cross on the square itself — no extra notebook needed if you are allowed to deface the map.\n\n**Reach for it when:** islands/regions (flood fill), shortest path in a maze (BFS), DP on grids (unique paths, min path sum), rotation/transformation puzzles, spiral order, game-of-life style simultaneous updates.\n\n**Avoid when:** the grid is huge and sparse (store only live cells in a dict/set), or updates must not touch the input (use a visited set or a copy).\n\n| Operation | Cost | Note |\n|---|---|---|\n| `g[r][c]` | O(1) | |\n| 4-neighbour walk | O(1) per step | bounds check first |\n| flood fill / BFS | O(R·C) | each cell once |\n| rotate 90° in place | O(R·C) | transpose + reverse rows |\n| copy | O(R·C) | `[row[:] for row in g]` |\n\n:::trap Aliased rows and simultaneous updates\n`[[0]*C]*R` makes R references to ONE row — writing one cell writes them all. Build with a comprehension. And Game-of-Life style rules need the OLD state for every cell: compute into a new grid or encode old+new in two bits per cell.\n:::\n\n**Seen in:** Number of Islands (LC 200), Rotting Oranges (LC 994), Unique Paths (LC 62), Minimum Path Sum (LC 64), Rotate Image (LC 48), Spiral Matrix (LC 54), Set Matrix Zeroes (LC 73), Game of Life (LC 289).",
     "code": {
      "title": "Grid patterns",
-     "src": "g = [[1, 1, 0],\n     [0, 1, 0],\n     [0, 0, 1]]\nR, C = len(g), len(g[0])\n\n# Safe 4-direction walk:\nDIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))\ndef neighbours(r, c):\n    for dr, dc in DIRS:\n        nr, nc = r + dr, c + dc\n        if 0 <= nr < R and 0 <= nc < C:\n            yield nr, nc\n\n# Flood fill (islands) — mark visited IN PLACE:\ndef islands(g):\n    R, C = len(g), len(g[0])\n    def sink(r, c):\n        if not (0 <= r < R and 0 <= c < C) or g[r][c] != 1:\n            return\n        g[r][c] = 0                    # chalk cross on the map\n        for dr, dc in DIRS:\n            sink(r + dr, c + dc)\n    count = 0\n    for r in range(R):\n        for c in range(C):\n            if g[r][c] == 1:\n                count += 1\n                sink(r, c)\n    return count\n\n# BFS shortest path in a maze (0 = walkable):\nfrom collections import deque\ndef shortest(maze, start, goal):\n    q = deque([(start, 0)])\n    seen = {start}\n    while q:\n        (r, c), d = q.popleft()\n        if (r, c) == goal: return d\n        for nr, nc in neighbours(r, c):\n            if maze[nr][nc] == 0 and (nr, nc) not in seen:\n                seen.add((nr, nc))\n                q.append(((nr, nc), d + 1))\n    return -1\n\n# Rotate 90 degrees clockwise, in place: transpose + reverse rows\ndef rotate(g):\n    n = len(g)\n    for r in range(n):\n        for c in range(r + 1, n):\n            g[r][c], g[c][r] = g[c][r], g[r][c]\n    for row in g:\n        row.reverse()\n\n# Deep copy (rows must NOT alias):\ncopy = [row[:] for row in g]\n"
+     "src": "g = [[1, 1, 0],\n     [0, 1, 0],\n     [0, 0, 1]]\nR, C = len(g), len(g[0])\n\n# Safe 4-direction walk (bounds passed in explicitly):\nDIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))\ndef neighbours(r, c, R, C):\n    for dr, dc in DIRS:\n        nr, nc = r + dr, c + dc\n        if 0 <= nr < R and 0 <= nc < C:\n            yield nr, nc\n\n# Flood fill (islands) — mark visited IN PLACE:\ndef islands(g):\n    R, C = len(g), len(g[0])\n    def sink(r, c):\n        if not (0 <= r < R and 0 <= c < C) or g[r][c] != 1:\n            return\n        g[r][c] = 0                    # chalk cross on the map\n        for dr, dc in DIRS:\n            sink(r + dr, c + dc)\n    count = 0\n    for r in range(R):\n        for c in range(C):\n            if g[r][c] == 1:\n                count += 1\n                sink(r, c)\n    return count\n\n# BFS shortest path in a maze (0 = walkable):\nfrom collections import deque\ndef shortest(maze, start, goal):\n    if not maze or not maze[0]:\n        return -1\n    R, C = len(maze), len(maze[0])   # bounds from THIS maze, not the example grid\n    q = deque([(start, 0)])\n    seen = {start}\n    while q:\n        (r, c), d = q.popleft()\n        if (r, c) == goal: return d\n        for nr, nc in neighbours(r, c, R, C):\n            if maze[nr][nc] == 0 and (nr, nc) not in seen:\n                seen.add((nr, nc))\n                q.append(((nr, nc), d + 1))\n    return -1\n\n# Rotate 90 degrees clockwise, in place: transpose + reverse rows\ndef rotate(g):\n    n = len(g)\n    for r in range(n):\n        for c in range(r + 1, n):\n            g[r][c], g[c][r] = g[c][r], g[r][c]\n    for row in g:\n        row.reverse()\n\n# Deep copy (rows must NOT alias):\ncopy = [row[:] for row in g]\n"
     }
    },
    {
     "h": "Master complexity table + phrase-to-structure cheat sheet",
     "md": "**Every structure in this guide, one table.** \"avg\" = average case for hash structures; assume balanced where a tree can degenerate.\n\n| Structure | access | search | insert | delete | notes |\n|---|---|---|---|---|---|\n| list (dynamic array) | O(1) | O(n) | O(1) end / O(n) front | O(1) end / O(n) front | slicing copies |\n| str / tuple | O(1) | O(n) | immutable | immutable | hashable |\n| dict / set | — | O(1) avg | O(1) avg | O(1) avg | insertion order (dict) |\n| Counter / defaultdict | — | O(1) avg | O(1) avg | O(1) avg | dict specializations |\n| stack (list) | O(1) top | O(n) | O(1) | O(1) | LIFO |\n| deque | O(1) ends | O(n) | O(1) ends | O(1) ends | middle O(n) |\n| linked list | O(n) | O(n) | O(1) at known node | O(1) at known node | pointer rewiring |\n| heap (heapq) | O(1) min | O(n) | O(log n) | O(log n) min | no delete-by-value |\n| OrderedDict | — | O(1) avg | O(1) avg | O(1) avg | + move_to_end O(1) |\n| balanced BST / SortedList | O(log n) | O(log n) | O(log n) | O(log n) | ordered |\n| Trie | — | O(L) | O(L) | O(L) | L = word length |\n| Union-Find | — | ~O(1) | ~O(1) union | — | no splits |\n| prefix sums | O(1) query | — | O(n) rebuild | — | static only |\n| difference array | O(n) sweep | — | O(1) stamp | — | read once at end |\n| Fenwick | — | O(log n) prefix | O(log n) | — | sums only |\n| segment tree | — | O(log n) range | O(log n) | O(log n) | any associative merge |\n| adjacency list | — | O(deg) | O(1) edge | O(deg) | space O(V+E) |\n| matrix | O(1) edge | O(1) edge | O(1) | O(1) | space O(V²) |\n| int bitset | O(1) bit | O(1) bit | O(1) | O(1) | small universes |\n\n### Interview phrase → structure\n- \"in O(1)\" / \"constant time\" → hash map, hash set, or arithmetic/bit trick.\n- \"sorted\" + \"pair/triplet\" → two pointers (A1), not hashing.\n- \"contiguous subarray / substring\" + sum/count → sliding window (A6–A8) or prefix+hash (A11).\n- \"next greater / previous smaller / histogram\" → monotonic stack (A9/A10).\n- \"kth / top-k / median of stream\" → heap(s) (C1–C3).\n- \"shortest path, unweighted\" → BFS deque; \"weighted, non-negative\" → Dijkstra heap; \"negative edges\" → Bellman–Ford rounds.\n- \"all orderings / subsets / combinations\" → backtracking (D), bitmask if n small.\n- \"prefix / autocomplete / word board\" → Trie.\n- \"connected / merge / same group\" → Union-Find or DFS.\n- \"range query + updates\" → Fenwick (sums) / segment tree (min/max/lazy).\n- \"range query, no updates\" → prefix sums.\n- \"cache / evict oldest / LRU\" → OrderedDict or dict + doubly linked list.\n- \"undo / nesting / matching brackets\" → stack.\n- \"level by level / nearest first\" → deque BFS.\n- \"duplicate / missing in 1..n\" → cyclic sort (A13) or XOR / math.\n\n:::idea The meta-rule\nThe structure is chosen by the **operations the question demands**, never by the shape of the input. Write down the three operations you need (e.g. \"insert, delete-min, peek-min\") BEFORE choosing — the table then picks the structure for you. That sentence is the whole skill this guide trains.\n:::"
    }
-  ]
+  ],
+  "template": {
+   "title": "Grid patterns",
+   "src": "g = [[1, 1, 0],\n     [0, 1, 0],\n     [0, 0, 1]]\nR, C = len(g), len(g[0])\n\n# Safe 4-direction walk (bounds passed in explicitly):\nDIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))\ndef neighbours(r, c, R, C):\n    for dr, dc in DIRS:\n        nr, nc = r + dr, c + dc\n        if 0 <= nr < R and 0 <= nc < C:\n            yield nr, nc\n\n# Flood fill (islands) — mark visited IN PLACE:\ndef islands(g):\n    R, C = len(g), len(g[0])\n    def sink(r, c):\n        if not (0 <= r < R and 0 <= c < C) or g[r][c] != 1:\n            return\n        g[r][c] = 0                    # chalk cross on the map\n        for dr, dc in DIRS:\n            sink(r + dr, c + dc)\n    count = 0\n    for r in range(R):\n        for c in range(C):\n            if g[r][c] == 1:\n                count += 1\n                sink(r, c)\n    return count\n\n# BFS shortest path in a maze (0 = walkable):\nfrom collections import deque\ndef shortest(maze, start, goal):\n    if not maze or not maze[0]:\n        return -1\n    R, C = len(maze), len(maze[0])   # bounds from THIS maze, not the example grid\n    q = deque([(start, 0)])\n    seen = {start}\n    while q:\n        (r, c), d = q.popleft()\n        if (r, c) == goal: return d\n        for nr, nc in neighbours(r, c, R, C):\n            if maze[nr][nc] == 0 and (nr, nc) not in seen:\n                seen.add((nr, nc))\n                q.append(((nr, nc), d + 1))\n    return -1\n\n# Rotate 90 degrees clockwise, in place: transpose + reverse rows\ndef rotate(g):\n    n = len(g)\n    for r in range(n):\n        for c in range(r + 1, n):\n            g[r][c], g[c][r] = g[c][r], g[r][c]\n    for row in g:\n        row.reverse()\n\n# Deep copy (rows must NOT alias):\ncopy = [row[:] for row in g]\n"
+  }
  },
  {
   "id": "recursion",
@@ -563,7 +567,7 @@
   "sections": [
    {
     "h": "What actually happens when a function calls itself",
-    "md": "Each call gets a **stack frame**: its own local variables and a return address. Frames pile up while calls descend, and unwind in reverse order as calls return. Recursion is therefore just a stack you don't manage yourself — which is why every recursive algorithm has an iterative twin with an explicit stack.\n\nWatch `factorial(4)` push frames until the base case, then unwind multiplying on the way back:",
+    "md": "In the Grand Library, Pip must multiply 1 x 2 x 3 x 4 before the doors close, but the rule book forbids counting straight through. So Pip writes a note — 'what is 3 x 2 x 1?' — hands it to the next clerk, and flips his own note face-down, still waiting, to remember he owes a multiplication by 4 when the answer returns. That waiting note is a frame: one clerk, one small job, written down. The last clerk needs no help, because 1 alone is just 1, and that base case stops the hand-off chain. Now the notes wake in reverse: 2 x 1 = 2 comes back, then 3 x 2 = 6, then 4 x 6 = 24, and every waiting clerk finishes exactly once. Nothing is ever lost, because each question is written before it is asked — recursion is a stack of waiting notes you do not have to manage yourself.\n\nEach call gets a **stack frame**: its own local variables and a return address. Frames pile up while calls descend, and unwind in reverse order as calls return. Recursion is therefore just a stack you don't manage yourself — which is why every recursive algorithm has an iterative twin with an explicit stack.\n\nWatch `factorial(4)` push frames until the base case, then unwind multiplying on the way back:",
     "viz": {
      "type": "stack",
      "title": "Call stack: factorial(4)",
@@ -647,11 +651,11 @@
    },
    {
     "h": "The two obligations of every recursive function",
-    "md": "1. **Base case** — an input small enough to answer without recursing. Missing or unreachable base case = infinite recursion.\n2. **Progress** — every recursive call must move strictly toward the base case (smaller n, deeper tree level, shorter suffix). If two branches can revisit the same state, you need a visited set or memo, or you loop forever.\n\nWrite the contract first: \"`solve(state)` returns the best answer for this state, assuming smaller states are already solved.\" Then trust it. This \"recursive leap of faith\" is how tree and DP code stays short: you only write the **combination step**, not the whole expansion."
+    "md": "Pip makes two promises before handing any note to the next clerk: the last clerk can answer alone, and every hand-off moves strictly closer to that last clerk. Hold both promises and the chain must end; break either and the notes circulate forever.\n\n1. **Base case** — an input small enough to answer without recursing. Missing or unreachable base case = infinite recursion.\n2. **Progress** — every recursive call must move strictly toward the base case (smaller n, deeper tree level, shorter suffix). If two branches can revisit the same state, you need a visited set or memo to avoid recomputing it — and without progress toward the base case, you loop forever.\n\nWrite the contract first: \"`solve(state)` returns the best answer for this state, assuming smaller states are already solved.\" Then trust it. This \"recursive leap of faith\" is how tree and DP code stays short: you only write the **combination step**, not the whole expansion."
    },
    {
     "h": "Recursion trees expose overlapping work",
-    "md": "Draw the calls as a tree. For `fib(5)` the tree has 15 nodes — but only 6 distinct arguments. The repeated subtrees are **overlapping subproblems**, the exact signal that dynamic programming applies:",
+    "md": "Pip draws the hand-offs as a family tree on the library wall: each clerk asks two smaller clerks, who ask two more. Counting the notes for fib(5) exposes the waste — fifteen notes for only six distinct questions — and that repetition is the scent of dynamic programming.\n\nDraw the calls as a tree. For `fib(5)` the tree has 15 nodes — but only 6 distinct arguments. The repeated subtrees are **overlapping subproblems**, the exact signal that dynamic programming applies:",
     "viz": {
      "type": "tree",
      "title": "fib(5) call tree — spot the repeats",
@@ -1400,7 +1404,7 @@
    },
    {
     "h": "The recursion → memo → table pipeline",
-    "md": "This three-step pipeline is how every DP problem in this book gets solved:\n\n1. **Brute-force recursion** with a clear state signature (`solve(i, remaining)`).\n2. **Memoize**: cache by the state signature. Complexity becomes (number of states) × (work per state).\n3. **Tabulate** (optional): fill a table in dependency order, then shrink space with rolling rows if only the previous row is needed.\n\nThe state signature is the whole design. If two different situations map to the same signature but need different answers, your state is missing information — add a dimension (flag, last choice, parity, mask).",
+    "md": "Pip keeps every answered note in the archive notebook, keyed by the exact question asked. The first time a question arrives he works it out; every later time he reads the notebook — that one habit turns exponential asking into the three-step pipeline below.\n\nThis three-step pipeline is how every DP problem in this book gets solved:\n\n1. **Brute-force recursion** with a clear state signature (`solve(i, remaining)`).\n2. **Memoize**: cache by the state signature. Complexity becomes (number of states) × (work per state).\n3. **Tabulate** (optional): fill a table in dependency order, then shrink space with rolling rows if only the previous row is needed.\n\nThe state signature is the whole design. If two different situations map to the same signature but need different answers, your state is missing information — add a dimension (flag, last choice, parity, mask).",
     "code": {
      "title": "Same algorithm, three forms",
      "src": "# 1. brute force: O(2^n)\ndef fib(n):\n    return n if n < 2 else fib(n-1) + fib(n-2)\n\n# 2. memoized: O(n) time, O(n) space (cache + stack)\nfrom functools import lru_cache\n@lru_cache(None)\ndef fib(n):\n    return n if n < 2 else fib(n-1) + fib(n-2)\n\n# 3. tabulated + rolling: O(n) time, O(1) space\ndef fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a"
@@ -1408,7 +1412,7 @@
    },
    {
     "h": "When recursion is the wrong tool",
-    "md": "- Depth can reach ~1000+ (long chains, skewed trees, n = 10^5 DFS): iterate with an explicit stack.\n- The recursion tree has **no overlap and no pruning** (e.g., generating all permutations): recursion is fine, but understand the cost is inherent — n! leaves.\n- You need the *order* of evaluation controlled tightly (iterative deepening, BFS): use queues/stacks explicitly.\n\n:::tip Say the trade-off out loud\n\"I'll write it recursively for clarity; the depth is O(log n) so the stack is safe. If n could be 10^5 I'd switch to an explicit stack.\" That one sentence demonstrates engineering judgment.\n:::"
+    "md": "Some corridors are simply too long for waiting notes: a chain of 100,000 doors needs a desk pile no library holds. Pip switches to an explicit stack he controls, or drops recursion where the shape never repeats.\n\n- Depth can reach ~1000+ (long chains, skewed trees, n = 10^5 DFS): iterate with an explicit stack.\n- The recursion tree has **no overlap and no pruning** (e.g., generating all permutations): recursion is fine, but understand the cost is inherent — n! leaves.\n- You need the *order* of evaluation controlled tightly (iterative deepening, BFS): use queues/stacks explicitly.\n\n:::tip Say the trade-off out loud\n\"I'll write it recursively for clarity; the depth is O(log n) so the stack is safe. If n could be 10^5 I'd switch to an explicit stack.\" That one sentence demonstrates engineering judgment.\n:::"
    }
   ]
  },
@@ -1419,15 +1423,15 @@
   "sections": [
    {
     "h": "The three-question scan",
-    "md": "Before thinking about algorithms, answer three questions about the problem statement:\n\n1. **What is the input shape?** sorted array? unsorted array? string? linked list? tree? graph? grid? intervals? stream? matrix?\n2. **What is the question shape?** find a pair? longest/shortest contiguous piece? kth something? count arrangements? minimum cost? yes/no feasibility? ordering? connectivity?\n3. **What do the constraints allow?** (see Foundations → Complexity.)\n\nThe triple (shape, question, budget) matches a pattern with startling reliability. The Atlas is organized so that each pattern's **trigger** is exactly this triple."
+    "md": "In the City Map Room, Pip pins a fresh problem slip to the wall map and reads it the way a courier reads an address: first the shape of the streets, then the errand, then how far he may travel before dawn. A slip says 'sorted shelf, find two books that add to 9, shelf holds 100,000 books.' Try-every-pair means roughly five billion handshakes — dead before sunrise — but the sorted shape guarantees the two end books are the smallest and largest left, so each comparison retires one book forever. Same trip, different slip — 'unsorted shelf, same errand' — and the sorted trick dies; now a ticket notebook (a hash map) wins instead. Shape, errand, budget: read those three pins first, and the right pattern is already standing in the doorway.\n\nBefore thinking about algorithms, answer three questions about the problem statement:\n\n1. **What is the input shape?** sorted array? unsorted array? string? linked list? tree? graph? grid? intervals? stream? matrix?\n2. **What is the question shape?** find a pair? longest/shortest contiguous piece? kth something? count arrangements? minimum cost? yes/no feasibility? ordering? connectivity?\n3. **What do the constraints allow?** (see Foundations → Complexity.)\n\nThe triple (shape, question, budget) matches a pattern with startling reliability. The Atlas is organized so that each pattern's **trigger** is exactly this triple."
    },
    {
     "h": "Question-shape → pattern table",
-    "md": "| The question asks… | Reach for | Atlas |\n|---|---|---|\n| pair/triplet with a sum in **sorted** data | converging two pointers | A1 |\n| remove/move/partition **in place**, keep order | read/write pointers | A2 |\n| longest/shortest **contiguous** subarray/substring with a property | sliding window | A6–A8 |\n| max/min of every size-k window | monotonic deque | A9 |\n| next greater/smaller element, histogram bars | monotonic stack | A10 |\n| count subarrays with sum/divisibility property | prefix sum + hash map | A11 |\n| values are 1..n, find missing/duplicate | cyclic sort | A13 |\n| cycle / middle / nth-from-end in a list | fast & slow pointers | A4–A5 |\n| kth largest/smallest/most frequent | size-k heap or quickselect | C1, B6 |\n| merge k sorted things | k-way merge heap | C2 |\n| median of a stream | two heaps | C3 |\n| target in sorted/rotated data; first/last position | binary search variants | B1–B5 |\n| \"minimize the maximum\" / \"maximize the minimum\" | binary search on answer | B3 |\n| all subsets/permutations/partitions | backtracking / cascading | D1–D7 |\n| count ways / min cost with repeated choices | DP (state + transition) | E1–E15 |\n| fewest moves / shortest unweighted path | BFS (state-space if configurations) | H3–H5 |\n| ordering with prerequisites | topological sort | H7 |\n| groups / connectivity / merge accounts | union-find or DFS | H8, H2 |\n| prefix queries / autocomplete / dictionary | trie | G8–G9 |\n| overlapping time ranges | sort+merge / sweep line / heap | A19–A20 |\n| range sums with updates | prefix sum / BIT / segment tree | A11, B11, B12 |\n| O(1) get/put with eviction | hash + doubly linked list | I4 |\n| unique number / parity / missing via bits | XOR tricks | J1 |"
+    "md": "Pip pins this chart to the map-room wall beside the glowing pins: question shape on the left, the road that fits on the right. Read the errand first — the street shape and the rope budget only break ties.\n\n| The question asks… | Reach for | Atlas |\n|---|---|---|\n| pair/triplet with a sum in **sorted** data | converging two pointers | A1 |\n| remove/move/partition **in place**, keep order | read/write pointers | A2 |\n| longest/shortest **contiguous** subarray/substring with a property | sliding window | A6–A8 |\n| max/min of every size-k window | monotonic deque | A9 |\n| next greater/smaller element, histogram bars | monotonic stack | A10 |\n| count subarrays with sum/divisibility property | prefix sum + hash map | A11 |\n| values are 1..n, find missing/duplicate | cyclic sort | A13 |\n| cycle / middle / nth-from-end in a list | fast & slow pointers | A4–A5 |\n| kth largest/smallest/most frequent | size-k heap or quickselect | C1, B6 |\n| merge k sorted things | k-way merge heap | C2 |\n| median of a stream | two heaps | C3 |\n| target in sorted/rotated data; first/last position | binary search variants | B1–B5 |\n| \"minimize the maximum\" / \"maximize the minimum\" | binary search on answer | B3 |\n| all subsets/permutations/partitions | backtracking / cascading | D1–D7 |\n| count ways / min cost with repeated choices | DP (state + transition) | E1–E15 |\n| fewest moves / shortest unweighted path | BFS (state-space if configurations) | H3–H5 |\n| ordering with prerequisites | topological sort | H7 |\n| groups / connectivity / merge accounts | union-find or DFS | H8, H2 |\n| prefix queries / autocomplete / dictionary | trie | G8–G9 |\n| overlapping time ranges | sort+merge / sweep line / heap | A19–A20 |\n| range sums, static array | prefix sum | A11 |\n| range sums with point updates | BIT / segment tree | B12, B11 |\n| O(1) get/put with eviction | hash + doubly linked list | I4 |\n| unique number / parity / missing via bits | XOR tricks | J1 |"
    },
    {
     "h": "Input-shape superpowers",
-    "md": "- **Sorted array** is a gift: binary search, converging pointers, greedy pairing, and \"duplicate adjacency\" all become available. If the input is unsorted and order doesn't matter, **sorting first** (O(n log n)) often unlocks all of these.\n- **Values bounded by n** (1..n, 0..n, small alphabet): the array index itself becomes a hash table → cyclic sort, in-place marking, counting sort.\n- **Tree**: almost every tree question is DFS carrying information down (path state) or up (subtree aggregates), or BFS for level structure.\n- **Grid**: treat cells as graph nodes with 4/8 neighbors; then islands = components, shortest path = BFS, flood fill = DFS.\n- **Intervals**: sort by start (merge/sweep) or by end (greedy scheduling). The sort key IS the algorithm choice.\n- **Stream / online**: you cannot sort or look back → heaps, two heaps, monotonic structures, hash counters."
+    "md": "Pip has learned what each street shape lets him do: a sorted shelf can be halved and walked from both ends. Bounded houses (values in 1..n) can be used as their own pigeonholes, and a live stream lets him maintain order as it flows rather than sorting it in advance.\n\n- **Sorted array** is a gift: binary search, converging pointers, greedy pairing, and \"duplicate adjacency\" all become available. If the input is unsorted and order doesn't matter, **sorting first** (O(n log n)) often unlocks all of these.\n- **Values bounded by n** (1..n, 0..n, small alphabet): the array index itself becomes a hash table → cyclic sort, in-place marking, counting sort.\n- **Tree**: almost every tree question is DFS carrying information down (path state) or up (subtree aggregates), or BFS for level structure.\n- **Grid**: treat cells as graph nodes with 4/8 neighbors; then islands = components, shortest path = BFS, flood fill = DFS.\n- **Intervals**: sort by start (merge/sweep) or by end (greedy scheduling). The sort key IS the algorithm choice.\n- **Stream / online**: you cannot sort the whole input in advance or look ahead → maintain the needed order incrementally (heaps, two heaps, monotonic structures, hash counters)."
    },
    {
     "h": "Worked recognitions",
@@ -1435,7 +1439,7 @@
    },
    {
     "h": "When two patterns both fit",
-    "md": "Pick by constraints and by what the question optimizes:\n- kth element: heap O(n log k) vs quickselect O(n) average — quickselect wins on time, heap wins on streaming/simplicity.\n- Shortest path: unweighted → BFS; weighted non-negative → Dijkstra; negative edges → Bellman–Ford; 0/1 weights → deque BFS.\n- Connectivity: static → DFS/BFS; dynamic merges → union-find.\n- Subsets: need all of them → backtracking; need only count/best → DP.\n\n:::idea The fallback ladder\nStuck? Walk the ladder: brute force → can I sort? → can I hash? → can I two-pointer/window? → can I heap? → is it DFS/BFS on some graph? → is there overlapping substructure (DP)? → do constraints scream backtracking/bitmask? Saying this ladder out loud in an interview is itself a strong signal.\n:::"
+    "md": "Two roads sometimes reach the same parcel. Pip picks by the rope budget and by what the errand actually measures — speed on paper, streaming arrival, or the sheer number of routes that must be listed.\n\nPick by constraints and by what the question optimizes:\n- kth element: heap O(n log k) vs quickselect O(n) average — quickselect wins on time, heap wins on streaming/simplicity.\n- Shortest path: unweighted → BFS; weighted non-negative → Dijkstra; negative edges → Bellman–Ford; 0/1 weights → deque BFS.\n- Connectivity: static → DFS/BFS; dynamic merges → union-find.\n- Subsets: need all of them → backtracking; need only count/best → DP.\n\n:::idea The fallback ladder\nStuck? Walk the ladder: brute force → can I sort? → can I hash? → can I two-pointer/window? → can I heap? → is it DFS/BFS on some graph? → is there overlapping substructure (DP)? → do constraints scream backtracking/bitmask? Saying this ladder out loud in an interview is itself a strong signal.\n:::"
    }
   ]
  },
@@ -1446,15 +1450,15 @@
   "sections": [
    {
     "h": "The seven-step loop",
-    "md": "1. **Clarify (3–5 min).** Restate the problem. Ask about input ranges, duplicates, negatives, empty inputs, sortedness, whether output order matters. Write 2–3 examples including an edge case.\n2. **Bound (1 min).** Read constraints aloud and name the affordable complexity. This eliminates approaches publicly and shows judgment.\n3. **Brute force (2–3 min).** State the naive solution and its cost. Do NOT code it. It is your correctness baseline and your fallback.\n4. **Match (3–5 min).** Run the three-question scan (Foundations → Recognition). Name the pattern and *why* it fits: \"contiguous + longest + non-negative sums → sliding window\".\n5. **Design (3–5 min).** Define state/invariants before code: what do the pointers mean? what does dp[i] store? what breaks the invariant? Agree the plan with the interviewer.\n6. **Code (10–15 min).** Write clean, named, modular code. Narrate invariants, not keystrokes.\n7. **Verify (5 min).** Dry-run your own examples line by line, then edge cases (empty, single, all-equal, negatives, max size). State final time/space complexity and one possible optimization or follow-up."
+    "md": "Before dawn, Pip must deliver one glowing parcel through seven gates in the Scheduler's Office, and the calendar insists the gates be taken in order. At the first gate he repeats the address back and asks what happens with an empty shelf or two identical books. At the second he reads the measuring rope — 100,000 stops before sunrise — and crosses off every method that checks each pair. Only then does he walk the naive route on paper, name the gate where the shortcut lives, and agree the route aloud. The parcel moves one gate at a time, each gate stating what stays true as he passes; skip verification at the last gate and a single off-by-one book rides along undetected. The loop is the route: clarify, bound, brute force, match, design, code, verify.\n\n1. **Clarify (3–5 min).** Restate the problem. Ask about input ranges, duplicates, negatives, empty inputs, sortedness, whether output order matters. Write 2–3 examples including an edge case.\n2. **Bound (1 min).** Read constraints aloud and name the affordable complexity. This eliminates approaches publicly and shows judgment.\n3. **Brute force (2–3 min).** State the naive solution and its cost. Do NOT code it. It is your correctness baseline and your fallback.\n4. **Match (3–5 min).** Run the three-question scan (Foundations → Recognition). Name the pattern and *why* it fits: \"contiguous + longest + non-negative sums → sliding window\".\n5. **Design (3–5 min).** Define state/invariants before code: what do the pointers mean? what does dp[i] store? what breaks the invariant? Agree the plan with the interviewer.\n6. **Code (10–15 min).** Write clean, named, modular code. Narrate invariants, not keystrokes.\n7. **Verify (5 min).** Dry-run your own examples line by line, then edge cases (empty, single, all-equal, negatives, max size). State final time/space complexity and one possible optimization or follow-up."
    },
    {
     "h": "Invariants: the sentence that prevents bugs",
-    "md": "Before writing a loop, say what is true at every iteration:\n- Two pointers: \"everything left of `left` is processed and discarded; everything right of `right` is unseen.\"\n- Sliding window: \"`[left, right]` is the current candidate window; the map holds exactly its frequencies.\"\n- Binary search: \"the answer, if it exists, lies in `[lo, hi]`.\"\n- Monotonic stack: \"the stack holds indices whose next-greater element is not yet found, in decreasing value order.\"\n- DP: \"`dp[i]` = best answer for prefix ending at i, considering all valid last choices.\"\n\nEvery off-by-one bug in interview code is a broken invariant. If you can state the invariant, the loop boundaries write themselves."
+    "md": "Pip chalks one sentence on the warehouse door before touching a box: what stays true at every step, no matter which box is in hand. If the chalk line holds, the loop boundaries write themselves; if a box breaks it, he stops before the bug ships.\n\nBefore writing a loop, say what is true at every iteration:\n- Two pointers: \"everything left of `left` is processed and discarded; everything right of `right` is unseen.\"\n- Sliding window: \"`[left, right]` is the current candidate window; the map holds exactly its frequencies.\"\n- Binary search: \"the answer, if it exists, lies in `[lo, hi]`.\"\n- Monotonic stack: \"the stack holds indices whose next-greater element is not yet found, in non-increasing value order (equal values may stay).\"\n- DP: \"`dp[i]` = best answer for prefix ending at i, considering all valid last choices.\"\n\nEvery off-by-one bug in interview code is a broken invariant. If you can state the invariant, the loop boundaries write themselves."
    },
    {
     "h": "Stuck? Climb the hint ladder",
-    "md": "1. Re-read the question shape; re-run the recognition scan.\n2. Solve a tiny case by hand (n=3) and watch what your hand does — hands often run the intended algorithm.\n3. Ask: what extra information would make the brute force fast? (a map? a sorted order? a heap? a prefix?) That question *is* the pattern.\n4. Relax the problem (sorted input? positive values? no duplicates?) — solve the relaxed version, then add the complication back.\n5. Ask the interviewer for a nudge. A targeted question (\"would sorting help here?\") costs far less than silence.\n\n:::warn Silence is the only real failure mode\nInterviewers score communication as heavily as correctness. A wrong approach explained clearly beats a right approach muttered silently. Keep talking: state, bound, match, invariant, verify.\n:::"
+    "md": "Every courier gets stuck at some locked gate. Pip's rule is to climb one rung at a time — tiny case by hand, relaxed errand, targeted question — instead of standing silent in the corridor.\n\n1. Re-read the question shape; re-run the recognition scan.\n2. Solve a tiny case by hand (n=3) and watch what your hand does — hands often run the intended algorithm.\n3. Ask: what extra information would make the brute force fast? (a map? a sorted order? a heap? a prefix?) That question *is* the pattern.\n4. Relax the problem (sorted input? positive values? no duplicates?) — solve the relaxed version, then add the complication back.\n5. Ask the interviewer for a nudge. A targeted question (\"would sorting help here?\") costs far less than silence.\n\n:::warn Silence is the only real failure mode\nInterviewers score communication as heavily as correctness. A wrong approach explained clearly beats a right approach muttered silently. Keep talking: state, bound, match, invariant, verify.\n:::"
    },
    {
     "h": "After the round: how to use this book",

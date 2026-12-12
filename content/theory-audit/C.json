@@ -1,0 +1,36 @@
+{
+ "issues": [
+  {
+   "id": "C1",
+   "field": "template",
+   "problem": "k_largest returns h[0] unguarded: IndexError on an empty stream or k <= 0, although the md/edges list k = 0 and empty stream as boundaries to handle.",
+   "fix": "Guard k <= 0 and empty heap: return None in both cases; normal kth-largest behaviour unchanged."
+  },
+  {
+   "id": "C2",
+   "field": "md",
+   "problem": "Smallest-range sentence ('track the current max as you pop') omits seeding cur_max from the heads and updating it on every push, which can produce intervals not covering every list; md also states no complexity justification for the claimed O(N log k) / O(k).",
+   "fix": "Rewrote that sentence (seed cur_max with largest head; update on every push; range = [popped min, cur_max]) and appended the justification: each element pushed/popped once, heap holds at most k entries, so O(N log k) time and O(k) auxiliary space beyond the output."
+  },
+  {
+   "id": "C3",
+   "field": "template",
+   "problem": "Median.median() reads self.lo[0] unguarded: IndexError when no numbers have arrived, although the edges say to guard before reading a root.",
+   "fix": "Return None when the lower heap is empty; all non-empty medians unchanged."
+  },
+  {
+   "id": "C3",
+   "field": "md",
+   "problem": "md gives the invariant and lazy-deletion rule but no justification for the claimed O(log n) insert / O(1) median (no O() reasoning in md at all).",
+   "fix": "Appended complexity justification: constant number of heap pushes/pops per insert on O(n) heaps = O(log n); each delayed element pruned at most once (amortized); median is a root peek = O(1)."
+  },
+  {
+   "id": "C4",
+   "field": "md",
+   "problem": "md mentions only the single eviction's O(log n) restore; it never justifies the claimed overall O(n log n) time / O(n) space (ordering cost plus each item pushed/evicted once).",
+   "fix": "Appended complexity justification: ordering costs at most O(n log n) (reorganize heapifies counts instead); each item pushed once and evicted at most once from a heap of size at most n, hence O(n log n) time and O(n) space."
+  }
+ ],
+ "verified": 5,
+ "rewritten": 5
+}

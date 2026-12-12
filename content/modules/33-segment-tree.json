@@ -1,61 +1,560 @@
 {
-  "num": 33,
-  "id": "segment-tree",
-  "title": "Segment Tree",
-  "tagline": "A binary tree over intervals: any range query decomposes into O(log n) canonical nodes; updates walk one root-leaf path.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["B11", "B12", "B10"],
-  "sections": [
-    {
-      "h": "Structure and the canonical decomposition",
-      "viz": {
-        "type": "tree",
-        "title": "Segment tree: query [1,5) = 3 canonical nodes",
-        "height": 260,
-        "speed": 1600,
-        "frames": [
-          { "nodes": [{ "id": "r", "x": 380, "y": 30, "v": "0-7", "s": "hl" }, { "id": "l", "x": 200, "y": 90, "v": "0-3" }, { "id": "rr", "x": 560, "y": 90, "v": "4-7" }, { "id": "ll", "x": 110, "y": 150, "v": "0-1" }, { "id": "lr", "x": 290, "y": 150, "v": "2-3" }, { "id": "rl", "x": 470, "y": 150, "v": "4-5" }, { "id": "r2", "x": 650, "y": 150, "v": "6-7" }, { "id": 0, "x": 60, "y": 215, "v": 0 }, { "id": 1, "x": 160, "y": 215, "v": 1 }, { "id": 2, "x": 240, "y": 215, "v": 2 }, { "id": 3, "x": 340, "y": 215, "v": 3 }, { "id": 4, "x": 420, "y": 215, "v": 4 }, { "id": 5, "x": 520, "y": 215, "v": 5 }, { "id": 6, "x": 600, "y": 215, "v": 6 }, { "id": 7, "x": 700, "y": 215, "v": 7 }], "edges": [["r", "l"], ["r", "rr"], ["l", "ll"], ["l", "lr"], ["rr", "rl"], ["rr", "r2"], ["ll", 0], ["ll", 1], ["lr", 2], ["lr", 3], ["rl", 4], ["rl", 5], ["r2", 6], ["r2", 7]], "note": "Query [1,5): root partially covered → descend both children." },
-          { "nodes": [{ "id": "r", "x": 380, "y": 30, "v": "0-7" }, { "id": "l", "x": 200, "y": 90, "v": "0-3", "s": "hl" }, { "id": "rr", "x": 560, "y": 90, "v": "4-7", "s": "hl" }, { "id": "ll", "x": 110, "y": 150, "v": "0-1", "s": "hl" }, { "id": "lr", "x": 290, "y": 150, "v": "2-3", "s": "ok" }, { "id": "rl", "x": 470, "y": 150, "v": "4-5", "s": "ok" }, { "id": "r2", "x": 650, "y": 150, "v": "6-7", "s": "dim" }, { "id": 0, "x": 60, "y": 215, "v": 0, "s": "dim" }, { "id": 1, "x": 160, "y": 215, "v": 1, "s": "hl" }, { "id": 2, "x": 240, "y": 215, "v": 2 }, { "id": 3, "x": 340, "y": 215, "v": 3 }, { "id": 4, "x": 420, "y": 215, "v": 4 }, { "id": 5, "x": 520, "y": 215, "v": 5 }, { "id": 6, "x": 600, "y": 215, "v": 6 }, { "id": 7, "x": 700, "y": 215, "v": 7 }], "edges": [["r", "l"], ["r", "rr"], ["l", "ll"], ["l", "lr"], ["rr", "rl"], ["rr", "r2"], ["ll", 0], ["ll", 1], ["lr", 2], ["lr", 3], ["rl", 4], ["rl", 5], ["r2", 6], ["r2", 7]], "note": "Fully-covered nodes consumed: [2-3] and [4-5]. [0-1] partial → descend." },
-          { "nodes": [{ "id": "r", "x": 380, "y": 30, "v": "0-7" }, { "id": "l", "x": 200, "y": 90, "v": "0-3" }, { "id": "rr", "x": 560, "y": 90, "v": "4-7" }, { "id": "ll", "x": 110, "y": 150, "v": "0-1" }, { "id": "lr", "x": 290, "y": 150, "v": "2-3", "s": "ok" }, { "id": "rl", "x": 470, "y": 150, "v": "4-5", "s": "ok" }, { "id": "r2", "x": 650, "y": 150, "v": "6-7", "s": "dim" }, { "id": 0, "x": 60, "y": 215, "v": 0, "s": "dim" }, { "id": 1, "x": 160, "y": 215, "v": 1, "s": "ok" }, { "id": 2, "x": 240, "y": 215, "v": 2 }, { "id": 3, "x": 340, "y": 215, "v": 3 }, { "id": 4, "x": 420, "y": 215, "v": 4 }, { "id": 5, "x": 520, "y": 215, "v": 5 }, { "id": 6, "x": 600, "y": 215, "v": 6 }, { "id": 7, "x": 700, "y": 215, "v": 7 }], "edges": [["r", "l"], ["r", "rr"], ["l", "ll"], ["l", "lr"], ["rr", "rl"], ["rr", "r2"], ["ll", 0], ["ll", 1], ["lr", 2], ["lr", 3], ["rl", 4], ["rl", 5], ["r2", 6], ["r2", 7]], "note": "<b>Canonical set = {1, 2-3, 4-5}</b> — 3 nodes tile [1,5) exactly; combine their aggregates. ≤2 nodes per level → O(log n)." }
-        ]
-      },
-      "md": "Node = aggregate (sum/min/max/gcd…) of its interval; children split it in half. A query [l, r] is answered by combining O(log n) nodes whose intervals exactly tile [l, r] — the canonical decomposition. A point update recomputes aggregates along one root→leaf path.\n\nTwo implementations:\n- **Recursive** (node, nl, nr): clear, supports lazy propagation naturally.\n- **Iterative** (leaves at [n, 2n)): half the code, O(1)-ish constants; query loops move l, r up while consuming odd/even boundaries.\n\nBuild O(n); query/update O(log n); space O(n) (4n recursive, 2n iterative)."
-    },
-    {
-      "h": "Lazy propagation: range updates without touching leaves",
-      "md": "For RANGE add/assign updates, store a pending 'lazy' value at internal nodes meaning 'my whole interval still owes this update'. Push lazy to children before descending (query or update); apply to a node's aggregate in O(1) using interval length (for add: sum += lazy × len).\n\nInvariant: **node aggregate is correct for its interval INCLUDING its own lazy; children may be stale until pushed.** Every descent pushes first; every ascent recomputes from children.\n\nRange-min with range-add, range-sum with range-assign, 'count of …' variants all follow this skeleton."
-    },
-    {
-      "h": "What segment trees unlock",
-      "md": "- Range Sum Query Mutable (point update) — the canonical intro.\n- Range min/max with updates — Falling Squares (coordinate-compressed heights), My Calendar III.\n- Count of Range Sum / reverse pairs — merge-sort or BIT alternatives; segment tree over prefix values.\n- Kth smallest / order statistics — descend by left-subtree counts.\n- Longest increasing subsequence variants with value constraints — tree over values storing best length.\n- 2-D / persistent variants — awareness only.\n\n:::idea Segment tree vs Fenwick\nFenwick: prefix-style aggregates + point updates, half the code. Segment tree: arbitrary ranges, min/max/gcd, lazy range updates, kth descent. If the query is 'prefix sum + point add', prefer Fenwick; otherwise segment tree.\n:::"
-    },
-    {
-      "h": "Coordinate compression and dynamic variants",
-      "md": "Values up to 10^9 → compress to ranks (B10) so the tree has O(n) leaves. For online coordinate arrival (Falling Squares), compress all coordinates upfront from the input (offline allowed) or use a dynamic/implicit tree (node creation on demand, O(log C) per op over coordinate range C).\n\nMerge-sort tree (each node stores sorted list) answers 'count in range ≤ x' in O(log² n) — awareness; persistent segment tree answers historical queries — awareness."
-    }
-  ],
-  "template": {
-    "title": "Iterative sum tree + lazy range-add sketch",
-    "src": "class SegTree:\n    def __init__(self, a):\n        self.n = len(a)\n        self.t = [0] * self.n + a[:]\n        for i in range(self.n - 1, 0, -1):\n            self.t[i] = self.t[2*i] + self.t[2*i+1]\n    def update(self, i, v):\n        i += self.n; self.t[i] = v\n        while i > 1:\n            i >>= 1\n            self.t[i] = self.t[2*i] + self.t[2*i+1]\n    def query(self, l, r):            # [l, r)\n        l += self.n; r += self.n; s = 0\n        while l < r:\n            if l & 1: s += self.t[l]; l += 1\n            if r & 1: r -= 1; s += self.t[r]\n            l >>= 1; r >>= 1\n        return s\n\n# lazy range-add (recursive skeleton)\n# apply(node, len, v): t[node] += v*len; lazy[node] += v\n# push(node, nl, nr): if lazy: apply(children); lazy[node]=0\n# update(node,nl,nr,l,r,v): push; if covered apply; else recurse+pull\n# query(node,nl,nr,l,r): push; if covered return t; else combine"
+ "num": 33,
+ "id": "segment-tree",
+ "title": "Segment Tree",
+ "tagline": "A binary tree over intervals: any range query decomposes into O(log n) canonical nodes; updates walk one root-leaf path.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "B11",
+  "B12",
+  "B10"
+ ],
+ "sections": [
+  {
+   "h": "Structure and the canonical decomposition",
+   "viz": {
+    "type": "tree",
+    "title": "Segment tree: query [1,5) = 3 canonical nodes",
+    "height": 260,
+    "speed": 1600,
+    "frames": [
+     {
+      "nodes": [
+       {
+        "id": "r",
+        "x": 380,
+        "y": 30,
+        "v": "0-7",
+        "s": "hl"
+       },
+       {
+        "id": "l",
+        "x": 200,
+        "y": 90,
+        "v": "0-3"
+       },
+       {
+        "id": "rr",
+        "x": 560,
+        "y": 90,
+        "v": "4-7"
+       },
+       {
+        "id": "ll",
+        "x": 110,
+        "y": 150,
+        "v": "0-1"
+       },
+       {
+        "id": "lr",
+        "x": 290,
+        "y": 150,
+        "v": "2-3"
+       },
+       {
+        "id": "rl",
+        "x": 470,
+        "y": 150,
+        "v": "4-5"
+       },
+       {
+        "id": "r2",
+        "x": 650,
+        "y": 150,
+        "v": "6-7"
+       },
+       {
+        "id": 0,
+        "x": 60,
+        "y": 215,
+        "v": 0
+       },
+       {
+        "id": 1,
+        "x": 160,
+        "y": 215,
+        "v": 1
+       },
+       {
+        "id": 2,
+        "x": 240,
+        "y": 215,
+        "v": 2
+       },
+       {
+        "id": 3,
+        "x": 340,
+        "y": 215,
+        "v": 3
+       },
+       {
+        "id": 4,
+        "x": 420,
+        "y": 215,
+        "v": 4
+       },
+       {
+        "id": 5,
+        "x": 520,
+        "y": 215,
+        "v": 5
+       },
+       {
+        "id": 6,
+        "x": 600,
+        "y": 215,
+        "v": 6
+       },
+       {
+        "id": 7,
+        "x": 700,
+        "y": 215,
+        "v": 7
+       }
+      ],
+      "edges": [
+       [
+        "r",
+        "l"
+       ],
+       [
+        "r",
+        "rr"
+       ],
+       [
+        "l",
+        "ll"
+       ],
+       [
+        "l",
+        "lr"
+       ],
+       [
+        "rr",
+        "rl"
+       ],
+       [
+        "rr",
+        "r2"
+       ],
+       [
+        "ll",
+        0
+       ],
+       [
+        "ll",
+        1
+       ],
+       [
+        "lr",
+        2
+       ],
+       [
+        "lr",
+        3
+       ],
+       [
+        "rl",
+        4
+       ],
+       [
+        "rl",
+        5
+       ],
+       [
+        "r2",
+        6
+       ],
+       [
+        "r2",
+        7
+       ]
+      ],
+      "note": "Query [1,5): root partially covered → descend both children."
+     },
+     {
+      "nodes": [
+       {
+        "id": "r",
+        "x": 380,
+        "y": 30,
+        "v": "0-7"
+       },
+       {
+        "id": "l",
+        "x": 200,
+        "y": 90,
+        "v": "0-3",
+        "s": "hl"
+       },
+       {
+        "id": "rr",
+        "x": 560,
+        "y": 90,
+        "v": "4-7",
+        "s": "hl"
+       },
+       {
+        "id": "ll",
+        "x": 110,
+        "y": 150,
+        "v": "0-1",
+        "s": "hl"
+       },
+       {
+        "id": "lr",
+        "x": 290,
+        "y": 150,
+        "v": "2-3",
+        "s": "ok"
+       },
+       {
+        "id": "rl",
+        "x": 470,
+        "y": 150,
+        "v": "4-5",
+        "s": "ok"
+       },
+       {
+        "id": "r2",
+        "x": 650,
+        "y": 150,
+        "v": "6-7",
+        "s": "dim"
+       },
+       {
+        "id": 0,
+        "x": 60,
+        "y": 215,
+        "v": 0,
+        "s": "dim"
+       },
+       {
+        "id": 1,
+        "x": 160,
+        "y": 215,
+        "v": 1,
+        "s": "hl"
+       },
+       {
+        "id": 2,
+        "x": 240,
+        "y": 215,
+        "v": 2
+       },
+       {
+        "id": 3,
+        "x": 340,
+        "y": 215,
+        "v": 3
+       },
+       {
+        "id": 4,
+        "x": 420,
+        "y": 215,
+        "v": 4
+       },
+       {
+        "id": 5,
+        "x": 520,
+        "y": 215,
+        "v": 5
+       },
+       {
+        "id": 6,
+        "x": 600,
+        "y": 215,
+        "v": 6
+       },
+       {
+        "id": 7,
+        "x": 700,
+        "y": 215,
+        "v": 7
+       }
+      ],
+      "edges": [
+       [
+        "r",
+        "l"
+       ],
+       [
+        "r",
+        "rr"
+       ],
+       [
+        "l",
+        "ll"
+       ],
+       [
+        "l",
+        "lr"
+       ],
+       [
+        "rr",
+        "rl"
+       ],
+       [
+        "rr",
+        "r2"
+       ],
+       [
+        "ll",
+        0
+       ],
+       [
+        "ll",
+        1
+       ],
+       [
+        "lr",
+        2
+       ],
+       [
+        "lr",
+        3
+       ],
+       [
+        "rl",
+        4
+       ],
+       [
+        "rl",
+        5
+       ],
+       [
+        "r2",
+        6
+       ],
+       [
+        "r2",
+        7
+       ]
+      ],
+      "note": "Fully-covered nodes consumed: [2-3] and [4-5]. [0-1] partial → descend."
+     },
+     {
+      "nodes": [
+       {
+        "id": "r",
+        "x": 380,
+        "y": 30,
+        "v": "0-7"
+       },
+       {
+        "id": "l",
+        "x": 200,
+        "y": 90,
+        "v": "0-3"
+       },
+       {
+        "id": "rr",
+        "x": 560,
+        "y": 90,
+        "v": "4-7"
+       },
+       {
+        "id": "ll",
+        "x": 110,
+        "y": 150,
+        "v": "0-1"
+       },
+       {
+        "id": "lr",
+        "x": 290,
+        "y": 150,
+        "v": "2-3",
+        "s": "ok"
+       },
+       {
+        "id": "rl",
+        "x": 470,
+        "y": 150,
+        "v": "4-5",
+        "s": "ok"
+       },
+       {
+        "id": "r2",
+        "x": 650,
+        "y": 150,
+        "v": "6-7",
+        "s": "dim"
+       },
+       {
+        "id": 0,
+        "x": 60,
+        "y": 215,
+        "v": 0,
+        "s": "dim"
+       },
+       {
+        "id": 1,
+        "x": 160,
+        "y": 215,
+        "v": 1,
+        "s": "ok"
+       },
+       {
+        "id": 2,
+        "x": 240,
+        "y": 215,
+        "v": 2
+       },
+       {
+        "id": 3,
+        "x": 340,
+        "y": 215,
+        "v": 3
+       },
+       {
+        "id": 4,
+        "x": 420,
+        "y": 215,
+        "v": 4
+       },
+       {
+        "id": 5,
+        "x": 520,
+        "y": 215,
+        "v": 5
+       },
+       {
+        "id": 6,
+        "x": 600,
+        "y": 215,
+        "v": 6
+       },
+       {
+        "id": 7,
+        "x": 700,
+        "y": 215,
+        "v": 7
+       }
+      ],
+      "edges": [
+       [
+        "r",
+        "l"
+       ],
+       [
+        "r",
+        "rr"
+       ],
+       [
+        "l",
+        "ll"
+       ],
+       [
+        "l",
+        "lr"
+       ],
+       [
+        "rr",
+        "rl"
+       ],
+       [
+        "rr",
+        "r2"
+       ],
+       [
+        "ll",
+        0
+       ],
+       [
+        "ll",
+        1
+       ],
+       [
+        "lr",
+        2
+       ],
+       [
+        "lr",
+        3
+       ],
+       [
+        "rl",
+        4
+       ],
+       [
+        "rl",
+        5
+       ],
+       [
+        "r2",
+        6
+       ],
+       [
+        "r2",
+        7
+       ]
+      ],
+      "note": "<b>Canonical set = {1, 2-3, 4-5}</b> — 3 nodes tile [1,5) exactly; combine their aggregates. ≤2 nodes per level → O(log n)."
+     }
+    ]
+   },
+   "md": "In the Family Garden, Pip tends a branching tree whose eight leaf baskets hold apples: 3, 1, 4, 1, 5, 9, 2, 6 from left to right. The gardener keeps asking for the total in some stretch of baskets, and Pip's first instinct is to count every basket in that stretch by hand — a stretch of a thousand baskets means a thousand visits for one answer. Then Pip notices each branch can carry one number: the total of its own stretch, reported up from its two child branches. To answer a stretch, Pip takes whole branches that lie completely inside the stretch, never descending into them, and adds just those branch totals. For the stretch of baskets two through five, Pip takes the single second basket, the whole next branch holding baskets three and four, and the single fifth basket — three branch totals tile the stretch exactly. When one basket changes, only the branches on the path up to the trunk recompute, so every answer stays fresh after a short climb.\n\nNode = aggregate (sum/min/max/gcd…) of its interval; children split it in half. A query [l, r] is answered by combining O(log n) nodes whose intervals exactly tile [l, r] — the canonical decomposition. A point update recomputes aggregates along one root→leaf path.\n\nTwo implementations:\n- **Recursive** (node, nl, nr): clear, supports lazy propagation naturally.\n- **Iterative** (leaves at [n, 2n)): half the code, O(1)-ish constants; query loops move l, r up while consuming odd/even boundaries.\n\nBuild O(n); query/update O(log n); space O(n) (4n recursive, 2n iterative).\n\nConvention check (matches the template): intervals here are half-open `[l, r)`, so the viz query `[1, 5)` tiles as leaf `1`, node `2-3`, and leaf `4` — **not** node `4-5`, which also contains index 5.\n\n**Invariant:** every node's stored aggregate equals the combination of exactly the leaves in its interval (the children's intervals are disjoint and union to the parent's), including any lazy value stored at that node. **Why it works:** a query descends only into partially overlapped nodes and consumes a node whole only when its interval lies fully inside `[l, r)`, so consumed nodes are disjoint and tile the query exactly; a point update recomputes the single root→leaf path on the way back up. **Complexity:** at each level at most two nodes are partially overlapped and descended into (one on the left-boundary path, one on the right), and the tree height is O(log n), so O(log n) nodes are consumed — query/update O(log n) after an O(n) build, O(n) space."
   },
-  "complexity": [
-    ["Build", "O(n)", "O(n)"],
-    ["Point update / range query", "O(log n)", "O(1) extra"],
-    ["Lazy range update", "O(log n)", "O(n) lazy"],
-    ["Kth descent", "O(log n)", "—"]
+  {
+   "h": "Lazy propagation: range updates without touching leaves",
+   "md": "For RANGE add/assign updates, store a pending 'lazy' value at internal nodes meaning 'my whole interval still owes this update'. Push lazy to children before descending (query or update); apply to a node's aggregate in O(1) using interval length (for add: sum += lazy × len).\n\nInvariant: **node aggregate is correct for its interval INCLUDING its own lazy; children may be stale until pushed.** Every descent pushes first; every ascent recomputes from children.\n\nRange-min with range-add, range-sum with range-assign, 'count of …' variants all follow this skeleton."
+  },
+  {
+   "h": "What segment trees unlock",
+   "md": "- Range Sum Query Mutable (point update) — the canonical intro.\n- Range min/max with updates — Falling Squares (coordinate-compressed heights), My Calendar III.\n- Count of Range Sum / reverse pairs — merge-sort or BIT alternatives; segment tree over prefix values.\n- Kth smallest / order statistics — descend by left-subtree counts.\n- Longest increasing subsequence variants with value constraints — tree over values storing best length.\n- 2-D / persistent variants — awareness only.\n\n:::idea Segment tree vs Fenwick\nFenwick: prefix-style aggregates + point updates, half the code. Segment tree: arbitrary ranges, min/max/gcd, lazy range updates, kth descent. If the query is 'prefix sum + point add', prefer Fenwick; otherwise segment tree.\n:::"
+  },
+  {
+   "h": "Coordinate compression and dynamic variants",
+   "md": "Values up to 10^9 → compress to ranks (B10) so the tree has O(n) leaves. For online coordinate arrival (Falling Squares), compress all coordinates upfront from the input (offline allowed) or use a dynamic/implicit tree (node creation on demand, O(log C) per op over coordinate range C).\n\nMerge-sort tree (each node stores sorted list) answers 'count in range ≤ x' in O(log² n) — awareness; persistent segment tree answers historical queries — awareness."
+  }
+ ],
+ "template": {
+  "title": "Iterative sum tree + lazy range-add sketch",
+  "src": "class SegTree:\n    def __init__(self, a):\n        self.n = len(a)\n        self.t = [0] * self.n + a[:]\n        for i in range(self.n - 1, 0, -1):\n            self.t[i] = self.t[2*i] + self.t[2*i+1]\n    def update(self, i, v):\n        i += self.n; self.t[i] = v\n        while i > 1:\n            i >>= 1\n            self.t[i] = self.t[2*i] + self.t[2*i+1]\n    def query(self, l, r):            # [l, r)\n        l += self.n; r += self.n; s = 0\n        while l < r:\n            if l & 1: s += self.t[l]; l += 1\n            if r & 1: r -= 1; s += self.t[r]\n            l >>= 1; r >>= 1\n        return s\n\n# lazy range-add (recursive skeleton)\n# apply(node, len, v): t[node] += v*len; lazy[node] += v\n# push(node, nl, nr): if lazy: apply(children); lazy[node]=0\n# update(node,nl,nr,l,r,v): push; if covered apply; else recurse+pull\n# query(node,nl,nr,l,r): push; if covered return t; else combine"
+ },
+ "complexity": [
+  [
+   "Build",
+   "O(n)",
+   "O(n)"
   ],
-  "pitfalls": [
-    "Query interval convention ([l,r) vs inclusive) mixed between build/query.",
-    "Lazy: forgetting push before descent or pull after recursion.",
-    "Lazy apply for sum forgetting × interval length.",
-    "Iterative tree with n not power of two: still correct for sum query loop, but kth descent needs care.",
-    "Uncompressed huge coordinates (memory blowup).",
-    "Using segment tree where Fenwick suffices (code size/bugs)."
+  [
+   "Point update / range query",
+   "O(log n)",
+   "O(1) extra"
   ],
-  "selfTest": [
-    { "q": "Why is a range query O(log n) nodes?", "a": "At each level at most two nodes are partially covered and recursed; fully covered nodes are consumed — ≤ 2 per level." },
-    { "q": "Lazy invariant in one sentence?", "a": "A node's aggregate includes its own pending lazy; children are stale until pushed, and every descent pushes first." },
-    { "q": "When prefer Fenwick over segment tree?", "a": "Prefix-sum-style aggregates with point updates: same O(log n), far less code; segment tree needed for min/max/lazy/kth." }
+  [
+   "Lazy range update",
+   "O(log n)",
+   "O(n) lazy"
   ],
-  "problems": []
+  [
+   "Kth descent",
+   "O(log n)",
+   "—"
+  ]
+ ],
+ "pitfalls": [
+  "Query interval convention ([l,r) vs inclusive) mixed between build/query.",
+  "Lazy: forgetting push before descent or pull after recursion.",
+  "Lazy apply for sum forgetting × interval length.",
+  "Iterative tree with n not power of two: still correct for sum query loop, but kth descent needs care.",
+  "Uncompressed huge coordinates (memory blowup).",
+  "Using segment tree where Fenwick suffices (code size/bugs)."
+ ],
+ "selfTest": [
+  {
+   "q": "Why is a range query O(log n) nodes?",
+   "a": "At each level at most two nodes are partially covered and recursed; fully covered nodes are consumed — ≤ 2 per level."
+  },
+  {
+   "q": "Lazy invariant in one sentence?",
+   "a": "A node's aggregate includes its own pending lazy; children are stale until pushed, and every descent pushes first."
+  },
+  {
+   "q": "When prefer Fenwick over segment tree?",
+   "a": "Prefix-sum-style aggregates with point updates: same O(log n), far less code; segment tree needed for min/max/lazy/kth."
+  }
+ ],
+ "problems": []
 }

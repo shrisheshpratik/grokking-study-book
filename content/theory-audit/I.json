@@ -1,0 +1,12 @@
+{
+ "issues": [
+  {
+   "id": "I3",
+   "field": "md",
+   "problem": "Classroom notes claim that storing only the last index per key makes even a long collision chain 'cheap to traverse' because each node's payload is O(1). Payload size does not change traversal cost: walking a chain of length L costs Theta(L), and Theta(n) per operation when all keys collide (CLRS 11.2: worst-case search with chaining is Theta(n)).",
+   "fix": "Rewrote the sentence in md: small payload per node, but traversal remains Theta(chain length), Theta(n) worst case; O(1) holds only as expected cost under bounded load factor. Rest of md kept verbatim."
+  }
+ ],
+ "verified": 8,
+ "rewritten": 8
+}

@@ -1,65 +1,187 @@
 {
-  "num": 17,
-  "id": "matrices",
-  "title": "Matrices",
-  "tagline": "2-D grids: traversal orders, in-place transforms via layer rings and transposes, and search that exploits row/column order.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["H6", "E7", "B1", "A18"],
-  "sections": [
-    {
-      "h": "The four matrix skill families",
-      "md": "1. **Traversal** — spiral, diagonal, zigzag, boundary: pure index bookkeeping with direction vectors and turn rules.\n2. **Transform** — rotate 90°, transpose, flip: compose reflections, or rotate layer rings in place.\n3. **Search** — sorted rows/cols: staircase walk O(m+n); fully sorted matrix: binary search on flattened index or on value.\n4. **DP/simulation** — path sums, minesweeper counts, game of life: neighbor aggregation with careful in-place encoding.\n\nMost 'hard' matrix problems are family 1 or 2 with tricky boundaries — draw the indices on paper first."
-    },
-    {
-      "h": "Rotate = transpose + reflect (or ring rotation)",
-      "md": "Rotate 90° clockwise = **transpose then reverse each row**. Counter-clockwise = transpose then reverse each column (or reverse rows then transpose). These compositions are O(n²) time, O(1) space, and far less bug-prone than four-way ring swaps.\n\nRing rotation (when asked explicitly): for each layer, save top row, shift left→top, bottom→left, right→bottom, saved→right, with offset arithmetic. Know both; prefer compose.\n\n**In-place flips for Game of Life / set-matrix-zeroes**: encode old+new state in the same cell (e.g., 2 = was-live-now-dead, 3 = was-dead-now-live; or use sign bits / first row+col as markers) so reads see the OLD state while writes record the NEW.",
-      "viz": {
-        "type": "grid",
-        "title": "Rotate 90° CW = transpose + row reverse",
-        "height": 230,
-        "speed": 1600,
-        "frames": [
-          { "rows": [[1, 2, 3], [4, 5, 6], [7, 8, 9]], "labels": [{ "t": "original", "y": 14 }], "note": "Target: [[7,4,1],[8,5,2],[9,6,3]]." },
-          { "rows": [[1, 4, 7], [2, 5, 8], [3, 6, 9]], "hl": [0, 4, 8], "labels": [{ "t": "transpose (swap [r][c] with [c][r], r&lt;c)", "y": 14 }], "note": "Only upper triangle swaps — swapping all pairs twice undo-es it." },
-          { "rows": [[7, 4, 1], [8, 5, 2], [9, 6, 3]], "ok": [0, 1, 2, 3, 4, 5, 6, 7, 8], "labels": [{ "t": "reverse each row → rotated 90° CW", "y": 14 }], "note": "Two O(n²) passes, O(1) extra space." }
-        ]
-      }
-    },
-    {
-      "h": "Spiral and directional traversal",
-      "md": "Spiral: maintain four boundaries (top, bottom, left, right); walk top row L→R, right column T→B, bottom row R→L, left column B→T; shrink boundaries; **re-check bounds before each of the four walks** (single-row/col matrices otherwise double-emit). Alternative: direction vector + turn when next cell is out-of-bounds or visited (mark visited).\n\nDiagonal traversal: group by r+c (anti-diagonals), alternate direction per group. Zigzag level order on matrices = same idea. Boundary traversal = top row + right col + bottom row reversed + left col reversed, dedup corners."
-    },
-    {
-      "h": "Searching ordered matrices",
-      "md": "- **Rows and columns sorted (Young tableau)**: staircase from top-right: too big → left; too small → down. O(m+n), and it counts/locates in one walk.\n- **Each row sorted, first element of row > last of previous**: flatten index binary search O(log(mn)).\n- **Rows sorted only, kth smallest**: binary search on VALUE with a per-row count (B3) or k-way merge heap (C2).\n- **Sorted rows+cols, count negatives**: staircase from bottom-left counting per row.\n\n:::trap Which order do you actually have?\n'Sorted matrix' is ambiguous — read whether it's row-wise, column-wise, both, or fully flattened. The search algorithm changes completely.\n:::"
-    },
-    {
-      "h": "Neighbor aggregation and in-place encoding",
-      "md": "Minesweeper / game-of-life / island perimeter: sum over 8 or 4 neighbors with bounds checks; direction arrays `[(dr,dc)…]` keep it clean. When updates must be simultaneous, encode two states per cell (extra bits, sentinel values, or marker rows/cols) and decode in a second pass. Set Matrix Zeroes uses first row/col as markers plus two flags for whether they themselves were zero — O(1) space."
-    }
-  ],
-  "template": {
-    "title": "Rotate / spiral / staircase",
-    "src": "def rotate(mat):\n    n = len(mat)\n    for r in range(n):\n        for c in range(r + 1, n):\n            mat[r][c], mat[c][r] = mat[c][r], mat[r][c]\n    for row in mat:\n        row.reverse()\n\ndef spiral(mat):\n    out = []\n    t, b, l, r = 0, len(mat) - 1, 0, len(mat[0]) - 1\n    while t <= b and l <= r:\n        for c in range(l, r + 1): out.append(mat[t][c])\n        t += 1\n        for rr in range(t, b + 1): out.append(mat[rr][r])\n        r -= 1\n        if t <= b:\n            for c in range(r, l - 1, -1): out.append(mat[b][c])\n            b -= 1\n        if l <= r:\n            for rr in range(b, t - 1, -1): out.append(mat[rr][l])\n            l += 1\n    return out\n\ndef search_matrix(mat, target):\n    r, c = 0, len(mat[0]) - 1\n    while r < len(mat) and c >= 0:\n        if mat[r][c] == target: return True\n        if mat[r][c] > target: c -= 1\n        else: r += 1\n    return False"
+ "num": 17,
+ "id": "matrices",
+ "title": "Matrices",
+ "tagline": "2-D grids: traversal orders, in-place transforms via layer rings and transposes, and search that exploits row/column order.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "H6",
+  "E7",
+  "B1",
+  "A18"
+ ],
+ "sections": [
+  {
+   "h": "The four matrix skill families",
+   "md": "Pip unrolls the City Map Room wall-map: twenty glowing tiles in four streets of five, each tile numbered, and a parcel hidden on one tile. Checking tile by tile means twenty peeks, and a spiral delivery route that hugs the border first is easy to botch at corners. Then Pip sees what the map guarantees: numbers grow left-to-right along a street and top-to-bottom down an avenue, so one peek condemns a whole line. On a small map whose rows run 1-4-7, 2-5-8, 3-6-9, seeking parcel 6, Pip peeks at the top-right tile 7: it is too big, so the whole right avenue, 7, 8, 9, is hopeless and discarded. Stepping left to 4, too small, condemns the top street tiles 1 and 4 for the mirror reason. Two peeks retire a row and a column because order proves everything beyond them hopeless. Border walks shrink four fences the same way, so no tile is ever walked twice.\n\n1. **Traversal** — spiral, diagonal, zigzag, boundary: pure index bookkeeping with direction vectors and turn rules.\n2. **Transform** — rotate 90°, transpose, flip: compose reflections, or rotate layer rings in place.\n3. **Search** — sorted rows/cols: staircase walk O(m+n); fully sorted matrix: binary search on flattened index or on value.\n4. **DP/simulation** — path sums, minesweeper counts, game of life: neighbor aggregation with careful in-place encoding.\n\nMost 'hard' matrix problems are family 1 or 2 with tricky boundaries — draw the indices on paper first.\n\n**Invariant:** a cell is named by `(r, c)`, and only the order actually present, row-wise, column-wise, both, or fully flattened, licenses the matching search or elimination. **Why it works:** each family spends the one structural guarantee the matrix offers, direction vectors for traversal, reflections for transforms, line elimination for search, neighbour encoding for simulation. **Complexity:** traversal is (O(mn)), staircase search (O(m+n)), flattened binary search (O(log(mn))), transforms (O(n^2)) on an (n× n) matrix; see the module table. **Classroom notes:** templates assume a non-empty matrix (and a square one for in-place rotation); draw the indices before coding spiral and ring boundaries."
   },
-  "complexity": [
-    ["Rotate / transpose / flips", "O(n²)", "O(1)"],
-    ["Spiral / boundary / diagonal", "O(mn)", "O(1) + output"],
-    ["Staircase search", "O(m + n)", "O(1)"],
-    ["Flattened binary search", "O(log mn)", "O(1)"]
+  {
+   "h": "Rotate = transpose + reflect (or ring rotation)",
+   "md": "Pip lays a transparent sheet over the square City Map Room tiles and traces every tile to its mirror position. Transposing swaps the tile above the diagonal with the one beside it, then reversing each row walks the whole map a quarter turn clockwise without lifting a second sheet.\n\nFor a **square** matrix, rotate 90° clockwise = **transpose then reverse each row** (a rectangular matrix rotates into one with swapped dimensions, so it needs a new matrix, not this in-place composition). Counter-clockwise = transpose then reverse each column (or reverse rows then transpose). These compositions are O(n²) time, O(1) space, and far less bug-prone than four-way ring swaps.\n\nRing rotation (when asked explicitly): for each layer, save top row, shift left→top, bottom→left, right→bottom, saved→right, with offset arithmetic. Know both; prefer compose.\n\n**In-place flips for Game of Life / set-matrix-zeroes**: encode old+new state in the same cell (e.g., 2 = was-live-now-dead, 3 = was-dead-now-live; or use sign bits / first row+col as markers) so reads see the OLD state while writes record the NEW.\n\n**Invariant:** the transpose swaps `(r, c)` with `(c, r)` exactly once, for `r < c`, after which reversing each row sends column `c` to row `n-1-c`. **Why it works:** those two reflections compose to a quarter turn, so every element lands at its rotated coordinates after exactly two (O(n^2)) passes. **Complexity:** (O(n^2)) time and (O(1)) extra space for a square (n× n) matrix. **Classroom notes:** in-place transpose-plus-reverse requires a square matrix; rotating a rectangular matrix swaps its dimensions and needs a freshly allocated matrix. Swapping all pairs twice undoes the transpose.",
+   "viz": {
+    "type": "grid",
+    "title": "Rotate 90° CW = transpose + row reverse",
+    "height": 230,
+    "speed": 1600,
+    "frames": [
+     {
+      "rows": [
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        4,
+        5,
+        6
+       ],
+       [
+        7,
+        8,
+        9
+       ]
+      ],
+      "labels": [
+       {
+        "t": "original",
+        "y": 14
+       }
+      ],
+      "note": "Target: [[7,4,1],[8,5,2],[9,6,3]]."
+     },
+     {
+      "rows": [
+       [
+        1,
+        4,
+        7
+       ],
+       [
+        2,
+        5,
+        8
+       ],
+       [
+        3,
+        6,
+        9
+       ]
+      ],
+      "hl": [
+       0,
+       4,
+       8
+      ],
+      "labels": [
+       {
+        "t": "transpose (swap [r][c] with [c][r], r&lt;c)",
+        "y": 14
+       }
+      ],
+      "note": "Only upper triangle swaps — swapping all pairs twice undo-es it."
+     },
+     {
+      "rows": [
+       [
+        7,
+        4,
+        1
+       ],
+       [
+        8,
+        5,
+        2
+       ],
+       [
+        9,
+        6,
+        3
+       ]
+      ],
+      "ok": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "labels": [
+       {
+        "t": "reverse each row → rotated 90° CW",
+        "y": 14
+       }
+      ],
+      "note": "Two O(n²) passes, O(1) extra space."
+     }
+    ]
+   }
+  },
+  {
+   "h": "Spiral and directional traversal",
+   "md": "A guard rope fences the City Map Room tiles on four sides, and Pip walks just inside the rope. Each completed side lets the rope shrink inward, and Pip checks the fence is still standing before walking the next side, so a one-tile street is never walked twice.\n\nSpiral: maintain four boundaries (top, bottom, left, right); walk top row L→R, right column T→B, bottom row R→L, left column B→T; shrink boundaries; **re-check bounds before each of the four walks** (single-row/col matrices otherwise double-emit). Alternative: direction vector + turn when next cell is out-of-bounds or visited (mark visited).\n\nDiagonal traversal: group by r+c (anti-diagonals), alternate direction per group. Zigzag level order on matrices = same idea. Boundary traversal = top row + right col + bottom row reversed + left col reversed, dedup corners.\n\n**Invariant:** the unemitted cells are exactly the sub-rectangle `[t..b] x [l..r]`, and each completed side removes precisely that side from the rectangle. **Why it works:** shrinking the boundary after every side guarantees each cell is emitted once, provided the bounds are re-checked before the bottom and left walks so degenerate one-row or one-column rectangles are not re-emitted. **Complexity:** (O(mn)) time, (O(1)) auxiliary space excluding the output list, which is itself (O(mn)). **Classroom notes:** the template assumes at least one row and one column; test `1x1`, `1xn`, and `mx1` shapes explicitly."
+  },
+  {
+   "h": "Searching ordered matrices",
+   "md": "Pip climbs the City Map Room staircase from the top-right tile, where streets and avenues both grow in one direction. A number too big condemns its whole avenue, a number too small condemns its whole street, and each step down or left retires one line for good.\n\n- **Rows and columns sorted (Young tableau)**: staircase from top-right: too big → left; too small → down. O(m+n), and it counts/locates in one walk.\n- **Each row sorted, first element of row > last of previous**: flatten index binary search O(log(mn)).\n- **Rows sorted only, kth smallest**: binary search on VALUE with a per-row count (B3) or k-way merge heap (C2).\n- **Sorted rows+cols, count negatives**: staircase from bottom-left counting per row.\n\n:::trap Which order do you actually have?\n'Sorted matrix' is ambiguous — read whether it's row-wise, column-wise, both, or fully flattened. The search algorithm changes completely.\n:::\n\n**Invariant:** at the top-right cell, everything below it in its column is at least as large, and everything left of it in its row is at most as large. **Why it works:** a too-big cell therefore condemns its whole column (step left) and a too-small cell condemns its whole row (step down), eliminating a full line with proof at every step. **Complexity:** staircase search is (O(m+n)) time and (O(1)) space; a fully flattened sorted matrix admits (O(log(mn))) binary search. **Classroom notes:** 'sorted matrix' is ambiguous, so confirm row-wise, column-wise, both, or flattened before choosing; starting from any corner other than top-right or bottom-left breaks the elimination argument."
+  },
+  {
+   "h": "Neighbor aggregation and in-place encoding",
+   "md": "Pip asks each City Map Room tile what its four or eight touching neighbours are doing before any tile changes colour. Because a changed tile would gossip its new state to the next reader, Pip writes the next state in a second-bit chalk beside the old one and only wipes the board after every tile has read the old news.\n\nMinesweeper / game-of-life / island perimeter: sum over 8 or 4 neighbors with bounds checks; direction arrays `[(dr,dc)…]` keep it clean. When updates must be simultaneous, encode two states per cell (extra bits, sentinel values, or marker rows/cols) and decode in a second pass. Set Matrix Zeroes uses first row/col as markers plus two flags for whether they themselves were zero — O(1) space.\n\n**Invariant:** until the second pass, every cell still encodes its OLD state in the bits the readers use, with the NEW state parked in spare bits, signs, or marker rows and columns. **Why it works:** simultaneous-update rules (Game of Life, Set Matrix Zeroes) require all reads to see the old board, so the encoding, not a copy, separates reading from writing. **Complexity:** constant 4 or 8 neighbours per cell gives (O(mn)) time with (O(1)) extra space under the encoding scheme. **Classroom notes:** guard the border neighbours; in Set Matrix Zeroes save the two flags for the marker row and column themselves before overwriting anything."
+  }
+ ],
+ "template": {
+  "title": "Rotate / spiral / staircase",
+  "src": "def rotate(mat):\n    n = len(mat)\n    for r in range(n):\n        for c in range(r + 1, n):\n            mat[r][c], mat[c][r] = mat[c][r], mat[r][c]\n    for row in mat:\n        row.reverse()\n\ndef spiral(mat):\n    out = []\n    t, b, l, r = 0, len(mat) - 1, 0, len(mat[0]) - 1\n    while t <= b and l <= r:\n        for c in range(l, r + 1): out.append(mat[t][c])\n        t += 1\n        for rr in range(t, b + 1): out.append(mat[rr][r])\n        r -= 1\n        if t <= b:\n            for c in range(r, l - 1, -1): out.append(mat[b][c])\n            b -= 1\n        if l <= r:\n            for rr in range(b, t - 1, -1): out.append(mat[rr][l])\n            l += 1\n    return out\n\ndef search_matrix(mat, target):\n    r, c = 0, len(mat[0]) - 1\n    while r < len(mat) and c >= 0:\n        if mat[r][c] == target: return True\n        if mat[r][c] > target: c -= 1\n        else: r += 1\n    return False"
+ },
+ "complexity": [
+  [
+   "Rotate / transpose / flips",
+   "O(n²)",
+   "O(1)"
   ],
-  "pitfalls": [
-    "Transpose swapping all pairs (double swap = no-op).",
-    "Spiral: missing bound re-checks → duplicate row/col emission.",
-    "Staircase starting at wrong corner (top-right or bottom-left only).",
-    "Assuming full sortedness when only rows are sorted.",
-    "In-place simultaneous updates reading NEW state (encode old+new).",
-    "Set Matrix Zeroes: marker row/col flags forgotten."
+  [
+   "Spiral / boundary / diagonal",
+   "O(mn)",
+   "O(1) + output"
   ],
-  "selfTest": [
-    { "q": "Rotate 90° CCW as compositions?", "a": "Transpose then reverse each column (equivalently reverse rows then transpose)." },
-    { "q": "Why does staircase search work on row+col sorted matrices?", "a": "At top-right, moving left discards a column of too-large values; moving down discards a row of too-small values — each step eliminates a line with proof." },
-    { "q": "Game of Life in place: how do reads see old state?", "a": "Encode transitions in unused bits/sentinels (e.g., 2/3) and decode after all counts; or count live neighbors from encoded low bits." }
+  [
+   "Staircase search",
+   "O(m + n)",
+   "O(1)"
   ],
-  "problems": []
+  [
+   "Flattened binary search",
+   "O(log mn)",
+   "O(1)"
+  ]
+ ],
+ "pitfalls": [
+  "Transpose swapping all pairs (double swap = no-op).",
+  "Spiral: missing bound re-checks → duplicate row/col emission.",
+  "Staircase starting at wrong corner (top-right or bottom-left only).",
+  "Assuming full sortedness when only rows are sorted.",
+  "In-place simultaneous updates reading NEW state (encode old+new).",
+  "Set Matrix Zeroes: marker row/col flags forgotten.",
+  "In-place transpose-rotate requires a square matrix; rectangular rotation needs a newly allocated matrix with swapped dimensions."
+ ],
+ "selfTest": [
+  {
+   "q": "Rotate 90° CCW as compositions?",
+   "a": "Transpose then reverse each column (equivalently reverse rows then transpose)."
+  },
+  {
+   "q": "Why does staircase search work on row+col sorted matrices?",
+   "a": "At top-right, moving left discards a column of too-large values; moving down discards a row of too-small values — each step eliminates a line with proof."
+  },
+  {
+   "q": "Game of Life in place: how do reads see old state?",
+   "a": "Encode transitions in unused bits/sentinels (e.g., 2/3) and decode after all counts; or count live neighbors from encoded low bits."
+  }
+ ],
+ "problems": []
 }

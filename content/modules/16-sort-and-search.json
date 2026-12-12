@@ -1,63 +1,162 @@
 {
-  "num": 16,
-  "id": "sort-and-search",
-  "title": "Sort and Search",
-  "tagline": "Create order once (O(n log n)), then harvest it: pairing, closest values, ranks, and counting via merge-sort byproducts.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["B8", "B1", "B6", "B7", "B10", "A1"],
-  "sections": [
-    {
-      "h": "Sorting as an investment",
-      "md": "Sorting costs O(n log n) once and unlocks: converging pointers (A1), binary search (B1), greedy pairing (F3), duplicate adjacency (dedup/skip rules), and rank-based reasoning. Ask first: **does the question care about original order/indices?** If yes, sorting must carry indices along (decorate-sort-undecorate) or be avoided (hash maps). If no, sorting is usually the cheapest path to order.\n\nStability matters when secondary keys must preserve input order (e.g., sort by frequency then keep first-seen): Python's sort is stable; exploit it by sorting on the secondary key FIRST, then the primary."
-    },
-    {
-      "h": "Pairing and closest-value patterns",
-      "md": "- **k-sum family**: sort, fix k−2 outer indices with duplicate skipping, converging pointers inside (B8/A1).\n- **Closest pair / two-sum closest**: sorted + converging pointers tracking best delta.\n- **Assign cookies / boats**: sorted greedy pairing (F3).\n- **K closest / rank queries after sort**: binary search for boundaries (B1).\n- **Intersection of arrays**: sort both + two pointers, or hash set if one is small.\n\nThe sorted-array invariant 'everything left of l is too small, everything right of r too large' is what makes each pointer move a proof."
-    },
-    {
-      "h": "Merge sort as a counting machine",
-      "viz": {
-        "type": "array",
-        "title": "Merge counting: a right element jumps the left remainder",
-        "height": 150,
-        "speed": 1500,
-        "frames": [
-          { "cells": ["·", "·", "·", "·"], "labels": [{ "t": "merging sorted halves [1,3] and [2,4]", "y": 20 }], "note": "Output starts empty. Inversions are counted when a RIGHT element is taken before remaining LEFT elements." },
-          { "cells": [1, "·", "·", "·"], "ok": [0], "note": "Take left 1 → no jump, no count." },
-          { "cells": [1, 2, "·", "·"], "ok": [0], "hl2": [1], "note": "Take right 2 while left still holds [3] → <b>+1 inversion</b> (3,2): the jump counts all remaining left elements at once." },
-          { "cells": [1, 2, 3, "·"], "ok": [0, 1, 2], "note": "Take left 3 → no jump." },
-          { "cells": [1, 2, 3, 4], "ok": [0, 1, 2, 3], "note": "Take right 4 with left empty → 0 jumps. Cross-inversions = 1, counted in O(1) per jump." }
-        ]
-      },
-      "md": "The merge step sees, for each right-half element taken, exactly how many left-half elements remain — each such jump is a set of inversions. Add `len(left_remaining)` in O(1):\n\n- **Reverse Pairs / global inversions**: count cross-pairs satisfying the predicate during merge (for reverse pairs, a separate two-pointer pass over the sorted halves counts a[i] > 2·a[j]).\n- **Count of Smaller Numbers After Self**: merge indices, not values; when a right element jumps left remainders, add to those left indices' counts.\n- Alternative: Fenwick over compressed values (B12/B10) — same O(n log n), different bookkeeping.\n\n:::idea Recognition\n'Count pairs (i, j) with i < j and value condition' ⇒ merge-sort counting or BIT. The i < j constraint is exactly what the merge's left/right split encodes.\n:::"
-    },
-    {
-      "h": "Quickselect, compression, and ordered queries",
-      "md": "- **Quickselect (B6)**: partition, recurse one side; O(n) average for kth; randomize pivot.\n- **Coordinate compression (B10)**: rank-map huge values to 0..m−1 so array structures (BIT/segment/counting) apply.\n- **Ordered set (B9)**: when inserts interleave with floor/ceiling/rank queries, keep a balanced structure (SortedList / bisect+insort for small n).\n- **Custom comparators**: sort by (−freq, value), by end time, by difference — the comparator IS the algorithm choice (F4).\n\nTrap: `insort` is O(n) per insert (array shift); fine for n ≤ 1e4, wrong for 1e5 online queries."
-    }
-  ],
-  "template": {
-    "title": "3Sum / merge-count / quickselect",
-    "src": "def three_sum(a):\n    a.sort(); res = []\n    for i in range(len(a) - 2):\n        if i > 0 and a[i] == a[i-1]: continue\n        l, r = i + 1, len(a) - 1\n        while l < r:\n            s = a[i] + a[l] + a[r]\n            if s < 0: l += 1\n            elif s > 0: r -= 1\n            else:\n                res.append([a[i], a[l], a[r]])\n                l += 1; r -= 1\n                while l < r and a[l] == a[l-1]: l += 1\n                while l < r and a[r] == a[r+1]: r -= 1\n    return res\n\ndef count_inversions(a):\n    def sort_count(x):\n        if len(x) <= 1: return x, 0\n        m = len(x) // 2\n        L, cl = sort_count(x[:m]); R, cr = sort_count(x[m:])\n        out = []; i = j = c = 0\n        while i < len(L) and j < len(R):\n            if L[i] <= R[j]:\n                out.append(L[i]); i += 1\n            else:\n                out.append(R[j]); j += 1\n                c += len(L) - i          # jumps = inversions\n        out += L[i:] + R[j:]\n        return out, cl + cr + c\n    return sort_count(a)[1]\n\nimport random\ndef quickselect(a, k):\n    def sel(lo, hi):\n        p = random.randint(lo, hi)\n        a[p], a[hi] = a[hi], a[p]\n        store = lo\n        for i in range(lo, hi):\n            if a[i] < a[hi]:\n                a[i], a[store] = a[store], a[i]; store += 1\n        a[store], a[hi] = a[hi], a[store]\n        if store == k: return a[store]\n        return sel(lo, store - 1) if k < store else sel(store + 1, hi)\n    return sel(0, len(a) - 1)"
+ "num": 16,
+ "id": "sort-and-search",
+ "title": "Sort and Search",
+ "tagline": "Create order once (O(n log n)), then harvest it: pairing, closest values, ranks, and counting via merge-sort byproducts.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "B8",
+  "B1",
+  "B6",
+  "B7",
+  "B10",
+  "A1"
+ ],
+ "sections": [
+  {
+   "h": "Sorting as an investment",
+   "md": "Pip reaches the Observatory Tower at dusk, where a hundred parcels wait on sorted shelves and the keeper asks for parcel 64, then parcel 9, then parcel 87. Searching shelf by shelf for each one costs a hundred peeks a time, ten thousand peeks before the lanterns dim. Pip notices the shelf order is a promise: everything left of the middle is smaller, everything right is bigger. Aiming the halving telescope, a pointer that jumps to the middle and discards one side forever, at the middle parcel throws away fifty parcels in one peek, then twenty-five, then twelve. Try shelf 2, 5, 9, 14, 21, 30 seeking 21: the middle parcel 14 is too small, so 2, 5, 9, and 14 can never be it and leave at once. Sorting a hundred parcels costs roughly six hundred sixty comparisons once, but afterwards every search costs at most seven peeks, and pairing questions walk inward from the two ends. Order, bought once, is harvested on every later question.\n\nSorting costs O(n log n) once and unlocks: converging pointers (A1), binary search (B1), greedy pairing (F3), duplicate adjacency (dedup/skip rules), and rank-based reasoning. Ask first: **does the question care about original order/indices?** If yes, sorting must carry indices along (decorate-sort-undecorate) or be avoided (hash maps). If no, sorting is usually the cheapest path to order.\n\nStability matters when secondary keys must preserve input order (e.g., sort by frequency then keep first-seen): Python's sort is stable; exploit it by sorting on the secondary key FIRST, then the primary.\n\n**Invariant:** once sorted, `i < j` implies `a[i] <= a[j]` at every later step, and decorate-sort-undecorate keeps each value welded to its original index. **Why it works:** a monotone sorted array makes 'too small / too large' decidable from the ends or the middle, so binary search and two-pointer discards are provably safe; sorting is an investment only when those later savings repay the one-time sort. **Complexity:** sorting costs (O(n log n)); afterwards binary search is (O(log n)) per query and a two-pointer pass is (O(n)). **Classroom notes:** Python's sort is stable, so sort by the secondary key first, then the primary; if the answer must name original positions, carry the indices or do not sort the values alone."
   },
-  "complexity": [
-    ["Sort + pointers / k-sum", "O(n log n) / O(n^(k−1))", "O(1)–O(n)"],
-    ["Merge counting", "O(n log n)", "O(n)"],
-    ["Quickselect", "O(n) avg", "O(1)"],
-    ["Compression + BIT", "O(n log n)", "O(n)"]
+  {
+   "h": "Pairing and closest-value patterns",
+   "md": "Pip stands between the two ends of an Observatory shelf, smallest parcel at the left hand, largest at the right. If the end parcels already overshoot the needed total, the largest is hopeless with every remaining partner, so one hand retires it and the shelf shrinks inward.\n\n- **k-sum family**: sort, fix k−2 outer indices with duplicate skipping, converging pointers inside (B8/A1).\n- **Closest pair / two-sum closest**: sorted + converging pointers tracking best delta.\n- **Assign cookies / boats**: sorted greedy pairing (F3).\n- **K closest / rank queries after sort**: binary search for boundaries (B1).\n- **Intersection of arrays**: sort both + two pointers, or hash set if one is small.\n\nThe precise sorted-array invariant, relative to the fixed outer prefix and target, is that every discarded left element sums too small even with the largest remaining partner and every discarded right element sums too large even with the smallest remaining partner; that is what makes each pointer move a proof.\n\n**Invariant:** inside any fixed outer prefix, every discarded left element already sums too small even with the largest remaining partner, and every discarded right element sums too large even with the smallest remaining partner. **Why it works:** sorted order bounds every unexplored partner between those extremes, so a discarded element can never belong to a solution with the current prefix. **Complexity:** sorting dominates (O(n log n)); two-sum is (O(n)) after sorting, 3-sum (O(n^2)), and fixed-(k) sum (O(n^{k-1})); the pointer scan itself uses (O(1)) extra space. **Classroom notes:** skip duplicates at the outer level and after each match, guard inputs shorter than (k), and remember the invariant is relative to the fixed prefix and the target, not an absolute 'too small'."
+  },
+  {
+   "h": "Merge sort as a counting machine",
+   "viz": {
+    "type": "array",
+    "title": "Merge counting: a right element jumps the left remainder",
+    "height": 150,
+    "speed": 1500,
+    "frames": [
+     {
+      "cells": [
+       "·",
+       "·",
+       "·",
+       "·"
+      ],
+      "labels": [
+       {
+        "t": "merging sorted halves [1,3] and [2,4]",
+        "y": 20
+       }
+      ],
+      "note": "Output starts empty. Inversions are counted when a RIGHT element is taken before remaining LEFT elements."
+     },
+     {
+      "cells": [
+       1,
+       "·",
+       "·",
+       "·"
+      ],
+      "ok": [
+       0
+      ],
+      "note": "Take left 1 → no jump, no count."
+     },
+     {
+      "cells": [
+       1,
+       2,
+       "·",
+       "·"
+      ],
+      "ok": [
+       0
+      ],
+      "hl2": [
+       1
+      ],
+      "note": "Take right 2 while left still holds [3] → <b>+1 inversion</b> (3,2): the jump counts all remaining left elements at once."
+     },
+     {
+      "cells": [
+       1,
+       2,
+       3,
+       "·"
+      ],
+      "ok": [
+       0,
+       1,
+       2
+      ],
+      "note": "Take left 3 → no jump."
+     },
+     {
+      "cells": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "ok": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "note": "Take right 4 with left empty → 0 jumps. Cross-inversions = 1, counted in O(1) per jump."
+     }
+    ]
+   },
+   "md": "Pip merges two sorted delivery queues at the Observatory dock, smallest parcel on top of each. When a parcel from the right queue leaves first, it jumps every parcel still waiting in the left queue, and that jump is counted in one breath instead of pair by pair.\n\nThe merge step sees, for each right-half element taken, exactly how many left-half elements remain — each such jump is a set of inversions. Add `len(left_remaining)` in O(1):\n\n- **Reverse Pairs / global inversions**: count cross-pairs satisfying the predicate during merge (for reverse pairs, a separate two-pointer pass over the sorted halves counts a[i] > 2·a[j]).\n- **Count of Smaller Numbers After Self**: merge indices, not values; when a right element jumps left remainders, add to those left indices' counts.\n- Alternative: Fenwick over compressed values (B12/B10) — same O(n log n), different bookkeeping.\n\n:::idea Recognition\n'Count pairs (i, j) with i < j and value condition' ⇒ merge-sort counting or BIT. The i < j constraint is exactly what the merge's left/right split encodes.\n:::\n\n**Invariant:** when the merge step runs, both halves are sorted and every left-half original index precedes every right-half original index. **Why it works:** taking a right element before the remaining left elements means it is smaller than all of them, so adding the number of remaining left elements counts exactly its cross-inversions in (O(1)); equivalently, a left element taken late is credited with the right elements already output. **Complexity:** (T(n)=2T(n/2)+O(n)), hence (O(n log n)) time, with (O(n)) auxiliary space for a buffer-based merge. **Classroom notes:** taking `L[i] <= R[j]` from the left first keeps equal pairs from counting as inversions (strict `>`); Reverse Pairs needs its own two-pointer pass per merge level ((a[i] > 2· a[j])), because that predicate is not the merge order; Python integers do not overflow at `2*a[j]`."
+  },
+  {
+   "h": "Quickselect, compression, and ordered queries",
+   "md": "Pip aims the halving telescope at a randomly chosen shelf parcel and asks only which side of it the wanted parcel can hide. Parcels equal to the pivot are settled in one block and never searched again, so a shelf of identical lanterns collapses at once instead of peeling away one by one.\n\n- **Quickselect (B6)**: three-way partition (`< pivot | = pivot | > pivot`), recurse into one side only; expected O(n) for kth even with duplicates; randomize pivot. (A two-way `< pivot` partition degenerates to (Θ(n^2)) on all-equal arrays.)\n- **Coordinate compression (B10)**: rank-map huge values to 0..m−1 so array structures (BIT/segment/counting) apply.\n- **Ordered set (B9)**: when inserts interleave with floor/ceiling/rank queries, keep a balanced structure (SortedList / bisect+insort for small n).\n- **Custom comparators**: sort by (−freq, value), by end time, by difference — the comparator IS the algorithm choice (F4).\n\nTrap: `insort` is O(n) per insert (array shift); fine for n ≤ 1e4, wrong for 1e5 online queries.\n\n**Invariant:** after a three-way partition the array reads `[< pivot | = pivot | > pivot]`, and if `k` falls outside the equal block the search recurses only into the side that must contain the `k`-th element. **Why it works:** random pivots shrink the live interval by a constant fraction with constant probability (the CLRS distinct-elements argument), and discarding the whole equal block at once keeps that expectation intact under duplicates. **Complexity:** expected (O(n)) time because each partition discards a side and the total work is a geometric series; the template below is iterative, so (O(1)) auxiliary space, though the worst case remains (O(n^2)). **Classroom notes:** validate `0 <= k < n` (the template raises `IndexError` otherwise); partition rearranges the caller's list in place, so pass a copy if the original order is still needed; `insort` shifts (O(n)) per insert, fine for small online sets and wrong for large ones."
+  }
+ ],
+ "template": {
+  "title": "3Sum / merge-count / quickselect",
+  "src": "def three_sum(a):\n    a.sort(); res = []\n    for i in range(len(a) - 2):\n        if i > 0 and a[i] == a[i-1]: continue\n        l, r = i + 1, len(a) - 1\n        while l < r:\n            s = a[i] + a[l] + a[r]\n            if s < 0: l += 1\n            elif s > 0: r -= 1\n            else:\n                res.append([a[i], a[l], a[r]])\n                l += 1; r -= 1\n                while l < r and a[l] == a[l-1]: l += 1\n                while l < r and a[r] == a[r+1]: r -= 1\n    return res\n\ndef count_inversions(a):\n    def sort_count(x):\n        if len(x) <= 1: return x, 0\n        m = len(x) // 2\n        L, cl = sort_count(x[:m]); R, cr = sort_count(x[m:])\n        out = []; i = j = c = 0\n        while i < len(L) and j < len(R):\n            if L[i] <= R[j]:\n                out.append(L[i]); i += 1\n            else:\n                out.append(R[j]); j += 1\n                c += len(L) - i          # jumps = inversions\n        out += L[i:] + R[j:]\n        return out, cl + cr + c\n    return sort_count(a)[1]\n\nimport random\ndef quickselect(a, k):\n    # k-th smallest, 0-indexed; iterative three-way partition, expected O(n)\n    # even with duplicates; rearranges a in place. Raises IndexError if k invalid.\n    if not 0 <= k < len(a):\n        raise IndexError(\"k out of range\")\n    lo, hi = 0, len(a) - 1\n    while lo < hi:\n        p = random.randint(lo, hi)\n        pivot = a[p]; a[p] = a[hi]; a[hi] = pivot\n        lt, i, gt = lo, lo, hi          # [< pivot | = pivot | > pivot]\n        while i <= gt:\n            if a[i] < pivot:\n                a[lt], a[i] = a[i], a[lt]; lt += 1; i += 1\n            elif a[i] > pivot:\n                a[i], a[gt] = a[gt], a[i]; gt -= 1\n            else:\n                i += 1\n        if k < lt: hi = lt - 1\n        elif k > gt: lo = gt + 1\n        else: return pivot\n    return a[lo]\n"
+ },
+ "complexity": [
+  [
+   "Sort + pointers / k-sum",
+   "O(n log n) / O(n^(k−1))",
+   "O(1)–O(n)"
   ],
-  "pitfalls": [
-    "Sorting away required original indices.",
-    "Missing duplicate skips at any k-sum level.",
-    "Merge counting: adding jumps on the LEFT-taken branch instead of right-taken.",
-    "Reverse pairs: counting during merge with the wrong predicate pass.",
-    "insort in a hot loop for large n.",
-    "Unstable multi-key sort order (sort secondary first)."
+  [
+   "Merge counting",
+   "O(n log n)",
+   "O(n)"
   ],
-  "selfTest": [
-    { "q": "When is sorting illegal as a first step?", "a": "When output must reference original positions/order and you cannot carry indices — e.g., Two Sum returning indices, or streaming problems." },
-    { "q": "Why does the merge step count inversions in O(1) per jump?", "a": "A right element taken before remaining left elements is smaller than ALL of them (left half sorted), and all have smaller original indices — exactly the inversion set." },
-    { "q": "Count of Smaller Numbers After Self: what do you merge?", "a": "Indices (with values looked up), so counts accrue to original positions." }
+  [
+   "Quickselect",
+   "O(n) avg",
+   "O(1)"
   ],
-  "problems": []
+  [
+   "Compression + BIT",
+   "O(n log n)",
+   "O(n)"
+  ]
+ ],
+ "pitfalls": [
+  "Sorting away required original indices.",
+  "Missing duplicate skips at any k-sum level.",
+  "Merge counting: adding jumps on the LEFT-taken branch instead of right-taken.",
+  "Reverse pairs: counting during merge with the wrong predicate pass.",
+  "insort in a hot loop for large n.",
+  "Unstable multi-key sort order (sort secondary first).",
+  "Two-way quickselect (`< pivot` only) degenerates to Θ(n²) on duplicate-heavy / all-equal arrays; use a three-way partition."
+ ],
+ "selfTest": [
+  {
+   "q": "When is sorting illegal as a first step?",
+   "a": "When output must reference original positions/order and you cannot carry indices — e.g., Two Sum returning indices, or streaming problems."
+  },
+  {
+   "q": "Why does the merge step count inversions in O(1) per jump?",
+   "a": "A right element taken before remaining left elements is smaller than ALL of them (left half sorted), and all have smaller original indices — exactly the inversion set."
+  },
+  {
+   "q": "Count of Smaller Numbers After Self: what do you merge?",
+   "a": "Indices (with values looked up), so counts accrue to original positions."
+  }
+ ],
+ "problems": []
 }

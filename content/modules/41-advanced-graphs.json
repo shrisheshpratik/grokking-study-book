@@ -1,65 +1,292 @@
 {
-  "num": 41,
-  "id": "advanced-graphs",
-  "title": "Advanced Graph Algorithms",
-  "tagline": "Beyond traversal: SCCs, bridges/articulation, Eulerian paths, and flow/matching awareness — the low-link and degree-balance toolkit.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["H13", "H14", "H15", "H16"],
-  "sections": [
-    {
-      "h": "Strongly connected components",
-      "md": "Directed graphs: mutually-reachable classes. **Kosaraju**: finish-order DFS on G, then DFS on Gᵀ in reverse-finish order; each tree = SCC. **Tarjan**: one DFS, disc/low + on-stack set; low[u]==disc[u] pops an SCC. Condense SCCs → DAG; then DP/topo on the condensation (E12/H7).\n\nRecognize: 'mutually reachable', 'strongly connected', 'collapse cycles into nodes'. Undirected components need none of this."
-    },
-    {
-      "h": "Bridges and articulation points (low-link)",
-      "md": "disc[u] discovery time; low[u] = earliest disc reachable from subtree with ≤1 back edge.\n- Tree edge (u,v) is a **bridge** ⇔ low[v] > disc[u].\n- Non-root u is an **articulation point** ⇔ ∃ child v: low[v] ≥ disc[u]; root ⇔ ≥2 DFS children.\n\nCritical Connections in a Network = bridges. 'Minimum edges to add to make 2-edge-connected' = ceil(leaves/2) of the bridge tree (awareness). Skip parent edge by edge id for parallel edges."
-    },
-    {
-      "h": "Eulerian paths and Hierholzer",
-      "viz": {
-        "type": "graph",
-        "title": "Hierholzer: consume edges, append on EXIT, reverse",
-        "height": 210,
-        "speed": 1600,
-        "frames": [
-          { "nodes": [{ "id": "J", "x": 100, "y": 60, "v": "JFK", "s": "hl" }, { "id": "A", "x": 260, "y": 60, "v": "A" }, { "id": "B", "x": 420, "y": 60, "v": "B" }, { "id": "C", "x": 260, "y": 150, "v": "C" }], "edges": [["J", "A"], ["A", "B"], ["B", "J"], ["J", "C"]], "note": "Tickets: JFK→A, A→B, B→JFK, JFK→C. DFS consumes edges (pop from adjacency)." },
-          { "nodes": [{ "id": "J", "x": 100, "y": 60, "v": "JFK" }, { "id": "A", "x": 260, "y": 60, "v": "A", "s": "hl" }, { "id": "B", "x": 420, "y": 60, "v": "B" }, { "id": "C", "x": 260, "y": 150, "v": "C" }], "edges": [["J", "A", "hl"], ["A", "B"], ["B", "J"], ["J", "C"]], "note": "Walk JFK→A→B→JFK→C; C has no outgoing edges left." },
-          { "nodes": [{ "id": "J", "x": 100, "y": 60, "v": "JFK" }, { "id": "A", "x": 260, "y": 60, "v": "A" }, { "id": "B", "x": 420, "y": 60, "v": "B" }, { "id": "C", "x": 260, "y": 150, "v": "C", "s": "ok", "lbl": "append C", "lc": "gr" }], "edges": [["J", "A"], ["A", "B"], ["B", "J"], ["J", "C", "hl"]], "note": "Dead end C appended FIRST (on exit). Unwind: JFK, B, A, JFK appended as edges exhaust." },
-          { "nodes": [{ "id": "J", "x": 100, "y": 60, "v": "JFK", "s": "ok" }, { "id": "A", "x": 260, "y": 60, "v": "A", "s": "ok" }, { "id": "B", "x": 420, "y": 60, "v": "B", "s": "ok" }, { "id": "C", "x": 260, "y": 150, "v": "C", "s": "ok" }], "edges": [["J", "A"], ["A", "B"], ["B", "J"], ["J", "C"]], "labels": [{ "t": "exit order: C, JFK, B, A, JFK → reverse = JFK, A, B, JFK, C", "y": 195 }], "note": "<b>Every edge used exactly once.</b> Reversing splices dead-end cycles into place." }
-        ]
-      },
-      "md": "Use every EDGE exactly once. Directed existence: weakly connected + degree balance (all equal, or one +1 start and one −1 end). Undirected: 0 or 2 odd-degree vertices.\n\n**Hierholzer**: DFS consuming edges (pop from adjacency list), append node on the way OUT; reverse result. Stuck-then-splice intuition: dead ends are appended late and reversed into place. Reconstruct Itinerary: sort destinations descending, pop from end for lexical order; start 'JFK'.\n\nValid Arrangement of Pairs: edges = pairs; Euler path gives the chain. Cracking the Safe: de Bruijn sequence = Euler cycle on (n−1)-digit nodes."
-    },
-    {
-      "h": "Matching and flow (recognition level)",
-      "md": "- **Bipartite matching**: augmenting paths (Kuhn O(VE)) / Hopcroft–Karp O(E√V); 'max pairs with compatibility' shape.\n- **Max-flow min-cut**: Dinic/Edmonds–Karp; 'select projects with prerequisites for max profit' = closure/min-cut; 'disconnect s–t cheapest' = min cut.\n- **Assignment problem**: Hungarian O(n³) or min-cost flow.\n\nInterviews rarely demand implementation; they demand RECOGNITION and reduction. Say the reduction aloud ('this is a min-cut closure problem') and propose the library/algorithm; implement only if asked."
-    },
-    {
-      "h": "Putting the advanced toolkit in context",
-      "md": "Decision order for graph problems: traversal (DFS/BFS) → order (topo) → connectivity (DSU) → weighted SP (Dijkstra/BF/FW) → MST → **then** low-link/SCC/Euler/flow. The advanced tools appear when the question mentions edges-criticality, mutual reachability, edge-once tours, or selection-with-prerequisites profit.\n\nComplexities: all low-link/SCC/Euler O(V+E); flow polynomial but heavy; matching as above. State them and the recognition trigger — that is the interview deliverable for this module."
-    }
-  ],
-  "template": {
-    "title": "Tarjan SCC + Hierholzer",
-    "src": "def tarjan_scc(n, adj):\n    disc = [-1] * n; low = [0] * n; on = [False] * n\n    st = []; out = []; timer = 0\n    def dfs(u):\n        nonlocal timer\n        disc[u] = low[u] = timer; timer += 1\n        st.append(u); on[u] = True\n        for v in adj[u]:\n            if disc[v] == -1:\n                dfs(v); low[u] = min(low[u], low[v])\n            elif on[v]:\n                low[u] = min(low[u], disc[v])\n        if low[u] == disc[u]:\n            comp = []\n            while True:\n                v = st.pop(); on[v] = False; comp.append(v)\n                if v == u: break\n            out.append(comp)\n    for u in range(n):\n        if disc[u] == -1: dfs(u)\n    return out\n\ndef euler_itinerary(tickets):\n    from collections import defaultdict\n    adj = defaultdict(list)\n    for u, v in sorted(tickets, reverse=True):\n        adj[u].append(v)\n    route = []\n    def dfs(u):\n        while adj[u]:\n            dfs(adj[u].pop())\n        route.append(u)\n    dfs('JFK')\n    return route[::-1]"
+ "num": 41,
+ "id": "advanced-graphs",
+ "title": "Advanced Graph Algorithms",
+ "tagline": "Beyond traversal: SCCs, bridges/articulation, Eulerian paths, and flow/matching awareness — the low-link and degree-balance toolkit.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "H13",
+  "H14",
+  "H15",
+  "H16"
+ ],
+ "sections": [
+  {
+   "h": "Strongly connected components",
+   "md": "Pip delivers gossip along the one-way rumor streets of the City Map Room's model town, and some crews can hear every member of their group while others only listen. Trying all pairs of pins to find who can reach whom wastes the morning on a large town. Pip notices groups where gossip can travel both ways between every pair: on streets A→B, B→C and C→A, every pin reaches every other, so they form one tight group (a strongly connected component — a maximal set of pins mutually reachable). A one-way street into the group, D→A, does not join it, because no gossip returns to D. Pip walks the town once, numbering pins as found and tracking the earliest number reachable by ducking back through one already-visited street. When a pin can duck back no earlier than itself, its finished group is peeled off whole — one walk finds every tight group.\n\n**Invariant:** low[u] is the smallest discovery number reachable from u's depth-first subtree using tree streets plus at most one back street; low[u] equals disc[u] exactly when u is the root of a strongly connected component.\n\nDirected graphs: mutually-reachable classes. **Kosaraju**: finish-order DFS on G, then DFS on Gᵀ in reverse-finish order; each tree = SCC. **Tarjan**: one DFS, disc/low + on-stack set; low[u]==disc[u] pops an SCC. Condense SCCs → DAG; then DP/topo on the condensation (E12/H7).\n\nRecognize: 'mutually reachable', 'strongly connected', 'collapse cycles into nodes'. Undirected components need none of this."
   },
-  "complexity": [
-    ["SCC / bridges / articulation", "O(V + E)", "O(V)"],
-    ["Euler (Hierholzer)", "O(E)", "O(E)"],
-    ["Matching / flow", "O(E√V) / poly", "O(V + E)"]
+  {
+   "h": "Bridges and articulation points (low-link)",
+   "md": "Pip walks a tunnel and notes the earliest chamber reachable by ducking back through one side tunnel. If a subtree cannot duck back past its entry chamber, the entry road is the only way in — remove it, and that subtree is cut off.\n\ndisc[u] is the discovery time; low[u] is the smallest disc value reachable from u's subtree using tree edges plus at most one back edge.\n- Tree edge (u,v) is a **bridge** ⇔ low[v] > disc[u].\n- Non-root u is an **articulation point** ⇔ ∃ child v: low[v] ≥ disc[u]; root ⇔ ≥2 DFS children.\n\nCritical Connections in a Network = bridges. 'Minimum edges to add to make 2-edge-connected' = ceil(leaves/2) of the bridge tree (awareness). Skip parent edge by edge id for parallel edges."
+  },
+  {
+   "h": "Eulerian paths and Hierholzer",
+   "viz": {
+    "type": "graph",
+    "title": "Hierholzer: consume edges, append on EXIT, reverse",
+    "height": 210,
+    "speed": 1600,
+    "frames": [
+     {
+      "nodes": [
+       {
+        "id": "J",
+        "x": 100,
+        "y": 60,
+        "v": "JFK",
+        "s": "hl"
+       },
+       {
+        "id": "A",
+        "x": 260,
+        "y": 60,
+        "v": "A"
+       },
+       {
+        "id": "B",
+        "x": 420,
+        "y": 60,
+        "v": "B"
+       },
+       {
+        "id": "C",
+        "x": 260,
+        "y": 150,
+        "v": "C"
+       }
+      ],
+      "edges": [
+       [
+        "J",
+        "A"
+       ],
+       [
+        "A",
+        "B"
+       ],
+       [
+        "B",
+        "J"
+       ],
+       [
+        "J",
+        "C"
+       ]
+      ],
+      "note": "Tickets: JFK→A, A→B, B→JFK, JFK→C. DFS consumes edges (pop from adjacency)."
+     },
+     {
+      "nodes": [
+       {
+        "id": "J",
+        "x": 100,
+        "y": 60,
+        "v": "JFK"
+       },
+       {
+        "id": "A",
+        "x": 260,
+        "y": 60,
+        "v": "A",
+        "s": "hl"
+       },
+       {
+        "id": "B",
+        "x": 420,
+        "y": 60,
+        "v": "B"
+       },
+       {
+        "id": "C",
+        "x": 260,
+        "y": 150,
+        "v": "C"
+       }
+      ],
+      "edges": [
+       [
+        "J",
+        "A",
+        "hl"
+       ],
+       [
+        "A",
+        "B"
+       ],
+       [
+        "B",
+        "J"
+       ],
+       [
+        "J",
+        "C"
+       ]
+      ],
+      "note": "Walk JFK→A→B→JFK→C; C has no outgoing edges left."
+     },
+     {
+      "nodes": [
+       {
+        "id": "J",
+        "x": 100,
+        "y": 60,
+        "v": "JFK"
+       },
+       {
+        "id": "A",
+        "x": 260,
+        "y": 60,
+        "v": "A"
+       },
+       {
+        "id": "B",
+        "x": 420,
+        "y": 60,
+        "v": "B"
+       },
+       {
+        "id": "C",
+        "x": 260,
+        "y": 150,
+        "v": "C",
+        "s": "ok",
+        "lbl": "append C",
+        "lc": "gr"
+       }
+      ],
+      "edges": [
+       [
+        "J",
+        "A"
+       ],
+       [
+        "A",
+        "B"
+       ],
+       [
+        "B",
+        "J"
+       ],
+       [
+        "J",
+        "C",
+        "hl"
+       ]
+      ],
+      "note": "Dead end C appended FIRST (on exit). Unwind: JFK, B, A, JFK appended as edges exhaust."
+     },
+     {
+      "nodes": [
+       {
+        "id": "J",
+        "x": 100,
+        "y": 60,
+        "v": "JFK",
+        "s": "ok"
+       },
+       {
+        "id": "A",
+        "x": 260,
+        "y": 60,
+        "v": "A",
+        "s": "ok"
+       },
+       {
+        "id": "B",
+        "x": 420,
+        "y": 60,
+        "v": "B",
+        "s": "ok"
+       },
+       {
+        "id": "C",
+        "x": 260,
+        "y": 150,
+        "v": "C",
+        "s": "ok"
+       }
+      ],
+      "edges": [
+       [
+        "J",
+        "A"
+       ],
+       [
+        "A",
+        "B"
+       ],
+       [
+        "B",
+        "J"
+       ],
+       [
+        "J",
+        "C"
+       ]
+      ],
+      "labels": [
+       {
+        "t": "exit order: C, JFK, B, A, JFK → reverse = JFK, A, B, JFK, C",
+        "y": 195
+       }
+      ],
+      "note": "<b>Every edge used exactly once.</b> Reversing splices dead-end cycles into place."
+     }
+    ]
+   },
+   "md": "Use every EDGE exactly once. Directed existence: weakly connected + degree balance (all equal, or one +1 start and one −1 end). Undirected: 0 or 2 odd-degree vertices.\n\n**Hierholzer**: DFS consuming edges (pop from adjacency list), append node on the way OUT; reverse result. Stuck-then-splice intuition: dead ends are appended late and reversed into place. Reconstruct Itinerary: sort destinations descending, pop from end for lexical order; start 'JFK'.\n\nValid Arrangement of Pairs: edges = pairs; Euler path gives the chain. Cracking the Safe: de Bruijn sequence = Euler cycle on (n−1)-digit nodes."
+  },
+  {
+   "h": "Matching and flow (recognition level)",
+   "md": "- **Bipartite matching**: augmenting paths (Kuhn O(VE)) / Hopcroft–Karp O(E√V); 'max pairs with compatibility' shape.\n- **Max-flow min-cut**: Dinic/Edmonds–Karp; 'select projects with prerequisites for max profit' = closure/min-cut; 'disconnect s–t cheapest' = min cut.\n- **Assignment problem**: Hungarian O(n³) or min-cost flow.\n\nInterviews rarely demand implementation; they demand RECOGNITION and reduction. Say the reduction aloud ('this is a min-cut closure problem') and propose the library/algorithm; implement only if asked."
+  },
+  {
+   "h": "Putting the advanced toolkit in context",
+   "md": "Decision order for graph problems: traversal (DFS/BFS) → order (topo) → connectivity (DSU) → weighted SP (Dijkstra/BF/FW) → MST → **then** low-link/SCC/Euler/flow. The advanced tools appear when the question mentions edges-criticality, mutual reachability, edge-once tours, or selection-with-prerequisites profit.\n\nComplexities: all low-link/SCC/Euler O(V+E); flow polynomial but heavy; matching as above. State them and the recognition trigger — that is the interview deliverable for this module."
+  }
+ ],
+ "template": {
+  "title": "Tarjan SCC + Hierholzer",
+  "src": "def tarjan_scc(n, adj):\n    disc = [-1] * n; low = [0] * n; on = [False] * n\n    st = []; out = []; timer = 0\n    def dfs(u):\n        nonlocal timer\n        disc[u] = low[u] = timer; timer += 1\n        st.append(u); on[u] = True\n        for v in adj[u]:\n            if disc[v] == -1:\n                dfs(v); low[u] = min(low[u], low[v])\n            elif on[v]:\n                low[u] = min(low[u], disc[v])\n        if low[u] == disc[u]:\n            comp = []\n            while True:\n                v = st.pop(); on[v] = False; comp.append(v)\n                if v == u: break\n            out.append(comp)\n    for u in range(n):\n        if disc[u] == -1: dfs(u)\n    return out\n\ndef euler_itinerary(tickets):\n    if not tickets: return []\n    from collections import defaultdict\n    adj = defaultdict(list)\n    for u, v in sorted(tickets, reverse=True):\n        adj[u].append(v)\n    route = []\n    def dfs(u):\n        while adj[u]:\n            dfs(adj[u].pop())\n        route.append(u)\n    dfs('JFK')\n    if len(route) != len(tickets) + 1: return []\n    return route[::-1]"
+ },
+ "complexity": [
+  [
+   "SCC / bridges / articulation",
+   "O(V + E)",
+   "O(V)"
   ],
-  "pitfalls": [
-    "Tarjan: using low[v] vs disc[v] incorrectly for on-stack vs finished neighbors.",
-    "Kosaraju second pass on G instead of Gᵀ.",
-    "Bridge ≥ vs > confusion.",
-    "Hierholzer appending on entry instead of exit.",
-    "Euler degree-balance check skipped (no path exists).",
-    "Over-engineering: undirected components with SCC machinery."
+  [
+   "Euler (Hierholzer)",
+   "O(E)",
+   "O(E)"
   ],
-  "selfTest": [
-    { "q": "Tarjan: when does an SCC pop?", "a": "When low[u] == disc[u]: u is the root of its SCC; pop stack through u." },
-    { "q": "Reconstruct Itinerary: why append on exit and reverse?", "a": "Dead-end nodes finish first; reversing places them at the end of the Euler path, splicing cycles correctly." },
-    { "q": "Project selection with prerequisites, max profit: which reduction?", "a": "Min-cut closure: source→positive projects, negative→sink, prerequisite edges ∞; min cut = lost profit." }
-  ],
-  "problems": []
+  [
+   "Matching / flow",
+   "O(E√V) / poly",
+   "O(V + E)"
+  ]
+ ],
+ "pitfalls": [
+  "Tarjan: using low[v] vs disc[v] incorrectly for on-stack vs finished neighbors.",
+  "Kosaraju second pass on G instead of Gᵀ.",
+  "Bridge ≥ vs > confusion.",
+  "Hierholzer appending on entry instead of exit.",
+  "Euler degree-balance check skipped (no path exists).",
+  "Over-engineering: undirected components with SCC machinery."
+ ],
+ "selfTest": [
+  {
+   "q": "Tarjan: when does an SCC pop?",
+   "a": "When low[u] == disc[u]: u is the root of its SCC; pop stack through u."
+  },
+  {
+   "q": "Reconstruct Itinerary: why append on exit and reverse?",
+   "a": "Dead-end nodes finish first; reversing places them at the end of the Euler path, splicing cycles correctly."
+  },
+  {
+   "q": "Project selection with prerequisites, max profit: which reduction?",
+   "a": "Min-cut closure: source→positive projects, negative→sink, prerequisite edges ∞; min cut = lost profit."
+  }
+ ],
+ "problems": []
 }

@@ -1,0 +1,60 @@
+{
+ "issues": [
+  {
+   "id": "custom-data-structures",
+   "field": "template.put (capacity 0)",
+   "problem": "LRUCache(0).put(...) crashes with AttributeError: len(map)==cap==0 makes it evict tail.prev, which is the head sentinel (prev=None). The module's own pitfalls list 'Capacity 0 edge case', but the template does not handle it.",
+   "fix": "Guard put with `if self.cap <= 0: return` (stores nothing; get then returns -1). Verified against an OrderedDict model."
+  },
+  {
+   "id": "custom-data-structures",
+   "field": "complexity[2] (Snapshot / time-KV space)",
+   "problem": "Space claimed as O(n·s) is not a valid bound: with n=1 index and s=1 snapshot, 10^6 set calls store 10^6 versions, far more than n·s=1. Stored space is governed by total set calls, not n×snaps.",
+   "fix": "Change the row to time 'O(1) set/snap, O(log v) get' (v = versions stored for that index/key) and space 'O(total stored versions)'."
+  },
+  {
+   "id": "custom-data-structures",
+   "field": "section_md[\"O(1) randomized and snapshot designs\"]",
+   "problem": "Snapshot/Time-KV get is described as binary-searching 'last snap ≤ query' / bisect_right−1 with no guard: when no version ≤ query exists the index is −1, which in Python silently returns the LAST stored version instead of the default/empty value.",
+   "fix": "Add the guard to the section: no such version → return 0 (Snapshot Array) / \"\" (TimeMap), never list[−1]. Also added the pitfall."
+  },
+  {
+   "id": "custom-data-structures",
+   "field": "section_md[\"LRU and LFU\"]",
+   "problem": "The LFU description never states the min_freq rules that make eviction well-defined: inserting a new key must reset min_freq=1, and a freq increment that empties the min_freq bucket must advance min_freq — otherwise the next eviction reads the tail of an empty bucket.",
+   "fix": "State both rules in the LFU paragraph (new key → min_freq=1; emptied min_freq bucket after a move → advance to old freq+1)."
+  },
+  {
+   "id": "bitwise",
+   "field": "section_md[\"Masks as sets: enumeration and DP\"]",
+   "problem": "Submask enumeration given as `s=m; while s: …; s=(s−1)&m` never processes the empty submask 0, so it enumerates only nonempty submasks while claiming to enumerate submasks of m.",
+   "fix": "Use the do-while form `s=m; while True: …; if s==0: break; s=(s−1)&m`, which includes 0 last; complexity unchanged (Σ2^popcount(m)=3^n)."
+  },
+  {
+   "id": "math-geometry",
+   "field": "section_md[\"Number theory core\"]",
+   "problem": "Water-jug measurability is stated as 'target % gcd == 0' alone: jugs 3 and 5 give gcd 1, so 9 passes the divisibility test yet exceeds total capacity 8 and is impossible. (The self-test states the bound; the section does not.)",
+   "fix": "State the full condition 0 ≤ target ≤ x+y and target % gcd(x,y) == 0. Same rewrite also adds the gcd(a,p)=1 precondition for the Fermat inverse."
+  },
+  {
+   "id": "math-geometry",
+   "field": "template.powmod (m=1, e=0)",
+   "problem": "powmod(5, 0, 1) returns 1 instead of 0: the accumulator is initialised to 1 and the loop never runs, so the result is never reduced mod 1.",
+   "fix": "Initialise `r = 1 % m`. Other cases (sieve to n=80 vs naive, hull, shoelace) verified by execution."
+  },
+  {
+   "id": "monotonic-stack",
+   "field": "section_md[\"The waiting-room invariant\"]",
+   "problem": "The justification is inverted: 'if a smaller value sat above a larger one, the larger would already have been resolved when the smaller arrived' is false — smaller-above-larger (e.g. waiting 2 below 1 in the module's own viz) is the normal state, because a smaller arrival does not resolve the larger index. The selfTest answer repeats the same inverted claim (no patch field exists for selfTest; fix it there too when applying).",
+   "fix": "Replace with the correct invariant: waiting values are non-increasing bottom→top; all values < x form a contiguous top suffix, so the pop loop resolves exactly those and pushing x restores the order."
+  },
+  {
+   "id": "monotonic-stack",
+   "field": "section_md[\"The four directions and circular variants\"]",
+   "problem": "The previous-greater/previous-smaller rows say 'scan right→left, same pop condition'. Following them computes next-greater-or-equal on the reversed array: on [4,0] it yields [-1,-1] where the true previous greater is [-1,4]. Stack candidates for a previous element must come from the left.",
+   "fix": "Previous variants scan left→right and read the answer from the stack top (after popping ≤ x for strict previous greater, ≥ x for previous smaller) before pushing i. Verified both strict variants against brute force on 1000 random arrays."
+  }
+ ],
+ "verified": 37,
+ "rewritten": 10
+}

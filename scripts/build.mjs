@@ -179,6 +179,8 @@ for (const fam of atlas.families) {
   }
 }
 const lcMap = existsSync(join(ROOT, "content/leetcode-map.json")) ? read("content/leetcode-map.json") : {};
+const PAT_NAME = {};
+for (const fam of atlas.families) for (const p of fam.patterns) PAT_NAME[p.id] = p.name;
 const striverVids = existsSync(join(ROOT, "content/striver-videos.json")) ? read("content/striver-videos.json") : [];
 const vidBySlug = new Map(), vidByTitle = new Map();
 for (const v of striverVids) {
@@ -204,7 +206,9 @@ for (const m of modules) {
     p.ask = md(p.ask);
     p.hints = (p.hints || []).map(md);
     p.pitfall = p.pitfall ? md(p.pitfall) : null;
-    S(p.name, "QUESTION", "/module/" + m.id, m.title, (p.concepts || []).join(" "));
+    S(p.name, "QUESTION", (p.atlas || [])[0] ? "/read/" + p.atlas[0] : "/module/" + m.id,
+      (p.atlas || [])[0] ? p.atlas[0] + " · " + (PAT_NAME[p.atlas[0]] || "") : m.title,
+      ((p.concepts || []).join(" ") + " " + (p.atlas || []).join(" ")));
   });
 }
 const planOut = { intro: plan.intro, phases: (plan.phases || []).map(p => ({ title: p.title, html: md(p.md), items: p.items || [] })) };

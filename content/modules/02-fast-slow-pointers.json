@@ -1,62 +1,468 @@
 {
-  "num": 2,
-  "id": "fast-slow-pointers",
-  "title": "Fast and Slow Pointers",
-  "tagline": "Two speeds, O(1) space: cycles, midpoints and offsets in linked lists and functional graphs.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["A4", "A5"],
-  "sections": [
-    {
-      "h": "The idea: relative speed as a measuring instrument",
-      "md": "Slow advances 1 step per tick, fast advances 2. Three consequences fall out of the speed ratio:\n\n1. **Cycle detection** — inside a cycle the gap shrinks by exactly 1 per tick, so they must meet (no overtaking ambiguity because the gap is modular).\n2. **Midpoint** — when fast finishes n steps, slow has done n/2.\n3. **Offset** — give fast a head start of k; when fast finishes, slow is exactly k from the end.\n\nAll three use O(1) extra space, which is usually the point of the question (a hash set of visited nodes would also detect cycles but costs O(n))."
-    },
-    {
-      "h": "Cycle detection and finding the entry",
-      "md": "Phase 1: advance until slow == fast (meeting point) or fast falls off the end (no cycle). Phase 2 (the beautiful part): reset slow to head, keep fast at the meeting point, advance **both by 1**. They meet at the cycle entry.\n\nWhy: let a = head→entry, b = entry→meeting, c = meeting→entry (so cycle = b+c). At meeting, slow traveled a+b; fast traveled a+b+c+b = 2(a+b) → a = c (mod cycle). So walking a steps from head and a steps from meeting (which is c + full loops) lands both at the entry.",
-      "viz": {
-        "type": "graph",
-        "title": "Floyd: meet inside, then reset to find entry",
-        "height": 200,
-        "speed": 1600,
-        "frames": [
-          { "nodes": [{ "id": 1, "x": 70, "y": 60, "v": 1, "lbl": "head", "lc": "cy" }, { "id": 2, "x": 190, "y": 60, "v": 2 }, { "id": 3, "x": 310, "y": 60, "v": 3, "lbl": "entry", "lc": "gr" }, { "id": 4, "x": 430, "y": 60, "v": 4 }, { "id": 5, "x": 550, "y": 60, "v": 5 }], "edges": [[1, 2], [2, 3], [3, 4], [4, 5], [5, 3, "", "curve", 70]], "note": "List 1→2→3→4→5→3… Cycle entry = node 3. slow=fast=head." },
-          { "nodes": [{ "id": 1, "x": 70, "y": 60, "v": 1 }, { "id": 2, "x": 190, "y": 60, "v": 2, "s": "hl", "lbl": "slow", "lc": "cy" }, { "id": 3, "x": 310, "y": 60, "v": 3, "s": "hl2", "lbl": "fast", "lc": "vi" }, { "id": 4, "x": 430, "y": 60, "v": 4 }, { "id": 5, "x": 550, "y": 60, "v": 5 }], "edges": [[1, 2], [2, 3], [3, 4], [4, 5], [5, 3, "", "curve", 70]], "note": "Tick 1: slow=2, fast=3." },
-          { "nodes": [{ "id": 1, "x": 70, "y": 60, "v": 1 }, { "id": 2, "x": 190, "y": 60, "v": 2 }, { "id": 3, "x": 310, "y": 60, "v": 3, "s": "hl", "lbl": "slow", "lc": "cy" }, { "id": 4, "x": 430, "y": 60, "v": 4 }, { "id": 5, "x": 550, "y": 60, "v": 5, "s": "hl2", "lbl": "fast", "lc": "vi" }], "edges": [[1, 2], [2, 3], [3, 4], [4, 5], [5, 3, "", "curve", 70]], "note": "Tick 2: slow=3, fast=5." },
-          { "nodes": [{ "id": 1, "x": 70, "y": 60, "v": 1 }, { "id": 2, "x": 190, "y": 60, "v": 2 }, { "id": 3, "x": 310, "y": 60, "v": 3 }, { "id": 4, "x": 430, "y": 60, "v": 4, "s": "ok", "lbl": "slow=fast", "lc": "gr" }, { "id": 5, "x": 550, "y": 60, "v": 5 }], "edges": [[1, 2], [2, 3], [3, 4], [4, 5], [5, 3, "", "curve", 70]], "note": "Tick 3: slow=4, fast=4 → <b>meeting point</b> (node 4). a=2, b=1, c=2 → a=c ✓." },
-          { "nodes": [{ "id": 1, "x": 70, "y": 60, "v": 1, "s": "hl", "lbl": "slow reset", "lc": "cy" }, { "id": 2, "x": 190, "y": 60, "v": 2 }, { "id": 3, "x": 310, "y": 60, "v": 3 }, { "id": 4, "x": 430, "y": 60, "v": 4, "s": "hl2", "lbl": "fast stays", "lc": "vi" }, { "id": 5, "x": 550, "y": 60, "v": 5 }], "edges": [[1, 2], [2, 3], [3, 4], [4, 5], [5, 3, "", "curve", 70]], "note": "Phase 2: slow=head, fast=meeting; both move 1/tick." },
-          { "nodes": [{ "id": 1, "x": 70, "y": 60, "v": 1 }, { "id": 2, "x": 190, "y": 60, "v": 2 }, { "id": 3, "x": 310, "y": 60, "v": 3, "s": "ok", "lbl": "ENTRY", "lc": "gr" }, { "id": 4, "x": 430, "y": 60, "v": 4 }, { "id": 5, "x": 550, "y": 60, "v": 5 }], "edges": [[1, 2], [2, 3], [3, 4], [4, 5], [5, 3, "", "curve", 70]], "note": "After 2 ticks both at node 3 = <b>cycle entry</b>, in O(1) space." }
-        ]
-      }
-    },
-    {
-      "h": "Beyond linked lists: functional graphs",
-      "md": "Any deterministic 'next state' function defines a graph where each node has out-degree 1 — a rho shape (tail + cycle). Floyd applies unchanged:\n\n- **Happy Number**: next = sum of squared digits; cycle ⇒ not happy (or use a seen set).\n- **Find the Duplicate Number**: treat values as next-index pointers; the duplicate is the cycle entry (two indices point into it). Read-only array + O(1) space ⇒ Floyd is the intended solution.\n\n:::idea Recognize the hidden list\nIf a problem gives you f(x) and asks about repetition/cycles with O(1) space, you are looking at a linked list in disguise.\n:::"
-    },
-    {
-      "h": "Midpoint, kth-from-end, and palindrome lists",
-      "md": "- Middle: `while fast and fast.next: slow, fast = slow.next, fast.next.next`. For even length this returns the SECOND middle (LeetCode convention); stop one earlier for the first middle (needed when splitting for merge sort).\n- Remove nth from end: fast head-start n; then move both until fast.next is null; slow is just before the victim. Use a dummy head to cover removing the first node.\n- Palindrome list: find middle, reverse second half (A14), compare halves, optionally restore. O(n) time, O(1) space."
-    }
-  ],
-  "template": {
-    "title": "Cycle detect + entry; midpoint; kth-from-end",
-    "src": "def cycle_entry(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow, fast = slow.next, fast.next.next\n        if slow is fast:\n            slow = head\n            while slow is not fast:\n                slow, fast = slow.next, fast.next\n            return slow\n    return None\n\ndef middle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow, fast = slow.next, fast.next.next\n    return slow\n\ndef remove_nth_from_end(head, n):\n    dummy = ListNode(0, head)\n    fast = slow = dummy\n    for _ in range(n):\n        fast = fast.next\n    while fast.next:\n        slow, fast = slow.next, fast.next\n    slow.next = slow.next.next\n    return dummy.next"
+ "num": 2,
+ "id": "fast-slow-pointers",
+ "title": "Fast and Slow Pointers",
+ "tagline": "Two speeds, O(1) space: cycles, midpoints and offsets in linked lists and functional graphs.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "A4",
+  "A5"
+ ],
+ "sections": [
+  {
+   "h": "The idea: relative speed as a measuring instrument",
+   "md": "In the Grand Library, Pip follows a chain of locked boxes numbered 1 to 5, where box 5 secretly points back to box 3, and must find where the loop starts without marking every visited box. Marking 100 boxes would need 100 stickers, space Pip must not use. Two library couriers start together: Slow moves one box per tick and Fast moves two. Inside the loop Fast gains exactly one extra box per tick on Slow, and once that extra gain is a whole number of laps they stand on the same box. On boxes 1→2→3→4→5→3, the ticks put them at (2,3), then (3,5), then (4,4): they meet. Pip sends Slow back to box 1 while Fast stays at box 4, then both move one box per tick, because the distance from box 1 to the entrance, box 3, equals the distance from box 4 forward to box 3 once full laps are discounted, and they arrive together at box 3, the loop entrance, using no stickers at all.\n\nSlow advances 1 step per tick, fast advances 2. Three consequences fall out of the speed ratio:\n\n1. **Cycle detection** — inside a cycle fast gains exactly one step per tick on slow, so the gain modulo the cycle length runs through every residue and must reach a whole number of laps; at that moment they stand on the same node.\n2. **Midpoint** — when fast finishes n steps, slow has done n/2.\n3. **Offset** — give a leader a head start of k steps, then move **both pointers 1 step per tick** (equal speeds preserve the k-step gap); when the leader falls off the end, the follower is exactly k steps from the end.\n\nAll three use O(1) extra space, which is usually the point of the question (a hash set of visited nodes would also detect cycles but costs O(n)).\n\n**Invariant:** in cycle detection the 1-vs-2 speed pair fixes the relative gain at exactly one step per tick whatever the cycle length; in the offset variant the head-start gap stays exactly k because both pointers then move at the same speed. **Complexity:** detection, entry-finding and the midpoint/offset walks each move pointers O(n) times in total, hence O(n) time and O(1) extra space (the remove-nth-from-end template assumes the usual precondition 1 <= n <= length). **Edge cases:** an empty head makes `cycle_entry` and `middle` return None because fast is falsy; a self-loop meets after one tick and phase 2 returns that node immediately; even-length midpoint convention is stated in the Midpoint section below."
   },
-  "complexity": [
-    ["Cycle detect / entry", "O(n)", "O(1)"],
-    ["Middle / kth-from-end", "O(n)", "O(1)"],
-    ["Duplicate number (Floyd on values)", "O(n)", "O(1)"]
+  {
+   "h": "Cycle detection and finding the entry",
+   "md": "Phase 1: advance until slow == fast (meeting point) or fast falls off the end (no cycle). Phase 2 (the beautiful part): reset slow to head, keep fast at the meeting point, advance **both by 1**. They meet at the cycle entry.\n\nWhy: let a = head-to-entry distance, b = entry-to-meeting distance along the cycle, c = meeting-to-entry, and L = b + c the cycle length. Let S be slow's total steps at the meeting, so S ≡ a + b (mod L). Fast has taken 2S steps and stands on the same node, so equating cycle offsets, 2S − a ≡ S − a (mod L), hence S ≡ 0 (mod L) and a + b ≡ 0 (mod L), i.e. a ≡ c (mod L). In phase 2 the head-walker reaches the entry after a steps; the meeting-walker, starting a steps of cycle-travel behind that same entry point (mod L), also lands on the entry after a steps. Equal speeds in phase 2 are what make this lockstep work — do not keep the 2-vs-1 speeds there.\n\n**Invariant / complexity / edge cases:** phase 1 gains exactly one relative step per tick, so meeting happens within one cycle length of ticks after slow enters; both phases are O(n) ticks and O(1) extra space. An empty list returns None, a self-loop (`head.next is head`) meets on the first tick and phase 2 returns head at once, and a tail with no cycle ends when fast falls off the end.",
+   "viz": {
+    "type": "graph",
+    "title": "Floyd: meet inside, then reset to find entry",
+    "height": 200,
+    "speed": 1600,
+    "frames": [
+     {
+      "nodes": [
+       {
+        "id": 1,
+        "x": 70,
+        "y": 60,
+        "v": 1,
+        "lbl": "head",
+        "lc": "cy"
+       },
+       {
+        "id": 2,
+        "x": 190,
+        "y": 60,
+        "v": 2
+       },
+       {
+        "id": 3,
+        "x": 310,
+        "y": 60,
+        "v": 3,
+        "lbl": "entry",
+        "lc": "gr"
+       },
+       {
+        "id": 4,
+        "x": 430,
+        "y": 60,
+        "v": 4
+       },
+       {
+        "id": 5,
+        "x": 550,
+        "y": 60,
+        "v": 5
+       }
+      ],
+      "edges": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        3,
+        "",
+        "curve",
+        70
+       ]
+      ],
+      "note": "List 1→2→3→4→5→3… Cycle entry = node 3. slow=fast=head."
+     },
+     {
+      "nodes": [
+       {
+        "id": 1,
+        "x": 70,
+        "y": 60,
+        "v": 1
+       },
+       {
+        "id": 2,
+        "x": 190,
+        "y": 60,
+        "v": 2,
+        "s": "hl",
+        "lbl": "slow",
+        "lc": "cy"
+       },
+       {
+        "id": 3,
+        "x": 310,
+        "y": 60,
+        "v": 3,
+        "s": "hl2",
+        "lbl": "fast",
+        "lc": "vi"
+       },
+       {
+        "id": 4,
+        "x": 430,
+        "y": 60,
+        "v": 4
+       },
+       {
+        "id": 5,
+        "x": 550,
+        "y": 60,
+        "v": 5
+       }
+      ],
+      "edges": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        3,
+        "",
+        "curve",
+        70
+       ]
+      ],
+      "note": "Tick 1: slow=2, fast=3."
+     },
+     {
+      "nodes": [
+       {
+        "id": 1,
+        "x": 70,
+        "y": 60,
+        "v": 1
+       },
+       {
+        "id": 2,
+        "x": 190,
+        "y": 60,
+        "v": 2
+       },
+       {
+        "id": 3,
+        "x": 310,
+        "y": 60,
+        "v": 3,
+        "s": "hl",
+        "lbl": "slow",
+        "lc": "cy"
+       },
+       {
+        "id": 4,
+        "x": 430,
+        "y": 60,
+        "v": 4
+       },
+       {
+        "id": 5,
+        "x": 550,
+        "y": 60,
+        "v": 5,
+        "s": "hl2",
+        "lbl": "fast",
+        "lc": "vi"
+       }
+      ],
+      "edges": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        3,
+        "",
+        "curve",
+        70
+       ]
+      ],
+      "note": "Tick 2: slow=3, fast=5."
+     },
+     {
+      "nodes": [
+       {
+        "id": 1,
+        "x": 70,
+        "y": 60,
+        "v": 1
+       },
+       {
+        "id": 2,
+        "x": 190,
+        "y": 60,
+        "v": 2
+       },
+       {
+        "id": 3,
+        "x": 310,
+        "y": 60,
+        "v": 3
+       },
+       {
+        "id": 4,
+        "x": 430,
+        "y": 60,
+        "v": 4,
+        "s": "ok",
+        "lbl": "slow=fast",
+        "lc": "gr"
+       },
+       {
+        "id": 5,
+        "x": 550,
+        "y": 60,
+        "v": 5
+       }
+      ],
+      "edges": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        3,
+        "",
+        "curve",
+        70
+       ]
+      ],
+      "note": "Tick 3: slow=4, fast=4 → <b>meeting point</b> (node 4). a=2, b=1, c=2 → a=c ✓."
+     },
+     {
+      "nodes": [
+       {
+        "id": 1,
+        "x": 70,
+        "y": 60,
+        "v": 1,
+        "s": "hl",
+        "lbl": "slow reset",
+        "lc": "cy"
+       },
+       {
+        "id": 2,
+        "x": 190,
+        "y": 60,
+        "v": 2
+       },
+       {
+        "id": 3,
+        "x": 310,
+        "y": 60,
+        "v": 3
+       },
+       {
+        "id": 4,
+        "x": 430,
+        "y": 60,
+        "v": 4,
+        "s": "hl2",
+        "lbl": "fast stays",
+        "lc": "vi"
+       },
+       {
+        "id": 5,
+        "x": 550,
+        "y": 60,
+        "v": 5
+       }
+      ],
+      "edges": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        3,
+        "",
+        "curve",
+        70
+       ]
+      ],
+      "note": "Phase 2: slow=head, fast=meeting; both move 1/tick."
+     },
+     {
+      "nodes": [
+       {
+        "id": 1,
+        "x": 70,
+        "y": 60,
+        "v": 1
+       },
+       {
+        "id": 2,
+        "x": 190,
+        "y": 60,
+        "v": 2
+       },
+       {
+        "id": 3,
+        "x": 310,
+        "y": 60,
+        "v": 3,
+        "s": "ok",
+        "lbl": "ENTRY",
+        "lc": "gr"
+       },
+       {
+        "id": 4,
+        "x": 430,
+        "y": 60,
+        "v": 4
+       },
+       {
+        "id": 5,
+        "x": 550,
+        "y": 60,
+        "v": 5
+       }
+      ],
+      "edges": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        3,
+        "",
+        "curve",
+        70
+       ]
+      ],
+      "note": "After 2 ticks both at node 3 = <b>cycle entry</b>, in O(1) space."
+     }
+    ]
+   }
+  },
+  {
+   "h": "Beyond linked lists: functional graphs",
+   "md": "In the Grand Library, Pip treats any rule that always sends a box to exactly one next box as a chain of locked boxes, even when no boxes are drawn. The chain language then applies unchanged, and only the meaning of \"next\" changes.\n\nAny deterministic 'next state' function defines a graph where each node has out-degree 1 — a rho shape (tail + cycle). Floyd applies unchanged:\n\n- **Happy Number**: next = sum of squared digits; a cycle other than the 1 fixed point ⇒ not happy (or use a seen set; reaching 1 means happy, since 1 is that fixed point).\n- **Find the Duplicate Number**: treat values as next-index pointers; the duplicate is the cycle entry (two indices point into it). Read-only array + O(1) space ⇒ Floyd is the intended solution.\n\n:::idea Recognize the hidden list\nIf a problem gives you f(x) and asks about repetition/cycles with O(1) space, you are looking at a linked list in disguise.\n:::"
+  },
+  {
+   "h": "Midpoint, kth-from-end, and palindrome lists",
+   "md": "- Middle: `while fast and fast.next: slow, fast = slow.next, fast.next.next`. For even length this returns the SECOND middle (LeetCode convention); stop one earlier for the first middle (needed when splitting for merge sort).\n- Remove nth from end: fast head-start n; then move both until fast.next is null; slow is just before the victim. Use a dummy head to cover removing the first node.\n- Palindrome list: find middle, reverse second half (A14), compare halves, optionally restore. O(n) time, O(1) space."
+  }
+ ],
+ "template": {
+  "title": "Cycle detect + entry; midpoint; kth-from-end",
+  "src": "def cycle_entry(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow, fast = slow.next, fast.next.next\n        if slow is fast:\n            slow = head\n            while slow is not fast:\n                slow, fast = slow.next, fast.next\n            return slow\n    return None\n\ndef middle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow, fast = slow.next, fast.next.next\n    return slow\n\ndef remove_nth_from_end(head, n):\n    dummy = ListNode(0, head)\n    fast = slow = dummy\n    for _ in range(n):\n        fast = fast.next\n    while fast.next:\n        slow, fast = slow.next, fast.next\n    slow.next = slow.next.next\n    return dummy.next"
+ },
+ "complexity": [
+  [
+   "Cycle detect / entry",
+   "O(n)",
+   "O(1)"
   ],
-  "pitfalls": [
-    "Checking `fast.next` only at loop top but dereferencing `fast.next.next` when fast.next is null — guard both.",
-    "Phase 2 advancing fast by 2 instead of 1 (the a=c proof requires equal speeds).",
-    "Even-length midpoint convention: second middle vs first middle — merge-sort splits need the first.",
-    "Removing head node without a dummy head.",
-    "Using a visited set when the question demands O(1) space."
+  [
+   "Middle / kth-from-end",
+   "O(n)",
+   "O(1)"
   ],
-  "selfTest": [
-    { "q": "Why must slow and fast meet inside a cycle?", "a": "Once both are in the cycle, the gap between them (mod cycle length) decreases by exactly 1 each tick; it must hit 0 within at most cycle-length ticks." },
-    { "q": "State the a = c argument for cycle entry.", "a": "slow travels a+b; fast travels 2(a+b) = a+b+(b+c) ⇒ a+b = b+c ⇒ a = c (mod cycle). Hence head-walk and meeting-walk of equal speed meet at the entry." },
-    { "q": "Find the Duplicate Number with read-only array and O(1) space — which pattern and why?", "a": "Floyd (A4): index→value mapping is a functional graph; the duplicated value is a node with two incoming edges = cycle entry." }
-  ],
-  "problems": []
+  [
+   "Duplicate number (Floyd on values)",
+   "O(n)",
+   "O(1)"
+  ]
+ ],
+ "pitfalls": [
+  "Checking `fast.next` only at loop top but dereferencing `fast.next.next` when fast.next is null — guard both.",
+  "Phase 2 advancing fast by 2 instead of 1 (the a=c proof requires equal speeds).",
+  "Even-length midpoint convention: second middle vs first middle — merge-sort splits need the first.",
+  "Removing head node without a dummy head.",
+  "Using a visited set when the question demands O(1) space."
+ ],
+ "selfTest": [
+  {
+   "q": "Why must slow and fast meet inside a cycle?",
+   "a": "Once both are in the cycle, the gap between them (mod cycle length) decreases by exactly 1 each tick; it must hit 0 within at most cycle-length ticks."
+  },
+  {
+   "q": "State the a = c argument for cycle entry.",
+   "a": "slow travels a+b; fast travels 2(a+b) = a+b+(b+c) ⇒ a+b = b+c ⇒ a = c (mod cycle). Hence head-walk and meeting-walk of equal speed meet at the entry."
+  },
+  {
+   "q": "Find the Duplicate Number with read-only array and O(1) space — which pattern and why?",
+   "a": "Floyd (A4): index→value mapping is a functional graph; the duplicated value is a node with two incoming edges = cycle entry."
+  }
+ ],
+ "problems": []
 }

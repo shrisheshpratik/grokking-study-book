@@ -1,0 +1,60 @@
+{
+ "issues": [
+  {
+   "id": "two-heaps",
+   "field": "template",
+   "problem": "MedianFinder.median() on an empty stream falls into the even branch and raises IndexError on self.lo[0] instead of signalling that the median is undefined.",
+   "fix": "Guard at the top of median(): `if not self.lo: raise ValueError(\"median of an empty stream is undefined\")`; also noted the even-case /2 float precision limit in a comment."
+  },
+  {
+   "id": "k-way-merge",
+   "field": "template",
+   "problem": "kth_matrix crashes with IndexError on empty rows (row[0] seeding) and on k out of range (k<1 returns the minimum, k>total pops an empty heap), instead of defining behaviour.",
+   "fix": "Filter empty rows, total the remaining elements, and raise ValueError unless 1 <= k <= total; renumbered heap indices over the filtered rows."
+  },
+  {
+   "id": "top-k",
+   "field": "template",
+   "problem": "kth_largest_stream crashes with IndexError for k==0 (h[0] on an empty heap) and silently returns the minimum for k>len(nums), although a kth largest is undefined there.",
+   "fix": "Raise ValueError unless 1 <= k <= len(nums) before scanning."
+  },
+  {
+   "id": "top-k",
+   "field": "template",
+   "problem": "top_k_frequent(nums, 0) returns ALL distinct values: the `len(out)==k` check runs only after appending, so it never triggers at k==0 — contradicting the section's own 'k == 0: empty' rule.",
+   "fix": "Early return [] for k <= 0 at the top of top_k_frequent."
+  },
+  {
+   "id": "top-k",
+   "field": "section_md:Tie-breaks, comparators, and Python specifics",
+   "problem": "The (-count, word) MIN-heap claim is inverted: it says the root is the LEAST frequent and alphabetically LAST word to evict, but -count is smallest when count is largest, so the root is the MOST frequent, alphabetically FIRST item (verified: heapify of (-3,'apple'),(-3,'banana') roots at 'apple'). As a size-k gatekeeper that root would evict the best kept item.",
+   "fix": "Rewrote the bullet: size-k gatekeeper needs (count, -rank, word) so the root is lowest count / alphabetically last among ties; (-count, word) is correct only for heapify-all-distinct then pop-k."
+  },
+  {
+   "id": "modified-binary-search",
+   "field": "template",
+   "problem": "search_rotated does not implement the duplicate shrink its md/complexity table promise: on [1,0,1,1,1] with target 0 it returns -1 (a[lo]==a[m] is wrongly trusted as 'left sorted'); duplicated rotated arrays are in scope per the pitfalls list.",
+   "fix": "After the a[m]==t check, added `if a[lo]==a[m]==a[hi]: lo+=1; hi-=1; continue` (ends cannot be the target, so shrinking is safe). Verified exhaustively against brute force on all rotations of multisets up to size 6 over values 0..2 (1,895 cases, 0 failures)."
+  },
+  {
+   "id": "modified-binary-search",
+   "field": "section_md:Binary search on the ANSWER (the crown jewel)",
+   "problem": "The bounds example '[max(pile), sum(piles)]' conflates problems: for Koko the answer is a speed that can be below max(pile) — piles [3,6,7,11] with h=8 give answer 4 < 11 — so that range would exclude the optimum.",
+   "fix": "Rewrote the bounds sentence per problem (ship/split [max(items), sum(items)]; Koko [1, max(piles)] feasible when h >= #piles; cows [1, max-min]) and stated hi must be feasible."
+  },
+  {
+   "id": "modified-binary-search",
+   "field": "template",
+   "problem": "min_feasible(L, R, ok) silently returns R when ok(R) is false (no feasible value in [L,R]), presenting a non-answer as the minimum feasible value.",
+   "fix": "Added precondition guard `if L > R or not ok(R): raise ValueError(\"no feasible value in [L, R]\")`."
+  },
+  {
+   "id": "subsets",
+   "field": "template",
+   "problem": "subsets_dedup calls a.sort() in place, silently reordering the caller's list (observed: [2,1,2] becomes [1,2,2] after the call).",
+   "fix": "Replaced a.sort() with a = sorted(a) so the dedup works on a copy."
+  }
+ ],
+ "verified": 78,
+ "rewritten": 8
+}

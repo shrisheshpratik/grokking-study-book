@@ -1,60 +1,258 @@
 {
-  "num": 7,
-  "id": "k-way-merge",
-  "title": "K-way Merge",
-  "tagline": "k sorted fronts, one min-heap tournament: the globally next element is always a heap root, in O(log k) per output.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["C2", "A15"],
-  "sections": [
-    {
-      "h": "The idea: a tournament of fronts",
-      "md": "Merging two sorted lists is a pointer race. Merging k lists naively (scan all k fronts each step) costs O(N·k). A min-heap holding **one candidate per list** makes the global minimum a O(1) peek and each advance O(log k): pop the winner, push that list's next element. Total O(N log k) — and you never materialize more than k candidates.\n\nThe heap entry must carry identity: `(value, list_id, element_index)` so you know which list to advance. The index also serves as a safe tiebreaker (values may compare equal)."
-    },
-    {
-      "h": "The invariant and the skeleton",
-      "md": "**Invariant:** the heap contains exactly the smallest not-yet-emitted element of every non-exhausted list; therefore the pop order is the globally sorted order.\n\nSeed with each list's head; loop: pop (v, i, j), emit v, push lists[i][j+1] if it exists. Stop when the heap empties (or after N pops for kth-element questions).",
-      "viz": {
-        "type": "tree",
-        "title": "Heap tournament over 3 sorted lists",
-        "height": 230,
-        "speed": 1500,
-        "frames": [
-          { "nodes": [{ "id": "r", "x": 380, "y": 50, "v": 1, "s": "hl", "lbl": "root = global min", "lc": "cy" }, { "id": "a", "x": 240, "y": 120, "v": 4 }, { "id": "b", "x": 520, "y": 120, "v": 2 }], "edges": [["r", "a"], ["r", "b"]], "labels": [{ "t": "L1=[1,4,7]  L2=[2,5]  L3=[3,6]", "y": 190 }, { "t": "heap = fronts {1,2,3}", "y": 210 }], "note": "Seed: one front per list." },
-          { "nodes": [{ "id": "r", "x": 380, "y": 50, "v": 2, "s": "hl" }, { "id": "a", "x": 240, "y": 120, "v": 4 }, { "id": "b", "x": 520, "y": 120, "v": 3 }], "edges": [["r", "a"], ["r", "b"]], "labels": [{ "t": "emitted: 1 → push L1's next (4)", "y": 190 }, { "t": "heap = {2,3,4}", "y": 210 }], "note": "Pop 1, advance L1. Root now 2." },
-          { "nodes": [{ "id": "r", "x": 380, "y": 50, "v": 3, "s": "hl" }, { "id": "a", "x": 240, "y": 120, "v": 4 }, { "id": "b", "x": 520, "y": 120, "v": 5 }], "edges": [["r", "a"], ["r", "b"]], "labels": [{ "t": "emitted: 1,2 → push L2's next (5)", "y": 190 }, { "t": "heap = {3,4,5}", "y": 210 }], "note": "Pop 2, advance L2. Root now 3." },
-          { "nodes": [{ "id": "r", "x": 380, "y": 50, "v": 4, "s": "ok" }, { "id": "a", "x": 240, "y": 120, "v": 6 }, { "id": "b", "x": 520, "y": 120, "v": 5 }], "edges": [["r", "a"], ["r", "b"]], "labels": [{ "t": "emitted: 1,2,3 → push L3's next (6)", "y": 190 }, { "t": "pop order so far is globally sorted ✓", "y": 210 }], "note": "Each pop emits the true global next. O(N log k)." }
-        ]
-      }
-    },
-    {
-      "h": "The family it unlocks",
-      "md": "- **Merge k Sorted Lists** — canonical (heap of list heads; or divide-and-conquer pairwise merge, same complexity).\n- **Kth Smallest in a Sorted Matrix** — rows are sorted lists; seed first column, pop k times. (Binary search on value, B3, is the O(n log(max−min)) alternative.)\n- **Smallest Range Covering k Lists** — pop the min while tracking the current MAX of fronts; range = [popped, max]; stop when any list exhausts. The max only changes when the popped list's next is bigger.\n- **Employee Free Time** — merge all intervals then read gaps (A19).\n- **Kth smallest pair distance / ugly numbers II** — heap-generated sorted streams (super ugly number: k pointers = k-way merge without a heap).\n\n:::idea Trigger\n'k sorted' + 'merge / kth / smallest range' ⇒ C2. If only TWO lists, plain pointers suffice — the heap earns its keep at k ≥ 3 or when k is large.\n:::"
-    },
-    {
-      "h": "Variants and traps",
-      "md": "- **Descending output**: max-heap (negate) or reverse the comparison key.\n- **Streams/iterators**: same skeleton with `next(it)`; exhaustion = StopIteration → don't push.\n- **Memory**: heap holds k entries, not N — the point for huge lists.\n- **Tie-breaking**: include list id/index in the tuple so equal values never compare incomparable payloads (e.g., ListNode objects raise TypeError).\n- **Divide-and-conquer merge** (pairwise halving) is an acceptable alternative: O(N log k) too, O(1) heap space but O(log k) recursion."
-    }
-  ],
-  "template": {
-    "title": "k-way merge + kth in matrix",
-    "src": "import heapq\ndef merge_k(lists):\n    h = [(l[0], i, 0) for i, l in enumerate(lists) if l]\n    heapq.heapify(h)\n    out = []\n    while h:\n        v, i, j = heapq.heappop(h)\n        out.append(v)\n        if j + 1 < len(lists[i]):\n            heapq.heappush(h, (lists[i][j+1], i, j+1))\n    return out\n\ndef kth_matrix(mat, k):\n    h = [(row[0], r, 0) for r, row in enumerate(mat)]\n    heapq.heapify(h)\n    for _ in range(k - 1):\n        v, r, c = heapq.heappop(h)\n        if c + 1 < len(mat[r]):\n            heapq.heappush(h, (mat[r][c+1], r, c+1))\n    return h[0][0]"
+ "num": 7,
+ "id": "k-way-merge",
+ "title": "K-way Merge",
+ "tagline": "k sorted fronts, one min-heap tournament: the globally next element is always a heap root, in O(log k) per output.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "C2",
+  "A15"
+ ],
+ "sections": [
+  {
+   "h": "The idea: a tournament of fronts",
+   "md": "At Market Square the queue gates hold a long row of sorted carts, each cart's parcels stacked smallest-first, and Pip must unload them in one smallest-to-largest stream. Peeking at every cart's front parcel on every unload feels safe, but with 100 carts and 1,000 parcels that is 100 peeks for each of 1,000 unloads — 100,000 peeks. Pip sees why only the fronts matter: each cart is sorted, so its smallest remaining parcel is already at its front, and the global next parcel must be one of those fronts. So Pip stages one front from each cart in a tournament heap (a pile that always shows its smallest item on top), pops the winning front, and rolls that cart's next parcel into the tournament. With carts [1,4,7], [2,5], [3,6] the fronts are 1, 2, 3; Pip unloads 1, cart one rolls 4 in, and the stream runs 1, 2, 3, ... with one short tournament climb per parcel instead of a hundred peeks.\n\nMerging two sorted lists is a pointer race. Merging k lists naively (scan all k fronts each step) costs O(N·k). A min-heap holding **one candidate per list** makes the global minimum a O(1) peek and each advance O(log k): pop the winner, push that list's next element. Total O(N log k) — and you never materialize more than k candidates.\n\nThe heap entry must carry identity: `(value, list_id, element_index)` so you know which list to advance. The index also serves as a safe tiebreaker (values may compare equal).\n\n**Invariant:** the heap contains exactly the smallest not-yet-emitted element of every non-exhausted list, so its root is the global minimum. Every element is pushed once and popped once at O(log k) each, which is why the total is O(N log k) with only O(k) candidates in memory."
   },
-  "complexity": [
-    ["Merge k lists (N total)", "O(N log k)", "O(k)"],
-    ["Kth in sorted matrix", "O(k log n)", "O(n)"],
-    ["Smallest covering range", "O(N log k)", "O(k)"]
+  {
+   "h": "The invariant and the skeleton",
+   "md": "**Invariant:** the heap contains exactly the smallest not-yet-emitted element of every non-exhausted list; therefore the pop order is the globally sorted order.\n\nSeed with each list's head; loop: pop (v, i, j), emit v, push lists[i][j+1] if it exists. Stop when the heap empties (or after N pops for kth-element questions).",
+   "viz": {
+    "type": "tree",
+    "title": "Heap tournament over 3 sorted lists",
+    "height": 230,
+    "speed": 1500,
+    "frames": [
+     {
+      "nodes": [
+       {
+        "id": "r",
+        "x": 380,
+        "y": 50,
+        "v": 1,
+        "s": "hl",
+        "lbl": "root = global min",
+        "lc": "cy"
+       },
+       {
+        "id": "a",
+        "x": 240,
+        "y": 120,
+        "v": 4
+       },
+       {
+        "id": "b",
+        "x": 520,
+        "y": 120,
+        "v": 2
+       }
+      ],
+      "edges": [
+       [
+        "r",
+        "a"
+       ],
+       [
+        "r",
+        "b"
+       ]
+      ],
+      "labels": [
+       {
+        "t": "L1=[1,4,7]  L2=[2,5]  L3=[3,6]",
+        "y": 190
+       },
+       {
+        "t": "heap = fronts {1,2,3}",
+        "y": 210
+       }
+      ],
+      "note": "Seed: one front per list."
+     },
+     {
+      "nodes": [
+       {
+        "id": "r",
+        "x": 380,
+        "y": 50,
+        "v": 2,
+        "s": "hl"
+       },
+       {
+        "id": "a",
+        "x": 240,
+        "y": 120,
+        "v": 4
+       },
+       {
+        "id": "b",
+        "x": 520,
+        "y": 120,
+        "v": 3
+       }
+      ],
+      "edges": [
+       [
+        "r",
+        "a"
+       ],
+       [
+        "r",
+        "b"
+       ]
+      ],
+      "labels": [
+       {
+        "t": "emitted: 1 → push L1's next (4)",
+        "y": 190
+       },
+       {
+        "t": "heap = {2,3,4}",
+        "y": 210
+       }
+      ],
+      "note": "Pop 1, advance L1. Root now 2."
+     },
+     {
+      "nodes": [
+       {
+        "id": "r",
+        "x": 380,
+        "y": 50,
+        "v": 3,
+        "s": "hl"
+       },
+       {
+        "id": "a",
+        "x": 240,
+        "y": 120,
+        "v": 4
+       },
+       {
+        "id": "b",
+        "x": 520,
+        "y": 120,
+        "v": 5
+       }
+      ],
+      "edges": [
+       [
+        "r",
+        "a"
+       ],
+       [
+        "r",
+        "b"
+       ]
+      ],
+      "labels": [
+       {
+        "t": "emitted: 1,2 → push L2's next (5)",
+        "y": 190
+       },
+       {
+        "t": "heap = {3,4,5}",
+        "y": 210
+       }
+      ],
+      "note": "Pop 2, advance L2. Root now 3."
+     },
+     {
+      "nodes": [
+       {
+        "id": "r",
+        "x": 380,
+        "y": 50,
+        "v": 4,
+        "s": "ok"
+       },
+       {
+        "id": "a",
+        "x": 240,
+        "y": 120,
+        "v": 6
+       },
+       {
+        "id": "b",
+        "x": 520,
+        "y": 120,
+        "v": 5
+       }
+      ],
+      "edges": [
+       [
+        "r",
+        "a"
+       ],
+       [
+        "r",
+        "b"
+       ]
+      ],
+      "labels": [
+       {
+        "t": "emitted: 1,2,3 → push L3's next (6)",
+        "y": 190
+       },
+       {
+        "t": "pop order so far is globally sorted ✓",
+        "y": 210
+       }
+      ],
+      "note": "Each pop emits the true global next. O(N log k)."
+     }
+    ]
+   }
+  },
+  {
+   "h": "The family it unlocks",
+   "md": "- **Merge k Sorted Lists** — canonical (heap of list heads; or divide-and-conquer pairwise merge, same complexity).\n- **Kth Smallest in a Sorted Matrix** — rows are sorted lists; seed first column, pop k times. (Binary search on value, B3, is the O(n log(max−min)) alternative.)\n- **Smallest Range Covering k Lists** — pop the min while tracking the current MAX of fronts; range = [popped, max]; stop when any list exhausts. The max only changes when the popped list's next is bigger.\n- **Employee Free Time** — merge all intervals then read gaps (A19).\n- **Kth smallest pair distance / ugly numbers II** — heap-generated sorted streams (super ugly number: k pointers = k-way merge without a heap).\n\n:::idea Trigger\n'k sorted' + 'merge / kth / smallest range' ⇒ C2. If only TWO lists, plain pointers suffice — the heap earns its keep at k ≥ 3 or when k is large.\n:::"
+  },
+  {
+   "h": "Variants and traps",
+   "md": "- **Descending output**: max-heap (negate) or reverse the comparison key.\n- **Streams/iterators**: same skeleton with `next(it)`; exhaustion = StopIteration → don't push.\n- **Memory**: heap holds k entries, not N — the point for huge lists.\n- **Tie-breaking**: include list id/index in the tuple so equal values never compare incomparable payloads (e.g., ListNode objects raise TypeError).\n- **Divide-and-conquer merge** (pairwise halving) is an acceptable alternative: O(N log k) too, O(1) heap space but O(log k) recursion."
+  }
+ ],
+ "template": {
+  "title": "k-way merge + kth in matrix",
+  "src": "import heapq\ndef merge_k(lists):\n    h = [(l[0], i, 0) for i, l in enumerate(lists) if l]\n    heapq.heapify(h)\n    out = []\n    while h:\n        v, i, j = heapq.heappop(h)\n        out.append(v)\n        if j + 1 < len(lists[i]):\n            heapq.heappush(h, (lists[i][j+1], i, j+1))\n    return out\n\ndef kth_matrix(mat, k):\n    rows = [row for row in mat if row]\n    total = sum(len(row) for row in rows)\n    if k < 1 or k > total:\n        raise ValueError(\"k out of range for this matrix\")\n    h = [(row[0], r, 0) for r, row in enumerate(rows)]\n    heapq.heapify(h)\n    for _ in range(k - 1):\n        v, r, c = heapq.heappop(h)\n        if c + 1 < len(rows[r]):\n            heapq.heappush(h, (rows[r][c+1], r, c+1))\n    return h[0][0]"
+ },
+ "complexity": [
+  [
+   "Merge k lists (N total)",
+   "O(N log k)",
+   "O(k)"
   ],
-  "pitfalls": [
-    "Heap entries without list identity — cannot advance the right list.",
-    "Tuples whose tiebreaker is an uncomparable object (TypeError on equal values).",
-    "Scanning all k fronts per step instead of heapifying (O(Nk)).",
-    "Covering-range: forgetting to update the running max when pushing a larger front.",
-    "Seeding empty lists (index error) — filter them."
+  [
+   "Kth in sorted matrix",
+   "O(k log n)",
+   "O(n)"
   ],
-  "selfTest": [
-    { "q": "Why is the pop order globally sorted?", "a": "Invariant: heap holds each non-exhausted list's smallest unemitted element; the global minimum must be among those fronts, and it is the root." },
-    { "q": "Smallest Range Covering k Lists: what two values define the candidate range at each pop?", "a": "[popped minimum, current maximum of the k fronts]; the max is maintained incrementally as fronts advance." },
-    { "q": "When is pairwise divide-and-conquer merge preferable to a heap?", "a": "When k is small or heap overhead/tie-breaking is awkward; same O(N log k), no heap memory, but recursion depth log k." }
-  ],
-  "problems": []
+  [
+   "Smallest covering range",
+   "O(N log k)",
+   "O(k)"
+  ]
+ ],
+ "pitfalls": [
+  "Heap entries without list identity — cannot advance the right list.",
+  "Tuples whose tiebreaker is an uncomparable object (TypeError on equal values).",
+  "Scanning all k fronts per step instead of heapifying (O(Nk)).",
+  "Covering-range: forgetting to update the running max when pushing a larger front.",
+  "Seeding empty lists (index error) — filter them."
+ ],
+ "selfTest": [
+  {
+   "q": "Why is the pop order globally sorted?",
+   "a": "Invariant: heap holds each non-exhausted list's smallest unemitted element; the global minimum must be among those fronts, and it is the root."
+  },
+  {
+   "q": "Smallest Range Covering k Lists: what two values define the candidate range at each pop?",
+   "a": "[popped minimum, current maximum of the k fronts]; the max is maintained incrementally as fronts advance."
+  },
+  {
+   "q": "When is pairwise divide-and-conquer merge preferable to a heap?",
+   "a": "When k is small or heap overhead/tie-breaking is awkward; same O(N log k), no heap memory, but recursion depth log k."
+  }
+ ],
+ "problems": []
 }

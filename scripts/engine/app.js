@@ -1027,8 +1027,8 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- in-app update check (Android APK builds only) ---------- */
-const APP_VERSION_CODE = 19;
-const APP_VERSION_NAME = "2.8";
+const APP_VERSION_CODE = 20;
+const APP_VERSION_NAME = "2.9";
 async function installUpdate(url) {
   const bar = document.querySelector(".app-update");
   const setStatus = t => { const s = bar && bar.querySelector(".upd-status"); if (s) s.textContent = t; };

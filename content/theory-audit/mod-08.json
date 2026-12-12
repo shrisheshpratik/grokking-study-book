@@ -1,0 +1,42 @@
+{
+  "issues": [
+    {
+      "id": "graph-bfs",
+      "field": "template",
+      "problem": "multi_source crashes on an empty grid: len(grid[0]) raises IndexError before any guard.",
+      "fix": "Added `if not grid or not grid[0]: return []` at the top of multi_source."
+    },
+    {
+      "id": "state-space-bfs",
+      "field": "section_md:The classic state spaces",
+      "problem": "Bucketing sentence claims O(L·26) preprocessing, confusing per-pop mutation-trying cost with bucket construction; the template builds O(N·L) patterns (O(N·L²) character work).",
+      "fix": "Rewrote the sentence: bucketing builds O(N·L) patterns once, and per pop replaces 26·L mutation tries with L bucket lookups (each bucket holds at most 26 neighbours)."
+    },
+    {
+      "id": "grid-graph",
+      "field": "template",
+      "problem": "oranges(g) crashes on an empty grid (len(g[0])), the very guard the module's pitfalls list.",
+      "fix": "Added `if not g or not g[0]: return 0` at the top of oranges."
+    },
+    {
+      "id": "grid-graph",
+      "field": "template",
+      "problem": "num_islands sinks land with recursive sink(), which hits Python's recursion limit on a large single island — the pitfall list itself prescribes iterative DFS here.",
+      "fix": "Replaced recursive sink with an explicit-stack iterative DFS; module text and behaviour otherwise unchanged."
+    },
+    {
+      "id": "grid-graph",
+      "field": "section_md:Shape signatures and DSU on grids",
+      "problem": "Making A Large Island stated as summing neighbouring component sizes +1 double-counts when the same island touches a zero cell on two sides.",
+      "fix": "Now sums sizes of the DISTINCT neighbouring component ids (dedupe) + 1."
+    },
+    {
+      "id": "advanced-graphs",
+      "field": "template",
+      "problem": "euler_itinerary([]) returns ['JFK'], and tickets disconnected from JFK silently return a partial route instead of signalling no Euler trail.",
+      "fix": "Return [] for empty tickets, and return [] unless route uses every ticket (len(route) == len(tickets)+1)."
+    }
+  ],
+  "verified": 87,
+  "rewritten": 13
+}

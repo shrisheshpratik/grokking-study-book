@@ -1,0 +1,48 @@
+{
+  "issues": [
+    {
+      "id": "fast-slow-pointers",
+      "field": "The idea: relative speed as a measuring instrument",
+      "problem": "The offset claim (give fast a head start of k; when fast finishes, slow is exactly k from the end) is false under the section's stated 1-vs-2 speeds: the gap grows by one per tick, e.g. on a 10-node list with fast starting 2 ahead at 2 steps/tick, fast falls off after 4 ticks while slow is at step 4, i.e. 6 from the end, not 2. The classic offset technique requires equal 1-step speeds after the head start so the k-gap is preserved (as the remove-nth-from-end template itself does).",
+      "fix": "Rewrote point 3 in the patched section: head start k, then both pointers move 1 step per tick so the gap stays k and the follower ends k steps from the end; also restated cycle detection as a gain growing by one per tick modulo the cycle length."
+    },
+    {
+      "id": "fast-slow-pointers",
+      "field": "Cycle detection and finding the entry",
+      "problem": "The entry proof asserts fast travelled a+b+c+b = 2(a+b), which assumes exactly one extra lap and is false in general: with a=5, cycle length L=4, b=3, c=1 (first meeting after 8 slow steps), a+b+c+b = 12 but 2(a+b) = 16. The conclusion a = c (mod L) is correct but does not follow from that equation; the selfTest repeats the same flawed algebra, but module patches cannot change selfTest.",
+      "fix": "Replaced the derivation with a modular one: slow total S satisfies S = a+b (mod L), fast totals 2S on the same node, so S = 0 (mod L), a+b = 0 (mod L), a = c (mod L); phase 2 at equal speeds then lands both walkers on the entry. Added invariant/complexity/edge cases (empty list, self-loop)."
+    },
+    {
+      "id": "fast-slow-pointers",
+      "field": "Beyond linked lists: functional graphs",
+      "problem": "'Cycle => not happy' is false as stated: a happy trajectory ends in the length-1 cycle at 1, so a cycle other than the 1 fixed point is what implies not-happy.",
+      "fix": "Qualified the bullet to 'a cycle other than the 1 fixed point => not happy (reaching 1 means happy)' and added a locked-boxes narrative bridge at the section head."
+    },
+    {
+      "id": "sliding-window",
+      "field": "template",
+      "problem": "min_window(s, '') crashes with KeyError: matched == 0 == len(need) holds immediately, so the shrink loop runs past the right end decrementing characters never added (verified: min_window('AB','') raises KeyError 'B'), although an empty pattern's answer is ''.",
+      "fix": "Added an early 'if not need: return \"\"' guard in the patched template; verified min_window('AB','') == '' and normal cases (ADOBECODEBANC/ABC -> BANC) still pass."
+    },
+    {
+      "id": "intervals",
+      "field": "template",
+      "problem": "min_rooms returns len(h) after the last interval instead of the peak heap size, so it undercounts whenever occupancy falls before the final start: [(0,1),(0,2),(0,10),(3,4)] returns 2 instead of 3, and [(1,3),(2,6),(8,10)] returns 1 instead of 2 (both verified against brute-force overlap). The section text correctly says 'heap size max = rooms', but the template never samples the max.",
+      "fix": "Track best = max(best, len(h)) after each push and return best in the patched template; verified on the two counterexamples plus empty and touching-endpoint cases."
+    },
+    {
+      "id": "linked-list-inplace",
+      "field": "Deletion, rotation, and circular variants",
+      "problem": "The rotate recipe begins 'k %= n' with no empty-list guard, which raises ZeroDivisionError for head=None, a valid rotate input whose correct result is the empty list (k=0 likewise needs no rewiring).",
+      "fix": "Patched the bullet to return head unchanged for an empty list and when k % n == 0 before finding the new tail."
+    },
+    {
+      "id": "linked-list-inplace",
+      "field": "template",
+      "problem": "reorder(None) raises AttributeError at 'while fast.next' because the split loop dereferences fast when head is None (verified), and unlike its sibling reverse/merge functions in the same template it also falls off the end without returning the head, so 'head = reorder(head)' loses the list.",
+      "fix": "Added 'if not head: return head' at entry and 'return head' after the alternate merge in the patched template; verified reorder on empty, single, and length-2..5 lists."
+    }
+  ],
+  "verified": 38,
+  "rewritten": 5
+}

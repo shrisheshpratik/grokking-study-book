@@ -1,0 +1,36 @@
+{
+ "issues": [
+  {
+   "id": "complexity",
+   "field": "viz (The growth ladder frames)",
+   "problem": "The operation-count table's rows are wrong for most columns: O(log n) lists 10/100/1,000/10,000 instead of about 4/10/17/20 (log2); O(n log n) repeats the O(n) row instead of about 33/10,000/1.7M/20M; O(n^2) reads 100/10,000/1,000,000/10,000,000 instead of 100/1,000,000/10^10/10^12; O(n^3) reads 1,000/1,000,000/10^10/10^12 instead of 1,000/10^9/10^15/10^18. The frame notes (O(n^2) needs 10^10 ops at n=100,000) contradict the rows.",
+   "fix": "Correct the viz frame rows to the log2 values in the patched section_md table (O(log n): 4/10/17/20; O(n log n): 33/10,000/1,660,000/20,000,000; O(n^2): 100/1,000,000/10^10/10^12; O(n^3): 1,000/10^9/10^15/10^18), keeping the ok/hl/bad styling by the ~10^8 ops/sec budget."
+  },
+  {
+   "id": "recognition",
+   "field": "md (Question-shape -> pattern table)",
+   "problem": "Row 'range sums with updates' lists plain prefix sum (A11) as an option, but plain prefix sums do not support updates (any changed value forces an O(n) rebuild); only Fenwick/segment trees answer range sums with point updates in O(log n).",
+   "fix": "Split the row: static range sums -> prefix sum (A11); range sums with point updates -> BIT (B12) / segment tree (B11). Patched in section_md."
+  },
+  {
+   "id": "ds-selector",
+   "field": "md (str and tuple — the immutable cousins)",
+   "problem": "Table claims a tuple's hash is 'computed once, cached'. CPython tuples have no hash cache (unlike str, which stores its hash); a tuple hash is recomputed from its elements on each lookup, still O(len).",
+   "fix": "Change the note to 'recomputed from the elements on each lookup (strings, by contrast, cache theirs)'. Patched in section_md."
+  },
+  {
+   "id": "ds-selector",
+   "field": "md (OrderedDict and LRU — hash plus order)",
+   "problem": "States plain dict 'cannot move a key to the end in O(1)'. A plain dict can move a key in O(1) average (del + reinsert), so only the guaranteed one-step move_to_end primitive is unique to OrderedDict.",
+   "fix": "Reword to: plain dict has no one-step move-to-end (delete-and-reinsert is O(1) average, but OrderedDict.move_to_end is the guaranteed O(1) primitive). Patched in section_md."
+  },
+  {
+   "id": "ds-selector",
+   "field": "code (Grids and matrices — neighbours/shortest)",
+   "problem": "neighbours(r,c) closes over the R,C of the unrelated example grid g (3x3), and shortest(maze,...) calls it with maze bounds ignored — a 2x4 maze returns -1 for a reachable goal (expected 4), and larger mazes can index out of range.",
+   "fix": "Pass bounds explicitly: def neighbours(r,c,R,C), and in shortest compute R,C from the maze argument (guarding empty mazes). Full corrected snippet supplied in the patch template (title 'Grid patterns')."
+  }
+ ],
+ "verified": 45,
+ "rewritten": 22
+}

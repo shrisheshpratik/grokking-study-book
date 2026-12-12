@@ -1,0 +1,60 @@
+{
+ "issues": [
+  {
+   "id": "E6",
+   "field": "examples[1].code",
+   "problem": "stoneGame([]) raises IndexError (dp[0][n-1] on an empty table), contradicting the pattern edge note that n=0 has answer 0.",
+   "fix": "Guard at the top: if not piles: return False."
+  },
+  {
+   "id": "E7",
+   "field": "examples[0].code",
+   "problem": "uniquePaths(0, n) returns 1 and uniquePaths(m, 0) raises IndexError on dp[-1], contradicting the pattern edge note that an empty grid returns 0.",
+   "fix": "Guard at the top: if m <= 0 or n <= 0: return 0."
+  },
+  {
+   "id": "E7",
+   "field": "examples[1].code",
+   "problem": "minPathSum([]) raises IndexError at len(grid[0]), contradicting the pattern edge note that an empty grid returns 0.",
+   "fix": "Guard at the top: if not grid: return 0."
+  },
+  {
+   "id": "E10",
+   "field": "md",
+   "problem": "Classroom notes claim rerooting needs only O(h) extra space, but storing per-node subtree sizes and whole-tree answers costs O(n) extra space beyond the tree.",
+   "fix": "md corrected: O(n) extra space for the per-node arrays, plus the O(h) recursion stack (patch applied)."
+  },
+  {
+   "id": "E12",
+   "field": "examples[1].code",
+   "problem": "largestDivisibleSubset([]) raises IndexError (best_i = 0 indexes an empty list), contradicting the pattern edge note that an empty graph/input answers 0.",
+   "fix": "Guard at the top: if not nums: return []."
+  },
+  {
+   "id": "E13",
+   "field": "md",
+   "problem": "The stated recurrence dp[state] = sum of p(move)*dp[next] is presented for both probabilities and expectations; applied to expected steps it omits the +1 for the step just taken and would collapse every expectation to the terminal value 0.",
+   "fix": "md corrected: probabilities use P[state] = sum p*P[next]; expected steps use E[state] = 1 + sum p*E[next] with E[terminal] = 0 (patch applied)."
+  },
+  {
+   "id": "E14",
+   "field": "examples[0].code",
+   "problem": "maxResult([], k) raises IndexError (dp[0] = nums[0] on an empty list), contradicting the pattern edge note that empty input answers the base case.",
+   "fix": "Guard at the top: if not nums: return 0."
+  },
+  {
+   "id": "E14",
+   "field": "md",
+   "problem": "The deque claim covers any window minimum of dp[j] + cost, but a monotonic deque keyed on dp[j] alone is valid only when the cost separates as c(i) + dp[j]; the same sentence also states divide-and-conquer optimization drops O(n^3) to O(n^2), whereas it runs in O(k*n*log n) for k layers (the O(n^2) bound is Knuth optimization's).",
+   "fix": "md corrected: deque restricted to the separable form c(i) + extremum of dp[j] over the window; Knuth O(n^3)->O(n^2), divide-and-conquer O(k*n*log n) (patch applied)."
+  },
+  {
+   "id": "E15",
+   "field": "examples[0].code",
+   "problem": "numTrees(0) raises IndexError at dp[1] = 1 on a length-1 list, contradicting the pattern edge note C_0 = 1 (its sibling countParentheses(0) correctly returns 1).",
+   "fix": "Guard at the top: if n == 0: return 1 (or initialize only dp[0] = 1 and set dp[1] only when n >= 1)."
+  }
+ ],
+ "verified": 15,
+ "rewritten": 15
+}

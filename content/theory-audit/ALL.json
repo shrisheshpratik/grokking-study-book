@@ -1,0 +1,761 @@
+{
+ "issues": [
+  {
+   "id": "A10",
+   "field": "examples[0].walk[1]",
+   "problem": "Walk says a warmer day pops every 'cooler-or-equal' index, but the code pops only temps[st[-1]] < t (strictly cooler) and the problem requires a strictly warmer day, so an equal temperature must NOT resolve the wait.",
+   "fix": "Change walk wording to 'pop every strictly cooler index'; equal temperatures stay on the stack.",
+   "unit": "A"
+  },
+  {
+   "id": "A10",
+   "field": "edges",
+   "problem": "Increasing/decreasing descriptions are reversed: a strictly increasing input pops the previous element at every step (only the last survives), while a strictly decreasing input pops nothing (all survive to the default).",
+   "fix": "Swap the two edge descriptions: increasing = every new item pops the previous one; decreasing = no pops, survivors get the default.",
+   "unit": "A"
+  },
+  {
+   "id": "A15",
+   "field": "complexity",
+   "problem": "Pattern complexity claims O(n) time / O(1) space, but Sort List (listed classic and described in md as split + recursive sort + merge) is O(n log n) time with O(log n) recursion stack.",
+   "fix": "Qualify complexity: core split/reverse/merge/reorder O(n)/O(1); Sort List O(n log n) time, O(log n) stack. Patch complexity array accordingly and clarify in md.",
+   "unit": "A"
+  },
+  {
+   "id": "A15",
+   "field": "edges",
+   "problem": "Edge says 'choose fast=head.next for the first half to be the shorter one', but that initialization (used in the Reorder List example) leaves the first half longer than or equal to the second; Reorder needs first >= second so alternating merge strands no node.",
+   "fix": "Correct edge wording to 'first half at least as long as the second'; clarified in patched md.",
+   "unit": "A"
+  },
+  {
+   "id": "A17",
+   "field": "md",
+   "problem": "Classroom notes say the all-negative circular failure is fixed by 'take the max with the normal answer', but total-min_subarray = 0 in that case, so max(normal, 0) = 0 is wrong; the empty wrap-around must be excluded by special-casing all-negative inputs to return normal Kadane.",
+   "fix": "Replace that sentence in md with the special-case rule (patched md).",
+   "unit": "A"
+  },
+  {
+   "id": "B1",
+   "field": "md",
+   "problem": "Md stated the template window as closed [lo, hi] while the template and classroom notes use half-open [lo, hi) with hi possibly len(a); 'First/last occurrence = lower/upper bound - 1' misstates the first occurrence; the fixed-width overflow trap was stated without noting Python integers do not overflow.",
+   "fix": "Rewrote the opening and invariant line to half-open [lo, hi), stated first occurrence = lower bound and last = upper bound - 1 explicitly, completed the upper-bound else-branch, and noted the overflow trap is a fixed-width-language issue (Python is safe).",
+   "unit": "B"
+  },
+  {
+   "id": "B3",
+   "field": "md",
+   "problem": "Md described only the increasing-feasibility (minimize) direction although the trigger includes maximize-the-minimum variants; the template's feasible-endpoint precondition (hi/R must be feasible) and the Python overflow exemption were not stated in md.",
+   "fix": "Added the mirror direction (true-then-false, converge to last true), stated that the initial true endpoint must itself be feasible, and qualified the overflow caution to fixed-width languages.",
+   "unit": "B"
+  },
+  {
+   "id": "B5",
+   "field": "md",
+   "problem": "The invariant covered only the peak half and omitted the parity invariant for the single-element variant; the boundary-peak justification conflated generic peak search (boundaries count) with mountain arrays (interior peak by unimodality).",
+   "fix": "Extended the invariant line with the even-index pair-alignment invariant for the single-element variant and distinguished generic boundary peaks from mountain-array unimodality in both places.",
+   "unit": "B"
+  },
+  {
+   "id": "B7",
+   "field": "md",
+   "problem": "The merge-take counting description does not describe the Reverse Pairs example: its a[i] > 2*a[j] condition is counted by a separate two-pointer pass over the sorted halves before merging, not by merge order; the md also omitted the empty/single and equality-rule edge cases.",
+   "fix": "Added a paragraph distinguishing Reverse Pairs counting (pre-merge two-pointer pass) from merge-take inversion counting, and stated the zero-cross-pair and strict/non-strict equality edge rules.",
+   "unit": "B"
+  },
+  {
+   "id": "B8",
+   "field": "complexity",
+   "problem": "Pattern-level complexity claimed O(n log n) time, omitting the k-sum scan cost; the pattern's own 3Sum example is O(n^2) (and fixing k-2 values costs O(n^(k-1)) in general).",
+   "fix": "Changed pattern complexity to 'O(n log n) sort + O(n^(k-1)) scan time (3Sum: O(n^2))' with the space entry unchanged.",
+   "unit": "B"
+  },
+  {
+   "id": "B8",
+   "field": "md",
+   "problem": "Md gave the O(n log n) sort cost and the fix-loops structure but no total-time justification for k-sum variants.",
+   "fix": "Added a total-time sentence: sort plus scan, O(n) for k=2, O(n^2) for 3Sum, O(n^(k-1)) in general, result storage excluded.",
+   "unit": "B"
+  },
+  {
+   "id": "C1",
+   "field": "template",
+   "problem": "k_largest returns h[0] unguarded: IndexError on an empty stream or k <= 0, although the md/edges list k = 0 and empty stream as boundaries to handle.",
+   "fix": "Guard k <= 0 and empty heap: return None in both cases; normal kth-largest behaviour unchanged.",
+   "unit": "C"
+  },
+  {
+   "id": "C2",
+   "field": "md",
+   "problem": "Smallest-range sentence ('track the current max as you pop') omits seeding cur_max from the heads and updating it on every push, which can produce intervals not covering every list; md also states no complexity justification for the claimed O(N log k) / O(k).",
+   "fix": "Rewrote that sentence (seed cur_max with largest head; update on every push; range = [popped min, cur_max]) and appended the justification: each element pushed/popped once, heap holds at most k entries, so O(N log k) time and O(k) auxiliary space beyond the output.",
+   "unit": "C"
+  },
+  {
+   "id": "C3",
+   "field": "template",
+   "problem": "Median.median() reads self.lo[0] unguarded: IndexError when no numbers have arrived, although the edges say to guard before reading a root.",
+   "fix": "Return None when the lower heap is empty; all non-empty medians unchanged.",
+   "unit": "C"
+  },
+  {
+   "id": "C3",
+   "field": "md",
+   "problem": "md gives the invariant and lazy-deletion rule but no justification for the claimed O(log n) insert / O(1) median (no O() reasoning in md at all).",
+   "fix": "Appended complexity justification: constant number of heap pushes/pops per insert on O(n) heaps = O(log n); each delayed element pruned at most once (amortized); median is a root peek = O(1).",
+   "unit": "C"
+  },
+  {
+   "id": "C4",
+   "field": "md",
+   "problem": "md mentions only the single eviction's O(log n) restore; it never justifies the claimed overall O(n log n) time / O(n) space (ordering cost plus each item pushed/evicted once).",
+   "fix": "Appended complexity justification: ordering costs at most O(n log n) (reorganize heapifies counts instead); each item pushed once and evicted at most once from a heap of size at most n, hence O(n log n) time and O(n) space.",
+   "unit": "C"
+  },
+  {
+   "id": "D4",
+   "field": "examples[Combination Sum].complexity",
+   "problem": "The reuse (Combination Sum I) example claims O(n * 2^n) time, but with reuse the work is not bounded by single-use subsets: candidates 1..10 with target 100 already have 81,963,928 multisets with sum <= 100 (6,292,069 summing to exactly 100), dwarfing the O(n*2^n) = 10,240 scale. The bound must depend on target (exponential/pseudo-polynomial in target/min(candidates)); the pattern-level 'exponential to list' is correct.",
+   "fix": "Correct the example complexity to exponential in target/min(candidates) for listing (keeping O(n*target) DP only for counting); the D4 md supplement now states the corrected bound and the distinct/positive-candidate preconditions.",
+   "unit": "D"
+  },
+  {
+   "id": "E6",
+   "field": "examples[1].code",
+   "problem": "stoneGame([]) raises IndexError (dp[0][n-1] on an empty table), contradicting the pattern edge note that n=0 has answer 0.",
+   "fix": "Guard at the top: if not piles: return False.",
+   "unit": "E"
+  },
+  {
+   "id": "E7",
+   "field": "examples[0].code",
+   "problem": "uniquePaths(0, n) returns 1 and uniquePaths(m, 0) raises IndexError on dp[-1], contradicting the pattern edge note that an empty grid returns 0.",
+   "fix": "Guard at the top: if m <= 0 or n <= 0: return 0.",
+   "unit": "E"
+  },
+  {
+   "id": "E7",
+   "field": "examples[1].code",
+   "problem": "minPathSum([]) raises IndexError at len(grid[0]), contradicting the pattern edge note that an empty grid returns 0.",
+   "fix": "Guard at the top: if not grid: return 0.",
+   "unit": "E"
+  },
+  {
+   "id": "E10",
+   "field": "md",
+   "problem": "Classroom notes claim rerooting needs only O(h) extra space, but storing per-node subtree sizes and whole-tree answers costs O(n) extra space beyond the tree.",
+   "fix": "md corrected: O(n) extra space for the per-node arrays, plus the O(h) recursion stack (patch applied).",
+   "unit": "E"
+  },
+  {
+   "id": "E12",
+   "field": "examples[1].code",
+   "problem": "largestDivisibleSubset([]) raises IndexError (best_i = 0 indexes an empty list), contradicting the pattern edge note that an empty graph/input answers 0.",
+   "fix": "Guard at the top: if not nums: return [].",
+   "unit": "E"
+  },
+  {
+   "id": "E13",
+   "field": "md",
+   "problem": "The stated recurrence dp[state] = sum of p(move)*dp[next] is presented for both probabilities and expectations; applied to expected steps it omits the +1 for the step just taken and would collapse every expectation to the terminal value 0.",
+   "fix": "md corrected: probabilities use P[state] = sum p*P[next]; expected steps use E[state] = 1 + sum p*E[next] with E[terminal] = 0 (patch applied).",
+   "unit": "E"
+  },
+  {
+   "id": "E14",
+   "field": "examples[0].code",
+   "problem": "maxResult([], k) raises IndexError (dp[0] = nums[0] on an empty list), contradicting the pattern edge note that empty input answers the base case.",
+   "fix": "Guard at the top: if not nums: return 0.",
+   "unit": "E"
+  },
+  {
+   "id": "E14",
+   "field": "md",
+   "problem": "The deque claim covers any window minimum of dp[j] + cost, but a monotonic deque keyed on dp[j] alone is valid only when the cost separates as c(i) + dp[j]; the same sentence also states divide-and-conquer optimization drops O(n^3) to O(n^2), whereas it runs in O(k*n*log n) for k layers (the O(n^2) bound is Knuth optimization's).",
+   "fix": "md corrected: deque restricted to the separable form c(i) + extremum of dp[j] over the window; Knuth O(n^3)->O(n^2), divide-and-conquer O(k*n*log n) (patch applied).",
+   "unit": "E"
+  },
+  {
+   "id": "E15",
+   "field": "examples[0].code",
+   "problem": "numTrees(0) raises IndexError at dp[1] = 1 on a length-1 list, contradicting the pattern edge note C_0 = 1 (its sibling countParentheses(0) correctly returns 1).",
+   "fix": "Guard at the top: if n == 0: return 1 (or initialize only dp[0] = 1 and set dp[1] only when n >= 1).",
+   "unit": "E"
+  },
+  {
+   "id": "F7",
+   "field": "examples[1].code",
+   "problem": "Trailing trim `while k: stack.pop()` crashes with IndexError when k > len(num) (e.g. removeKdigits('123',4) -> 'pop from empty list') or num is empty with k>0, despite the pattern edges claiming empty string / k>=len are handled (result '0').",
+   "fix": "Guard the trailing trim as `while k and stack:` and return '0' for an empty result; corrected code returned in the F7 patch template and the guard noted in md. In-range cases (0<=k<=len) already verified against brute force.",
+   "unit": "F"
+  },
+  {
+   "id": "G4",
+   "field": "md",
+   "problem": "Classroom note claimed the (min,max) bound must still be passed down after a validation failure and that short-circuiting is only fine if the bound is computed first; once a node violates its bounds the answer is already False and descendants need no bounds.",
+   "fix": "Replaced with: short-circuiting is safe on failure; bounds are passed only to children of a node that still passes.",
+   "unit": "G"
+  },
+  {
+   "id": "G5",
+   "field": "complexity",
+   "problem": "Pattern claimed plain O(n) time / O(h) space, omitting that Path Sum II copies each reported path (O(total output size) extra time/space) and Path Sum III's prefix map costs O(n).",
+   "fix": "Complexity changed to qualified O(n) traversal (Path Sum II adds O(total output size)) / O(h) aux (outputs/prefix map extra); md gained the same justification.",
+   "unit": "G"
+  },
+  {
+   "id": "G7",
+   "field": "complexity",
+   "problem": "'O(log n) with lifting' omitted the O(n log n) time/space preprocessing binary lifting needs before per-query O(log n).",
+   "fix": "Complexity now reads O(n) naive per query and O(log n) per query after O(n log n) preprocessing; md states the preprocessing cost.",
+   "unit": "G"
+  },
+  {
+   "id": "G7",
+   "field": "md",
+   "problem": "Edge note says absent targets return None, but the plain-tree recursive code (which assumes the classic present-targets guarantee) returns the one target it finds.",
+   "fix": "Md now clarifies the worked code assumes both targets present and absent-target variants must check presence first.",
+   "unit": "G"
+  },
+  {
+   "id": "G9",
+   "field": "examples",
+   "problem": "find_words indexes board[0] unguarded, so an empty board raises IndexError instead of returning [].",
+   "fix": "Guard with 'if not board or not board[0]: return []' before computing rows/cols (noted in md; example code is outside the patch schema).",
+   "unit": "G"
+  },
+  {
+   "id": "G9",
+   "field": "md",
+   "problem": "Md/proof claimed found words are deleted from the trie, but the worked code never deletes or marks the terminal; it dedups via a result set and re-explores the word.",
+   "fix": "Md wording changed to result-set marking or terminal-marker deletion, still walking through terminals toward longer words.",
+   "unit": "G"
+  },
+  {
+   "id": "H3",
+   "field": "md",
+   "problem": "Invariant states dist is 'set once, never improved' for BFS generally, but in 0-1 BFS a tentative distance can be improved before the node is popped (verified: S->A cost 1, then S->B cost 0, B->A cost 0 improves A to 0). Only a popped distance is final.",
+   "fix": "Split the invariant: plain BFS sets dist once at discovery; 0-1 BFS may improve tentative dist in the deque, stale entries are skipped, and a popped distance is final.",
+   "unit": "H"
+  },
+  {
+   "id": "H4",
+   "field": "md",
+   "problem": "'Stop when they intersect' / 'first intersection gives the optimal distance' is unsafe as stated: stopping mid-level at the first generated meeting node can return a meeting whose d1+d2 sum is not the smallest, since several meetings found in the same level have different sums.",
+   "fix": "Expand the smaller frontier by whole levels, evaluate all meetings at a level boundary, keep the minimum d1+d2, and stop only when the level-boundary depth test shows no unexplored meeting can beat that best sum.",
+   "unit": "H"
+  },
+  {
+   "id": "H4",
+   "field": "examples",
+   "problem": "The Word Ladder example code implements plain unidirectional BFS (single queue and seen set, no backward frontier), while its walk and why fields describe bidirectional smaller-frontier search and claim the b^d -> 2*b^(d/2) gain for that code.",
+   "fix": "Replace the example with a true bidirectional implementation (two visited maps, expand the smaller frontier by levels, minimum meeting sum), or relabel walk/why as a plain-BFS illustration whose bound is the plain generation bound.",
+   "unit": "H"
+  },
+  {
+   "id": "H15",
+   "field": "md",
+   "problem": "Claims a directed Euler path exists iff degree balance holds (necessary and sufficient), omitting connectivity. Two disjoint balanced cycles satisfy balance but admit no single trail using all edges (verified: JFK<->A plus X<->Y, Hierholzer from JFK returns only JFK-A-JFK). The Algorithm Design Manual requires the graph to be connected in addition to the degree conditions.",
+   "fix": "Add the condition that every vertex with nonzero degree lies in a single weakly connected component of the underlying undirected graph, in both the mechanism paragraph and the classroom notes.",
+   "unit": "H"
+  },
+  {
+   "id": "H15",
+   "field": "complexity",
+   "problem": "Pattern complexity states O(E) time, but the headline lexicographic itinerary (Reconstruct Itinerary) sorts tickets/adjacency and its own example states O(E log E); sorting dominates the linear Hierholzer traversal.",
+   "fix": "State O(V+E) traversal time and O(E log E) when sorting is required for the lexicographically smallest itinerary.",
+   "unit": "H"
+  },
+  {
+   "id": "I3",
+   "field": "md",
+   "problem": "Classroom notes claim that storing only the last index per key makes even a long collision chain 'cheap to traverse' because each node's payload is O(1). Payload size does not change traversal cost: walking a chain of length L costs Theta(L), and Theta(n) per operation when all keys collide (CLRS 11.2: worst-case search with chaining is Theta(n)).",
+   "fix": "Rewrote the sentence in md: small payload per node, but traversal remains Theta(chain length), Theta(n) worst case; O(1) holds only as expected cost under bounded load factor. Rest of md kept verbatim.",
+   "unit": "I"
+  },
+  {
+   "id": "J2",
+   "field": "md",
+   "problem": "Submask loop as written (`while sub: ...; sub = (sub-1) & mask`) stops before sub=0, so it never visits the empty submask — contradicting the pattern's own invariant ('every submask visited exactly once'), its proof, and its edge note that the empty submask is valid. Code copied from this snippet would miss the empty subset.",
+   "fix": "Loop until after processing sub=0: `sub = mask; while True: ...; if sub == 0: break; sub = (sub-1) & mask`. Full corrected md returned in the patch.",
+   "unit": "J"
+  },
+  {
+   "id": "J2",
+   "field": "examples[1].complexity",
+   "problem": "Partition to K Equal Subsets example claims O(k 2^n) time for its backtracking code, but duplicate-value permutations make the search far larger: on [5]*8+[1]*5+[4,3] with k=8 the code makes 9,034,262 dfs calls vs k*2^n = 262,144, and the ratio grows (m=6: 0.63, m=7: 3.84, m=8: 34.5 in the same family), so O(k 2^n) is false for this code (that bound belongs to bitmask DP over subsets, not this backtracker).",
+   "fix": "Drop the O(k 2^n) claim for this backtracking code; describe it as exponential backtracking whose worst case exceeds k*2^n on duplicate-heavy false instances (the measured family above). Example code itself returns correct answers.",
+   "unit": "J"
+  },
+  {
+   "id": "J3",
+   "field": "md",
+   "problem": "Classroom-notes snippet lists `a = (a ^ b) & MASK, b = ((a & b) << 1) & MASK` in that order; transcribed sequentially into Python, the second line computes the carry from the NEW a, giving wrong addition (the worked example code correctly computes carry from the old a first). The bits DP identity also lacks its i>=1 domain (at i=0 it is circular).",
+   "fix": "Compute carry = ((a & b) << 1) & MASK from the old a first, then a = (a ^ b) & MASK, b = carry; state bits[i] = bits[i & (i-1)] + 1 for i ≥ 1. Full corrected md returned in the patch.",
+   "unit": "J"
+  },
+  {
+   "id": "J6",
+   "field": "md",
+   "problem": "nCr mod p = fact[n]*invfact[r]*invfact[n-r] is stated unconditionally. For prime p it needs every factorial invertible mod p, i.e. n < p (at n >= p, fact[n] ≡ 0 mod p and invfact does not exist; e.g. C(p,1) mod p = 0 cannot be recovered this way).",
+   "fix": "Add the conditions 0 ≤ r ≤ n < p (and a not divisible by p for the Fermat inverse); for n ≥ p use Lucas's theorem. Full corrected md returned in the patch.",
+   "unit": "J"
+  },
+  {
+   "id": "J10",
+   "field": "examples[1].code",
+   "problem": "Longest Duplicate Substring: on a hash match whose strings differ (false collision), the code verifies, fails, and then does not store the current index i (`else: seen[h] = i` only runs when the hash is unseen). A later true duplicate of the discarded window i, sharing that hash, is compared only against the first, different window and is missed.",
+   "fix": "Store a list of starting indices per hash and verify against every stored index on a hash hit, retaining i even when verification fails. The md patch adds the same rule ('keep every starting index under each hash').",
+   "unit": "J"
+  },
+  {
+   "id": "complexity",
+   "field": "viz (The growth ladder frames)",
+   "problem": "The operation-count table's rows are wrong for most columns: O(log n) lists 10/100/1,000/10,000 instead of about 4/10/17/20 (log2); O(n log n) repeats the O(n) row instead of about 33/10,000/1.7M/20M; O(n^2) reads 100/10,000/1,000,000/10,000,000 instead of 100/1,000,000/10^10/10^12; O(n^3) reads 1,000/1,000,000/10^10/10^12 instead of 1,000/10^9/10^15/10^18. The frame notes (O(n^2) needs 10^10 ops at n=100,000) contradict the rows.",
+   "fix": "Correct the viz frame rows to the log2 values in the patched section_md table (O(log n): 4/10/17/20; O(n log n): 33/10,000/1,660,000/20,000,000; O(n^2): 100/1,000,000/10^10/10^12; O(n^3): 1,000/10^9/10^15/10^18), keeping the ok/hl/bad styling by the ~10^8 ops/sec budget.",
+   "unit": "found"
+  },
+  {
+   "id": "recognition",
+   "field": "md (Question-shape -> pattern table)",
+   "problem": "Row 'range sums with updates' lists plain prefix sum (A11) as an option, but plain prefix sums do not support updates (any changed value forces an O(n) rebuild); only Fenwick/segment trees answer range sums with point updates in O(log n).",
+   "fix": "Split the row: static range sums -> prefix sum (A11); range sums with point updates -> BIT (B12) / segment tree (B11). Patched in section_md.",
+   "unit": "found"
+  },
+  {
+   "id": "ds-selector",
+   "field": "md (str and tuple — the immutable cousins)",
+   "problem": "Table claims a tuple's hash is 'computed once, cached'. CPython tuples have no hash cache (unlike str, which stores its hash); a tuple hash is recomputed from its elements on each lookup, still O(len).",
+   "fix": "Change the note to 'recomputed from the elements on each lookup (strings, by contrast, cache theirs)'. Patched in section_md.",
+   "unit": "found"
+  },
+  {
+   "id": "ds-selector",
+   "field": "md (OrderedDict and LRU — hash plus order)",
+   "problem": "States plain dict 'cannot move a key to the end in O(1)'. A plain dict can move a key in O(1) average (del + reinsert), so only the guaranteed one-step move_to_end primitive is unique to OrderedDict.",
+   "fix": "Reword to: plain dict has no one-step move-to-end (delete-and-reinsert is O(1) average, but OrderedDict.move_to_end is the guaranteed O(1) primitive). Patched in section_md.",
+   "unit": "found"
+  },
+  {
+   "id": "ds-selector",
+   "field": "code (Grids and matrices — neighbours/shortest)",
+   "problem": "neighbours(r,c) closes over the R,C of the unrelated example grid g (3x3), and shortest(maze,...) calls it with maze bounds ignored — a 2x4 maze returns -1 for a reachable goal (expected 4), and larger mazes can index out of range.",
+   "fix": "Pass bounds explicitly: def neighbours(r,c,R,C), and in shortest compute R,C from the maze argument (guarding empty mazes). Full corrected snippet supplied in the patch template (title 'Grid patterns').",
+   "unit": "found"
+  },
+  {
+   "id": "fast-slow-pointers",
+   "field": "The idea: relative speed as a measuring instrument",
+   "problem": "The offset claim (give fast a head start of k; when fast finishes, slow is exactly k from the end) is false under the section's stated 1-vs-2 speeds: the gap grows by one per tick, e.g. on a 10-node list with fast starting 2 ahead at 2 steps/tick, fast falls off after 4 ticks while slow is at step 4, i.e. 6 from the end, not 2. The classic offset technique requires equal 1-step speeds after the head start so the k-gap is preserved (as the remove-nth-from-end template itself does).",
+   "fix": "Rewrote point 3 in the patched section: head start k, then both pointers move 1 step per tick so the gap stays k and the follower ends k steps from the end; also restated cycle detection as a gain growing by one per tick modulo the cycle length.",
+   "unit": "mod-01"
+  },
+  {
+   "id": "fast-slow-pointers",
+   "field": "Cycle detection and finding the entry",
+   "problem": "The entry proof asserts fast travelled a+b+c+b = 2(a+b), which assumes exactly one extra lap and is false in general: with a=5, cycle length L=4, b=3, c=1 (first meeting after 8 slow steps), a+b+c+b = 12 but 2(a+b) = 16. The conclusion a = c (mod L) is correct but does not follow from that equation; the selfTest repeats the same flawed algebra, but module patches cannot change selfTest.",
+   "fix": "Replaced the derivation with a modular one: slow total S satisfies S = a+b (mod L), fast totals 2S on the same node, so S = 0 (mod L), a+b = 0 (mod L), a = c (mod L); phase 2 at equal speeds then lands both walkers on the entry. Added invariant/complexity/edge cases (empty list, self-loop).",
+   "unit": "mod-01"
+  },
+  {
+   "id": "fast-slow-pointers",
+   "field": "Beyond linked lists: functional graphs",
+   "problem": "'Cycle => not happy' is false as stated: a happy trajectory ends in the length-1 cycle at 1, so a cycle other than the 1 fixed point is what implies not-happy.",
+   "fix": "Qualified the bullet to 'a cycle other than the 1 fixed point => not happy (reaching 1 means happy)' and added a locked-boxes narrative bridge at the section head.",
+   "unit": "mod-01"
+  },
+  {
+   "id": "sliding-window",
+   "field": "template",
+   "problem": "min_window(s, '') crashes with KeyError: matched == 0 == len(need) holds immediately, so the shrink loop runs past the right end decrementing characters never added (verified: min_window('AB','') raises KeyError 'B'), although an empty pattern's answer is ''.",
+   "fix": "Added an early 'if not need: return \"\"' guard in the patched template; verified min_window('AB','') == '' and normal cases (ADOBECODEBANC/ABC -> BANC) still pass.",
+   "unit": "mod-01"
+  },
+  {
+   "id": "intervals",
+   "field": "template",
+   "problem": "min_rooms returns len(h) after the last interval instead of the peak heap size, so it undercounts whenever occupancy falls before the final start: [(0,1),(0,2),(0,10),(3,4)] returns 2 instead of 3, and [(1,3),(2,6),(8,10)] returns 1 instead of 2 (both verified against brute-force overlap). The section text correctly says 'heap size max = rooms', but the template never samples the max.",
+   "fix": "Track best = max(best, len(h)) after each push and return best in the patched template; verified on the two counterexamples plus empty and touching-endpoint cases.",
+   "unit": "mod-01"
+  },
+  {
+   "id": "linked-list-inplace",
+   "field": "Deletion, rotation, and circular variants",
+   "problem": "The rotate recipe begins 'k %= n' with no empty-list guard, which raises ZeroDivisionError for head=None, a valid rotate input whose correct result is the empty list (k=0 likewise needs no rewiring).",
+   "fix": "Patched the bullet to return head unchanged for an empty list and when k % n == 0 before finding the new tail.",
+   "unit": "mod-01"
+  },
+  {
+   "id": "linked-list-inplace",
+   "field": "template",
+   "problem": "reorder(None) raises AttributeError at 'while fast.next' because the split loop dereferences fast when head is None (verified), and unlike its sibling reverse/merge functions in the same template it also falls off the end without returning the head, so 'head = reorder(head)' loses the list.",
+   "fix": "Added 'if not head: return head' at entry and 'return head' after the alternate merge in the patched template; verified reorder on empty, single, and length-2..5 lists.",
+   "unit": "mod-01"
+  },
+  {
+   "id": "two-heaps",
+   "field": "template",
+   "problem": "MedianFinder.median() on an empty stream falls into the even branch and raises IndexError on self.lo[0] instead of signalling that the median is undefined.",
+   "fix": "Guard at the top of median(): `if not self.lo: raise ValueError(\"median of an empty stream is undefined\")`; also noted the even-case /2 float precision limit in a comment.",
+   "unit": "mod-02"
+  },
+  {
+   "id": "k-way-merge",
+   "field": "template",
+   "problem": "kth_matrix crashes with IndexError on empty rows (row[0] seeding) and on k out of range (k<1 returns the minimum, k>total pops an empty heap), instead of defining behaviour.",
+   "fix": "Filter empty rows, total the remaining elements, and raise ValueError unless 1 <= k <= total; renumbered heap indices over the filtered rows.",
+   "unit": "mod-02"
+  },
+  {
+   "id": "top-k",
+   "field": "template",
+   "problem": "kth_largest_stream crashes with IndexError for k==0 (h[0] on an empty heap) and silently returns the minimum for k>len(nums), although a kth largest is undefined there.",
+   "fix": "Raise ValueError unless 1 <= k <= len(nums) before scanning.",
+   "unit": "mod-02"
+  },
+  {
+   "id": "top-k",
+   "field": "template",
+   "problem": "top_k_frequent(nums, 0) returns ALL distinct values: the `len(out)==k` check runs only after appending, so it never triggers at k==0 — contradicting the section's own 'k == 0: empty' rule.",
+   "fix": "Early return [] for k <= 0 at the top of top_k_frequent.",
+   "unit": "mod-02"
+  },
+  {
+   "id": "top-k",
+   "field": "section_md:Tie-breaks, comparators, and Python specifics",
+   "problem": "The (-count, word) MIN-heap claim is inverted: it says the root is the LEAST frequent and alphabetically LAST word to evict, but -count is smallest when count is largest, so the root is the MOST frequent, alphabetically FIRST item (verified: heapify of (-3,'apple'),(-3,'banana') roots at 'apple'). As a size-k gatekeeper that root would evict the best kept item.",
+   "fix": "Rewrote the bullet: size-k gatekeeper needs (count, -rank, word) so the root is lowest count / alphabetically last among ties; (-count, word) is correct only for heapify-all-distinct then pop-k.",
+   "unit": "mod-02"
+  },
+  {
+   "id": "modified-binary-search",
+   "field": "template",
+   "problem": "search_rotated does not implement the duplicate shrink its md/complexity table promise: on [1,0,1,1,1] with target 0 it returns -1 (a[lo]==a[m] is wrongly trusted as 'left sorted'); duplicated rotated arrays are in scope per the pitfalls list.",
+   "fix": "After the a[m]==t check, added `if a[lo]==a[m]==a[hi]: lo+=1; hi-=1; continue` (ends cannot be the target, so shrinking is safe). Verified exhaustively against brute force on all rotations of multisets up to size 6 over values 0..2 (1,895 cases, 0 failures).",
+   "unit": "mod-02"
+  },
+  {
+   "id": "modified-binary-search",
+   "field": "section_md:Binary search on the ANSWER (the crown jewel)",
+   "problem": "The bounds example '[max(pile), sum(piles)]' conflates problems: for Koko the answer is a speed that can be below max(pile) — piles [3,6,7,11] with h=8 give answer 4 < 11 — so that range would exclude the optimum.",
+   "fix": "Rewrote the bounds sentence per problem (ship/split [max(items), sum(items)]; Koko [1, max(piles)] feasible when h >= #piles; cows [1, max-min]) and stated hi must be feasible.",
+   "unit": "mod-02"
+  },
+  {
+   "id": "modified-binary-search",
+   "field": "template",
+   "problem": "min_feasible(L, R, ok) silently returns R when ok(R) is false (no feasible value in [L,R]), presenting a non-answer as the minimum feasible value.",
+   "fix": "Added precondition guard `if L > R or not ok(R): raise ValueError(\"no feasible value in [L, R]\")`.",
+   "unit": "mod-02"
+  },
+  {
+   "id": "subsets",
+   "field": "template",
+   "problem": "subsets_dedup calls a.sort() in place, silently reordering the caller's list (observed: [2,1,2] becomes [1,2,2] after the call).",
+   "fix": "Replaced a.sort() with a = sorted(a) so the dedup works on a copy.",
+   "unit": "mod-02"
+  },
+  {
+   "id": "greedy",
+   "field": "sections[3].md (Greedy + heap: Furthest Building)",
+   "problem": "Furthest Building procedure is reversed: it says to keep brick costs in a min-heap and refund the smallest brick cost by swapping a ladder onto it. That strands reachable climbs — diffs [1, 2] with 1 brick and 1 ladder: paying both with bricks then refunding the smallest (1) leaves bricks at −1 and stops after one climb, while the optimum (ladder on the 2-climb, brick on the 1-climb) reaches the end. Exhaustive check vs brute force confirms the described strategy mismatches on thousands of small cases while the ladder-heap strategy matches everywhere.",
+   "fix": "Rewrote the bullet: maintain ladder-assigned climbs in a min-heap (at most `ladders`); when ladder climbs exceed the ladder count, pop the smallest ladder climb and pay it with bricks; stop before an unaffordable climb — ladders end on the largest climbs, as the original parenthetical claimed.",
+   "unit": "mod-03"
+  },
+  {
+   "id": "greedy",
+   "field": "template.src (jump_game_ii)",
+   "problem": "The Jump Game II template silently returns a jump count for unreachable inputs (e.g. [0, 1] returns 1, [2, 0, 0, 1] returns 2) because it never checks that the final layer reaches the last index; the md never states the reachable-only precondition either, despite describing the stuck case for Jump Game I.",
+   "fix": "Template now returns −1 when the final layer_end < len(a) − 1 (and 0 for an empty array); the section's depth notes state the reachability precondition explicitly.",
+   "unit": "mod-03"
+  },
+  {
+   "id": "backtracking",
+   "field": "template.src (combination_sum)",
+   "problem": "The template function is named combination_sum but recurses with dfs(i + 1, ...) — single-use semantics (Combination Sum II). A caller expecting the reuse variant (Combination Sum, dfs(i, ...)) gets wrong answers, e.g. candidates [2, 3, 6, 7], target 7: reuse allows [2, 2, 3], single-use does not.",
+   "fix": "Renamed the function to combination_sum_ii with an inline comment naming the reuse variant's recursion; depth notes record the positive-candidates precondition for the sorted prune.",
+   "unit": "mod-03"
+  },
+  {
+   "id": "dynamic-programming",
+   "field": "sections[5].md (State machines, trees, masks, digits — E13 bullet)",
+   "problem": "The expectation-DP bullet states 'E[terminal] = 0' unconditionally. That is the boundary only for expected-remaining-steps formulations; expected-payoff DP (e.g. probability-weighted terminal rewards) has given non-zero terminal values.",
+   "fix": "Rewrote the bullet: backward from absorbing states seeded with the problem's terminal conditions (0 steps remaining, or the terminal payoff); added a matching pitfalls entry.",
+   "unit": "mod-03"
+  },
+  {
+   "id": "cyclic-sort",
+   "field": "sections[2].md (The problem family it unlocks)",
+   "problem": "Find All Duplicates and Find the Duplicate are lumped together with 'missing = i+1'. That holds for the length-n shape (Find All Duplicates), but Find the Duplicate has length n+1 with values in 1..n: e.g. [1, 3, 4, 2, 2] cyclic-places to [1, 2, 3, 4, 2], whose only mismatch slot predicts 'missing 5' — outside the value range and meaningless.",
+   "fix": "Split the bullet into the two shapes: length-n Find All Duplicates reports missing = i+1 per mismatch; length-(n+1) Find the Duplicate reports only the duplicated value. Added a pitfalls entry on confusing the shapes.",
+   "unit": "mod-03"
+  },
+  {
+   "id": "topological-sort",
+   "field": "template.src (parallel_rounds)",
+   "problem": "parallel_rounds never checks for a cycle: a pure cycle [[0,1],[1,0]] returns 0 and a cycle with an acyclic prefix [[0,1],[1,2],[2,1]] returns 1, instead of signalling impossibility — unlike the sibling topo() in the same template, which returns [] when emitted < n.",
+   "fix": "Template now counts emitted nodes and returns −1 when emitted < n (cycle), matching topo()'s contract; added a pitfalls entry.",
+   "unit": "mod-03"
+  },
+  {
+   "id": "topological-sort",
+   "field": "complexity (Layers / parallel rounds row)",
+   "problem": "The layers row claims O(V) space, but the template's parallel_rounds builds an adjacency list and in-degree array exactly like topo() — whose row honestly says O(V + E). The two rows of the same template contradict each other.",
+   "fix": "Corrected the layers row space to O(V + E) to match the adjacency-building template.",
+   "unit": "mod-03"
+  },
+  {
+   "id": "sort-and-search",
+   "field": "template.src (quickselect)",
+   "problem": "Two-way '< pivot' partition + recursion degenerates on duplicate-heavy input: on an all-equal array the pivot always lands at lo and the search shrinks by one element per pass (expected Theta(n^2)), contradicting the unqualified 'O(n) average' claim in the Quickselect section and complexity table (the linear expected bound needs distinct elements or an equal block discarded at once).",
+   "fix": "Replaced quickselect with an iterative three-way (< pivot | = pivot | > pivot) partition that discards the whole equal block, giving expected O(n) even with duplicates and O(1) auxiliary space (no recursion); added explicit IndexError validation for k outside 0..n-1. Cited in the section rewrite.",
+   "unit": "mod-04"
+  },
+  {
+   "id": "stacks",
+   "field": "sections[1].md (Matching and validation)",
+   "problem": "'Minimum add to make valid = leftover opens + unmatched closes' is stated right after the multi-type bracket mapping, but the formula is only valid for a single bracket type. Counterexample: '([)' scores 3 (1 unmatched close + 2 leftover opens) yet one inserted ']' (giving '([])') balances it.",
+   "fix": "Restricted the formula explicitly to a single bracket type with a counterexample note, and added a matching pitfalls entry.",
+   "unit": "mod-04"
+  },
+  {
+   "id": "stacks",
+   "field": "template.src (rpn)",
+   "problem": "RPN division uses int(a / b), which routes through float: 9007199254740993/1 evaluates to 9007199254740992, -10^20/3 truncates wrong, and huge operands raise OverflowError, instead of truncating integer division toward zero.",
+   "fix": "Replaced with float-free truncating division abs(a)//abs(b) re-signed toward zero; verified against big-integer cases (2^53+1, 10^20, 10^400).",
+   "unit": "mod-04"
+  },
+  {
+   "id": "graphs",
+   "field": "template.src",
+   "problem": "Template title promises 'Build / DFS components / BFS distances / clone', but the src contains no clone implementation at all, while the Clone/validate section and pitfalls both rely on the old->new map technique.",
+   "fix": "Added clone_graph (old->new map, iterative DFS wiring neighbours) to the template src; title now matches contents.",
+   "unit": "mod-04"
+  },
+  {
+   "id": "tree-dfs",
+   "field": "complexity",
+   "problem": "Rerooting row claims O(h) space, but the two-pass algorithm described in Tree DP and rerooting stores subtree sizes/sums for every node (O(n) arrays); O(h) counts only the recursion stack.",
+   "fix": "Changed the Rerooting space entry to O(n) and added a pitfalls entry plus a depth-guard note in the section (stack remains O(h) on top of the O(n) arrays).",
+   "unit": "mod-04"
+  },
+  {
+   "id": "trie",
+   "field": "template",
+   "problem": "Wildcard search slices rest[1:] at every recursion level, copying O(L) characters per level, so the Python template runs in O(sigma^dots * L^2) while the complexity table claims O(sigma^dots * L).",
+   "fix": "Rewrote _dfs to carry an index i into the word instead of slicing; each level is now O(1) work, matching the claimed O(26^dots * L) bound.",
+   "unit": "mod-05"
+  },
+  {
+   "id": "trie",
+   "field": "template",
+   "problem": "XorTrie.best(x) on an empty trie crashes with AttributeError ('NoneType' has no attribute 'ch'): the first iteration follows a missing child to None and the next iteration dereferences it. Verified by executing the template.",
+   "fix": "Guard at the top of best(): return 0 when both root children are absent; non-empty behaviour unchanged. Md also states the template's 31-bit non-negative input range.",
+   "unit": "mod-05"
+  },
+  {
+   "id": "hash-maps",
+   "field": "pitfalls",
+   "problem": "Pitfall list states 'Storing after querying in two-sum (misses pair...)' as a mistake, but query-then-store is the correct order (the module's own viz, template and self-test say so); storing BEFORE querying is what allows self-pairing when 2x == target.",
+   "fix": "Pitfall rewritten to: querying after storing the current element (self-pairing when 2x == target) - query first, then store.",
+   "unit": "mod-05"
+  },
+  {
+   "id": "hash-maps",
+   "field": "complexity",
+   "problem": "Longest-consecutive row claims plain O(n) time although its set probes are only expected/average O(1) (worst case Theta(n) per probe under collisions, CLRS 11.2) - contradicting the module's own pitfall about stating the average qualifier.",
+   "fix": "Complexity row changed to 'O(n) average' (full corrected table returned in the patch); section md now states the expected-time justification.",
+   "unit": "mod-05"
+  },
+  {
+   "id": "knowing-what-to-track",
+   "field": "template",
+   "problem": "max_subarray([]) raises IndexError (a[0] unguarded), and iterating a[1:] copies the whole tail list - O(n) extra space - contradicting the O(1)-space claim for single-variable trackers. Verified by executing the template.",
+   "fix": "Guard 'if not a: return 0' and iterate by index range(1, len(a)); all-negative and normal behaviour unchanged, O(1) extra space now true of the code as written.",
+   "unit": "mod-05"
+  },
+  {
+   "id": "knowing-what-to-track",
+   "field": "md",
+   "problem": "Catalog row for circular max subarray lists only total and min_end with update 'total - min', omitting the linear Kadane candidate: on [1,2,3] total-min gives 5, but the correct circular answer is 6. The all-negative special case alone does not repair this.",
+   "fix": "Row now tracks total, min_end and linear best with update max(linear best, total - min subarray), all-negative returning the linear best; max-product row likewise spells out the old-value swap update.",
+   "unit": "mod-05"
+  },
+  {
+   "id": "union-find",
+   "field": "template",
+   "problem": "accounts_merge returns [[accounts_name] + sorted(v) ...] where accounts_name is never defined (name lookup 'omitted for brevity'): NameError on any non-empty input. Verified by executing the template.",
+   "fix": "Implemented the name lookup with an owner map (email -> account name, recorded per account), emitting [owner[first email]] + sorted(emails) per root group; DSU class unchanged.",
+   "unit": "mod-05"
+  },
+  {
+   "id": "custom-data-structures",
+   "field": "template.put (capacity 0)",
+   "problem": "LRUCache(0).put(...) crashes with AttributeError: len(map)==cap==0 makes it evict tail.prev, which is the head sentinel (prev=None). The module's own pitfalls list 'Capacity 0 edge case', but the template does not handle it.",
+   "fix": "Guard put with `if self.cap <= 0: return` (stores nothing; get then returns -1). Verified against an OrderedDict model.",
+   "unit": "mod-06"
+  },
+  {
+   "id": "custom-data-structures",
+   "field": "complexity[2] (Snapshot / time-KV space)",
+   "problem": "Space claimed as O(n·s) is not a valid bound: with n=1 index and s=1 snapshot, 10^6 set calls store 10^6 versions, far more than n·s=1. Stored space is governed by total set calls, not n×snaps.",
+   "fix": "Change the row to time 'O(1) set/snap, O(log v) get' (v = versions stored for that index/key) and space 'O(total stored versions)'.",
+   "unit": "mod-06"
+  },
+  {
+   "id": "custom-data-structures",
+   "field": "section_md[\"O(1) randomized and snapshot designs\"]",
+   "problem": "Snapshot/Time-KV get is described as binary-searching 'last snap ≤ query' / bisect_right−1 with no guard: when no version ≤ query exists the index is −1, which in Python silently returns the LAST stored version instead of the default/empty value.",
+   "fix": "Add the guard to the section: no such version → return 0 (Snapshot Array) / \"\" (TimeMap), never list[−1]. Also added the pitfall.",
+   "unit": "mod-06"
+  },
+  {
+   "id": "custom-data-structures",
+   "field": "section_md[\"LRU and LFU\"]",
+   "problem": "The LFU description never states the min_freq rules that make eviction well-defined: inserting a new key must reset min_freq=1, and a freq increment that empties the min_freq bucket must advance min_freq — otherwise the next eviction reads the tail of an empty bucket.",
+   "fix": "State both rules in the LFU paragraph (new key → min_freq=1; emptied min_freq bucket after a move → advance to old freq+1).",
+   "unit": "mod-06"
+  },
+  {
+   "id": "bitwise",
+   "field": "section_md[\"Masks as sets: enumeration and DP\"]",
+   "problem": "Submask enumeration given as `s=m; while s: …; s=(s−1)&m` never processes the empty submask 0, so it enumerates only nonempty submasks while claiming to enumerate submasks of m.",
+   "fix": "Use the do-while form `s=m; while True: …; if s==0: break; s=(s−1)&m`, which includes 0 last; complexity unchanged (Σ2^popcount(m)=3^n).",
+   "unit": "mod-06"
+  },
+  {
+   "id": "math-geometry",
+   "field": "section_md[\"Number theory core\"]",
+   "problem": "Water-jug measurability is stated as 'target % gcd == 0' alone: jugs 3 and 5 give gcd 1, so 9 passes the divisibility test yet exceeds total capacity 8 and is impossible. (The self-test states the bound; the section does not.)",
+   "fix": "State the full condition 0 ≤ target ≤ x+y and target % gcd(x,y) == 0. Same rewrite also adds the gcd(a,p)=1 precondition for the Fermat inverse.",
+   "unit": "mod-06"
+  },
+  {
+   "id": "math-geometry",
+   "field": "template.powmod (m=1, e=0)",
+   "problem": "powmod(5, 0, 1) returns 1 instead of 0: the accumulator is initialised to 1 and the loop never runs, so the result is never reduced mod 1.",
+   "fix": "Initialise `r = 1 % m`. Other cases (sieve to n=80 vs naive, hull, shoelace) verified by execution.",
+   "unit": "mod-06"
+  },
+  {
+   "id": "monotonic-stack",
+   "field": "section_md[\"The waiting-room invariant\"]",
+   "problem": "The justification is inverted: 'if a smaller value sat above a larger one, the larger would already have been resolved when the smaller arrived' is false — smaller-above-larger (e.g. waiting 2 below 1 in the module's own viz) is the normal state, because a smaller arrival does not resolve the larger index. The selfTest answer repeats the same inverted claim (no patch field exists for selfTest; fix it there too when applying).",
+   "fix": "Replace with the correct invariant: waiting values are non-increasing bottom→top; all values < x form a contiguous top suffix, so the pop loop resolves exactly those and pushing x restores the order.",
+   "unit": "mod-06"
+  },
+  {
+   "id": "monotonic-stack",
+   "field": "section_md[\"The four directions and circular variants\"]",
+   "problem": "The previous-greater/previous-smaller rows say 'scan right→left, same pop condition'. Following them computes next-greater-or-equal on the reversed array: on [4,0] it yields [-1,-1] where the true previous greater is [-1,4]. Stack candidates for a previous element must come from the left.",
+   "fix": "Previous variants scan left→right and read the answer from the stack top (after popping ≤ x for strict previous greater, ≥ x for previous smaller) before pushing i. Verified both strict variants against brute force on 1000 random arrays.",
+   "unit": "mod-06"
+  },
+  {
+   "id": "prefix-sum",
+   "field": "Prefix sum vs sliding window — choose correctly (md)",
+   "problem": "Kadane stated as 'P[i] − min prefix so far'; if the minimum includes the current prefix, a new minimum scores the empty subarray at 0 and overstates all-negative arrays (e.g. [-5] gives 0 instead of -5). Same section also says prefix-hash answers only 'how many / does any exist', contradicting the Variants section where prefix-hash (first-index map) answers longest-with-sum-k.",
+   "fix": "Rewrote the section: Kadane is current prefix minus the smallest strictly earlier prefix; noted prefix-hash also answers longest exact-sum via first indices.",
+   "unit": "mod-07"
+  },
+  {
+   "id": "prefix-sum",
+   "field": "template",
+   "problem": "Template title is 'Count / longest / difference / 2-D' but src contained no 2-D implementation, despite the Variants section teaching the 2-D formula.",
+   "fix": "Appended tested build2d/rect_sum (inclusive corners) to the template src; title now matches contents.",
+   "unit": "mod-07"
+  },
+  {
+   "id": "ordered-set",
+   "field": "The gap hash maps and re-sorting leave (md)",
+   "problem": "Claimed a balanced BST / skip list / B-tree gives O(log n) rank and kth. A plain balanced BST (e.g. std::set) has no subtree sizes and cannot answer rank/kth in O(log n); augmentation is required (cf. CP4: 'augment balanced BST').",
+   "fix": "Qualified the claim to augmented balanced BST (order-statistics tree) / skip list with width links / B-tree with block counts / SortedList, and added an invariant paragraph stating the stored-count requirement.",
+   "unit": "mod-07"
+  },
+  {
+   "id": "ordered-set",
+   "field": "Operations and their meanings (md)",
+   "problem": "range count(l, r) given as rank(r+1) − rank(l) with rank(x) = count < x. This identity holds only for integer keys; for fractional keys (e.g. timestamps) rank(r+1) overcounts values in (r, r+1). kth(k) also left 0- vs 1-based ambiguous.",
+   "fix": "Replaced with rank_le(r) − rank(l), noting the rank(r+1) form is the integer-keys special case; defined kth(k) as 0-based (kth(0) = minimum).",
+   "unit": "mod-07"
+  },
+  {
+   "id": "segment-tree",
+   "field": "Structure and the canonical decomposition (md/viz)",
+   "problem": "The viz for query [1,5) consumes node '4-5' as fully covered, but that node contains index 5, which lies outside the half-open query — the stated canonical set {1, 2-3, 4-5} tiles [1,6), not [1,5). (Template query code itself is correct for [l,r).)",
+   "fix": "First-section md now states the half-open convention explicitly and the correct tiling for [1,5): leaf 1, node 2-3, leaf 4; added invariant/why/complexity paragraph. Viz frame itself is outside the patch schema and should be corrected to match.",
+   "unit": "mod-07"
+  },
+  {
+   "id": "fenwick-tree",
+   "field": "Implementation hygiene (md)",
+   "problem": "'Build in O(n) by propagating each t[i] to parent(i) once (or n adds)' presents n point adds as an equivalent O(n) build; n adds cost O(n log n).",
+   "fix": "Rewrote the bullet: linear propagation is the O(n) build; n adds are correct but O(n log n).",
+   "unit": "mod-07"
+  },
+  {
+   "id": "graph-dfs",
+   "field": "Low-link: bridges and articulation points (md)",
+   "problem": "'Min steps to disconnect = 1 if bridge/articulation exists else 2 (n>2)' conflates edge and vertex removal and is false for dense graphs: e.g. K4 has no bridge or articulation, yet removing any 2 edges or 2 vertices leaves it connected (edge-connectivity of K_n is n−1, not 2). An articulation point alone also does not imply a bridge (figure-eight graph).",
+   "fix": "Replaced with separate statements: min edge removals = 1 iff a bridge exists (otherwise edge-connectivity λ ≥ 2, unbounded above); min vertex removals = 1 iff an articulation point exists (κ general).",
+   "unit": "mod-07"
+  },
+  {
+   "id": "graph-dfs",
+   "field": "pitfalls",
+   "problem": "Bridge-test pitfall was garbled/unresolved editorialising ('misses nothing? wrong: ...'), obscuring that using ≥ falsely reports a bridge when low[v] == disc[u].",
+   "fix": "Rewrote the pitfall: low[v] == disc[u] means the subtree reaches u itself, so (u,v) is not a bridge and ≥ falsely reports one.",
+   "unit": "mod-07"
+  },
+  {
+   "id": "graph-dfs",
+   "field": "template",
+   "problem": "has_cycle_directed expects adj[u] = plain neighbors while bridges expects adj[u] = (neighbor, edge_id) pairs; nothing in the template labelled the two different adjacency encodings, so reusing one adjacency for both fails.",
+   "fix": "Added a header comment to the template src stating each function's expected adjacency format. Code otherwise verified unchanged.",
+   "unit": "mod-07"
+  },
+  {
+   "id": "graph-bfs",
+   "field": "template",
+   "problem": "multi_source crashes on an empty grid: len(grid[0]) raises IndexError before any guard.",
+   "fix": "Added `if not grid or not grid[0]: return []` at the top of multi_source.",
+   "unit": "mod-08"
+  },
+  {
+   "id": "state-space-bfs",
+   "field": "section_md:The classic state spaces",
+   "problem": "Bucketing sentence claims O(L·26) preprocessing, confusing per-pop mutation-trying cost with bucket construction; the template builds O(N·L) patterns (O(N·L²) character work).",
+   "fix": "Rewrote the sentence: bucketing builds O(N·L) patterns once, and per pop replaces 26·L mutation tries with L bucket lookups (each bucket holds at most 26 neighbours).",
+   "unit": "mod-08"
+  },
+  {
+   "id": "grid-graph",
+   "field": "template",
+   "problem": "oranges(g) crashes on an empty grid (len(g[0])), the very guard the module's pitfalls list.",
+   "fix": "Added `if not g or not g[0]: return 0` at the top of oranges.",
+   "unit": "mod-08"
+  },
+  {
+   "id": "grid-graph",
+   "field": "template",
+   "problem": "num_islands sinks land with recursive sink(), which hits Python's recursion limit on a large single island — the pitfall list itself prescribes iterative DFS here.",
+   "fix": "Replaced recursive sink with an explicit-stack iterative DFS; module text and behaviour otherwise unchanged.",
+   "unit": "mod-08"
+  },
+  {
+   "id": "grid-graph",
+   "field": "section_md:Shape signatures and DSU on grids",
+   "problem": "Making A Large Island stated as summing neighbouring component sizes +1 double-counts when the same island touches a zero cell on two sides.",
+   "fix": "Now sums sizes of the DISTINCT neighbouring component ids (dedupe) + 1.",
+   "unit": "mod-08"
+  },
+  {
+   "id": "advanced-graphs",
+   "field": "template",
+   "problem": "euler_itinerary([]) returns ['JFK'], and tickets disconnected from JFK silently return a partial route instead of signalling no Euler trail.",
+   "fix": "Return [] for empty tickets, and return [] unless route uses every ticket (len(route) == len(tickets)+1).",
+   "unit": "mod-08"
+  }
+ ],
+ "count": 108
+}

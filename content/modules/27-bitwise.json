@@ -1,62 +1,167 @@
 {
-  "num": 27,
-  "id": "bitwise",
-  "title": "Bitwise Manipulation",
-  "tagline": "Bits are algebra: XOR cancels pairs, lowbit isolates choices, masks enumerate subsets — identities replace loops and space.",
-  "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
-  "atlas": ["J1", "J2", "J3", "G9", "E9"],
-  "sections": [
-    {
-      "h": "The identity toolbox",
-      "md": "| Identity | Meaning / use |\n|---|---|\n| x ^ x = 0, x ^ 0 = x | pair cancellation (single number, missing) |\n| x & (x−1) | clears lowest set bit (count bits DP, power-of-two test) |\n| x & −x | isolates lowest set bit (Fenwick, branch choice) |\n| x | (x+1) | sets lowest clear bit |\n| ~x & mask | complement within width |\n| (a & b) << 1 | carry for add-without-plus |\n| x >> i & 1 | i-th bit |\n| XOR commutative/associative | order-free aggregation |\n\nPython ints are unbounded: for fixed-width problems mask with `& 0xFFFFFFFF` and convert back via `x if x < 2**31 else x - 2**32` (negative handling in add-without-plus, reverse bits, etc.)."
-    },
-    {
-      "h": "XOR family: cancellation and splitting",
-      "md": "- **Single Number I**: XOR all → singleton.\n- **Missing Number**: XOR indices 0..n with values → missing.\n- **Single Number III** (two singletons): xor-all = a^b ≠ 0; take lowbit d = xorall & −xorall; partition numbers by bit d; each side XORs to one singleton.\n- **Single Number II** (triples): per-bit count mod 3, or the ones/twos state machine: `ones = (ones ^ x) & ~twos; twos = (twos ^ x) & ~ones`.\n- **Maximum XOR pair**: bitwise trie greedy opposite bit (G9), or per-bit prefix-set check from high bit down.",
-      "viz": {
-        "type": "array",
-        "title": "Single Number III: split on a differing bit",
-        "height": 160,
-        "speed": 1500,
-        "frames": [
-          { "cells": [1, 2, 1, 3, 2, 5], "hl": [3, 5], "note": "XOR all = 3^5 = 6 (110). a=3, b=5 hidden among pairs." },
-          { "cells": [1, 2, 1, 3, 2, 5], "hl2": [3, 5], "labels": [{ "t": "lowbit(6) = 2 (bit 1): 3 has it, 5 doesn't", "y": 20 }], "note": "Bit 1 separates the two singletons; pairs stay together on one side." },
-          { "cells": [1, 2, 1, 3, 2, 5], "ok": [0, 2, 3], "dim": [1, 4, 5], "note": "Side with bit 1 set: {1,1,3} → XOR = 3." },
-          { "cells": [1, 2, 1, 3, 2, 5], "dim": [0, 2, 3], "ok": [1, 4, 5], "note": "Other side: {2,2,5} → XOR = 5. <b>Answer [3,5]</b>, O(n), O(1)." }
-        ]
-      }
-    },
-    {
-      "h": "Masks as sets: enumeration and DP",
-      "md": "A mask's set bits = a chosen subset (n ≤ 20). Enumerate all masks 0..2^n−1; enumerate submasks of m with `s = m; while s: …; s = (s−1) & m` (O(3^n) over all m). Lowbit extraction drives branch choices in bitmask backtracking (N-Queens) and DP transitions (E9: dp[mask] → dp[mask|bit]).\n\n**Counting Bits**: bits[i] = bits[i & (i−1)] + 1 — O(n) DP on the clear-lowbit identity.\n**Power of Two**: n > 0 and n & (n−1) == 0.\n**Hamming distance**: popcount(x ^ y).\n**Reverse bits / swap nibbles**: shift-and-mask loops or divide-conquer masks (awareness)."
-    },
-    {
-      "h": "Bit tricks in arithmetic and search",
-      "md": "- **Add without +**: sum = a^b, carry = (a&b)<<1; iterate until carry 0 (mask to width).\n- **Multiply/divide by powers of two**: shifts; careful with negatives (arithmetic vs logical).\n- **Binary search on bits**: maximum XOR / minimum flips build the answer bit-by-bit from high to low, testing feasibility with a prefix set — greedy per bit is optimal because higher bits dominate.\n- **Gray codes / reflected binary**: i ^ (i >> 1).\n- **Subset-sum via masks**: iterate masks, sum by lowbit accumulation (SOS DP awareness).\n\n:::trap Width and sign\nInterview problems usually mean 32-bit signed. Python's infinite precision silently 'works' until a negative appears — mask explicitly and convert back.\n:::"
-    }
-  ],
-  "template": {
-    "title": "Single III / counting bits / add",
-    "src": "def single_number_iii(a):\n    x = 0\n    for v in a: x ^= v\n    d = x & -x\n    p = q = 0\n    for v in a:\n        if v & d: p ^= v\n        else: q ^= v\n    return [p, q]\n\ndef counting_bits(n):\n    b = [0] * (n + 1)\n    for i in range(1, n + 1):\n        b[i] = b[i & (i - 1)] + 1\n    return b\n\ndef add(a, b):\n    mask = 0xFFFFFFFF\n    a, b = a & mask, b & mask\n    while b:\n        carry = ((a & b) << 1) & mask\n        a = (a ^ b) & mask\n        b = carry\n    return a if a < 0x80000000 else ~(a ^ mask)"
+ "num": 27,
+ "id": "bitwise",
+ "title": "Bitwise Manipulation",
+ "tagline": "Bits are algebra: XOR cancels pairs, lowbit isolates choices, masks enumerate subsets — identities replace loops and space.",
+ "courseUrl": "https://www.educative.io/courses/grokking-coding-interview",
+ "atlas": [
+  "J1",
+  "J2",
+  "J3",
+  "G9",
+  "E9"
+ ],
+ "sections": [
+  {
+   "h": "The identity toolbox",
+   "md": "Pip reaches the toggle wall in the Light-Switch Laboratory, where a hundred switches show patterns of lit and dark lamps and the parcel key hides as the one lamp pattern left unpaired. Trying every pattern against every earlier pattern is the naive hunt: four thousand nine hundred and fifty comparisons before the paired lamps even blink, and the dawn deadline does not care. Pip notices what flipping a toggle does — flipping the same lamp twice restores it, so pairs cancel completely when their switch-states are combined with XOR (the flip-both merge). Feeding 1, 2, 1, 3, 2, 5 through the wall, the pairs vanish and 3 XOR 5 remains; its lowest lit switch, worth 2, is a switch exactly one singleton has on. Pip therefore sends every lamp to the side matching that switch, pairs stay together, and 3 and 5 separate onto different benches, each bench XOR-cleaning down to its singleton. One pass flips each switch once, no second pass through the laboratory is needed, because cancellation — not comparison — does the searching.\n\n| Identity | Meaning / use |\n|---|---|\n| x ^ x = 0, x ^ 0 = x | pair cancellation (single number, missing) |\n| x & (x−1) | clears lowest set bit (count bits DP, power-of-two test) |\n| x & −x | isolates lowest set bit (Fenwick, branch choice) |\n| x | (x+1) | sets lowest clear bit |\n| ~x & mask | complement within width |\n| (a & b) << 1 | carry for add-without-plus |\n| x >> i & 1 | i-th bit |\n| XOR commutative/associative | order-free aggregation |\n\nPython ints are unbounded: for fixed-width problems mask with `& 0xFFFFFFFF` and convert back via `x if x < 2**31 else x - 2**32` (negative handling in add-without-plus, reverse bits, etc.).\n\n**Invariant:** an XOR aggregation depends only on the parity of counts — elements occurring an even number of times cancel, odd-count elements remain; splitting by a set bit of a^b keeps every pair on one side (both copies share the bit) while separating a and b.\n\n**Complexity / edge notes:** each identity is O(1) on a machine word (or fixed-width masked word); scans built on them are O(n) time and O(1) extra space unless an output/DP table is counted. Edge inputs: 0 & −0 = 0, the power-of-two test still needs n > 0, and Python negatives must be masked to the stated width before any sign conversion."
   },
-  "complexity": [
-    ["XOR scans / splits", "O(n)", "O(1)"],
-    ["Counting bits DP", "O(n)", "O(n)"],
-    ["Mask enumeration", "O(2^n) / O(3^n)", "O(2^n) for DP"],
-    ["Bitwise trie XOR", "O(n · bits)", "O(n · bits)"]
+  {
+   "h": "XOR family: cancellation and splitting",
+   "md": "- **Single Number I**: XOR all → singleton.\n- **Missing Number**: XOR indices 0..n with values → missing.\n- **Single Number III** (two singletons): xor-all = a^b ≠ 0; take lowbit d = xorall & −xorall; partition numbers by bit d; each side XORs to one singleton.\n- **Single Number II** (triples): per-bit count mod 3, or the ones/twos state machine: `ones = (ones ^ x) & ~twos; twos = (twos ^ x) & ~ones`.\n- **Maximum XOR pair**: bitwise trie greedy opposite bit (G9), or per-bit prefix-set check from high bit down.",
+   "viz": {
+    "type": "array",
+    "title": "Single Number III: split on a differing bit",
+    "height": 160,
+    "speed": 1500,
+    "frames": [
+     {
+      "cells": [
+       1,
+       2,
+       1,
+       3,
+       2,
+       5
+      ],
+      "hl": [
+       3,
+       5
+      ],
+      "note": "XOR all = 3^5 = 6 (110). a=3, b=5 hidden among pairs."
+     },
+     {
+      "cells": [
+       1,
+       2,
+       1,
+       3,
+       2,
+       5
+      ],
+      "hl2": [
+       3,
+       5
+      ],
+      "labels": [
+       {
+        "t": "lowbit(6) = 2 (bit 1): 3 has it, 5 doesn't",
+        "y": 20
+       }
+      ],
+      "note": "Bit 1 separates the two singletons; pairs stay together on one side."
+     },
+     {
+      "cells": [
+       1,
+       2,
+       1,
+       3,
+       2,
+       5
+      ],
+      "ok": [
+       0,
+       2,
+       3
+      ],
+      "dim": [
+       1,
+       4,
+       5
+      ],
+      "note": "Side with bit 1 set: {1,1,3} → XOR = 3."
+     },
+     {
+      "cells": [
+       1,
+       2,
+       1,
+       3,
+       2,
+       5
+      ],
+      "dim": [
+       0,
+       2,
+       3
+      ],
+      "ok": [
+       1,
+       4,
+       5
+      ],
+      "note": "Other side: {2,2,5} → XOR = 5. <b>Answer [3,5]</b>, O(n), O(1)."
+     }
+    ]
+   }
+  },
+  {
+   "h": "Masks as sets: enumeration and DP",
+   "md": "Pip now faces the whole toggle wall at once: a mask is simply the record of which switches are left on, a chosen subset written as bits.\n\nA mask's set bits = a chosen subset (n ≤ 20). Enumerate all masks 0..2^n−1; enumerate submasks of m with `s = m; while True: …; if s == 0: break; s = (s−1) & m` — this processes the empty submask 0 last (stopping the loop at s = 0 enumerates only the nonempty submasks) (O(3^n) over all m: Σ 2^popcount(m)). Lowbit extraction drives branch choices in bitmask backtracking (N-Queens) and DP transitions (E9: dp[mask] → dp[mask|bit]).\n\n**Counting Bits**: bits[i] = bits[i & (i−1)] + 1 — O(n) DP on the clear-lowbit identity.\n**Power of Two**: n > 0 and n & (n−1) == 0.\n**Hamming distance**: popcount(x ^ y).\n**Reverse bits / swap nibbles**: shift-and-mask loops or divide-conquer masks (awareness)."
+  },
+  {
+   "h": "Bit tricks in arithmetic and search",
+   "md": "- **Add without +**: sum = a^b, carry = (a&b)<<1; iterate until carry 0 (mask to width).\n- **Multiply/divide by powers of two**: shifts; careful with negatives (arithmetic vs logical).\n- **Binary search on bits**: maximum XOR / minimum flips build the answer bit-by-bit from high to low, testing feasibility with a prefix set — greedy per bit is optimal because higher bits dominate.\n- **Gray codes / reflected binary**: i ^ (i >> 1).\n- **Subset-sum via masks**: iterate masks, sum by lowbit accumulation (SOS DP awareness).\n\n:::trap Width and sign\nInterview problems usually mean 32-bit signed. Python's infinite precision silently 'works' until a negative appears — mask explicitly and convert back.\n:::"
+  }
+ ],
+ "template": {
+  "title": "Single III / counting bits / add",
+  "src": "def single_number_iii(a):\n    x = 0\n    for v in a: x ^= v\n    d = x & -x\n    p = q = 0\n    for v in a:\n        if v & d: p ^= v\n        else: q ^= v\n    return [p, q]\n\ndef counting_bits(n):\n    b = [0] * (n + 1)\n    for i in range(1, n + 1):\n        b[i] = b[i & (i - 1)] + 1\n    return b\n\ndef add(a, b):\n    mask = 0xFFFFFFFF\n    a, b = a & mask, b & mask\n    while b:\n        carry = ((a & b) << 1) & mask\n        a = (a ^ b) & mask\n        b = carry\n    return a if a < 0x80000000 else ~(a ^ mask)"
+ },
+ "complexity": [
+  [
+   "XOR scans / splits",
+   "O(n)",
+   "O(1)"
   ],
-  "pitfalls": [
-    "Unmasked Python negatives in fixed-width problems.",
-    "Single II: using XOR (pairs cancel, triples don't).",
-    "Submask loop forgetting s=0 termination or infinite loop on (s-1)&m with s=0.",
-    "Counting bits: bits[i>>1] + (i&1) also valid — but i&(i-1) version must index smaller value.",
-    "Add loop: carry not masked → infinite growth.",
-    "Greedy bit construction from low bit instead of high."
+  [
+   "Counting bits DP",
+   "O(n)",
+   "O(n)"
   ],
-  "selfTest": [
-    { "q": "Why does lowbit splitting solve Single Number III?", "a": "a^b has a set bit where a,b differ; partitioning on it puts a and b in different groups while every paired value stays together, reducing to two Single-I scans." },
-    { "q": "counting_bits recurrence and why index is smaller?", "a": "bits[i] = bits[i & (i−1)] + 1; clearing lowbit yields a smaller index already computed." },
-    { "q": "Submask enumeration complexity over all masks?", "a": "Σ 2^popcount(m) = 3^n — each element independently absent, in-submask, or in-mask-only." }
+  [
+   "Mask enumeration",
+   "O(2^n) / O(3^n)",
+   "O(2^n) for DP"
   ],
-  "problems": []
+  [
+   "Bitwise trie XOR",
+   "O(n · bits)",
+   "O(n · bits)"
+  ]
+ ],
+ "pitfalls": [
+  "Unmasked Python negatives in fixed-width problems.",
+  "Single II: using XOR (pairs cancel, triples don't).",
+  "Submask loop forgetting s=0 termination or infinite loop on (s-1)&m with s=0.",
+  "Counting bits: bits[i>>1] + (i&1) also valid — but i&(i-1) version must index smaller value.",
+  "Add loop: carry not masked → infinite growth.",
+  "Greedy bit construction from low bit instead of high."
+ ],
+ "selfTest": [
+  {
+   "q": "Why does lowbit splitting solve Single Number III?",
+   "a": "a^b has a set bit where a,b differ; partitioning on it puts a and b in different groups while every paired value stays together, reducing to two Single-I scans."
+  },
+  {
+   "q": "counting_bits recurrence and why index is smaller?",
+   "a": "bits[i] = bits[i & (i−1)] + 1; clearing lowbit yields a smaller index already computed."
+  },
+  {
+   "q": "Submask enumeration complexity over all masks?",
+   "a": "Σ 2^popcount(m) = 3^n — each element independently absent, in-submask, or in-mask-only."
+  }
+ ],
+ "problems": []
 }
