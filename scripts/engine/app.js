@@ -19,7 +19,7 @@ const problemsFor = id => PROBLEMS.filter(p => (p.atlas || []).includes(id));
 const coreCountFor = id => { const seen = new Set(); let n = 0; for (const p of PROBLEMS) { if (p.tier !== "core" || p.corePattern !== id || !(p.atlas || []).includes(id)) continue; const k = (p.lc && p.lc.slug) || String(p.name || "").toLowerCase(); if (seen.has(k)) continue; seen.add(k); n++; } return n; };
 const CORE_COUNT = Object.fromEntries(CHAPTERS.map(c => [c.id, coreCountFor(c.id)]));
 const PART_CORE = Object.fromEntries(DATA.atlas.families.map(f => [f.id, f.patterns.reduce((a, p) => a + (CORE_COUNT[p.id] || 0), 0)]));
-const coreBadge = id => `<span class="core-n" title="${CORE_COUNT[id]} core ladder question${CORE_COUNT[id] === 1 ? "" : "s"}">★${CORE_COUNT[id]}</span>`;
+const coreBadge = id => `<span class="core-n" data-core="${id}" title="${CORE_COUNT[id]} core ladder question${CORE_COUNT[id] === 1 ? "" : "s"} — click to jump to the ladder">★${CORE_COUNT[id]}</span>`;
 const LC_SOLVED = new Set([...(((DATA.leetcodeSolved || {}).numbers) || []).map(String), ...(((DATA.leetcodeSolved || {}).slugs) || []), ...(((PROG.lcRemote || {}).numbers) || []).map(String), ...(((PROG.lcRemote || {}).slugs) || [])]);
 const lcSolved = p => !!p.lc && (LC_SOLVED.has(String(p.lc.n)) || LC_SOLVED.has(p.lc.slug));
 const manualSolved = p => !!p.lc && ((PROG.lcManual || []).includes(String(p.lc.n)) || (PROG.lcManual || []).includes(p.lc.slug));
@@ -56,6 +56,23 @@ const modFor = id => {
 const route = () => (location.hash || "#/").slice(1);
 const SCROLL_MEM = {};          // route -> last scrollY, so back/forward returns you where you were
 let EXPECT_TOP = true;          // explicit link clicks start at top; browser back/forward restores
+let PENDING_PROB = null;        // problem key to scroll to after landing (from search)
+let PENDING_CORE = false;       // scroll to the core-ladder section after landing (from a ★ pill)
+function flashTarget(el) { el.classList.add("prob-target"); setTimeout(() => el.classList.remove("prob-target"), 2400); }
+function scrollToProblemKey(pk) {
+  const el = $$("[data-pkey]").find(e => e.dataset.pkey === pk);
+  if (!el) return false;
+  el.scrollIntoView({ block: "start", behavior: "instant" });
+  flashTarget(el);
+  return true;
+}
+function scrollToCoreLadder() {
+  const el = document.getElementById("core-ladder") || $(".ladder-h") || document.getElementById("practice");
+  if (!el) return false;
+  el.scrollIntoView({ block: "start", behavior: "instant" });
+  flashTarget(el);
+  return true;
+}
 function nav(r) { EXPECT_TOP = true; location.hash = "#" + r; }
 window.addEventListener("hashchange", () => render());
 document.addEventListener("click", e => { if (e.target.closest('a[href^="#/"]')) EXPECT_TOP = true; }, true);
@@ -73,7 +90,16 @@ function buildNav() {
   g.push(group("Course companion", DATA.modules.map(m => item("/module/" + m.id, String(m.num).padStart(2, "0"), m.title))));
   $("#nav").innerHTML = g.join("");
   $$(".nav-group > .nav-head").forEach(h => h.addEventListener("click", () => h.parentElement.classList.toggle("collapsed")));
-  $$(".nav-item").forEach(a => a.addEventListener("click", e => { e.preventDefault(); nav(a.dataset.r); document.body.classList.remove("nav-open"); }));
+  $$(".nav-item").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    document.body.classList.remove("nav-open");
+    if (e.target.closest("[data-core]")) {   // ★ pill: jump straight to that pattern's core ladder
+      practiceFilter = "core"; PENDING_CORE = true; PENDING_PROB = null;
+      if (a.dataset.r === route()) render(); else nav(a.dataset.r);
+      return;
+    }
+    nav(a.dataset.r);
+  }));
   // collapse all parts except the active one
   const r = route();
   $$(".nav-group").forEach(gr => {
@@ -351,6 +377,8 @@ function render() {
   if (EXPECT_TOP || _saved == null) window.scrollTo({ top: 0, behavior: "instant" });
   else window.scrollTo({ top: _saved, behavior: "instant" });   // back/forward: resume where you were
   EXPECT_TOP = false;
+  if (PENDING_PROB) { const pk = PENDING_PROB; PENDING_PROB = null; if (!scrollToProblemKey(pk)) scrollToCoreLadder(); }
+  else if (PENDING_CORE) { PENDING_CORE = false; scrollToCoreLadder(); }
   closeJump();
   document.title = crumb + " · Grokking Study Book";
 }
@@ -492,9 +520,9 @@ function viewChapter(ch) {
     </div>` : ""}
     <div id="practice-list">
     ${practiceFilter === "core" ? `
-      ${core.length ? `<h3 class="sub ladder-h">★ Core ladder — the minimum set, in order (${core.length})</h3><p class="practice-lede">Just the core set for this pattern — solve top to bottom.</p>` + core.map((p, i) => problemCard(ch, p, i)).join("") : '<p class="page-sub">No core-ladder problems assigned to this pattern — evaluators placed its problems in better-fit patterns\' ladders. Use All to browse them as Extended.</p>'}
+      ${core.length ? `<h3 class="sub ladder-h" id="core-ladder">★ Core ladder — the minimum set, in order (${core.length})</h3><p class="practice-lede">Just the core set for this pattern — solve top to bottom.</p>` + core.map((p, i) => problemCard(ch, p, i)).join("") : '<p class="page-sub">No core-ladder problems assigned to this pattern — evaluators placed its problems in better-fit patterns\' ladders. Use All to browse them as Extended.</p>'}
     ` : practiceFilter === "all" ? `
-      ${core.length ? `<h3 class="sub ladder-h">★ Core ladder — the minimum set, in order (${core.length})</h3><p class="practice-lede">Solve these first, top to bottom. They are the most-asked, pure-pattern problems (drawn from Blind 75 + NeetCode 150 frequency lists) arranged Easy → Medium → Hard so each step feels like a small lift from the last.</p>` + core.map((p, i) => problemCard(ch, p, i)).join("") : ""}
+      ${core.length ? `<h3 class="sub ladder-h" id="core-ladder">★ Core ladder — the minimum set, in order (${core.length})</h3><p class="practice-lede">Solve these first, top to bottom. They are the most-asked, pure-pattern problems (drawn from Blind 75 + NeetCode 150 frequency lists) arranged Easy → Medium → Hard so each step feels like a small lift from the last.</p>` + core.map((p, i) => problemCard(ch, p, i)).join("") : ""}
       ${rest.length ? `<h3 class="sub ladder-h">Extended practice (${rest.length})</h3>` + rest.map((p, i) => problemCard(ch, p, i)).join("") : ""}
       ${probs.length ? "" : '<p class="page-sub">No course problems tagged with this pattern yet — see the awareness note above.</p>'}
     ` : [...core, ...rest].filter(p => (p.difficulty || "").toLowerCase() === practiceFilter).map((p, i) => problemCard(ch, p, i)).join("") || '<p class="page-sub">No problems at this difficulty.</p>'}
@@ -511,7 +539,7 @@ function problemCard(ctx, p, i) {
   const key = (p.mod || ctx.mod || ctx.id) + ":" + (p.name || i);
   const on = isSolvedKey(key);
   const tags = ctx.num ? (p.atlas || []).map(a => `<a class="chip cy" href="#/read/${a}">chapter ${a} ↗</a>`).join("") : "";
-  return `<div class="card problem">
+  return `<div class="card problem" data-pkey="${esc(key)}">
     <div class="p-head"><h4>${esc(p.name)}</h4>${p.difficulty ? `<span class="diff ${p.difficulty.toLowerCase()}">${esc(p.difficulty)}</span>` : ""}</div>
     <div class="ask">${p.ask || ""}</div>
     <div class="chips">${p.tier === "core" && ctx.id === p.corePattern ? `<span class="chip gr" title="${esc(p.coreReason || "")}">★ Core ladder${p._ladderN ? " #" + p._ladderN : ""}</span>` : ""}${lcSolved(p) ? `<span class="chip gr">✓ Solved on LeetCode</span>` : ""}${tags}${(p.concepts || []).map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
@@ -999,14 +1027,20 @@ function bindSolved() {
 let searchSel = 0;
 function openSearch() { $("#topbar").classList.remove("tb-hidden"); $("#search-overlay").classList.add("open"); $("#search-input").value = ""; $("#search-input").focus(); runSearch(""); }
 function closeSearch() { $("#search-overlay").classList.remove("open"); }
+function pickSearch(el) {
+  closeSearch();
+  const pk = el.dataset.pk || null;
+  if (pk) { practiceFilter = "all"; PENDING_PROB = pk; PENDING_CORE = false; }
+  if (el.dataset.r === route()) render(); else nav(el.dataset.r);
+}
 function runSearch(q) {
   q = q.trim().toLowerCase();
   const res = q ? DATA.search.filter(e => (e.t + " " + (e.x || "")).toLowerCase().includes(q)).slice(0, 30) : DATA.search.slice(0, 12);
   searchSel = 0;
   $("#search-results").innerHTML = res.length ? res.map((e, i) =>
-    `<div class="sr-item ${i === 0 ? "sel" : ""}" data-r="${e.r}"><span class="sr-type">${esc(e.k)}</span><span class="sr-title">${esc(e.t)}</span><span class="sr-ctx">${esc(e.c || "")}</span></div>`).join("")
+    `<div class="sr-item ${i === 0 ? "sel" : ""}" data-r="${e.r}" data-pk="${esc(e.pk || "")}"><span class="sr-type">${esc(e.k)}</span><span class="sr-title">${esc(e.t)}</span><span class="sr-ctx">${esc(e.c || "")}</span></div>`).join("")
     : `<div class="sr-empty">No matches.</div>`;
-  $$(".sr-item").forEach(el => el.addEventListener("click", () => { closeSearch(); nav(el.dataset.r); }));
+  $$(".sr-item").forEach(el => el.addEventListener("click", () => pickSearch(el)));
 }
 document.addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#search-overlay").classList.contains("open") ? closeSearch() : openSearch(); }
@@ -1019,7 +1053,7 @@ document.addEventListener("keydown", e => {
       items.forEach((el, i) => el.classList.toggle("sel", i === searchSel));
       items[searchSel]?.scrollIntoView({ block: "nearest" });
     }
-    if (e.key === "Enter" && items[searchSel]) { closeSearch(); nav(items[searchSel].dataset.r); }
+    if (e.key === "Enter" && items[searchSel]) { pickSearch(items[searchSel]); }
     return;
   }
   // book page turning
@@ -1032,8 +1066,8 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- in-app update check (Android APK builds only) ---------- */
-const APP_VERSION_CODE = 22;
-const APP_VERSION_NAME = "2.11";
+const APP_VERSION_CODE = 23;
+const APP_VERSION_NAME = "2.12";
 async function installUpdate(url) {
   const bar = document.querySelector(".app-update");
   const setStatus = t => { const s = bar && bar.querySelector(".upd-status"); if (s) s.textContent = t; };

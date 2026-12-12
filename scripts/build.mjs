@@ -162,7 +162,7 @@ if (existsSync(extrasPath)) {
 
 /* ---------------- transform ---------------- */
 const search = [];
-const S = (t, k, r, c, x) => search.push({ t, k, r, c: c || "", x: x || "" });
+const S = (t, k, r, c, x, pk) => search.push({ t, k, r, c: c || "", x: x || "", ...(pk ? { pk } : {}) });
 
 for (const f of foundations) {
   f.sections = (f.sections || []).map(s => ({ h: s.h, html: md(s.md), viz: s.viz || null, code: codeObj(s.code) }));
@@ -208,7 +208,7 @@ for (const m of modules) {
     p.pitfall = p.pitfall ? md(p.pitfall) : null;
     S(p.name, "QUESTION", (p.atlas || [])[0] ? "/read/" + p.atlas[0] : "/module/" + m.id,
       (p.atlas || [])[0] ? p.atlas[0] + " · " + (PAT_NAME[p.atlas[0]] || "") : m.title,
-      ((p.concepts || []).join(" ") + " " + (p.atlas || []).join(" ")));
+      ((p.concepts || []).join(" ") + " " + (p.atlas || []).join(" ")), m.id + ":" + p.name);
   });
 }
 const planOut = { intro: plan.intro, phases: (plan.phases || []).map(p => ({ title: p.title, html: md(p.md), items: p.items || [] })) };
