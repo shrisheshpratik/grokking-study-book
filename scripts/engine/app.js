@@ -15,6 +15,11 @@ const CHAPTERS = DATA.atlas.families.flatMap(f => f.patterns.map(p => ({ ...p, p
 const CH_BY_ID = Object.fromEntries(CHAPTERS.map(c => [c.id, c]));
 const PROBLEMS = DATA.modules.flatMap(m => (m.problems || []).map(p => ({ ...p, mod: m.id, modNum: m.num, modTitle: m.title })));
 const problemsFor = id => PROBLEMS.filter(p => (p.atlas || []).includes(id));
+/* core-ladder counts per pattern — exact same predicate + slug dedupe as the chapter ladder in viewChapter */
+const coreCountFor = id => { const seen = new Set(); let n = 0; for (const p of PROBLEMS) { if (p.tier !== "core" || p.corePattern !== id || !(p.atlas || []).includes(id)) continue; const k = (p.lc && p.lc.slug) || String(p.name || "").toLowerCase(); if (seen.has(k)) continue; seen.add(k); n++; } return n; };
+const CORE_COUNT = Object.fromEntries(CHAPTERS.map(c => [c.id, coreCountFor(c.id)]));
+const PART_CORE = Object.fromEntries(DATA.atlas.families.map(f => [f.id, f.patterns.reduce((a, p) => a + (CORE_COUNT[p.id] || 0), 0)]));
+const coreBadge = id => `<span class="core-n" title="${CORE_COUNT[id]} core ladder question${CORE_COUNT[id] === 1 ? "" : "s"}">★${CORE_COUNT[id]}</span>`;
 const LC_SOLVED = new Set([...(((DATA.leetcodeSolved || {}).numbers) || []).map(String), ...(((DATA.leetcodeSolved || {}).slugs) || []), ...(((PROG.lcRemote || {}).numbers) || []).map(String), ...(((PROG.lcRemote || {}).slugs) || [])]);
 const lcSolved = p => !!p.lc && (LC_SOLVED.has(String(p.lc.n)) || LC_SOLVED.has(p.lc.slug));
 const manualSolved = p => !!p.lc && ((PROG.lcManual || []).includes(String(p.lc.n)) || (PROG.lcManual || []).includes(p.lc.slug));
@@ -63,7 +68,7 @@ function buildNav() {
   g.push(group("Memory gym", [item("/palace", "Pal", "Memory palace"), item("/review", "Rev", "Review queue"), item("/quiz", "?", "Pattern quiz")]));
   for (const f of DATA.atlas.families) {
     g.push(group("Part " + f.id + " · " + f.name.split(" ")[0], f.patterns.map((p, i) =>
-      item("/read/" + p.id, f.id + (i + 1), p.name))));
+      item("/read/" + p.id, f.id + (i + 1), p.name, coreBadge(p.id))), `${f.patterns.length} patterns · ${PART_CORE[f.id]} core`));
   }
   g.push(group("Course companion", DATA.modules.map(m => item("/module/" + m.id, String(m.num).padStart(2, "0"), m.title))));
   $("#nav").innerHTML = g.join("");
@@ -77,9 +82,9 @@ function buildNav() {
     if (/^Part /.test(head) && !active) gr.classList.add("collapsed");
   });
 }
-const group = (name, items) =>
-  `<div class="nav-group"><button class="nav-head">${esc(name)}<span class="chev">▼</span></button><div class="nav-items">${items.join("")}</div></div>`;
-const item = (r, n, t) => `<a class="nav-item" data-r="${r}" href="#${r}"><span class="n">${esc(n)}</span><span class="t">${esc(t)}</span><span class="done-dot" hidden></span></a>`;
+const group = (name, items, meta) =>
+  `<div class="nav-group"><button class="nav-head">${esc(name)}${meta ? `<span class="nav-meta">${esc(meta)}</span>` : ""}<span class="chev">▼</span></button><div class="nav-items">${items.join("")}</div></div>`;
+const item = (r, n, t, extra) => `<a class="nav-item" data-r="${r}" href="#${r}"><span class="n">${esc(n)}</span><span class="t">${esc(t)}</span>${extra || ""}<span class="done-dot" hidden></span></a>`;
 function markActive() {
   const r = route();
   $$(".nav-item").forEach(a => {
@@ -1027,8 +1032,8 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- in-app update check (Android APK builds only) ---------- */
-const APP_VERSION_CODE = 21;
-const APP_VERSION_NAME = "2.10";
+const APP_VERSION_CODE = 22;
+const APP_VERSION_NAME = "2.11";
 async function installUpdate(url) {
   const bar = document.querySelector(".app-update");
   const setStatus = t => { const s = bar && bar.querySelector(".upd-status"); if (s) s.textContent = t; };
