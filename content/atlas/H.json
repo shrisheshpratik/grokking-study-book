@@ -19,8 +19,8 @@
     "Clone Graph",
     "Graph Valid Tree"
    ],
-   "md": "Adjacency list for sparse graphs and traversal; matrix for dense graphs / O(1) edge checks / Floyd–Warshall; edge list for Kruskal and union-find inputs. Many problems hide the graph: grids (cells=nodes), word ladders (words=nodes), courses (prerequisites=edges), equations (variables=nodes).\n\n**Invariant:** representation preserves exactly the adjacency the problem defines (direction matters!).\n\n**Classroom notes:** Representation choice fixes both the complexity of neighbor enumeration and of edge tests. Kruskal needs an edge list sorted by weight; Floyd-Warshall needs a matrix; BFS/DFS need adjacency lists or an implicit neighbor function. When the graph is implicit (grid, word ladder, state space), the neighbor function is the representation and must be total and deterministic. Direction is part of the data: an undirected edge is two directed arcs, and omitting one breaks traversal.",
-   "boils": "In the City Map Room, Pip must pin every road on the wall map for 200 cities. A giant 200-by-200 table makes 40,000 empty cells just to ask who neighbours whom, while only 300 real roads exist. Pip instead hangs a small tag bundle at each city listing only its real outgoing neighbours, so a walk reads 300 pins rather than 40,000 cells and checks each listed road once. Pip never invents the return pin: if a one-way road runs from A to B, B's bundle never lists A, and a journey starting at B correctly cannot use that road backwards. For dense crossings or instant is-there-a-road checks, Pip opens the big table instead; for a cheapest-first road-building job (Kruskal), Pip takes a sorted road list. Hidden maps obey the same rule: each grid square becomes a city and its side squares become its pins. Direction stays honest, neighbour walks stay short, and sunrise finds a network Pip can traverse without wasting a minute on empty cells.",
+   "md": "### How it works\n1. **Adjacency list** (default): `adj = defaultdict(list)`; for each edge `u → v` append v to `adj[u]` (and u to `adj[v]` if undirected).\n2. **Adjacency matrix:** `n × n`; O(1) edge checks, O(n²) memory — use for dense graphs or all-pairs algorithms.\n3. **Edge list:** keep `(u, v, w)` tuples — what Kruskal and Bellman–Ford consume.\n4. **Degrees:** count in/out edges to spot sources, sinks, centres and judges.\n5. **Traversal:** DFS or BFS with a `visited` set; clone a graph with a map old node → new node.\n\n### Why it works\nThe representation preserves exactly the connections the problem defines; once neighbours are listed, every graph algorithm is \"visit neighbours, avoid revisiting\".\n\n### Cost\nAdjacency list: O(V + E) space, traversal O(V + E). Matrix: O(V²).\n\n### Watch out\n- Undirected edges must be added in both directions.\n- Nodes with no edges still exist — loop over all nodes when counting components.\n- Mark nodes visited when you push them, not when you pop them, to avoid duplicates.",
+   "boils": "A graph is a set of nodes connected by edges, which may be directed (one-way) or weighted. Most problems hand you a list of edges; first build an adjacency list `adj[u] = [neighbours]` so you can visit neighbours quickly. Many graphs are hidden: grid cells, words that differ by one letter, course prerequisites, people who trust each other. Counting edges per node (in-degree, out-degree) already answers simple questions: the town judge is trusted by everyone else (in-degree n − 1) and trusts no one (out-degree 0).",
    "story": "Like keeping a contacts list versus a full table: same friendships, but one is far faster for 'who are your friends?'.",
    "when": [
     "Connections are given directly or hidden inside a grid, word list, or course list.",
@@ -62,14 +62,14 @@
      "why": "Reachability is a basic traversal over the adjacency list representation."
     }
    ],
-   "cue": "Given or hidden links → pin neighbours, then walk them.",
+   "cue": "Edges given → build adjacency list (both directions if undirected), then traverse.",
    "keys": [
     "adjacency list",
     "matrix",
     "edge list",
     "implicit graph"
    ],
-   "mnemonic": "Teacup pins list each city's real friends; one-ways stay one-way.",
+   "mnemonic": "One card per junction listing its neighbours; count arrows in and out.",
    "proof": "A traversal visits each node and edge according to the adjacency it stores, so correctness rests on the representation matching the problem's directedness and weights. An adjacency list enumerates exactly the outgoing neighbors, so DFS/BFS touches each vertex once and each edge once (O(V+E)); a matrix makes edge existence O(1) but costs O(V^2) space; an edge list is the input Kruskal and DSU need. Implicit graphs (grids, word ladders, state spaces) are the same algorithm with neighbors generated on the fly, so no representation is stored at all. The representation must preserve direction: an undirected edge is two directed entries, and omitting one silently changes reachability.",
    "edges": [
     "Self-loops and parallel edges: adjacency lists store duplicates; matrices need a count or boolean; decide whether they count as one link or many.",
@@ -87,7 +87,38 @@
      "a": "An implicit graph where cells are nodes and side-neighbors are edges."
     }
    ],
-   "palace": "Pip studies the wall-sized city map in the cold Map Room, where wet streets smell of chalk, hot glue and rain. With teacup-sized brass pins, Pip tags each city with only its real outgoing neighbours, squeaking pins into cork: 'One-way here!' A sparse neighbour list makes walking fast; a giant all-pairs table appears only for dense edges or instant checks. Hidden grids and word lists become pins and roads, direction never invented. Panic rises — sunrise ticks closer as the parcel glows."
+   "palace": "Station 1 — the city map room. Pip unrolls a list of roads and pins a card for every junction, writing on it every junction one road away. Counting the arrows into and out of each card already reveals the town judge (everyone points to them, they point to no one). Rule: graph input → build the adjacency list first; degrees answer simple questions.",
+   "subpatterns": [
+    {
+     "name": "Degrees tell the story",
+     "idea": "Count in/out edges to find judges, centres, sources.",
+     "core": [
+      "Find the Town Judge",
+      "Find Center of Star Graph"
+     ]
+    },
+    {
+     "name": "Copy a graph",
+     "idea": "Map each original node to its clone while traversing.",
+     "core": [
+      "Clone Graph"
+     ]
+    },
+    {
+     "name": "Reachability",
+     "idea": "Any traversal from the source with a visited set.",
+     "core": [
+      "Find if Path Exists in Graph"
+     ]
+    },
+    {
+     "name": "Validate a structure",
+     "idea": "Check degrees plus connectivity (one root, no cycles).",
+     "core": [
+      "Binary Tree Nodes"
+     ]
+    }
+   ]
   },
   {
    "id": "H2",
@@ -108,8 +139,8 @@
     "Clone Graph",
     "Course Schedule (cycle variant)"
    ],
-   "md": "Undirected cycle: visited neighbor that is not your parent. Directed cycle: three colors (white/grey/black) — edge into GREY = back edge = cycle. Bipartite: 2-color during DFS/BFS, conflict = odd cycle. Components: outer loop over unvisited nodes.\n\n**Invariant:** grey set == current recursion path; black == fully explored.\n\n**Classroom notes:** The three-color invariant (white = undiscovered, grey = on the current recursion path, black = finished) is what makes cycle detection sound: a back edge exists iff there is an edge to a grey vertex. For undirected graphs the parent edge must be ignored, and parallel edges need edge-id handling. Bipartiteness is equivalent to 2-colorability and to having no odd cycle; DFS/BFS 2-coloring decides it in O(V+E).",
-   "boils": "Pip chalk-dives the alleys on the wall map, where districts are cities joined by narrow streets. Twelve districts make 66 possible pairs, so checking every pair for groups and loops wastes the morning. Pip instead marks each reached district still-open (grey, meaning it sits on the current dive path) and dives as deep as one street allows. Try districts 1-2-3 in a chain, a road back from 3 to 1, and lonely district 4: diving 1, then 2, then 3 meets still-open 1, which is not the parent Pip arrived from, so a loop is certain. On the way back Pip closes finished districts (black), so a later road into a finished district does not fake a loop. When the dive ends, Pip hunts for an unchalked district; district 4 starts a new dive, giving two components. Painting divers alternately red and blue exposes a triangle, whose forced same-colour road proves no two-team split exists.",
+   "md": "### How it works\n1. **Components:** for each unvisited node, start a DFS and add 1 to the count.\n2. **Undirected cycle:** DFS(u, parent); a visited neighbour other than the parent means a cycle.\n3. **Directed cycle:** colours; grey → grey edge = cycle. Nodes that can never reach a cycle are \"safe\".\n4. **Bipartite:** colour the start 0, neighbours 1 − colour; a neighbour with the same colour fails.\n5. **Is it a tree?** exactly n − 1 edges and connected.\n6. **Out-degree 1 (functional graph):** follow next pointers with timestamps to find each cycle's length.\n\n### Why it works\nDFS visits every reachable node once; in a directed graph a back edge to a node still on the stack is exactly a cycle.\n\n### Cost\nO(V + E) time, O(V) space.\n\n### Watch out\n- Use an explicit stack for very deep graphs (Python recursion limit).\n- The parent check is for undirected graphs only; directed graphs need colours.\n- Run bipartite and component checks from every unvisited node (the graph may be disconnected).",
+   "boils": "Depth-first search explores as far as possible along one route before backing up. With a visited set it touches every node and edge once, which answers connectivity questions: how many components, is there a cycle, can it be 2-coloured. Directed cycles need three colours: white (unseen), grey (on the current path), black (finished) — an edge into a grey node closes a cycle. Undirected cycles: reaching an already-visited node that is not your parent. Example: edges 0–1, 1–2, 3–4 give 2 components.",
    "story": "Like walking a maze and marking rooms: each unmarked room starts a new wing, and a hallway back to a room you are still in means a loop.",
    "when": [
     "You need to count connected groups or detect a cycle.",
@@ -151,14 +182,14 @@
      "why": "Bipartiteness is exactly 2-coloring, which BFS checks edge by edge."
     }
    ],
-   "cue": "Groups or loops? → dive deep, chalk streets, spot returns.",
+   "cue": "Connectivity, cycles or bipartite → DFS with visited / colours.",
    "keys": [
     "components",
     "cycle detection",
     "bipartite",
     "three colors"
    ],
-   "mnemonic": "Deep chalk dives find islands; a still-open chalk mark means loop.",
+   "mnemonic": "Red string down the alley; grey string ahead means a circle.",
    "proof": "DFS colors a vertex white before exploring, grey while on the recursion stack, and black when finished. A grey neighbor means a back edge, hence a cycle in a directed graph; in an undirected graph a visited neighbor that is not the parent is a back/cross edge, hence a cycle. Every vertex is started once by the outer loop, so components are counted exactly once. Two-coloring during the walk assigns opposite colors to endpoints of every tree and cross edge; a conflict (same color on an edge) is an odd cycle, which is exactly non-bipartiteness, since a graph is bipartite iff it has no odd cycle.",
    "edges": [
     "Self-loop: a vertex with an edge to itself is a cycle in both directed and undirected cases.",
@@ -176,7 +207,64 @@
      "a": "It is on the current recursion path; an edge into it means a directed cycle."
     }
    ],
-   "palace": "Pip dives down one chalk-dusty alley on the wall map, sneakers squeaking on cold grit, marking every reached city with a glowing chalk X. The alley stretches like elastic taffy before Pip backtracks and dives elsewhere. Pip sweeps for unchalked cities; each fresh start counts one new component. Meeting an X that is still open — not just the city Pip came from — screams 'Loop!' Red-blue paint clashes expose odd loops. Fear prickles as sunrise bangs louder and the parcel pulses."
+   "palace": "Station 2 — the night-time alley walk. Pip explores the city with a ball of red string, unwinding it down an alley until the end, then winding back. A junction already wrapped in grey string (still on the current route) means Pip walked in a circle. A second walker paints junctions alternately red and blue and shouts if two neighbours share a colour. Rule: components, cycles, 2-colouring → DFS with visited states.",
+   "subpatterns": [
+    {
+     "name": "Count components / reachability",
+     "idea": "DFS from each unvisited node.",
+     "core": [
+      "Number of Connected Components in an Undirected Graph",
+      "Keys and Rooms"
+     ]
+    },
+    {
+     "name": "Cycle detection",
+     "idea": "Parent check (undirected) or grey nodes (directed).",
+     "core": [
+      "Detect Cycle in an Undirected Graph",
+      "Detect Cycle in a Directed Graph",
+      "Find Eventual Safe States"
+     ]
+    },
+    {
+     "name": "Two-colouring",
+     "idea": "Alternate colours; a clash means not bipartite.",
+     "core": [
+      "Is Graph Bipartite?",
+      "Possible Bipartition"
+     ]
+    },
+    {
+     "name": "Is it a tree?",
+     "idea": "n − 1 edges and one component.",
+     "core": [
+      "Check if a Graph Is a Tree"
+     ]
+    },
+    {
+     "name": "Functional graphs (one out-edge)",
+     "idea": "Follow next pointers with timestamps.",
+     "core": [
+      "Longest Cycle in a Graph",
+      "Count Visited Nodes in a Directed Graph"
+     ]
+    },
+    {
+     "name": "Edge directions and weights along DFS",
+     "idea": "Count edges pointing away; multiply ratios along paths.",
+     "core": [
+      "Reorder Routes to Make All Paths Lead to the City Zero",
+      "Unit Conversion I"
+     ]
+    },
+    {
+     "name": "Tree diameter",
+     "idea": "DFS to the farthest node, then DFS again from it.",
+     "core": [
+      "Tree Diameter"
+     ]
+    }
+   ]
   },
   {
    "id": "H3",
@@ -196,8 +284,8 @@
     "Word Ladder (see H5)",
     "Minimum Height Trees (peeling variant)"
    ],
-   "md": "Queue = frontier; first visit is the shortest distance (unweighted). Multi-source: seed ALL sources at distance 0 (rotting oranges, 01 matrix). 0/1 weights: deque — push 0-edges front, 1-edges back (0-1 BFS). BFS layers also give 'minimum steps' answers directly.\n\n**Invariant:** plain BFS: the queue holds nodes in non-decreasing distance and dist is set once, at first discovery. 0-1 BFS: the deque holds tentative distances in non-decreasing order, but dist may be improved before a node is popped; only a popped, non-stale distance is final.\n\n**Classroom notes:** BFS shortest-path correctness rests on unit (or 0/1) edge weights and FIFO processing: in the unweighted case every vertex is first reached along a shortest path because all edges have equal cost. Multi-source BFS is the same algorithm with several distance-0 seeds. For 0/1 weights, the deque variant (0-edges to the front, 1-edges to the back) preserves non-decreasing popped-distance order without a priority queue, provided stale entries are skipped; a tentative distance may be improved while its node is still in the deque. Weights outside {0,1} require Dijkstra.",
-   "boils": "At the Map Room toll desk, a squeaking queue (first in, first out) stamps cities by ring. Pip's naive dive follows a winding five-road alley deep into the map before checking the short way, while a target two equal roads away through a middle city sits unstamped. Because every road costs one step, all cities one step out leave before any city two steps out, so the day a city first receives its stamp equals its fewest steps. Try it: the middle city is stamped day 1, the target day 2, and plain stamps are never rewritten. Three outbreak pins all start stamped day zero, and their rings spread together to find each city's nearest outbreak. Free zero-toll streets jump to the front of a double-ended queue and one-toll streets to the back: from the start, a city first guessed at cost 1 improves to cost 0 through a free street before it is popped. Closest-first order is what makes the first stamp trustworthy.",
+   "md": "### How it works\n1. `dist = {start: 0}`; `q = deque([start])` (multi-source: put every source at distance 0).\n2. Pop u; for each neighbour v not in `dist`: `dist[v] = dist[u] + 1`; push v.\n3. Return `dist[target]` when it is first set (or −1 if never reached).\n4. **0-1 BFS:** deque; relax `v` with weight w; push to the front if w = 0, else to the back; skip stale entries.\n5. Count time in minutes by processing the queue level by level.\n\n### Why it works\nThe queue holds nodes in non-decreasing distance, so a node's first discovery happens through a shortest path; later discoveries can only be longer.\n\n### Cost\nO(V + E) time, O(V) space.\n\n### Watch out\n- Mark visited when enqueuing, not when dequeuing.\n- Weights other than 0/1 need Dijkstra (H9).\n- \"Distance to nearest X for every cell\" = one multi-source BFS from all X, not one BFS per cell.",
+   "boils": "When every edge costs the same (one step), breadth-first search finds shortest distances: it explores all nodes 1 step away, then all nodes 2 steps away, and so on, so the first time a node is reached is along a shortest path. Several starting points can be put in the queue at distance 0 at once (rotting oranges, distance to the nearest zero). If edges cost 0 or 1, a deque works: 0-edges go to the front, 1-edges to the back. Example: in a grid, the distance from the top-left to each cell is its BFS layer number.",
    "story": "Like a rumor spreading one layer per day: everyone reached on day d is exactly d steps away.",
    "when": [
     "All edges cost the same (one step), or cost is only 0 or 1.",
@@ -241,14 +329,14 @@
      "why": "Seeding all zeros at distance zero makes BFS give nearest-zero distances."
     }
    ],
-   "cue": "All steps equal cost → queue closest first, first hit wins.",
+   "cue": "Shortest steps with equal edge cost → BFS (multi-source / 0-1 deque variants).",
    "keys": [
     "unweighted shortest",
     "multi-source BFS",
     "0-1 BFS",
     "queue"
    ],
-   "mnemonic": "A squeaking queue stamps rings; first stamp is fewest steps.",
+   "mnemonic": "Rumour spreads one block per minute; first hearing = shortest distance.",
    "proof": "BFS processes vertices in non-decreasing distance order: all vertices at distance d are dequeued before any at distance d+1. Therefore the first time a vertex is discovered, the path length is minimal. Multi-source seeding puts every source at distance 0, so the same layer argument applies from all sources at once. For 0-1 BFS, the deque keeps 0-cost edges at the front and 1-cost edges at the back, preserving non-decreasing distance with O(V+E) work (no heap needed) because weights are only 0 or 1.",
    "edges": [
     "Disconnected target: remains undiscovered; return -1 or infinity rather than a distance.",
@@ -266,7 +354,44 @@
      "a": "Seed all of them into the queue at distance 0."
     }
    ],
-   "palace": "Pip joins a squeaking FIFO queue at toll dispatch, smelling hot wax and burnt toast from the rumor bell. The queue snakes three times. Closest cities are stamped day one, the next ring day two, each stamped once and never restamped — first stamp wins because equal steps cannot be beaten. Multiple outbreaks all start stamped day zero. Zero-toll moves jump to the front of a deque, one-toll moves to the back. Delight sparkles as the parcel glows: the target is officially closest."
+   "palace": "Station 3 — the rumour ripples. A rumour starts at one city square (or at several at once) and spreads one block per minute in every direction. Each house writes down the minute it first heard the rumour — that is its distance. Houses that already heard it ignore later whispers. Rule: equal-cost steps → BFS layers; many starts → put them all in the first layer.",
+   "subpatterns": [
+    {
+     "name": "Shortest steps from one source",
+     "idea": "Layered BFS; first visit is shortest.",
+     "core": [
+      "Shortest Path in Binary Matrix",
+      "Nearest Exit from Entrance in Maze",
+      "Shortest Path in an Undirected Graph with Unit Weights"
+     ]
+    },
+    {
+     "name": "Multi-source BFS",
+     "idea": "All sources start at distance 0.",
+     "core": [
+      "Rotting Oranges",
+      "Walls and Gates",
+      "01 Matrix",
+      "Map of Highest Peak"
+     ]
+    },
+    {
+     "name": "0-1 BFS",
+     "idea": "Deque: 0-cost edges to the front.",
+     "core": [
+      "Minimum Cost to Make at Least One Valid Path in a Grid",
+      "Minimum Edges to Reverse for a Source-to-Destination Path"
+     ]
+    },
+    {
+     "name": "Implicit graphs on array indices",
+     "idea": "Indices are nodes; jumps or equal values are edges.",
+     "core": [
+      "Jump Game III",
+      "Jump Game IV"
+     ]
+    }
+   ]
   },
   {
    "id": "H4",
@@ -283,8 +408,8 @@
     "Open the Lock",
     "Sliding Puzzle"
    ],
-   "md": "Grow two frontiers (from start and from end), always expand the SMALLER one by a whole level at a time; after each level, check every meeting and keep the smallest d1+d2, and stop only at a level boundary when the next-level depths cannot beat that best sum (do not stop mid-level at the first generated meeting node). Branching b, depth d → work drops from b^d to 2·b^(d/2). Requires reversible moves (undirected state graph) and a known target.\n\n**Invariant:** both visited maps hold exact distances from their own source for all completed levels; a meeting at vertex m gives a candidate path of length dist_s[m]+dist_t[m], and the answer is the smallest such candidate once the level-boundary stopping test is met.\n\n**Classroom notes:** Bidirectional BFS is only valid on undirected (reversible-move) state graphs with a known target. The meet-in-the-middle argument: two depth-d/2 searches cost 2*b^(d/2) versus b^d. Always expand the smaller frontier by whole levels to keep balance. Stopping at the first node generated in the other visited set is unsafe: several meetings in the same level can have different d1+d2 sums, so finish the level, take the minimum meeting sum, and use the standard level-boundary stopping test (front and back frontier depths against the best sum, counted consistently) before stopping.",
-   "boils": "Pip faces a wall map of lock settings, each whole dial arrangement pinned as one city and each reversible one-click turn as a two-way road. One crowd searching alone from the start, with eight turns at every setting, must survive 8 to the power 6, or 262,144 settings, to reach a setting six clicks away. Pip knows the target setting and that every click reverses, so a second crowd starts there and walks the same roads backwards. Both crowds grow ring by ring, and Pip always sends the smaller crowd through its whole next ring, then checks every pin where the crowds bump and adds the two ring numbers. A bump after three rings from each side gives six clicks, and Pip keeps the smallest bump sum found at a level boundary rather than grabbing the first bump. Three rings from each end visit about 512 settings per crowd instead of 262,144, and the meeting pins prove the six-click route.",
+   "md": "### How it works\n1. `front = {start}`, `back = {goal}`, `seen = {start, goal}`, `steps = 0`.\n2. While both are non-empty: swap so `front` is the smaller one; `steps += 1`.\n3. Build the next layer from `front`: for each neighbour, if it is in `back`, return the answer; else add unseen ones.\n4. If a frontier becomes empty, the goal is unreachable.\n\n### Why it works\nEvery shortest path has a midpoint that both searches reach at their own BFS distances; expanding whole levels and checking only against the other side's current layer makes the first meeting a shortest one.\n\n### Cost\nAbout O(b^(d/2)) states instead of O(b^d) for branching factor b and distance d.\n\n### Watch out\n- Moves must be reversible (or you must be able to generate predecessors).\n- Expand complete levels; with distance maps checked against all visited nodes, finish the level and take the minimum sum.\n- Count path length consistently (Word Ladder counts words, not changes).",
+   "boils": "When the start and the goal are both known and the graph is huge, search from both ends at once and stop when the two searches meet. Each side only needs to reach about half the distance, so instead of b^d states you explore about 2·b^(d/2) — for b = 10 and d = 6 that is 2,000 states instead of 1,000,000. Always grow the smaller frontier, one whole level at a time. Example: Word Ladder from 'hit' to 'cog': grow from 'hit' and from 'cog' until a word appears in both frontiers.",
    "story": "Like two search parties walking toward each other from start and goal and stopping when they bump into each other.",
    "when": [
     "Start and target are both known.",
@@ -317,24 +442,24 @@
      "difficulty": "Medium",
      "ask": "Given a target 4-digit lock code and deadends, find the fewest turns to open it, or -1.",
      "walk": [
-      "V = 4-digit states (10^4), E = one wheel turn.",
-      "BFS from 0000; skip deadends.",
-      "Moves are reversible and target known, so bidirectional is possible.",
-      "Invariant: visited states are reached at optimal depth."
+      "Search from '0000' and from the target at the same time, one whole level at a time.",
+      "Always expand the smaller frontier; skip dead ends and states already seen by either side.",
+      "Each frontier holds exactly one BFS layer, so the first new state that lands in the other frontier closes a shortest path.",
+      "If either frontier empties, the target is unreachable: return -1."
      ],
-     "code": "from collections import deque\n\ndef openLock(deadends, target):\n    dead = set(deadends)\n    if '0000' in dead:\n        return -1\n    if target == '0000':\n        return 0\n    q = deque([('0000', 0)])\n    seen = {'0000'}\n    while q:\n        code, steps = q.popleft()\n        for i in range(4):\n            for delta in (-1, 1):\n                d = (int(code[i]) + delta) % 10\n                nxt = code[:i] + str(d) + code[i+1:]\n                if nxt in dead or nxt in seen:\n                    continue\n                if nxt == target:\n                    return steps + 1\n                seen.add(nxt)\n                q.append((nxt, steps+1))\n    return -1\n",
+     "code": "def openLock(deadends, target):\n    dead = set(deadends)\n    if '0000' in dead or target in dead:\n        return -1\n    if target == '0000':\n        return 0\n\n    def neighbors(code):\n        for i in range(4):\n            d = int(code[i])\n            for nd in ((d + 1) % 10, (d - 1) % 10):\n                yield code[:i] + str(nd) + code[i + 1:]\n\n    front, back = {'0000'}, {target}\n    seen = {'0000', target}\n    steps = 0\n    while front and back:\n        if len(front) > len(back):        # always grow the smaller frontier\n            front, back = back, front\n        steps += 1\n        nxt = set()\n        for code in front:\n            for nb in neighbors(code):\n                if nb in back:            # back is one whole BFS layer, so every meeting\n                    return steps          # found in this pass has the same length\n                if nb not in seen and nb not in dead:\n                    seen.add(nb)\n                    nxt.add(nb)\n        front = nxt\n    return -1",
      "complexity": "O(10^4 * 8) time, O(10^4) space",
-     "why": "State-space BFS with reversible moves; bidirectional further shrinks the frontier."
+     "why": "Two frontiers that meet in the middle explore roughly 2·b^(d/2) states instead of b^d."
     }
    ],
-   "cue": "Start and goal known, huge maze → search from both ends.",
+   "cue": "Huge implicit graph with known start AND goal → bidirectional BFS.",
    "keys": [
     "bidirectional",
     "meet in middle",
     "reversible moves",
     "huge state space"
    ],
-   "mnemonic": "Two lantern crowds grow; smaller surges, bump in middle.",
+   "mnemonic": "Two search parties step out alternately; they meet in the middle.",
    "proof": "Each frontier expands in increasing distance from its source, so when the two frontiers meet at vertex m, the path length is dist_s(m)+dist_t(m). Because every edge is reversible, the target-side search is a valid forward search from target in the same graph. Expanding the smaller frontier keeps the two sides balanced, giving O(b^(d/2)) instead of O(b^d). The intersection vertex is discovered at its optimal distance from at least one side; combining the two distances yields the shortest path.",
    "edges": [
     "Directed (non-reversible) state graph: the two searches use different graphs, so meeting does not imply a valid path.",
@@ -352,7 +477,17 @@
      "a": "From b^d to roughly 2*b^(d/2)."
     }
    ],
-   "palace": "Pip launches two lantern armies from start and goal across a wall map huge as a football pitch, chalk dust stinging Pip's nose and boots squeaking. Both crowds spread street by street, but Pip always orders the smaller crowd to surge next, so neither ballooning mob explodes alone. The armies bump nose-to-nose in the middle and Pip adds both distances. Two-way reversible roads only — one-way streets make the armies pass like ghosts. Triumph! The parcel flares, sunrise forgotten for exactly one heartbeat."
+   "palace": "Station 4 — the two search parties. A lost courier must be found in the vast city. One search party leaves the post office, another leaves the courier's last known address, and each round only the smaller party takes one block-wide step outward. The moment the parties see each other across a street, the shortest route is known. Rule: known start and goal in a huge graph → bidirectional BFS.",
+   "subpatterns": [
+    {
+     "name": "Meet in the middle on a huge implicit graph",
+     "idea": "Grow the smaller of two frontiers until they touch.",
+     "core": [
+      "Word Ladder",
+      "Open the Lock"
+     ]
+    }
+   ]
   },
   {
    "id": "H5",
@@ -371,8 +506,8 @@
     "Sliding Puzzle",
     "Bus Routes"
    ],
-   "md": "Define state encoding (string/tuple), neighbor generator (one move), visited set. BFS depth = fewest moves. Word Ladder II (all shortest paths) = BFS building a distance map + DFS backtracking along distance-decreasing edges. Bus routes: state = bus line, not stop.\n\n**Invariant:** visited == states already reached at their optimal depth.\n\n**Classroom notes:** The correctness of state-space BFS rests on two facts: (1) the state encoding is canonical (same configuration implies same key), and (2) every move has unit cost, so BFS layers are optimal depths. The visited set is safe because the first arrival at a state is along a shortest path. Bus Routes is the variant where the state is the bus line, not the stop.",
-   "boils": "A dustbin-sized brass lock sits beside the wall map, smelling of hot oil, and Pip must reach one exact dial setting in fewest clicks. Random clicking repeats thousands of settings and learns nothing from failure. Pip pins every whole setting as one city, labelled by its exact dial string, and draws a road for each legal one-click turn. With eight turns per setting, three clicks can still sprawl across 512 settings, but Pip explores in queue layers (settings one click away, then two, then three) and chalk-seals each visited setting so it never reopens. Because every click costs one, the layer where the target first appears is its fewest-click count: a setting appearing in layer 2 needs exactly two clicks. For every shortest route, Pip writes the layer number on each pin and walks backwards from the target only to pins numbered one less. If the queue empties, the target setting is unreachable and Pip stops instead of clicking forever.",
+   "md": "### How it works\n1. Encode the state as a hashable value (string, tuple, bitmask + position).\n2. Generate neighbours: every legal single move.\n3. BFS from the start state with a visited set; the level when the goal appears is the answer.\n4. **State + resource:** visited key = (position, remaining k) or (node, mask of visited nodes).\n5. **All shortest paths:** BFS to get distances, then DFS backward along edges where the distance drops by one.\n\n### Why it works\nAll moves cost one step, so BFS levels are exact move counts, and a canonical encoding makes \"same configuration\" equal to \"same key\".\n\n### Cost\nO(states × moves per state).\n\n### Watch out\n- Estimate the number of states first (e.g. 6! = 720 for a 2×3 puzzle).\n- Forgetting a resource in the state gives wrong answers (you may revisit a cell with more removals left).\n- Bus Routes: make the bus line the state, not the stop, to avoid huge edge counts.",
+   "boils": "Puzzles like sliding tiles, lock combinations or word transformations are graphs in disguise: each configuration is a node, each legal move is an edge, and the fewest moves is a BFS distance. The work is choosing a state encoding (a string or tuple that identifies a configuration) and generating neighbours. If the answer depends on extra resources (obstacles you may still remove, keys collected, nodes visited), add them to the state. Example: sliding puzzle 2×3: state '123450'; moves swap 0 with a neighbour; BFS finds the fewest swaps.",
    "story": "Like turning one lock combination into another by one wheel click at a time, never repeating a combination.",
    "when": [
     "State is a configuration (string or tuple); edges are legal moves.",
@@ -415,14 +550,14 @@
      "why": "Words are states and one-letter changes are edges; BFS gives minimum moves."
     }
    ],
-   "cue": "Fewest moves to new lock code → layer by layer, never revisit.",
+   "cue": "Fewest moves between configurations → BFS over states (add resources to the state).",
    "keys": [
     "state encoding",
     "visited set",
     "minimum moves",
     "word ladder"
    ],
-   "mnemonic": "A dustbin lock clicks layer by layer; chalk-sealed codes never repeat.",
+   "mnemonic": "Each configuration is a postcard junction; one slide is one road.",
    "proof": "Encoding each configuration as a string or tuple makes equality and visited-checking exact. BFS by layers gives the fewest moves because every legal move costs one, so the first time the target configuration is generated it is at minimum depth. The visited set prevents re-expansion; since the first generation is optimal, later generations of the same state can be discarded. For all shortest paths (Word Ladder II), a BFS distance map plus DFS backtracking along edges that decrease distance by exactly one enumerates every shortest path.",
    "edges": [
     "Target not in the bank or reachable set: BFS exhausts; return -1 or 0.",
@@ -440,7 +575,48 @@
      "a": "Build a BFS distance map, then DFS backtrack along distance-decreasing edges."
     }
    ],
-   "palace": "Pip grabs a brass combination lock the size of a dustbin, its dials smelling of hot oil. Cold metal bites Pip's fingers as dials click-clack. Each whole dial setting becomes one city, each legal one-click turn one road. Pip explores setting by setting in layers and chalk-seals every visited combination so it can never be re-entered; the first arrival at any setting is therefore fewest clicks. Greedy panic rattles Pip onward as sunrise and the glowing parcel race each other."
+   "palace": "Station 5 — the puzzle-box shop. Every puzzle box on the shelf is a city block of its own: each configuration of tiles is a junction, each legal slide is a road. Pip writes each configuration on a postcard and pins it once visited, then explores outward one slide at a time. Rule: fewest moves in a puzzle → BFS over encoded states.",
+   "subpatterns": [
+    {
+     "name": "Configurations as states",
+     "idea": "Encode the board/string; moves are edges.",
+     "core": [
+      "Sliding Puzzle",
+      "Minimum Genetic Mutation",
+      "Snakes and Ladders"
+     ]
+    },
+    {
+     "name": "Position plus a resource",
+     "idea": "State = (cell, k left) or (node, visited mask).",
+     "core": [
+      "Shortest Path in a Grid with Obstacles Elimination",
+      "Shortest Path Visiting All Nodes"
+     ]
+    },
+    {
+     "name": "Number transformations",
+     "idea": "Values are nodes; allowed operations are edges.",
+     "core": [
+      "Minimum Multiplications to Reach End",
+      "Minimum Knight Moves"
+     ]
+    },
+    {
+     "name": "All shortest paths",
+     "idea": "BFS distances, then backtrack along decreasing distance.",
+     "core": [
+      "Word Ladder II"
+     ]
+    },
+    {
+     "name": "Choose the right node type",
+     "idea": "Make routes (buses) the nodes instead of stops.",
+     "core": [
+      "Bus Routes"
+     ]
+    }
+   ]
   },
   {
    "id": "H6",
@@ -460,8 +636,8 @@
     "Max Area of Island",
     "Shortest Bridge"
    ],
-   "md": "Cells = nodes, 4/8 neighbors = edges. Islands = components (DFS/BFS/UF). Boundary-reachability problems run BFS FROM the borders inward (pacific atlantic, surrounded regions) — reverse the direction of thought. Mark visited in-place or with a set; restore only if the problem needs the grid unchanged.\n\n**Invariant:** visited == exactly the cells of the processed region.\n\n**Classroom notes:** Grid problems are graph problems with an implicit adjacency function (4 or 8 neighbors). In-place marking is safe only if the grid may be mutated; otherwise use a visited set and restore. Border-reachability reverses the search: instead of asking 'can this cell reach the border?' ask 'which cells can the border reach?', which is a multi-source BFS from all border cells. Consistency of the connectivity definition (4 vs 8) must hold across the whole algorithm.",
-   "boils": "Pip lays a cold ruler across the gridded wall map: every square is a city, and its side-neighbour squares are the roads. Twelve squares invite recounting by eye whenever a landmass bends out of sight. Try land squares forming a two-by-two block at the top left and one lone square at the bottom right, touching the block only at a corner. Pip floods from the first land square through side neighbours only, painting visited squares soggy blue, and each square enters the flood once. The corner-touching square never joins through a side, so Pip counts two islands; announcing diagonal roads before flooding would merge them, but mixing rules mid-flood corrupts the count. For trapped lakes, Pip reverses direction: border squares become sources, the flood marches inward marking border-reachable squares safe, and only stranded interior squares flip. One consistent neighbour rule plus one visit per square makes the census exact.",
+   "md": "### How it works\n1. Loop over every cell; when you find unvisited land, count a component and flood it (DFS/BFS), marking cells visited (or overwriting them).\n2. **Size/perimeter:** count cells while flooding; perimeter = 4 per land cell minus 2 per shared edge.\n3. **Border-connected regions:** flood from every border cell first; what remains is enclosed (surrounded regions, enclaves).\n4. **Two oceans:** flood from each ocean's border separately and intersect.\n5. **Shape identity:** record moves or relative coordinates during the flood.\n6. **Flip one cell:** label islands with ids and sizes, then try each water cell and sum distinct neighbouring islands.\n\n### Why it works\nFlood fill visits exactly the cells of one connected region, and reversing the direction (from borders inward) turns \"can this cell escape?\" into one pass for all cells.\n\n### Cost\nO(rows × cols) time and space.\n\n### Watch out\n- Stay inside the bounds before reading a neighbour.\n- Mutating the input to mark visited is fine only if allowed.\n- Shortest distances in a grid are BFS (H3), not DFS.",
+   "boils": "A grid is a graph whose nodes are cells and whose edges connect each cell to its 4 (or 8) neighbours. Islands are connected components: start a DFS/BFS from each unvisited land cell and mark everything it reaches. Questions about 'cells that can reach the border' are easier backwards: start from the border cells and see what they reach. Example: in [[1,1,0],[0,1,0],[0,0,1]] there are 2 islands.",
    "story": "Like islands on a map: land cells touch by sides, and flood fill colors each island one color.",
    "when": [
     "Input is a 2D grid of cells.",
@@ -504,14 +680,14 @@
      "why": "Run BFS from the borders inward to find cells that escape capture."
     }
    ],
-   "cue": "Grid of cells → treat squares as cities, neighbours sideways.",
+   "cue": "Islands/regions in a grid → flood fill (DFS/BFS); border-escape → flood from the border.",
    "keys": [
     "islands",
     "flood fill",
     "border reachability",
     "visited in place"
    ],
-   "mnemonic": "A ruler-cold grid floods blue; islands never get counted twice.",
+   "mnemonic": "One dip of paint floods a whole island; start at the coast for escape questions.",
    "proof": "A grid is a graph whose vertices are cells and whose edges are adjacencies (4 or 8); therefore connected components of land cells are islands, found by the same DFS/BFS/DSU as any graph. Marking a visited cell (often by overwriting it) ensures each cell is processed once, so each component is counted once. For border reachability (surrounded regions, pacific/atlantic), reversing the search direction—starting from border cells and moving inward—finds exactly the cells that can reach the border, because reachability is transitive along undirected adjacency.",
    "edges": [
     "Empty grid: return 0 islands or an empty result.",
@@ -529,7 +705,55 @@
      "a": "Border O cells, working inward."
     }
    ],
-   "palace": "Pip lays a fingertip-cold ruler across the wall map's grid, sneezing at chalk dust and paper smell. Every square is a city; Pip picks side neighbours — or diagonals, but never mixes rules mid-flood. Pip floods one same-colour island at a time, painting visited squares soggy blue so the same island is never counted twice. For trapped regions, Pip starts at border squares and marches inward: border-reachable squares stay safe, stranded ones flip. The parcel hops on the map in delight."
+   "palace": "Station 6 — the flooded city blocks. A painter dips a brush into a land block and the paint spreads to every connected land block, stopping at water — one colour per island. For 'which blocks can drain to the sea?', the painter starts at the coastline and paints inward instead. Rule: regions in a grid → flood fill from each unvisited cell (from the border for escape questions).",
+   "subpatterns": [
+    {
+     "name": "Count and measure islands",
+     "idea": "Flood each new land cell; count cells or edges.",
+     "core": [
+      "Number of Islands",
+      "Max Area of Island",
+      "Island Perimeter"
+     ]
+    },
+    {
+     "name": "Flood from the border",
+     "idea": "Start from border cells; the rest is enclosed.",
+     "core": [
+      "Surrounded Regions",
+      "Number of Enclaves",
+      "Pacific Atlantic Water Flow"
+     ]
+    },
+    {
+     "name": "Recolour a region",
+     "idea": "Flood from one cell changing its colour.",
+     "core": [
+      "Flood Fill"
+     ]
+    },
+    {
+     "name": "Island shapes",
+     "idea": "Record a translation-invariant signature.",
+     "core": [
+      "Number of Distinct Islands"
+     ]
+    },
+    {
+     "name": "Label islands, then combine",
+     "idea": "Give each island an id and size; try merging around a cell.",
+     "core": [
+      "Making A Large Island"
+     ]
+    },
+    {
+     "name": "Two phases: flood, then BFS",
+     "idea": "Mark one island, then BFS outward to the other.",
+     "core": [
+      "Shortest Bridge"
+     ]
+    }
+   ]
   },
   {
    "id": "H7",
@@ -549,12 +773,12 @@
     "Sequence Reconstruction",
     "Sort Items by Groups"
    ],
-   "md": "Kahn: repeatedly remove in-degree-0 nodes; if fewer than V removed → cycle. DFS: post-order reverse. Alien dictionary: derive edges from first differing char of adjacent words (and invalid prefix case). Parallel courses = number of Kahn layers.\n\n**Invariant:** emitted order respects every edge; queue holds exactly the currently-free nodes.\n\n**Classroom notes:** Kahn's algorithm maintains the invariant that the queue contains exactly the vertices whose in-degree (within the remaining graph) is zero. Each removal decrements successors' in-degrees, so an edge u->v is respected because v cannot be removed before u. The cycle test (emitted count < V) is sound because a DAG always has at least one source. DFS post-order gives the same order reversed; either is O(V+E).",
+   "md": "### How it works\n1. Build `adj` and `indeg`; queue every node with in-degree 0.\n2. Pop u, append it to the order, decrement each neighbour's in-degree, and enqueue those that reach 0.\n3. If the order has fewer than n nodes, there is a cycle.\n4. **Layers:** process the queue level by level — the number of levels is the minimum number of semesters.\n5. **DP on the order:** relax `dp[v]` from `dp[u]` along each edge in topological order (longest path, colour counts).\n6. **DFS version:** append a node after all its descendants finish, then reverse.\n\n### Why it works\nA DAG always has a node with in-degree 0; removing it leaves a DAG, so the process continues until every node is emitted — and it can only get stuck on a cycle.\n\n### Cost\nO(V + E) time and space.\n\n### Watch out\n- Alien Dictionary: an edge comes from the first differing letter of two adjacent words; a word followed by its own prefix is invalid.\n- Minimum Height Trees peel leaves of an *undirected* tree layer by layer — same idea, degree 1 instead of in-degree 0.\n- Lexicographically smallest order: use a min-heap instead of a queue.",
    "template": {
     "title": "Kahn's algorithm",
     "src": "from collections import deque, defaultdict\ndef topo(n, edges):\n    adj = defaultdict(list)\n    indeg = [0] * n\n    for u, v in edges:\n        adj[u].append(v)\n        indeg[v] += 1\n    q = deque(i for i in range(n) if indeg[i] == 0)\n    order = []\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                q.append(v)\n    return order if len(order) == n else []   # [] = cycle"
    },
-   "boils": "A bulletin board over the wall map holds five course cards strung by red blockers, and Pip needs an order honouring every string. Trying all 120 permutations checks almost everything by hand, and one missed string still strands a course at sunrise. Pip counts each card's remaining blockers and queues only zero-blocker cards: A and D can start, and pulling A snips one string from B. B then reaches zero and leaves, freeing C, and C together with already-free D frees E, so the pulled sequence respects every prerequisite. Each pull decrements only its successors, and a card enters the queue exactly when its last blocker leaves. If X waits on Y while Y waits on X, neither ever reaches zero; the queue empties with cards remaining, proving the rules circle forever. Cards pulled in the same round can run in parallel, and the same pin-pulling sorts alien letters after Pip draws an arrow from the first differing letter in neighbouring sorted words.",
+   "boils": "A topological order lists the nodes of a directed graph so that every edge goes from an earlier node to a later one — an order to take courses so prerequisites come first. Kahn's algorithm repeatedly takes a node with no remaining prerequisites (in-degree 0), outputs it, and removes its outgoing edges. If some nodes are never freed, the graph has a cycle and no order exists. Example: edges 0 → 1, 0 → 2, 1 → 3, 2 → 3: order 0, 1, 2, 3.",
    "story": "Like course prerequisites: you can only take a course after all its prerequisites, and a cycle means impossible.",
    "when": [
     "There are dependency or prerequisite edges (directed).",
@@ -597,14 +821,14 @@
      "why": "Edges come from first differing chars; topo sort yields letter order."
     }
    ],
-   "cue": "Must-come-before rules → unlock zero-prerequisite pins, pull them out.",
+   "cue": "Order with prerequisites / detect a dependency cycle → topological sort (Kahn).",
    "keys": [
     "dependencies",
     "Kahn",
     "cycle detection",
     "layers"
    ],
-   "mnemonic": "Zero-knot cards get pulled; circling knots mean impossible.",
+   "mnemonic": "Stamp a ready permit; cross it off everyone waiting on it.",
    "proof": "Kahn repeatedly removes vertices with in-degree 0. A vertex becomes removable exactly when all its predecessors have been removed, so the emitted sequence respects every edge. If fewer than V vertices are removed, the remaining subgraph has every vertex with in-degree at least 1 within it, which implies a directed cycle, so no topological order exists. Parallel scheduling counts Kahn layers: vertices removed in the same round can run concurrently. Alien Dictionary derives edges from the first differing character of adjacent words; an invalid input (a word that is a prefix of a shorter later word) is detected separately.",
    "edges": [
     "Cycle in dependencies: Kahn emits fewer than V nodes; return empty or impossible.",
@@ -622,7 +846,55 @@
      "a": "Add an edge from the first differing character of adjacent words, then topologically sort."
     }
    ],
-   "palace": "Pip faces a bulletin board pinned over the city map, sour vinegar smell and squeaky pins filling the cool room. Course cards dangle by strings, each showing blockers as red knots. Pins pop only cards with zero knots left; Pip pulls those free, snips their strings, and drops successor knot counts until more cards hit zero. Knotted cards circling forever scream 'Impossible!' The parcel glows triumphantly while sunrise ticks."
+   "palace": "Station 7 — the city's construction permits office. Buildings can only go up after their foundations are approved. The clerk keeps a tray of permits with nothing left to wait for, stamps one, and crosses it off every permit that depended on it; any permit whose waiting list becomes empty joins the tray. If the tray empties while permits remain, someone is waiting in a circle. Rule: dependencies → Kahn's algorithm on in-degrees.",
+   "subpatterns": [
+    {
+     "name": "Order or detect a cycle",
+     "idea": "Kahn: repeatedly take in-degree-0 nodes.",
+     "core": [
+      "Course Schedule",
+      "Course Schedule II",
+      "Topological Sort Using Kahn's Algorithm"
+     ]
+    },
+    {
+     "name": "Derive the edges first",
+     "idea": "Edges come from comparisons in the data.",
+     "core": [
+      "Alien Dictionary"
+     ]
+    },
+    {
+     "name": "Layers and parallel time",
+     "idea": "Count Kahn levels or take the max finish time.",
+     "core": [
+      "Parallel Courses",
+      "Parallel Courses III"
+     ]
+    },
+    {
+     "name": "DP along the order",
+     "idea": "Relax values edge by edge in topological order.",
+     "core": [
+      "Shortest Path in a DAG",
+      "Largest Color Value in a Directed Graph"
+     ]
+    },
+    {
+     "name": "Resolve dependencies",
+     "idea": "An item is available once all its ingredients are.",
+     "core": [
+      "Find All Possible Recipes from Given Supplies"
+     ]
+    },
+    {
+     "name": "Peel leaves of an undirected tree",
+     "idea": "Remove degree-1 nodes layer by layer to find centres.",
+     "core": [
+      "Minimum Height Trees"
+     ]
+    }
+   ]
   },
   {
    "id": "H8",
@@ -643,12 +915,12 @@
     "Smallest String With Swaps",
     "Number of Islands II"
    ],
-   "md": "parent[] + rank/size; find with path compression, union by rank. Connectivity queries become same-root checks; merges are O(α(n)). Accounts merge: union emails sharing an account, then group by root. Equations: union equalities, then check inequalities cross-root.\n\n**Invariant:** root identifies the set; compression keeps trees flat.\n\n**Classroom notes:** DSU represents a partition into disjoint sets; the root is the set's canonical representative. The invariant is: parent[x] points up the tree to the root, and find with path compression flattens it. Union by rank (or size) keeps depth O(log n) worst case without compression and O(alpha(n)) with it. Same-root after union means the edge was redundant (cycle) in connectivity problems.",
+   "md": "### How it works\n```\nparent = list(range(n)); size = [1] * n\ndef find(x):\n    while parent[x] != x:\n        parent[x] = parent[parent[x]]   # path halving\n        x = parent[x]\n    return x\ndef union(a, b):\n    ra, rb = find(a), find(b)\n    if ra == rb: return False           # already connected\n    if size[ra] < size[rb]: ra, rb = rb, ra\n    parent[rb] = ra; size[ra] += size[rb]\n    return True\n```\n- Components = n − successful unions.\n- Group items that share a key (email, row, column, factor) by unioning each item with the key's first owner.\n- Weighted DSU stores a ratio to the parent (equation division).\n\n### Why it works\nEvery item's root path ends at one representative per group; merging only re-points roots, and compression keeps paths short.\n\n### Cost\nAbout O(α(n)) amortised per operation (practically constant), O(n) space.\n\n### Watch out\n- It cannot split groups — process removals in reverse as additions.\n- Map non-integer items (emails, coordinates) to ids first.\n- For \"is there a path\", DSU is great when edges arrive online; BFS/DFS when the graph is static.",
    "template": {
     "title": "DSU with compression + rank",
     "src": "class DSU:\n    def __init__(self, n):\n        self.p = list(range(n))\n        self.r = [0] * n\n    def find(self, x):\n        while self.p[x] != x:\n            self.p[x] = self.p[self.p[x]]   # path halving\n            x = self.p[x]\n        return x\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False                    # already connected (cycle edge)\n        if self.r[ra] < self.r[rb]:\n            ra, rb = rb, ra\n        self.p[rb] = ra\n        if self.r[ra] == self.r[rb]:\n            self.r[ra] += 1\n        return True"
    },
-   "boils": "Pip slams dinner-plate district badges onto the wall map, each badge initially its own little leader. Rewriting whole membership rolls at every merger costs rolls of ten names again and again, until sunrise wins by paperwork. Instead each badge carries one leader pointer (the badge it reports to), and same-group questions become a walk to the top badge. Roads merge districts by parking the shorter leader chain under the taller one; when Pip asks about a badge deep in a chain, path flattening repoints badges straight at the final leader, so the next ask is nearly instant. Try six districts merged into groups of three, two, and one: Pip compares only leader plates, counts three provinces, and spots a road whose ends already share a leader as a redundant loop. Equal-height leaders merge height only once before the combined chain outranks others, keeping chains short. Connectivity becomes badge comparison, and mergers cost almost no time.",
+   "boils": "Union-Find (disjoint set union) keeps track of which items are in the same group while groups keep merging. Each item points to a parent; the root names the group. `find(x)` follows parents to the root (flattening the path as it goes), and `union(a, b)` attaches one root under the other. With path compression and union by size, both operations are almost O(1). If `union` finds that a and b already share a root, the new edge closes a cycle. Example: union(1,2), union(3,4), union(2,3) → one group {1,2,3,4}.",
    "story": "Like clubs merging: when two clubs join, everyone shares one leader, and asking 'same club?' is just same leader.",
    "when": [
     "Connections are added dynamically and you query connectivity.",
@@ -690,14 +962,14 @@
      "why": "Union-Find merges emails sharing an account; root groups the merged emails."
     }
    ],
-   "cue": "Groups merging constantly → compare leaders, flatten chains.",
+   "cue": "Dynamic grouping / connectivity / redundant edge → union-find with path compression.",
    "keys": [
     "DSU",
     "connectivity",
     "path compression",
     "union by rank"
    ],
-   "mnemonic": "Dinner-plate badges share one leader; flattened chains answer instantly.",
+   "mnemonic": "Follow badges to the president; merge clubs by pinning one president under another.",
    "proof": "Initially each element is its own set root. find returns the representative; union attaches one root under another, so two elements are in the same set iff their roots are equal. Path compression makes find amortized nearly constant; union by rank keeps trees shallow, giving O(alpha(n)) per operation. Accounts Merge unions emails sharing an account, so emails in the same merged account share a root; Satisfiability of Equality Equations unions equalities and checks that no inequality has both sides in the same root.",
    "edges": [
     "Self-union (a,a): find returns the same root; union returns 'already connected'—treat as a no-op, not a new merge.",
@@ -715,7 +987,50 @@
      "a": "If union finds both nodes already share a root, that edge creates a cycle."
     }
    ],
-   "palace": "Pip slams dinner-plate district badges onto the wall map; brass clanks, leather smells sour, and freezing glue sticks to Pip's fingers. Each badge starts as its own leader. When roads join two districts, Pip parks the shorter leader chain under the taller one, then flattens long chains so everyone points straight at the final leader. Same leader means already connected — that road is a redundant loop. Greed spins Pip faster as the sunrise alarm chews the quiet."
+   "palace": "Station 8 — the city's club registry. Every citizen wears a badge pointing to the person who recruited them; following badges leads to the club president. When two clubs merge, one president simply pins their badge to the other president. A clerk shortens the badge chains whenever she follows them. If two people already share a president, joining them is redundant. Rule: merging groups and 'same group?' queries → union-find.",
+   "subpatterns": [
+    {
+     "name": "Count components / connect a network",
+     "idea": "Components = n − successful unions.",
+     "core": [
+      "Number of Provinces",
+      "Number of Operations to Make Network Connected",
+      "Graph Valid Tree"
+     ]
+    },
+    {
+     "name": "Find the redundant edge",
+     "idea": "A union that finds the same root closes a cycle.",
+     "core": [
+      "Redundant Connection"
+     ]
+    },
+    {
+     "name": "Group by shared keys",
+     "idea": "Union every item with the owner of each key it has.",
+     "core": [
+      "Accounts Merge",
+      "Most Stones Removed with Same Row or Column",
+      "Largest Component Size by Common Factor"
+     ]
+    },
+    {
+     "name": "Online additions",
+     "idea": "Add cells/edges over time and query connectivity.",
+     "core": [
+      "Number of Islands II",
+      "Last Day Where You Can Still Cross"
+     ]
+    },
+    {
+     "name": "Equations",
+     "idea": "Union equal variables, then check the inequalities; weights store ratios.",
+     "core": [
+      "Satisfiability of Equality Equations",
+      "Evaluate Division"
+     ]
+    }
+   ]
   },
   {
    "id": "H9",
@@ -735,12 +1050,12 @@
     "Path with Maximum Probability",
     "Cheapest Flights (unconstrained)"
    ],
-   "md": "Min-heap of (dist, node); pop smallest, relax edges, skip stale entries (dist > recorded). Non-negative weights only. Minimax variants (minimum effort, swim) replace '+' with 'max' in the relaxation — the same algorithm works because max is monotone. Max-probability: max-heap with multiplication.\n\n**Invariant:** popped nodes have final distances; heap may hold stale duplicates.\n\n**Classroom notes:** Dijkstra's correctness depends on non-negative weights: the greedy choice (pop the smallest tentative distance) is safe because no future path through an unprocessed vertex can be cheaper. The heap may hold stale duplicates; the 'if d > dist[u]: continue' guard skips them. Minimax variants replace + with max (extending a path never lowers its worst step, so the greedy pop order remains safe); max-probability variants use a max-heap and multiplication by factors in [0,1] (extending a path never raises its probability). Each successful relaxation is one heap operation, giving O((V+E) log V) time.",
+   "md": "### How it works\n```\ndist = {src: 0}; heap = [(0, src)]\nwhile heap:\n    d, u = heappop(heap)\n    if d > dist[u]: continue            # stale entry\n    for v, w in adj[u]:\n        nd = d + w                      # or max(d, w), or d * p\n        if nd < dist.get(v, inf):\n            dist[v] = nd; heappush(heap, (nd, v))\n```\n- Count shortest paths: when `nd == dist[v]`, add `ways[u]` to `ways[v]`; when smaller, reset.\n- Maximise probability: max-heap (push negatives) with multiplication.\n- Extra constraints (time limit, discounts left): make the node `(city, resource)`.\n\n### Why it works\nWith non-negative weights, the closest unfinished node cannot be reached more cheaply through nodes that are farther away, so its distance is final when popped. Replacing `+` by `max` keeps this property.\n\n### Cost\nO((V + E) log V) time, O(V + E) space.\n\n### Watch out\n- Negative weights break Dijkstra — use Bellman–Ford (H10).\n- Skip stale heap entries; do not use a visited set that blocks improvements before popping.\n- Unit weights → plain BFS (H3); weights 0/1 → 0-1 BFS.",
    "template": {
     "title": "Dijkstra",
     "src": "import heapq\ndef dijkstra(n, adj, src):\n    dist = [float('inf')] * n\n    dist[src] = 0\n    h = [(0, src)]\n    while h:\n        d, u = heapq.heappop(h)\n        if d > dist[u]:\n            continue                # stale\n        for v, w in adj[u]:\n            nd = d + w\n            if nd < dist[v]:\n                dist[v] = nd\n                heapq.heappush(h, (nd, v))\n    return dist"
    },
-   "boils": "At the toll-dispatch desk, copper coins smell sharp and a price pile that always hands out its smallest tag rings the next city. Driving the direct road from start to A for toll 5, then A to the target for 2, costs 7 and never asks whether a detour is cheaper. Pip circles the start at 0 and pops the cheapest known tag: B at 1, whose road rewrites A from 5 down to 2. A at 2 is circled final, and its road sets the target at 4, beating the direct first guess. Non-negative tolls make circling safe: any later detour to A must leave an uncircled city costing at least 2 and add a toll of at least 0, so it cannot beat 2. Stale tags are binned, refund tolls would break the promise, and the same desk handles roughest-step routes by keeping the largest step instead of adding, and chance routes by multiplying chances no greater than one.",
+   "boils": "Dijkstra's algorithm finds shortest paths when edges have non-negative weights. Keep a min-heap of (distance so far, node); repeatedly pop the closest unfinished node — its distance is now final — and try to improve its neighbours through it. Because weights are non-negative, nothing found later can be shorter. Variants change what a path 'costs': the maximum edge on the path (minimum effort, rising water), a product of probabilities, or a state with extra information. Example: from A with edges A–B 4, A–C 1, C–B 2: pop A, then C (1), then B via C (3).",
    "story": "Like choosing the cheapest toll route: always expand the cheapest known city next, and tolls cannot be negative.",
    "when": [
     "Edges have non-negative weights (costs, times, efforts).",
@@ -784,14 +1099,14 @@
      "why": "Minimax relaxation replaces plus with max; Dijkstra still applies."
     }
    ],
-   "cue": "Weighted tolls, never negative → always expand cheapest known city.",
+   "cue": "Shortest path with non-negative weights (or minimax/probability) → Dijkstra + heap.",
    "keys": [
     "non-negative weights",
     "min-heap",
     "minimax",
     "max probability"
    ],
-   "mnemonic": "A squeaking price heap circles cheapest cities; circled tolls never change.",
+   "mnemonic": "Always dispatch the cheapest quote; arrival makes the price final.",
    "proof": "All edge weights are non-negative, so when a vertex is popped from the min-heap its distance is final: any other path to it would have to go through a vertex with distance at least the current one, plus a non-negative edge, so it cannot be shorter. Relaxation updates a neighbor only when a cheaper path is found. Stale heap entries (distance greater than recorded) are skipped. The same monotonicity holds for minimax (max instead of plus) and for max-probability (product, with a max-heap), because the combining operation is monotone and non-decreasing along paths.",
    "edges": [
     "Negative edge weight: a popped vertex's distance can later be improved; Dijkstra gives wrong answers—use Bellman-Ford.",
@@ -809,7 +1124,48 @@
      "a": "Relaxation uses max instead of plus."
     }
    ],
-   "palace": "Pip works the toll-dispatch desk, where coins smell of copper and the bell squeaks at every price change. A heap of price tags always spits out the cheapest known city next; Pip circles it in red and its toll becomes final. Cheaper roads discovered later only rewrite uncircled cities; stale price tags get binned, giggling. Negative tolls? Pip slams the desk — refunds would break finality. Greed flares as the parcel glows and sunrise ticks closer."
+   "palace": "Station 9 — the courier dispatch desk. A dispatcher keeps a board of route quotes and always sends the courier along the cheapest quote still on the board. Once a courier reaches a junction, its price is final and new quotes are written for the next junctions through it. Outdated quotes are torn off when they come up. Rule: non-negative weighted shortest path → Dijkstra with a min-heap.",
+   "subpatterns": [
+    {
+     "name": "Classic shortest paths",
+     "idea": "Pop the closest node, relax its edges.",
+     "core": [
+      "Network Delay Time",
+      "Dijkstra's Algorithm",
+      "Print Shortest Path"
+     ]
+    },
+    {
+     "name": "Minimax path (bottleneck)",
+     "idea": "Path cost = maximum edge along it.",
+     "core": [
+      "Swim in Rising Water"
+     ]
+    },
+    {
+     "name": "Count shortest paths",
+     "idea": "Add ways on ties, reset on improvements.",
+     "core": [
+      "Number of Ways to Arrive at Destination"
+     ]
+    },
+    {
+     "name": "Multiplicative paths",
+     "idea": "Max-heap with products of probabilities.",
+     "core": [
+      "Path with Maximum Probability"
+     ]
+    },
+    {
+     "name": "State-augmented Dijkstra",
+     "idea": "Node = (place, extra state) such as time used or ball direction.",
+     "core": [
+      "Minimum Cost to Reach Destination in Time",
+      "The Maze II",
+      "Minimum Obstacle Removal to Reach Corner"
+     ]
+    }
+   ]
   },
   {
    "id": "H10",
@@ -827,8 +1183,8 @@
     "Negative Cycle Detection",
     "Currency Arbitrage"
    ],
-   "md": "Relax ALL edges V−1 times; the i-th pass finalizes paths using ≤ i edges — so 'at most K stops' = K+1 passes over a SNAPSHOT of distances (copy per round to avoid cascading). A V-th improvement = negative cycle. BFS-by-layers is the equivalent queue formulation.\n\n**Invariant:** after pass i, dist[v] = best path with ≤ i edges.\n\n**Classroom notes:** The snapshot (copy of dist at the start of each round) is what enforces the edge-count budget: without it, a single pass could chain multiple edges and over-count. Bellman-Ford handles negative edges and detects negative cycles; SPFA (queue-based) is the same relaxation with pruning. Complexity O(V*E) versus Dijkstra's O((V+E) log V) is the price for generality.",
-   "boils": "Pip photocopies the entire toll slate every round, hot toner stinging the Map Room air. A direct flight from start to target costs 12, while start-to-A costs 5 and A-to-target costs 5, but at most one stop means at most two flights. Round one reads only the old slate: A becomes 5 and the target stays 12. Round two photocopies that slate and uses last round's A price to set the target at 10, legally spending the second flight. Without the photocopy, round one could chain start-to-A-to-target in a single pass and secretly spend two flights while claiming one round of budget; a refund road with a negative toll could chain even worse. With five cities, four rounds cover every simple route of at most four flights. If a fifth round still improves a price, a negative loop pays its travellers forever, which is exactly the danger these rounds expose.",
+   "md": "### How it works\n1. `dist = [inf] * n; dist[src] = 0`.\n2. Repeat R times (`R = k + 1` for \"at most k stops\", `n − 1` in general): `new = dist[:]`; for each edge `(u, v, w)`: if `dist[u] + w < new[v]`: `new[v] = dist[u] + w`; then `dist = new`.\n3. Negative cycle check: one extra round; any improvement means a negative cycle.\n\n### Why it works\nBy induction, after round i every node holds the cheapest cost of a path with at most i edges; reading only last round's values prevents a round from using more than one new edge.\n\n### Cost\nO(R · E) time, O(V) space.\n\n### Watch out\n- Without the copy, the edge limit is not enforced.\n- With no edge limit and no negative edges, Dijkstra is faster.\n- SPFA (queue-based Bellman–Ford) is often faster in practice but has the same worst case.",
+   "boils": "Bellman–Ford relaxes every edge, n − 1 times. After round i, every shortest path that uses at most i edges is found, so it naturally answers 'cheapest route with at most k stops' (k + 1 rounds) and works with negative edge weights. If any distance still improves on round n, a negative cycle exists. To respect an edge limit, each round must read the distances from the previous round (a copy), or a single round could chain several edges. Example: cheapest flight from 0 to 2 with at most 1 stop: two rounds over the flight list.",
    "story": "Like finding cheapest flights with at most K stops: each round lets you use one more flight, so copy distances per round to avoid cascading.",
    "when": [
     "You need at most K stops or edges (Cheapest Flights Within K Stops).",
@@ -872,14 +1228,14 @@
      "why": "A V-th relaxation improvement proves a negative cycle."
     }
    ],
-   "cue": "Stop limit or negative tolls → relax in snapshot rounds.",
+   "cue": "Shortest path with ≤ k edges or negative weights → Bellman–Ford with per-round copies.",
    "keys": [
     "K stops",
     "negative edges",
     "negative cycle",
     "snapshot"
    ],
-   "mnemonic": "Photocopied slates add one flight per round; endless improving loop pays forever.",
+   "mnemonic": "Re-print all fares from last night's sheet; one more connection per night.",
    "proof": "After pass i, dist[v] equals the cheapest path using at most i edges: pass 0 is the source at cost 0; each pass relaxes all edges once, extending paths by one edge. A snapshot copy per round prevents an update from cascading within the same pass, which would violate the 'at most i edges' bound. After V-1 passes all simple paths (at most V-1 edges) are considered. A V-th pass that still improves implies a negative cycle, because a path can then be made arbitrarily cheap by looping.",
    "edges": [
     "Positive cycle: no effect on shortest paths; Bellman-Ford still correct.",
@@ -897,7 +1253,24 @@
      "a": "If any edge can still be relaxed after V-1 passes."
     }
    ],
-   "palace": "Pip photocopies the whole toll slate every round; hot toner stinks, stacked copies squeak, and cold paper bites Pip's fingers. Each round uses only last round's snapshot slate, so exactly one extra flight edge can be added — no cheating cascades break the stop limit. After all rounds, any still-improving road screams 'negative loop pays forever!' Panic prickles Pip's neck as sunrise inches closer and the parcel pulses amber."
+   "palace": "Station 10 — the night-bus timetable. Each night the bus company re-prints every fare in the city, using only last night's printed fares, so each night allows exactly one more connection. After k + 1 nights the fares with at most k changes are known. If a fare keeps falling after n nights, someone found a money-making loop. Rule: edge-count limit or negative edges → Bellman–Ford rounds on a snapshot.",
+   "subpatterns": [
+    {
+     "name": "At most k edges",
+     "idea": "k + 1 rounds over a snapshot of distances.",
+     "core": [
+      "Cheapest Flights Within K Stops",
+      "Find Shortest Path with K Hops"
+     ]
+    },
+    {
+     "name": "Negative edges and cycles",
+     "idea": "n − 1 rounds, then one more to detect a cycle.",
+     "core": [
+      "Bellman-Ford Algorithm"
+     ]
+    }
+   ]
   },
   {
    "id": "H11",
@@ -915,8 +1288,8 @@
     "All-Pairs Shortest Paths",
     "Transitive Closure"
    ],
-   "md": "Triple loop k, i, j: dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]) — 'allow k as an intermediate'. Order matters: k outermost. Handles negative edges (no negative cycles); diagonal detects cycles.\n\n**Invariant:** after round k, dist uses intermediates ⊆ {0..k}.\n\n**Classroom notes:** Floyd-Warshall's triple loop order (k outermost) is essential: it ensures the subpaths dist[i][k] and dist[k][j] are final for intermediates up to k before they are combined. The algorithm computes all-pairs shortest paths in O(V^3) and also transitive closure by replacing min/+ with OR/AND. It is preferred over running Dijkstra V times when V is small or edges are negative.",
-   "boils": "Pip unrolls a dinner-table-sized chart over the wall map: four cities make sixteen start-to-end cells demanding shortest roads. Searching afresh from every city repeats the same detours sixteen times and still risks forgetting a shortcut through a quiet town. Each round crowns one new waypoint city, in fixed order A, then B, then C, then D, with the crown round outermost. Try A to D direct at 12, A to B at 2, and B to D at 3: crowning B tests every pair through B and rewrites A-to-D as 2 plus 3, just 5. Crowning C later cannot beat 5, and each crowned round guarantees that the two half-routes being combined already use only earlier-crowned waypoints. Negative roads are welcome while no loop pays forever; a diagonal cell below zero exposes such a loop, and unreachable pairs stay blank. After the last crown, all sixteen cells hold settled shortest distances.",
+   "md": "### How it works\n1. `d[i][j]` = edge weight, `0` on the diagonal, `inf` otherwise.\n2. `for k: for i: for j: d[i][j] = min(d[i][j], d[i][k] + d[k][j])` — k must be the **outer** loop.\n3. Reachability (transitive closure): replace min/+ with or/and.\n4. A negative value on the diagonal means a negative cycle.\n\n### Why it works\nAfter round k, `d[i][j]` is the shortest path whose intermediate nodes all come from {0..k}; adding node k either helps (path i → k → j) or not.\n\n### Cost\nO(V³) time, O(V²) space — fine for V up to about 400.\n\n### Watch out\n- Loop order matters: k outside.\n- Use a large finite \"infinity\" or guard additions with inf.\n- For one source, use Dijkstra or BFS instead.",
+   "boils": "Floyd–Warshall computes shortest distances between every pair of nodes with three nested loops. The outer loop picks a node k and asks, for every pair (i, j), whether going through k is shorter. After processing k = 0..n−1, every path that may pass through any nodes has been considered. It is short to write and handles negative edges (but not negative cycles). Example: for 4 cities and a distance threshold, compute all pairs, then count reachable cities for each.",
    "story": "Like a distance table between all cities: allow one more city as a waypoint each round.",
    "when": [
     "You need all-pairs shortest paths.",
@@ -959,14 +1332,14 @@
      "why": "Floyd-style triple loop computes all-pairs reachability."
     }
    ],
-   "cue": "Every pair, tiny city map → allow one waypoint per round.",
+   "cue": "All-pairs shortest paths / reachability for small V → Floyd–Warshall.",
    "keys": [
     "all-pairs",
     "small n",
     "negative edges",
     "triple loop"
    ],
-   "mnemonic": "Crowned waypoint cities rewrite the giant table, pair by pair.",
+   "mnemonic": "One stopover district per morning; update every pair through it.",
    "proof": "Invariant: after processing intermediate k, dist[i][j] is the shortest path from i to j using intermediate vertices only from {0,...,k}. Base k=-1: direct edges (and 0 on the diagonal). Step k: either the best path does not use k (unchanged) or it goes i to k to j, costing dist[i][k]+dist[k][j] with both subpaths using intermediates subset of {0,...,k-1}. The k loop must be outermost so that when dist[i][k] and dist[k][j] are combined, they already allow k as an intermediate consistently. Negative edges are fine; a negative diagonal after all rounds signals a negative cycle.",
    "edges": [
     "Negative cycle: dist[i][i] < 0 after the algorithm; paths through it are unbounded.",
@@ -984,7 +1357,24 @@
      "a": "When you need all-pairs paths and n is small."
     }
    ],
-   "palace": "Pip unfolds a dinner-table-sized distance chart over the wall map; chalk dust smells sharp, paper crackles like frozen leaves, and cold brass weights clink. Each round, one new city is crowned waypoint. Pip checks every start-end pair through that waypoint: if start-to-waypoint plus waypoint-to-end beats direct, Pip rewrites the cell smaller. After every city has worn the crown, all pairs are settled — negative roads included. Delight! The parcel glows as sunrise ticks."
+   "palace": "Station 11 — the city's distance chart. A clerk holds a giant table of distances between every pair of districts. Each morning the clerk picks one district as a possible stopover and updates every pair: is going through today's district shorter? After every district has had its morning, the table is perfect. Rule: all-pairs distances on a small graph → Floyd–Warshall, stopover loop outside.",
+   "subpatterns": [
+    {
+     "name": "All-pairs distances",
+     "idea": "Triple loop with k outermost.",
+     "core": [
+      "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
+      "Floyd-Warshall Algorithm"
+     ]
+    },
+    {
+     "name": "Reachability between all pairs",
+     "idea": "Boolean closure: reach[i][j] |= reach[i][k] and reach[k][j].",
+     "core": [
+      "Course Schedule IV"
+     ]
+    }
+   ]
   },
   {
    "id": "H12",
@@ -1003,8 +1393,8 @@
     "Optimize Water Distribution",
     "Connecting Cities With Minimum Cost"
    ],
-   "md": "Kruskal: sort edges, add if it joins two DSU components (skip cycles) until V−1 edges. Prim: grow one tree with a min-heap of crossing edges (Dijkstra-shaped). Virtual node trick: wells vs pipes = connect each house to a 'water source' node with well cost.\n\n**Invariant:** chosen edges form a forest; cut property guarantees each greedy addition is safe.\n\n**Classroom notes:** The cut property (and cycle property: the heaviest edge on any cycle is never in an MST) are the correctness foundations. Kruskal needs edges sorted and a DSU; Prim needs a min-heap of crossing edges. Both are O(E log E) / O(E log V). MST minimizes total weight of a connecting tree, not pairwise distances—do not confuse with shortest paths.",
-   "boils": "Pipe crews crowd the Map Room tar smell, laying the cheapest all-connected network among six houses A to F. Buying a separate direct pipe from the faucet-city to every house wastes money before anyone compares crossings. Pip colours each connected group as one district and lines pipes up cheapest first: 1, 2, 3, 4, and 5. A pipe is laid only when its ends wear different colours, instantly merging them; a pipe joining one colour to itself would form a loop and is hurled aside. The cheapest pipe crossing from any district to the outside is safe, because every all-connected network must cross that boundary somewhere, and swapping its dearer crossing for this one keeps everything linked for less. Five laid pipes, one per merger, connect all six houses. A virtual faucet-city turns each well price into a direct pipe, so a house chooses a well at 3 or a joining pipe at 2 by the same cheapest-crossing rule.",
+   "md": "### How it works\n1. **Kruskal:** sort edges; for each `(w, u, v)`: if `union(u, v)` succeeds, add w; stop at n − 1 edges.\n2. **Prim (heap):** start at any node; heap of `(w, v)`; pop the cheapest edge to an unvisited node, add it, push its edges.\n3. **Prim (dense, O(V²)):** keep the best connection cost for each node and pick the minimum by scanning — ideal for complete graphs (all points).\n4. **Virtual node:** \"build a well here or connect by pipe\" → add node 0 with an edge of the well cost to every house.\n\n### Why it works\nCut property: for any division of nodes into two sides, the cheapest edge crossing it is in some MST; both algorithms only ever add such edges.\n\n### Cost\nKruskal O(E log E); Prim O(E log V) with a heap, O(V²) dense.\n\n### Watch out\n- If fewer than n − 1 edges get added, the graph is disconnected.\n- MST minimises the total, not the distance between two specific nodes.\n- The maximum edge on the MST path is the minimum possible bottleneck between two nodes.",
+   "boils": "A minimum spanning tree connects every node using the cheapest total edge weight, without cycles. Kruskal's algorithm sorts edges by weight and adds each one if it joins two different groups (checked with union-find), stopping after n − 1 edges. Prim's algorithm grows one tree from a start node, always adding the cheapest edge that reaches a new node. Both are safe because the cheapest edge crossing any split of the nodes always belongs to some minimum spanning tree. Example: points (0,0), (2,2), (3,10) with Manhattan costs: 4 + 9 = 13.",
    "story": "Like connecting houses with pipes at minimum total cost: always add the cheapest edge that joins two separate components.",
    "when": [
     "You need to connect all nodes with minimum total edge weight.",
@@ -1047,14 +1437,14 @@
      "why": "Virtual source turns well choice into an MST edge decision."
     }
    ],
-   "cue": "Cheapest all-connected network → lay cheapest pipe joining separate groups.",
+   "cue": "Connect all nodes with minimum total weight → MST (Kruskal + DSU, or Prim).",
    "keys": [
     "MST",
     "Kruskal",
     "Prim",
     "virtual node"
    ],
-   "mnemonic": "Shortest pipes merge colours; same-colour pipes get hurled aside.",
+   "mnemonic": "Build cheapest bridges first; skip any that closes a loop.",
    "proof": "Cut property: for any cut (S, V\\S), the minimum-weight edge crossing the cut is safe to add to the MST—there exists an MST containing it. Kruskal considers edges in increasing weight and adds one iff it joins two different components; each added edge is the lightest crossing the cut between its component and the rest, so it is safe. Prim grows one tree and always adds the cheapest edge crossing from the tree to outside, equally safe. After V-1 additions the result is a tree connecting all vertices with minimum total weight. The virtual-source trick turns 'well vs pipe' into an MST edge choice.",
    "edges": [
     "Disconnected graph: no spanning tree exists; MST undefined—detect via fewer than V-1 edges added.",
@@ -1072,7 +1462,32 @@
      "a": "When choosing between a direct cost (well) and connection costs (pipes)."
     }
    ],
-   "palace": "Pip watches pipe crews in the tar-smelling Map Room, ropes creaking and frozen brass valves stinging bare fingers. Cheapest pipes line up shortest-first; Pip lays a pipe only when its ends live in different colour districts, instantly merging colours. Same-colour pipes are hurled aside — they make loops, not connections — until every city shares one colour after exactly V−1 pipes. A giant faucet-city offers well-prices as direct pipes. Greed turns to triumph as the parcel glows at sunrise."
+   "palace": "Station 12 — the bridge-building budget. The city must connect every island with bridges at the lowest total price. The planner lays out all bridge quotes from cheapest to dearest and builds each one only if it joins two islands not yet connected; any bridge that would close a loop is thrown away. Rule: connect everything at minimum total cost → MST (Kruskal or Prim).",
+   "subpatterns": [
+    {
+     "name": "Kruskal with union-find",
+     "idea": "Sort edges, add if it joins two groups.",
+     "core": [
+      "Kruskal's Algorithm",
+      "Connecting Cities With Minimum Cost"
+     ]
+    },
+    {
+     "name": "Prim on dense graphs",
+     "idea": "Grow one tree; scan or heap for the cheapest new edge.",
+     "core": [
+      "Min Cost to Connect All Points",
+      "Prim's Algorithm"
+     ]
+    },
+    {
+     "name": "Virtual node modelling",
+     "idea": "Turn a per-node cost into an edge to a super node.",
+     "core": [
+      "Optimize Water Distribution in a Village"
+     ]
+    }
+   ]
   },
   {
    "id": "H13",
@@ -1089,8 +1504,8 @@
     "Critical Connections (bridge cousin)",
     "Reachability in condensation"
    ],
-   "md": "Kosaraju: DFS finish order, reverse graph, DFS in reverse-finish order → each tree is an SCC. Tarjan: one DFS with discovery/low-link values and an on-stack set; low[u] == disc[u] pops an SCC. Condensation (SCCs as nodes) is a DAG → DP on it.\n\n**Invariant:** low-link = earliest discovery reachable from u by tree edges down its subtree, then at most one back edge to a vertex still on the stack (finished vertices in other SCCs do not count).\n\n**Classroom notes:** SCCs partition a directed graph into maximal mutually reachable sets. Kosaraju needs two DFS passes (original then reversed) plus finish order; Tarjan does it in one pass with an explicit stack and low-link values. The condensation (SCCs as nodes) is always a DAG, enabling DP over components. Both run in O(V+E): each vertex and edge is processed a constant number of times. Kosaraju's order works because the latest-finishing vertex lies in a sink SCC of the reversed graph, so the reversed DFS from it cannot leave that SCC and returns exactly one component.",
-   "boils": "Pip stamps finish numbers on the one-way streets of the wall map, bitter ink thudding under the stamp. Checking all twenty ordered reachability questions among five districts by hand repeats the same walks until sunrise. Take a mutual circle A-B-C-A, a road D into A, and lonely E. Pip first wanders the original arrows and stamps each district when its whole dive ends, finishing C, then B, then A, then D, then E. Pip flips every arrow and, starting from the last-stamped unvisited pin, walks reversed streets: E stands alone, D stands alone because the only reversed road touching D points into D and none leads out, and A then walks the reversed circle through C and B. Latest-finishing pins peel off sink circles in the reversed map first, so each reversed walk is exactly one mutual-reachability circle. Squashing that circle to one dot leaves dots flowing one way with no returning streets.",
+   "md": "### How it works\n1. **Kosaraju:** DFS on G, push nodes on finish; reverse G; pop nodes and DFS on the reversed graph from each unvisited one, labelling a component.\n2. **Tarjan:** DFS assigning `disc[u]`; `low[u]` = smallest disc reachable via the subtree and one back edge to a node still on the stack; when `low[u] == disc[u]`, pop the stack down to u as one SCC.\n3. **Condensation:** build a DAG of components; sources (in-degree 0) and sinks answer \"who can reach everyone\" questions.\n4. **Out-degree-1 graphs:** every component is one cycle plus trees hanging into it.\n\n### Why it works\nThe node finishing last lies in a source component; in the reversed graph that component is a sink, so the DFS from it cannot leave it.\n\n### Cost\nO(V + E) time and space.\n\n### Watch out\n- Use iterative DFS for large graphs.\n- In Tarjan, only nodes still on the stack may lower `low`.",
+   "boils": "In a directed graph, a strongly connected component (SCC) is a group of nodes that can all reach each other. Collapsing each SCC into one node turns the graph into a DAG, where topological ideas apply. Kosaraju's method: DFS once to record finishing order, reverse every edge, then DFS again in reverse finishing order — each tree of the second pass is one SCC. Tarjan's method does it in one DFS with 'low-link' values. Example: 0 → 1 → 2 → 0 and 2 → 3 gives SCCs {0, 1, 2} and {3}.",
    "story": "Like friend circles where everyone can reach everyone: compress each circle to one dot, then connections between circles have no cycles.",
    "when": [
     "Graph is directed.",
@@ -1133,14 +1548,14 @@
      "why": "Each second-pass tree is one SCC; track its size."
     }
    ],
-   "cue": "Directed groups reaching both ways → squash each circle flat.",
+   "cue": "Groups where all nodes reach each other (directed) → SCCs, then condense to a DAG.",
    "keys": [
     "strongly connected",
     "Kosaraju",
     "Tarjan",
     "condensation DAG"
    ],
-   "mnemonic": "Reversed-arrow walks squash mutual circles into single dots.",
+   "mnemonic": "Drive once, flip the signs, drive again in reverse finishing order.",
    "proof": "Kosaraju: the first DFS records vertices in order of finishing time. In the reversed graph, a DFS started from the vertex with the latest finish time cannot leave its SCC, because any edge leaving the SCC would have been explored and would have produced a later finish time in the source SCC—contradiction. Thus each second-pass tree is exactly one SCC. Tarjan's single-pass version uses discovery time and low-link (earliest discovery reachable via subtree plus one back/cross edge to a vertex on the stack); a vertex whose low equals its discovery is an SCC root, and popping the stack yields that SCC. Condensing SCCs yields a DAG.",
    "edges": [
     "Single vertex with no edges: it is its own SCC.",
@@ -1158,7 +1573,30 @@
      "a": "One SCC per DFS tree."
     }
    ],
-   "palace": "Pip stamps finish numbers on one-way wall-map streets; ink smells bitter, the stamp thuds like a tiny drum, and cold rubber bites Pip's palm. First Pip wanders every directed road, noting finish order. Then arrows flip backwards and Pip walks in reverse finish order: each fresh walk stays inside one squawking circle where everyone reaches everyone both ways. Pip squashes each circle flat into a single dot; dots flow only one-way, never looping. Relief squeaks from the parcel as sunrise ticks away."
+   "palace": "Station 13 — the one-way street gangs. In a city of one-way streets, gangs are groups of blocks where everyone can drive to everyone else. A detective drives the whole city once noting when each block was finished, then flips every one-way sign and drives again in reverse finishing order — each drive now stays inside exactly one gang. Rule: mutually reachable groups in a directed graph → SCC (Kosaraju / Tarjan).",
+   "subpatterns": [
+    {
+     "name": "Find the SCCs",
+     "idea": "Kosaraju (two passes) or Tarjan (low-link).",
+     "core": [
+      "Kosaraju's Algorithm"
+     ]
+    },
+    {
+     "name": "Cycles in functional graphs",
+     "idea": "Each component is one cycle with trees feeding into it.",
+     "core": [
+      "Maximum Employees to Be Invited to a Meeting"
+     ]
+    },
+    {
+     "name": "Sources of the condensed DAG",
+     "idea": "A unique node with in-degree 0 can reach everyone.",
+     "core": [
+      "Find Champion II"
+     ]
+    }
+   ]
   },
   {
    "id": "H14",
@@ -1175,8 +1613,8 @@
     "Articulation Points",
     "Min Steps to Disconnect Graph"
    ],
-   "md": "Tarjan low-link: edge (u,v) is a bridge iff low[v] > disc[u] (no back edge from v's subtree reaches u or above). Articulation: non-root u with a child v where low[v] ≥ disc[u]; root with ≥ 2 DFS children. Skip the parent edge correctly (by edge id for multigraphs).\n\n**Invariant:** low[v] > disc[u] ⇔ removing (u,v) separates v's subtree.\n\n**Classroom notes:** The low-link invariant is low[v] = min(disc[v], min low[child], min disc[w] for back edge v->w). Bridge condition low[v] > disc[u] and articulation condition low[v] >= disc[u] differ by strictness: a back edge reaching exactly u keeps connectivity for bridges (>) but not for articulation (>=, because u itself can still be removed). Handle multigraphs by edge id.",
-   "boils": "Pip walks the wall map deep-first, chalking discovery numbers 1, 2, 3, 4 on districts 1, 2, 3, and 4. Guessing which road looks flimsy from a distance cannot tell a genuine shortcut from a decorative loop drawn on the map. Each district also whispers its earliest reachable number (its low-link) through tree roads downward plus one shortcut back. Try a triangle among 1, 2, and 3, with a tail road from 3 to lonely 4: district 4 reaches only number 4, never its parent 3 or above, so Pip saws road 3-4 and the city splits. In the triangle, district 3 reaches number 1 through the closing road, so no triangle road is a bridge. Removing hub 3 strands 4 exactly because 4 reaches only 4, at least 3; a root district needs two dive branches before its removal strands anyone. Numbered rope tags make Pip ignore only the arrived-on rope, so a second parallel rope counts as a real shortcut.",
+   "md": "### How it works\n1. DFS(u, parent edge): `disc[u] = low[u] = timer`.\n2. For each edge to v: if unvisited, DFS(v), then `low[u] = min(low[u], low[v])`; **bridge** if `low[v] > disc[u]`; **articulation** (non-root) if `low[v] >= disc[u]`.\n3. Visited v that is not the parent edge: `low[u] = min(low[u], disc[v])`.\n4. The root is an articulation point when it has two or more DFS children.\n\n### Why it works\n`low[v] > disc[u]` means nothing below v can reach u or any ancestor without the edge (u, v), so removing it cuts them off; with `>=`, u itself is the only way through.\n\n### Cost\nO(V + E) time and space.\n\n### Watch out\n- Skip the parent **edge** (by id) rather than the parent node when parallel edges exist.\n- Bridges use `>`, articulation points use `>=`.",
+   "boils": "A bridge is an edge whose removal disconnects the graph; an articulation point is such a node. Run one DFS that gives each node a discovery time `disc` and a `low` value: the earliest discovery time reachable from its subtree using at most one back edge. If a child's `low` is greater than the parent's `disc`, the child's subtree has no other way back, so the edge is a bridge. Example: in a triangle 0–1–2 with an extra edge 1–3, only 1–3 is a bridge, and node 1 is an articulation point.",
    "story": "Like a bridge whose removal splits a city in two: check if any subtree has no back edge reaching above.",
    "when": [
     "You need edges or nodes whose removal disconnects the graph.",
@@ -1219,14 +1657,14 @@
      "why": "Articulation points split the graph when removed."
     }
    ],
-   "cue": "One removal splits city → hunt roads with no shortcut back.",
+   "cue": "Edges/nodes whose removal disconnects → Tarjan low-link (bridges >, articulation >=).",
    "keys": [
     "bridges",
     "articulation points",
     "low-link",
     "Tarjan"
    ],
-   "mnemonic": "Sawn roads strand child districts; hub districts collapse when lifted.",
+   "mnemonic": "If the neighbourhood can't sneak back earlier, its bridge is critical.",
    "proof": "In Tarjan DFS, disc[u] is discovery time and low[u] is the earliest discovery reachable from u's subtree using tree edges plus at most one back edge. An edge (u,v) (tree edge) is a bridge iff low[v] > disc[u]: v's subtree has no back edge reaching u or above, so removing (u,v) separates it. A non-root u is an articulation point iff some child v has low[v] >= disc[u]; the root is one iff it has at least 2 DFS children. In multigraphs the parent edge must be skipped by edge id, not by vertex, otherwise parallel edges are misclassified.",
    "edges": [
     "Multigraph with parallel edges between u and v: neither is a bridge; skip parent edge by id, not by vertex.",
@@ -1244,7 +1682,25 @@
      "a": "When it has at least 2 DFS children."
     }
    ],
-   "palace": "Pip walks the wall map deep-first, chalk numbers screeching in frosty, iron-smelling air. Each district whispers the earliest number reachable by one shortcut back. If a child cannot reach its parent's number or earlier, Pip saws that road: removing it splits the city in two. A hub whose child reaches only the hub itself — never above — collapses when removed; a root with two deep branches collapses too. Numbered rope tags keep parent ropes from faking shortcuts. Panic! Sunrise snaps closer."
+   "palace": "Station 14 — the city's fragile bridges. An inspector walks the city once with a stopwatch, noting when each district is reached and the earliest-timed district each neighbourhood can sneak back to. If a neighbourhood's earliest sneak-back is still later than the district it hangs from, the single bridge between them is critical. Rule: critical edges or nodes → DFS with disc/low times.",
+   "subpatterns": [
+    {
+     "name": "Bridges (critical edges)",
+     "idea": "low[child] > disc[parent].",
+     "core": [
+      "Critical Connections in a Network",
+      "Find Bridges in a Graph"
+     ]
+    },
+    {
+     "name": "Articulation points",
+     "idea": "low[child] >= disc[node]; root needs two children.",
+     "core": [
+      "Articulation Points",
+      "Articulation Point in a Graph"
+     ]
+    }
+   ]
   },
   {
    "id": "H15",
@@ -1262,8 +1718,8 @@
     "Valid Arrangement of Pairs",
     "Cracking the Safe (de Bruijn variant)"
    ],
-   "md": "Directed Euler path exists iff degree balance (all equal except start (+1) and end (−1)) AND every vertex with nonzero degree lies in a single weakly connected component of the underlying undirected graph. Hierholzer: DFS consuming edges (pop from adjacency), append node on the way OUT; reverse the result. Lexicographic itinerary: sort adjacency descending and pop from the end.\n\n**Invariant:** post-order append records nodes after all their outgoing edges are used.\n\n**Classroom notes:** Hierholzer's post-order append records a vertex only after all its outgoing edges are consumed, so reversing yields a valid Euler trail. Degree balance (start +1, end -1, rest 0) plus weak connectivity of the vertices with nonzero degree is necessary and sufficient for directed graphs; balance alone is not sufficient, since two disjoint balanced cycles cannot be traversed in one trail. For undirected graphs, balance means even degrees except at most two odd-degree vertices. Traversal complexity is O(V+E) with adjacency as stacks; sorting edges for a lexicographically smallest itinerary adds a sorting factor (the itinerary example is O(E log E)).",
-   "boils": "Ticket stubs smell of petrol over the wall map, and Pip must spend five directed tickets exactly once: JFK to A, A to B, B to JFK, JFK to C, and C to JFK. Grabbing tickets greedily can strand Pip at a city whose remaining tickets belong to a loop she can no longer enter in the written order. Pip first counts arrows at every city and checks that all ticket cities form one connected cluster: start city JFK spills one extra arrow out, every other city balances in against out, and two balanced loops on separate islands could never form one trip. Pip then keeps a stack of entered cities, pushes each arrival, pops and writes a city only when no unused ticket leaves it, and resumes from the new stack top. Writing on exit splices each small loop into the larger route, and flipping the written list gives JFK, C, JFK, A, B, JFK. Sorting each city's tickets so the smallest pops first makes the flipped route the lexicographically smallest complete itinerary.",
+   "md": "### How it works\n1. Build `adj[u]` lists; for lexicographic order, sort each list in reverse and pop from the end.\n2. Find the start: the node with out − in = 1, or any node with edges.\n3. `dfs(u)`: while `adj[u]`: `dfs(adj[u].pop())`; then append u to `route`.\n4. Answer = `route` reversed (check it has E + 1 nodes).\n\n### Why it works\nA node is appended only after all its outgoing edges are used, so dead ends land at the end of the route and side loops are spliced in correctly when the list is reversed.\n\n### Cost\nO(E log E) with sorting, O(V + E) otherwise.\n\n### Watch out\n- Use an iterative stack version for long routes.\n- Degree balance alone is not enough — the edges must be connected.\n- Undirected Euler path: 0 or 2 odd-degree nodes.",
+   "boils": "An Eulerian path uses every edge exactly once (an itinerary that uses every ticket). It exists in a directed graph when every node has equal in- and out-degree except possibly a start (one extra out) and an end (one extra in), and all edges are connected. Hierholzer's algorithm walks edges from the start, removing each used edge; when a node has no edges left, it is added to the route. Reversing that list gives the path. Example: tickets JFK→SFO, SFO→ATL, ATL→JFK, JFK→ATL: a valid itinerary uses all four.",
    "story": "Like using every road exactly once on a trip: possible only if every city has an even number of roads, except the start and end cities.",
    "when": [
     "You must use every edge exactly once.",
@@ -1306,14 +1762,14 @@
      "why": "Pairs form edges; Eulerian path arranges them end-to-end."
     }
    ],
-   "cue": "Use every ticket once → balance degrees, walk, record backwards.",
+   "cue": "Use every edge exactly once → Eulerian path (Hierholzer).",
    "keys": [
     "Eulerian path",
     "Hierholzer",
     "degree balance",
     "itinerary"
    ],
-   "mnemonic": "Trapped postal cities get written down; flipped list flies perfectly.",
+   "mnemonic": "Write the stop when you run out of tickets; read the box backwards.",
    "proof": "A directed Euler path uses every edge once. Degree balance is necessary: every intermediate vertex has equal in/out degree; the start has one more out than in, the end one more in than out. It is also sufficient (Euler's theorem). Hierholzer's algorithm removes cycles greedily: DFS consumes edges and appends a vertex when it has no outgoing edges left; reversing gives an Euler trail because each maximal cycle is spliced into the trail at the vertex where it was entered. Lexicographic order is achieved by sorting adjacency descending and popping from the end.",
    "edges": [
     "Degree imbalance beyond start/end: no Euler path exists.",
@@ -1331,7 +1787,23 @@
      "a": "Nodes are recorded on exit after all outgoing edges are used."
     }
    ],
-   "palace": "Pip counts arrows at every wall-map city, ticket stubs smelling of petrol while scissors squeak and icy paper bites Pip's fingers. Balance must sing: start city spills one extra arrow out, end city soaks one extra in, all others perfectly even. Then Pip walks, pops each ticket from the city's stack, and writes the city down only when trapped with no exits left. Flipping that backwards list gives the route using every ticket once. Relief floods Pip as the parcel glows against sunrise."
+   "palace": "Station 15 — the ticket-punching tour. A courier must use every bus ticket exactly once. Each time the courier reaches a stop with no unused tickets, the stop is written on a card and dropped in a box. When the tour is over, reading the box from the bottom up gives the route. Rule: use every edge once → Hierholzer, record on exit, reverse.",
+   "subpatterns": [
+    {
+     "name": "Use every edge once (itinerary)",
+     "idea": "Hierholzer: append on exit, reverse.",
+     "core": [
+      "Reconstruct Itinerary"
+     ]
+    },
+    {
+     "name": "Chain pairs end to end",
+     "idea": "Pairs are edges; start at the node with out − in = 1.",
+     "core": [
+      "Valid Arrangement of Pairs"
+     ]
+    }
+   ]
   },
   {
    "id": "H16",
@@ -1349,8 +1821,8 @@
     "Assignment problems",
     "Project selection / closure (flow)"
    ],
-   "md": "Recognize the shape: two sides with compatibility edges, maximize pairs → augmenting-path matching (Kuhn) or Hopcroft–Karp. 'Select items with prerequisites, maximize profit' → min-cut closure. Rare in interviews; know the reduction and the library-level algorithm names, implement only if asked.\n\n**Invariant:** augmenting path flips matched/unmatched edges, increasing matching by exactly 1.\n\n**Classroom notes:** This is awareness-level: recognize the shape (two sides plus compatibility, or selection with prerequisites) and the library algorithms (Kuhn/Hopcroft-Karp for matching, Dinic for flow, Hungarian for assignment, min-cut for closure). Implement only when asked. Augmenting-path (Berge) and max-flow min-cut theorems are the correctness foundations.",
-   "boils": "Pip chalks two rows on the wall map, workers on the left and jobs on the right, with sour chalk dust in the air. Greedy assignment fails here: worker 1 grabs job a, worker 2 has no other job, and worker 3 takes c, leaving only two pairs although three exist. Compatibility strings run from worker 1 to jobs a and b, from worker 2 to a, and from worker 3 to b and c. Pip sends unmatched worker 2 hunting a swap chain (an alternating path of free and taken strings): worker 2 claims a, displaced worker 1 slides to free job b, and flipping the chain keeps worker 1 matched while adding worker 2, growing pairs from one to two. Worker 3 then takes c for three pairs. Seen-job chalk marks stop each hunt from circling, and when no free worker can reach a free job, any larger matching would expose such a chain, so the matching is maximum. Prerequisite projects become neighbouring pins joined by uncuttable wires, settled by a cheapest partition cut.",
+   "md": "### How it works\n1. **Kuhn (maximum matching):** for each left node u, run `try(u)` with a fresh `seen` set: for each right neighbour v not seen, mark it; if v is free or `try(match[v])` succeeds, set `match[v] = u` and return True.\n2. **Assignment (max total weight):** for n ≤ about 15, bitmask DP over used right nodes (E9); otherwise Hungarian O(n³).\n3. **Recognise flow problems:** \"maximum disjoint paths\", \"minimum cut\", \"project selection with prerequisites\" → max-flow / min-cut (Dinic, Edmonds–Karp).\n\n### Why it works\nBerge's theorem: a matching is maximum exactly when no augmenting path exists, and each successful search adds one augmenting path.\n\n### Cost\nKuhn O(V · E); Hopcroft–Karp O(E√V); Hungarian O(n³).\n\n### Watch out\n- A perfect matching needs both sides of equal size.\n- Greedy matching is not optimal in general (only for special structures like sorted intervals).",
+   "boils": "Bipartite matching pairs items from two sides (workers and jobs, students and seats) along allowed edges, as many pairs as possible. Kuhn's algorithm tries to match each left node; if its preferred partner is taken, it tries to re-route that partner's current match to another free option (an augmenting path). Weighted versions (best total score) are the assignment problem, solved with the Hungarian algorithm or, for small n, bitmask DP. In interviews, recognise the shape and know the names; implementations are rarely required.",
    "story": "Like matching workers to jobs by compatibility: find largest set of non-overlapping pairs.",
    "when": [
     "Two sides with compatibility edges; maximize pairs.",
@@ -1379,31 +1851,31 @@
      "why": "Augmenting paths flip matched and unmatched edges to grow matching."
     },
     {
-     "title": "Is Perfect Matching Possible",
+     "title": "Can Every Left Node Be Matched?",
      "difficulty": "Medium",
-     "ask": "Determine if every node on the left can be matched to a distinct node on the right.",
+     "ask": "Given a bipartite graph, decide whether every node on the left can be matched to its own distinct node on the right (a left-saturating matching).",
      "walk": [
-      "Run Kuhn matching.",
-      "Perfect matching exists iff matching size equals size of left side (and left <= right).",
-      "Same augmenting path idea.",
-      "Invariant: matching size never exceeds min of the two side sizes."
+      "If the left side has more nodes than the right, some left node must stay unmatched: answer no.",
+      "Run Kuhn's augmenting-path search from every left node.",
+      "The answer is yes exactly when the maximum matching size equals the number of left nodes.",
+      "A perfect matching (every node on both sides matched) additionally needs both sides to be the same size."
      ],
-     "code": "def hasPerfectMatching(adj, nL, nR):\n    if nL > nR:\n        return False\n    matchR = [-1] * nR\n    def tryK(u, seen):\n        for v in adj[u]:\n            if not seen[v]:\n                seen[v] = True\n                if matchR[v] == -1 or tryK(matchR[v], seen):\n                    matchR[v] = u\n                    return True\n        return False\n    matched = 0\n    for u in range(nL):\n        seen = [False] * nR\n        if tryK(u, seen):\n            matched += 1\n    return matched == nL\n",
+     "code": "def canMatchAllLeft(adj, nL, nR):\n    if nL > nR:\n        return False                      # more left nodes than right partners\n    matchR = [-1] * nR\n    def tryK(u, seen):\n        for v in adj[u]:\n            if not seen[v]:\n                seen[v] = True\n                if matchR[v] == -1 or tryK(matchR[v], seen):\n                    matchR[v] = u\n                    return True\n        return False\n    matched = 0\n    for u in range(nL):\n        seen = [False] * nR\n        if tryK(u, seen):\n            matched += 1\n    return matched == nL                  # perfect matching would also need nL == nR",
      "complexity": "O(V*E) time, O(V) space",
-     "why": "Perfect matching is a maximum matching covering all left nodes."
+     "why": "A left-saturating matching is a maximum matching of size nL; it is a perfect matching only when nL == nR."
     }
    ],
-   "cue": "Workers to jobs, most pairs → try swap chains that grow matches.",
+   "cue": "Pair two groups maximally (or with best total weight) → bipartite matching / assignment.",
    "keys": [
     "bipartite matching",
     "Kuhn",
     "augmenting path",
     "min-cut"
    ],
-   "mnemonic": "Chalk worker chains bump job to job; flipping grows pairs by one.",
+   "mnemonic": "Ask the taken partner's dancer to switch; a chain of switches adds a pair.",
    "proof": "Kuhn's algorithm finds an augmenting path (alternating matched and unmatched edges) from an unmatched left vertex; flipping it increases the matching by exactly one. By Berge's theorem, a matching is maximum iff no augmenting path exists, so trying augmenting paths for every left vertex yields a maximum matching. Project selection with prerequisites reduces to min-cut: include a project iff its profit is positive after considering closure constraints.",
    "edges": [
-    "Left side larger than right side: perfect matching impossible; maximum is at most right side size.",
+    "Left side larger than right side: no matching can cover every left node; the maximum is at most the right side size.",
     "No compatibility edges: matching is 0.",
     "Disconnected bipartite graph: matching computed per component; total is the sum.",
     "Flow with negative capacities: invalid input; min-cut reductions assume non-negative profits."
@@ -1418,7 +1890,23 @@
      "a": "When matching size equals the left side size."
     }
    ],
-   "palace": "Pip chalk-screeches two rows on the wall map — workers left, jobs right — chalk dust tasting sour, bells clanking, and icy chalk snapping in Pip's fingers. Each worker hunts a swap chain: grab a free job, or bump its worker onward until the chain ends at a free job. Flipping the whole chain leaves everyone matched and grows pairs by exactly one. When no left-behind worker finds such a chain, matching is maximum. Embarrassment vanishes into triumph as the parcel glows over sunrise."
+   "palace": "Station 16 — the city dance hall. Every guest on the left wall wants a partner from the right wall. When a guest's favourite partner is taken, the guest politely asks whether that partner's current dancer could switch to someone else free; if a chain of switches works, everyone gains a partner. Rule: pair two sides maximally → augmenting paths (matching); weighted → assignment.",
+   "subpatterns": [
+    {
+     "name": "Maximum bipartite matching",
+     "idea": "Augmenting paths (Kuhn).",
+     "core": [
+      "Maximum Number of Accepted Invitations"
+     ]
+    },
+    {
+     "name": "Assignment with weights",
+     "idea": "Bitmask DP for small n, Hungarian otherwise.",
+     "core": [
+      "Maximum Compatibility Score Sum"
+     ]
+    }
+   ]
   }
  ]
 }

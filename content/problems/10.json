@@ -45,7 +45,7 @@
   "name": "Letter Combinations of a Phone Number",
   "url": "https://www.educative.io/courses/grokking-coding-interview/letter-combinations-of-a-phone-number",
   "difficulty": "Medium",
-  "ask": "Given a string of digits 2-9, return all letter strings formed by choosing one letter per digit according to a phone keypad mapping. Digits with no letters (0 or 1) contribute nothing, yielding an empty result.",
+  "ask": "Given a string of digits 2-9, return all letter strings formed by choosing one letter per digit according to a phone keypad mapping. An empty input string returns an empty list.",
   "concepts": [
    "product of choices",
    "backtracking",
@@ -59,7 +59,7 @@
    "Each digit contributes a small set of options and you need one choice per digit, so think product-of-choices rather than subsets of one set.",
    "Build the string position by position; when the current string reaches the input length, record a copy."
   ],
-  "pitfall": "Treating the result as a set of subsets and deduplicating, or mishandling inputs containing 0 or 1 which map to no letters."
+  "pitfall": "Treating the result as a set of subsets and deduplicating, or returning [\"\"] instead of [] for an empty input."
  },
  {
   "name": "Generate Parentheses",

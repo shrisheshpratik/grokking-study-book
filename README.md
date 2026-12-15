@@ -4,6 +4,14 @@ Goal: a hostable, dark-mode, highly visual single-file HTML study book that teac
 ALL theory before problem practice, organized around a **Pattern Atlas of ~105
 patterns/subpatterns** (user goal: memorize 50-100 patterns covering any interview question).
 
+## How to read it (lean path)
+1. **Foundations** — complexity & constraints, choosing a data structure (one "when to use what" table + costs), recursion, pattern recognition.
+2. **113 pattern chapters** (Atlas A–J), each self-contained and built from the ground up: the idea in plain words with a tiny example →
+   recognition cues → *How it works / Why it works / Cost / Watch out* → **sub-patterns table** (every variant + the core questions that drill it) →
+   worked examples (all code tested against brute force) → memory-palace station.
+3. **Core ladder** per chapter — every sub-pattern is guaranteed to have at least one core question (checked by the build data, see below).
+   Course modules are optional deep dives; extended practice is for patterns that still feel shaky.
+
 ## Layers
 - L0 Foundations: complexity, Python DS cheatsheet, recursion, recognition meta-rules
 - L1 Pattern Atlas: 10 families (A-J), ~105 patterns; each = trigger + idea + Python template + complexity + classics
@@ -46,3 +54,19 @@ patterns/subpatterns** (user goal: memorize 50-100 patterns covering any intervi
 - [x] Per-pattern minimum question ladders (scripts/build_ladders.mjs): Blind75+NeetCode150 frequency-joined, Easy→Hard ramps, 594 core slots + 396 extended (content/ladder-map.json), rendered as numbered Core ladder in each chapter
 - [x] Memory-drill content for all 111 patterns (cue/keys/mnemonic/proof/selfcheck) + Memory gym: SRS review queue (1/3/7/14/30d from read dates), pattern quiz, Anki TSV export (scripts/engine/app.js)
 - [x] Interactive-diagram overlap fixes (halo text, trimmed edges, side labels, staggered pointer marks, dynamic cell fonts, padded viewBox)
+- [x] Content review + lean rewrite (Dec 2026): all 113 chapters rewritten in plain, ground-up language with a fixed
+      *How / Why / Cost / Watch out* structure; 483 sub-patterns, each drilled by ≥ 1 core-ladder question (885 core questions labelled);
+      new patterns A21 (Stack: matching, parsing & evaluation) and A22 (Matrix traversal & in-place transforms);
+      C4 (serve the best available item) and F6 (regret heap) separated; concept errors fixed (E6 games, E13 direction, F5 Huffman depth,
+      F6 ladders, J5 jug condition, …); ~170 misfiled or basic questions re-homed; 14 missing classics added as guides;
+      4 wrong LeetCode links fixed and the title matcher made word-order aware; memory-palace stations rewritten as
+      place → action → rule scenes; Complexity and Data-structure foundations rewritten lean with when-to-use tables.
+
+## Tests
+Every worked example, template and foundations snippet is executed against brute-force references:
+```
+python3 -I scripts/tests/extract_snippets.py .
+python3 -I scripts/tests/test_atlas.py scripts/tests/srcs.json
+python3 -I scripts/tests/test_modules.py scripts/tests/srcs.json scripts/tests/msrcs.json
+```
+Expected: all atlas snippets pass (A7's template is pseudocode and is skipped) and all module/foundation snippets pass.

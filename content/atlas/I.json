@@ -22,8 +22,8 @@
     "Isomorphic Strings",
     "Word Pattern"
    ],
-   "md": "One pass storing what you'll need LATER: two sum stores value→index of seen elements and queries target−x; grouping uses a canonical signature (sorted string or count tuple) as key. Isomorphic = two bijection maps checked simultaneously.\n\n**Invariant:** map contains exactly the processed prefix's information.\n\n**Classroom notes:** Amortized cost: hash map operations are expected O(1) when load factor alpha = n/m stays bounded; resizing (doubling m when alpha crosses a threshold like 0.75) costs O(n) occasionally but amortizes to O(1) per insert over a sequence. Collision handling: chaining keeps collisions in per-slot lists; with independent uniform hashing each chain has expected length alpha, so search is Theta(1+alpha). Composition invariant: the map must hold exactly the processed prefix's information - no stale keys, no missing updates - otherwise the partner lookup fails.",
-   "boils": "Pip tends the coat-check on parcel night while one hundred numbered coats wait: two numbers must add to the glow target 18. The naive (first-try) way pairs every coat with every other, forcing 4,950 pair checks before sunrise, coat by coat. Pip instead keeps a ticket notebook that jumps straight to a coat's page from its number (a lookup table mapping number to ticket). For each new coat, Pip computes 18 minus its number and asks the notebook for that partner before hanging anything. Coat 7 arrives needing 11, finds no ticket, and Pip writes ticket 7. Coat 11 arrives needing 7, finds ticket 7 at once, and both coats leap out as the winning pair. Asking before writing stops a coat partnering itself. One hundred coats now cost one hundred glances, and anagram coats carrying the same sorted-letter ticket share one folder.",
+   "md": "### How it works\n1. **Complement lookup:** `seen = {}`; for each x: if `target − x in seen` → answer; then `seen[x] = i`.\n2. **Counting:** `Counter(s)`; compare counters, or subtract and check for negatives.\n3. **Grouping:** `groups[signature(x)].append(x)`.\n4. **Bijection:** two maps (a → b and b → a) must stay consistent (isomorphic strings, word pattern).\n5. **Design:** nested maps or map + list when you need counts per key and order (frequency stack).\n\n### Why it works\nEach lookup asks \"did a partner/duplicate appear earlier?\" in O(1), and every pair is checked when its second element is reached, so one pass covers all pairs.\n\n### Cost\nO(n) average time, O(n) space (O(n·k log k) for grouping by sorted strings of length k).\n\n### Watch out\n- Store after checking, so an element does not pair with itself.\n- Lists cannot be dict keys — use tuples or strings.\n- Worst-case O(n) per operation exists in theory (all keys collide); interview answers assume average O(1).",
+   "boils": "A hash map stores key → value pairs with O(1) average lookup. The core trick is to remember what you will need later in one pass. Two Sum: for each number x, ask whether target − x was already seen (store value → index). Counting: build a frequency map to compare strings or find the most common item. Grouping: use a canonical signature (sorted letters, or a 26-count tuple) as the key so all anagrams land in the same bucket. Example: Two Sum [2, 7, 11], target 9: at 7 we find 9 − 7 = 2 already stored at index 0.",
    "story": "Like a coat-check ticket: you hand over an item now and get a number back later, without searching the whole cloakroom.",
    "when": [
     "Answer depends on something seen earlier.",
@@ -68,15 +68,15 @@
      "why": "Grouping by a shared signature is the same map-key idea: store what you need to match later."
     }
    ],
-   "cue": "Partner needed later? → write it in the ticket notebook.",
+   "cue": "Pairs, counts or groups by key → hash map (store what you need later, check before inserting).",
    "keys": [
     "hash map",
     "count",
     "signature",
     "one pass"
    ],
-   "mnemonic": "Ticketed coats high-five partners; anagram coats share one folder.",
-   "palace": "Pip slams each coat's value and ticket number into the ticket notebook, which clanks and smells of hot ink and lemon polish. When a new coat arrives, Pip instantly asks for target-minus-this; if its partner was ticketed, that earlier coat leaps out; no rummaging. Anagram coats sharing one sorted-letter ticket get filed in the same folder. Absurdly, matched coats high-five. Pip grins as the parcel glows; sunrise ticks louder.",
+   "mnemonic": "One drawer per name; check the partner's drawer before filing yours.",
+   "palace": "Station 1 — the coat-check counter. The clerk hands each arriving coat a ticket and files it in an instant-lookup drawer by name. When a guest asks 'is my partner already here?', the clerk checks one drawer. Coats of the same style go into the same labelled bin. Rule: 'have I seen the complement / how many of each?' → hash map in one pass.",
    "proof": "A hash map gives expected O(1) lookup/insert under independent uniform hashing: with n items and m slots, load factor alpha = n/m, expected chain length is alpha, so each operation is Theta(1+alpha); keeping alpha bounded (resize when full) keeps it Theta(1). The counting contract holds because the map stores exactly the processed prefix's information: every item seen is recorded once, so a later item's partner is found by one lookup instead of scanning all earlier items. Invariant: map == information of processed prefix; nothing is double-counted or dropped.",
    "edges": [
     "Empty input -> empty groups / no pair (return [] / False).",
@@ -92,6 +92,58 @@
     {
      "q": "Why is grouping anagrams one pass?",
      "a": "Each word is placed into a bucket keyed by its sorted letters."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Complement lookup",
+     "idea": "Store seen values; look up target − x.",
+     "core": [
+      "Two Sum",
+      "4Sum II",
+      "Count Pairs That Form a Complete Day I"
+     ]
+    },
+    {
+     "name": "Frequency comparison",
+     "idea": "Count, then compare or subtract counts.",
+     "core": [
+      "Valid Anagram",
+      "Ransom Note",
+      "Check Whether Two Strings are Almost Equivalent"
+     ]
+    },
+    {
+     "name": "Group by a signature",
+     "idea": "Sorted letters or count tuples as the key.",
+     "core": [
+      "Group Anagrams"
+     ]
+    },
+    {
+     "name": "Consistent mappings",
+     "idea": "Two maps must agree in both directions.",
+     "core": [
+      "Isomorphic Strings"
+     ]
+    },
+    {
+     "name": "Counts that drive a decision",
+     "idea": "Use frequencies to find first unique, pairs, palindrome length.",
+     "core": [
+      "First Non-Repeating Character",
+      "Longest Palindrome",
+      "Roman to Integer"
+     ]
+    },
+    {
+     "name": "Designing with maps",
+     "idea": "Implement or combine maps for counts per key and order.",
+     "core": [
+      "Design HashMap",
+      "Detect Squares",
+      "Maximum Frequency Stack"
+     ]
     }
    ]
   },
@@ -113,8 +165,8 @@
     "Intersection of Two Arrays",
     "Happy Number"
    ],
-   "md": "Set = O(1) membership. Longest consecutive: only start counting at sequence HEADS (x−1 absent) → each element visited once, O(n) total despite the inner while. Happy number: seen-set cycle detection (or Floyd A4).\n\n**Invariant:** set == exactly the elements/visited states seen so far.\n\n**Classroom notes:** Amortized O(1): set membership is hash-map membership; bounded load factor keeps expected O(1), with the same resize amortization. Collision handling: identical to chaining - all keys hashing to one slot collapse to a linked list, degrading to O(n) per op; universal hashing keeps collision probability <= 1/m between any two keys. Composition invariant: the set must equal exactly the elements/visited states seen so far; inserting a duplicate must be idempotent so existence checks stay truthful.",
-   "boils": "Pip stamps RETURNED pages at the coat-check as one hundred guests stream past, and the question keeps changing: has this exact coat number appeared before? Scanning the whole stamp ledger for every guest costs up to 4,950 rechecks, one guest against all earlier guests, while the queue spills into the Archive. Pip notices the trick: nobody asks where a coat appeared or how often — only yes or no. So the notebook keeps a single page per number (a set of keys), and Pip glances at that one page. Coat 4 arrives, page blank, Pip stamps it; coat 4 returns later, page stamped, and the duplicate alarm squeals instantly. For number runs, Pip refuses middles: with coats 100, 4, 200, 1, 3, 2 stamped, only coat 1 starts a march because stamp 0 stays blank, and Pip steps 1, 2, 3, 4 while each next stamp exists. Every coat gets stamped once, so one hundred coats cost one hundred glances, not thousands.",
+   "md": "### How it works\n1. **Duplicates:** add items one by one; an item already present is a duplicate.\n2. **Membership / set algebra:** `a & b`, `a | b`, `a − b`.\n3. **Run heads:** only start a walk at x when `x − 1` is not in the set.\n4. **Validation with several sets:** one set per row, column and box (Sudoku).\n5. **Seen states:** store remainders, positions or configurations to detect repetition.\n6. **All length-k substrings:** add each window to a set and compare its size with the number required.\n\n### Why it works\nSet lookups are O(1) on average, and starting walks only at run heads means each element belongs to exactly one walk.\n\n### Cost\nO(n) average time, O(n) space.\n\n### Watch out\n- Iterate over the set (not the list with duplicates) when walking runs.\n- Use frozensets or tuples for composite keys.\n- A sorted approach (O(n log n)) is sometimes simpler and uses O(1) extra space.",
+   "boils": "A hash set answers 'have I seen this before?' in O(1). It removes duplicates, checks membership, and remembers visited states so loops are detected. Longest Consecutive Sequence uses it cleverly: put all numbers in a set and only start counting at numbers whose predecessor is missing (the start of a run), so each number is walked once. Example: [100, 4, 200, 1, 3, 2]: runs start at 100, 200 and 1; the run from 1 reaches 4 → length 4.",
    "story": "Like a notebook of last-seen pages: you mark a page once, then a quick glance tells you if you already visited it.",
    "when": [
     "You only need to know if something exists, not how many.",
@@ -159,15 +211,15 @@
      "why": "Set membership lets you find sequence heads and walk each run once."
     }
    ],
-   "cue": "Repeat or run? → stamp seen pages, start only at heads.",
+   "cue": "Existence, duplicates, visited states → hash set (run heads for consecutive sequences).",
    "keys": [
     "set",
     "membership",
     "visited",
     "cycle"
    ],
-   "mnemonic": "Stamped pages sprout guards; only unstamped predecessors start runs.",
-   "palace": "Pip stamps a page-mark for every coat seen; the stamp thuds, smells of bitter ink, and squeals 'Seen!' when a duplicate or cycle returns. For number runs, Pip refuses middles: only a coat whose predecessor is unstamped starts counting, then marches upward while each next number exists. Absurdly, every stamped page sprouts a tiny guard. Pip exhales, each page walked once, as sunrise ticks.",
+   "mnemonic": "Instant guest list; start counting chains only at the first house.",
+   "palace": "Station 2 — the guest list at the gate. A bouncer holds a guest list that answers 'is this name on it?' instantly. Twins are turned away, and to find the longest chain of consecutive house numbers the bouncer only starts counting at a guest whose neighbour-number is missing. Rule: seen before? / membership → hash set.",
    "proof": "A hash set is a hash map with no value, so membership is the same expected O(1) under uniform hashing with bounded load factor. The existence contract holds because the set contains exactly the elements seen so far, so 'have I met this before?' is one lookup. Invariant: set == elements/visited states seen so far; each element is inserted at most once, so duplicates are detected on the second encounter. For longest consecutive, only sequence heads (x-1 absent) start a walk, so each element is visited at most twice total, giving O(n) despite the inner loop.",
    "edges": [
     "Empty array -> longest consecutive = 0, contains duplicate = False.",
@@ -183,6 +235,55 @@
     {
      "q": "What does the set hold in Contains Duplicate?",
      "a": "Every value seen so far."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Duplicate detection",
+     "idea": "An item already in the set is a duplicate.",
+     "core": [
+      "Contains Duplicate",
+      "Check If N and Its Double Exist",
+      "Remove Duplicates from an Unsorted Array"
+     ]
+    },
+    {
+     "name": "Runs and sequences",
+     "idea": "Start walking only from run heads.",
+     "core": [
+      "Longest Square Streak in an Array"
+     ]
+    },
+    {
+     "name": "Set intersection and membership",
+     "idea": "Intersect or test membership in O(1).",
+     "core": [
+      "Intersection of Two Arrays",
+      "Count Number of Pairs With Absolute Difference K"
+     ]
+    },
+    {
+     "name": "Validation with several sets",
+     "idea": "Separate sets per row, column and box.",
+     "core": [
+      "Valid Sudoku",
+      "Unique Rows in Boolean Matrix"
+     ]
+    },
+    {
+     "name": "Seen states and coverage",
+     "idea": "Remember remainders or windows to detect repeats or completeness.",
+     "core": [
+      "Smallest Integer Divisible by K",
+      "Check If a String Contains All Binary Codes of Size K"
+     ]
+    },
+    {
+     "name": "Components via membership",
+     "idea": "Count runs of consecutive members.",
+     "core": [
+      "Linked List Components"
+     ]
     }
    ]
   },
@@ -203,8 +304,8 @@
     "Shortest Word Distance I/II/III",
     "First Unique Character in a String"
    ],
-   "md": "Store the LAST index (or last k indices) per key instead of counts. Duplicate-within-k: compare i − last[x] ≤ k before overwriting. Word distance: sweep updating two last-seen pointers, answer = min gap. Sometimes a queue of recent indices is the right shape (III).\n\n**Invariant:** last[x] = most recent position of x before the current index.\n\n**Classroom notes:** Amortized O(1) per update/lookup with bounded load factor and occasional resize. Collision handling: keys collide into chains; storing only the last index per key keeps each chain node's payload small (one integer), but traversal still costs Theta(chain length) — Theta(n) per operation in the worst case when all keys collide (CLRS §11.2); the O(1) claim is only the expected cost with bounded load factor. Composition invariant: last[x] must be the most recent position strictly before the current index; stale entries (not overwritten) would make distance checks use an old, non-minimal gap.",
-   "boils": "Pip runs the red-coat rail where the same coat may return again and again, and the rule pays only when a repeat lands within k=3 places of its last visit. Keeping every visit ticket and scanning back through the rail for each arrival turns four coats [1, 2, 3, 1] into a search through the whole history, and a hundred coats into thousands of shuffles. Pip notices the newest visit always wins: any older ticket for the same coat sits farther from every future arrival than the newest ticket does, so older tickets can never produce the smaller gap. Pip therefore clips one last-seen bookmark (the latest position) per distinct coat, measures now minus bookmark before replacing it, then rips the old clip off and clips only the newest. At places 0, 1, 2, 3 the coats 1, 2, 3, 1 give 3 minus 0 equals 3, inside the limit, so the alarm rings; the same two-bookmark trick measures the closest gap between two named words. One bookmark per coat keeps the rail lean and each check instant.",
+   "md": "### How it works\n1. `last = {}`; for each index i with value x: use `last.get(x)`; then `last[x] = i`.\n2. **Closest repeat:** `i − last[x]` when x was seen.\n3. **Span per value:** store first and last index plus a count (degree of an array).\n4. **Contribution counting:** a character contributes to every substring that starts after its previous occurrence and ends at or after i: `(i − last[c]) · (n − i)`.\n5. **Remainder → position:** repeating decimals repeat when a remainder repeats.\n6. **Prefix state → first index:** longest substring whose state (mask, balance) repeats.\n\n### Why it works\nThe most recent occurrence is the only one that can give the smallest gap, and first/last occurrences bound every occurrence in between.\n\n### Cost\nO(n) time, O(k) space for k distinct keys.\n\n### Watch out\n- Update `last[x]` after using it.\n- For \"within distance k\" problems, a fixed window set (A6) also works.\n- Initialise previous positions to −1 for contribution formulas.",
+   "boils": "Sometimes what matters is not how many times a value appeared, but where it last (or first) appeared. Store `last[value] = index` while scanning: the distance to the previous occurrence, the span of all occurrences, or 'how many substrings contain this character for the first time' all follow from it. Example: minimum distance between two equal cards in [3, 4, 2, 3, 4, 7]: at the second 3 (index 3) the last 3 was at 0 → 3 + 1 cards; at the second 4, distance 3 + 1 as well → answer 4.",
    "story": "Like a VIP list with a bouncer: only the most recent visit time is kept, so you can check if someone came back within the allowed window.",
    "when": [
     "The answer depends on distance between equal items.",
@@ -249,15 +350,15 @@
      "why": "Two last-seen pointers turn a distance question into one pass."
     }
    ],
-   "cue": "Twins close together? → move the last-seen bookmark, measure gap.",
+   "cue": "Distance or span between equal values → map value → last/first index.",
    "keys": [
     "last index",
     "distance",
     "window",
     "position"
    ],
-   "mnemonic": "Screaming last-seen bookmark parachutes off; newest clip measures gap.",
-   "palace": "Pip clips a last-seen bookmark onto each guest's newest visit; the clip squeaks, reeks of vinegar, and scratches the ticket rail. When the same coat returns, Pip measures now minus bookmark: gap within the limit? Alarm! Then Pip rips the old bookmark off and clips only the newest, so stale visits never win. Absurdly, the discarded bookmark parachutes away screaming. Pip sweats with relief as sunrise ticks.",
+   "mnemonic": "Log the last sighting; subtract, then overwrite.",
+   "palace": "Station 3 — the logbook of last sightings. A clerk keeps one line per coat colour: 'last seen at minute 12'. Each time a colour reappears, the clerk subtracts to get the gap, then overwrites the line. Rule: gaps, spans or contributions between equal values → map of last (or first) index.",
    "proof": "Storing only the last index per key keeps the structure O(k) space for k distinct keys and expected O(1) per update/lookup under uniform hashing. The contract holds because the latest position is the only one that can form the smallest future gap: any earlier position is dominated by the later one for nearest-neighbor distance, so overwriting is safe. Invariant: last[x] = most recent position of x before current index; after processing index i, all last entries refer to positions < i.",
    "edges": [
     "k = 0 (window 0): every pair is 'too far' -> always False / no nearby duplicate.",
@@ -273,6 +374,39 @@
     {
      "q": "Why store only the last index?",
      "a": "The latest position is the only one that can form the smallest gap next."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Closest repeat",
+     "idea": "Distance to the last index of the same value.",
+     "core": [
+      "Minimum Consecutive Cards to Pick Up",
+      "Minimum Distance Between Three Equal Elements II"
+     ]
+    },
+    {
+     "name": "Span of a value",
+     "idea": "First index, last index and count.",
+     "core": [
+      "Degree of an Array"
+     ]
+    },
+    {
+     "name": "Contribution through previous occurrence",
+     "idea": "Each character counts for substrings after its last occurrence.",
+     "core": [
+      "Total Appeal of a String",
+      "Count Unique Characters of All Substrings of a String"
+     ]
+    },
+    {
+     "name": "State → first index",
+     "idea": "A repeated remainder or mask marks a cycle or a balanced substring.",
+     "core": [
+      "Fraction to Recurring Decimal",
+      "Find Longest Awesome Substring"
+     ]
     }
    ]
   },
@@ -292,12 +426,12 @@
     "LFU Cache",
     "Design In-Memory File System (cousin)"
    ],
-   "md": "LRU = hash map key→node + doubly linked list in recency order; get/put move node to front; evict tail. Python shortcut: OrderedDict.move_to_end / popitem(last=False). LFU adds freq buckets: map freq→DLL of keys, min_freq pointer; O(1) by jumping between bucket lists.\n\n**Invariant:** list order == recency (LRU) or (freq, recency) buckets (LFU); map and list always agree.\n\n**Classroom notes:** Amortization: map and list operations are O(1) worst-case for the list (pointer rewiring) plus expected O(1) for the map; LFU bucket jumps are O(1) by moving a node one list, so no frequency scan ever. Collision handling: the hash map component faces the same chaining/uniform-hashing assumptions; the list component is collision-free by construction (nodes addressed by pointer). Composition invariant: the map and the recency/frequency structure must agree on the same key set at all times - a node removed from the list but left in the map (or vice versa) breaks eviction and lookup together.",
+   "md": "### How it works\n1. **LRU:** `map[key] = node`; doubly linked list with dummy head/tail; `get` moves the node to the front; `put` inserts at the front and, if over capacity, removes `tail.prev` and its map entry.\n2. **Python shortcut:** `OrderedDict` with `move_to_end(key)` and `popitem(last=False)`.\n3. **LFU:** `key → (value, freq)`, `freq → OrderedDict of keys`, and `min_freq`; on access move the key to `freq + 1`; when inserting a new key set `min_freq = 1`; evict the oldest key in `min_freq`.\n\n### Why it works\nThe map finds the node, and the linked list's order is exactly recency (or recency within each frequency), so every operation touches O(1) nodes.\n\n### Cost\nO(1) per operation, O(capacity) space.\n\n### Watch out\n- Keep the map and the list in sync on every update and eviction.\n- Updating an existing key also counts as a use.\n- Capacity 0: every put is a no-op.",
    "template": {
     "title": "LRU with OrderedDict",
     "src": "from collections import OrderedDict\nclass LRUCache:\n    def __init__(self, cap):\n        self.cap = cap\n        self.d = OrderedDict()\n    def get(self, k):\n        if k not in self.d:\n            return -1\n        self.d.move_to_end(k)\n        return self.d[k]\n    def put(self, k, v):\n        if k in self.d:\n            self.d.move_to_end(k)\n        self.d[k] = v\n        if len(self.d) > self.cap:\n            self.d.popitem(last=False)"
    },
-   "boils": "Pip runs the newest-first shelf behind the coat-check, capacity three coats, where every grab and every hanging must stay instant even as thousands of coats pass through the week. A plain chain forces Pip to shuffle along link after link reordering coats by hand on every grab, and the queue of parcel hunters grows by the minute. Pip notices two jobs need two tools: the ticket notebook jumps straight to a coat by number, while a hook-chain (linked list where each coat holds its neighbours) keeps the grab order. On a grab, Pip yanks that coat to the front hook; on a hanging, Pip clips the new coat at the front and, when a fourth coat overflows the shelf of three, launches the stalest tail coat into the foam pit. Sequence: hang A, B, C, grab A to the front, hang D — B now sits at the tail and launches. For LFU (least frequently used), coats climb frequency hooks with each grab and the coldest hook's oldest coat launches instead. Notebook and chain always agree, so every operation touches one page and a few hooks.",
+   "boils": "An LRU (least recently used) cache needs O(1) lookup and O(1) 'move to most recent' and 'evict the oldest'. A hash map gives the lookup; a doubly linked list keeps the usage order, where any node can be unlinked in O(1) because it knows both neighbours. On get or put, move the node to the front; when over capacity, remove the node at the back. LFU (least frequently used) adds a list per frequency and a pointer to the minimum frequency. Example: capacity 2: put 1, put 2, get 1, put 3 → evicts 2.",
    "story": "Like a shelf where the most recently used book moves to the front and the oldest unused book is removed from the back.",
    "when": [
     "A design asks for get and put that are immediate, no matter how big the data grows.",
@@ -342,15 +476,15 @@
      "why": "Frequency buckets keep the eviction choice O(1) while honoring the policy."
     }
    ],
-   "cue": "Full cache, instant ops? → newest-first shelf, evict stalest back.",
+   "cue": "Cache with eviction in O(1) → hash map + doubly linked list (LFU: frequency buckets).",
    "keys": [
     "cache",
     "eviction",
     "recency",
     "instant ops"
    ],
-   "mnemonic": "Notebook-and-chain shelf yanks used coats front, launches stalest back.",
-   "palace": "Pip yanks each used coat to the front of the newest-first shelf; velvet squeaks, smells of mothballs, and the chain clinks. Ticket notebook and chain always agree, so get and put stay instant. Shelf full? The stalest tail coat launches screaming into a foam pit. Absurdly, often-grabbed coats climb frequency hooks, and the coldest hook's oldest coat gets evicted. Pip cheers as sunrise ticks.",
+   "mnemonic": "Touched coats jump to the front; the back coat drops off when full.",
+   "palace": "Station 4 — the coat rack with a conveyor. Coats hang on a conveyor: every time a coat is touched it is moved to the front hook; when the rack is full, the coat at the very back drops into the lost-and-found. A ticket drawer finds any coat instantly. Rule: O(1) get/put with eviction → hash map + doubly linked list.",
    "proof": "LRU: hash map key->node gives expected O(1) lookup; doubly linked list gives O(1) move-to-front and tail eviction; together every get/put is O(1) worst-case for the list plus expected O(1) for the map, provided map and list stay in sync. LFU: add frequency buckets (map freq->DLL) and a min_freq pointer; each access moves a node one bucket up in O(1), and eviction pops the front of the min bucket in O(1); no scan over frequencies needed. Composition invariant: map and list/buckets always agree on the same key set, and recency/frequency order matches the policy. Capacity 0 must short-circuit (no storage).",
    "edges": [
     "capacity = 0 (or negative): put is a no-op; get always -1.",
@@ -366,6 +500,30 @@
     {
      "q": "Which item is evicted when full?",
      "a": "The least recently used item."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "LRU cache",
+     "idea": "Map + doubly linked list (or OrderedDict).",
+     "core": [
+      "LRU Cache",
+      "Implement LRU Cache"
+     ]
+    },
+    {
+     "name": "LFU cache",
+     "idea": "Frequency buckets with a min_freq pointer.",
+     "core": [
+      "LFU Cache"
+     ]
+    },
+    {
+     "name": "Simulating a replacement policy",
+     "idea": "Count misses while maintaining LRU order.",
+     "core": [
+      "Page Faults with LRU Replacement"
+     ]
     }
    ]
   },
@@ -385,8 +543,8 @@
     "Random Pick with Blacklist",
     "Random Flip Matrix"
    ],
-   "md": "Array holds values (uniform index pick); map value→index. Delete = swap target with LAST element, fix the moved element's map entry, pop. Duplicates variant: map value→set of indices. Blacklist: remap blacklisted ids into the tail range.\n\n**Invariant:** array[map[v]] == v for every live v; array prefix = live elements.\n\n**Classroom notes:** Amortization: array append/pop are O(1) amortized (dynamic array doubling); map ops expected O(1) with bounded load factor; the swap-delete is deterministic O(1), no amortization needed beyond the array. Collision handling: only the map component collides; the array is index-addressed, so random pick has no collision case. Composition invariant: array[map[v]] == v for every live v and live elements occupy the prefix [0, size); breaking this (e.g., forgetting to update the moved element's index) corrupts both delete and random pick.",
-   "boils": "Pip parks coats on a numbered rack at the lucky-dip barrel, one hundred slots deep, and customers demand three instant tricks: hang a coat, remove a numbered coat by number, and pull a uniformly random coat (every slot equally likely). Naive removal from slot 2 leaves a hole, so Pip must drag coats 3 through 100 one slot forward, rewriting 98 tickets, just to close one gap. Pip notices nobody cares which slot a coat occupies — only that every live coat keeps a findable slot and occupies the packed front of the rack. So the notebook maps each coat number to its slot (value to index), and Pip swaps the victim with the coat in the last slot, rewrites that coat's ticket to the freed slot, then pops the empty tail. Rack [10, 20, 30, 40], remove 20: coat 40 somersaults into slot 2, ticket 40 now reads 2, tail pops — [10, 40, 30] — and a spin lands on each slot with probability one-third. Three moves replace ninety-eight.",
+   "md": "### How it works\n1. `vals = []`, `pos = {}`.\n2. **Insert:** if absent, `pos[x] = len(vals)`; append.\n3. **Remove:** `i = pos[x]`; `last = vals[−1]`; `vals[i] = last`; `pos[last] = i`; pop; delete `pos[x]`.\n4. **Random:** `random.choice(vals)`.\n5. **Duplicates allowed:** `pos[x]` is a set of indices.\n6. **Blacklist:** remap each blacklisted number below the cut-off to an allowed number above it.\n\n### Why it works\nThe array always holds exactly the live values in positions 0..size−1, and the map always says where each one is, so every operation touches O(1) entries.\n\n### Cost\nO(1) average per operation, O(n) space.\n\n### Watch out\n- Update the moved element's index before popping (and handle removing the last element itself).\n- In the duplicates version, remove an arbitrary index from the set of x and fix the moved value's set.",
+   "boils": "To insert, delete and pick a uniformly random element in O(1), store values in an array (random index picks are O(1)) and keep a map value → index. Deleting from the middle of an array is slow, so swap the element with the last one, update the moved element's index in the map, and pop the end. Example: values [5, 9, 7], delete 9: move 7 into slot 1, set index[7] = 1, pop → [5, 7].",
    "story": "Like a numbered coat rack where you swap a removed coat with the last one so every slot stays filled and pickable.",
    "when": [
     "Uniform random selection is required.",
@@ -431,15 +589,15 @@
      "why": "Remapping the small blacklisted slots into the tail keeps pick O(1)."
     }
    ],
-   "cue": "Insert/delete/random instantly? → swap the victim with the last slot.",
+   "cue": "Insert/delete/getRandom in O(1) → array + map, swap-delete with the last element.",
    "keys": [
     "random",
     "array",
     "map",
     "swap delete"
    ],
-   "mnemonic": "Last-slot coat somersaults into holes; lucky-dip barrel spins fairly.",
-   "palace": "Pip parks coats in numbered slots; the rack clanks, smells of hot metal, and the ticket notebook records each coat's slot. Deleting a middle coat? The coat in the last slot somersaults into its hole, its ticket frantically rewritten, then the empty tail pops off; no holes! Pip spins the lucky-dip barrel for a uniformly random slot. Absurdly, coats applaud. Sunrise ticks as Pip dances onward.",
+   "mnemonic": "Move the last ticket into the hole, fix its notebook line, shorten the row.",
+   "palace": "Station 5 — the raffle drum. Raffle tickets sit in numbered slots so the host can draw a random slot instantly; a notebook says which slot holds each name. To remove a ticket, the host moves the last ticket into its slot, corrects that ticket's notebook line, and shortens the row. Rule: O(1) insert/delete/random → array + index map, swap with last.",
    "proof": "Array gives O(1) uniform random pick by index; hash map value->index gives O(1) membership and location. Delete swaps target with last element and fixes the moved element's map entry, keeping the live prefix contiguous, so no holes and pick stays O(1). Contract holds because array[map[v]] == v for every live v and live elements occupy array[0..size-1]. Expected O(1) for map ops under uniform hashing with bounded load factor; array ops are deterministic O(1). Duplicates variant: map value->set of indices, removing one index keeps the rest.",
    "edges": [
     "Empty set: get_random is undefined (guard or raise).",
@@ -455,6 +613,29 @@
     {
      "q": "What does the map store?",
      "a": "Each value's index in the array."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Set with O(1) random",
+     "idea": "Array + value → index, swap-delete.",
+     "core": [
+      "Insert Delete GetRandom O(1)"
+     ]
+    },
+    {
+     "name": "Duplicates allowed",
+     "idea": "Value → set of indices.",
+     "core": [
+      "Insert Delete GetRandom O(1) - Duplicates allowed"
+     ]
+    },
+    {
+     "name": "Random pick avoiding a blacklist",
+     "idea": "Remap blacklisted low numbers to allowed high numbers.",
+     "core": [
+      "Random Pick with Blacklist"
+     ]
     }
    ]
   },
@@ -475,8 +656,8 @@
     "Time Based Key-Value Store",
     "Moving Average from Data Stream"
    ],
-   "md": "Timestamped queries = sorted timestamps + binary search (time-based KV: bisect_right − 1). Sliding counters = deque of events, pop expired from front (hit counter, moving average). Rate limiter = map key→last-allowed timestamp.\n\n**Invariant:** deque holds exactly events inside the window; timestamps stay sorted.\n\n**Classroom notes:** Amortization: deque push/pop at both ends is O(1); each event enters and leaves the sliding window once, so n events cost O(n) total -> O(1) amortized per event. Binary search is O(log n) worst-case (not amortized). Collision handling: only the per-key timestamp map (rate limiter) collides; deque and sorted lists are collision-free. Composition invariant: the deque must hold exactly events inside the window with sorted timestamps; an expired event left in front makes counts too high, and an unsorted history breaks bisect.",
-   "boils": "Pip keeps the timestamp ledger (time-stamped notebook) beside the coat-check while parcel hits rain down through the night. Answering 'how many hits in the last 300 seconds?' by rescanning the whole ledger every query costs a thousand glances per question, and old hits for the hit counter keep polluting the count. Pip notices hits arrive in time order and only recent ones matter, so a sliding ribbon (a queue dropping from the front) holds exactly the live window: hits at seconds 10, 50, 320, queried at 330 with window 300 — the second-10 hit crumbles off the front because 330 minus 10 exceeds 300, leaving 50 and 320, count two. For past values, Pip leaves the sorted ledger untouched and halves it (binary search): 'weather' set to sunny at 100 then rain at 300, queried at 250, hops to the newest stamp not after 250 and returns sunny. Each hit enters the ribbon once and crumbles off once, so a thousand hits cost a thousand drops, not a thousand rescans per question.",
+   "md": "### How it works\n1. **Sliding counter:** deque of timestamps (or (time, count) pairs); on each call pop from the front while `front <= now − window`; the answer is the length (or a running sum).\n2. **Moving average:** deque of size k plus a running sum.\n3. **Rate limiter:** `last[key]`; allow when `now − last[key] >= limit`, then update.\n4. **Bounded memory:** a ring buffer of `window` buckets indexed by `time % window`.\n5. **Design trade-offs:** choose which operation is O(1) and which pays more (add vs find).\n\n### Why it works\nTimestamps arrive in order, so expired events are always at the front of the queue; each event enters and leaves once.\n\n### Cost\nO(1) amortised per call, O(window) or O(n) space.\n\n### Watch out\n- Decide whether the window boundary is inclusive.\n- Many hits at the same timestamp: store (time, count) to save memory.",
+   "boils": "Counting events in a time window (hits in the last 5 minutes, messages per 10 seconds, average of the last k values) needs a structure that forgets old events. A queue of timestamps works: append new events at the back and pop expired ones from the front, so each event is added and removed once. A rate limiter only needs the last allowed time per key. Example: hit counter at time 300 with hits at 1, 2, 300: pop 1 and 2 (older than 300 − 300 + 1) → 1 hit.",
    "story": "Like a logbook where old records fall off the page and only the recent ones stay in view.",
    "when": [
     "Queries are tied to timestamps or windows.",
@@ -521,15 +702,15 @@
      "why": "Sorted timestamps plus binary search answer time queries fast."
     }
    ],
-   "cue": "Time-window query? → slide the ledger, drop expired hits.",
+   "cue": "Events in the last T seconds / last k values → queue with expiry (or ring buffer).",
    "keys": [
     "timestamp",
     "window",
     "sliding",
     "binary search"
    ],
-   "mnemonic": "Winged expired pages flutter off; halfway hops find past values.",
-   "palace": "Pip's timestamp ledger rustles, smells of cinnamon and old glue, and gritty ash coats Pip's tongue. Hits land in time order on a sliding ribbon that keeps only the window; expired front pages crumble off and flutter away. For a past value, Pip leaps halfway, then halfway again through the sorted ledger to the newest entry not after the query. Absurdly, stale pages sprout wings. Sunrise ticks; panicked Pip races on.",
+   "mnemonic": "Tokens drop in at the top; old tokens slide out the bottom.",
+   "palace": "Station 6 — the turnstile with a timer. Every visitor drops a timestamped token into a glass tube; tokens older than the window slide out of the bottom automatically. The number of tokens in the tube is the count for the last window. Rule: counts over a recent time window → queue, pop expired from the front.",
    "proof": "Timestamped queries: if timestamps are sorted, binary search finds the last entry <= query in O(log n); set is O(1) amortized by appending in time order. Sliding counters: a deque holds exactly events inside the window; each event is pushed once and popped once, so total O(n) over n events -> O(1) amortized per operation. Rate limiter: one timestamp per key, O(1) expected lookup under uniform hashing. Invariant: deque holds exactly events inside the window; timestamps stay sorted; no expired event remains.",
    "edges": [
     "timestamp query before any set -> return '' / 0.",
@@ -545,6 +726,36 @@
     {
      "q": "What does a hit counter's deque hold?",
      "a": "Exactly the events inside the time window."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Rate limiting",
+     "idea": "Last allowed time per key.",
+     "core": [
+      "Logger Rate Limiter"
+     ]
+    },
+    {
+     "name": "Counting in a time window",
+     "idea": "Queue of timestamps; pop expired ones.",
+     "core": [
+      "Design Hit Counter"
+     ]
+    },
+    {
+     "name": "Moving statistics",
+     "idea": "Deque + running sum.",
+     "core": [
+      "Moving Average from Data Stream"
+     ]
+    },
+    {
+     "name": "Choosing what to precompute",
+     "idea": "Make the frequent operation O(1).",
+     "core": [
+      "Two Sum III - Data structure design"
+     ]
     }
    ]
   },
@@ -566,8 +777,8 @@
     "Peeking Iterator",
     "Zigzag Iterator"
    ],
-   "md": "Lazy evaluation: keep a stack of pending iterators/containers; next() descends until a scalar surfaces. BST iterator = controlled inorder: stack of left spine, advance to right spine on next. Peek = cache one lookahead. The contract is amortized O(1), not worst-case per call.\n\n**Invariant:** stack top always holds the next unexplored source.\n\n**Classroom notes:** Amortization: next() is O(1) amortized because each element is pushed and popped a bounded number of times across the whole traversal, even though one call can descend O(depth). Collision handling: none - iterators are pointer/stack structures, no hashing. Composition invariant: the stack top must always hold the next unexplored source; if a container is popped before its contents are surfaced, items are lost.",
-   "boils": "Pip faces the nested archive behind the coat-check: folders inside folders holding one hundred coats, and customers ask for coats one at a time. Photocopying and flattening the whole archive upfront drags every coat into the open before the first customer hears a single number, burning time and desk space for coats nobody requests yet. Pip notices the top folder always holds the next unexplored coat, so a bookmark stack (pile of open folders, topmost first) suffices: pry only the top folder, push any nested folder onto the stack, pop any folder that runs dry, and surface the first real coat. Archive [[1, [2, 3]], 4]: next surfaces 1, then pries [2, 3] and surfaces 2, then 3, pops both empty folders, and surfaces 4; a peeked coat stays cached on the desk, unconsumed. Each folder opens once and pops once, so one next may pry several folders yet the whole archive costs one open per folder. For shelf-trees, Pip bookmarks the left spine, pops one node, then bookmarks its right child's left spine.",
+   "md": "### How it works\n1. **Nested lists:** stack of iterators; `hasNext` pops exhausted iterators, pushes iterators for inner lists, and stops when the top yields an integer (cache it).\n2. **BST in-order:** push the left spine; `next` pops a node and pushes the left spine of its right child.\n3. **Peeking:** cache the next value; `peek` returns the cache, `next` returns it and refills.\n4. **Round-robin over several lists:** queue of (list, index); pop, emit, push back if items remain.\n\n### Why it works\nThe stack (or queue) always holds exactly the unfinished sources in the right order, so the next item is always at the top.\n\n### Cost\nO(1) amortised per `next` (each item is pushed and popped once); O(depth) or O(h) space.\n\n### Watch out\n- `hasNext` may be called several times in a row — it must not skip items.\n- Do not flatten everything up front if the input is large or infinite.",
+   "boils": "An iterator returns items one at a time (`next`, `hasNext`) without building the whole output first. Keep just enough state to produce the next item: a stack of pending sources (nested lists), a stack of left-spine nodes (BST iterator), or a cached look-ahead item (peeking). Most of the work happens inside `hasNext`, which advances until a real item is ready. Example: flatten [[1, 1], 2, [1, 1]] one integer at a time using a stack of list iterators.",
    "story": "Like reading a book with bookmarks: you only open the next page when asked, not the whole chapter at once.",
    "when": [
     "You must yield items lazily.",
@@ -612,15 +823,15 @@
      "why": "Controlled inorder traversal is the same lazy stack idea."
     }
    ],
-   "cue": "Next on request? → bookmark stack yields one item.",
+   "cue": "next()/hasNext() over a structure → lazy iterator with a stack or cached look-ahead.",
    "keys": [
     "lazy",
     "stack",
     "next",
     "flatten"
    ],
-   "mnemonic": "Bookmark stack pries nested folders; one real coat surfaces.",
-   "palace": "Pip refuses to photocopy the whole nested archive; absurdly, the copier sprouts a hundred arms and squeaks. A bookmark stack trembles on the desk, smelling of dust and glue. On 'next!', Pip pries only the top folder, pushing nested folders and popping empty ones, until one real coat surfaces, while a peeked coat stays cached, unconsumed. For shelf-trees, Pip bookmarks the left spine, pops one, then bookmarks its right child's left spine. Sunrise ticks; delighted Pip hurries on.",
+   "mnemonic": "Open boxes only until the next coat appears.",
+   "palace": "Station 7 — the coat-check carousel. Instead of laying out every coat at once, the attendant keeps a short stack of boxes still to open. When asked for the next coat, the attendant opens boxes until a coat appears and hands it over, leaving the rest closed. Rule: produce items one by one → iterator with a stack of pending sources.",
    "proof": "Lazy iterator: a stack of pending sources keeps O(depth) space instead of O(n) for the flattened result. Each element is pushed and popped a bounded number of times (each container opened once), so next is O(1) amortized even though a single call may descend several levels (worst-case O(depth)). Contract 'produce one item at a time' holds because the stack top always holds the next unexplored source and nothing is materialized until next() is called. Controlled inorder (BST) uses the same amortized argument: each node pushed/popped once.",
    "edges": [
     "Empty nested list -> hasNext False, no crash.",
@@ -636,6 +847,29 @@
     {
      "q": "Why is next instant on average?",
      "a": "Each element is pushed and popped a bounded number of times."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Nested structures",
+     "idea": "Stack of pending iterators; advance in hasNext.",
+     "core": [
+      "Flatten Nested List Iterator"
+     ]
+    },
+    {
+     "name": "Round-robin over sources",
+     "idea": "Queue of sources with their positions.",
+     "core": [
+      "Zigzag Iterator"
+     ]
+    },
+    {
+     "name": "Look-ahead caching",
+     "idea": "Keep the next value ready for peek.",
+     "core": [
+      "Peeking Iterator"
+     ]
     }
    ]
   },
@@ -656,8 +890,8 @@
     "Design Underground System",
     "Time Based Key-Value Store (cousin)"
    ],
-   "md": "Store per-index history of (snap_id, value); get = binary search last snap ≤ query. Underground system: entry map id→(station, time), exit accumulates (total, count) per station pair → average on demand. Versioning = append-only logs + binary search.\n\n**Invariant:** histories sorted by snap id; no mutation of past entries.\n\n**Classroom notes:** Amortization: append is O(1) amortized (dynamic array); binary search get is O(log snaps) worst-case. Collision handling: only the key->history map (if used) collides; histories are append-only lists. Composition invariant: histories must stay sorted by snap id and past entries must never be mutated; an overwrite instead of append destroys old versions, and an unsorted history breaks bisect. Underground: running sums must be updated on every checkOut, never recomputed.",
-   "boils": "Pip photographs coat changes at the coat-check onto dated copies, one stack per hook, because customers constantly ask what a coat looked like at snapshot (version) 0 while Pip keeps changing it. Rewriting the single notebook in place destroys yesterday instantly, and photocopying a hundred-hook wall for every snapshot costs one hundred copies per snap — ten thousand copies across a hundred snaps. Pip notices past copies never need editing: only today's top copy for a changed hook may be rewritten, and every other hook simply keeps its old dated copy. So set writes onto the current day's page (same snapshot overwrites its own top entry, anything else appends), and snap merely ticks the day counter. Hook 0: set 5, snap returns 0, set 6 — now get at snapshot 0 halves the dated stack to the newest copy not after 0 and returns 5, while snapshot 1 returns 6. One hundred snaps cost one counter tick each, old pages stay untouched, and rider averages likewise keep running totals per route instead of every trip.",
+   "md": "### How it works\n1. `history[key] = [(version, value), …]`, appended as changes happen.\n2. `get(key, v)`: `i = bisect_right(history[key], (v, inf)) − 1`; return the value or a default.\n3. Snapshot: return the current counter, then increment it; overwrite the last entry if it has the same version.\n4. Aggregates per key: keep (sum, count) and divide when asked.\n\n### Why it works\nVersions in each history are sorted because time only moves forward, so binary search finds the latest version not after the query.\n\n### Cost\nO(1) per set/snapshot, O(log h) per get (h = history length); space proportional to the number of changes.\n\n### Watch out\n- Never mutate past entries — append.\n- Use bisect_right with a sentinel so equal versions are included.\n- Check-in/check-out designs: store the open trip per id, update the route aggregate on check-out.",
+   "boils": "Versioned data answers 'what was the value at time t (or snapshot s)?'. Store, for each key, a list of (version, value) pairs appended in increasing version order. A query binary-searches the last version ≤ the asked one. Snapshots cost nothing: just increment a counter. Running aggregates (total trip time and count per route) answer averages without storing every event. Example: set(x, 5) at snap 0, set(x, 7) at snap 2; get(x, 1) finds the last version ≤ 1 → 5.",
    "story": "Like a notebook where each page is dated and you flip back to the version from a given day.",
    "when": [
     "Past states must remain readable.",
@@ -702,15 +936,15 @@
      "why": "Accumulating totals per route avoids storing every rider's history."
     }
    ],
-   "cue": "Read an old version? → append dated copies, never rewrite yesterday.",
+   "cue": "Query values at a past version/time → per-key history list + binary search.",
    "keys": [
     "snapshot",
     "version",
     "history",
     "append-only"
    ],
-   "mnemonic": "Rabbit-multiplying dated copies stay sorted; yesterday never gets scribbled.",
-   "palace": "Pip photographs every coat change onto dated copies stacked by index; the camera clicks like a beetle, flashes hot, and reeks of burnt plastic. New snapshots only append; yesterday's copy stays untouched, while a same-day change rewrites only today's top copy. To read an old version, Pip halves the dated stack to the newest copy not after that snapshot. Absurdly, copies multiply like rabbits yet stay sorted. Pip gasps as sunrise ticks.",
+   "mnemonic": "Add a dated photo, never replace; flip by halves to the right date.",
+   "palace": "Station 8 — the archive of coat photos. Every time a coat changes, the archivist adds a dated photo to that coat's album instead of replacing the old one. Asked 'what did the coat look like on day 5?', the archivist flips by halves to the last photo dated on or before day 5. Rule: values at past times → append-only history per key + binary search.",
    "proof": "Versioned structure: append-only per-index histories keep past states readable without mutation; get uses binary search over the sorted snap history in O(log snaps). Contract 'read any past version' holds because histories are sorted by snap id and never mutated, so bisect finds the last entry with snap <= query. Underground system accumulates running totals per station pair in O(1), avoiding per-rider history. Invariant: histories sorted by snap id; no mutation of past entries; stats holds running sums.",
    "edges": [
     "snap before any set -> get returns initial value (0).",
@@ -726,6 +960,23 @@
     {
      "q": "How does get find a past value?",
      "a": "Binary search the history for the last snap <= query."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Per-key history + binary search",
+     "idea": "Append (version, value); bisect the last version ≤ query.",
+     "core": [
+      "Snapshot Array",
+      "Time-Based Key-Value Store"
+     ]
+    },
+    {
+     "name": "Running aggregates per key",
+     "idea": "Keep (sum, count) per route; compute averages on demand.",
+     "core": [
+      "Design Underground System"
+     ]
     }
    ]
   }

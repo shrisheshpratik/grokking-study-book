@@ -20,12 +20,12 @@
     "Last Stone Weight II",
     "Ones and Zeroes"
    ],
-   "md": "dp[i][s] = achievable/optimal using first i items with sum s. Transition: skip item i, or take it (s − w[i]). Roll to 1-D by iterating s **downward** (so each item is used once). Target Sum converts to subset-sum via (total + target)/2. Last Stone II = partition into two near-equal piles.\n\n**Invariant:** dp[s] after item i = answer using items ≤ i only; downward sweep prevents reuse.\n\n**Classroom notes:** State completeness: dp[s] is complete only when it encodes every reachable sum using items processed so far; tracking which items were used is unnecessary because value/weight aggregates suffice for the objective. Loop order: items outer, sums inner downward for 0/1 (each item at most once); reversing to upward turns it into unbounded knapsack. Space rolling: 1-D rolling is valid because dp[i][s] depends only on row i-1; the downward sweep guarantees dp[s-w] is still the previous row's value, so the item is used at most once.",
+   "md": "### How it works\n1. `dp = [False] * (T + 1)`; `dp[0] = True` (or counts: `dp[0] = 1`; best value: `dp = [0] * (T + 1)`).\n2. For each item of weight w (and value v): for `s` from `T` **down** to `w`: `dp[s] |= dp[s − w]` (counts: `+=`; value: `max(dp[s], dp[s − w] + v)`).\n3. Answer: `dp[T]`, or the best `s` with `dp[s]` true.\n- Target Sum (± signs) → subset with sum `(total + target) / 2`.\n- Split into two near-equal groups → largest reachable `s ≤ total / 2`.\n- Two capacities (zeros and ones) → `dp[i][j]`, both loops downward.\n\n### Why it works\n`dp[s]` after processing items 1..i answers the question using only those items. Sweeping `s` downward means `dp[s − w]` still holds the value *before* this item, so each item is used at most once.\n\n### Cost\nO(n · T) time, O(T) space (T = target total).\n\n### Watch out\n- Sweeping upward silently allows reuse (that is E2).\n- Check parity and range first: odd total cannot split evenly; `(total + target)` must be even and non-negative.\n- Large totals with tiny n → meet in the middle or bitmask search instead.",
    "template": {
     "title": "Subset sum feasibility (rolled)",
     "src": "def can_partition(nums):\n    total = sum(nums)\n    if total % 2:\n        return False\n    target = total // 2\n    dp = [False] * (target + 1)\n    dp[0] = True\n    for x in nums:\n        for s in range(target, x - 1, -1):   # DOWNWARD = 0/1\n            dp[s] = dp[s] or dp[s - x]\n    return dp[target]"
    },
-   "boils": "Pip stands at a packing bench in the Suitcase Factory, where every sweater goes in at most once and the bench labels read items-so-far by space-left. The foreman asks whether sweaters weighing 2, 3, and 4 can exactly fill 7 units of space. Pip first tries every bundle: ten items already give 1,024 bundles and twenty items give over a million, so sunrise wins that race. Then Pip sees the cause: a label for the first few sweaters with 7 units free depends only on smaller labels. Leave this sweater and the space stays 7; pack it and the space shrinks by its weight, so Pip only reads labels from earlier sweaters. Pip sweeps the space labels large to small, which keeps those smaller-space labels belonging to the previous sweater, so this sweater cannot pack itself twice. Try it here: skip the 2, pack the 3 and the 4, and the 7-label lights. Each label is stamped once, so the cost is items times space, never every bundle.",
+   "boils": "0/1 knapsack: each item can be taken at most once, and you want to hit or optimise a total (sum, weight, value). Trying all 2ⁿ subsets is too slow, but the only thing that matters about a chosen set is its total, and totals are small numbers. So keep a table `dp[s]` = 'can I make total s' (or 'how many ways', or 'best value') using the items seen so far, and add items one by one. Example: can [1, 5, 11, 5] split into two equal halves? Total 22, so ask for 11: after 1, 5, 11 → 11 is reachable → yes.",
    "story": "Like packing a suitcase: for each item you decide keep or leave, and your best packing for the first i items with some space left depends only on the first i-1 items.",
    "when": [
     "Question asks count-ways or yes/no for reaching an exact sum or target using each item at most once.",
@@ -71,15 +71,15 @@
      "why": "Taking or skipping each item once maps directly to the 0/1 knapsack subset-sum state."
     }
    ],
-   "cue": "Hit exact sum, each once → skip-or-pack the once-only sweater downward.",
+   "cue": "Pick each item at most once to hit/optimise a total → 0/1 knapsack, sweep capacity downward.",
    "keys": [
     "subset sum",
     "0/1",
     "downward",
     "target"
    ],
-   "mnemonic": "Once-only sweater refuses to pack itself twice.",
-   "palace": "Pip hauls a once-only sweater onto a bench labeled items-so-far by space-left, smelling hot cardboard and lemon polish. A zipper screeches as Pip either skips the sweater or packs it and shrinks the space by its weight. Pip sweeps the labels downward, large spaces to small, so the sweater can never pack itself twice. The parcel flares greedily; sunrise ticks louder.",
+   "mnemonic": "Light the pegs from heaviest down; each item lights a peg once.",
+   "palace": "Station 1 — the suitcase bench in the factory. A row of numbered pegs marks every possible weight 0..T. For each new item, a worker walks the pegs from the heaviest down, lighting a peg whenever 'peg minus item weight' was already lit. Walking downward means the item can light each peg only once. Rule: each item at most once to reach a total → dp over totals, sweep down.",
    "proof": "Optimal substructure: for the first i items and capacity s, an optimal solution either excludes item i (answer = dp[i-1][s]) or includes it (answer = dp[i-1][s-w_i] + v_i). The better of the two is optimal because any optimal solution's restriction to the first i-1 items must itself be optimal for that subcapacity; otherwise swapping in a better restriction would improve the whole. Overlapping subproblems: the same (i,s) recurs across many branches. Memoizing fills O(n*target) states. Rolling is valid because dp[i][s] depends only on row i-1, and sweeping s downward ensures dp[s-w_i] still holds row i-1's value when needed, so each item is used at most once.",
    "edges": [
     "empty nums or target 0: dp[0]=True; answer True for target 0, False if target>0 with no items",
@@ -95,6 +95,48 @@
     {
      "q": "Why must the inner sum loop go downward?",
      "a": "Going upward would let the same item be used more than once."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Subset-sum feasibility",
+     "idea": "dp[s] |= dp[s − w], sweeping s downward.",
+     "core": [
+      "Subset Sum",
+      "Partition Equal Subset Sum"
+     ]
+    },
+    {
+     "name": "Count subsets to a total",
+     "idea": "dp[s] += dp[s − w]; sign problems become a subset target.",
+     "core": [
+      "Count Subsets with Sum K",
+      "Count Partitions with Given Difference",
+      "Target Sum"
+     ]
+    },
+    {
+     "name": "Maximise value under a capacity",
+     "idea": "dp[c] = max(dp[c], dp[c − w] + v).",
+     "core": [
+      "0/1 Knapsack",
+      "Maximum Profit From Trading Stocks"
+     ]
+    },
+    {
+     "name": "Two capacities",
+     "idea": "2-D table, both dimensions swept downward.",
+     "core": [
+      "Ones and Zeroes"
+     ]
+    },
+    {
+     "name": "Balance two groups",
+     "idea": "Largest reachable sum ≤ half, or DP over the difference.",
+     "core": [
+      "Last Stone Weight II",
+      "Tallest Billboard"
+     ]
     }
    ]
   },
@@ -115,8 +157,8 @@
     "Combination Sum IV",
     "Rod Cutting"
    ],
-   "md": "Same table as E1 but iterate s **upward** so the same item can be reused within one pass. Coin Change II (count combinations) loops items outer, sums inner; Combination Sum IV (count permutations) loops sums outer, items inner — loop ORDER is the difference between combinations and permutations.\n\n**Invariant:** upward sweep allows dp[s−x] to already include item i this pass.\n\n**Classroom notes:** State completeness: dp[s] must capture the optimum over all multisets of coins summing to s; since coins are reusable, no 'which coins used' dimension is needed. Loop order: coins outer and amounts inner upward counts combinations (each coin's contribution layered); amounts outer and coins inner counts permutations (orderings). Space rolling: a single 1-D array suffices because reuse is intended; upward sweep lets dp[s-c] include the same coin again.",
-   "boils": "Pip works a Suitcase Factory bench beside an endless bin of 1-tokens and 3-tokens, and the foreman wants amount 6 made as cheaply as possible. Pip first grabs handfuls blindly, but unlimited copies mean the handfuls multiply so fast that even small amounts drown in retries. Pip notices what the endless bin guarantees: the bin never empties, so making 7 can end with one extra 3-token laid on a 4 you already know how to make. The smaller amount is settled first precisely because Pip walks the amount labels upward, smallest to largest, and may reuse a coin design inside the same pass. Pip also finishes every use of one coin design before touching the next design, so 1-plus-3 and 3-plus-1 fall into the same labeled box instead of being counted as different bundles. Try the small load: the 6-label settles as two 3-tokens, the fewest possible. Each amount label tries each coin design once, so endless copies cost only amounts times designs.",
+   "md": "### How it works\n1. **Fewest items:** `dp[0] = 0`, others ∞; for `s` in 1..T, for each coin `c ≤ s`: `dp[s] = min(dp[s], dp[s − c] + 1)`.\n2. **Count combinations:** `dp[0] = 1`; `for c in coins: for s in c..T: dp[s] += dp[s − c]`.\n3. **Count ordered sequences:** `for s in 1..T: for c in coins: dp[s] += dp[s − c]`.\n4. **Best value (rod cutting):** `dp[s] = max(dp[s], dp[s − len] + price)`.\n\n### Why it works\nSweeping upward lets `dp[s − c]` already include coin c from the same pass, which is exactly reuse. With coins outside, each combination is counted once in coin order; with totals outside, every ordering is counted separately.\n\n### Cost\nO(n · T) time, O(T) space.\n\n### Watch out\n- Greedy (largest coin first) fails for arbitrary coins: [1, 3, 4] and 6 → greedy 3 coins, optimal 2.\n- Unreachable totals stay ∞ → answer −1.\n- Loop order is the whole difference between Coin Change II and Combination Sum IV.",
+   "boils": "Unbounded knapsack: items (coins, squares, rod lengths) can be used any number of times. Same table over totals as E1, but sweep the total upward, so `dp[s − c]` may already include coin c and reuse it. Two counting questions look alike but differ: combinations (order does not matter) put coins in the outer loop; ordered sequences put totals in the outer loop. Example: fewest coins for 11 with [1, 2, 5]: dp[11] = dp[6] + 1 = dp[1] + 2 = 3 coins (5 + 5 + 1).",
    "story": "Like making change from a register with unlimited coins: to make amount s you can always add one more coin to a smaller amount you already know.",
    "when": [
     "Items or coins can be reused unlimited times.",
@@ -162,15 +204,15 @@
      "why": "Items are reusable and combinations require coins as the outer loop."
     }
    ],
-   "cue": "Unlimited coins to hit sum → sweep upward, reuse the endless coin.",
+   "cue": "Items reusable to reach a total → unbounded knapsack, sweep upward (loop order = combos vs orders).",
    "keys": [
     "unbounded",
     "coins",
     "upward",
     "reuse"
    ],
-   "mnemonic": "Endless coin clones itself jingling up every amount.",
-   "palace": "Pip tips an endless coin onto a bench reeking of hot metal and mint tea, its rim cold and metallic-tasting on Pip's tongue. Pip crawls upward through amounts, building each sum by adding one more endless coin to a smaller sum already packed, reusing the same coin forever. The coin clones into a jingling army, panic tightening Pip's gears, while the parcel glows and sunrise ticks.",
+   "mnemonic": "Stamp totals upward; a coin may come back for another round.",
+   "palace": "Station 2 — the coin press. A press stamps totals 1, 2, 3… in increasing order. For each total it asks every coin: 'if you were the last coin, how good was the rest?', and the rest is already stamped, maybe using that same coin again. Rule: reusable items → sweep totals upward; coins outside for combinations, totals outside for orderings.",
    "proof": "Optimal substructure: for amount s, an optimal solution uses some last coin c, so cost = 1 + optimal(s-c); the minimum over coins c <= s is optimal because the subproblem s-c is independent and its optimum composes. Overlapping subproblems: amount s recurs for many coins. Memoizing fills O(amount) states with O(coins) transitions each. Rolling is valid because dp[s] may reuse dp[s-c] from the same pass (upward sweep), which is exactly what unlimited reuse requires; no separate row is needed.",
    "edges": [
     "amount 0: dp[0]=0 coins / 1 way; impossible amount returns -1 or 0",
@@ -186,6 +228,41 @@
     {
      "q": "How does loop order distinguish combinations from permutations?",
      "a": "Coins outer and sums inner counts combinations; sums outer and coins inner counts permutations."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Fewest items to a total",
+     "idea": "dp[s] = min(dp[s − c] + 1).",
+     "core": [
+      "Coin Change",
+      "Perfect Squares",
+      "Minimum Number of Coins"
+     ]
+    },
+    {
+     "name": "Count combinations",
+     "idea": "Coins in the outer loop.",
+     "core": [
+      "Coin Change II"
+     ]
+    },
+    {
+     "name": "Count ordered sequences",
+     "idea": "Totals in the outer loop.",
+     "core": [
+      "Combination Sum IV",
+      "Number of Dice Rolls With Target Sum"
+     ]
+    },
+    {
+     "name": "Best value with reusable items",
+     "idea": "dp[c] = max(dp[c − w] + v), sweeping upward.",
+     "core": [
+      "Unbounded Knapsack",
+      "Rod Cutting Problem",
+      "Maximum Number of Segments Cut from a Rod"
+     ]
     }
    ]
   },
@@ -208,8 +285,8 @@
     "Interleaving String",
     "Shortest Common Supersequence"
    ],
-   "md": "dp[i][j] = answer for prefixes a[:i], b[:j]. Match → diagonal + 1 (or carry); mismatch → best of drop-a / drop-b (or 1 + min of insert/delete/replace). Every two-sequence alignment problem is this table with different match/mismatch arithmetic.\n\n**Invariant:** dp[i][j] depends only on (i−1,j), (i,j−1), (i−1,j−1) → rolling rows safe.\n\n**Classroom notes:** State completeness: dp[i][j] must be the optimum for the full prefixes a[:i], b[:j]; partial alignment cost without tracking both indices is incomplete. Loop order: increasing i then j ensures the three dependencies (i-1,j), (i,j-1), (i-1,j-1) are final; any order respecting the DAG of dependencies works. Space rolling: rolling to one row is valid because only the previous row and current row's previous cell are read; keep a separate variable for the diagonal.",
-   "boils": "Pip lays two ribbons on a wide Suitcase Factory bench, one ribbon for each word, and must line the words up letter by letter. The foreman asks for the longest shared subsequence hiding in cat and cut. Pip first tries every subsequence of the first ribbon: ten letters already yield 1,024 subsequences to test, and longer ribbons explode from there. Then Pip notices the cause on the bench grid: the label at row i, column j covers only the first i letters of one ribbon and the first j of the other. If those letters match, Pip steps diagonally and keeps both; if they clash, Pip drops a letter from either ribbon, reading the labels above and left, and the diagonal label also offers swapping letters when the job is edit cost. Try it: c matches c, a clashes with u, then t matches t, leaving the shared subsequence ct of length 2 in one grid sweep. A ten-by-ten ribbon pair needs only 121 labels, because every smaller prefix here is already final.",
+   "md": "### How it works\n1. Table of size `(m + 1) × (n + 1)`; row 0 and column 0 are empty prefixes.\n2. **LCS:** match → `dp[i−1][j−1] + 1`; else `max(dp[i−1][j], dp[i][j−1])`.\n3. **Edit distance:** match → `dp[i−1][j−1]`; else `1 + min(insert dp[i][j−1], delete dp[i−1][j], replace dp[i−1][j−1])`; base `dp[i][0] = i`, `dp[0][j] = j`.\n4. **Longest common substring:** match → diagonal + 1, else 0; answer = max cell.\n5. **Pattern matching:** `?`/`.` matches one char; `*` either matches empty (`dp[i][j−1]` for wildcard) or one more char (`dp[i−1][j]`).\n6. **Counting (distinct subsequences):** match → `dp[i−1][j−1] + dp[i−1][j]`, else `dp[i−1][j]`.\n\n### Why it works\nThe last characters either align with each other or one of them is unused; these cases cover every alignment, and each needs only smaller prefixes.\n\n### Cost\nO(m · n) time; O(min(m, n)) space with two rows.\n\n### Watch out\n- Index carefully: `dp[i][j]` uses characters `a[i−1]` and `b[j−1]`.\n- Initialise base rows for patterns (a leading `*` can match empty).\n- Rolling rows loses the path; keep the full table to reconstruct the alignment.",
+   "boils": "Two-sequence problems (common subsequence, edit distance, wildcard matching, interleaving) compare prefixes. Let `dp[i][j]` be the answer for the first i characters of a and the first j of b. Look at the last characters: if they match you usually extend `dp[i−1][j−1]`; if not, you drop a character from one side (or pay for an edit). Every alignment problem is this table with different rules. Example: LCS('abcde', 'ace') = 3 ('ace').",
    "story": "Like comparing two versions of a document line by line: each cell is the best edit cost for the prefixes so far.",
    "when": [
     "Two strings or sequences to compare, align, or transform one into the other.",
@@ -255,15 +332,15 @@
      "why": "Each cell combines insert, delete, replace from three neighbors."
     }
    ],
-   "cue": "Align two strings → match goes diagonal, mismatch drops a ribbon.",
+   "cue": "Two strings/arrays compared → dp[i][j] over prefixes (LCS / edit distance family).",
    "keys": [
     "two sequences",
     "prefixes",
     "match/mismatch",
     "grid"
    ],
-   "mnemonic": "Two ribbons duel diagonally, dropping letters to meet.",
-   "palace": "Pip lays two shoulder ribbons side by side on a bench smelling of warm ink and dusty paper. The ribbons duel loudly, squealing as Pip checks matching letters: a match slides Pip diagonally and adds one, a mismatch forces dropping a letter from either ribbon, always taking the cheaper route. Pip fills only left, above, and diagonal tags, terrified the parcel will dim before sunrise.",
+   "mnemonic": "Only look at the last book on each shelf: match takes the diagonal.",
+   "palace": "Station 3 — the two-shelf matching bench. Two shelves of books face each other across a grid of boxes; box (i, j) holds the best answer for the first i books of one shelf and the first j of the other. A worker checks only the last book on each shelf: matching books take the diagonal box and add one; otherwise the worker copies the better of dropping a book from either shelf. Rule: two sequences → dp over prefixes, decide by the last characters.",
    "proof": "Optimal substructure: for prefixes a[:i], b[:j], if a[i-1]==b[j-1] the optimal alignment ends with a match (diagonal +1); otherwise it ends with a deletion or insertion (1 + min of drop-a/drop-b). Any optimal alignment's restriction to shorter prefixes is optimal for those prefixes, since replacing a suboptimal restriction would not increase total cost. Overlapping subproblems: the (i,j) cell recurs in three neighbors. Rolling is valid because dp[i][j] depends only on row i-1 and the current row's j-1, so two rows (or one row with careful ordering) suffice.",
    "edges": [
     "empty strings: dp[0][j]=j edits, dp[i][0]=i; LCS 0",
@@ -279,6 +356,55 @@
     {
      "q": "Why can you roll this to one row?",
      "a": "Each cell uses only the previous row and the current row's previous cell."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Longest common subsequence and its uses",
+     "idea": "Match → diagonal + 1; else best of dropping one.",
+     "core": [
+      "Longest Common Subsequence",
+      "Delete Operation for Two Strings",
+      "Shortest Common Supersequence",
+      "Longest Repeating Subsequence"
+     ]
+    },
+    {
+     "name": "Common substring (contiguous)",
+     "idea": "Match → diagonal + 1, mismatch → 0.",
+     "core": [
+      "Longest Common Substring",
+      "Maximum Length of Repeated Subarray"
+     ]
+    },
+    {
+     "name": "Edit distance",
+     "idea": "1 + min(insert, delete, replace) on mismatch.",
+     "core": [
+      "Edit Distance"
+     ]
+    },
+    {
+     "name": "Counting matches",
+     "idea": "Match: use it or skip it.",
+     "core": [
+      "Distinct Subsequences"
+     ]
+    },
+    {
+     "name": "Wildcard and regex matching",
+     "idea": "* matches empty or one more character.",
+     "core": [
+      "Wildcard Matching",
+      "Regular Expression Matching"
+     ]
+    },
+    {
+     "name": "Interleaving",
+     "idea": "dp[i][j]: can a[:i] and b[:j] form c[:i+j]?",
+     "core": [
+      "Interleaving String"
+     ]
     }
    ]
   },
@@ -300,8 +426,8 @@
     "Number of Longest Increasing Subsequence",
     "Maximum Sum Increasing Subsequence"
    ],
-   "md": "O(n²): dp[i] = 1 + max(dp[j] for j < i with a[j] < a[i]). O(n log n): tails[k] = smallest possible tail of an increasing subsequence of length k+1; tails is sorted → bisect each x to replace/extend. The tails array is NOT an actual LIS — it only tracks lengths. 2-D variants (envelopes): sort one dimension, LIS on the other (with tie-breaking to prevent illegal nesting).\n\n**Invariant:** tails sorted; len(tails) = LIS length so far.\n\n**Classroom notes:** State completeness: dp[i] must be the best chain ending exactly at i; the tails array tracks only the minimal tail per length, which is sufficient for length but not for reconstruction. Loop order: process elements left to right; tails stays sorted so binary search applies. Space rolling: tails is already O(n); the O(n^2) DP rolls to O(n) but loses reconstruction unless parents are stored.",
-   "boils": "Pip stacks labeled boxes on a Suitcase Factory bench and wants the longest chain whose sizes strictly rise, say from the sequence 3, 1, 4, 2, 5. Pip first compares every box with every earlier box: for 10,000 boxes that is about fifty million comparisons. Then Pip notices what keeps the work small: for each chain length, only the smallest possible last box matters, because any taller box that can follow a bigger tail can also follow this smaller one. Pip keeps those smallest tails in a sorted row. A new box lands by halving search, comparing with the middle slot again and again until Pip finds the first tail at least its size. Bigger than every tail extends the row; smaller replaces that slot and shrinks it. Try the sequence: the row runs 3, then 1, then 1 and 4, then 1 and 2, then 1, 2, 5, so three lengths exist. Ten thousand boxes now cost about fourteen probes each, not fifty million pair checks.",
+   "md": "### How it works\n1. **O(n²):** `dp[i] = 1 + max(dp[j] for j < i if a[j] < a[i])`. Easy to extend to counts, sums and reconstruction.\n2. **O(n log n):** for each x, `i = bisect_left(tails, x)`; append if `i == len(tails)`, else `tails[i] = x`.\n3. **Non-decreasing:** use `bisect_right`.\n4. **2-D (envelopes):** sort by width ascending and height **descending** for equal widths, then LIS on heights.\n5. **Bitonic / mountain:** LIS ending at each i from the left + LIS starting at i from the right − 1.\n\n### Why it works\nA smaller tail is always at least as good for future extensions, so keeping the smallest tail per length loses nothing; the tails are increasing, which makes binary search valid.\n\n### Cost\nO(n log n) for the length; O(n²) for counting or weighted variants; O(n) space.\n\n### Watch out\n- `tails` is not an actual subsequence — store parent links to reconstruct one.\n- Number of LIS: keep `(length, count)` per index in the O(n²) version.\n- Difference constraints (arithmetic, 'ideal' subsequences) use a map keyed by value or difference instead of scanning all j.",
+   "boils": "The longest increasing subsequence (LIS) can be found in O(n log n) with 'patience piles': keep `tails[k]` = the smallest possible last value of an increasing subsequence of length k + 1. For each new number, binary search the first tail ≥ it and replace that tail (or append if it is larger than all). `tails` stays sorted, and its length is the LIS length. Example: [10, 9, 2, 5, 3, 7, 101, 18] → tails [2, 3, 7, 18] → length 4.",
    "story": "Like building the longest chain of envelopes that fit inside each other: you only need to remember the smallest tail that can end a chain of each length.",
    "when": [
     "A sequence and you need the longest increasing (possibly with an extra dimension) subsequence.",
@@ -347,15 +473,15 @@
      "why": "Reduce a 2-D nesting problem to 1-D LIS with careful tie-breaking."
     }
    ],
-   "cue": "Longest rising chain → keep smallest tails, bisect to replace or extend.",
+   "cue": "Longest increasing subsequence (and nesting) → patience tails + bisect, O(n log n).",
    "keys": [
     "increasing",
     "tails",
     "binary search",
     "length"
    ],
-   "mnemonic": "Tiny tails shrink greedily; bigger boxes extend the row.",
-   "palace": "Pip stacks labeled boxes in rising sizes on a glue-smelling bench, boxes squeaking and sticking to Pip's palms. A row labeled smallest tails holds the tiniest box ending each chain length. Pip bisects the sorted slots: a bigger box extends the row, a smaller one replaces the first tail at least its size, shrinking instead of growing, and the boxes scream with delight as the parcel glows.",
+   "mnemonic": "Deal each card on the leftmost pile it fits; count the piles.",
+   "palace": "Station 4 — the patience card table. A worker deals numbered cards onto piles: each card goes on the leftmost pile whose top card is not smaller, or starts a new pile on the right. The pile tops always increase from left to right, so finding the right pile is a quick halving search. The number of piles is the length of the longest rising run. Rule: longest increasing subsequence → tails + binary search.",
    "proof": "Optimal substructure: an increasing chain ending at position i has length 1 + max over j<i with a[j]<a[i] of chain length ending at j; the best chain ending at i composes optimally with the best chain ending at j. For the patience method, tails[k] is the smallest possible tail of an increasing subsequence of length k+1; replacing the first tail >= x preserves the invariant that tails stays sorted and that some chain of each length exists with that minimal tail, which is the exchange argument for optimality of length.",
    "edges": [
     "empty array: length 0",
@@ -371,6 +497,55 @@
     {
      "q": "Is tails an actual increasing subsequence?",
      "a": "No; it only tracks lengths, not the real subsequence."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "LIS length",
+     "idea": "Patience tails + bisect.",
+     "core": [
+      "Longest Increasing Subsequence",
+      "Increasing Triplet Subsequence"
+     ]
+    },
+    {
+     "name": "Count or rebuild the LIS",
+     "idea": "O(n²) dp with counts or parent links.",
+     "core": [
+      "Number of Longest Increasing Subsequence",
+      "Print Longest Increasing Subsequence"
+     ]
+    },
+    {
+     "name": "Weighted LIS",
+     "idea": "dp[i] = a[i] + best dp[j] with a[j] < a[i].",
+     "core": [
+      "Maximum Sum Increasing Subsequence"
+     ]
+    },
+    {
+     "name": "2-D nesting",
+     "idea": "Sort one dimension (ties reversed), LIS on the other.",
+     "core": [
+      "Russian Doll Envelopes"
+     ]
+    },
+    {
+     "name": "Bitonic / mountain",
+     "idea": "LIS from the left plus LIS from the right.",
+     "core": [
+      "Longest Bitonic Subsequence",
+      "Minimum Number of Removals to Make Mountain Array"
+     ]
+    },
+    {
+     "name": "Value- or difference-indexed chains",
+     "idea": "dp keyed by value/difference instead of scanning every j.",
+     "core": [
+      "Longest Arithmetic Subsequence",
+      "Longest Ideal Subsequence",
+      "Longest Subsequence with Difference 1"
+     ]
     }
    ]
   },
@@ -391,14 +566,14 @@
     "Palindrome Partitioning II",
     "Palindromic Substrings"
    ],
-   "md": "Subsequence: LPS(a) = LCS(a, reverse(a)). Substring: dp[l][r] = (a[l]==a[r]) and (r−l<3 or dp[l+1][r−1]); expand by length or center. Partitioning II: precompute palindrome table then dp[i] = min cuts for prefix. Manacher achieves O(n) for longest substring (awareness level).\n\n**Invariant:** dp[l][r] valid only after inner interval solved → iterate by increasing length.\n\n**Classroom notes:** State completeness: is_pal[l][r] must be the truth for the exact span; a state that only checks ends without the inner is incomplete. Loop order: increasing length guarantees the inner span [l+1,r-1] is computed before [l,r]; center-expansion avoids table order issues. Space rolling: the partition DP rolls to O(n) but the palindrome table is O(n^2) unless computed on demand; LPS via LCS uses O(n) rolled space.",
-   "boils": "Pip stretches a word ribbon between two end caps on a Suitcase Factory bench and must find palindromes, letter sequences reading the same backwards. The foreman hands over a thousand-letter ribbon. Pip first re-reads every span backwards: roughly half a million spans, each demanding its own backward check. Then Pip notices the cause the caps prove: a span reads the same backwards exactly when its end letters match and everything inside already reads the same backwards. So Pip stamps labels by increasing span length, trusting a one-letter span outright and a two-letter span when its caps match. Try abba: the inner bb span is already stamped true, the outer a caps match, and so the whole abba span stamps true. The same table then answers fewest cuts, because Pip only needs the last stamped piece before each prefix. Every span is judged once from its caps and its already-stamped inside, so the backward re-reading disappears.",
+   "md": "### How it works\n1. **Expand around centres:** for each centre (a character or a gap) extend while the ends match; track the longest or count each extension.\n2. **Palindrome table:** `pal[l][r] = s[l] == s[r] and (r − l < 2 or pal[l+1][r−1])`, filled by increasing length.\n3. **Longest palindromic subsequence:** `dp[l][r] = dp[l+1][r−1] + 2` if ends match, else `max(dp[l+1][r], dp[l][r−1])`. Minimum insertions = n − that length.\n4. **Fewest cuts:** `cuts[i] = min(cuts[j−1] + 1)` over palindromes `s[j..i]`.\n\n### Why it works\nEvery palindrome is determined by its centre and radius (substrings) or by its matching ends and inside (subsequences); both recurrences only use shorter intervals.\n\n### Cost\nO(n²) time; O(1) space for centre expansion, O(n²) for tables.\n\n### Watch out\n- Fill by length, not by row, or inner cells are not ready.\n- Do not forget even-length centres (between characters).\n- Manacher's algorithm gives O(n) for the longest palindromic substring (rarely required).",
+   "boils": "A substring s[l..r] is a palindrome when its two ends match and the inside s[l+1..r−1] is a palindrome. That gives a table filled by increasing length — or, simpler for substrings, expand around each of the 2n − 1 centres. For subsequences, the longest palindromic subsequence equals the LCS of s and its reverse, or a direct interval DP. Partitioning into the fewest palindromes uses a palindrome table plus a 1-D DP over prefixes. Example: 'babad' → expanding around centre 'a' at index 1 gives 'bab'.",
    "story": "Like checking if a word reads the same both ways: the whole is a palindrome only if the outer letters match and the middle is too.",
    "when": [
     "A string and palindromes (subsequence, adjacent part, or partition).",
     "Need min cuts or count of palindromic parts.",
     "n up to about 1000-2000 for n squared steps.",
-    "Ends-must-match recurrence."
+    "The recurrence needs the two ends to match and the inside to already be a palindrome."
    ],
    "looks": [
     "Longest palindromic subsequence.",
@@ -438,15 +613,15 @@
      "why": "Palindrome table feeds a partition DP over prefixes."
     }
    ],
-   "cue": "Find a palindrome → match end caps, then trust the middle.",
+   "cue": "Palindromic substring/subsequence/partition → centre expansion or interval DP by length.",
    "keys": [
     "palindrome",
     "ends match",
     "inner part",
     "length order"
    ],
-   "mnemonic": "Matching end caps applaud a backwards-reading middle.",
-   "palace": "Pip stretches a ribbon between two end caps on a bench smelling of lavender soap and hot dust. The caps chime and click together when their letters match, but Pip trusts them only if the inner tag, solved first, already reads the same both ways. Pip works by growing lengths, shortest spans first, while the mirror-polished ribbon applauds itself backwards, Pip beaming anxiously as the parcel glows.",
+   "mnemonic": "Stand at every centre and stretch both arms while the mirrors match.",
+   "palace": "Station 5 — the mirror corridor. Pip stands at a spot in a corridor of letter tiles and stretches both arms outward, one tile at a time, as long as the left and right tiles match. Every spot and every gap between tiles is tried as a centre. The longest stretch of matching mirrors wins. Rule: palindrome substring → expand around centres; subsequence → interval DP on matching ends.",
    "proof": "Optimal substructure: substring s[l..r] is a palindrome iff s[l]==s[r] and s[l+1..r-1] is a palindrome (or length <=2). For partitioning, min cuts for prefix i = min over j where s[j..i-1] is palindrome of cuts(j)+1; the optimal partition's last piece must be a palindrome and the prefix before it must be optimally partitioned, otherwise a better prefix partition would improve the whole. Loop order by increasing length ensures inner substrings are solved before outers.",
    "edges": [
     "empty string: 0 cuts / length 0",
@@ -463,12 +638,45 @@
      "q": "Why solve by increasing length?",
      "a": "A cell's inner substring is shorter, so it must be computed first."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Palindromic substrings",
+     "idea": "Expand around every centre (odd and even).",
+     "core": [
+      "Longest Palindromic Substring",
+      "Palindromic Substrings"
+     ]
+    },
+    {
+     "name": "Palindromic subsequences",
+     "idea": "Ends match → inside + 2; else drop one end.",
+     "core": [
+      "Longest Palindromic Subsequence",
+      "Minimum Insertion Steps to Make a String Palindrome"
+     ]
+    },
+    {
+     "name": "Fewest cuts into palindromes",
+     "idea": "Palindrome table + 1-D DP over prefixes.",
+     "core": [
+      "Palindrome Partitioning II"
+     ]
+    },
+    {
+     "name": "Counting palindromic subsequences",
+     "idea": "Interval DP with inclusion–exclusion on the ends.",
+     "core": [
+      "Count Palindromic Subsequences",
+      "Count Different Palindromic Subsequences"
+     ]
+    }
    ]
   },
   {
    "id": "E6",
    "name": "Interval DP",
-   "trigger": "burst balloons; matrix chain; stone game; min cost to merge; choose a split point k inside [l,r]",
+   "trigger": "burst balloons; matrix chain; min cost to merge; choose a split point k inside [l,r]; stone game / predict the winner (take from either end)",
    "modules": [
     "dynamic-programming"
    ],
@@ -483,9 +691,9 @@
     "Minimum Cost to Merge Stones",
     "Predict the Winner"
    ],
-   "md": "dp[l][r] = best over split k of dp[l][k] + dp[k+1][r] + merge cost. Iterate interval LENGTH ascending so inner intervals exist. Burst balloons flips the choice: pick the LAST balloon to burst in (l,r) so neighbors are fixed boundaries. Game variants: dp = current player's score difference; answer = dp ≥ 0.\n\n**Invariant:** all shorter intervals inside [l,r] are final before computing it.\n\n**Classroom notes:** State completeness: dp[l][r] must summarize the whole interval's optimum; a state that omits the boundary contribution (like the outer balloons) is incomplete. Loop order: increasing interval length is mandatory - any split produces strictly shorter intervals. Space rolling: O(n^2) is typical; O(n) rolling is possible for some variants (stone game difference) but interval DP generally needs the full table for reconstruction.",
-   "boils": "Pip feeds a row of balloons onto a Suitcase Factory bench, where bursting a balloon pays the product of its two surviving neighbors. The foreman asks for the best order on balloons 3, 1, 5. Pip first tries every order, and ten balloons already mean 3,628,800 orders, each changing what neighbors survive. Then Pip flips the question: guess which balloon bursts last inside a range. That last balloon pays against the range's two boundary balloons, which never move, so the left and right ranges become independent smaller ranges. Pip stamps ranges from shortest to longest, adding the best left range, the best right range, and that last balloon's pay. Try it: bursting the middle 1 first is never guessed, but stamping the range with 3 bursting last pays 1 times 3 times 1 from the boundary 1s, plus the solved sides, and the winning total is 33. Ten balloons now mean a few hundred range-and-split trials, not millions of orders.",
-   "story": "Like bursting balloons or merging piles of stones: the cost of a range depends on the costs of its left and right halves, which are smaller ranges.",
+   "md": "### How it works\n1. `dp[l][r]` = best answer for the range; base: length-1 (or empty) ranges.\n2. **Split form:** `dp[l][r] = min over k of dp[l][k] + dp[k+1][r] + cost(l, k, r)` — O(n³).\n3. **Last-action form:** `dp[l][r] = max over k in (l, r) of dp[l][k] + dp[k][r] + a[l]·a[k]·a[r]` (pad the ends with 1s).\n4. **Take-from-the-ends form:** `dp[l][r] = max(a[l] − dp[l+1][r], a[r] − dp[l][r−1])` — O(n²); the first player wins if `dp[0][n−1] > 0`.\n5. Loop `length` from small to large, then `l`, with `r = l + length − 1`.\n\n### Why it works\nEvery split, last action or end removal leaves strictly shorter ranges, which are already solved when the loop is ordered by length; choosing the best over all options covers every strategy.\n\n### Cost\nO(n³) time for split forms, O(n²) for end-taking games; O(n²) space.\n\n### Watch out\n- Choosing the *first* balloon to burst leaves unknown neighbours — pick the last one.\n- Games: return the score difference, not the score, so the opponent's best play is just a subtraction.\n- Minimax guessing (Guess Number II): cost = pivot + max of the two sides (you pay for the worse side).",
+   "boils": "Interval DP solves a range [l, r] from smaller ranges inside it. Three shapes appear. Split: choose where the last merge or cut happens, k inside [l, r] (matrix chain, cutting a stick). Last action: choose which element is handled last, so its neighbours are fixed boundaries (burst balloons). Take from the ends: two players remove the left or right end, and dp holds the best score difference for the player to move (stone game). Always fill by increasing length. Example: matrix chain for A(10×30) B(30×5) C(5×60): (AB)C costs 1500 + 3000 = 4500, A(BC) costs 9000 + 18000 = 27000.",
+   "story": "Like bursting balloons or merging piles of stones: the cost of a range depends on smaller ranges inside it — split in two, or shrunk by one end in a two-player game.",
    "when": [
     "An array where you remove, merge, or split elements with a cost depending on neighbors or boundaries.",
     "Game theory with two players picking from ends.",
@@ -523,23 +731,23 @@
       "On piles i..j, pick left: piles[i] - dp[i+1][j].",
       "Or pick right: piles[j] - dp[i][j-1].",
       "Take the max of the two.",
-      "Answer is dp[0][n-1] >= 0."
+      "The first player wins when dp[0][n-1] > 0; ties are impossible here because the total number of stones is odd."
      ],
-     "code": "def stoneGame(piles):\n    if not piles: return False\n    n = len(piles)\n    dp = [[0] * n for _ in range(n)]\n    for i in range(n):\n        dp[i][i] = piles[i]\n    for length in range(2, n + 1):\n        for i in range(n - length + 1):\n            j = i + length - 1\n            dp[i][j] = max(piles[i] - dp[i + 1][j], piles[j] - dp[i][j - 1])\n    return dp[0][n - 1] >= 0",
+     "code": "def stoneGame(piles):\n    if not piles: return False\n    n = len(piles)\n    dp = [[0] * n for _ in range(n)]      # dp[i][j]: best score difference for the player to move\n    for i in range(n):\n        dp[i][i] = piles[i]\n    for length in range(2, n + 1):\n        for i in range(n - length + 1):\n            j = i + length - 1\n            dp[i][j] = max(piles[i] - dp[i + 1][j], piles[j] - dp[i][j - 1])\n    return dp[0][n - 1] > 0               # strictly ahead = win (ties cannot happen: odd total)",
      "complexity": "O(n^2) time, O(n^2) space",
-     "why": "A range's value is the best split into two smaller ranges."
+     "why": "Taking either end leaves a shorter range whose value is already known, so no split point is needed and the table fills in O(n²)."
     }
    ],
-   "cue": "Range needs best split → slide guillotine cutter, shortest ranges first.",
+   "cue": "Range [l, r] built from smaller ranges (split, last action, take ends) → interval DP by length.",
    "keys": [
     "interval",
     "split point",
     "length order",
     "range"
    ],
-   "mnemonic": "Guillotine cutter splits ranges, shortest slabs first.",
-   "palace": "Pip feeds stone slabs under a guillotine cutter on a sawdust bench, the blade thunking while splinters prickle Pip's fingers. A tag shows one range, left to right; Pip tries every split point, adding the best left range and best right range plus the joining cost. Shorter ranges are packed and labeled first, while slabs tap-dance on the conveyor and Pip grins greedily as the parcel flares before sunrise.",
-   "proof": "Optimal substructure: for interval [l,r], the answer is the best over split point k combining optimal answers for [l,k] and [k+1,r] plus the merge cost, because the cost of combining two already-optimal subintervals is additive and independent of their internal choices. For burst balloons, picking the LAST balloon to burst in (l,r) fixes its neighbors to the boundaries l and r, making the left and right subintervals independent. Loop order by increasing length ensures all strictly smaller intervals are final.",
+   "mnemonic": "Short slabs first; for each slab try every cut and keep the best.",
+   "palace": "Station 6 — the guillotine table. A worker solves short slabs of stone before long ones. For each slab the worker tries every cut point (or every 'last piece to remove', or 'take the left end or the right end' when two players compete) and keeps the best total using already-solved shorter slabs. Rule: answer for a range from sub-ranges → dp[l][r] by increasing length.",
+   "proof": "Optimal substructure: for interval [l,r], the answer is the best over split point k combining optimal answers for [l,k] and [k+1,r] plus the merge cost, because the cost of combining two already-optimal subintervals is additive and independent of their internal choices. For burst balloons, picking the LAST balloon to burst in (l,r) fixes its neighbors to the boundaries l and r, making the left and right subintervals independent. Loop order by increasing length ensures all strictly smaller intervals are final. For take-from-the-ends games, removing either end leaves a strictly shorter interval whose value for the opponent is already final, so the mover's best difference is simply the better of the two choices.",
    "edges": [
     "n=0 or n=1: answer is 0 (no merges/bursts)",
     "single element intervals: base cost 0",
@@ -554,6 +762,48 @@
     {
      "q": "Why can burst balloons pick the LAST balloon instead of first?",
      "a": "Picking last fixes its neighbors to the boundaries, making subproblems independent."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Split point (merge or cut)",
+     "idea": "Try every k in the range; add the joining cost.",
+     "core": [
+      "Matrix Chain Multiplication",
+      "Minimum Cost to Cut a Stick",
+      "Boolean Parenthesization",
+      "Different Ways to Add Parentheses"
+     ]
+    },
+    {
+     "name": "Last action fixes the neighbours",
+     "idea": "Choose the element processed last in (l, r).",
+     "core": [
+      "Burst Balloons"
+     ]
+    },
+    {
+     "name": "Two-player games taking from the ends",
+     "idea": "dp = best score difference for the mover.",
+     "core": [
+      "Predict the Winner",
+      "Optimal Strategy for a Game",
+      "Stone Game"
+     ]
+    },
+    {
+     "name": "Minimax over a range",
+     "idea": "Pay the pivot plus the worse side.",
+     "core": [
+      "Guess Number Higher or Lower II"
+     ]
+    },
+    {
+     "name": "Removing from both ends with a count",
+     "idea": "State = how many taken from the left (right follows).",
+     "core": [
+      "Maximum Score from Performing Multiplication Operations"
+     ]
     }
    ]
   },
@@ -576,8 +826,8 @@
     "Dungeon Game",
     "Cherry Pickup"
    ],
-   "md": "dp[r][c] from top/left (or bottom/right when the constraint is 'stay alive until the end' — dungeon game runs backwards because the requirement is on the suffix). Obstacles zero the cell. Triangle rolls a single row bottom-up.\n\n**Invariant:** dp cell = best over monotone paths reaching it; direction chosen so dependencies are solved first.\n\n**Classroom notes:** State completeness: dp[r][c] must be the optimum over all monotone paths to that cell; tracking only the current best is enough because the grid is a DAG. Loop order: row-major or column-major both work; dungeon game reverses direction because the constraint is on the suffix (stay alive to the end). Space rolling: rolling to one row is valid for right/down moves; 4-directional grids are not DAGs and need different methods.",
-   "boils": "Pip tiptoes across a ten-by-ten grid of tiles bolted to the Suitcase Factory floor, carrying the parcel from the top-left corner to the bottom-right. The foreman wants the cheapest route, moving only right or down. Pip first walks every route: already 48,620 different right-and-down routes cross this floor. Then Pip notices the cause each tile announces: Pip can only arrive from the tile above or the tile on the left, so each tile needs just those two labels. A blocked tile gets label zero for counting, or stays forbidden for cost, and never contributes again. Pip sweeps row by row, keeping only the current row because the above label sits in the same column slot and the left label is fresh. Try a three-by-three toll grid headed 1, 3, 1 across the top and 1, 1 down the right edge: the final tile settles at 7. One hundred tile labels replace 48,620 walks.",
+   "md": "### How it works\n1. **Count paths:** `dp[r][c] = dp[r−1][c] + dp[r][c−1]`; obstacles set the cell to 0.\n2. **Min/max cost path:** `dp[r][c] = grid[r][c] + min(dp[r−1][c], dp[r][c−1])`; first row and column are prefix sums.\n3. **Falling paths / triangle:** each row reads the previous row's neighbours (`c−1, c, c+1`).\n4. **Backward DP:** when a condition must hold at every future step, fill from the end: `need[r][c] = max(1, min(need of next cells) − grid[r][c])`.\n5. **Squares ending at a cell:** `side[r][c] = 1 + min(top, left, top-left)` for a 1-cell.\n6. **Two walkers:** move both at once; state = (row, col1, col2).\n\n### Why it works\nMonotone moves mean every path to a cell comes through its predecessors, which are already final in row-major order (or reverse order for backward DP).\n\n### Cost\nO(m · n) time; O(n) space with one rolling row.\n\n### Watch out\n- Initialise the first row and column (or pad with a border of ∞ / 0).\n- Grids with moves in all four directions are not DAGs — use BFS/Dijkstra (H3, H9).\n- Row-to-row transitions over all columns can be sped up with left/right running maxima (Maximum Number of Points with Cost).",
+   "boils": "When moves only go right and down (or down to the next row), a grid is a DAG: each cell's best answer depends only on the cells it can come from. Fill row by row: `dp[r][c]` = this cell's cost plus the best of the cell above and the cell to the left (or the count of ways = sum of both). Problems about surviving to the end (Dungeon Game) depend on the future, so fill from the bottom-right instead. Example: ways through a 3×3 grid = 6 (= C(4, 2)).",
    "story": "Like walking a grid of streets: to reach any corner you only ever came from the block above or the block to the left.",
    "when": [
     "A 2-D grid with moves right or down (or 4-dir with constraints).",
@@ -623,15 +873,15 @@
      "why": "A cell's best path comes from above or from the left."
     }
    ],
-   "cue": "Grid travel right-or-down → add above and left, zero the blocked boxes.",
+   "cue": "Grid paths with monotone moves → dp[r][c] from top/left (backward when the future matters).",
    "keys": [
     "grid",
     "right/down",
     "above or left",
     "obstacles"
    ],
-   "mnemonic": "Singing tiles count only footsteps from above-left.",
-   "palace": "Pip tiptoes across cold factory floor tiles smelling of damp stone and cinnamon glue, each tile singing hollowly underfoot. Every tile carries a tag counted only from the tile above or the tile to Pip's left, and blocked boxes get stamped zero and stay locked forever. Pip never steps backward, terrified a wrong turn will strand the glowing parcel before sunrise catches up.",
+   "mnemonic": "Read the tile above and the tile left, write the best arrival.",
+   "palace": "Station 7 — the factory floor grid. Forklifts may only drive right or down across a tiled floor. On each tile a worker writes the cheapest way to arrive, reading only the tile above and the tile to the left, which are already written. For the dungeon variant the worker starts at the exit and walks backward. Rule: grid with right/down moves → dp from predecessors, row by row.",
    "proof": "Optimal substructure: the best path to cell (r,c) comes from the best path to (r-1,c) or (r,c-1) plus the cell's cost, because any path to (r,c) must pass through one of those two predecessors and the suffix after is fixed. Overlapping subproblems: each cell is reached from at most two cells. Rolling is valid because dp[r][c] depends only on the previous row's same column and the current row's previous column; sweeping left-to-right within a row keeps both available.",
    "edges": [
     "empty grid or single cell: return 0 or the cell value",
@@ -647,6 +897,54 @@
     {
      "q": "When must you solve the grid in reverse (bottom-right to top-left)?",
      "a": "When the constraint is staying alive until the end, like the dungeon game."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Count paths",
+     "idea": "Sum of top and left; obstacles are 0.",
+     "core": [
+      "Unique Paths",
+      "Unique Paths II"
+     ]
+    },
+    {
+     "name": "Minimum or maximum cost path",
+     "idea": "Cell cost + best predecessor.",
+     "core": [
+      "Minimum Path Sum",
+      "Triangle",
+      "Minimum Falling Path Sum"
+     ]
+    },
+    {
+     "name": "Backward DP (future requirement)",
+     "idea": "Fill from the target back to the start.",
+     "core": [
+      "Dungeon Game"
+     ]
+    },
+    {
+     "name": "Squares and shapes ending at a cell",
+     "idea": "1 + min of three neighbours.",
+     "core": [
+      "Maximal Square",
+      "Count Square Submatrices with All Ones"
+     ]
+    },
+    {
+     "name": "Two walkers at once",
+     "idea": "Move both together; state holds both columns.",
+     "core": [
+      "Cherry Pickup II"
+     ]
+    },
+    {
+     "name": "Optimised row-to-row transitions",
+     "idea": "Left/right running best values replace the inner loop.",
+     "core": [
+      "Maximum Number of Points with Cost"
+     ]
     }
    ]
   },
@@ -668,8 +966,8 @@
     "House Robber I/II",
     "Paint House"
    ],
-   "md": "Define explicit states (hold / not-hold / cooldown; or robbed / not) and legal transitions between them per day; keep one variable per state, update simultaneously. Stock IV adds a transaction-count dimension (k ≤ n/2 else greedy). House Robber II = two linear runs (exclude first or exclude last).\n\n**Invariant:** each state variable = best value ending today in exactly that state.\n\n**Classroom notes:** State completeness: the state set must be closed under all legal transitions (hold/sold/rest for cooldown); a missing state (e.g., cooldown) makes transitions illegal or overcount. Loop order: process days in order; update all states simultaneously from previous-day values to avoid using a state updated this day. Space rolling: O(states) variables suffice because only the previous day is needed; transaction-count dimension (Stock IV) needs O(n*k) unless k>n/2.",
-   "boils": "Pip faces three brass dials on a hot Suitcase Factory bench labeled HOLD, SOLD, and REST, tracking the best profit so far in each situation. The foreman gives prices 1, 2, 3, 0, 2 and forbids buying the day after a sale. Pip first branches through every buy-and-sell storyline, and twenty days of twists already branch past a million storylines. Then Pip notices the cause the dials enforce: today only yesterday's dial readings may legally move, because a sale must come from held stock and a purchase must come from rest. Each day Pip turns all three dials together from yesterday's readings alone: buy from REST, sell from HOLD into SOLD, and only then let REST absorb yesterday's sale for the next day. Try it: buy at 1, sell at 2, rest through the 3-day, buy at 0, sell at 2, and the SOLD dial reads profit 3. Updating together forbids same-day cheating, and three dials per day replace every storyline.",
+   "md": "### How it works\n1. List the states and the legal moves between them (draw a small diagram).\n2. One variable per state; update all **simultaneously** from the previous day's values.\n3. **Stocks:** `hold = max(hold, free − price)`, `free = max(free, hold + price)`; cooldown adds a `cool` state; a fee is subtracted on selling; at most k transactions adds a dimension `[k][hold/free]`.\n4. **Robber / no two adjacent:** `take = skip_prev + x`, `skip = max(take_prev, skip_prev)`; circular street → run twice (without the first house, without the last).\n5. **Colouring with neighbour rules:** state = colour of the last item.\n\n### Why it works\nThe future only depends on today's state, not on how you reached it, so keeping the best value per state is enough.\n\n### Cost\nO(n · states) time, O(states) space.\n\n### Watch out\n- Update from yesterday's values: use temporary variables or a tuple assignment.\n- Stock IV with k ≥ n/2 is unlimited transactions (greedy).\n- A missing state (like cooldown) lets the DP make illegal moves.",
+   "boils": "Some sequences are processed day by day, and on each day you are in one of a few states: holding a stock or not, in cooldown or free, robbed the last house or not. Keep one variable per state and update all of them from yesterday's values using the legal transitions. Example: house robber on [2, 7, 9, 3, 1]: `rob = skip_prev + value`, `skip = max(rob_prev, skip_prev)` gives 2 + 9 + 1 = 12.",
    "story": "Like a burglar deciding each house: the best if you robbed tonight vs. didn't, where robbing tonight forbids robbing yesterday.",
    "when": [
     "A sequence of days or items with a small set of states and transitions between them.",
@@ -715,15 +1013,15 @@
      "why": "Rob-or-skip state depends only on the two previous answers."
     }
    ],
-   "cue": "Today's move depends on yesterday → update HOLD, SOLD, REST together.",
+   "cue": "Sequential decisions with a few modes (hold/sell/cool, rob/skip) → state-machine DP.",
    "keys": [
     "states",
     "transitions",
     "hold/skip",
     "daily"
    ],
-   "mnemonic": "Three brass dials tango HOLD, SOLD, REST daily.",
-   "palace": "Pip slams three brass dials labeled HOLD, SOLD, REST on a hot-oil bench smelling of peppermint, the dials clicking and vibrating under Pip's palms. Each day Pip updates all three dials together from yesterday's dials alone: buying from REST, selling from HOLD, resting after a sale. The dials dance a panicked tango, and the parcel glows as sunrise ticks.",
+   "mnemonic": "Every night, recompute each state light from yesterday's lights through legal arrows.",
+   "palace": "Station 8 — the factory's traffic-light board. Each evening a supervisor reads a small board of lights: holding, free, cooling down. Each light carries the best total so far for ending the day in that state. Overnight, every light is recomputed from yesterday's lights through the allowed arrows only. Rule: day-by-day decisions with modes → one variable per state, update together.",
    "proof": "Optimal substructure: the best value ending today in state X is the best over legal predecessor states Y of (best value ending yesterday in Y) + today's transition payoff, because the set of legal histories is partitioned by yesterday's state and today's action. Keeping one variable per state and updating simultaneously captures all paths without enumerating them. Rolling is valid because each day's states depend only on the previous day's states.",
    "edges": [
     "empty price list: profit 0",
@@ -739,6 +1037,49 @@
     {
      "q": "Why update all states simultaneously per day?",
      "a": "Using a newly updated state in the same day would create illegal transitions."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Take or skip, no two adjacent",
+     "idea": "take = skip_prev + x; skip = max of both.",
+     "core": [
+      "House Robber",
+      "House Robber II",
+      "Maximum Sum Such That No Two Elements Are Adjacent"
+     ]
+    },
+    {
+     "name": "Stock trading states",
+     "idea": "hold / free (/ cool); fee on selling.",
+     "core": [
+      "Best Time to Buy and Sell Stock with Cooldown",
+      "Best Time to Buy and Sell Stock with Transaction Fee"
+     ]
+    },
+    {
+     "name": "Limited transactions",
+     "idea": "Add a transaction-count dimension.",
+     "core": [
+      "Best Time to Buy and Sell Stock III",
+      "Best Time to Buy and Sell Stock IV"
+     ]
+    },
+    {
+     "name": "Colouring with neighbour rules",
+     "idea": "State = colour (or run length) of the last item.",
+     "core": [
+      "Paint House",
+      "Paint Fence"
+     ]
+    },
+    {
+     "name": "Counting sequences by their last state",
+     "idea": "dp[state] counts sequences ending in that state.",
+     "core": [
+      "Count Number of Special Subsequences",
+      "Mobile Numeric Keyboard"
+     ]
     }
    ]
   },
@@ -761,8 +1102,8 @@
     "TSP / Hamiltonian path",
     "Smallest Sufficient Team"
    ],
-   "md": "State = (mask of used items, extra context). dp[mask] = best/feasible for exactly that subset. Transitions add one unused bit; submask enumeration `sub = (sub-1) & mask` gives the O(3^n) partition-style splits. Memoize on (mask, context) tuple.\n\n**Invariant:** mask bits == exactly the items consumed; each mask computed once.\n\n**Classroom notes:** State completeness: the mask must encode exactly the consumed items plus any required context (last city in TSP); a mask missing context is incomplete. Loop order: iterate masks in increasing numeric order (which is a topological order since mask|bit > mask); submask enumeration descends. Space rolling: 2^n states are the cost of subset DP; memoization on (mask, context) tuple is required when context varies.",
-   "boils": "Pip faces a switchboard of twenty labeled drawers in the Suitcase Factory, each switch showing whether that drawer is already packed. The task is a cheapest tour visiting four square cities and returning home, where walking around the square costs 1 per side and cutting diagonally costs 5. Pip first tries every visiting order, and ten cities already mean 362,880 orders from a fixed start. Then Pip notices what the future actually needs: only which drawers are packed and which city Pip stands in, never the order that packed them. When two orders reach the same packed set at the same city, the pricier arrival can never win later, because every continuation costs the same from there. So Pip stamps each packed set plus last city once, keeping the cheapest arrival, and flips one unused switch per move. The square tour stamps its winning loop at cost 4. Twenty switches give about a million masks, each extended once, instead of factorial orders.",
+   "md": "### How it works\n1. State: `dp[mask]` or `dp[mask][extra]`; start from the empty mask (or a starting city).\n2. Transition: add one unused item `i` (`mask | 1 << i`), checking `not mask >> i & 1`.\n3. Iterate masks in increasing numeric order (a superset is always larger) or memoise recursively.\n4. **Partitions into groups:** track the current partial group's fill (`dp[mask] = current bucket load`).\n5. **Submasks:** `sub = mask; while sub: …; sub = (sub − 1) & mask` — total O(3ⁿ) over all masks.\n\n### Why it works\nThe mask records exactly which items are used, which is all the future needs (plus the explicit extra context), so each state is solved once.\n\n### Cost\nO(2ⁿ · n) for single-item transitions (O(2ⁿ · n²) with a 'last' index); O(3ⁿ) with submask enumeration; O(2ⁿ) memory.\n\n### Watch out\n- Check n: 2ⁿ must be at most a few million.\n- Forgetting the extra context (last city, current load) makes the state incomplete.\n- Row-by-row bitmask DP (seating, tiling) stores the previous row's mask as the state.",
+   "boils": "When n is tiny (about 20 or less), a set of chosen items can be stored as an integer bitmask: bit i is 1 when item i is used. A DP over masks then covers every subset: dp[mask] is the best answer using exactly those items, plus any extra context (like the last city visited). There are 2ⁿ masks, so 2²⁰ ≈ one million states is fine. Example (TSP): dp[mask][last] = cheapest route that visits the cities in mask and ends at last; extend by any unvisited city.",
    "story": "Like assigning tasks to workers with a clipboard of which tasks are done: the clipboard (bitmask) is the whole state.",
    "when": [
     "n up to about 20 (bitmask feasible).",
@@ -808,15 +1149,15 @@
      "why": "Subset membership plus last city is the compact state."
     }
    ],
-   "cue": "Best subset among twenty → flip one mask switch, add one item.",
+   "cue": "n ≤ 20 and a subset/order matters → bitmask DP (dp[mask] or dp[mask][last]).",
    "keys": [
     "bitmask",
     "subset",
     "n≤20",
     "used items"
    ],
-   "mnemonic": "Clipboard mask flips one drawer-hat switch at once.",
-   "palace": "Pip flicks twenty mask switches on a clipboard bench smelling of chalk and warm bulbs, each switch clicking sharply under Pip's fingers. The clipboard shows exactly which drawers are already used; Pip flips just one unused mask switch per move and stamps that exact subset once. A giant drawer wearing twenty hats screams, and Pip shrieks back, desperate before sunrise.",
+   "mnemonic": "Flip one more switch; the chalk note holds the best cost for this pattern.",
+   "palace": "Station 9 — the light-switch board of the factory. A board of n switches records which parts are already packed. Each move flips one more switch on, and a chalk note on the board records the best cost to reach that exact pattern (and where the packer is standing). With twenty switches there are about a million patterns, each solved once. Rule: n ≤ 20, choose a subset or order → DP over bitmasks.",
    "proof": "Optimal substructure: dp[mask] is the best/feasible result for exactly the subset of items in mask; adding one unused item i gives dp[mask|bit] from dp[mask] + cost, and since mask uniquely determines the consumed set, each subset is computed once. The submask enumeration for partitions is optimal because a partition's best split point is itself a submask. Overlapping subproblems: the same mask recurs across many paths. Space is O(2^n) by construction.",
    "edges": [
     "n=0: mask 0 is the only state, answer is base value",
@@ -832,6 +1173,61 @@
     {
      "q": "Why is n limited to about 20?",
      "a": "Because there are 2 to the n possible masks, which grows exponentially."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Partition into equal groups",
+     "idea": "dp[mask] = load of the current group.",
+     "core": [
+      "Partition to K Equal Sum Subsets",
+      "Matchsticks to Square"
+     ]
+    },
+    {
+     "name": "Assignment",
+     "idea": "Mask of used workers/bikes; the next person takes an unused one.",
+     "core": [
+      "Campus Bikes II",
+      "Number of Self-Divisible Permutations"
+     ]
+    },
+    {
+     "name": "Set cover",
+     "idea": "Mask of covered skills/letters; add a person or sticker.",
+     "core": [
+      "Smallest Sufficient Team",
+      "Stickers to Spell Word"
+     ]
+    },
+    {
+     "name": "Visit every node (TSP)",
+     "idea": "dp[mask][last].",
+     "core": [
+      "Travelling Salesman Problem",
+      "Find the Minimum Cost Array Permutation"
+     ]
+    },
+    {
+     "name": "Scheduling with prerequisites",
+     "idea": "Take any available subset of size ≤ k each round.",
+     "core": [
+      "Parallel Courses II"
+     ]
+    },
+    {
+     "name": "Games over used items",
+     "idea": "Memoise win/lose by mask.",
+     "core": [
+      "Can I Win"
+     ]
+    },
+    {
+     "name": "Row-profile DP",
+     "idea": "State = mask of the previous row.",
+     "core": [
+      "Maximum Students Taking Exam"
+     ]
     }
    ]
   },
@@ -853,8 +1249,8 @@
     "Diameter / Max Path Sum",
     "Sum of Distances in Tree"
    ],
-   "md": "Post-order DFS returns a tuple of per-state answers for the subtree (e.g., (robbed, not-robbed)); parent combines children's tuples. Rerooting: second pass pushes parent-side contribution down so every node gets a whole-tree answer (sum of distances).\n\n**Invariant:** returned tuple summarizes the subtree completely for the parent's decision.\n\n**Classroom notes:** State completeness: the returned tuple must summarize the subtree for every decision the parent needs (rob/skip); omitting a state makes the parent's transition incomplete. Loop order: post-order (children before parent) is mandatory; pre-order gives incomplete children. Space rolling: O(h) recursion stack; rerooting needs two passes (down then up) and stores per-node subtree sizes and whole-tree answers, so O(n) time and O(n) extra space beyond the tree itself (plus the O(h) stack).",
-   "boils": "Pip tends a branching family of labeled boxes bolted through the Suitcase Factory greenhouse, each box holding coins and hanging from a parent box. The foreman forbids taking both a parent and its child, and the tree rooted at 3, with children 2 and 3, grandchildren holding 3 and 1, hides the answer. Pip first tries every subset of twenty boxes: over a million subsets, most of them illegal. Then Pip solves leaf boxes first, because each child can be summarized in two numbers, best profit when the child box is robbed and when it is skipped. A robbed parent forces skipped children; a skipped parent takes each child's best. Try it: robbing the root 3 collects the left grandchild 3 and the right grandchild 1 for 7, beating 6 from skipping the root. For whole-tree distance sums Pip makes a second pass downward, pushing the parent side across each edge, so ten boxes with a four-box subtree shift their total by exactly 2.",
+   "md": "### How it works\n1. DFS post-order; each call returns the values the parent needs (1–3 numbers).\n2. Combine children: include/exclude, covered/uncovered (cameras), subtree size and sum, net flow (coins).\n3. **Rerooting (two passes):** pass 1 (post-order) computes subtree sizes and down-answers; pass 2 (pre-order) moves the root from parent to child: `ans[child] = ans[parent] − size[child] + (n − size[child])` for distance sums.\n4. For general trees, pass `parent` to avoid walking back up the edge.\n\n### Why it works\nA subtree's best answer depends only on its children's subtrees, and the returned tuple carries every case the parent must distinguish.\n\n### Cost\nO(n) time, O(h) recursion depth (O(n) on a path — prefer iteration for very deep trees).\n\n### Watch out\n- Return enough states: cameras need three (has camera, covered, not covered).\n- Count edges vs nodes carefully in path-length problems.\n- For n separate BFS runs (O(n²)), rerooting usually gives O(n).",
+   "boils": "On a tree, answer each node's question from its children's answers: process children first (post-order) and return a small tuple describing the subtree, such as (best if this node is taken, best if it is not). The parent combines the tuples. When every node needs a whole-tree answer (like the sum of distances to all nodes), compute the root's answer first, then move the root to each child with a quick formula — rerooting. Example: house robber III returns (rob, skip) for each node; rob = node + skip(left) + skip(right), skip = best(left) + best(right).",
    "story": "Like a family-tree decision: each parent's best depends on the small summary each child sends up.",
    "when": [
     "Binary or general tree; choose a subset of nodes with parent-child constraints.",
@@ -885,30 +1281,29 @@
      "why": "A subtree is summarized by a small per-state tuple."
     },
     {
-     "title": "Diameter of Binary Tree",
-     "difficulty": "Easy",
-     "ask": "Find the longest path between any two nodes in a tree.",
+     "title": "Sum of Distances in Tree",
+     "difficulty": "Hard",
+     "ask": "Given an undirected tree with n nodes, return for every node the sum of its distances to all other nodes.",
      "walk": [
-      "DFS returns the height of each subtree.",
-      "At each node, candidate path = left height + right height.",
-      "Update the global best.",
-      "Return 1 + max(left, right) height.",
-      "Answer is the best found."
+      "Root the tree at node 0 and record a DFS order with parents.",
+      "Pass 1 (post-order, children before parents): size[u] = nodes in u's subtree; down[u] = sum of distances from u into its subtree, built from down[child] + size[child].",
+      "The root's answer is down[0].",
+      "Pass 2 (pre-order, parents before children): moving the root from p to child u brings size[u] nodes one step closer and n − size[u] nodes one step farther, so ans[u] = ans[p] − size[u] + (n − size[u])."
      ],
-     "code": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef diameterOfBinaryTree(root):\n    best = 0\n    def dfs(node):\n        nonlocal best\n        if not node:\n            return 0\n        l = dfs(node.left)\n        r = dfs(node.right)\n        best = max(best, l + r)\n        return 1 + max(l, r)\n    dfs(root)\n    return best",
-     "complexity": "O(n) time, O(h) space",
-     "why": "Each node combines children's heights into a path length."
+     "code": "from collections import defaultdict\n\ndef sumOfDistancesInTree(n, edges):\n    adj = defaultdict(list)\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    parent = [-1] * n\n    order = []                            # preorder from root 0: parents before children\n    seen = [False] * n\n    seen[0] = True\n    stack = [0]\n    while stack:\n        u = stack.pop()\n        order.append(u)\n        for v in adj[u]:\n            if not seen[v]:\n                seen[v] = True\n                parent[v] = u\n                stack.append(v)\n    size = [1] * n\n    down = [0] * n                        # distance sum from u into its own subtree\n    for u in reversed(order):             # pass 1: post-order, children before parents\n        p = parent[u]\n        if p != -1:\n            size[p] += size[u]\n            down[p] += down[u] + size[u]\n    ans = [0] * n\n    ans[0] = down[0]\n    for u in order:                       # pass 2: push the parent's answer down\n        p = parent[u]\n        if p != -1:\n            ans[u] = ans[p] - size[u] + (n - size[u])\n    return ans",
+     "complexity": "O(n) time, O(n) space",
+     "why": "Rerooting reuses the parent's whole-tree answer, turning n separate searches (O(n²)) into two linear passes."
     }
    ],
-   "cue": "Tree choice depends on children → post-order tuples, children report up first.",
+   "cue": "Optimise over a tree → post-order DP returning a tuple per node (reroot for all nodes).",
    "keys": [
     "tree",
     "post-order",
     "tuple",
     "reroot"
    ],
-   "mnemonic": "Gossiping tree boxes send rob-skip tuples upward.",
-   "palace": "In a factory greenhouse of labeled family-tree boxes, rough bark tags rustle and smell of sap and warm soil. Pip solves the leaf boxes first; each child sends a robbed-or-skipped tuple upward, and the parent combines children's tuples before deciding. A second pass pushes the parent's contribution down, rerooting every box, while the boxes gossip and the parcel glows with pride.",
+   "mnemonic": "Children pass envelopes up; the founder's answer flows back down.",
+   "palace": "Station 10 — the family tree in the factory courtyard. Every child robot hands its parent a small envelope with two numbers: 'best if you pick me' and 'best if you skip me'. Parents only open their children's envelopes and pass their own envelope up. For 'answer for everyone', the founder's answer is then passed back down, adjusted at each step. Rule: tree optimisation → post-order tuples; whole-tree for every node → reroot.",
    "proof": "Optimal substructure: a parent's answer is a function of its children's summary tuples, and each child's tuple is the optimum for its subtree; if a child's tuple were suboptimal, replacing it would improve the parent's result, contradiction. Rerooting works because moving the root across an edge only changes the contribution of the two sides of that edge, computable from the original rooted answer. Loop order: post-order ensures children are solved before parents.",
    "edges": [
     "empty tree (null root): return base tuple (0,0) and answer 0",
@@ -924,6 +1319,46 @@
     {
      "q": "Why is post-order traversal required?",
      "a": "Children must be fully solved before the parent can combine them."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Include or exclude a node",
+     "idea": "Return (taken, not taken).",
+     "core": [
+      "House Robber III",
+      "Largest Independent Set in a Tree"
+     ]
+    },
+    {
+     "name": "Several states per node",
+     "idea": "Return one value per state the parent cares about.",
+     "core": [
+      "Binary Tree Cameras"
+     ]
+    },
+    {
+     "name": "Pass subtree totals up",
+     "idea": "Sizes, sums or net flow from each subtree.",
+     "core": [
+      "Distribute Coins in Binary Tree",
+      "Minimum Fuel Cost to Report to the Capital",
+      "Maximum Subtree Sum"
+     ]
+    },
+    {
+     "name": "Rerooting for every node",
+     "idea": "Post-order pass, then pre-order root moves.",
+     "core": [
+      "Sum of Distances in a Tree"
+     ]
+    },
+    {
+     "name": "Counting arrangements on a tree",
+     "idea": "Combine children with binomial coefficients.",
+     "core": [
+      "Number of Ways to Reorder Array to Get Same BST"
+     ]
     }
    ]
   },
@@ -943,14 +1378,14 @@
     "Monotone Increasing Digits (count variant)",
     "Count Stepping Numbers"
    ],
-   "md": "Build the number digit by digit with state (pos, tight?, started?, property-mask). tight = prefix equals the bound's prefix (limits next digit); once free, all 0–9 allowed. Count(R) − Count(L−1). Memoize on (pos, mask, tight, started).\n\n**Invariant:** tight flag exactly captures 'still bounded by the target prefix'.\n\n**Classroom notes:** State completeness: the state must include pos, tight, started, and the property mask; omitting tight makes the count wrong for the upper bound. Loop order: process digits MSB to LSB so the tight flag propagates correctly; LSB-to-MSB breaks the prefix-bound logic. Space rolling: memoize on (pos, tight, mask, started); tight=True states are not reusable across different prefixes, so they are computed on demand.",
-   "boils": "Pip stamps number plates left to right on a Suitcase Factory bench, copying an upper bound such as 13 digit by digit under a rule against consecutive 1 bits. The foreman wants every valid plate number from 0 up to 13, and bounds can reach a quintillion. Pip first counts by enumerating each number, which is hopeless at that scale. Then Pip notices the cause inside the bound: while the stamped prefix still equals the bound's prefix, the next digit is strangled by the bound's digit, which is the tight (still exactly matching) state. Choosing any smaller digit snaps the ribbon loose, after which every digit flies free subject only to the rule, and blank leading stamps have not started yet. Pip labels each position by tight state, previous-one state, and started state, reusing labels instead of recounting. Counting up to 13 gives nine valid numbers. Nineteen positions times a handful of states replaces a quintillion enumerations.",
+   "md": "### How it works\n1. `digits = list(str(N))`; `go(pos, tight, started, state)`.\n2. `limit = digits[pos] if tight else 9`; try each digit `d` in `0..limit`.\n3. Next tight = `tight and d == limit`; leading zeros keep `started` false and do not touch the state.\n4. At the end return 1 if `started` and the state is valid.\n5. Range answer = `f(R) − f(L − 1)`.\n\n### Why it works\nEvery number ≤ N has exactly one path through this digit-by-digit choice tree; the memo key captures everything the remaining digits need to know about the prefix.\n\n### Cost\nO(digits × states × 10) — tiny even for N up to 10¹⁸.\n\n### Watch out\n- Leading zeros: they must not count as used digits.\n- Forgetting the tight flag counts numbers above N.\n- Some counts have closed forms (Count Numbers with Unique Digits) — still recognise the digit structure.",
+   "boils": "Digit DP counts numbers in a range [L, R] that have a digit property (all digits distinct, no two 1s in a row, digit sum = k). Count f(R) − f(L − 1), where f(N) counts valid numbers in [0, N]. Build the number digit by digit from the left with a 'tight' flag: while tight, the next digit cannot exceed N's digit at this position; once you place a smaller digit, all later digits are free. Memoise on (position, tight, started, whatever the property needs). Example: numbers ≤ 20 with distinct digits: 19 (only 11 fails).",
    "story": "Like counting license plates with a rule: fill digits left to right, and remember whether you are still matching the upper bound's prefix.",
    "when": [
     "Count integers in a range [L, R] with a digit property.",
     "Property: distinct digits, no consecutive ones, digits only increase, etc.",
     "Bounds up to 10^18 (digit count small).",
-    "tight flag plus property-mask state."
+    "The state is the position, a 'still tight against the bound' flag, and whatever the property must remember (used digits, last digit)."
    ],
    "looks": [
     "Count numbers in a range without repeated digits.",
@@ -960,19 +1395,18 @@
    ],
    "examples": [
     {
-     "title": "Numbers With Unique Digits",
-     "difficulty": "Medium",
-     "ask": "Count numbers up to 10^n with all distinct digits.",
+     "title": "Count Special Integers",
+     "difficulty": "Hard",
+     "ask": "Count the integers from 1 to n (n up to 2·10^9) whose digits are all distinct.",
      "walk": [
-      "For length 1: 10 choices (0-9).",
-      "For length i, first digit 9 choices (1-9), rest shrink.",
-      "Multiply shrinking choices for each new digit.",
-      "Sum counts for lengths 1..n.",
-      "Answer is the total."
+      "Read n's digits from the most significant end.",
+      "State: position, mask of digits already used, tight (the prefix still equals n's prefix), started (past the leading zeros).",
+      "At each position try digits 0..limit, where limit is n's digit if tight, else 9; skip used digits once started; a leading zero keeps started false and uses no digit.",
+      "Count a number when the last position is reached with started true; memoize the state."
      ],
-     "code": "def countNumbersWithUniqueDigits(n):\n    if n == 0:\n        return 1\n    total = 10\n    avail = 9\n    choices = 9\n    for i in range(2, n + 1):\n        choices *= avail\n        total += choices\n        avail -= 1\n        if avail == 0:\n            break\n    return total",
-     "complexity": "O(n) time, O(1) space",
-     "why": "Digit count shrinks as distinct digits are used."
+     "code": "from functools import lru_cache\n\ndef countSpecialNumbers(n):\n    digits = list(map(int, str(n)))\n\n    @lru_cache(None)\n    def go(pos, mask, tight, started):\n        if pos == len(digits):\n            return 1 if started else 0    # count real numbers, not the empty prefix\n        limit = digits[pos] if tight else 9\n        total = 0\n        for d in range(limit + 1):\n            if started and mask >> d & 1:\n                continue                  # digit already used\n            if not started and d == 0:    # still in the leading zeros\n                total += go(pos + 1, mask, tight and d == limit, False)\n            else:\n                total += go(pos + 1, mask | 1 << d, tight and d == limit, True)\n        return total\n\n    return go(0, 0, True, False)",
+     "complexity": "O(digits · 2^10 · 4 · 10) time, O(digits · 2^10 · 4) space",
+     "why": "The tight flag and the used-digit mask are all the future needs to know about the prefix, so each state is counted once."
     },
     {
      "title": "Non-negative Integers without Consecutive Ones",
@@ -990,15 +1424,15 @@
      "why": "The tight flag tracks whether we are still bounded by n."
     }
    ],
-   "cue": "Count range numbers, digit rule → build left-to-right under tight ribbon.",
+   "cue": "Count integers in [L, R] with a digit property → digit DP (pos, tight, started, state).",
    "keys": [
     "digit by digit",
     "tight",
     "range",
     "property"
    ],
-   "mnemonic": "Tight ribbon strangles plates until digits break free.",
-   "palace": "Pip stamps license plates left-to-right on a bench reeking of hot ink and metal, each stamp clunking through Pip's palms. A tight ribbon stays tied to the upper bound while the prefix matches it exactly; once loose, every digit flies free, respecting the used-digit mask, leading zeros still unstarted. Pip counts up to R, subtracts up to L-minus-one, and panics with delight as the parcel glows.",
+   "mnemonic": "Red tight lamp on while matching N; off after the first smaller digit.",
+   "palace": "Station 11 — the odometer workshop. A worker builds numbers on an odometer one wheel at a time, from the left. While every wheel so far matches the limit N exactly, a red 'tight' lamp is on and the next wheel may not pass N's digit; the moment a smaller digit is chosen, the lamp goes off and the remaining wheels spin freely. Rule: count numbers ≤ N with a digit property → digit DP with a tight flag.",
    "proof": "Optimal substructure: the count of valid completions for a prefix depends only on the tight flag and the property mask so far, not on the specific prefix, because the remaining choices are determined by whether the prefix still equals the bound's prefix. Once tight becomes false, all digits 0-9 are allowed and the count factors by position. Overlapping subproblems: the same (pos, tight, mask, started) recurs. Memoization on that tuple is valid.",
    "edges": [
     "L=0 or L=1: count up to 0 or handle L-1 carefully (L-1 can be negative)",
@@ -1014,6 +1448,53 @@
     {
      "q": "How do you count numbers in [L,R]?",
      "a": "Count valid numbers up to R minus count up to L-1."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Distinct digits",
+     "idea": "State = mask of used digits.",
+     "core": [
+      "Count Special Integers",
+      "Count Numbers with Unique Digits"
+     ]
+    },
+    {
+     "name": "Restricted digit sets",
+     "idea": "Only allowed digits at each position.",
+     "core": [
+      "Numbers At Most N Given Digit Set"
+     ]
+    },
+    {
+     "name": "Counting digit occurrences",
+     "idea": "Carry how many target digits were placed.",
+     "core": [
+      "Number of Digit One"
+     ]
+    },
+    {
+     "name": "Range with sum or adjacency rules",
+     "idea": "f(R) − f(L − 1); state = digit sum or last digit.",
+     "core": [
+      "Count of Integers",
+      "Count Stepping Numbers in Range"
+     ]
+    },
+    {
+     "name": "Monotone digits and fixed suffixes",
+     "idea": "State = last digit or matched suffix.",
+     "core": [
+      "Count Numbers with Non-Decreasing Digits",
+      "Count the Number of Powerful Integers"
+     ]
+    },
+    {
+     "name": "Binary digit DP",
+     "idea": "Same idea on bits: state = previous bit.",
+     "core": [
+      "Non-negative Integers without Consecutive Ones"
+     ]
     }
    ]
   },
@@ -1033,8 +1514,8 @@
     "Maximum Path in DAG",
     "Largest Divisible Subset (chain variant)"
    ],
-   "md": "A DAG has a topological order; process nodes in it and relax edges once — longest/shortest path without cycles is plain DP. Matrix increasing-path = implicit DAG (edges to larger neighbors); memoized DFS works because values strictly increase (no cycles).\n\n**Invariant:** when a node is processed, all its predecessors are final.\n\n**Classroom notes:** State completeness: dp[v] must be the optimum over all paths ending at v; a state that only tracks the current best neighbor is incomplete. Loop order: topological order (or memoized DFS respecting the DAG) is mandatory; arbitrary order can use stale predecessor values. Space rolling: O(V) for dp plus O(V+E) for the graph; memoization on nodes works because the DAG has no cycles.",
-   "boils": "Pip lines up task boxes on a Suitcase Factory conveyor, each box waiting until every predecessor box wears a DONE tag. The foreman wants the longest strictly rising run through a floor grid holding 9, 9, 4 on top, 6, 6, 8 in the middle, and 2, 1, 1 at the bottom. Pip first follows every rising path, and the paths multiply explosively across a big grid. Then Pip notices the cause the numbers enforce: a step only lands on a strictly larger number, so no path ever loops back and every predecessor is genuinely earlier. Pip stamps each cell or box once its predecessors are final, extending the best stamped run by one across each forward edge. Try it: 1 climbs to 2, then to 6, then to 9, giving a run of length 4. Each edge is relaxed exactly once, so ten thousand cells cost about forty thousand extensions, not every path.",
+   "md": "### How it works\n1. Recognise the DAG: values strictly increase, lengths strictly grow, time moves forward, or edges come from a dependency list.\n2. **Memoised DFS:** `best(v) = 1 + max(best(u) for valid next u)`, cached per node.\n3. **Topological order:** process nodes in order (Kahn, H7) and relax `dp[u] = max(dp[u], dp[v] + w)` along each edge.\n4. **Sort to create the order:** sort items (by length, size, value), then `dp[i] = best over compatible j < i` — like LIS (E4).\n5. Weighted interval chains: sort by end and binary search the last compatible interval.\n\n### Why it works\nIn a DAG every predecessor of a node is final before the node is processed, so each value is computed once from final values.\n\n### Cost\nO(V + E) for explicit DAGs; O(n²) (or O(n log n) with search) for sorted chains.\n\n### Watch out\n- Memoised DFS on a graph **with** cycles is wrong — check acyclicity first.\n- Equal values must not create edges in \"strictly increasing\" grids.\n- Count paths with the same DP using sums instead of max.",
+   "boils": "If the moves never return to an earlier state (a directed acyclic graph), the longest or shortest path is a simple DP: process nodes so that all predecessors come first, and relax each edge once. Often the DAG is hidden: in a grid where you may only step to a larger value, no cycle is possible; after sorting words by length, a 'predecessor' is always shorter. Memoised DFS also works because a DAG cannot loop. Example: longest increasing path in [[9,9,4],[6,6,8],[2,1,1]] is 1 → 2 → 6 → 9, length 4.",
    "story": "Like scheduling tasks with dependencies: once all predecessors are done, a task's best value is final.",
    "when": [
     "DAG or matrix where you move to larger neighbors.",
@@ -1080,15 +1561,15 @@
      "why": "Each node extends the best chain from a divisible predecessor."
     }
    ],
-   "cue": "Longest path without cycles → finish predecessors, relax forward once.",
+   "cue": "Longest/shortest path with no cycles (increasing values, sorted chains) → DP on a DAG.",
    "keys": [
     "DAG",
     "topological order",
     "longest path",
     "memoized"
    ],
-   "mnemonic": "Done-tagged predecessors bow; boxes race uphill once.",
-   "palace": "Pip lines up predecessor tasks on a chalky, oil-smelling conveyor that rattles and vibrates through Pip's feet. Pip waits until all predecessors are tagged DONE, then relaxes that node's edges forward once, extending the best path ending there. Strictly bigger numbers climb forever and never loop back, and Pip cheers wildly as trains of labeled boxes race uphill, parcel glowing before sunrise.",
+   "mnemonic": "Uphill-only belts: label a shelf after all belts feeding it are labelled.",
+   "palace": "Station 12 — the one-way conveyor belts. In this hall every conveyor only carries boxes uphill to higher shelves, so no box can ever loop back. A worker labels each shelf with the longest route ending there, and only labels a shelf after every belt feeding it has been labelled. Rule: no cycles possible → DP in topological (or sorted) order.",
    "proof": "Optimal substructure: the best path ending at node v is the best over predecessors u of (best path ending at u) + weight(u,v), because any path to v must enter via some predecessor and the prefix to that predecessor is independent. A topological order processes every predecessor before v, so one pass finalizes all nodes. Strictly increasing values (matrix variant) guarantee acyclicity, so memoized DFS terminates.",
    "edges": [
     "empty graph: answer 0",
@@ -1104,6 +1585,39 @@
     {
      "q": "Why does strictly increasing guarantee no cycles?",
      "a": "You can only move to larger values, so you can never return to a smaller one."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Implicit DAG in a grid",
+     "idea": "Strictly increasing moves → memoised DFS.",
+     "core": [
+      "Longest Increasing Path in a Matrix",
+      "Number of Increasing Paths in a Grid"
+     ]
+    },
+    {
+     "name": "Sort to create the order, then chain",
+     "idea": "Sort by length/size; dp over compatible predecessors.",
+     "core": [
+      "Longest String Chain",
+      "Largest Divisible Subset",
+      "Maximum Height by Stacking Cuboids"
+     ]
+    },
+    {
+     "name": "Explicit DAG with topological order",
+     "idea": "Relax edges in topological order.",
+     "core": [
+      "Longest Path in a Weighted DAG"
+     ]
+    },
+    {
+     "name": "Weighted interval chains",
+     "idea": "Sort by end; binary search the last compatible one.",
+     "core": [
+      "Maximum Number of Events That Can Be Attended II"
+     ]
     }
    ]
   },
@@ -1123,8 +1637,8 @@
     "New 21 Game",
     "Airplane Seat Assignment (math variant)"
    ],
-   "md": "Same state machinery, but transitions carry probabilities. For a probability, P[state] = Σ p(move) · P[next], solved forward from the start (with terminal probabilities as anchors). For an expected number of steps, E[state] = 1 + Σ p(move) · E[next] for a non-terminal state, with E[terminal] = 0 — the +1 counts the step just taken, and without it every expectation collapses to 0. Expectations run backwards from absorbing states; probabilities run forwards from the start. Watch floating point and state-space truncation (soup servings converges to 0.5 quickly).\n\n**Invariant:** dp[state] = exact probability/expectation from that state under optimal/random play as specified.\n\n**Classroom notes:** State completeness: the state must be Markov (future depends only on it); adding hidden history makes the state incomplete. Loop order: probabilities run forward from the start (topological order of the transition DAG); expectations run backward from absorbing states. Space rolling: depends on the transition structure; absorbing states anchor the backward pass.",
-   "boils": "Pip stands on a marked square in the Suitcase Factory while a fair die decides each move of a knight, a piece jumping two squares one way and one square sideways. The foreman asks two questions: the chance of still standing on the board after K moves, and the expected number of rolls to leave. Pip first simulates single games, but dice luck makes every simulation slightly wrong. Then Pip notices the cause: only the current square matters for the future, because no roll remembers how Pip arrived. Chances therefore flow forward, splitting into eighths at each knight move and vanishing when a jump leaves the board, so the surviving chances sum to the answer. Expectations run backward from the exit square, valued 0: from a gate where a fair coin exits half the time and stays half the time, E equals 1 plus half of E, giving an expected 2 rolls. One label per square replaces endless dice stories.",
+   "md": "### How it works\n1. Define the state so that it is Markov (the future depends only on it).\n2. **Backward (value form):** solve terminal states first; `P[s] = Σ p · P[next]`.\n3. **Forward (distribution form):** `prob[start] = 1`; each step spreads mass to the next states.\n4. **Expectation:** `E[s] = 1 + Σ p · E[next]`, `E[terminal] = 0`.\n5. Sliding sums: when `dp[i]` averages a window of earlier values (New 21 Game), keep a running window sum.\n\n### Why it works\nProbabilities and expectations are linear: the value of a state is the weighted average of the values of the states it can reach.\n\n### Cost\nO(states × moves) time; often O(states) space with rolling layers.\n\n### Watch out\n- Use floats and compare with a tolerance.\n- Huge state spaces can be truncated when the answer converges (Soup Servings tends to 1 for large n).\n- Some questions have a symmetry shortcut (Airplane Seat Assignment = 1/2 for n ≥ 2).",
+   "boils": "Random processes (dice, random moves, random choices) become DP when the future depends only on the current state. A probability can be computed backward — P(state) = Σ p(move) · P(next state), anchored at the end states — or forward, by pushing probability from the start along every move. Expected steps use E(state) = 1 + Σ p(move) · E(next) with E = 0 at the end; the + 1 counts the step just taken. Example: a knight with K moves on a board: push probability forward, splitting each square's mass into eighths and dropping moves that leave the board.",
    "story": "Like a board game: the chance to win from a square is the average of chances from the squares you can roll to.",
    "when": [
     "Random process or game with states and transitions.",
@@ -1152,7 +1666,7 @@
      ],
      "code": "def knightProbability(N, K, r, c):\n    dp = [[0.0] * N for _ in range(N)]\n    dp[r][c] = 1.0\n    moves = ((2, 1), (1, 2), (-1, 2), (-2, 1), (-2, -1), (-1, -2), (1, -2), (2, -1))\n    for _ in range(K):\n        ndp = [[0.0] * N for _ in range(N)]\n        for i in range(N):\n            for j in range(N):\n                if dp[i][j]:\n                    for dr, dc in moves:\n                        ni, nj = i + dr, j + dc\n                        if 0 <= ni < N and 0 <= nj < N:\n                            ndp[ni][nj] += dp[i][j] / 8.0\n        dp = ndp\n    return sum(sum(row) for row in dp)",
      "complexity": "O(K * N^2) time, O(N^2) space",
-     "why": "Each state's probability is the average of its predecessors."
+     "why": "Each move splits a square's probability into eighths; whatever lands on the board after K moves is the answer (the forward distribution form)."
     },
     {
      "title": "New 21 Game",
@@ -1170,16 +1684,16 @@
      "why": "Probability transitions are weighted averages of prior states."
     }
    ],
-   "cue": "Chance from this square → roll dice, average next squares' chances.",
+   "cue": "Chance or expected steps of a random process → DP over states (forward or backward).",
    "keys": [
     "probability",
     "expectation",
     "absorbing",
     "weighted sum"
    ],
-   "mnemonic": "Melting dice average tomorrow's chances into today.",
-   "palace": "Pip rattles dice over a felt bench smelling of spilled cocoa and chalk, the sweet taste coating Pip's tongue. Each square's tag is the average of its next squares' tags: chances spread forward from the start, expectations run backward from absorbing squares valued zero. Dice melt into giggling puddles, Pip gasps with delighted panic, and the parcel glows as sunrise ticks.",
-   "proof": "Optimal substructure: the probability/expectation from a state is a weighted sum (or min/max for optimal play) of the values of its successor states, because the process is Markov - future depends only on the current state. Terminal absorbing states have value 0 (expectation) or fixed probability. Solving backwards from terminals (expectation) or forwards from the start (probability) visits each state after its dependencies.",
+   "mnemonic": "A square's tag is the average of where the dice can send you.",
+   "palace": "Station 13 — the dice bench. Each square on a felt board holds a tag showing the chance of finishing well from there. A square's tag is just the average of the tags of the squares a roll can send you to; the finishing squares have their tags painted on in advance. Or Pip pours sand from the start square and splits it equally at every roll — the sand that stays on the board is the probability. Rule: random moves → probability/expectation DP over states.",
+   "proof": "Optimal substructure: the probability/expectation from a state is a weighted sum (or min/max for optimal play) of the values of its successor states, because the process is Markov - future depends only on the current state. Terminal absorbing states have value 0 (expectation) or fixed probability. Solving backward from the terminals (value form) or pushing probability forward from the start (distribution form) are equivalent orderings; each visits a state only after the states it depends on.",
    "edges": [
     "no moves / terminal start: probability 1 or expectation 0",
     "unreachable states: value 0 (probability) or infinity (expectation)",
@@ -1188,12 +1702,29 @@
    ],
    "selfcheck": [
     {
-     "q": "When do you solve forward vs backward?",
-     "a": "Probabilities run forward from the start; expectations run backward from absorbing states."
+     "q": "Forward or backward: which direction should a probability DP run?",
+     "a": "Either. Backward computes each state from its successors, anchored at the terminals; forward pushes probability mass from the start. Expectations are usually done backward."
     },
     {
      "q": "What is the value of an absorbing terminal state for expectations?",
      "a": "Zero."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Probability over a process",
+     "idea": "Weighted average of next states, with a running window sum.",
+     "core": [
+      "New 21 Game",
+      "Soup Servings"
+     ]
+    },
+    {
+     "name": "Symmetry shortcuts",
+     "idea": "Reason about the first random choice to get a closed form.",
+     "core": [
+      "Airplane Seat Assignment Probability"
+     ]
     }
    ]
   },
@@ -1214,8 +1745,8 @@
     "Split Array Largest Sum (D&C DP awareness)",
     "Post Office (Knuth awareness)"
    ],
-   "md": "Space: if dp[i] depends only on dp[i−1] (or a fixed window), keep variables/rolling rows. Time: if dp[i] = c(i) + min/max over a sliding window of dp[j] — the best predecessor value is independent of i except for a term added afterward, as in Jump Game VI — a monotonic deque maintains that window extremum and removes the inner loop (O(n)); if the optimal split index is monotone in the interval endpoints, Knuth optimization drops O(n³) to O(n²) and divide-and-conquer optimization runs in O(k·n·log n) for k layers; convex hull trick handles linear-cost transitions dp[j] + m_j·x_i by querying the best line at x_i (awareness: recognize, rarely required).\n\n**Invariant:** optimization never changes the recurrence's meaning — verify against the naive DP on small cases.\n\n**Classroom notes:** State completeness: the optimization must not drop information the recurrence needs; a rolling array is valid only when dependencies are within the kept window. Loop order: unchanged from the naive DP; the deque only accelerates the inner extremum query. Space rolling: the whole point - reduce O(n^2) to O(n) or O(n) to O(1) variables while keeping the same recurrence.",
-   "boils": "Pip rides a rattling Suitcase Factory conveyor where each new score label needs the best score among the last k labels, with k up to 1,000 and 100,000 labels rolling past. Pip already has a correct table method, but rescanning a thousand predecessors for every label means about a hundred million checks. Then Pip notices what the belt guarantees: a newer label with a score at least as good stays in the window longer than any older weaker label, so the older one can never win again. Pip keeps a waiting line ordered best-first; its front is the window's best, weaker tails pop off the back, and expired fronts drop off the front. Try scores 10, minus 1, minus 1, 10 with jumps of two: the line offers the best minus-1 label, and the final score settles at 19. Every label enters and leaves the line once, so the same answers arrive in one pass per label.",
+   "md": "### How it works\n1. Write the plain recurrence and its cost first.\n2. **Window max/min:** keep a deque of indices with decreasing dp values; pop expired indices from the front.\n3. **Range sums:** keep prefix sums of dp so a window sum is a subtraction (K Inverse Pairs).\n4. **Best of the rest:** store best and second best of the previous layer (Paint House II).\n5. **Several pointers into one sequence:** generate values in order (Ugly Number II).\n6. **Skip useless states:** jump to the next interesting value with an ordered map, or recurse only on a few big moves (Eat N Oranges).\n7. Advanced (recognise only): Knuth / divide-and-conquer optimisation, convex hull trick.\n\n### Why it works\nThese tricks only change how the best (or sum) over a set of earlier states is found — the recurrence and its answers stay the same.\n\n### Cost\nTypically removes one factor of n or k.\n\n### Watch out\n- Always check the optimised version against the plain DP on small inputs.\n- Rolling arrays: make sure no future transition still needs a discarded value.",
+   "boils": "Once a DP is correct, two common speed-ups appear. If `dp[i]` takes the best `dp[j]` over a sliding range of j, a monotonic deque (A9) gives that best value in O(1), turning O(n·k) into O(n). If `dp[i]` sums a range of earlier values, a prefix sum gives it in O(1). Other shortcuts: keep the best and second-best of the previous row, merge several sorted sequences with pointers, or jump straight to the useful states. Example: Jump Game VI with window k: dp[i] = nums[i] + max(dp[i−k..i−1]) via a deque.",
    "story": "Like keeping a running best in a sliding window instead of rescanning every time.",
    "when": [
     "Your saved-answers method is correct but too slow or uses too much memory.",
@@ -1244,17 +1775,31 @@
      "code": "from collections import deque\ndef maxResult(nums, k):\n    if not nums: return 0\n    n = len(nums)\n    dp = [0] * n\n    dp[0] = nums[0]\n    dq = deque([0])\n    for i in range(1, n):\n        while dq and dq[0] < i - k:\n            dq.popleft()\n        dp[i] = nums[i] + dp[dq[0]]\n        while dq and dp[i] >= dp[dq[-1]]:\n            dq.pop()\n        dq.append(i)\n    return dp[-1]",
      "complexity": "O(n) time, O(n) space",
      "why": "A sliding window max removes the inner loop from the DP."
+    },
+    {
+     "title": "Paint House II",
+     "difficulty": "Hard",
+     "ask": "Paint n houses with k colors so that no two neighbouring houses share a color, minimizing the total cost.",
+     "walk": [
+      "dp[c] = minimum cost so far with the current house painted color c.",
+      "The naive transition takes the minimum over all other colors: O(n·k²).",
+      "Instead keep the smallest and second-smallest values of the previous row, and which color gave the smallest.",
+      "For color c add the second-smallest if c was the smallest's color, otherwise the smallest: O(n·k)."
+     ],
+     "code": "def minCostII(costs):\n    if not costs:\n        return 0\n    prev = [0] * len(costs[0])\n    for row in costs:\n        best = second = float('inf')\n        best_color = -1\n        for c, v in enumerate(prev):      # smallest and second-smallest of the last row\n            if v < best:\n                best, second, best_color = v, best, c\n            elif v < second:\n                second = v\n        prev = [row[c] + (second if c == best_color else best) for c in range(len(row))]\n    return min(prev)",
+     "complexity": "O(n·k) time, O(k) space",
+     "why": "Remembering the best and second-best previous values answers every 'minimum over the other colors' query in O(1)."
     }
    ],
-   "cue": "Right method too slow → slide a window, keep the rolling best.",
+   "cue": "DP inner loop over a window or range → monotonic deque / prefix sums to drop a factor.",
    "keys": [
     "rolling array",
     "sliding window",
     "monotonic deque",
     "optimization"
    ],
-   "mnemonic": "Rolling-best belt races backward, answers unchanged, faster.",
-   "palace": "Pip rides a rattling conveyor smelling of machine oil and warm dust, metal straps humming against Pip's belly. Instead of rescanning every recent tag, Pip keeps only the rolling best in a sliding window and pops weaker tags from the back as they expire. The belt races backward in protest, Pip laughs with relief, and the parcel glows, same answers copied faster.",
+   "mnemonic": "Install a governor: best recent box always at the front.",
+   "palace": "Station 14 — the conveyor's speed governor. A slow worker re-checks the last k boxes before stamping each new box. The foreman installs a governor: a short queue that always keeps the best recent box at its front, and a running tally of the last few totals. Now each stamp costs one glance. Rule: correct but slow DP → deque, prefix sums, or best-two to remove the inner loop.",
    "proof": "The optimization preserves the recurrence's meaning: a rolling array keeps only rows the recurrence reads; a monotonic deque maintains the window's extremum in amortized O(1) by discarding dominated entries; Knuth/D&C optimizations rely on the optimal split point being monotone in the interval endpoints. Verify against the naive DP on small cases to confirm equivalence.",
    "edges": [
     "empty input: answer is base case (0 or identity)",
@@ -1270,6 +1815,44 @@
     {
      "q": "Why verify against the naive method on small cases?",
      "a": "To ensure the optimization did not change the recurrence's meaning."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Sliding-window max over dp",
+     "idea": "Monotonic deque of indices.",
+     "core": [
+      "Jump Game VI"
+     ]
+    },
+    {
+     "name": "Prefix sums over dp",
+     "idea": "Window sums by subtraction.",
+     "core": [
+      "K Inverse Pairs Array"
+     ]
+    },
+    {
+     "name": "Pointers merging sorted streams",
+     "idea": "One pointer per multiplier.",
+     "core": [
+      "Ugly Number II"
+     ]
+    },
+    {
+     "name": "Ordered-map jumps",
+     "idea": "Find the next valid position with a sorted structure.",
+     "core": [
+      "Odd Even Jump"
+     ]
+    },
+    {
+     "name": "Visit only useful states",
+     "idea": "Memoise a few large moves instead of every step.",
+     "core": [
+      "Minimum Number of Days to Eat N Oranges",
+      "Minimum Total Distance Traveled"
+     ]
     }
    ]
   },
@@ -1290,8 +1873,8 @@
     "Generate Parentheses (count)",
     "Different Ways to Add Parentheses"
    ],
-   "md": "C_n = Σ_{i=0..n−1} C_i · C_{n−1−i}: choose a root/split, left and right are independent smaller instances. Recognize the shape 'structure of size n = pair of independent structures summing to n−1'. Generate Parentheses is the constructive cousin (backtracking with balance invariant).\n\n**Invariant:** left/right substructures independent given the split.\n\n**Classroom notes:** State completeness: dp[n] counts all structures of size n; the recurrence assumes the left and right substructures are independent given the split. Loop order: increasing n ensures dp[<n] are final; the inner split index runs 0..n-1. Space rolling: O(n) suffices since only dp[<n] are read; reconstruction requires storing split choices.",
-   "boils": "Pip plants root tags on labeled boxes in the Suitcase Factory and must count every binary search tree shape holding 3 nodes. Pip first draws trees one by one, and the shapes multiply so violently that 10 nodes already hide 16,796 distinct trees. Then Pip notices the decisive split: choose the root, and the left side and right side never interfere, holding 0 and 2 nodes, 1 and 1, or 2 and 0. Every left shape pairs with every right shape, so Pip multiplies the two counts for that root, then adds over all roots. Try it: the three root choices give 2 plus 1 plus 2, totaling 5 trees. Pip stamps sizes from small to large, so each subtree count is final before any bigger box uses it. Counting all sizes up to 10 needs only 55 split multiplications, and the same root-split shape counts balanced parentheses and polygon triangulations.",
+   "md": "### How it works\n1. `C[0] = 1`.\n2. For `n = 1..N`: `C[n] = sum(C[i] * C[n − 1 − i] for i in range(n))`.\n3. Closed form: `C(n) = comb(2n, n) / (n + 1)`.\n4. To list structures instead of counting, recurse over the same split (Generate Parentheses, all BSTs).\n\n### Why it works\nFixing the first choice (the root, the partner of person 1) splits the structure into two independent parts whose counts multiply; summing over every choice counts each structure once.\n\n### Cost\nO(n²) with the table, O(n) with the formula.\n\n### Watch out\n- Recognise the shape: \"pick one, the rest splits into two independent parts\".\n- Results grow fast — use modular arithmetic when asked.",
+   "boils": "Catalan numbers 1, 1, 2, 5, 14, 42… count structures made of a choice plus two independent smaller structures: binary search trees on n keys (pick the root, build left and right subtrees), ways to pair up 2n people around a table without crossing handshakes, valid bracket strings. The recurrence is C(n) = Σ C(i) · C(n − 1 − i) over the split point i. Example: 3 keys give 5 BSTs: roots 1, 2, 3 contribute 2 + 1 + 2.",
    "story": "Like choosing a root for a tree: the left and right subtrees are independent smaller trees whose sizes add up.",
    "when": [
     "Count structures that split into two independent sub-structures.",
@@ -1337,15 +1920,15 @@
      "why": "Left and right substructures are independent given the split."
     }
    ],
-   "cue": "Count splitting trees → pick root, multiply left by right.",
+   "cue": "Structures that split into two independent halves around a choice → Catalan numbers.",
    "keys": [
     "Catalan",
     "split",
     "independent",
     "root choice"
    ],
-   "mnemonic": "Multiplying left and right boxes explode into confetti.",
-   "palace": "Pip plants root tags in labeled boxes smelling of cedar shavings and glue, bark-rough strips rasping Pip's palms. For each size, Pip picks a root, multiplies every left box-shape by every right box-shape since the sides never interfere, then sums over all roots. The multiplication explodes into a confetti avalanche; Pip whoops with triumph, parcel blazing, as sunrise races closer.",
+   "mnemonic": "Try each root; multiply left and right counts: 1, 1, 2, 5, 14.",
+   "palace": "Station 15 — the root-picking bench. To build every possible tree of n keys, the worker tries each key as the root, then builds every left tree and every right tree independently and multiplies their counts. The bench's chart reads 1, 1, 2, 5, 14, 42. Rule: pick one, the rest splits into two independent parts → Catalan recurrence.",
    "proof": "Optimal substructure: a structure of size n has a distinguished root/split that partitions it into two independent substructures of sizes i and n-1-i; their counts multiply (independence) and summing over all splits gives the recurrence. The split is exhaustive and disjoint, so no structure is counted twice or missed. Loop order by increasing n ensures smaller structures are computed first.",
    "edges": [
     "n=0: C_0=1 (empty structure)",
@@ -1361,6 +1944,22 @@
     {
      "q": "Why multiply the left and right counts?",
      "a": "Because the two substructures are independent, so every left pairs with every right."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Count tree shapes",
+     "idea": "Pick the root, multiply left and right counts.",
+     "core": [
+      "Unique Binary Search Trees"
+     ]
+    },
+    {
+     "name": "Non-crossing pairings",
+     "idea": "Pair person 1 with someone; both sides become independent.",
+     "core": [
+      "Handshakes That Don't Cross"
+     ]
     }
    ]
   }

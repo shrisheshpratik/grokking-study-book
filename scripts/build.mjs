@@ -203,6 +203,7 @@ for (const m of modules) {
     p.tier = _le ? _le.tier : null;
     p.corePattern = _le ? (_le.pattern || null) : null;
     p.coreReason = _le ? (_le.reason || "") : "";
+    p.coreSub = _le ? (_le.sub || "") : "";
     p.ask = md(p.ask);
     p.hints = (p.hints || []).map(md);
     p.pitfall = p.pitfall ? md(p.pitfall) : null;

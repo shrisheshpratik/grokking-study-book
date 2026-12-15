@@ -20,18 +20,18 @@
     "Minimum Number of Arrows to Burst Balloons",
     "Maximum Length of Pair Chain"
    ],
-   "md": "Sort by **END** and always keep the interval that finishes earliest — it leaves maximal room for the rest. Arrows: sort by end, shoot at the first end, skip all balloons it pops. Exchange argument: swapping any optimal's first choice for the earliest-finishing one never reduces the count.\n\n**Invariant:** kept intervals are disjoint and the last kept end is minimal among all solutions of that size.\n\n**Classroom notes:** Proof idea is stay-ahead/exchange: the greedy's last finish after k picks is <= any solution's, so swapping in the earliest finisher never lowers the count; induction finishes it. Counterexamples to remember: weighted intervals (max profit) break earliest-finish and need DP; touching endpoints are allowed (>=); all-overlap gives 1. Boundary cases: empty list, single interval, identical end times.\n\n**Complexity:** sorting by end dominates at O(n log n); the scan is O(n) and keeps only the last kept end, O(1) extra space beyond the sort.",
-   "boils": "In the Scheduler's Office, a finish-time calendar holds booking cards for programs Pip must fit before sunrise. Trying every subset of ten cards means 1,024 subsets, and the sunrise bell will not wait. Pip notices the decisive fact: once cards are ordered by finishing time, the earliest finisher leaves the most room after it. She pins that card first, then scans once, keeping a card only when its start reaches the last kept finish; touching counts, because reaching is not overlapping. Try cards [1,4], [2,3], and [3,5]: sorted by finish they are [2,3], [1,4], [3,5], so Pip keeps [2,3], rejects [1,4] for starting at 1 before 3, and keeps [3,5]. Two fit, one removal. The same pin bursts balloons on the calendar line: shoot at the earliest finish, 3, pop every balloon covering 3, and shoot again only past it. Any best plan can swap in the earliest finisher without losing room, and repeating that swap proves the single scan optimal.",
+   "md": "### How it works\n1. Sort intervals by **end**.\n2. `last_end = −∞`; for each interval: if `start >= last_end` (or `>` if touching counts as overlap), take it and set `last_end = end`.\n3. Minimum removals = n − taken. Minimum arrows = number of taken intervals when touching counts as overlap (an arrow at x bursts balloons with start ≤ x ≤ end).\n\n### Why it works\nExchange argument: in any optimal solution, replace its first interval with the earliest-ending one; it ends no later, so the rest still fits. Repeat for each position — greedy never falls behind (\"stays ahead\").\n\n### Cost\nO(n log n) for the sort, O(n) for the scan, O(1) extra space.\n\n### Watch out\n- Sorting by start is the classic mistake for counting disjoint intervals.\n- Decide the touching rule (`>=` vs `>`) from the statement.\n- Weighted intervals (maximise total value) need DP with binary search (B1 / E12), not greedy.\n- Covering points with the fewest intervals uses the same \"earliest end\" idea, placed at the end of each chosen interval.",
+   "boils": "To keep as many non-overlapping intervals as possible (meetings in one room, balloons per arrow), sort by end time and always take the interval that finishes first among those still possible. Finishing early leaves the most room for everything after it, so no other first choice can do better. Example: [1,3], [2,4], [3,5]: take [1,3] (ends first), skip [2,4] (overlaps), take [3,5] → 2 intervals; removing the minimum to avoid overlap = 3 − 2 = 1.",
    "story": "Like booking the earliest-ending meeting first: it leaves the most room for everything after.",
-   "cue": "Overlapping shows on calendar → sort by finish, grab earliest finisher.",
+   "cue": "Most non-overlapping intervals / fewest arrows → sort by end, greedy.",
    "keys": [
     "sort by end",
     "earliest finish",
     "exchange swap",
     "one pass"
    ],
-   "mnemonic": "Earliest-finishing calendar card stretches ten feet, screaming for room.",
-   "palace": "In the Scheduler's Office, Pip slaps booking cards onto a wall calendar smelling of vanilla ink and hot dust, pages slapping like fish. She sorts every show by END time, then grabs the earliest finisher; its card stretches ten feet, screaming 'Room for more!' Any card starting before that finish gets shredded into confetti, while touching cards squeak 'allowed!' and stay. The parcel brightens, Pip's panic fading, as the sunrise alarm ticks faster.",
+   "mnemonic": "Earliest finisher gets the stage; the next act must start after it.",
+   "palace": "Station 1 — the festival booking desk. A clerk sorts every booking request by its finishing time and accepts the one that finishes first, then the next one that starts after it, and so on. Early finishers leave the stage free for the most later acts. Rule: maximum disjoint intervals → sort by end, take the earliest finisher.",
    "proof": "The greedy keeps the interval that finishes earliest. Exchange argument: take any optimal schedule; its first interval finishes no earlier than the greedy's first, so swapping in the greedy's interval leaves at least as much room for everything after and cannot reduce the count. Induct on the remaining intervals (stay-ahead: after k kept picks the greedy's last finish is <= any other solution's). It breaks when intervals carry different weights/profits (max-weight interval scheduling needs DP) or when constraints are not captured by finish time.",
    "selfcheck": [
     {
@@ -92,6 +92,41 @@
     "Intervals sharing an endpoint: touching counts as non-overlapping (use >=).",
     "All intervals overlap -> answer 1 (n-1 removals).",
     "Greedy fails for weighted intervals: max total profit needs DP, not earliest finish."
+   ],
+   "subpatterns": [
+    {
+     "name": "Maximum non-overlapping set",
+     "idea": "Sort by end, take whatever starts after the last end.",
+     "core": [
+      "Non-overlapping Intervals",
+      "N Meetings in One Room",
+      "Maximum Length Chain of Pairs"
+     ]
+    },
+    {
+     "name": "Fewest points to stab all intervals",
+     "idea": "Shoot at the end of the earliest-ending interval.",
+     "core": [
+      "Minimum Number of Arrows to Burst Balloons",
+      "Minimum Rectangles to Cover Points"
+     ]
+    },
+    {
+     "name": "Deadlines as intervals",
+     "idea": "Turn each item into a latest time, then sort and greedily take.",
+     "core": [
+      "Eliminate Maximum Number of Monsters",
+      "Maximum Trains for Which Stoppage Can Be Provided"
+     ]
+    },
+    {
+     "name": "Covering with the fewest pieces",
+     "idea": "Among choices starting in reach, take the one reaching farthest.",
+     "core": [
+      "Minimum Lights to Illuminate a Road",
+      "Minimum Time to Complete All Tasks"
+     ]
+    }
    ]
   },
   {
@@ -109,18 +144,18 @@
     "Jump Game I/II",
     "Gas Station"
    ],
-   "md": "Jump I: track farthest reachable index; fail if i exceeds it. Jump II: BFS-in-disguise — when i passes the current layer's end, increment jumps and extend to the farthest seen. Gas station: if total gas ≥ total cost a start exists; the candidate start resets whenever the running tank goes negative.\n\n**Invariant:** farthest = max reach from any index ≤ i; tank = surplus since candidate start.\n\n**Classroom notes:** Stay-ahead by reach: farthest is an upper bound no path can beat, and gas-station feasibility telescopes (total gas >= total cost); a negative-surplus prefix can never be a valid start. Counterexample: jumps with costs or non-count objectives break reachability and need DP/Dijkstra. Boundaries: single/zero-length arrays, unreachable index, wrap-around station.\n\n**Complexity:** each array is scanned a constant number of times (Jump II one pass; Gas Station two sums plus one pass), so O(n) time and O(1) extra space.",
-   "boils": "In the Rope Workshop beside the Scheduler's Office, Pip stands on stepping stones numbered with leap lengths and must reach the last stone before sunrise. Trying every route explodes: with ten stones, each leap branches again, quickly becoming hundreds of combinations. Pip plants a small flag at the farthest stone reachable so far and only stretches it: from stone i she can reach i plus its number. In [2,3,1,1,4], the flag first reaches stone 2; at stone 1 it stretches to stone 4, so a second leap suffices, and Pip counts a leap only when her foot reaches the end of the previous flag layer. If her index ever passes the flag tip, the last stone is unreachable and she stops. Across the workshop hangs a fuel loop of stations giving and costing rope lengths: total given must cover total cost, or no start exists. While circling, if her tank falls below zero, every earlier start would fall with her on that same stretch, so she resets her candidate start there. Reach and surplus each collapse the search to one pass.",
+   "md": "### How it works\n1. **Can reach the end?** `far = 0`; for each i: if `i > far` return False; `far = max(far, i + a[i])`.\n2. **Fewest jumps:** `jumps = end = far = 0`; for i in `0..n−2`: `far = max(far, i + a[i])`; if `i == end`: `jumps += 1`, `end = far`.\n3. **Gas station:** if `sum(gas) < sum(cost)` return −1; scan with a tank; when tank < 0, set `start = i + 1`, `tank = 0`.\n4. **Covering a range with fewest intervals (taps, clips):** convert to \"from position i you can reach r\", then use the fewest-jumps scan.\n\n### Why it works\n`far` is the best reach any path can have so far, so if a position is beyond it, no path reaches it. In Gas Station, every start inside a failed stretch arrives at the failure point with no more fuel than the stretch's own start, so all of them fail too.\n\n### Cost\nO(n) time, O(1) space.\n\n### Watch out\n- Fewest jumps: loop to `n − 2`, or you count an extra jump at the end.\n- Gas station: check the total first; the scan alone can return a wrong start.\n- Patching Array: if the next number is larger than (covered + 1), patch with covered + 1.",
+   "boils": "Reachability greedies scan once while tracking the best you can do so far. Jump Game: keep the farthest index reachable; if you ever stand beyond it, you are stuck. Jump Game II counts jumps like BFS levels: all indices reachable with j jumps form a layer, and the next layer ends at the farthest reach from the current one. Gas Station: if total gas ≥ total cost, a start exists; whenever the tank drops below zero, no index up to here can be the start, so restart after it. Example: [2, 3, 1, 1, 4]: from index 0 reach 2, from 1 reach 4 → 2 jumps.",
    "story": "Like walking stepping stones where each stone tells you how far you can leap next — you only need to know the farthest stone reachable.",
-   "cue": "Stepping stones show leaps → flag farthest reach, jump at layer end.",
+   "cue": "Reach the end / fewest jumps / circular fuel → one greedy scan with farthest reach or running surplus.",
    "keys": [
     "farthest reach",
     "one pass",
     "layer jump",
     "gas total"
    ],
-   "mnemonic": "Flag stretches telescope-long past stepping stones; jump only at its end.",
-   "palace": "In the Rope Workshop corridor, Pip hops across oily stepping stones numbered with leap lengths, rubber soles squeaking over lemon-scented varnish. A tiny red flag marks her farthest reach, stretching absurdly like a telescope. She never tries puddle combinations; she just extends the flag to stone plus leap. Only when her foot hits the flag's old layer end does she gulp, count one jump, and stretch it farther. The parcel warms in triumph as sunrise looms.",
+   "mnemonic": "Marker shows the farthest reach; stepping past it means stuck.",
+   "palace": "Station 2 — the rope bridge workshop. Pip throws ropes forward from every plank; a marker on the far rail shows the farthest any rope has reached. If Pip ever steps past the marker, the crossing fails. For the fewest throws, Pip counts a new throw each time the current rope's reach is used up. At the fuel cart, a negative tank means every start so far was hopeless — start fresh after it. Rule: reach or surplus along a line → one scan with a running best.",
    "proof": "Jump: the farthest-reachable index is an upper bound on any path's reach, so no solution can beat the layering forced by that bound; incrementing jumps only when the index passes the current layer end is the minimal-jump BFS layering. Gas station: a prefix with negative surplus can never be part of a valid start, so discarding it and resetting loses nothing; feasibility follows from total gas >= total cost (telescoping sum). Breaks when jumps carry costs/weights or you optimize something other than count/reach.",
    "selfcheck": [
     {
@@ -180,6 +215,46 @@
     "Unreachable index: return false (Jump I) or -1 (Gas).",
     "Gas station: total gas < total cost -> -1; candidate resets on negative tank.",
     "Greedy fails when jumps carry costs/weights or optimize something other than count."
+   ],
+   "subpatterns": [
+    {
+     "name": "Can you reach the end?",
+     "idea": "Track the farthest reachable index.",
+     "core": [
+      "Jump Game I"
+     ]
+    },
+    {
+     "name": "Fewest jumps (BFS layers)",
+     "idea": "A jump happens when the scan passes the current layer end.",
+     "core": [
+      "Jump Game II",
+      "Minimum Number of Jumps to Reach the End"
+     ]
+    },
+    {
+     "name": "Circular surplus",
+     "idea": "Total decides feasibility; reset the start when the tank goes negative.",
+     "core": [
+      "Gas Stations",
+      "Circular Tour with Petrol"
+     ]
+    },
+    {
+     "name": "Cover a range with fewest pieces",
+     "idea": "Turn pieces into reaches, then run the jump scan.",
+     "core": [
+      "Minimum Number of Taps to Open to Water a Garden",
+      "Video Stitching"
+     ]
+    },
+    {
+     "name": "Extend a covered range",
+     "idea": "If the next value ≤ covered + 1, extend; otherwise patch.",
+     "core": [
+      "Patching Array"
+     ]
+    }
    ]
   },
   {
@@ -200,18 +275,18 @@
     "Two City Scheduling",
     "Advantage Shuffle"
    ],
-   "md": "Sort both sides; pair smallest-with-smallest-that-fits (cookies) or lightest-with-heaviest (boats). Proof template: take an optimal solution, swap its first pair to the greedy pair, show the swap never worsens feasibility/count → greedy is optimal. Two-city: sort by cost difference, send the first half to the cheaper-relative city.\n\n**Invariant:** after each greedy pair, the remaining subproblem has the same form.\n\n**Classroom notes:** Exchange template: replace the first pair of any optimal solution with the greedy's first pair (smallest that fits / lightest+heaviest) and the count/feasibility never drops; repeat to convert optimal into greedy. Counterexample: fixed pairing order or hidden constraints sorting cannot encode break it (use DP/backtracking). Boundaries: empty group, exact-fit weight, duplicate values.\n\n**Complexity:** sorting both lists dominates at O(n log n); the pairing scan is O(n) with O(1) extra space beyond the sorts.",
-   "boils": "At the Scheduler's Office cookie desk, Pip must pair helpers from two piles under a fit rule before sunrise. Trying every pairing of ten children with ten cookies means 3,628,800 assignments, so she first sorts both piles smallest to biggest. For cookies she walks the piles together: a cookie too small for the smallest waiting child is tossed aside, and the smallest cookie that fits is handed over, leaving every bigger cookie for a greedier child. Try greed [1,2,3] with cookies [1,1,2,3]: child 1 takes 1, the extra 1 is skipped, child 2 takes 2, child 3 takes 3, and three children eat. On the office scales the same swap logic pairs lightest with heaviest for boats: if their sum fits the limit both ride, otherwise the heaviest rides alone and the lightest stays for the next boat. Sorting by cost difference sends the first half to city A, and always playing the smallest winning card against an opponent, are the same smallest-that-still-fits idea. Swapping Pip's first pair into any best plan never reduces the count, so repeating the swap turns any best plan into hers.",
+   "md": "### How it works\n1. Sort one or both sides.\n2. Pair with two pointers: smallest-that-fits (cookies), or lightest + heaviest (boats), or strongest available against each opponent (advantage shuffle).\n3. Ordering problems: sort by the key that the exchange argument suggests (cost difference, ratio, deadline − duration).\n\n### Why it works\nTake an optimal solution and its first choice that differs from the greedy one; swapping it for the greedy choice keeps everything feasible and does not lower the value. Repeating this turns the optimal solution into the greedy one.\n\n### Cost\nO(n log n) for sorting, O(n) for pairing.\n\n### Watch out\n- Always test the rule on a small counter-example before coding.\n- Two-city scheduling: sort by `costA − costB`, first half go to A.\n- When a choice changes the future in complex ways, greedy fails — use DP.",
+   "boils": "Exchange-argument greedies pair or order items so that swapping any two choices in an optimal answer would never help. Typical shapes: give each child the smallest cookie that satisfies them (don't waste big cookies); put the lightest and heaviest person in a boat together if they fit; decide each person's city by the cost difference. To trust a greedy rule, imagine an optimal answer that differs and show that swapping toward the greedy choice is never worse. Example: cookies [1, 2] for greeds [1, 2, 3]: 1 → greed 1, 2 → greed 2 → 2 children.",
    "story": "Like handing out cookies: give the smallest cookie that still satisfies the smallest child — no need to try every assignment.",
-   "cue": "Two groups must pair → sort both; smallest cookie fits smallest child.",
+   "cue": "Pairing/ordering where a swap argument works → sort + greedy pairing.",
    "keys": [
     "sort both",
     "smallest fits",
     "lightest+heaviest",
     "swap proof"
    ],
-   "mnemonic": "Smallest fitting cookie inflates, squeaking perfect for smallest child.",
-   "palace": "At the Scheduler's Office snack desk, cinnamon and hot sugar sting Pip's nose over squeaking cookie tins. She lines up children and cookies by size, then gives the smallest child the smallest cookie that fits; it squeaks 'Perfect!' and inflates like a balloon. Too-small cookies get tossed aside while a giant cookie hogs the desk, drooling crumbs, saved for a greedier child. Swapping this pair into any plan cannot reduce fed children. The parcel glows and Pip grins.",
+   "mnemonic": "Smallest cookie that satisfies; lightest with heaviest in the boat.",
+   "palace": "Station 3 — the festival snack stand. The vendor lines up children by greed and cookies by size, then hands each child the smallest cookie that will satisfy them, never wasting a big cookie on a small appetite. At the boat dock, the lightest and heaviest step in together whenever they fit. Rule: pairing or ordering → sort, and prove a swap never helps.",
    "proof": "Sort both sides. Exchange: in any optimal pairing, replace its first pair with the greedy's first pair (smallest that fits / lightest+heaviest); the greedy pair is at least as feasible and leaves a remainder no harder, so the count cannot drop. Repeating converts any optimal solution into the greedy. Breaks with fixed order or constraints sorting cannot encode (then DP/backtracking).",
    "selfcheck": [
     {
@@ -271,6 +346,49 @@
     "Exact-fit boundaries (weight == limit) and duplicate values.",
     "Boats: heaviest goes alone when no lighter partner fits.",
     "Greedy fails with fixed pairing order or hidden constraints -> DP/backtracking."
+   ],
+   "subpatterns": [
+    {
+     "name": "Smallest that fits",
+     "idea": "Give each need the cheapest resource that satisfies it.",
+     "core": [
+      "Assign Cookies",
+      "Maximum Ice Cream Bars"
+     ]
+    },
+    {
+     "name": "Pair the extremes",
+     "idea": "Lightest with heaviest when they fit together.",
+     "core": [
+      "Boats to Save People"
+     ]
+    },
+    {
+     "name": "Order by a computed key",
+     "idea": "Sort by difference or ratio from the exchange argument.",
+     "core": [
+      "Two City Scheduling",
+      "Mice and Cheese",
+      "Minimum Initial Energy to Finish Tasks",
+      "Minimum Amount of Damage Dealt to Bob"
+     ]
+    },
+    {
+     "name": "Beat each opponent cheaply",
+     "idea": "Use the weakest item that still wins; sacrifice the weakest otherwise.",
+     "core": [
+      "Advantage Shuffle"
+     ]
+    },
+    {
+     "name": "Local fixes that are always safe",
+     "idea": "Correct each violation immediately in the cheapest way.",
+     "core": [
+      "Lemonade Change",
+      "Couples Holding Hands",
+      "Maximum Number of Weeks for Which You Can Work"
+     ]
+    }
    ]
   },
   {
@@ -291,18 +409,18 @@
     "Minimum Deletions to Make Character Frequencies Unique",
     "Reduce Array Size to Half"
    ],
-   "md": "The sort key encodes the greedy order: start times for concurrency, (−height, k) for queue insertion, descending frequency for deletion targets. After sorting, a single scan with a small invariant (counter, set of used frequencies, inserted list) finishes.\n\n**Invariant:** processing in sorted order means each decision only constrains the future, never the past.\n\n**Classroom notes:** The sort key is the plan: each decision must affect only the future, so the running value stays a sufficient statistic and one scan suffices. Counterexample: a wrong key (or a decision needing unseen future items) makes the whole scan wrong. Boundaries: empty input, duplicate keys, zero frequencies.\n\n**Complexity:** sorting dominates at O(n log n) and each meeting-room heap operation costs O(log n), with O(n) heap space; naive list insertion for queue reconstruction shifts elements and costs O(n^2) time in the worst case.",
-   "boils": "In the Scheduler's Office, wall clocks tick while Pip must assign rooms to meetings pinned on the finish-time calendar. Guessing room assignments for ten meetings branches endlessly, so Pip sorts meetings by start time and keeps one small watcher: a pile that always surfaces the earliest finishing room. She scans in start order; if the earliest room bell has rung by this start, she reuses that room, otherwise she opens a new room. Try [0,30], [5,10], and [15,20]: sorted by start, room one holds [0,30], meeting two opens room two, and at 15 room two is free because its bell rings at 10, so two rooms suffice. The same office line rebuilds a courier queue: sort people by height descending, then by k ascending, and insert each at position k among taller people already standing. Finally, Pip sorts letter tallies descending and shaves each repeated tally to just below the previous kept tally. Sorting first makes every choice depend only on what already stands, never on an unseen future, so one scan finishes each job.",
+   "md": "### How it works\n1. Find the key that makes the decision local (ratio, deadline, end time, custom pairwise comparison).\n2. Sort by it.\n3. Scan once with a small state (current load, used slots, count of overlaps, a heap of chosen items).\n\n### Why it works\nWith the right key, each item's decision depends only on items before it in the sorted order, so a single scan makes every decision with full information.\n\n### Cost\nO(n log n) sort plus O(n) scan (O(n log n) if the scan uses a heap).\n\n### Watch out\n- Custom comparisons in Python use `functools.cmp_to_key`.\n- Fractional knapsack is greedy; 0/1 knapsack is not (E1).\n- Covered intervals: sort by start ascending and end descending, then count intervals not covered by the running max end.",
+   "boils": "Many greedy problems are solved by choosing the right sort order and then doing one pass: sort jobs by profit to fill deadlines, items by value per weight for fractional knapsack, numbers by a custom comparison to form the largest number, train arrivals and departures to count platforms. The key decision is the sort key; after that, each item is handled once with a tiny bit of state. Example: largest number from [3, 30, 34, 5, 9]: compare 'a+b' vs 'b+a' → order 9, 5, 34, 3, 30 → '9534330'.",
    "story": "Like lining people up by height then inserting each into their spot — the order you process them makes the single scan work.",
-   "cue": "Meeting starts pile up → sort by start; reuse earliest-freeing room first.",
+   "cue": "Greedy that depends on order → find the sort key, sort, scan once.",
    "keys": [
     "sort key",
     "one scan",
     "small invariant",
     "processing order"
    ],
-   "mnemonic": "Balloon-rooms pop open unless earliest bell already rang.",
-   "palace": "In the Scheduler's Office, peppermint oil stings Pip's nose while a hundred wall clocks tick in her ears. She sorts meetings by START time, cards marching like ants, then scans once with a heap holding the earliest-freeing room's bell on top. If that bell rang before this start, Pip delights and reuses the room; otherwise she yanks open a squeaky balloon-room. No choice rewrites the past; each only constrains later meetings. The parcel pulses as sunrise nears.",
+   "mnemonic": "Pick the sort key, then walk the pile once.",
+   "palace": "Station 4 — the festival sorting table. The organiser's whole job is choosing how to sort the pile — by value per kilo, by deadline, by finishing time, by 'which order makes the bigger number' — and then walking the sorted pile once. Rule: greedy with the right sort key → sort, then one pass.",
    "proof": "The sort key makes each decision depend only on already-processed items, so no choice is ever undone; the small running value (counter, used set, inserted list) is a sufficient statistic of the past. Thus one scan suffices. Breaks if the key is wrong or a decision needs unseen future items.",
    "selfcheck": [
     {
@@ -361,6 +479,55 @@
     "Identical start/end times; duplicate heights in reconstruction.",
     "Zero or duplicate frequencies in deletion problems.",
     "Wrong sort key makes the whole scan wrong (e.g. sort by end instead of start for rooms)."
+   ],
+   "subpatterns": [
+    {
+     "name": "Sort by ratio or value",
+     "idea": "Take the best value per unit first.",
+     "core": [
+      "Fractional Knapsack",
+      "Maximum Units on a Truck",
+      "Buy Maximum Stocks with K Money"
+     ]
+    },
+    {
+     "name": "Deadlines and slots",
+     "idea": "Most profitable first, into the latest free slot.",
+     "core": [
+      "Job Sequencing Problem",
+      "Shortest Job First"
+     ]
+    },
+    {
+     "name": "Custom pairwise order",
+     "idea": "Sort by comparing a+b with b+a.",
+     "core": [
+      "Largest Number"
+     ]
+    },
+    {
+     "name": "Arrivals and departures",
+     "idea": "Sort both lists and sweep to count overlap.",
+     "core": [
+      "Minimum Number of Platforms"
+     ]
+    },
+    {
+     "name": "Intervals sorted by start",
+     "idea": "Track the running max end to detect covered ones.",
+     "core": [
+      "Remove Covered Intervals",
+      "Minimum Interval to Include Each Query"
+     ]
+    },
+    {
+     "name": "Reach consecutive sums",
+     "idea": "If the next coin ≤ reachable + 1, extend the reachable range.",
+     "core": [
+      "Maximum Number of Consecutive Values You Can Make",
+      "Find Polygon With the Largest Perimeter"
+     ]
+    }
    ]
   },
   {
@@ -380,18 +547,18 @@
     "Optimal File Merge Patterns",
     "Huffman Coding"
    ],
-   "md": "Always merge the two SMALLEST available items (min-heap); their sum re-enters the heap. Deep items get merged fewer times — the greedy keeps big weights shallow. Note: cutting a stick in given ORDER is interval DP (E6), not Huffman — order constraints kill the greedy.\n\n**Invariant:** heap holds current piece sizes; total cost = Σ internal node weights of the merge tree.\n\n**Classroom notes:** Greedy-choice/exchange: the two lowest frequencies can be siblings at max depth in an optimal tree; swapping them in never raises cost, then optimal substructure recurses on the merged multiset. Counterexample: fixed merge order (stick cutting in given order) kills the greedy and needs interval DP. Boundaries: n=1, equal/zero frequencies.\n\n**Complexity:** heapify is O(n) and each of the n-1 merges does two pops and one push at O(log n), giving O(n log n) time and O(n) heap space.",
-   "boils": "In the Rope Workshop, Pip dumps rope piles on the floor and must knot them into one rope before sunrise. Joining two piles costs their combined length, and that combined length is paid again at every later knot touching it. Pip therefore always knots the two smallest piles first, so big piles enter late and are paid few times. A growling pile that always hands up the smallest piece, keeps every current piece waiting in size order. Try lengths [1,2,3,4]: Pip knots 1+2=3 and pays 3, then the pile holds [3,3,4], she knots 3+3=6 and pays 6 more, then 4+6=10, for a total cost of 19. If she knots 4 early, its whole length rides inside a bigger bundle and is paid again and again. The same smallest-first knotting builds Huffman codes, short codes for common letters. But if one long rope has fixed cut positions and only neighbouring pieces may join in the given order, smallest-first no longer respects the order, so Pip switches to a table of saved answers for every interval. Loose piles invite the greedy knot; fixed order forbids it.",
+   "md": "### How it works\n1. Put all sizes in a min-heap.\n2. While more than one remains: pop the two smallest a, b; pay `a + b`; push `a + b`.\n3. The sum of payments is the answer.\n\n### Why it works\nThe two smallest items can always be placed deepest in an optimal merge tree (as siblings) without raising the cost — swapping a heavier item into their place would only increase weight × depth. Merging them reduces the problem to n − 1 items.\n\n### Cost\nO(n log n) time, O(n) heap space.\n\n### Watch out\n- With one item the cost is 0.\n- If pieces must be merged in a fixed order (adjacent only, or cutting in a given order), greedy fails — that is interval DP (E6).",
+   "boils": "When you repeatedly merge two pieces and pay their combined size, the total cost equals each piece's size times the number of merges it takes part in (its depth in the merge tree). To keep heavy pieces shallow, always merge the two smallest pieces available — a min-heap gives them in O(log n). This is Huffman coding. Example: sticks [2, 4, 3]: merge 2 + 3 = 5 (cost 5), then 5 + 4 = 9 (cost 9) → total 14; merging 4 first would cost more.",
    "story": "Like always tying together the two shortest ropes first: short ropes get tied many times, so keep them for the last merges.",
-   "cue": "Ropes must become one → tie two smallest, push sum back.",
+   "cue": "Merge pieces paying the combined size → min-heap, merge the two smallest (Huffman).",
    "keys": [
     "merge two smallest",
     "min-heap",
     "big stays shallow",
     "no fixed order"
    ],
-   "mnemonic": "Two smallest ropes knot into beach ball; big ropes lounge untouched.",
-   "palace": "In the Rope Workshop, tar and hemp dust choke Pip's throat while rope fibers squeak under her boots. She dumps every pile into a heap that growls like a hungry mouth, then ties the two smallest ropes; the knot swells absurdly into a beach ball. Their summed length hops back into the heap while giant ropes lounge untouched, merged only late and rarely. Big first would pay its weight again and again. The parcel thumps approval as sunrise ticks.",
+   "mnemonic": "Tie the two shortest ropes; long ropes join last.",
+   "palace": "Station 5 — the rope-tying workshop. Workers must tie a pile of ropes into one, paying the combined length for each knot. The foreman always grabs the two shortest ropes on the table, ties them, and throws the result back on the pile. Long ropes join last, so they are paid for the fewest times. Rule: repeated merging with cost = combined size → always merge the two smallest.",
    "proof": "Huffman greedy-choice (Lemma): the two lowest frequencies can be siblings at maximum depth in some optimal tree; swapping them into that position (exchange) never increases cost because both are <= the swapped leaves and at >= depth. Optimal substructure then recurses on the merged multiset. Breaks when merge order is fixed (e.g. stick cutting in given order) -> interval DP.",
    "selfcheck": [
     {
@@ -405,7 +572,7 @@
    ],
    "when": [
     "You combine items with costs, and total cost equals the sum of merge costs, with no fixed order constraint.",
-    "a smallest-first picker of current piece sizes",
+    "A smallest-first picker (a min-heap) can hand you the two cheapest pieces at every step.",
     "Classics: Connect Sticks, Optimal File Merge, Huffman Coding.",
     "Not for cutting a stick in a given order — that needs a table of saved answers."
    ],
@@ -427,7 +594,7 @@
      ],
      "code": "import heapq\ndef connectSticks(sticks):\n    heapq.heapify(sticks)\n    cost = 0\n    while len(sticks) > 1:\n        a = heapq.heappop(sticks)\n        b = heapq.heappop(sticks)\n        s = a + b\n        cost += s\n        heapq.heappush(sticks, s)\n    return cost",
      "complexity": "O(n log n) time, O(n) space",
-     "why": "This family always merges the two smallest; deep items get merged fewer times."
+     "why": "Always merging the two smallest keeps heavy sticks shallow, so they are paid for the fewest times."
     },
     {
      "title": "Huffman Coding",
@@ -449,12 +616,29 @@
     "Two characters -> one merge; equal frequencies tie-break arbitrarily.",
     "Zero-frequency characters need care (often excluded).",
     "Greedy fails for fixed-order cutting -> interval DP."
+   ],
+   "subpatterns": [
+    {
+     "name": "Merge the two smallest",
+     "idea": "Min-heap; pay a + b, push a + b back.",
+     "core": [
+      "Minimum Cost to Connect Sticks",
+      "Connect Ropes"
+     ]
+    },
+    {
+     "name": "Optimal prefix codes",
+     "idea": "The same merge tree builds Huffman codes.",
+     "core": [
+      "Huffman Encoding"
+     ]
+    }
    ]
   },
   {
    "id": "F6",
-   "name": "Greedy + heap hybrid",
-   "trigger": "reorganize string; furthest building (bricks/ladders); course schedule III",
+   "name": "Regret heap: undo the worst past choice",
+   "trigger": "furthest building (bricks/ladders); course schedule III; minimum refueling stops — commit greedily, then use a heap to undo the worst earlier choice",
    "modules": [
     "greedy",
     "top-k"
@@ -464,23 +648,23 @@
     "O(n) space"
    ],
    "classics": [
-    "Reorganize String",
     "Furthest Building You Can Reach",
     "Course Schedule III",
-    "Task Scheduler"
+    "Minimum Number of Refueling Stops",
+    "Maximum Performance of a Team"
    ],
-   "md": "Greedy order with a regret heap: keep the most frequent char on top (reorganize); in Furthest Building a min-heap keeps the climbs reserved for ladders, so when climbs exceed ladders the smallest climb is evicted to bricks and the largest climbs keep the ladders. The heap supplies the 'undo/reassign the worst past choice' move that pure greedy lacks.\n\n**Invariant:** kept set is optimal for the processed prefix; evictions exchange equal-or-worse for better.\n\n**Classroom notes:** Regret/exchange: the kept set is optimal for the prefix; when resources run out, evicting the worst past choice swaps equal-or-worse for better without reducing reach/count. Counterexample: when no meaningful undo or swap exists, pure greedy/DP is needed. Boundaries: no climbs, bricks=0, ladders sufficient, impossible reorganization.\n\n**Complexity:** sorting (Course Schedule III) or heap pushes/pops (Furthest Building) cost O(log n) per item, giving O(n log n) time and O(n) heap space in the worst case.",
-   "boils": "Behind the Scheduler's Office, in the Rope Workshop yard, Pip must climb towers of different heights with limited bricks and ladders. Choosing bricks or a ladder for every climb first feels final, yet a later huge climb can make an earlier small brick climb a regretted choice. Pip therefore carries every brick climb in a smallest-first pile (a priority queue), a pocket that can surrender its smallest climb, and reserves ladders for the largest climbs. Try heights [1,4,2,9] with 3 bricks and 1 ladder: climbs are +3, down, +7; as she walks, the pile holds both climbs, the smallest +3 pays the 3 bricks, and +7 keeps the ladder, so she reaches the end. If bricks could not pay even the smallest outstanding climb, she stops at the tower before that climb. On the office calendar the same regret pocket drops the longest taken course whenever total time passes its deadline, sorting courses by deadline first. For a string, the pocket surfaces the most frequent letter, sets it aside for one step so twins never sit together, and thereby wastes no feasible ordering.",
-   "story": "Like building a bridge and, when bricks run out, swapping a past small gap for a bigger one you now need bricks for — the picker remembers what to undo.",
-   "cue": "Bricks run out mid-climb → swap biggest brick climb for a ladder.",
+   "md": "### How it works\n1. Process items in their natural order (by deadline, by position).\n2. Commit to each item and push it into a heap ordered by \"how bad it would be to keep\".\n3. When a constraint breaks, pop the worst committed item and undo it (drop the longest course, move the smallest climb to bricks, refuel from the biggest station passed).\n4. Stop when even the undo cannot fix the constraint.\n\n### Why it works\nAfter each step the kept set is optimal for the items seen so far: the undo exchanges the worst kept choice for a better use of the limited resource, which never lowers the count or reach.\n\n### Cost\nO(n log n) time, O(n) heap space.\n\n### Watch out\n- Pick the right heap direction: drop the longest course (max-heap), give bricks to the smallest climb (min-heap of ladder climbs), refuel from the largest station passed (max-heap).\n- Minimum refueling stops: only refuel when you would otherwise stall.\n- If you only need the best available item now (no undo), use C4.",
+   "boils": "Sometimes you must commit to choices as you go, but a later item can make an earlier choice regrettable. Keep your past choices in a heap so you can undo the worst one cheaply. Course Schedule III: take courses in deadline order; if the total time exceeds the current deadline, drop the longest course taken so far. Furthest Building: put a ladder on every climb, keep ladder climbs in a min-heap, and when you run out of ladders, pay the smallest of those climbs with bricks instead. Example: climbs +3, +7 with 1 ladder: the ladder goes on +7, bricks pay +3.",
+   "story": "Like laying ladders everywhere and later taking back the one on the smallest gap to pay with bricks — the pile remembers which past choice is cheapest to undo.",
+   "cue": "Commit as you go, but allow undoing the worst past choice → regret heap.",
    "keys": [
     "regret heap",
     "undo worst",
     "kept set optimal",
     "swap equal-or-worse"
    ],
-   "mnemonic": "Moon-stretching ladder steals biggest brick climb; bricks bounce back.",
-   "palace": "In the Rope Workshop yard, mortar dust coats Pip's tongue and rough bricks scrape her palms with a clink. She climbs tower-to-tower paying bricks, a heap hoarding every brick climb like resentful pigeons. When bricks plunge below zero, panic spikes: Pip yanks the BIGGEST brick climb from the heap, lays a moon-stretching ladder over it, and pockets those bricks back. Ladders always cover the hugest gaps; the kept climbs stay best for the prefix walked. The parcel flares and Pip hurries onward.",
+   "mnemonic": "Ladders everywhere; when short, the smallest climb pays in bricks.",
+   "palace": "Station 6 — the rope workshop yard. At every climb Pip slaps down a ladder and drops the climb onto a squeaky pile that always shows its smallest climb on top. Whenever the pile holds more climbs than Pip has ladders, the smallest climb pops out and is paid for with bricks. When the brick sack is empty, Pip stops. Rule: committed choices you may regret → heap of past choices, undo the worst.",
    "proof": "The kept set is optimal for the processed prefix. When resources run out, evicting the worst kept item and replacing it exchanges equal-or-worse for better and never reduces reach/count; the heap supplies the undo move pure greedy lacks. Breaks when no meaningful undo or swap exists.",
    "selfcheck": [
     {
@@ -493,15 +677,15 @@
     }
    ],
    "when": [
-    "A best-order exists, but a past choice may need to be undone later.",
-    "A picker pile tracks the worst kept item",
-    "The kept set stays best for the processed part; swaps exchange equal-or-worse for better.",
-    "Classics: Reorganize String, Furthest Building, Course Schedule III, Task Scheduler."
+    "Items are processed in a natural order (by position or deadline) and each must be committed to as it arrives.",
+    "A later item can make an earlier commitment regrettable.",
+    "Undoing the worst earlier choice (smallest climb, longest course) restores feasibility without hurting the answer.",
+    "Classics: Furthest Building, Course Schedule III, Minimum Number of Refueling Stops."
    ],
    "looks": [
-    "Rearrange a string so no two adjacent chars are the same.",
     "Furthest building reachable with bricks and ladders.",
-    "Maximum number of courses you can take given deadlines."
+    "Maximum number of courses you can take given deadlines.",
+    "Fewest refueling stops needed to reach a target."
    ],
    "examples": [
     {
@@ -509,15 +693,14 @@
      "difficulty": "Medium",
      "ask": "Given building heights and counts of bricks and ladders, find the furthest building you can reach.",
      "walk": [
-      "Walk buildings; for each climb, try using bricks first and remember it.",
-      "When bricks run out, swap: replace the biggest brick climb with a ladder and reuse those bricks.",
-      "A min-heap tracks brick climbs so the biggest can be evicted.",
-      "If no swap helps, stop.",
-      "Why safe: ladders should cover the biggest gaps, and swapping never reduces reach (exchange idea)."
+      "For each upward climb, tentatively use a ladder and push the climb into a min-heap.",
+      "If the heap holds more climbs than ladders, pop the smallest climb and pay for it with bricks.",
+      "If bricks go negative, this climb cannot be made: return the current building.",
+      "Why safe: at every point the ladders cover the largest climbs seen so far, which minimizes the bricks spent (exchange argument)."
      ],
      "code": "import heapq\ndef furthestBuilding(heights, bricks, ladders):\n    heap = []\n    for i in range(len(heights) - 1):\n        diff = heights[i+1] - heights[i]\n        if diff <= 0:\n            continue\n        heapq.heappush(heap, diff)\n        if len(heap) > ladders:\n            bricks -= heapq.heappop(heap)\n        if bricks < 0:\n            return i\n    return len(heights) - 1",
      "complexity": "O(n log n) time, O(n) space",
-     "why": "This family keeps chosen climbs and evicts the brick-expensive one when bricks run out."
+     "why": "Ladders stay on the largest climbs; whenever there are more climbs than ladders, the smallest climb moves to bricks."
     },
     {
      "title": "Course Schedule III",
@@ -537,8 +720,39 @@
    "edges": [
     "No climbs or bricks=0: reach stops at the first gap.",
     "Ladders enough for all gaps: answer is the last building.",
-    "Reorganize impossible when max freq > (n+1)/2 -> return ''.",
+    "A course longer than its own deadline is taken and immediately dropped, so it never counts.",
     "Greedy fails when no meaningful undo or swap exists."
+   ],
+   "subpatterns": [
+    {
+     "name": "Drop the worst kept item at a deadline",
+     "idea": "Max-heap of durations; pop when time passes the deadline.",
+     "core": [
+      "Course Schedule III"
+     ]
+    },
+    {
+     "name": "Reassign a limited resource",
+     "idea": "Ladders on the largest climbs; smallest climb goes to bricks.",
+     "core": [
+      "Furthest Building You Can Reach"
+     ]
+    },
+    {
+     "name": "Retroactive choice from passed options",
+     "idea": "Remember passed stations; refuel from the biggest when stuck.",
+     "core": [
+      "Minimum Number of Refueling Stops"
+     ]
+    },
+    {
+     "name": "Swap a kept item for a better one",
+     "idea": "Keep k items; replace the weakest when a better one arrives.",
+     "core": [
+      "Maximum Elegance of a K-Length Subsequence",
+      "Minimum Sum of Squared Difference"
+     ]
+    }
    ]
   },
   {
@@ -559,18 +773,18 @@
     "Remove K Digits",
     "Smallest Subsequence of Distinct Characters"
    ],
-   "md": "Build the answer left-to-right maintaining a feasibility invariant: partition labels extends the current segment to the last occurrence of every char inside it; remove-k-digits / smallest-subsequence use a monotonic stack with a 'remaining quota' check so deletions never exhaust needed characters.\n\n**Invariant:** the built prefix can still be completed to a valid optimal answer.\n\n**Classroom notes:** Invariant construction: extend a partition to last occurrence so no letter leaks; pop in a monotonic stack only while enough characters remain, keeping each prefix completable. Counterexample: deleting without quota check or cutting before last occurrences breaks validity. Boundaries: empty string, k>=len, identical chars, leading zeros. Trailing deletions must be guarded (`while k and stack:`) so an empty string or k >= len(num) returns \"0\" instead of popping an empty stack.\n\n**Complexity:** partition labels scans once with a last-occurrence table of size O(alphabet); remove-k-digits pushes/pops each digit at most once for O(n) time and O(n) stack space in the worst case.",
-   "boils": "At the Scheduler's Office banner bay, Pip paints letters left to right and must cut the banner into parts where no letter appears in two parts. Cutting early feels tempting, but a letter peeking later would leak across the cut and spoil both parts. Pip therefore stretches each part until it covers the last appearance of every letter inside it, and cuts only when her brush catches up with that furthest reach. Try abacbcdef: a reaches position 3, b pushes the reach to 5, and c pushes it to 6 in one-based counting, so Pip cuts after the sixth letter abacbc; then d, e, and f each cut alone, giving parts of sizes [6,1,1,1]. On the digit easel she builds the smallest number by keeping a stack, a pile where only the top can leave, and popping a larger earlier digit only while removals remain; for 1432219 with 3 removals, pops cascade 4, then 3, then 2, leaving 1219. If digits keep rising, she trims from the tail instead, never popping an empty stack, and returns 0 only when nothing is left.",
+   "md": "### How it works\n1. Decide what must stay true for the prefix to be completable (every letter fully inside its part; enough characters left; balance never negative).\n2. Make the locally best move that keeps that rule.\n3. **Partition labels:** precompute last occurrences; extend the current end; cut when `i == end`.\n4. **Smallest/largest result:** monotonic stack (A10) with a removal budget or \"appears again later\" check.\n5. **Parentheses with wildcards:** track the range [low, high] of possible open counts.\n\n### Why it works\nEach move is the best possible at that position and the invariant guarantees the remaining suffix can still produce a valid answer, so no later step regrets it.\n\n### Cost\nUsually O(n) time, O(n) or O(alphabet) space.\n\n### Watch out\n- After the scan, remaining removals come off the end; strip leading zeros; return \"0\" for an empty result.\n- Lexicographic problems: earlier positions matter more than later ones, so fix them first.\n- Best Time to Buy and Sell Stock II: add every positive day-to-day gain.",
+   "boils": "Some answers are built left to right, one decision at a time, while keeping an invariant that guarantees the rest can still be completed. Partition Labels: a part must extend at least to the last occurrence of every letter inside it. Remove K Digits: keep the digits in a stack and pop a larger digit when a smaller one arrives, as long as removals remain — the number gets smaller as early as possible. Example: remove 3 digits from '1432219': pop 4, 3, then the second 2 → '1219'.",
    "story": "Like painting a fence segment: extend it until every color inside has been fully covered, then cut.",
-   "cue": "Letters repeat across string → extend segment to last occurrence, then cut.",
+   "cue": "Construct the best string/number/partition step by step → greedy with an invariant (often a stack).",
    "keys": [
     "left to right",
     "last occurrence",
     "remaining quota",
     "monotonic stack"
    ],
-   "mnemonic": "Chewing-gum segment stretches to last occurrence, then snips clean.",
-   "palace": "In the Scheduler's Office banner bay, citrus paint stings Pip's nose while brushes squeak on canvas. Pip paints left to right, stretching the current segment absurdly, like chewing gum, until it reaches the last occurrence of every letter inside. Only then does she snip, relief flooding through her: no letter can leak across a cut. A letter peeking past the end squeals and drags the segment longer. The parcel glows as sunrise drums louder.",
+   "mnemonic": "Each float joins only if the rest of the parade can still be valid.",
+   "palace": "Station 7 — the parade line. Pip builds a parade left to right. Each float joins only if the rule for the rest of the parade can still be kept: a new marching band waits until every band member's last appearance is inside its section, and a smaller-numbered float pushes a larger one out while removals remain. Rule: build the answer left to right with an invariant that keeps it completable.",
    "proof": "Left-to-right construction keeps a completable prefix: a partition extends to the last occurrence of every letter inside so no letter leaks across parts; a monotonic stack pops larger earlier digits only while enough characters remain, so the result stays completable and minimal. Breaks if you delete without a remaining-quota check or cut before reaching last occurrences.",
    "selfcheck": [
     {
@@ -633,7 +847,57 @@
    "template": {
     "title": "Remove K Digits",
     "src": "def removeKdigits(num, k):\n    stack = []\n    for d in num:\n        while k and stack and stack[-1] > d:\n            stack.pop()\n            k -= 1\n        stack.append(d)\n    while k and stack:\n        stack.pop()\n        k -= 1\n    res = \"\".join(stack).lstrip(\"0\")\n    return res if res else \"0\""
-   }
+   },
+   "subpatterns": [
+    {
+     "name": "Cut at the last occurrence",
+     "idea": "Extend each part to cover every letter it contains.",
+     "core": [
+      "Partition Labels"
+     ]
+    },
+    {
+     "name": "Smallest or largest number by removals",
+     "idea": "Monotonic stack with a removal budget.",
+     "core": [
+      "Remove K Digits",
+      "Largest Odd Number in String",
+      "Largest Multiple of Three"
+     ]
+    },
+    {
+     "name": "Ranges of possible states",
+     "idea": "Track min and max open brackets with wildcards.",
+     "core": [
+      "Valid Parenthesis String",
+      "Check if a Parentheses String Can Be Valid"
+     ]
+    },
+    {
+     "name": "Collect every local gain",
+     "idea": "Add each profitable step independently.",
+     "core": [
+      "Best Time to Buy and Sell Stock II"
+     ]
+    },
+    {
+     "name": "Greedy placement left to right",
+     "idea": "Place an item whenever the local rule allows.",
+     "core": [
+      "Can Place Flowers",
+      "Text Justification",
+      "Integer to Roman"
+     ]
+    },
+    {
+     "name": "Work backward from the target",
+     "idea": "Reverse the operations to make each step forced.",
+     "core": [
+      "Broken Calculator",
+      "Dota2 Senate"
+     ]
+    }
+   ]
   }
  ]
 }

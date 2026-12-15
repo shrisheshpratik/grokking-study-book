@@ -20,18 +20,18 @@
     "XOR Queries",
     "Maximum XOR (see G9)"
    ],
-   "md": "Laws: x^x=0, x^0=x, commutative/associative. All-pairs-cancel leaves the singleton. Single Number II (triples): count bits mod 3, or the two-mask state machine (ones/twos). Single Number III (two singletons): xor-all = a^b; split on any set bit (lowbit) into two groups, each reduces to case I.\n\n**Invariant:** XOR of a multiset depends only on parity of each value's count.\n\n**Classroom notes:** XOR identities hold over fixed-width integers: a xor a = 0, a xor 0 = a, commutative and associative, so operation order does not matter. Work in exact integer arithmetic with a fixed bit width (32 or 64 bits); in Python mask with 0xFFFFFFFF and convert negatives via two's complement. The lowbit a & -a is nonzero only when a != 0, so the two-singleton split is valid only after confirming two distinct singletons. Verify on n = 0, n = 1, and all-negative inputs.",
-   "boils": "Pip faces the toggle wall in the Light-Switch Laboratory, where twenty numbered cards must reveal the one value repeated an odd number of times. Pip first imagines opening a notebook and tallying every card: a hundred cards mean a hundred notebook entries to guard before sunrise. Then Pip watches two identical cards flip the same row — the row lights, then clicks dark again — so order cannot matter and equal values erase each other. Pip runs one hand along the wall, flipping its single tally row for every card and keeping nothing else. Pairs vanish in twos, triples are counted by cycling the tally to three and clearing it, and two remaining lone values are separated by any switch where they differ. Try cards 4, 1, 2, 1, 2: the 1s cancel, the 2s cancel, and only blazing 4 remains. Exactly one pass touches each card once, yet the survivor is forced by parity (whether a value appears an even or odd number of times), so the answer arrives with no notebook shelf at all.",
+   "md": "### How it works\n1. **One single value:** XOR everything.\n2. **Two single values:** `x = XOR of all`; `bit = x & −x`; XOR numbers with that bit into one group, the rest into another.\n3. **Everything appears three times except one:** count each bit position mod 3 (or the ones/twos state machine).\n4. **XOR of 1..n:** follows the cycle n, 1, n + 1, 0 by `n % 4`; XOR of a range [l, r] = f(r) ^ f(l − 1).\n5. **Prefix XOR:** subarray XOR = `P[r+1] ^ P[l]`; parity masks of letters work the same way (A11).\n6. **Nim:** the first player wins exactly when the XOR of pile sizes is non-zero.\n\n### Why it works\nXOR is associative and commutative and every value cancels with itself, so only values appearing an odd number of times survive.\n\n### Cost\nO(n) time, O(1) space.\n\n### Watch out\n- In Python negative numbers have infinite sign bits — mask with `0xFFFFFFFF` when emulating 32-bit behaviour.\n- XOR only reveals odd/even counts, not the counts themselves.",
+   "boils": "XOR (^) compares bits: equal bits give 0, different bits give 1. Two facts make it a tool: x ^ x = 0 and x ^ 0 = x, and the order of XORs does not matter. So XOR-ing a list where every value appears twice except one leaves exactly the single value. With two single values a and b, the total is a ^ b; any set bit of it splits the numbers into two groups, each containing one single value. Example: 4 ^ 1 ^ 2 ^ 1 ^ 2 = 4.",
    "story": "Like light switches: flip a switch twice and it returns to start, so paired flips cancel and only the unpaired one stays.",
-   "cue": "Pairs all twice but one lone → flip every toggle, pairs vanish.",
+   "cue": "Everything appears twice except one (or two) → XOR (split by a set bit for two).",
    "keys": [
     "XOR",
     "cancel pairs",
     "parity",
     "odd one out"
    ],
-   "mnemonic": "Twin toggles click dark; the lone switch screams lit.",
-   "palace": "Pip slams numbered toggle cards on the Light-Switch Laboratory wall; each metal card squeaks, smells of hot oil, and flips its row of lights. Every paired value gets flipped twice, clicks back to darkness, and poofs away, while the lone unpaired card stays blazing. Panicked, Pip flips each value once into its tally; twins cancel, the odd one out glows, and triples clear by counting to three. The parcel flares as the sunrise alarm shrieks.",
+   "mnemonic": "Flip twice, back to off; the lonely switch stays lit.",
+   "palace": "Station 1 — the light-switch hall. Every pair of identical switches on the wall cancels out: flip a switch twice and it is back to off. After every switch in the list is flipped, only the lonely switch stays on. Rule: everything paired except one → XOR it all.",
    "proof": "XOR is addition in GF(2): a xor a = 0 and a xor 0 = a, so pairing equal values cancels exactly and the XOR of a multiset depends only on the parity of each value's count. With two singletons, their XOR is nonzero wherever they differ; picking any set bit (lowbit) partitions values into two groups each containing one singleton plus pairs, reducing each to the singleton case. For triples, a bit column sums to 0 mod 3 when all three copies are present, so counting each column mod 3 recovers the lone value; the two-mask state machine tracks residues 0/1/2 per bit.",
    "edges": [
     "empty array returns 0 (identity element of XOR); singleton array returns that value",
@@ -87,6 +87,54 @@
      "complexity": "O(n) time, O(1) space",
      "why": "Splitting by a differing bit reduces the two-singleton case back to the single-singleton XOR trick."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "The single value",
+     "idea": "XOR everything; pairs cancel.",
+     "core": [
+      "Single Number",
+      "Find the XOR of Numbers Which Appear Twice"
+     ]
+    },
+    {
+     "name": "Two single values",
+     "idea": "Split by a differing bit.",
+     "core": [
+      "Single Number III",
+      "Two Non-Repeating Numbers"
+     ]
+    },
+    {
+     "name": "Counting bits modulo k",
+     "idea": "Each bit position counted mod 3.",
+     "core": [
+      "Single Number II"
+     ]
+    },
+    {
+     "name": "XOR over ranges and prefixes",
+     "idea": "n % 4 pattern; prefix XOR and parity masks.",
+     "core": [
+      "XOR of Numbers in a Range",
+      "Find the Longest Substring Having Vowels in Even Counts"
+     ]
+    },
+    {
+     "name": "Changing bits to reach a target",
+     "idea": "XOR of current and target shows the bits to flip.",
+     "core": [
+      "Minimum Operations to Make Array XOR Equal to K",
+      "Swap Two Numbers"
+     ]
+    },
+    {
+     "name": "Nim games",
+     "idea": "Win iff the XOR of piles is non-zero.",
+     "core": [
+      "Game of Nim"
+     ]
+    }
    ]
   },
   {
@@ -107,18 +155,18 @@
     "Maximum Compatibility Sum",
     "Submask SOS DP"
    ],
-   "md": "Iterate submasks of mask: `sub = mask; while True: ...; if sub == 0: break; sub = (sub-1) & mask` (the final all-zero iteration visits the empty submask). Bits of a mask = chosen items; lowbit `m & -m` extracts one; `m & (m-1)` clears it. SOS DP aggregates over subsets in O(n·2^n).\n\n**Invariant:** every submask visited exactly once, descending.\n\n**Classroom notes:** Bitmask arithmetic is exact on nonnegative integers; Python ints are unbounded so mask with (1 << n) - 1 when n is fixed. Submask enumeration runs in O(3^n) total across all masks by the identity sum over masks of 2^popcount(mask) = 3^n. Verify boundary n = 0 and n = 1; lowbit is zero only for mask 0, so guard division by zero.",
-   "boils": "Pip stands at a bank of toggle switches in the Light-Switch Laboratory; each switch is one parcel item, ON for chosen and OFF for left behind, and Pip must test every selection before sunrise. Listing selections by name is hopeless: even five items hide thirty-one non-empty groupings to hunt through by hand, and twenty switches would explode into over a million masks. Pip notices the switches themselves form a counter (a mask is just those ON/OFF choices written as bits, where each bit is 0 or 1): flipping them in binary order walks 00000, 00001, 00010 and onward, never repeating. For a chosen team, Pip also walks its submasks downward by subtracting one and masking off outsiders, always ending at 00000 so the empty team is tested too. Try three items — rope, lamp, key: mask 101 packs rope and key in one glance. Twenty switches give 1,048,576 masks, exactly the doubling cost of each new switch, so the method is complete because every selection has one mask and every mask is visited once.",
+   "md": "### How it works\n1. **All subsets:** `for mask in range(1 << n)`; items = `[a[i] for i in range(n) if mask >> i & 1]`.\n2. **Letter sets:** `m |= 1 << (ord(c) − 97)` for each letter.\n3. **Submasks:** `sub = mask; while sub: …; sub = (sub − 1) & mask` (then handle 0).\n4. **Counting pairs of masks:** count each mask in a dictionary, then combine counts instead of comparing every pair.\n\n### Why it works\nEach integer in [0, 2ⁿ) corresponds to exactly one subset, and `(sub − 1) & mask` steps through the submasks in decreasing order without repeats.\n\n### Cost\nO(2ⁿ · n) to list all subsets; O(3ⁿ) to visit all submasks of all masks.\n\n### Watch out\n- Only feasible for small n (≤ 20 or so).\n- Operator precedence: write `(mask >> i) & 1` and `(a & b) == a` with parentheses.",
+   "boils": "With n ≤ 20 items, every subset can be written as an integer from 0 to 2ⁿ − 1, where bit i says whether item i is in. Looping over all masks enumerates all subsets; `mask >> i & 1` tests membership. Sets of letters also fit in a 26-bit mask, so 'is word A's letter set inside puzzle B's?' becomes `(a & b) == a`. Submasks of a mask are listed with `sub = (sub − 1) & mask`. Example: n = 3, mask 5 (binary 101) is the subset {item 0, item 2}.",
    "story": "Like tasting every recipe made from a fixed set of ingredients: each ingredient is either added or not, and you try all combinations.",
-   "cue": "20 items, in-or-out choices → flip every switch-mask combo.",
+   "cue": "n ≤ 20 subsets or letter sets → bitmasks (submask trick for subsets of a set).",
    "keys": [
     "bitmask",
     "subsets",
     "n <= 20",
     "lowbit"
    ],
-   "mnemonic": "Twenty switches tattoo every in-or-out combo on Pip.",
-   "palace": "Pip yanks a bank of twenty squeaky toggle switches, each checklist switch smelling of burnt toast and clicking like castanets. ON means chosen, OFF means skipped. Pip races through every mask from all-off to all-on, grinning as millions of combos stamp themselves on its chest as ridiculous tattoos. 'Twenty-one switches?' the bench groans, swelling and belching smoke. So Pip tests all 2-to-the-20 combos, pockets the best selection, and sprints on while the parcel throbs with sunrise panic.",
+   "mnemonic": "Count through every panel setting; overlay panels to test inclusion.",
+   "palace": "Station 2 — the control panel of 20 switches. Every possible panel setting is one number; counting from 0 up to 2²⁰ − 1 tries every combination of switches. To see if one panel's lit switches are inside another's, overlay them and check nothing sticks out. Rule: small n, all subsets → bitmask loop.",
    "proof": "A subset of an n-element set bijects with an n-bit string where bit i is 1 iff item i is chosen, so there are exactly 2^n subsets and masks 0..2^n-1 enumerate them all without omission or duplication. The submask loop sub = (sub-1) & mask visits each submask of mask exactly once in decreasing order because decrementing then ANDing with mask is the standard submask enumeration. Lowbit m & -m isolates the lowest set bit (exact in two's complement) and m & (m-1) clears it, so transitions cost O(1).",
    "edges": [
     "n = 0: only the empty subset (mask 0); 2^0 = 1",
@@ -174,6 +222,37 @@
      "complexity": "Exponential backtracking; worst case exceeds k*2^n on duplicate-heavy false instances (that bound belongs to bitmask DP); O(n) space",
      "why": "Bitmask-style subset thinking: each bucket is a chosen subset summing to the target."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Enumerate subsets with masks",
+     "idea": "Loop masks 0..2ⁿ − 1.",
+     "core": [
+      "Sum of All Subset XOR Totals",
+      "Vertex Cover Problem"
+     ]
+    },
+    {
+     "name": "Letter sets and submasks",
+     "idea": "Map words to masks; enumerate submasks of the puzzle.",
+     "core": [
+      "Number of Valid Words for Each Puzzle"
+     ]
+    },
+    {
+     "name": "Counting combinations of masks",
+     "idea": "Count masks first, then combine counts.",
+     "core": [
+      "Triples with Bitwise AND Equal To Zero"
+     ]
+    },
+    {
+     "name": "Check every assignment",
+     "idea": "Try all truth assignments for small n.",
+     "core": [
+      "Maximum Good People Based on Statements"
+     ]
+    }
    ]
   },
   {
@@ -195,18 +274,18 @@
     "Sum of Two Integers",
     "Number of 1 Bits"
    ],
-   "md": "Identities: `i & (i-1)` clears lowest set bit; `i & -i` isolates it; counting bits DP: bits[i] = bits[i & (i-1)] + 1 for i ≥ 1. Addition without +: sum = a^b, carry = (a&b)<<1, loop until carry 0 (mask to 32 bits in Python for negatives). Power of two: n>0 and n&(n−1)==0.\n\n**Invariant:** each identity is an exact algebraic fact — verify on 0 and negatives.\n\n**Classroom notes:** All identities are exact over fixed-width two's-complement integers (typically 32 bits). In Python use MASK = 0xFFFFFFFF, compute the carry first, carry = ((a & b) << 1) & MASK, then reduce a = (a ^ b) & MASK and set b = carry, and convert a final value > 0x7FFFFFFF back via ~(a ^ MASK). Test n = 0, n = 1, -1, and INT_MIN / INT_MAX boundaries; the i & (i-1) recurrence for popcount is O(popcount), worst case O(bits).",
-   "boils": "Pip stares along a row of bulbs in the Light-Switch Laboratory, each bulb a bit (a single 0-or-1 digit) of a binary number, and must count the lit bulbs before sunrise. Scanning all thirty-two positions for every number feels safe but wasteful: a hundred numbers mean 3,200 peeks, most at dark bulbs that tell Pip nothing. Pip watches what subtracting one does — it flips the lowest lit bulb off and borrows through the dark tail — so AND (keep only switches lit in both rows) with the original number erases exactly that lowest lit bulb and leaves the rest untouched. Each POP therefore removes one counted bulb, and the row only grows shorter. Try 13, written 1101: POP to 1100, POP to 1000, POP to 0000 — three pops, three lit bulbs, and one pop would have meant a power of two. The same cancelled bulb explains adding without plus: XOR (lit in exactly one row) is the no-carry sum and the doubled both-lit row is the carry, chased until no carry survives.",
+   "md": "### How it works\n1. **Count ones:** `while x: x &= x − 1; count += 1`; for 0..n use `bits[i] = bits[i >> 1] + (i & 1)`.\n2. **Test/set/clear/flip bit i:** `x >> i & 1`, `x | 1 << i`, `x & ~(1 << i)`, `x ^ 1 << i`.\n3. **Add without +:** repeat `a, b = a ^ b, (a & b) << 1` until b = 0 (mask to 32 bits in Python).\n4. **Divide without /:** subtract the largest `divisor << k` that fits, add `1 << k` to the quotient.\n5. **AND of a range [m, n]:** shift both right until equal (common prefix), then shift back.\n6. **Gray code:** `i ^ (i >> 1)`.\n\n### Why it works\nSubtracting 1 flips the lowest set bit and every bit below it, so AND-ing with x clears exactly that bit; the other identities are similar exact facts about two's complement.\n\n### Cost\nO(number of bits) per number.\n\n### Watch out\n- Python integers are unbounded: emulate 32-bit with `& 0xFFFFFFFF` and convert values ≥ 2³¹ back to negative.\n- Shifts bind more loosely than + and −: use parentheses.",
+   "boils": "Bit tricks answer questions about the binary form of numbers. Key identities: `x & (x − 1)` clears the lowest set bit (so counting how many times you can do it counts the 1-bits), `x & −x` isolates the lowest set bit, `x > 0 and x & (x − 1) == 0` tests a power of two. Addition without + uses XOR for the sum without carries and AND shifted left for the carries. Example: 12 = 1100₂; 12 & 11 = 1000₂ = 8 (lowest set bit cleared).",
    "story": "Like counting lit bulbs by removing one lit bulb at a time instead of scanning the whole row.",
-   "cue": "Count lit bulbs → pop the lowest lit bulb each step.",
+   "cue": "Binary-digit questions → x & (x − 1), x & −x, shifts and masks.",
    "keys": [
     "popcount",
     "lowbit",
     "power of two",
     "add without +"
    ],
-   "mnemonic": "Pop the lowest lit bulb; count the pops to dark.",
-   "palace": "Pip stares down a humming row of lit bulbs that smell of hot dust and buzz like angry bees. Instead of scanning every bulb, Pip twists out the lowest lit one with a POP, counts it, and the row instantly rewrites itself one bulb shorter. One more POP, one less glow, until darkness; that count is the answer. If a single POP empties the row, it cheers: power of two! The parcel sweats sparks as sunrise tick-tick-ticks.",
+   "mnemonic": "One swipe wipes the lowest lit bulb; count the swipes.",
+   "palace": "Station 3 — the bit-flipping workbench. A technician wipes off the lowest lit bulb on a strip with one swipe (x & x − 1) and counts the swipes; holding the strip next to itself minus one shows whether only one bulb was lit (a power of two). Rule: questions about binary digits → bit identities.",
    "proof": "For n > 0, n & (n-1) clears the lowest set bit because subtracting 1 borrows through the trailing zeros turning them to ones and the lowest 1 to 0, and AND keeps higher bits. Repeating until zero counts set bits, each step removing one 1, so popcount is exact. A number is a power of two iff it has exactly one set bit, i.e. n > 0 and n & (n-1) == 0. Addition decomposes into sum without carry (a xor b) plus carry (a & b) << 1; the carry shifts left and eventually vanishes, so the loop terminates with the exact sum. Negative inputs require a fixed width: mask to 32 bits and convert the result from two's complement.",
    "edges": [
     "n = 0: not a power of two; n & (n-1) = 0 but the n > 0 guard rejects it",
@@ -262,6 +341,58 @@
      "complexity": "O(1) time, O(1) space",
      "why": "Bit-level addition is the core manipulation identity of this pattern."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Count set bits",
+     "idea": "x &= x − 1 repeatedly; DP over i >> 1.",
+     "core": [
+      "Number of 1 Bits",
+      "Hamming Distance",
+      "Minimum Bit Flips to Convert Number",
+      "Count Total Set Bits Until N"
+     ]
+    },
+    {
+     "name": "Powers of two and the lowest bit",
+     "idea": "x & (x − 1) == 0; x & −x.",
+     "core": [
+      "Power of Two",
+      "Position of the Only Set Bit"
+     ]
+    },
+    {
+     "name": "Reverse, complement and rearrange bits",
+     "idea": "Shift bits out one side and in the other.",
+     "core": [
+      "Reverse Bits",
+      "Number Complement",
+      "Gray Code"
+     ]
+    },
+    {
+     "name": "Arithmetic with bits",
+     "idea": "XOR + carry for adding; shifted subtraction for dividing.",
+     "core": [
+      "Sum of Two Integers",
+      "Divide Two Integers"
+     ]
+    },
+    {
+     "name": "Ranges and common prefixes",
+     "idea": "AND over a range keeps only the common prefix.",
+     "core": [
+      "Bitwise AND of Numbers Range"
+     ]
+    },
+    {
+     "name": "Greedy decisions on bits",
+     "idea": "Choose operations by looking at the low bits.",
+     "core": [
+      "Integer Replacement",
+      "Minimum One Bit Operations to Make Integers Zero"
+     ]
+    }
    ]
   },
   {
@@ -281,18 +412,18 @@
     "Closest Prime Numbers in Range",
     "Ugly Number (factor variant)"
    ],
-   "md": "Mark multiples of each prime p from p² upward. Smallest-prime-factor sieve variant enables O(log n) factorization per query. Segmented sieve for huge ranges with small sqrt (awareness).\n\n**Invariant:** after processing p, all composites with smallest factor ≤ p are marked.\n\n**Classroom notes:** Sieve correctness rests on every composite having a smallest prime factor <= sqrt(n). Start marking at i*i not 2*i to keep O(n log log n); in Python range(i*i, n, i) is overflow-free because Python ints are unbounded. For n up to ~1e7 use a bytearray; verify counts against known pi(n) (e.g. pi(10) = 4, pi(100) = 25). Modular factorial counts must reduce mod p each multiplication.",
-   "boils": "Pip dumps numbered tiles 2 through 30 onto the strainer bench in the Light-Switch Laboratory and must pocket every prime (a number over 1 divisible only by 1 and itself) before sunrise. Testing each tile against every smaller divisor is a slog: tile 29 alone invites twenty-seven trial divisions, and the whole bucket invites hundreds. Pip notices each composite tile can be doomed earlier and cheaper, by its smallest prime factor: once 2 has stamped every second tile from 4 upward, and 3 has stamped from 9 upward, any tile still clean cannot hide a small factor. Pip therefore stamps prime p only from p×p onward, skipping smaller multiples already caught by tinier primes. Try the small bucket 2 to 10: composites 4, 6, 8, 9 and 10 fall, survivors 2, 3, 5 and 7 dance out — four primes. Every composite up to 30 owns a prime factor no bigger than its square root, so after stamping through 5 nothing composite can survive; the strainer leaves exactly the primes with one sweep per prime.",
+   "md": "### How it works\n1. `is_prime = [True] * (n + 1)`; mark 0 and 1 false.\n2. For `p` from 2 while `p * p <= n`: if prime, mark `p*p, p*p + p, …` false.\n3. **Smallest prime factor:** store `spf[m] = p` the first time m is crossed; factorise by repeatedly dividing by `spf[m]`.\n4. **Single number:** trial division up to √n is enough for one-off checks.\n5. **Primes in a range [L, R]:** sieve up to √R, then cross multiples inside the range (segmented sieve).\n\n### Why it works\nEvery composite number has a prime factor ≤ its square root, so it is crossed out by that prime; numbers never crossed are prime.\n\n### Cost\nO(n log log n) time, O(n) space.\n\n### Watch out\n- Count primes **less than** n vs **up to** n.\n- Use a `bytearray` for large n in Python.\n- Combinatorial counts with primes are usually asked modulo 10⁹ + 7.",
+   "boils": "To find all primes up to n, the sieve of Eratosthenes crosses out multiples: starting from 2, every multiple of a prime is composite. Start crossing at p · p, because smaller multiples were already crossed by smaller primes, and stop once p · p > n. Recording the smallest prime factor of each number instead lets you factorise any number up to n in O(log n). Example: n = 20: cross multiples of 2 and 3 → primes 2, 3, 5, 7, 11, 13, 17, 19.",
    "story": "Like a strainer: pour numbers through and composites get caught by their smallest factor, leaving only primes.",
-   "cue": "All primes up to N → strain multiples from p-times-p upward.",
+   "cue": "Primes or factorisations for all numbers ≤ n → sieve (smallest prime factor table).",
    "keys": [
     "sieve",
     "primes",
     "multiples",
     "p*p"
    ],
-   "mnemonic": "Strain from p-times-p; screaming composites fall, primes dance.",
-   "palace": "Pip dumps a rattling bucket of number tiles onto the strainer bench, which smells of vinegar and clangs like a kitchen sieve in a thunderstorm. For prime 2, Pip stamps every second tile from 4 upward; for 3, from 9 upward; never earlier, because smaller multiples are already doomed. Composites scream and fall through; unmarked survivors ping out prime and dance. Delighted, Pip pockets the survivors while the parcel glows and sunrise bells clang louder.",
+   "mnemonic": "Knock out multiples from each survivor's square; survivors are prime.",
+   "palace": "Station 4 — the sieve tray. Numbered marbles sit in a tray. The technician picks the first unmarked marble (2) and knocks out every 2nd marble after its square, then the next unmarked one (3), and so on. The marbles left standing are the primes. Rule: many primes or factorisations up to n → sieve.",
    "proof": "By the fundamental theorem of arithmetic every composite m has a smallest prime factor p <= sqrt(m), so marking multiples of each prime p from p^2 upward removes every composite at least once. Starting at p^2 is valid because any smaller multiple k*p (k < p) has smallest factor a prime <= p already marked. After processing all p <= sqrt(n), an index i >= 2 is unmarked iff no prime <= sqrt(i) divides it, which for i < n means i is prime. Time O(n log log n) by Mertens; space O(n).",
    "edges": [
     "n < 2: no primes; n = 2 or 3 handled separately to avoid empty sieve ranges",
@@ -348,6 +479,37 @@
      "complexity": "O(n log log n) time, O(n) space",
      "why": "The sieve gives the prime count, which feeds a combinatorial count modulo a prime."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "List or count primes",
+     "idea": "Cross multiples from p · p.",
+     "core": [
+      "Count Primes",
+      "Print All Primes up to N"
+     ]
+    },
+    {
+     "name": "Primes in a range",
+     "idea": "Sieve, then scan the range.",
+     "core": [
+      "Closest Prime Numbers in Range"
+     ]
+    },
+    {
+     "name": "Factorisation",
+     "idea": "Trial division or smallest-prime-factor table.",
+     "core": [
+      "Prime Factorisation of a Number"
+     ]
+    },
+    {
+     "name": "Counting with primes",
+     "idea": "Combine prime counts with factorials (mod p).",
+     "core": [
+      "Prime Arrangements"
+     ]
+    }
    ]
   },
   {
@@ -366,18 +528,18 @@
     "Simplified Fractions",
     "Find Greatest Common Divisor of Array"
    ],
-   "md": "gcd(a,b) = gcd(b, a%b). Water jug: measurable iff target % gcd(a,b) == 0 (Bézout). GCD of strings: lengths' gcd gives candidate length; verify concatenation equality. Extended Euclid gives coefficients (modular inverse when coprime).\n\n**Invariant:** gcd unchanged by (a,b) → (b, a mod b).\n\n**Classroom notes:** Euclid runs in O(log min(a, b)) steps; the worst case is consecutive Fibonacci numbers. Use exact integer division; Python's % returns nonnegative for positive divisor. Extended Euclid yields coefficients for modular inverse only when gcd(a, m) = 1. Verify gcd(0, n) = n, gcd(n, n) = n, and jug boundaries T = 0 and T = x + y.",
-   "boils": "Pip wrestles two measuring jugs on the strainer bench in the Light-Switch Laboratory, holding 48 and 18 units, and must find their greatest common divisor (the largest whole number dividing both) before sunrise. Writing down every divisor of both and hunting for overlap means listing 1, 2, 3, 4, 6, 8, 12, 16, 24, 48 against 1, 2, 3, 6, 9, 18 and hoping nothing is missed. Pip notices pouring the larger jug into the smaller leaves a remainder that any common filler must also divide: whatever fits both jugs in whole repeats fits their leftover difference too. So Pip keeps pouring and swapping — (48, 18) leaves remainder 12, then (18, 12) leaves 6, then (12, 6) leaves 0 — and the last non-zero remainder, 6, is the answer. Each pour strictly shrinks the pair, so the dance ends quickly, and because the common-divisor set never changes, no candidate is lost. A jug target is then reachable exactly when it is a multiple of 6 no larger than 66: the gcd is both the sieve and the permission slip.",
+   "md": "### How it works\n1. `while b: a, b = b, a % b` → `a` is the gcd (Python: `math.gcd`, works on many values via `reduce`).\n2. `lcm(a, b) = a // gcd(a, b) * b`.\n3. **Jugs:** target measurable iff `target <= x + y` and `target % gcd(x, y) == 0`.\n4. **Good array:** some combination gives 1 iff the gcd of all numbers is 1.\n5. **Strings:** a common divisor string exists iff `s + t == t + s`; its length is `gcd(len(s), len(t))`.\n\n### Why it works\nAny common divisor of a and b also divides a mod b (and vice versa), so the pair (b, a mod b) has the same divisors; the numbers shrink until one is 0.\n\n### Cost\nO(log min(a, b)) per gcd.\n\n### Watch out\n- Divide before multiplying in lcm to avoid overflow in other languages.\n- gcd(0, 0) is 0; handle empty inputs.",
+   "boils": "The greatest common divisor of a and b satisfies gcd(a, b) = gcd(b, a mod b), and gcd(a, 0) = a — Euclid's algorithm, which takes O(log) steps. The lcm is a · b / gcd(a, b). Bézout's identity says the amounts you can form as x·a + y·b are exactly the multiples of gcd(a, b), which solves jug-measuring and 'can these numbers combine to 1?' questions. Example: gcd(48, 18) → gcd(18, 12) → gcd(12, 6) → gcd(6, 0) = 6.",
    "story": "Like finding the biggest tile that fits both floors: keep cutting the larger amount by the smaller until they match.",
-   "cue": "Shared divisor / jug target → shrink pair by remainder, repeat.",
+   "cue": "Common divisors / lcm / 'reachable by combining amounts' → Euclid gcd (Bézout).",
    "keys": [
     "Euclid",
     "gcd",
     "mod",
     "divisibility"
    ],
-   "mnemonic": "Pour larger into smaller; keep remainder until zero jugs.",
-   "palace": "Pip wrestles two icy measuring jugs on the strainer bench; water sloshes, clinks, and smells of cold metal and lemons. It pours the larger into the smaller, keeps only the sloshing remainder, and swaps roles again: (a,b) becomes (b, remainder). Pair shrinking, shrinking; until one jug hits zero and the leftover slosh is the gcd. Pip yelps with icy delight: only targets divisible by that gcd can fill its bucket. The parcel chimes as the sunrise starts dripping through the keyhole.",
+   "mnemonic": "Keep the leftover piece until it fits exactly; that is the gcd.",
+   "palace": "Station 5 — the two measuring rods. Two rods of lengths 48 and 18 lie on the bench. The technician repeatedly lays the shorter rod along the longer one and keeps only the leftover piece: 48 → 12, then 18 → 6, then 12 → 0. The last non-zero piece, 6, measures both rods exactly. Rule: common divisors, lcm or reachable amounts → Euclid's gcd.",
    "proof": "If d divides both a and b then d divides a - q*b for any q, in particular a mod b = a - floor(a/b)*b, so gcd(a, b) = gcd(b, a mod b); the common-divisor set is invariant. The second argument strictly decreases each step and is nonnegative, so Euclid terminates with gcd(a, 0) = a. Bezout: there exist integers x, y with a*x + b*y = gcd(a, b), so a target T is reachable with jugs of sizes x and y iff gcd(x, y) divides T and T <= x + y (capacity).",
    "edges": [
     "gcd(0, 0) = 0 by convention; gcd(a, 0) = |a|; handle zero inputs",
@@ -433,6 +595,39 @@
      "complexity": "O(n + m) time, O(n + m) space",
      "why": "Euclid on the lengths gives the repeating block size."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "GCD and LCM of numbers",
+     "idea": "Euclid; lcm = a / gcd · b.",
+     "core": [
+      "GCD of Two Numbers",
+      "Find Greatest Common Divisor of Array",
+      "LCM of Two Numbers"
+     ]
+    },
+    {
+     "name": "GCD of strings",
+     "idea": "Check s + t == t + s; length = gcd of lengths.",
+     "core": [
+      "Greatest Common Divisor of Strings"
+     ]
+    },
+    {
+     "name": "Reachability by combinations (Bézout)",
+     "idea": "Reachable amounts are multiples of the gcd.",
+     "core": [
+      "Water and Jug Problem",
+      "Check If It Is a Good Array"
+     ]
+    },
+    {
+     "name": "Common group sizes",
+     "idea": "gcd of all counts must be at least 2.",
+     "core": [
+      "X of a Kind in a Deck of Cards"
+     ]
+    }
    ]
   },
   {
@@ -453,18 +648,18 @@
     "Count Good Numbers",
     "Combinatorial counts mod 1e9+7"
    ],
-   "md": "Binary exponentiation: square-and-multiply, reduce mod each step. Prime mod p (a not divisible by p): inverse(a) = a^(p−2) (Fermat). nCr mod p = fact[n]·invfact[r]·invfact[n−r] when 0 ≤ r ≤ n < p (for n ≥ p use Lucas's theorem). Python ints are unbounded — but interviews expect you to mod anyway; negative results: (x % p + p) % p.\n\n**Invariant:** (a·b) mod p = ((a mod p)(b mod p)) mod p — reduce early, never overflow conceptually.\n\n**Classroom notes:** Work in exact integer arithmetic modulo M; reduce after every multiply and add to keep operands < M. For prime modulus p and n < p, nCr mod p = fact[n] * invfact[r] * invfact[n-r] mod p with invfact via Fermat (n ≥ p needs Lucas's theorem). Negative results: (x % p + p) % p. Verify base cases n = 0 (x^0 = 1), and check gcd(x, M) = 1 before using Fermat. Repeated squaring terminates because n is halved each loop.",
-   "boils": "Pip spins the brass clock dial in the Light-Switch Laboratory, labelled MOD (the remainder left after dividing by that number), and must compute 3^10 mod 7 before the dial-room fills with smoke. Multiplying 3 by itself ten times on paper creates 59,049, and a hundredth power would create a monster of 48 digits that no dawn deadline tolerates. Pip notices the remainder of a product depends only on the remainders of its factors, so wrapping after every multiplication changes nothing final yet keeps every number tiny. Pip then squares along the exponent's binary shape (repeated squaring): 3 becomes 9 mod 7 = 2, then 4, then 2 again, folding a factor into the running answer only where exponent bits are set, ending at 4. Ten slow multiplications collapse into about four squarings for 3^10, and an exponent written with a hundred bits needs only a hundred squarings instead of the exponent itself in multiplications. When the dial number is prime, division is replaced by multiplying with the Fermat inverse — for 3 mod 7 that is 5, since 3×5 wraps to 1.",
+   "md": "### How it works\n1. **Fast power:** `res = 1; while e: if e & 1: res = res * x % m; x = x * x % m; e >>= 1` (Python: `pow(x, e, m)`).\n2. **Negative exponents (real numbers):** compute `1 / x^(−n)`.\n3. **Inverse mod prime p:** `pow(a, p − 2, p)`.\n4. **nCr mod p:** precompute factorials and inverse factorials, then `fact[n] * inv[r] * inv[n − r] % p`.\n5. **Digits arriving one by one:** keep `remainder = (remainder * base + digit) % m`.\n6. **Huge exponents given as digit lists:** `a^(10·k + d) = (a^k)^10 · a^d`.\n\n### Why it works\nRemainders are preserved by + and ×, so reducing early never changes the final remainder; squaring halves the exponent each step.\n\n### Cost\nO(log e) multiplications per power; O(n) precomputation for factorials.\n\n### Watch out\n- Subtraction can go negative: use `(a − b) % m` (always non-negative in Python).\n- Fermat inverses require a prime modulus and a non-multiple of it.\n- For real-valued `pow` with n = −2³¹, negating overflows in fixed-width languages.",
+   "boils": "Answers that would be astronomically large are asked modulo a number such as 10⁹ + 7. You may reduce after every addition and multiplication: (a · b) mod m = ((a mod m) · (b mod m)) mod m. Powers are computed by squaring: xⁿ = (x^(n/2))², which needs only O(log n) multiplications. Division modulo a prime p uses the inverse a^(p − 2). Example: 3¹³: 13 = 1101₂, so multiply 3¹ · 3⁴ · 3⁸ = 1,594,323.",
    "story": "Like a clock: keep wrapping around modulo M so numbers never grow, and multiply in steps by repeated squaring.",
-   "cue": "Huge power mod prime → wrap a clock dial after each multiply.",
+   "cue": "Large powers or answers mod 10⁹+7 → binary exponentiation, reduce after every operation.",
    "keys": [
     "mod",
     "repeated squaring",
     "clock",
     "Fermat"
    ],
-   "mnemonic": "Clock dial wraps every product; huge powers stay palm-sized.",
-   "palace": "Pip spins a giant clock dial labeled MOD; numbers clang, overflow the rim, and smell of hot copper and peppermint. Every multiplication gets smashed against the dial and wraps around instantly, so huge powers never balloon. Pip squares the base, folds in the set bits, and wraps again: square, multiply, wrap, leftovers only. For prime modulus, it flips division into multiplication by Fermat inverse. Terrified the numbers will explode, Pip sighs as the remainder fits its palm. The parcel ticks toward sunrise.",
+   "mnemonic": "Square, square, square — keep the squares whose bits are lit.",
+   "palace": "Station 6 — the squaring machine. A machine squares whatever is placed in it and drops a remainder token whenever a result grows past the modulus. To raise 3 to the 13th, the technician feeds 3 in, squares it again and again, and keeps only the squares whose bits are lit in 13. Rule: big powers / answers mod m → fast power and reduce at every step.",
    "proof": "Congruence is a ring homomorphism: (a + b) mod M = ((a mod M) + (b mod M)) mod M and (a * b) mod M = ((a mod M) * (b mod M)) mod M, so reducing after each operation preserves the final remainder and keeps values < M^2. Binary exponentiation writes n in binary and computes x^n by squaring the base for each bit and multiplying into the result for set bits, giving O(log n) multiplications. When M is prime and gcd(x, M) = 1, Fermat gives x^(M-1) congruent 1 mod M, hence x^(-1) congruent x^(M-2) mod M, so division becomes multiplication by the inverse.",
    "edges": [
     "negative base or exponent: convert x mod M to [0, M) via (x % M + M) % M; negative exponent requires invertible base",
@@ -520,6 +715,39 @@
      "complexity": "O(len(b) log 1337) time, O(1) space",
      "why": "Modular arithmetic lets huge exponents stay small by reducing at each step."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Fast exponentiation",
+     "idea": "Square and multiply.",
+     "core": [
+      "Pow(x, n)",
+      "A Raised to B"
+     ]
+    },
+    {
+     "name": "Huge exponents",
+     "idea": "Process the exponent digit by digit.",
+     "core": [
+      "Super Pow"
+     ]
+    },
+    {
+     "name": "Combinatorics modulo a prime",
+     "idea": "Factorials and inverse factorials.",
+     "core": [
+      "nCr (Combination)",
+      "Count Good Numbers"
+     ]
+    },
+    {
+     "name": "Running remainders",
+     "idea": "remainder = (remainder · base + digit) mod m.",
+     "core": [
+      "Find the Divisibility Array of a String",
+      "Concatenation of Consecutive Binary Numbers"
+     ]
+    }
    ]
   },
   {
@@ -539,18 +767,18 @@
     "Find the Duplicate (pigeonhole/Floyd)",
     "Count Vowels Permutation (DP cousin)"
    ],
-   "md": "Grid paths = C(m+n−2, m−1). 'At least one' counts = total − none (complement). Overlapping forbidden properties → inclusion–exclusion alternating sums. Pigeonhole: n+1 items in n boxes forces a repeat (duplicate number, Floyd cycle view).\n\n**Invariant:** every counted object satisfies exactly the intended constraint set.\n\n**Classroom notes:** Use exact integer arithmetic for binomials; Python math.comb is exact and fast for moderate n. For modulo a prime p, precompute factorials and inverse factorials via Fermat. Verify grid formula on 1x1 and 2x2 grids. Inclusion-exclusion grows as 2^k for k constraints, so use only when k is small. Pigeonhole guarantees existence, not location.",
-   "boils": "Pip chalks a grid across the survey terrace in the Light-Switch Laboratory and must count one-way routes (only right or down) from corner to corner before sunrise. Tracing every route by foot is hopeless on a big terrace: a journey needing 10 rights and 10 downs has 184,756 routes, and Pip's chalk would die long before its feet did. Pip notices every route across a small 3-by-3 terrace is just an ordering of two rights and two downs, so counting routes means choosing which two of the four steps go right: C(4, 2) = 6 routes, no walking required. Forbidden puddles bring the mirror trick — routes through a puddle are subtracted, but routes through two puddles were subtracted twice, so they are added back once; overlapping bans are never double-counted. Eleven parcels squeezed into ten terrace lockers likewise force a shared locker by the pigeonhole idea (more items than boxes guarantees a repeat). One choose (a binomial — ways to pick positions from a total) replaces enumerating every route, and the alternating add-back keeps the forbidden count exact.",
+   "md": "### How it works\n1. **Counting choices:** `math.comb(n, r)`, `math.factorial(n)`; modulo a prime use factorial tables (J6).\n2. **Inclusion–exclusion:** for k conditions, iterate over all non-empty subsets of them with alternating signs (lcm for divisibility).\n3. **Contribution counting:** element i appears in `(i + 1) · (n − i)` subarrays; adjust for odd length or other filters.\n4. **k-th permutation:** the factorial number system (first item index = (k − 1) // (n − 1)!).\n5. **Stars and bars:** distributing n identical items into k boxes: C(n + k − 1, k − 1), with inclusion–exclusion for upper limits.\n\n### Why it works\nEach counted object is added once for every set containing it and subtracted once for every pair, etc.; the alternating sum leaves exactly one count per object in the union.\n\n### Cost\nUsually O(1)–O(n); inclusion–exclusion over k conditions costs O(2ᵏ).\n\n### Watch out\n- Only use inclusion–exclusion when the number of conditions is small.\n- Big counts need modular arithmetic.",
+   "boils": "Combinatorics counts without listing. Basic tools: choosing r items from n is C(n, r); arranging n items is n!; grid paths with fixed steps are C(m + n − 2, m − 1). Inclusion–exclusion counts a union of overlapping sets: add the single sets, subtract the pairwise overlaps, add the triple overlaps, and so on. Contribution counting asks how many times each element is counted across all subarrays or subsets. Example: numbers ≤ 10 divisible by 2 or 3: 5 + 3 − 1 = 7.",
    "story": "Like counting paths on a grid: each step is right or down, so the count is just choosing which steps are right.",
-   "cue": "Overlapping bans / grid paths → subtract bans, add overlaps back.",
+   "cue": "Count objects satisfying any of a few conditions → inclusion–exclusion (or contribution counting).",
    "keys": [
     "combinations",
     "complement",
     "inclusion-exclusion",
     "pigeonhole"
    ],
-   "mnemonic": "Choose right steps; subtract bans, add protesting overlaps back.",
-   "palace": "Pip sprints across the survey terrace grid, chalk squeaking and bitter chalk dust stinging its tongue. Every route needs fixed downs and rights, so Pip counts by choosing which steps go right. Then the forbidden puddles splash in: it subtracts every banned route once, sighs with relief as overlaps get added back once, because double-subtracted paths bounce back soaked and protesting. Too many pigeons in too few holes scream that a repeat hides somewhere. The parcel bounces, sunrise hot on its heels.",
+   "mnemonic": "Add the circles, subtract the overlaps, add back the centre.",
+   "palace": "Station 7 — the overlapping spotlights. Three spotlights light overlapping circles on the stage. A counter adds the people in each circle, subtracts the people counted twice in the overlaps, and adds back the few standing in all three. Rule: count a union of overlapping conditions → inclusion–exclusion.",
    "proof": "A monotone path from (0, 0) to (m-1, n-1) consists of exactly m-1 downs and n-1 rights in any order, so the count is C(m+n-2, m-1) by choosing positions of the downs. Inclusion-exclusion: |union A_i| = sum |A_i| - sum |A_i intersect A_j| + ..., alternating, so complement counts = total - forbidden + overlaps. Pigeonhole: if n+1 objects are placed into n boxes, at least one box holds >= 2 objects, forcing a repeat (used by Floyd's cycle view of duplicate-number problems).",
    "edges": [
     "m = 1 or n = 1: exactly one path; C(0, 0) = 1 handles it",
@@ -594,17 +822,42 @@
      "why": "The grid path count is a closed binomial formula."
     },
     {
-     "title": "Nim Game",
+     "title": "Sum Multiples",
      "difficulty": "Easy",
-     "ask": "In a game where players take 1 to 3 stones, does the first player win with n stones?",
+     "ask": "Return the sum of all integers in [1, n] that are divisible by 3, 5, or 7.",
      "walk": [
-      "Multiples of 4 are losing positions.",
-      "From a multiple of 4, any move leaves a non-multiple, which the opponent can fix.",
-      "So the first player wins iff n is not divisible by 4."
+      "The multiples of k up to n sum to k + 2k + … = k·m(m+1)/2 with m = n // k.",
+      "Adding the three single sums counts numbers divisible by two of the divisors twice, and by all three three times.",
+      "Inclusion–exclusion fixes it: add the singles, subtract the pairs (using lcm), add the triple.",
+      "Each term is O(1), so the answer needs no scan over [1, n]."
      ],
-     "code": "def can_win_nim(n):\n    return n % 4 != 0",
+     "code": "from itertools import combinations\nfrom math import lcm\n\ndef sum_of_multiples(n, divisors=(3, 5, 7)):\n    def series(k):                        # k + 2k + ... up to n\n        m = n // k\n        return k * m * (m + 1) // 2\n    total = 0\n    for r in range(1, len(divisors) + 1):\n        sign = 1 if r % 2 else -1         # add singles, subtract pairs, add triples...\n        for combo in combinations(divisors, r):\n            total += sign * series(lcm(*combo))\n    return total",
      "complexity": "O(1) time, O(1) space",
-     "why": "A modulus game-theory trick: losing iff n % 4 == 0."
+     "why": "Inclusion–exclusion counts every number exactly once by alternating sums over the overlapping divisibility sets."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Inclusion–exclusion",
+     "idea": "Add singles, subtract pairs, add triples (use lcm for divisibility).",
+     "core": [
+      "Sum Multiples",
+      "Distribute Candies Among Children II"
+     ]
+    },
+    {
+     "name": "Contribution counting",
+     "idea": "Count how many subarrays include each element.",
+     "core": [
+      "Sum of All Odd Length Subarrays"
+     ]
+    },
+    {
+     "name": "Factorial number system",
+     "idea": "Each first choice owns (n − 1)! permutations.",
+     "core": [
+      "Permutation Sequence"
+     ]
     }
    ]
   },
@@ -627,18 +880,18 @@
     "Matrix Cells in Distance Order",
     "Minimum Area Rectangle"
    ],
-   "md": "Shoelace: area = ½|Σ x_i·y_{i+1} − x_{i+1}·y_i|. Cross product sign = turn direction (convexity check). Overlap area = max(0, min(rights)−max(lefts)) × same for y. Monotone chain hull: sort points, build lower/upper with cross-product pops.\n\n**Invariant:** cross(a,b,c) > 0 ⇔ counter-clockwise turn at b.\n\n**Classroom notes:** Use exact integer arithmetic for all geometry: cross products and shoelace sums are integers when coordinates are integers; take absolute value and divide by 2 only at the end. Watch orientation (CCW vs CW) and collinear handling. Test collinear triples, duplicate points, and degenerate rectangles. Convex hull monotone chain is O(n log n) due to sorting; cross product sign convention must be consistent throughout.",
-   "boils": "Pip walks the chalk fence of a field on the survey terrace in the Light-Switch Laboratory, recording corners (0,0), (4,0), (4,3) and (0,3), and must find its area before sunrise. Counting unit squares inside an irregular field is slow and error-prone: even this tidy 4-by-3 rectangle hides twelve little squares to tally one by one. Pip notices each fence edge, paired with the origin, sweeps a signed triangle (a cross product, computed as x1y2−x2y1, whose sign tells left from right). Walking the fence consistently gives every interior sweep the same sign while outside excursions cancel, so adding every edge's sweep counts the interior exactly once. For these corners the sweeps sum to 24; half the absolute total is 12, the rectangle's area. The same sign at a corner reads a turn instantly — positive means counter-clockwise — and overlapping rectangles clip by keeping the span from the larger left edge to the smaller right edge. One walk around the fence therefore yields area, turns and overlap, with no square-by-square census.",
+   "md": "### How it works\n1. **Orientation:** sign of the cross product; collinear when 0.\n2. **Same line for many points:** compare `dy1 * dx2 == dy2 * dx1` with the first two points.\n3. **Convex polygon:** all non-zero cross products of consecutive edges share one sign.\n4. **Rectangle overlap area:** `max(0, min(x2s) − max(x1s)) · max(0, min(y2s) − max(y1s))`.\n5. **Max points on a line:** for each anchor, group others by the reduced slope `(dy/g, dx/g)` with a fixed sign.\n6. **Distances:** Manhattan `|dx| + |dy|`; compare squared Euclidean distances to avoid square roots.\n\n### Why it works\nCross products and integer arithmetic are exact, so decisions (left/right, equal slope) never suffer from rounding.\n\n### Cost\nO(n) for orientation scans, O(n²) for slope grouping, O(n log n) for convex hulls.\n\n### Watch out\n- Avoid floating-point slopes; normalise the sign of reduced fractions.\n- Vertical lines (dx = 0) and duplicate points need explicit handling.",
+   "boils": "Geometry questions reduce to a few exact formulas on integer coordinates. The cross product of AB and AC, (xB − xA)(yC − yA) − (yB − yA)(xC − xA), is positive for a left turn, negative for a right turn and zero when the points are collinear. The shoelace formula gives a polygon's area. Overlap of two rectangles is the product of the overlaps on each axis. Comparing slopes as reduced fractions (or by cross-multiplying) avoids floating-point errors. Example: (0,0), (1,1), (2,2) have cross product 0 → collinear.",
    "story": "Like measuring a field by walking its fence: the shoelace formula adds up signed triangles to get the area.",
-   "cue": "Polygon area / turn direction → walk fence, sum cross products.",
+   "cue": "Points/lines/polygons → cross product (orientation), gcd-normalised slopes, axis overlaps.",
    "keys": [
     "shoelace",
     "cross product",
     "overlap",
     "convex hull"
    ],
-   "mnemonic": "Walk the fence tying signed shoelace triangles into area.",
-   "palace": "Pip tiptoes the polygon fence on the survey terrace, chalk squeaking, grass-green wind stinging its nose with crushed mint. At each corner it ties a giant shoelace triangle that stretches, sighs, and signs + or - by its turn: left is positive, right is negative. It adds every signed triangle around the fence, takes half the absolute total, and gasps as the field area pops into a glowing parade float. For rectangle overlap, it clips width and height between edges. Sunrise buzzes nearer.",
+   "mnemonic": "The surveyor's dial: left, right or straight — never guess with decimals.",
+   "palace": "Station 8 — the survey terrace. A surveyor stretches two strings from one stake to two other stakes and reads a dial: turning left, turning right, or perfectly straight. Walking around a fenced field, the dial must always show the same turn for the field to be convex. Rule: points, lines and shapes → integer cross products, never floating slopes.",
    "proof": "Shoelace: area = 1/2 * |sum (x_i * y_{i+1} - x_{i+1} * y_i)| because each term is the signed area of the triangle (0, (x_i, y_i), (x_{i+1}, y_{i+1})); summing around the closed polygon gives twice the signed area. Cross product cross(a, b, c) = (b - a) x (c - a) has sign positive iff the turn a -> b -> c is counter-clockwise, zero iff collinear. Rectangle overlap width = max(0, min(rights) - max(lefts)) and height similarly; area = product, with zero when disjoint. Monotone chain hull: sort points, build lower and upper chains popping while cross <= 0 (or < 0) to enforce strict convexity.",
    "edges": [
     "collinear consecutive vertices: cross = 0; decide <= vs < in hull to include or exclude collinear boundary points",
@@ -680,6 +933,53 @@
      "code": "def compute_area(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2):\n    area1 = (ax2 - ax1) * (ay2 - ay1)\n    area2 = (bx2 - bx1) * (by2 - by1)\n    ix = max(0, min(ax2, bx2) - max(ax1, bx1))\n    iy = max(0, min(ay2, by2) - max(ay1, by1))\n    return area1 + area2 - ix * iy",
      "complexity": "O(1) time, O(1) space",
      "why": "Overlap area from corner coordinates is a core geometry primitive."
+    },
+    {
+     "title": "Convex Polygon",
+     "difficulty": "Medium",
+     "ask": "Given the vertices of a simple polygon in order, decide whether it is convex.",
+     "walk": [
+      "Walk every consecutive triple of vertices, wrapping around the end.",
+      "The cross product of the two edges says whether the turn is left (positive) or right (negative).",
+      "Ignore zero (collinear) turns.",
+      "The polygon is convex exactly when all non-zero turns have the same sign."
+     ],
+     "code": "def is_convex(points):\n    n = len(points)\n    sign = 0\n    for i in range(n):\n        (x1, y1), (x2, y2), (x3, y3) = points[i], points[(i + 1) % n], points[(i + 2) % n]\n        cross = (x2 - x1) * (y3 - y2) - (y2 - y1) * (x3 - x2)\n        if cross:                         # skip collinear triples\n            if sign and (cross > 0) != (sign > 0):\n                return False              # the boundary turned the other way\n            sign = cross\n    return True",
+     "complexity": "O(n) time, O(1) space",
+     "why": "Convexity means the boundary always turns the same way, and the cross-product sign is the turn direction."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Collinearity and orientation",
+     "idea": "Cross product sign; cross-multiply slopes.",
+     "core": [
+      "Check If It Is a Straight Line",
+      "Valid Boomerang"
+     ]
+    },
+    {
+     "name": "Convexity",
+     "idea": "All turns have the same sign.",
+     "core": [
+      "Convex Polygon"
+     ]
+    },
+    {
+     "name": "Slopes with gcd normalisation",
+     "idea": "Group points by reduced (dy, dx).",
+     "core": [
+      "Max Points on a Line"
+     ]
+    },
+    {
+     "name": "Distances and angles",
+     "idea": "Manhattan distance, squared distances, clock angles.",
+     "core": [
+      "Escape The Ghosts",
+      "Angle Between Hands of a Clock",
+      "Count Square Sum Triples"
+     ]
     }
    ]
   },
@@ -703,18 +1003,18 @@
     "Bulb Switcher",
     "Happy Number"
    ],
-   "md": "Linear recurrences → matrix exponentiation or fast doubling in O(log n). Bulb switcher: only perfect squares have odd divisor counts → floor(sqrt(n)). Nim: losing iff n % 4 == 0 (generalize: multiples of (max_take+1)). Reverse integer: check overflow BEFORE multiplying (bound // 10).\n\n**Invariant:** closed form matches recurrence on base cases — always verify n=0,1,2.\n\n**Classroom notes:** Use exact integer arithmetic; Python ints are unbounded but interview problems impose 32-bit bounds, so check overflow explicitly (rev > 2^31 // 10 etc.) and return 0. Fast doubling recurrence is exact over integers; verify on n = 0, 1, 2. Bulb answer is isqrt(n), not round(sqrt(n)). Happy number must use Floyd cycle detection to avoid infinite loops; digit-square sums are small and bounded.",
-   "boils": "Pip faces the bulb panel in the Light-Switch Laboratory: 100 bulbs, 100 rounds, and in round d every d-th bulb toggles, so Pip must say which bulbs end lit before sunrise. Simulating all rounds means checking roughly 100+50+33+... toggles and tracking each bulb's private history, an afternoon of clicking for one answer. Pip watches bulb 12's divisors arrive in married pairs — 1 with 12, 2 with 6, 3 with 4 — each pair flipping it twice, back to dark. Bulb 9 breaks the pattern: 1 with 9, then 3 alone in the middle, three flips, so it stays lit. Only perfect squares have a lone middle divisor, and the lit bulbs up to 100 are exactly 1, 4, 9, ..., 100: ten bulbs, found by integer square root (the largest whole number whose square fits inside 100) with no simulation. For Fibonacci numbers Pip uses the same halving instinct on the lab bench: from F5 = 5 and F6 = 8, one fast-doubling jump gives F10 = 5×(2×8−5) = 55 instead of climbing every stair, and the guardrail is to check overflow before multiplying when reversing digits.",
+   "md": "### How it works\n1. **Digits:** `while x: d = x % 10; x //= 10` — reverse, sum, count, palindrome check (reverse half).\n2. **Overflow checks:** before `res = res * 10 + d`, ensure `res <= (2³¹ − 1 − d) // 10`.\n3. **Carry arithmetic:** walk both numbers from the least significant digit, keep a carry; multiplication fills position `i + j` with `a[i] · b[j]`.\n4. **Parsing (atoi):** skip spaces, read an optional sign, read digits, clamp to the 32-bit range.\n5. **Closed forms:** look for divisor counts, sums of arithmetic series, powers (bulbs, consecutive sums, trailing zeros = Σ n // 5ᵏ).\n6. **Fast recurrences:** matrix exponentiation or fast doubling for Fibonacci-like sequences.\n\n### Why it works\nEvery digit trick follows the place-value representation of numbers; closed forms come from counting arguments that hold for every n.\n\n### Cost\nO(digits) for digit work; O(1) or O(log n) for formulas and fast recurrences.\n\n### Watch out\n- Negative numbers with `%` and `//` behave differently in Python (floor division) — work with absolute values.\n- Leading zeros in results of string arithmetic.",
+   "boils": "Many 'math' interview questions are digit or formula tricks. Digit manipulation: peel digits with `% 10` and `// 10` (reverse, palindrome, digit sums), and check 32-bit overflow before it happens. Big-number arithmetic: add or multiply digit strings from the right with carries, like on paper. Closed forms replace simulation: bulbs left on after n rounds = ⌊√n⌋ (only perfect squares have an odd number of divisors). Fast recurrences: Fibonacci by matrix power or fast doubling in O(log n). Example: reverse 123 → 3, 32, 321.",
    "story": "Like the bulb switcher: only perfect squares get toggled an odd number of times, so just count square roots.",
-   "cue": "Bulb toggles / giant Fibonacci → count squares, or double-step halfway.",
+   "cue": "Digit/number puzzles → % 10 and // 10, carry arithmetic, overflow checks, closed forms.",
    "keys": [
     "fast doubling",
     "perfect squares",
     "modulus game",
     "overflow check"
    ],
-   "mnemonic": "Paired divisors cancel; lone-middle squares stay lit, roots count.",
-   "palace": "Pip slams the bulb panel in the Light-Switch Laboratory; bulbs buzz, smell of warm dust, and flicker like fireflies with hiccups. Round after round, divisors pair up, 2 with 50, 5 with 20, cancelling in twos, except perfect squares whose middle divisor stands alone, still lit. Pip gasps: only squares survive, so count roots, not rounds. For giant Fibonacci, it double-steps halfway with F(2k) formulas instead of trudging every stair. The parcel hiccups light as sunrise drums.",
+   "mnemonic": "Peel digits from the right; carry ones to the left; check the poster of shortcuts.",
+   "palace": "Station 9 — the abacus room. An accountant slides beads off the right end of a number one digit at a time (mod 10, divide by 10) and adds long numbers column by column, carrying ones to the left. On the wall, a poster of shortcuts — 'bulbs left on = perfect squares' — saves hours of flipping switches. Rule: number puzzles → digit peeling, carry arithmetic, or a closed form.",
    "proof": "Divisors pair up as (d, n/d) except when d = sqrt(n), so n has an odd divisor count iff n is a perfect square; thus bulb n is toggled an odd number of times iff n is a square, giving floor(sqrt(n)) lit bulbs. Fast doubling uses F(2k) = F(k)*(2*F(k+1) - F(k)) and F(2k+1) = F(k)^2 + F(k+1)^2, halving n each recursion for O(log n). For reverse integer, the new value rev*10 + digit overflows 32-bit when rev > INT_MAX // 10 or (rev == INT_MAX // 10 and digit > 7); check before multiplying.",
    "edges": [
     "overflow reverse integer: detect before multiplying; INT_MIN / INT_MAX bounds (e.g. 2^31 - 1); Python has no overflow but problem expects 0 on overflow",
@@ -770,6 +1070,57 @@
      "complexity": "O(1) time, O(1) space",
      "why": "A divisor-parity closed form replaces simulation."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Digit manipulation",
+     "idea": "Peel digits with % 10 and // 10.",
+     "core": [
+      "Palindrome Number",
+      "Add Digits",
+      "Count Digits in a Number"
+     ]
+    },
+    {
+     "name": "Carry arithmetic on digit lists and strings",
+     "idea": "Least significant digit first, keep a carry.",
+     "core": [
+      "Plus One",
+      "Add Binary",
+      "Add Two Numbers",
+      "Multiply Strings"
+     ]
+    },
+    {
+     "name": "Parsing with overflow checks",
+     "idea": "Clamp before overflowing.",
+     "core": [
+      "String to Integer (atoi)"
+     ]
+    },
+    {
+     "name": "Closed forms instead of simulation",
+     "idea": "Divisor counts, series sums, powers of 5.",
+     "core": [
+      "Bulb Switcher",
+      "Consecutive Numbers Sum",
+      "Factorial Trailing Zeroes"
+     ]
+    },
+    {
+     "name": "Fast recurrences",
+     "idea": "Matrix power or fast doubling.",
+     "core": [
+      "Fibonacci Number"
+     ]
+    },
+    {
+     "name": "Elimination puzzles",
+     "idea": "Track the first survivor and the step size.",
+     "core": [
+      "Elimination Game"
+     ]
+    }
    ]
   },
   {
@@ -790,18 +1141,18 @@
     "Implement strStr (Rabin–Karp)",
     "Shortest Palindrome (KMP cousin)"
    ],
-   "md": "Hash of window = Σ c_i·B^(k−1−i) mod M; slide in O(1) by dropping the leading term and appending. Compare hashes first, verify strings on match (collision safety), and keep every starting index under each hash (a list per hash), so a window that fails verification after a false collision does not hide a later true duplicate carrying that hash. Longest duplicate substring = binary search length + rolling-hash set. KMP failure function is the deterministic cousin (awareness).\n\n**Invariant:** hash(window) recomputed exactly from previous hash; modulus keeps values bounded.\n\n**Classroom notes:** Rolling hash arithmetic must be done modulo M at each step to keep values bounded; in Python unbounded ints are fine but reduce anyway for speed and to mirror interview code. Precompute B^(L-1) mod M. Verify hash recurrence on small examples by brute force. For DNA sequences, encode A/C/G/T as 0-3 and base 4. KMP failure function is the deterministic O(n) alternative when collisions are unacceptable.",
-   "boils": "Pip slides a brass window frame along a ribbon of text in the Light-Switch Laboratory, hunting a 10-letter password inside 1,000 letters before sunrise. Comparing the password letter by letter at every starting slot is brutal: in the worst case 991 slots times 10 peeks is 9,910 comparisons, almost all doomed at the first letter. Pip notices a window can wear a fingerprint instead — a rolling hash (letters converted to numbers, multiplied by a base and added left to right, all wrapped modulo a large number) — and equal windows always stamp equal fingerprints. Sliding the frame drops the outgoing letter's contribution and appends the incoming letter in one small update, never rescanning the window. Try password 'lasses' inside 'molasses': windows stamp, slide, stamp; only the true window matches, and Pip still lifts the frame to compare letters face-to-face because a fake window can collide onto the same stamp. One update per slot replaces ten peeks per slot, and the final face-check makes a fingerprint match proof rather than luck.",
+   "md": "### How it works\n1. **Prefix function:** `pi[0] = 0`; for i ≥ 1: `k = pi[i − 1]`; while `k > 0` and `p[i] != p[k]`: `k = pi[k − 1]`; if equal, `k += 1`; `pi[i] = k`.\n2. **Search:** run the same loop over `pattern + '#' + text`; a value equal to m marks a match.\n3. **Z-function:** `z[i]` = longest common prefix of s and s[i:]; also finds all matches.\n4. **Rolling hash:** `h = (h · B + c) mod M`; slide by subtracting the leaving character times `B^(m−1)`; verify equal hashes.\n5. **Rotations:** t is a rotation of s iff `len(s) == len(t)` and t occurs in `s + s`.\n6. **Longest prefix that is also a palindrome:** prefix function of `s + '#' + reverse(s)`.\n\n### Why it works\nThe prefix function says how much of the pattern still matches after a mismatch, so the text pointer never moves backward; a rolling hash compares windows in O(1) and verification removes false positives.\n\n### Cost\nO(n + m) for KMP and Z; O(n + m) expected for rolling hashes.\n\n### Watch out\n- Use a separator not in the alphabet when concatenating.\n- Hash collisions: verify, use a large modulus, or two moduli.\n- Python's `in`/`find` are fine in interviews unless the algorithm itself is the question.",
+   "boils": "Searching for a pattern in a text naively compares every alignment: O(n·m). Two linear tools avoid that. The prefix function (KMP) records, for each position of the pattern, the length of the longest proper prefix that is also a suffix; on a mismatch you jump using it instead of restarting. Rolling hashes turn each length-m window into a number updated in O(1) as the window slides, and only windows with equal hashes are compared character by character. Example: pattern 'abab' has prefix function [0, 0, 1, 2].",
    "story": "Like a fingerprint: hash each window; matching fingerprints are likely the same text, then confirm by direct compare.",
-   "cue": "Pattern buried in long text → fingerprint window, verify disguised matches.",
+   "cue": "Substring search / borders / rotations → KMP prefix function, Z-function or rolling hash.",
    "keys": [
     "rolling hash",
     "window",
     "fingerprint",
     "collision check"
    ],
-   "mnemonic": "Sliding fingerprint window; face-check every fake-looking match.",
-   "palace": "Pip slides a brass window frame along a rattling ribbon of text; ink stinks of vinegar, gears squeak and stamp each window with a greasy fingerprint. Drop the leftmost letter, append the new one; fingerprint updated in one slide, no rescanning. Matching fingerprints make Pip yelp, then it peels back the frame and checks face-to-face, because two different strings can wear identical fake fingerprints. Only true matches get pocketed. The parcel hums triumphantly as sunrise floods the lab.",
+   "mnemonic": "On a mismatch, jump back only as far as the strip's table says.",
+   "palace": "Station 10 — the pattern-matching loom. A weaver slides a pattern strip along a long cloth. When a thread mismatches, the weaver does not restart from the beginning of the strip: a little table on the strip says how far back the pattern still fits, and the weaver jumps there. A second weaver gives each window a fingerprint number that changes in one step as the window slides. Rule: find a pattern fast → KMP prefix table or rolling hash.",
    "proof": "A polynomial hash H(s) = sum c_i * B^(L-1-i) mod M maps a length-L string to an integer in [0, M). Sliding the window: H_new = (H_old - c_out * B^(L-1)) * B + c_in, all mod M, which is O(1) instead of O(L). Collisions are possible by pigeonhole (M fingerprints for B^L strings), so any hash match must be verified by direct string comparison. Longest duplicate substring binary-searches the length and uses a hash set of windows for O(n log n).",
    "edges": [
     "collision: hash equality does not imply string equality; always verify with direct compare on match",
@@ -856,6 +1207,35 @@
      "code": "def longest_dup_substring(s):\n    n = len(s)\n    base = 26\n    mod = 2**63 - 1\n    def search(L):\n        if L == 0:\n            return \"\"\n        h = 0\n        for i in range(L):\n            h = (h * base + (ord(s[i]) - 97)) % mod\n        seen = {h: [0]}         # hash -> EVERY start index (collisions kept)\n        pow_base = pow(base, L - 1, mod)\n        for i in range(1, n - L + 1):\n            h = (h - (ord(s[i - 1]) - 97) * pow_base) % mod\n            h = (h * base + (ord(s[i + L - 1]) - 97)) % mod\n            if h in seen:\n                for j in seen[h]:\n                    if s[j:j + L] == s[i:i + L]:\n                        return s[i:i + L]\n                seen[h].append(i)   # keep i even when verification failed\n            else:\n                seen[h] = [i]\n        return \"\"\n    lo, hi = 0, n\n    ans = \"\"\n    while lo < hi:\n        mid = (lo + hi + 1) // 2\n        cand = search(mid)\n        if cand:\n            ans = cand\n            lo = mid\n        else:\n            hi = mid - 1\n    return ans",
      "complexity": "O(n log n) time, O(n) space",
      "why": "Binary search plus rolling hash finds the longest repeat efficiently."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Pattern search in linear time",
+     "idea": "Prefix function, Z-function or rolling hash.",
+     "core": [
+      "KMP Algorithm",
+      "Z Function",
+      "Rabin-Karp Algorithm"
+     ]
+    },
+    {
+     "name": "Borders: prefix = suffix",
+     "idea": "The prefix function gives the longest border.",
+     "core": [
+      "Longest Happy Prefix",
+      "Shortest Palindrome",
+      "Make Palindrome by Adding Characters at Front"
+     ]
+    },
+    {
+     "name": "Rotations and repetitions",
+     "idea": "Search inside s + s or a repeated text.",
+     "core": [
+      "Rotate String",
+      "Rotation Checker",
+      "Repeated String Match"
+     ]
     }
    ]
   }
