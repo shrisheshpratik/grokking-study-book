@@ -1,4 +1,5 @@
 import json, sys
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 # reuse helpers + reference solutions from the atlas harness (it also re-runs atlas tests; we discard those results)
 _argv = sys.argv[:]
 sys.argv = [sys.argv[0], sys.argv[1]]

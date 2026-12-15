@@ -46,7 +46,11 @@ def tree_eq(a, b):
 RESULTS = []
 class Timeout(Exception): pass
 def _alarm(*_): raise Timeout()
-signal.signal(signal.SIGALRM, _alarm)
+if hasattr(signal, "SIGALRM"):
+    signal.signal(signal.SIGALRM, _alarm)
+    def _set_alarm(s): signal.alarm(s)
+else:  # Windows: SIGALRM unavailable; no hard timeout, tests still run
+    def _set_alarm(s): pass
 
 def load(key, extra=None):
     ns = {'ListNode': ListNode, 'TreeNode': TreeNode, '__name__': 'snip'}
@@ -57,7 +61,7 @@ def load(key, extra=None):
 def run(key, fn, note=''):
     """fn(ns) -> None or raise AssertionError(msg)"""
     if key not in SRCS: RESULTS.append((key, 'MISSING', '')); return
-    signal.alarm(20)
+    _set_alarm(20)
     try:
         ns = load(key)
         fn(ns)
@@ -69,7 +73,7 @@ def run(key, fn, note=''):
     except Exception as e:
         RESULTS.append((key, 'ERROR', type(e).__name__ + ': ' + str(e)[:300] + ' @' + traceback.format_exc().strip().splitlines()[-3][:150]))
     finally:
-        signal.alarm(0)
+        _set_alarm(0)
 
 def eq(got, exp, ctx):
     if got != exp: raise AssertionError(f'{ctx}: got {got!r} expected {exp!r}')
