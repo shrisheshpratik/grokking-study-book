@@ -7,13 +7,12 @@
    "id": "A1",
    "name": "Converging two pointers",
    "trigger": "sorted array + pair/triplet sum, palindrome check, reverse, container with most water",
-   "boils": "In the Grand Library, Pip faces a sorted shelf of numbered books, 2, 5, 9, 12, and must find two books adding to 17. Trying every pair is Pip's first instinct, but with 100 books that means 4,950 pair checks, and sunrise will not wait. Pip then notices that order guarantees the end books are the smallest and largest still on the shelf. Their sum is 14, too small, so even the largest partner cannot lift 2 to 17; with anyone else 2 certainly fails, and Pip retires it forever. Next 5+12 make 17. If a sum overshoots, the largest book is hopeless by the mirror-image reason and leaves forever. Every comparison therefore retires exactly one book, so 100 books cost at most 99 checks. Sorted order turns try-everything searching into one inward walk. Pair sums that involve only retired books can never beat that proof, which is why meeting in the middle is safe.",
+   "boils": "You need a pair in a sorted list (two numbers summing to a target, two ends of a palindrome, two walls of a container). Checking every pair costs about n²/2 comparisons. Sorting gives a shortcut: put one finger on the smallest value and one on the largest. If their sum is too small, the left value can never work with anyone (it is already paired with the biggest), so move left right. If too big, move right left. Each step throws away one value for good, so the whole search is n steps. Example: [1, 3, 4, 6, 9], target 10: 1+9=10 found at once; target 7: 1+9 too big → 1+6 = 7.",
    "story": "Like two people walking toward each other from opposite ends of a sorted shelf of books, crossing off books that can never be the right pair.",
    "when": [
     "The numbers are in increasing order (smallest first) — or you are allowed to put them in order first and nobody cares about their original places.",
     "You need two numbers (sometimes three) that together make a target sum.",
-    "Or you compare matching positions from both ends, like checking whether a word reads the same forwards and backwards.",
-    "like a lookup notebook that remembers where things are"
+    "Or you compare matching positions from both ends, like checking whether a word reads the same forwards and backwards."
    ],
    "looks": [
     "Given a sorted array, find two numbers that add up to T.",
@@ -35,7 +34,7 @@
     "Valid Palindrome",
     "Trapping Rain Water (two-pointer variant)"
    ],
-   "md": "Place pointers at both ends of a **sorted** (or symmetric) sequence and move them inward based on a comparison. Sorting gives the decision rule: if the current sum is too small, only moving the left pointer right can increase it; if too large, only moving the right pointer left can decrease it. Each step discards a whole row/column of the pair matrix, so n steps cover all n² candidates.\n\n**Invariant:** every pair skipped so far is provably unable to beat the current best / satisfy the target.\n\n**Classroom notes:** The proof rests on sortedness: without it the discard step is unsound. When the same sum can be formed in several ways, advance both pointers after a match to keep results unique. For container-with-most-water the same squeeze works on heights, but the decision rule uses the shorter side rather than a sum.",
+   "md": "### How it works\n1. Start `l = 0`, `r = n − 1` on a sorted (or mirror-symmetric) sequence.\n2. Look at the pair `(a[l], a[r])` and compare with the goal.\n3. Too small → `l += 1`; too big → `r -= 1`; equal → record it (and move both to avoid repeats).\n4. Stop when the pointers meet.\n\n### Why it works\nWhen `a[l] + a[r]` is too small, `a[l]` paired with the largest remaining value still falls short, so it fails with every partner and can be discarded. The mirror argument discards `a[r]`. Every discarded value is provably useless, so no valid pair is skipped.\n\n### Cost\nO(n) time after an O(n log n) sort, O(1) extra space. k-sum fixes k−2 values in loops and squeezes the last two: O(n^(k−1)).\n\n### Watch out\n- Without sorted order the discard argument is false — sort first or use a hash map (I1).\n- Skip equal neighbours after a match when answers must be unique (3Sum).\n- For Container With Most Water the rule is \"move the shorter wall\", not a sum comparison.",
    "template": {
     "title": "Pair sum in sorted array",
     "src": "def two_sum_sorted(a, target):\n    l, r = 0, len(a) - 1\n    while l < r:\n        s = a[l] + a[r]\n        if s == target:\n            return [l, r]\n        if s < target:\n            l += 1      # need bigger\n        else:\n            r -= 1      # need smaller\n    return []"
@@ -70,15 +69,15 @@
      "why": "Mirrored positions are exactly the converging shape; no reversed copy and no extra memory."
     }
    ],
-   "cue": "Sorted shelf + target sum → squeeze envelopes: cross off the loser.",
+   "cue": "Sorted + find a pair → one pointer each end, move the side that is wrong.",
    "keys": [
     "sorted",
     "two ends",
     "cross off",
     "one pass"
    ],
-   "mnemonic": "Two walkers squeeze a singing shelf; losers burst into confetti.",
-   "palace": "Pip grips two clue envelopes at opposite ends of a shelf that smells of lemon polish and old paper. The books hum their numbers aloud. Pip adds the end pair: too small! The left book shrieks 'Useless!' and bursts into confetti, crossed off forever. Too big? The right book gets hurled into the fireplace. Every squeeze kills exactly one book for good, and the parcel glows hotter with each clue pocketed. The sunrise alarm ticks louder.",
+   "mnemonic": "Two librarians walk toward each other; the loser of each comparison steps inward.",
+   "palace": "Station 1 — the Library's front shelf. Two librarians stand at opposite ends of a sorted shelf, each holding a book. They add the page counts: too few, and the left librarian steps right; too many, and the right librarian steps left. They meet in the middle having checked every useful pair exactly once. Rule: sorted + pair → squeeze from both ends.",
    "proof": "Because the list is sorted, a sum that is too small means the smallest remaining number can never reach the target with any partner, so discarding it loses no valid pair; a too-large sum means the largest can never work either. Each step discards one number permanently, and no discarded number could have formed a valid pair, so the surviving window contains every possible answer. The pointers meet after at most n steps, having covered all candidates without ever testing the same pair twice.",
    "edges": [
     "Empty or single-element list: there is no pair, so return the empty answer immediately.",
@@ -95,13 +94,54 @@
      "q": "When the two end numbers sum too small, which pointer moves and why?",
      "a": "Move the left pointer right — the smallest number can never pair with anything to reach the target."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Pair sum on sorted data",
+     "idea": "Sum too small → move left; too big → move right.",
+     "core": [
+      "Two Sum II - Input Array Is Sorted",
+      "Valid Triangle Number"
+     ]
+    },
+    {
+     "name": "k-sum (fix one, squeeze two)",
+     "idea": "Loop the first value, skip duplicates, run the pair squeeze on the rest.",
+     "core": [
+      "3Sum"
+     ]
+    },
+    {
+     "name": "Mirror comparison",
+     "idea": "Compare a[l] with a[r] and walk inward (palindromes, reversal).",
+     "core": [
+      "Valid Palindrome",
+      "Reverse String",
+      "Reverse Words in a String"
+     ]
+    },
+    {
+     "name": "Squeeze on heights",
+     "idea": "The shorter side limits the answer, so move the shorter side.",
+     "core": [
+      "Container with Most Water",
+      "Trapping Rain Water"
+     ]
+    },
+    {
+     "name": "Fill from the extremes",
+     "idea": "The biggest result sits at one of the two ends; write answers from the back.",
+     "core": [
+      "Squares of a Sorted Array"
+     ]
+    }
    ]
   },
   {
    "id": "A2",
    "name": "Same-direction read/write pointers",
    "trigger": "in-place remove/dedupe/move/partition while preserving order",
-   "boils": "In the Grand Library, Pip must clean a sorted shelf, 1, 1, 2, 3, 3, removing duplicates in place, keeping order, and making no copy of the shelf. Copying every keeper to a fresh shelf is safe but uses a whole extra shelf of space. Pip instead walks once with two fingers: a scout finger reads every book, while a slower placer finger stands where the next keeper belongs. The scout reads the second 1, sees it matches the book already placed, and skips it. It reads 2, differs, and the placer stamps 2 behind the scout. Because the placer never passes the scout, writing never crushes a book the scout has not read. Duplicates 1 and 3 vanish, leaving 1, 2, 3 in the first three slots. Each book is read once, so one pass finishes the shelf. No second shelf ever appears, and the books beyond the write finger are simply ignored leftovers.",
+   "boils": "You must remove, keep or move items inside an array without a second array. Deleting from the middle of an array shifts everything after it, so doing that for each unwanted item costs O(n²). Instead, use two pointers moving the same way: a reader that looks at every item, and a writer that marks where the next kept item goes. Kept items are copied to the writer's slot; unwanted ones are simply skipped. Example: remove zeros from [0, 1, 0, 3]: the reader sees 1 → write at 0; sees 3 → write at 1; result [1, 3, ...] with length 2.",
    "story": "Like two walkers on the same track, the faster one scouting ahead and the slower one placing only the keepers; the scout never steps on the placer's fresh work.",
    "when": [
     "You must change the list in place and return how many items remain.",
@@ -128,7 +168,7 @@
     "Remove Element",
     "Sort Colors (see A3)"
    ],
-   "md": "A fast **read** pointer scans every element; a slow **write** pointer marks where the next kept element goes. Everything before `write` is the finished output prefix; everything between `write` and `read` is discarded garbage.\n\n**Invariant:** `a[:write]` always equals the correct output for the scanned prefix. Works because writes never outrun reads.\n\n**Classroom notes:** The read pointer must never lag behind the write pointer; if a write could overtake a read, copy to a temporary first. This compaction is stable for the kept elements, which matters when order must be preserved. It does not sort; it only removes or moves within the existing order. Complexity: the read pointer examines each element once and each kept element is written once, so time is O(n) with O(1) extra space.",
+   "md": "### How it works\n1. `w = 0`. Scan every index `r` from left to right.\n2. If `a[r]` should be kept (by the rule of the problem), copy it to `a[w]` and `w += 1`.\n3. At the end, `a[:w]` is the answer; the rest is leftover.\n\n### Why it works\nThe writer never passes the reader (`w <= r`), so we only overwrite slots the reader has already read. At every step `a[:w]` is exactly the correct output for the items read so far, in their original order.\n\n### Cost\nO(n) time, O(1) extra space — each item is read once and written at most once.\n\n### Watch out\n- \"Keep at most k copies\" in sorted input: compare `a[r]` with `a[w − k]`, not with the previous item.\n- To merge two sorted arrays in place, write from the **back** so you never overwrite unread values (Merge Sorted Array).\n- On linked lists the \"writer\" is a `prev` pointer whose `next` you relink.",
    "template": {
     "title": "In-place dedupe of sorted array",
     "src": "def dedupe(a):\n    w = 0\n    for r in range(len(a)):\n        if w == 0 or a[r] != a[w - 1]:\n            a[w] = a[r]\n            w += 1\n    return w          # new length"
@@ -163,15 +203,15 @@
      "why": "One read/write pass compacts the keepers and the trailing zeros are filled afterward, preserving order with no extra array."
     }
    ],
-   "cue": "Remove junk in place → scout reads ahead, placer writes behind.",
+   "cue": "Remove or compact in place → read pointer scans, write pointer keeps.",
    "keys": [
     "in place",
     "read/write",
     "keepers",
     "one pass"
    ],
-   "mnemonic": "Scout reads ahead; placer stamps only keepers behind.",
-   "palace": "Pip hires a squeaky scout finger and a slow placer finger on a dusty shelf that smells of glue and old paper. The scout races ahead reading every book; only keepers get stamped and copied behind it, in their original order. Because the placer never overtakes the scout, writing never crushes an unread book. Duplicates vanish under the stamp, zeros tumble off the end, and Pip grins as the shelf shrinks in place. The parcel warms in Pip's arms.",
+   "mnemonic": "Reader approves, scribe copies; the scribe never overtakes the reader.",
+   "palace": "Station 2 — the copying desk. A reader slides along a row of cards while a scribe sits behind with a clean sheet. Every card the reader approves is shouted back and the scribe copies it to the next blank line; rejected cards are tossed over the reader's shoulder. The scribe is never ahead of the reader. Rule: in-place keep/remove → reader scans, writer copies keepers.",
    "proof": "The read pointer only moves forward and always stays at or ahead of the write pointer, so writing into a slot can never destroy a value that has not been read yet. Everything before the write pointer is already the correct compacted prefix, and everything between the pointers is discarded garbage that no longer matters. Each element is examined once, so the whole pass is linear in the list length.",
    "edges": [
     "Empty list: return length 0 without entering the loop.",
@@ -188,13 +228,58 @@
      "q": "Why is it safe to overwrite a[w] while scanning?",
      "a": "The read pointer is always at or ahead of w, so the overwritten slot has already been read."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "In-place filter",
+     "idea": "Copy kept items to the writer slot; skip the rest.",
+     "core": [
+      "Move Zeroes",
+      "Remove Linked List Elements",
+      "Apply Operations to an Array"
+     ]
+    },
+    {
+     "name": "Dedupe sorted data (allow k copies)",
+     "idea": "Keep a[r] when it differs from a[w − k].",
+     "core": [
+      "Remove Duplicates from Sorted Array",
+      "Remove Duplicates from Sorted Array II",
+      "Remove Duplicates from Sorted List II"
+     ]
+    },
+    {
+     "name": "Merge two sorted sequences",
+     "idea": "Advance the pointer with the smaller value; for in-place merges write from the back.",
+     "core": [
+      "Merge Sorted Array",
+      "Union of Two Sorted Arrays",
+      "Intersection of Two Sorted Arrays"
+     ]
+    },
+    {
+     "name": "Two sequences in lockstep",
+     "idea": "One pointer per sequence; advance on match, allow a controlled skip.",
+     "core": [
+      "Is Subsequence",
+      "One Edit Distance"
+     ]
+    },
+    {
+     "name": "Stable rearrangement",
+     "idea": "Separate writers for each class keep the original order inside a class.",
+     "core": [
+      "Rearrange Array Elements by Sign",
+      "Sort Array By Parity II"
+     ]
+    }
    ]
   },
   {
    "id": "A3",
    "name": "Dutch national flag (3-way partition)",
    "trigger": "sort three categories in one pass; partition around a pivot with equals grouped",
-   "boils": "In the Grand Library, Pip inherits a jumbled shelf of red, white, and blue book spines, coded 2, 1, 0, and must sort it in one walk with no second shelf. Counting the three colours and rewriting the shelf takes an extra pass, and with 100 books even two passes mean 200 handlings before sunrise. Pip notices the shelf has three fixed regions: reds belong left, whites middle, blues right, with an unknown stretch between two moving cords. Pip scans the unknown stretch: a blue spine swaps right, but the spine swapped in from the right is unexamined, so Pip freezes and examines that newcomer before marching. A red spine swaps left and Pip marches on; a white spine just passes. In the example, 2 swaps with 0, freezes, then 0 swaps left, leaving 0, 1, 2. Every action shrinks the unknown stretch.",
+   "boils": "You must split items into three groups in one pass — less than, equal to, and greater than a pivot (classic: sort an array of 0s, 1s and 2s). Counting and rewriting takes two passes; sorting takes O(n log n). The Dutch national flag method keeps three regions while scanning once: everything left of `low` is small, between `low` and `mid` is equal, right of `high` is big, and `mid..high` is still unknown. Example: [2, 0, 1]: 2 swaps to the end → [1, 0, 2]; 1 stays; 0 swaps to the front → [0, 1, 2].",
    "story": "Like sorting laundry into three piles by color while walking down a line, moving the pile boundaries as you go so nothing gets re-examined.",
    "when": [
     "There are exactly three groups to separate (for example 0/1/2, or less-than / equal / greater-than a chosen value).",
@@ -220,7 +305,7 @@
     "quicksort 3-way partition",
     "Wiggle Sort variants"
    ],
-   "md": "Three pointers: `low` (boundary of 0s), `mid` (scanner), `high` (boundary of 2s). Swap 0s to `low`, 2s to `high`, leave 1s. The subtle rule: after swapping with `high`, **do not advance mid** — the incoming element is unexamined.\n\n**Invariant:** `[0,low)` = 0s, `[low,mid)` = 1s, `(high,n)` = 2s, `[mid,high]` = unknown.\n\n**Classroom notes:** After a swap from the high side the scanner must not advance, because the incoming element is unknown; advancing there is the classic off-by-one bug. This 3-way partition is what makes quicksort fast on inputs with many equal keys. With only two categories a simpler two-pointer version suffices. Complexity: every iteration either advances mid past an examined element or shrinks the unknown interval from the high side, so the unknown interval loses at least one element per step and total time is O(n) with O(1) extra space.",
+   "md": "### How it works\n1. `low = mid = 0`, `high = n − 1`.\n2. While `mid <= high`, look at `a[mid]`:\n   - small → swap with `a[low]`, `low += 1`, `mid += 1`\n   - equal → `mid += 1`\n   - big → swap with `a[high]`, `high -= 1` (do **not** move `mid`: the swapped-in value is unexamined)\n\n### Why it works\nThe four regions `[0, low)` small, `[low, mid)` equal, `[mid, high]` unknown, `(high, n)` big are preserved by every step, and each step shrinks the unknown region by one. When it is empty, the array is partitioned.\n\n### Cost\nO(n) time, O(1) space, one pass.\n\n### Watch out\n- Advancing `mid` after a swap with `high` is the classic bug.\n- With only two groups, the simpler two-pointer partition (Lomuto/Hoare) is enough — that is the heart of quicksort and quickselect.\n- If the original relative order must be kept, partitioning by swaps is not stable: collect into three lists instead.",
    "examples": [
     {
      "title": "Sort Colors",
@@ -251,15 +336,15 @@
      "why": "The same three-boundary invariant groups equals together in one pass, which quicksort's 3-way partition relies on."
     }
    ],
-   "cue": "Three groups, one pass → swap blues right, freeze the scanner.",
+   "cue": "Three groups, one pass, O(1) space → Dutch flag low/mid/high.",
    "keys": [
     "three groups",
     "boundaries",
     "one pass",
     "no advance on right swap"
    ],
-   "mnemonic": "Red left, blue right; freeze after every blue swap.",
-   "palace": "Pip sorts a shouting pile of red, white and blue books on a shelf reeking of paint and hot dust. A low crayon cordons the reds left, a high cord shrinks the blues right, and Pip the scanner marches between. Red? Swap it left and march on. Blue? Swap it right, then freeze stock-still, because the replacement book is still unexamined. White? Just march. Every book lands home on first sight, and Pip yelps with triumph as the unknown middle vanishes.",
+   "mnemonic": "Red left, blue right, white stays — and look again after a blue swap.",
+   "palace": "Station 3 — the colour-sorting bins. A porter walks down a conveyor of red, white and blue books. Red books are flung to the left bin, blue books to the right bin, white books stay where they are. When a blue swap brings a new unseen book under the porter's nose, the porter stops and looks again. Rule: three groups in one pass → low / mid / high pointers.",
    "proof": "The three regions have fixed meanings, so placing an item swaps it into its final band and that item never needs re-examining. When you swap an item in from the high side, it is unexamined, so the scanner must freeze; otherwise an unknown item is skipped. Each swap shrinks the unknown middle by one, so at most n swaps finish the whole list.",
    "edges": [
     "Empty list or list with one element: the loop body never runs or runs once.",
@@ -276,13 +361,45 @@
      "q": "When mid sees a 2 and swaps with high, does mid advance?",
      "a": "No — the item swapped in from high is unexamined."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Three-way partition",
+     "idea": "low / mid / high regions; do not advance mid after a high swap.",
+     "core": [
+      "Sort Colors",
+      "Three-Way Partition"
+     ]
+    },
+    {
+     "name": "Stable partition around a pivot",
+     "idea": "Order inside each group must be kept: fill three output regions by counting.",
+     "core": [
+      "Partition Array According to Given Pivot"
+     ]
+    },
+    {
+     "name": "Two-way partition (quicksort core)",
+     "idea": "One boundary pointer; swap small items behind it, pivot lands in its final place.",
+     "core": [
+      "Quick Sort",
+      "Segregate Even and Odd Numbers"
+     ]
+    },
+    {
+     "name": "Partition a linked list",
+     "idea": "Relink nodes into separate chains instead of swapping values.",
+     "core": [
+      "Quick Sort on a Linked List"
+     ]
+    }
    ]
   },
   {
    "id": "A4",
    "name": "Floyd cycle detection (fast & slow)",
    "trigger": "cycle in linked list or functional graph; happy number; find the duplicate number",
-   "boils": "In the Grand Library, Pip follows a chain of locked boxes, Box1 to Box2 to Box3 to Box4, where Box4 secretly points back to Box2. Pip must find whether the chain loops and where the loop begins. The obvious method writes every visited box number in a sticky notebook, but 100 boxes need 100 notebook entries. Pip instead sends two clockwork walkers down the chain: the tortoise steps to one next box, the rabbit hops to two next boxes. Each box has only one next box, so inside any loop the rabbit gains exactly one box per round and must land on the tortoise; if there is no loop, the rabbit reaches the end. Here they meet at Box4. Pip resets the tortoise to Box1, then both step singly: Box1-to-Box2 distance (one step) matches Box4-to-Box2 distance around the loop, so they meet at Box2, the entrance.",
+   "boils": "You follow 'next' links (a linked list, or a rule like x → f(x)) and must know whether you loop forever, and where the loop starts. A visited set works but costs O(n) memory. Floyd's trick uses two runners: slow moves one step, fast moves two. If there is no loop, fast falls off the end. If there is a loop, fast gains one step per move on slow, so it must land on slow. Then reset one runner to the start and move both one step at a time: they meet exactly at the loop's entrance.",
    "story": "Like two runners on a circular track, the faster one lapping the slower; once they meet, you know there's a loop, and a reset trick pinpoints where it begins.",
    "when": [
     "Each item has at most one 'next' item (a chain of boxes, or a number that points to another number's position).",
@@ -308,7 +425,7 @@
     "Happy Number",
     "Find the Duplicate Number"
    ],
-   "md": "Slow moves 1 step, fast moves 2. If a cycle exists they must meet inside it (relative speed 1 closes the gap every step). To find the cycle **entry**: reset one pointer to head, advance both 1 step — they meet at the entry, because head→entry distance equals meeting-point→entry distance (mod cycle length).\n\n**Invariant:** once both are in the cycle, gap shrinks by exactly 1 per step.\n\n**Classroom notes:** The reset trick works only because each node has exactly one next pointer; with two or more choices the distance equality no longer holds. For finding a duplicate in an array, the values must be in 1..n with n+1 slots so the value-as-pointer graph necessarily contains a cycle. If the no-cycle guarantee is absent, verify fast reaches None before trusting a meeting. Complexity: before meeting, fast traverses the list/cycle in O(n) steps, and the reset walk is another O(n) steps; only two pointers are stored, so O(n) time and O(1) space.",
+   "md": "### How it works\n1. `slow = fast = head`; repeat `slow = slow.next`, `fast = fast.next.next` until they meet or `fast` hits the end.\n2. No meeting → no cycle.\n3. Meeting → set `slow = head`, move both one step at a time; where they meet is the cycle's entry.\n4. Cycle length: from the meeting point, walk until you return.\n\n### Why it works\nInside the loop the gap between the runners shrinks by exactly one each move, so they must meet. If the entry is `a` steps from the start and they meet `b` steps past the entry in a loop of length `L`, then `2(a + b) = a + b + kL`, so `a ≡ L − b (mod L)`: walking `a` steps from the start and from the meeting point arrive at the entry together.\n\n### Cost\nO(n) time, O(1) space.\n\n### Watch out\n- Check `fast and fast.next` before every double step.\n- Works only when each node has exactly one successor.\n- \"Find the Duplicate Number\": treat index → value as a link; the duplicate is the cycle entry.",
    "template": {
     "title": "Cycle entry",
     "src": "def cycle_entry(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow, fast = slow.next, fast.next.next\n        if slow is fast:            # meeting point\n            slow = head\n            while slow is not fast:\n                slow, fast = slow.next, fast.next\n            return slow             # entry\n    return None"
@@ -343,15 +460,15 @@
      "why": "The array's value-as-pointer structure creates a cycle whose entry is the duplicated number, so Floyd's method finds it with no extra memory."
     }
    ],
-   "cue": "Chain may loop → race rabbit and tortoise, then reset to head.",
+   "cue": "Possible loop in next-pointers → fast/slow runners; reset one to find the entry.",
    "keys": [
     "cycle",
     "fast/slow",
     "reset",
     "no notebook"
    ],
-   "mnemonic": "Rabbit laps tortoise in loop; reset finds doorway.",
-   "palace": "Pip ties a tortoise to a zippy rabbit and sends both down a chain of library boxes that clank and smell of machine oil. The tortoise creeps one box, the rabbit hops two, squeaking past every latch. If the chain secretly loops, the rabbit laps and bonks the tortoise inside the circle. Pip then teleports the tortoise to the start; both now step singly and collide exactly at the loop doorway. Pip gasps, relieved: no sticky notebook needed.",
+   "mnemonic": "Hare laps tortoise inside the ring; send the tortoise home, walk together to the gate.",
+   "palace": "Station 4 — the circular reading room. A tortoise and a hare race along a corridor that may curve back into a ring. If the hare ever runs out of corridor, there is no ring. If the hare taps the tortoise on the shoulder, there is a ring; the tortoise is sent back to the door and both now walk at the same pace — they bump into each other right at the ring's entrance. Rule: loop question → slow 1, fast 2, then reset one runner.",
    "proof": "In any cycle the faster walker gains one step per lap, so it must eventually land on the slower one; if it reaches the end instead, no cycle exists. After meeting, resetting one walker to the start and advancing both one step makes them meet at the entry because the head-to-entry distance equals the meeting-to-entry distance around the loop. Only two pointers are used, so no notebook of visited nodes is needed.",
    "edges": [
     "Empty list or single node: no cycle, fast exits immediately.",
@@ -368,13 +485,45 @@
      "q": "After they meet, how do you find where the cycle begins?",
      "a": "Reset slow to head and advance both one step; they meet at the entry."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Detect a cycle",
+     "idea": "Fast meets slow ⇔ cycle; fast hits None ⇔ no cycle.",
+     "core": [
+      "Linked List Cycle"
+     ]
+    },
+    {
+     "name": "Find the cycle entry",
+     "idea": "After meeting, restart one runner from the head; next meeting is the entry.",
+     "core": [
+      "Linked List Cycle II"
+     ]
+    },
+    {
+     "name": "Cycle length / remove the loop",
+     "idea": "From the meeting point, walk once around; cut the link before the entry.",
+     "core": [
+      "Length of Loop in a Linked List",
+      "Detect and Remove Loop in a Linked List"
+     ]
+    },
+    {
+     "name": "Implicit cycles (functional graphs)",
+     "idea": "Treat x → f(x) or index → value as a list.",
+     "core": [
+      "Happy Number",
+      "Find The Duplicate Number"
+     ]
+    }
    ]
   },
   {
    "id": "A5",
    "name": "Fast/slow midpoint & kth-from-end",
    "trigger": "middle node, palindrome linked list, remove nth node from end",
-   "boils": "In the Grand Library, Pip faces a one-way chain of 120 boxes and needs the middle box without first counting the chain. Counting all 120 boxes and walking again means 240 steps, and the chain only moves forward. Pip sends two hikers along it: a slow hiker takes one step while a fast hiker takes two, tied by their steady speed ratio. When the fast hiker falls off the last box, the slow hiker has covered exactly half the distance. On a seven-box chain, the fast hiker exits after box 7 while the slow hiker stands on box 4, the middle. For a box k steps from the end, Pip gives the fast finger a k-box head start and keeps that gap fixed; when the fast finger exits, the slow finger stands beside the target. One walk replaces counting plus walking. On even-length chains the same loop leaves the slow hiker on the second of the two middle boxes, a fixed convention.",
+   "boils": "In a linked list you cannot jump to the middle or to 'k from the end' because you do not know the length. Counting first and walking again takes two passes. Instead, use two pointers with a fixed relationship. For the middle: fast moves two steps for every one step of slow, so when fast finishes, slow is halfway. For k-th from the end: give fast a k-step head start, then move both one step at a time; when fast reaches the end, slow is k from the end. Example: 1→2→3→4→5, k = 2: fast starts at 3; both move until fast is past 5; slow stops at 4.",
    "story": "Like two hikers where one walks twice as fast: when the fast hiker reaches the end, the slow one is standing at the middle.",
    "when": [
     "You have a one-way chain of boxes and need the middle or the k-th from the end.",
@@ -401,7 +550,7 @@
     "Palindrome Linked List",
     "Remove Nth Node From End"
    ],
-   "md": "When fast reaches the end, slow is at the middle (speed ratio 2:1). For kth-from-end, give fast a **head start of k steps**; when fast hits the end, slow is k from the end. Same trick, different offset.\n\n**Invariant:** distance(fast, slow) = steps slow has taken (or k, with head start).\n\n**Classroom notes:** The convention for an even-length list (first vs second middle) depends on the loop condition; changing the loop test flips it. A dummy head before the list removes the special case when removing the nth-from-end targets the first node. The fast pointer must advance two steps safely; check for None at each step. Complexity: fast traverses the chain once (two steps at a time), and only two pointers are stored, so time is O(n) and extra space is O(1); the kth-from-end head start is part of that same single traversal.",
+   "md": "### How it works\n1. **Middle:** `slow = fast = head`; while `fast and fast.next`: `slow = slow.next`, `fast = fast.next.next`.\n2. **k-th from end:** move `fast` k steps first, then move both until `fast` is at the end.\n3. Use a dummy node before `head` when you may delete the first node.\n\n### Why it works\nThe distance between the pointers is fixed by construction (half the walked length, or exactly k). When the leader reaches the end, the follower's position is determined by that distance.\n\n### Cost\nO(n) time, one pass, O(1) space.\n\n### Watch out\n- The loop condition decides which middle you get on even lengths (`while fast and fast.next` → second middle).\n- To delete the k-th from the end you need the node **before** it: stop one step earlier or start from a dummy.\n- Palindrome list: find the middle, reverse the second half (A14), compare, then restore if required.",
    "examples": [
     {
      "title": "Middle of the Linked List",
@@ -432,15 +581,15 @@
      "why": "A fixed gap of n makes the slow pointer arrive one step before the target when the fast pointer exits."
     }
    ],
-   "cue": "Middle or kth-from-end → let fast sprint, slow stops at spot.",
+   "cue": "Middle or k-th from end in one pass → two pointers with a fixed gap.",
    "keys": [
     "middle",
     "kth from end",
     "fast/slow",
     "one walk"
    ],
-   "mnemonic": "Fast finishes first; slow stops at middle.",
-   "palace": "Pip winds up two toy hikers on a one-way chain of dusty boxes that creak and smell of leather. The fast hiker takes two squeaky steps for the tortoise-hiker's one. When the fast hiker clatters off the last box, the slow one stands smack on the middle. For a target k from the end, Pip gives fast a k-step head start, knots a measuring ribbon between them, and keeps the gap fixed. Pip cheers as the parcel pulses near sunrise.",
+   "mnemonic": "Quick courier off the bridge, slow courier on the centre plank.",
+   "palace": "Station 5 — the long bridge between reading rooms. Two couriers cross a bridge of unknown length. The quick courier takes two planks per stride, the slow one plank; when the quick one steps off the far end, the slow one is standing on the centre plank. For 'k from the end', the second courier is given a k-plank head start and both walk at the same pace. Rule: middle or k-from-end → fixed gap between two walkers.",
    "proof": "The fast walker moves twice as fast, so when it exits the chain the slow walker has covered exactly half the distance and sits at the middle. For the kth-from-end case, giving the fast walker a k-step head start keeps a fixed gap of k, so when it exits the slow walker is k steps from the end. One walk replaces counting the length and walking again.",
    "edges": [
     "Empty list: return None or handle separately.",
@@ -457,13 +606,47 @@
      "q": "Remove the nth node from the end; how do you position the pointers?",
      "a": "Give fast an n-step head start, then advance both until fast exits; slow lands just before the target."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Find or delete the middle",
+     "idea": "Slow moves 1, fast moves 2.",
+     "core": [
+      "Middle of the Linked List",
+      "Delete the Middle Node of a Linked List"
+     ]
+    },
+    {
+     "name": "k-th from the end",
+     "idea": "Give fast a k-step head start, then move together.",
+     "core": [
+      "Remove nth Node from End of List",
+      "Swapping Nodes in a Linked List",
+      "Rotate List"
+     ]
+    },
+    {
+     "name": "Split and compare halves",
+     "idea": "Find the middle, then work on the two halves (reverse, compare, split).",
+     "core": [
+      "Palindrome Linked List",
+      "Split a Circular Linked List Into Two Halves"
+     ]
+    },
+    {
+     "name": "Equalize two lengths",
+     "idea": "Walk both lists; switch heads at the end so both cover the same total distance.",
+     "core": [
+      "Intersection of Two Linked Lists"
+     ]
+    }
    ]
   },
   {
    "id": "A6",
    "name": "Fixed-size sliding window",
    "trigger": "max/avg sum of every size-k subarray; first negative in each window",
-   "boils": "In the Grand Library, Pip slides a rigid three-book window along a shelf of price books, 2, 1, 4, 3, 5, and needs every window sum. Re-adding three books for each of 100 windows means about 300 additions, even though neighbouring windows share two books. Pip builds the first window, 2+1+4=7, and writes that tally on a sticky note. Then the window frame slides one place: book 3 enters on the right and book 2 leaves on the left, because the frame never stretches or shrinks. Pip updates the same note by plus 3, minus 2, giving 9, then plus 5, minus 1, giving 12. No shared book is ever re-read. Each slide costs one addition and one subtraction, so 100 books cost roughly one pass, not window-size times length. The same sticky-note method handles counts and averages, because each slide changes the tally by exactly the book entering minus the book leaving.",
+   "boils": "You must compute something for every block of exactly k consecutive items: the best average, the first negative, the number of vowels. Recomputing each block from scratch costs O(n·k). Consecutive blocks overlap in k − 1 items, so update the previous answer instead: add the item that enters on the right and remove the one that leaves on the left. Example: sums of size-3 blocks in [2, 1, 5, 1, 3]: first 2+1+5 = 8, then 8 − 2 + 1 = 7, then 7 − 1 + 3 = 9.",
    "story": "Like a train window of fixed width sliding along a row: only the passenger entering and the one leaving change what you see.",
    "when": [
     "The window size is fixed and given.",
@@ -489,7 +672,7 @@
     "Sliding Window Maximum (see A9)",
     "Permutation in String (fixed k)"
    ],
-   "md": "Build the first window of size k, then slide: add the entering element, remove the leaving one. The window content update is O(1) for sums; for max/min you need A9's deque.\n\n**Invariant:** after step i, the aggregate describes exactly `a[i-k+1 .. i]`.\n\n**Classroom notes:** The simple add-one-drop-one update works only for invertible aggregates like sum; for max or min an element leaving might have been the extremum, requiring the deque of A9. The first window must be built explicitly before sliding, or the running aggregate starts wrong. For a count of distinct values, track frequencies and a distinct counter instead of a plain sum. Complexity: building the first window costs O(k) and each of the O(n) slides is O(1) for an invertible aggregate, so total time is O(n); extra space is O(1) for a sum (O(k) when a window-sized structure such as a deque/counter is kept).",
+   "md": "### How it works\n1. Build the first window of size k (sum, counts, queue…).\n2. For `i = k .. n−1`: add `a[i]`, remove `a[i − k]`, record the answer for the window ending at `i`.\n\n### Why it works\nAfter processing index `i`, the running state describes exactly `a[i − k + 1 .. i]`, because each item is added once when it enters and removed once when it leaves.\n\n### Cost\nO(n) time; O(1) space for sums, O(k) for counters or queues.\n\n### Watch out\n- Sums and counts can be \"un-added\"; a maximum cannot — use a monotonic deque (A9) for window max/min.\n- \"Take k from either end\" is the same as \"leave a middle window of size n − k\" (Maximum Points You Can Obtain from Cards).\n- If the order of items does not matter, sort first and slide a window over the sorted list (closest k scores).",
    "examples": [
     {
      "title": "Maximum Average Subarray I",
@@ -520,15 +703,15 @@
      "why": "The queue keeps only the relevant negatives and updates by dropping expired fronts, giving O(1) amortized per slide."
     }
    ],
-   "cue": "Fixed-size window → slide the rubber band: add entrant, evict leaver.",
+   "cue": "Every window of size k → add the entering item, remove the leaving one.",
    "keys": [
     "fixed size",
     "slide",
     "add/drop",
     "O(1) per step"
    ],
-   "mnemonic": "A squeaky hula-hoop band slides; one book in, one book booted.",
-   "palace": "A rubber band wide as a hula hoop glides along the shelf, exactly three books wide, squeaking like a sneaker. A new book squeezes in on the right and the leftmost book gets booted out with a sad trombone blast. No re-reading, ever. The band never stretches, never shrinks; it only slides. Pip updates a sticky-note tally: plus the entrant, minus the leaver. The parcel hums approval while the sunrise alarm ticks louder.",
+   "mnemonic": "Fixed magnifier clicks along: bell in, thud out.",
+   "palace": "Station 6 — the magnifying glass rail. A brass magnifier exactly k books wide slides along a shelf on a rail. Each click moves it one book: a bell rings for the book entering on the right, a thud sounds for the book leaving on the left, and the reading on the dial changes by just those two books. Rule: every block of size k → slide, add the newcomer, drop the leaver.",
    "proof": "Neighboring windows of the same size share all but one item, so the summary changes by a constant amount per slide instead of being recomputed from scratch. Each slide does one add and one remove, giving linear total work. For sums this is exact; for max or min the easy slide no longer applies and a deque is needed.",
    "edges": [
     "k equals the list length: only one window, just compute it directly.",
@@ -545,13 +728,56 @@
      "q": "Why not recompute each window's sum from scratch?",
      "a": "Neighboring windows share k-1 items, so a slide only adds one and removes one."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Running sum or count",
+     "idea": "Add the entering item, subtract the leaving one.",
+     "core": [
+      "Maximum Average Subarray I",
+      "Maximum Vowels in a Substring of Given Length",
+      "Minimum Recolors to Get K Consecutive Black Blocks"
+     ]
+    },
+    {
+     "name": "Window with a set or frequency map",
+     "idea": "Keep counts of the k items; size of the map = distinct count.",
+     "core": [
+      "Contains Duplicate II",
+      "Maximum Sum of Almost Unique Subarray",
+      "Repeated DNA Sequences"
+     ]
+    },
+    {
+     "name": "Window over a queue of candidates",
+     "idea": "Keep only the useful items (e.g. negatives) in a queue and drop expired ones.",
+     "core": [
+      "First Negative Number in Every Window of Size K"
+     ]
+    },
+    {
+     "name": "Sort, then fixed window",
+     "idea": "When order does not matter, the best group of k is consecutive in sorted order.",
+     "core": [
+      "Minimum Difference Between Highest and Lowest K Scores",
+      "Chocolate Distribution"
+     ]
+    },
+    {
+     "name": "Complement / circular window",
+     "idea": "Picking from both ends = keeping a middle window of size n − k.",
+     "core": [
+      "Maximum Points You Can Obtain from Cards",
+      "Minimum Swaps to Bring All Elements at Most K Together"
+     ]
+    }
    ]
   },
   {
    "id": "A7",
    "name": "Dynamic sliding window (longest/shortest valid)",
    "trigger": "longest substring without repeats; minimum size subarray with sum ≥ target; longest with at most k distinct",
-   "boils": "In the Grand Library, Pip stretches a rubber band along letter-books and needs the longest stretch with no repeated letter. Trying every start and end on 100 letters means about 5,050 stretches, and sunrise is close. Pip expands the right end one letter at a time, tracking which letters sit inside the band. With a, b, c, a, the new a breaks the rule, so Pip snaps the left end just past the old a; the band now holds b, c, a. Adding d stretches it to b, c, a, d, length four, the best so far. The left end never crawls backward, because letters it passes can never belong to a valid stretch ending later, under the one-way rule that adding letters keeps a repeat broken. For a shortest valid band, Pip instead keeps snapping left while the band still qualifies. Both ends move at most once per book.",
+   "boils": "You want the longest (or shortest) contiguous stretch that satisfies a rule — no more than k zeros, sum at least S, at most two kinds of fruit. Trying every start and end costs O(n²). A window with two ends works when the rule behaves monotonically: growing the window can only make it 'more invalid' (or only 'more valid'). Push the right end forward every step; when the window breaks the rule, pull the left end forward until it is valid again. Each end only moves forward, so the total work is O(n). Example: longest run with at most one 0 in [1, 0, 1, 1, 0, 1]: the window [1, 0, 1, 1] breaks at the second 0, left jumps past the first 0, and the best length is 4.",
    "story": "Like a rubber band that only stretches right and snaps back from the left when it breaks the rule: it never re-stretches the same ground twice.",
    "when": [
     "You need the longest or shortest stretch of a list meeting a condition.",
@@ -578,7 +804,7 @@
     "Longest Repeating Character Replacement",
     "Fruit Into Baskets"
    ],
-   "md": "Expand `right` always; shrink `left` **while the window is invalid** (for longest) or **while it stays valid** (for shortest). The direction of the shrink condition is the entire difference between longest and shortest variants.\n\n**Invariant:** `[left, right]` is the current candidate; the auxiliary map/counter describes exactly its contents. Requires monotonicity: adding elements must move validity in one direction (true for non-negative sums, distinct counts).\n\n**Classroom notes:** The direction of the shrink condition is the entire difference between longest and shortest variants: shrink while invalid for longest, shrink while valid for shortest. Left must never move backward; if it does, the linear bound breaks. The monotonicity requirement is the hidden precondition; sliding windows fail on arbitrary conditions even when the code looks right.",
+   "md": "### How it works\n1. `left = 0`; keep a small state (count, sum, map) for `a[left..right]`.\n2. For each `right`: add `a[right]` to the state.\n3. **Longest valid:** while the window is invalid, remove `a[left]`, `left += 1`; then record `right − left + 1`.\n4. **Shortest valid:** while the window is valid, record its length, then remove `a[left]`, `left += 1`.\n5. **Count subarrays:** with an \"at most k\" rule, every window `[left..right]` adds `right − left + 1` subarrays ending at `right`; \"exactly k\" = atMost(k) − atMost(k − 1).\n\n### Why it works\nMonotonicity: if `[l, r]` is invalid then any window containing it is invalid too, so `left` never needs to move back. Both ends move at most n times.\n\n### Cost\nO(n) time; O(1) or O(alphabet) space.\n\n### Watch out\n- Negative numbers break \"sum ≥ S\" monotonicity — use prefix sums (A11) or a monotonic deque over prefixes (A9).\n- Shrink with `while`, not `if`.\n- Decide whether you record inside the shrink loop (shortest) or after it (longest).",
    "template": {
     "title": "Longest valid window skeleton",
     "src": "def longest(a):\n    left = 0\n    best = 0\n    state = {}                     # window contents\n    for right, x in enumerate(a):\n        add(state, x)\n        while invalid(state):      # shrink until valid again\n            remove(state, a[left])\n            left += 1\n        best = max(best, right - left + 1)\n    return best"
@@ -613,15 +839,15 @@
      "why": "Shrinking only while valid and growing otherwise makes each pointer move at most n times total."
     }
    ],
-   "cue": "Valid stretch, longest or shortest → band right, snap left by rule.",
+   "cue": "Longest/shortest contiguous stretch with a monotone rule → grow right, shrink left.",
    "keys": [
     "rubber band",
     "grow right",
     "shrink left",
     "monotonic"
    ],
-   "mnemonic": "Rubber band grows right, snaps left, never backwards.",
-   "palace": "Pip stretches a giant rubber band along a shelf of letter-books that smells of chalk and peppermint. Right always gobbles the next book. If a letter repeats or the sum bursts its limit, Pip snaps the left end forward, popping books off until the rule holds again. Left never crawls backward, so no book gets stretched twice. For the shortest target stretch, Pip instead keeps snapping left while the band still qualifies. Pip sweats happily as parcel light streaks.",
+   "mnemonic": "Caterpillar head always forward; tail catches up when the rule breaks.",
+   "palace": "Station 7 — the stretching caterpillar. A caterpillar crawls along a shelf: its head always moves forward one book. When the books under its body break the rule (too many zeros), its tail inches forward until the body is legal again. A ruler on its back records the longest legal body it ever had. Rule: longest/shortest contiguous stretch → head always advances, tail catches up.",
    "proof": "The right end only moves forward and the left end never moves backward, so together they traverse the list at most twice. The condition must change validity in one direction when items are added, so shrinking the left side always restores validity; without that monotonicity the rubber band can lie. Every candidate window is examined because right expands to every position.",
    "edges": [
     "Empty list: return 0 or an empty window.",
@@ -638,13 +864,51 @@
      "q": "What property must the condition have for this to work?",
      "a": "Adding items must change whether it holds in only one direction (monotonic)."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Longest valid window",
+     "idea": "Grow right; shrink left while invalid; record after shrinking.",
+     "core": [
+      "Max Consecutive Ones III",
+      "Fruit Into Baskets",
+      "Longest Subarray of 1's After Deleting One Element",
+      "Frequency of the Most Frequent Element"
+     ]
+    },
+    {
+     "name": "Shortest valid window",
+     "idea": "Grow right; while valid, record and shrink.",
+     "core": [
+      "Minimum Size Subarray Sum",
+      "Smallest Window Containing All Characters of the String Itself"
+     ]
+    },
+    {
+     "name": "Count subarrays",
+     "idea": "Each right end adds (right − left + 1); exactly k = atMost(k) − atMost(k − 1).",
+     "core": [
+      "Subarray Product Less Than K",
+      "Binary Subarrays With Sum",
+      "Count Number of Nice Subarrays",
+      "Subarrays with K Different Integers",
+      "Number of Substrings Containing All Three Characters"
+     ]
+    },
+    {
+     "name": "Degenerate window: best so far",
+     "idea": "Keep the best value seen to the left (min price) while scanning right.",
+     "core": [
+      "Best Time to Buy and Sell Stock"
+     ]
+    }
    ]
   },
   {
    "id": "A8",
    "name": "Window + frequency map",
    "trigger": "anagram / permutation in string; minimum window substring; find all anagrams",
-   "boils": "In the Grand Library, Pip needs the smallest shelf-window containing one A, one B, and one C from the letter row A D O B E C O D E B A N C. Checking every window against the needed letters is slow: 100 positions times window lengths means thousands of recounts. Pip keeps a need checklist (A:1, B:1, C:1), a window tally, and a matched bell for each distinct letter fully stocked. Pip expands right, tallying each letter; the bell for a letter dings only when its tally reaches quota. Once all three bells ding, Pip shrinks from the left while the checklist stays complete, recording each window and un-dinging any letter that drops below quota. The tightest complete window here is BANC, length four. A matched counter updates in constant work per slide, so no tally is ever rescanned. Fixed-size rearrangement windows reuse the same tallies, sliding one letter in and one out per step.",
+   "boils": "Some window rules are about letter counts: no repeated letters, at most k distinct letters, contains every letter of t, is an anagram of p. Keep a frequency map for the window. To avoid comparing whole maps at each step, also keep one number that summarises the map, such as how many letters currently meet their required count. Example: smallest window of 'ADOBECODEBANC' containing 'ABC': grow until A, B and C are all present ('ADOBEC'), then shrink from the left while still complete, recording 'BANC' as the best.",
    "story": "Like a checklist of required ingredients: you track how many are fully stocked, and only shrink the window while the checklist stays complete.",
    "when": [
     "You have a required multiset of characters (or values) and a source list/text.",
@@ -671,7 +935,7 @@
     "Find All Anagrams in a String",
     "Permutation in String"
    ],
-   "md": "Keep a `need` counter (target multiset) and a `window` counter, plus a `matched` count of characters whose window count reached the needed count. Expand until matched == len(need); then shrink while still matched, recording answers. The matched-count trick avoids rescanning the map each step.\n\n**Invariant:** `matched` = number of distinct chars fully satisfied inside the window.\n\n**Classroom notes:** The matched counter must be updated on both add and remove, and only when the count crosses the needed threshold, not on every increment. For anagram positions use a fixed window and compare full counts; for minimum window use the shrink-while-complete loop. Resetting the window counts between test cases avoids stale state. Complexity: each character enters and leaves the window once and updates `matched` in O(1) when its count crosses quota, so time is O(n) (with a fixed alphabet for the anagram-count comparison) and space is O(number of distinct needed/window characters).",
+   "md": "### How it works\n1. `need` = counts required (for t or p); `have` = counts in the window; `matched` = number of letters whose count is satisfied.\n2. Add `s[right]`: increment `have`; if it just reached `need`, `matched += 1`.\n3. While the window is complete (or invalid, for the \"longest\" family), record the answer and remove `s[left]`: if its count drops below `need`, `matched -= 1`.\n4. Anagram search uses a fixed window of length `len(p)` and checks `matched == len(need)`.\n\n### Why it works\n`matched` changes only when a single count crosses its threshold, so it always equals the number of satisfied letters without rescanning the map.\n\n### Cost\nO(n) time, O(alphabet) space.\n\n### Watch out\n- Update `matched` only on the exact crossing (`have == need` after adding, `have < need` after removing).\n- \"At most k distinct\": shrink while `len(have) > k`, deleting letters whose count hits 0.\n- Character replacement: the window is valid while `length − maxCount ≤ k`; `maxCount` may stay stale without breaking correctness.",
    "examples": [
     {
      "title": "Minimum Window Substring",
@@ -702,15 +966,15 @@
      "why": "A fixed-size window updates by one in and one out, and a full count match signals an anagram."
     }
    ],
-   "cue": "Need every letter inside → expand till checklist full, then shrink.",
+   "cue": "Substring with count conditions → window + frequency map + matched counter.",
    "keys": [
     "need map",
     "matched count",
     "shrink while complete",
     "counts matter"
    ],
-   "mnemonic": "Checklist counts quotas; shrink only while fully stocked.",
-   "palace": "Pip slams a giant checklist over a sliding shelf window that smells of ink and cinnamon. Pip needs two blue spines and one gold spine, counted exactly. Expand right, tallying every spine, until the checklist clicks complete; Pip's matched bell dings only when a count truly reaches its quota. Then shrink left while complete, recording the tightest window and un-dinging any spine that drops below quota. Pip beams as sunrise nips through the blinds.",
+   "mnemonic": "Tallies tick in and out; the dial clicks only on the exact crossing.",
+   "palace": "Station 8 — the tally board over the reading desk. Above a sliding window of letters hangs a board with one tally per letter and a big 'matched' dial. When a letter enters, its tally ticks up; the dial clicks only when a tally exactly reaches its target. When a letter leaves, the dial drops only when its tally falls below target. Rule: window about letter counts → frequency map plus one matched counter.",
    "proof": "The matched counter changes only when a character's count reaches or drops below its needed count, which is constant work per slide, so no map rescan is needed. You shrink only while all required characters are satisfied, so every valid window is found and the smallest is recorded. Each character enters and leaves the window once, keeping total work linear.",
    "edges": [
     "t longer than s: no window can contain it; return empty immediately.",
@@ -727,13 +991,54 @@
      "q": "When do you shrink the left side?",
      "a": "While matched is complete, recording the window and restoring need as characters leave."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "No repeats",
+     "idea": "Shrink until the new letter appears once.",
+     "core": [
+      "Longest Substring without Repeating Characters"
+     ]
+    },
+    {
+     "name": "At most k distinct",
+     "idea": "Shrink while the map has more than k keys.",
+     "core": [
+      "Longest Substring with At Most K Distinct Characters",
+      "Longest Substring with At Most Two Distinct Characters",
+      "Maximum Length Substring With Two Occurrences"
+     ]
+    },
+    {
+     "name": "Replacement budget",
+     "idea": "Valid while length − (most frequent count) ≤ k.",
+     "core": [
+      "Longest Repeating Character Replacement"
+     ]
+    },
+    {
+     "name": "Fixed-length anagram windows",
+     "idea": "Window of len(p); compare counts with a matched counter.",
+     "core": [
+      "Find All Anagrams in a String",
+      "Permutation in String"
+     ]
+    },
+    {
+     "name": "Minimum covering window",
+     "idea": "Grow until complete, shrink while complete, record the shortest.",
+     "core": [
+      "Minimum Window Substring",
+      "Replace the Substring for Balanced String"
+     ]
+    }
    ]
   },
   {
    "id": "A9",
    "name": "Monotonic deque window",
    "trigger": "sliding window maximum/minimum in O(n)",
-   "boils": "In the Grand Library, Pip needs the tallest book in every three-book window along a shelf of heights 1, 3, -1, -3, 5. Scanning all three books in each of 100 windows means 300 height checks, and a ten-book window would mean about 1,000. Pip keeps a candidate rope, tallest in front, holding only books that can still win. In window 1, 3, -1, the rope becomes 3, then -1, because 3 comes later and taller, so 1 can never win while 3 remains. Sliding the window to 3, -1, -3 keeps 3 in front. When 5 enters, it bumps -1 and -3 off the back of the rope, and 5 becomes the new front. A book leaves the rope once (bumped off from behind, or expiring at the front), so every height is handled once and each window maximum is the front book.",
+   "boils": "You need the maximum (or minimum) of every sliding window, or of a window whose size changes. Re-scanning each window is O(n·k), and a heap is O(n log n). A deque of indices whose values decrease from front to back does it in O(n): when a new value arrives, every smaller value at the back can never be the maximum again (the new one is larger and leaves later), so pop them. The front is always the current maximum; pop it when it slides out of the window. Example: [1, 3, −1, −3, 5], k = 3: after 1 and 3 the deque is [3]; window maxima are 3, 3, 5.",
    "story": "Like a VIP line where a taller newcomer makes shorter people behind them irrelevant; the front is always the tallest still in the window.",
    "when": [
     "You need the maximum or minimum of every sliding window of fixed size.",
@@ -760,7 +1065,7 @@
     "Shortest Subarray with Sum at Least K (negative values)",
     "Jump Game VI"
    ],
-   "md": "Keep indices in a deque whose values are **decreasing** (for max). New element pops smaller tails (they can never be the max again — newer and bigger). Front pops when it slides out of the window. Front is always the current max.\n\n**Invariant:** deque values decrease front→back; every index in it is inside the window; discarded elements are dominated by a newer, larger one.\n\n**Classroom notes:** Use <= when popping so equal newer values replace older ones and expired indices leave cleanly; using < leaves stale duplicates. The deque stores indices, not values, so expiry and lookup both use the index. The same structure works for minimum by reversing the comparison. For negative values nothing special is needed. Complexity: each index is appended once and popped at most once (from either end), so total time is O(n) amortized; the deque holds at most k indices for a fixed-size window, giving O(k) space.",
+   "md": "### How it works\n1. For each index `i`: while the deque's back value ≤ `a[i]`, pop the back. Push `i`.\n2. If the front index is outside the window (`≤ i − k`), pop the front.\n3. Once `i ≥ k − 1`, `a[front]` is the window maximum.\n\n### Why it works\nEvery element popped from the back is dominated: there is a later, larger value that outlives it. So the deque keeps only candidates, in decreasing order, and the front is the best one still inside the window.\n\n### Cost\nO(n) amortized — each index is pushed and popped once; O(k) space.\n\n### Watch out\n- Store indices, not values, so you can expire them.\n- For \"max − min ≤ limit\" windows keep two deques (one decreasing, one increasing).\n- Over prefix sums, an increasing deque finds the shortest subarray with sum ≥ K even with negatives.",
    "template": {
     "title": "Sliding window maximum",
     "src": "from collections import deque\ndef max_window(a, k):\n    dq, out = deque(), []\n    for i, x in enumerate(a):\n        while dq and a[dq[-1]] <= x:\n            dq.pop()\n        dq.append(i)\n        if dq[0] <= i - k:\n            dq.popleft()\n        if i >= k - 1:\n            out.append(a[dq[0]])\n    return out"
@@ -795,15 +1100,15 @@
      "why": "The monotonic deque keeps candidate prefixes sorted by value, so each is checked and removed at most once."
     }
    ],
-   "cue": "Biggest in every window → tall newcomer evicts shorter books behind.",
+   "cue": "Window max/min in O(n) → monotonic deque of indices.",
    "keys": [
     "deque",
     "dominated",
     "drop smaller",
     "front is max"
    ],
-   "mnemonic": "Stilt newcomer evicts shorter books; front book reigns.",
-   "palace": "Pip shrinks into a sliding book-window three tall, smelling of hot paper and squeaking sneakers. A line of candidate books stands tallest-first on a velvet rope; the front book always shows the window maximum. A giant newcomer in stilts stomps in and gleefully bumps every shorter-or-equal book off the back, dominated forever. When the front book slides outside, Pip yanks it off the rope. Each book enters and leaves once. Pip whoops as parcel light flashes.",
+   "mnemonic": "Tall newcomer throws shorter stands out; the front stand is the champion until it expires.",
+   "palace": "Station 9 — the queue of book stands. Book stands line up at a doorway; whenever a taller stand arrives, every shorter stand behind it is thrown out the window, since it can never be the tallest again. The tallest stand waits at the front of the line and leaves when it walks past the window frame. Rule: max of every window → decreasing deque of indices.",
    "proof": "A newer, bigger item makes older, smaller ones useless forever because they can never become the maximum while the newer one is in the window. Each item enters and leaves the deque at most once, so total work is linear even though the window slides n times. Expired front indices are removed when they leave the window.",
    "edges": [
     "k of 1: the deque holds at most one index and each element is its own maximum.",
@@ -820,13 +1125,47 @@
      "q": "Why pop from the back when a bigger value arrives?",
      "a": "The older smaller value can never be the max while the newer bigger one is in the window."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Sliding window max/min",
+     "idea": "Decreasing deque of indices; expire the front.",
+     "core": [
+      "Sliding Window Maximum",
+      "Maximum in Each Window of Size K"
+     ]
+    },
+    {
+     "name": "Max and min together",
+     "idea": "One decreasing and one increasing deque; shrink while max − min breaks the limit.",
+     "core": [
+      "Continuous Subarrays",
+      "Sum of Maximum and Minimum of Each Window of Size K"
+     ]
+    },
+    {
+     "name": "Deque over prefix sums",
+     "idea": "Increasing deque of prefix indices finds shortest subarray with sum ≥ K (negatives allowed).",
+     "core": [
+      "Shortest Subarray with Sum at Least K"
+     ]
+    },
+    {
+     "name": "Deque-optimized DP and equations",
+     "idea": "The best previous value in a moving window comes from the deque front.",
+     "core": [
+      "Constrained Subsequence Sum",
+      "Max Value of Equation",
+      "Maximum Number of Robots Within Budget"
+     ]
+    }
    ]
   },
   {
    "id": "A10",
    "name": "Monotonic stack",
    "trigger": "next/previous greater or smaller element; largest rectangle in histogram; trapping rain water",
-   "boils": "In the Grand Library, Pip watches a waiting line of height books, 4, 2, 3, and for each book must name the next taller book. Scanning forward from every book among 100 books costs up to about 5,050 comparisons in the worst, decreasing, order. Pip instead keeps a waiting stack: arrivals enter only while each new book is no taller than the book below it. Book 4 waits at the bottom, then 2 waits on top of it. When 3 arrives, it is taller than 2, so 2 pops off with its answer, 3; 3 is also taller than 4, so 4 pops with its answer, 3. Tall books keep waiting mutely until an even taller arrival frees them. Every book pushes once and pops once, so 100 books cost about 200 stack actions. A final ghost book of height 0 flushes the stack for rectangle areas under bars.",
+   "boils": "For every item you need its next (or previous) greater or smaller item — the next warmer day, the bar that stops a rectangle, the price that ends a span. Scanning forward from each item costs O(n²). Keep a stack of items still waiting for their answer, in decreasing order. When a new item is larger than the top, it is the answer for that top item: pop it and record. Keep popping while the new item is larger, then push the new item. Example: temperatures [73, 74, 75, 71, 72]: 74 answers 73; 75 answers 74; 72 answers 71; 75 and 72 never get an answer.",
    "story": "Like a waiting line where each new arrival resolves everyone shorter than them in one sweep; the tall ones keep waiting.",
    "when": [
     "You need, for each item, the next or previous greater/smaller item.",
@@ -854,7 +1193,7 @@
     "Largest Rectangle in Histogram",
     "Trapping Rain Water"
    ],
-   "md": "Stack holds indices whose answer is not yet known, in monotonic value order. When a new element breaks the order, it **is** the answer for the popped elements. Each index pushes and pops once → linear.\n\n**Invariant:** stack values are monotonic; everything popped has just found its next greater/smaller; everything remaining is still waiting.\n\n**Classroom notes:** The sentinel (a zero-height bar or a virtual end) is what flushes the stack; forgetting it leaves the tallest bars unresolved. The comparison direction determines whether equal elements are considered greater; pick it to match the problem's wording. For largest-rectangle, width is computed from the previous stack index, so an off-by-one there is the common bug.",
+   "md": "### How it works\n1. Scan left to right with a stack of indices.\n2. While the stack is non-empty and `a[i]` beats `a[top]` (greater for \"next greater\"), pop `top` and set its answer from `i`.\n3. Push `i`. Items left at the end have no answer.\n4. Previous greater/smaller: the answer for `i` is whatever remains on top after popping.\n\n### Why it works\nThe stack holds exactly the items still waiting, and their values are monotonic (each smaller item was popped when a larger one arrived). So the first item that beats the top is the nearest one, and it answers every waiting item it beats.\n\n### Cost\nO(n) — each index is pushed and popped once; O(n) space.\n\n### Watch out\n- Choose `<` vs `<=` to decide how equal values are treated (duplicates in contribution counting need one strict and one non-strict side).\n- Circular arrays: loop over `2n` indices using `i % n`.\n- Rectangles: when a bar pops, its width runs from the new top + 1 to `i − 1`; add a zero-height sentinel to flush the stack.",
    "template": {
     "title": "Next greater element",
     "src": "def next_greater(a):\n    res = [-1] * len(a)\n    st = []                       # indices, values decreasing\n    for i, x in enumerate(a):\n        while st and a[st[-1]] < x:\n            res[st.pop()] = x\n        st.append(i)\n    return res"
@@ -889,15 +1228,15 @@
      "why": "The stack keeps bars in increasing height, and a shorter bar triggers computing all rectangles whose right boundary is just before it."
     }
    ],
-   "cue": "Next taller book needed → stack waiters; tall arrival answers shorter ones.",
+   "cue": "Next/previous greater or smaller for every item → monotonic stack of waiting indices.",
    "keys": [
     "stack",
     "waiters",
     "resolve",
     "monotonic"
    ],
-   "mnemonic": "Tall newcomer frees shorter waiters; ghost sentinel flushes rest.",
-   "palace": "Books queue on a creaky staircase that smells of chalk dust and cinnamon. Pip, the stack-keeper, pushes each arrival onto the waiting stack. A taller newcomer screeches in and pops every shorter book off, shouting their next-taller answer in one sweep. Tall books keep waiting mutely. At closing, Pip sends in a zero-height ghost book, which flushes and answers the tallest survivors. Pip laughs as the parcel glows warmer near dawn.",
+   "mnemonic": "Tall newcomer answers every shorter waiter on the stairs.",
+   "palace": "Station 10 — the waiting staircase. People line up on a narrow staircase, each waiting to see someone taller. When a tall newcomer arrives, everyone shorter standing above shouts 'it's you!' and leaves with their answer; then the newcomer joins the line. Whoever is still waiting at closing time never saw anyone taller. Rule: next greater/smaller → stack of waiters, newcomer answers the shorter ones.",
    "proof": "The stack holds only items still waiting for an answer in monotonic order, so a new item that breaks the order is the answer for every popped item at once. Each item is pushed and popped at most once, giving linear total work instead of checking every pair. Surviving items are those with no answer in the list.",
    "edges": [
     "Empty list: return an empty result array.",
@@ -914,13 +1253,63 @@
      "q": "What does the stack store?",
      "a": "Indices of elements still waiting for their next greater (or smaller) neighbor."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Next / previous greater or smaller",
+     "idea": "Pop while the new item beats the top; the newcomer is the answer.",
+     "core": [
+      "Next Greater Element I",
+      "Daily Temperatures",
+      "Online Stock Span",
+      "Next Smaller Element"
+     ]
+    },
+    {
+     "name": "Circular arrays",
+     "idea": "Scan the array twice (index i % n).",
+     "core": [
+      "Next Greater Element II"
+     ]
+    },
+    {
+     "name": "Largest rectangle",
+     "idea": "Nearest smaller on both sides bounds each bar; sentinel flushes the stack.",
+     "core": [
+      "Largest Rectangle in Histogram",
+      "Maximal Rectangle"
+     ]
+    },
+    {
+     "name": "Contribution counting",
+     "idea": "Each element is the min/max of (left span × right span) subarrays.",
+     "core": [
+      "Sum of Subarray Minimums",
+      "Sum of Subarray Ranges"
+     ]
+    },
+    {
+     "name": "Greedy smallest sequence",
+     "idea": "Pop larger tops while they appear again later (or budget allows).",
+     "core": [
+      "Remove Duplicate Letters"
+     ]
+    },
+    {
+     "name": "Pattern search with a stack",
+     "idea": "Keep candidates for one role on the stack while scanning for the other.",
+     "core": [
+      "132 Pattern",
+      "Car Fleet"
+     ]
+    }
    ]
   },
   {
    "id": "A11",
    "name": "Prefix sum + hash map",
    "trigger": "count subarrays with sum k / divisible by k / equal 0s and 1s; works with NEGATIVE values",
-   "boils": "In the Grand Library, Pip must count stretches of signed coin-books summing to 3, even though some coins are negative and a shrinking window would lie. Trying every stretch of 100 books means about 5,050 stretch sums. Pip instead keeps a running tab as each coin is added, plus a ledger notebook counting how often each earlier tab appears, seeded with tab 0 seen once. A stretch ending now sums to 3 exactly when an earlier tab equals the current tab minus 3. On coins 3, 1, -1, 2, the tabs run 3, 4, 3, 5: the first 3 matches the seeded 0 (one stretch), and the later tab 3 again matches 0, counting the stretch 3, 1, -1. The answer is 2, found in one walk. Subtraction of tabs needs no monotonicity, so negative coins cannot break it. The ledger answers each book in one lookup, so negative coins never force a restart of a shrinking window.",
+   "boils": "Questions about the sum of a subarray become easy with prefix sums: `P[i]` is the sum of the first i items, and the sum of `a[l..r]` is `P[r+1] − P[l]`. To count subarrays ending at r with sum k, you need how many earlier prefixes equal `P[r+1] − k` — a hash map of prefix counts answers that in O(1). Unlike sliding windows, this works with negative numbers. Example: [1, 2, 3], k = 3: prefixes 0, 1, 3, 6; at prefix 3 we have seen 0 once (subarray [1, 2]); at 6 we have seen 3 once (subarray [3]); answer 2.",
    "story": "Like keeping a running tab and checking how many times a particular earlier tab balance would make the difference equal your target.",
    "when": [
     "You need to count stretches of a list (not just find one) with a given sum or divisibility.",
@@ -948,7 +1337,7 @@
     "Subarray Sums Divisible by K",
     "Range Sum Query (immutable)"
    ],
-   "md": "sum(a[l..r]) = P[r+1] - P[l]. So a subarray ending at r with sum k exists iff prefix `P[r+1]-k` was seen before. Store counts of seen prefixes in a map; add `count[P-k]` to the answer at each step. Initialize `{0: 1}` for subarrays starting at index 0.\n\n**Invariant:** map holds frequencies of all prefixes strictly before the current index. Unlike windows, this needs no monotonicity — negatives are fine.\n\n**Classroom notes:** The {0:1} seed is essential: it represents the empty prefix before the first element, so subarrays starting at index 0 are counted. Store first occurrence for longest-subarray questions and counts for counting questions; mixing them gives wrong answers. The map can grow to n entries, so space is linear. With negative values this is the right tool; sliding windows are not. Complexity: one pass performs one expected-O(1) hash lookup and update per element, so expected time is O(n); the map stores at most n+1 prefix counts/first occurrences, giving O(n) space.",
+   "md": "### How it works\n1. `seen = {0: 1}` (the empty prefix), `p = 0`.\n2. For each item: `p += a[i]`; add `seen[p − k]` to the answer; then `seen[p] += 1`.\n3. Longest subarray instead of count: store the **first** index of each prefix and take `i − first[p − k]`.\n4. Divisibility: key the map by `p % k`. Equal counts (0s vs 1s): map 0 → −1 and look for sum 0. Parity of letters: key by a bitmask prefix.\n\n### Why it works\nEvery subarray ending at `i` is a difference of two prefixes, so counting earlier prefixes with the right value counts exactly those subarrays — no monotonicity needed.\n\n### Cost\nO(n) time, O(n) space.\n\n### Watch out\n- Seed `{0: 1}` (or `{0: −1}` for first index) or subarrays starting at index 0 are missed.\n- Query before inserting the current prefix, or you count empty subarrays.\n- In Python, `%` with a positive modulus is already non-negative.",
    "template": {
     "title": "Count subarrays with sum k",
     "src": "def count_subarrays(a, k):\n    seen = {0: 1}\n    p = ans = 0\n    for x in a:\n        p += x\n        ans += seen.get(p - k, 0)\n        seen[p] = seen.get(p, 0) + 1\n    return ans"
@@ -983,15 +1372,15 @@
      "why": "Balanced subarrays correspond to repeated prefix sums, and the hash map finds them in one pass."
     }
    ],
-   "cue": "Stretches sum to K (negatives too) → running tab finds earlier match.",
+   "cue": "Subarray sum/count (negatives allowed) → prefix sum + map of earlier prefixes.",
    "keys": [
     "prefix sum",
     "hash map",
     "difference",
     "negatives ok"
    ],
-   "mnemonic": "Running tab minus K; count earlier tabs in ledger.",
-   "palace": "Pip drags a fountain-pen tab along a shelf, the nib scratching and the ink smelling sharply of almonds. A ledger notebook dings how often each earlier running total appeared. At every book Pip asks: how many old tabs equal my new tab minus K? That count is added to the answer, then today's tab joins the ledger, seeded with zero so stretches from book one count. Negative books cannot break the difference trick. Pip grins greedily as the parcel throbs.",
+   "mnemonic": "Running odometer, ledger of past readings: look up reading − k.",
+   "palace": "Station 11 — the odometer ledger. A clerk walks the shelf with a running odometer of page totals and writes each reading in a ledger that remembers how often it appeared. To know how many stretches ending here total k, the clerk looks up 'current reading minus k' in the ledger. The ledger's first line says 0, before any book. Rule: subarray sum or count with negatives → prefix sums + hash map.",
    "proof": "The sum of a stretch from l to r equals the running total up to r+1 minus the running total up to l, so counting earlier running totals equal to (current minus target) gives all valid stretches. The lookup table answers each count in constant time. This works even with negative values, unlike sliding windows, because it never assumes monotonicity.",
    "edges": [
     "Empty list: with target 0, the seed yields 0; otherwise 0.",
@@ -1008,13 +1397,62 @@
      "q": "Why initialize the map with {0:1}?",
      "a": "So subarrays starting at index 0 are counted."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Range sums and balance points",
+     "idea": "Total and running sums give left/right sums instantly.",
+     "core": [
+      "Find Pivot Index",
+      "Find the Middle Index in Array"
+     ]
+    },
+    {
+     "name": "Count subarrays with a target",
+     "idea": "Add count[p − k] at each step; XOR works the same way.",
+     "core": [
+      "Subarray Sum Equals K",
+      "Count Subarrays with Given XOR K",
+      "Count Zero-Sum Subarrays"
+     ]
+    },
+    {
+     "name": "Longest subarray with a target",
+     "idea": "Store the first index of each prefix.",
+     "core": [
+      "Maximum Size Subarray Sum Equals k",
+      "Contiguous Array"
+     ]
+    },
+    {
+     "name": "Modular prefixes",
+     "idea": "Equal remainders mean the subarray between is divisible.",
+     "core": [
+      "Continuous Subarray Sum",
+      "Make Sum Divisible by P"
+     ]
+    },
+    {
+     "name": "Bitmask prefixes",
+     "idea": "Prefix XOR of letter parities; look up mask and masks one bit away.",
+     "core": [
+      "Number of Wonderful Substrings"
+     ]
+    },
+    {
+     "name": "2-D prefix sums",
+     "idea": "Fix two rows, compress columns, then run the 1-D count.",
+     "core": [
+      "Number of Submatrices That Sum to Target"
+     ]
+    }
    ]
   },
   {
    "id": "A12",
    "name": "Difference array",
    "trigger": "many range increments, then read final state (car pooling, corporate flight bookings, stamping sequences)",
-   "boils": "In the Grand Library, Pip must apply 50 range stamps to 100 shelf books, adding a value to every book between its first and last book, then read the final shelf. Smearing each stamp across its range touches about 50 books per stamp on average, roughly 2,500 chalk strokes. Pip notices a range stamp only switches on at its first book and switches off one book after its last. So Pip makes just two marks per stamp: plus v at its first book, and minus v one slot after its last book, in a difference row. For stamps plus 2 on books 1-3 and plus 3 on books 3-4, the marks rebuild levels 2, 2, 5, 3 in one running-total walk. No stamp ever smears across its range. Fifty stamps cost 100 marks plus one walk of 100 books, instead of thousands of strokes. The minus mark sits one slot past the range end, the off switch that stops that stamp from leaking into later books.",
+   "boils": "Many updates each add a value to a whole range, and you only read the final array once. Updating every element of every range costs O(n·q). A difference array records only where each change starts and stops: add v at index l and subtract v at r + 1. One running sum at the end rebuilds every value. Example: length 5, add 3 to [1, 3]: diff = [0, 3, 0, 0, −3]; prefix sums give [0, 3, 3, 3, 0].",
    "story": "Like marking where a faucet turns on and off, then reading the water level at each point by adding up the marks.",
    "when": [
     "You have many range updates (add a value to positions l through r) followed by reading final values.",
@@ -1040,7 +1478,7 @@
     "Corporate Flight Bookings",
     "Range Addition"
    ],
-   "md": "To add v on [l, r]: `diff[l] += v; diff[r+1] -= v`. After all updates, one prefix-sum pass reconstructs the final array. Turns q range updates from O(q·n) into O(q + n).\n\n**Invariant:** prefix sum of diff at i = total increment applied to index i.\n\n**Classroom notes:** The -value must go one past the last index, not at the last index, or the final element of the range is dropped. Sort or bucket the events if updates arrive online; the difference array is an offline (all-updates-first) technique. For very large coordinate ranges, compress coordinates and sweep events instead of allocating a full array. Integer overflow is a real risk when many updates accumulate.",
+   "md": "### How it works\n1. `diff = [0] * (n + 1)`.\n2. For each update `(l, r, v)`: `diff[l] += v`, `diff[r + 1] -= v`.\n3. Rebuild: running sum over `diff` gives the final value at each index.\n\n### Why it works\nThe running sum at index i adds exactly the updates whose start is ≤ i and removes those whose end is < i — that is, the updates covering i.\n\n### Cost\nO(n + q) time, O(n) space.\n\n### Watch out\n- The minus goes at `r + 1`, not `r`.\n- It is offline: all updates first, then read. Interleaved queries need a Fenwick/segment tree (B12, B11).\n- For huge coordinates, store events in a sorted map instead of an array (sweep line, A20).\n- 2-D version: four corner updates, then 2-D prefix sums.",
    "examples": [
     {
      "title": "Car Pooling",
@@ -1071,15 +1509,15 @@
      "why": "Range updates collapse to two point changes, and one prefix-sum pass rebuilds every final value."
     }
    ],
-   "cue": "Many range stamps, read later → plus at start, minus after end.",
+   "cue": "Many range increments then one read → difference array: +v at l, −v at r+1.",
    "keys": [
     "difference array",
     "range update",
     "prefix sum",
     "O(n+q)"
    ],
-   "mnemonic": "Plus starts the flood; minus after end stops it.",
-   "palace": "Pip tapes a squealing faucet to a long library shelf that smells of wet cardboard and brass. For each range stamp, Pip slaps a plus at its first book and a minus one book after its last. No stamp smears across the whole range. Only afterward does Pip walk once, adding every mark, and read the water level standing on each book. Misplace the minus on the last book and the flood never stops. Pip yelps as the parcel bobs upward.",
+   "mnemonic": "Green tab at the start, red tab after the end, one walk adds them up.",
+   "palace": "Station 12 — the stamping clerk. Instead of stamping every page of a range, a clerk sticks a green '+3' tab where the range starts and a red '−3' tab just after it ends. At closing, a reader walks the shelf once, adding every tab to a running total, and each page's value appears. Rule: many range adds, read once → tabs at both ends, one running sum.",
    "proof": "A range add is just +value at the start and -value one past the end, so all updates collapse to point changes. One running-total pass rebuilds every final value. Each update is constant time instead of proportional to the range length.",
    "edges": [
     "Range covering the whole list: the -value lands at index n, so allocate n+1 (or n+2) slots.",
@@ -1096,13 +1534,46 @@
      "q": "How do you get the final values?",
      "a": "One prefix-sum pass over the difference array."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Range add, read once",
+     "idea": "+v at l, −v at r+1, then one prefix pass.",
+     "core": [
+      "Range Addition",
+      "Corporate Flight Bookings"
+     ]
+    },
+    {
+     "name": "Load or capacity checks",
+     "idea": "Running sum = current load; compare with the capacity.",
+     "core": [
+      "Car Pooling",
+      "Maximum Population Year"
+     ]
+    },
+    {
+     "name": "Coverage questions",
+     "idea": "A running count of covering ranges answers \"is every point covered?\".",
+     "core": [
+      "Check if All the Integers in a Range Are Covered",
+      "Zero Array Transformation I"
+     ]
+    },
+    {
+     "name": "2-D difference arrays",
+     "idea": "Four corner updates, then 2-D prefix sums.",
+     "core": [
+      "Increment Submatrices by One"
+     ]
+    }
    ]
   },
   {
    "id": "A13",
    "name": "Cyclic sort (index-as-hash)",
    "trigger": "values in 1..n or 0..n: find missing, duplicate, corrupt pair, first missing positive",
-   "boils": "In the Grand Library, Pip must seat numbered guests, 3, 1, 2, 2, in chairs 1 to 4, where chair 4's guest is missing and one number repeats. Trying every guest in every chair costs 100-by-100 checks on a 100-guest shelf. Pip notices each guest wears a chair number as a name tag and knows exactly one home chair: number v belongs in chair v. Pip swaps the guest at the front to that guest's home chair. Here 3 swaps to chair 3, then 2 swaps to chair 2, seating each permanently. The equal-value guard stops two same-number guests swapping forever: when the remaining 2 faces a 2 already home in chair 2, Pip leaves it and moves on. The final scan spots chair 4 holding 2 instead of 4, exposing duplicate 2 and missing 4. Each swap seats someone for good, so total swaps stay linear.",
+   "boils": "The values are (almost) exactly 1..n — find what is missing, duplicated or out of place, using O(1) extra space. Each value already tells you its home: value v belongs at index v − 1. Swap every value into its home; a value that cannot go home (out of range, or its home already holds the same value) stays put. After this, any index i that does not hold i + 1 reveals a missing or extra number. Example: [3, 1, 3, 4] (n = 4): after placing, [1, 3, 3, 4]; index 1 holds 3 instead of 2, so 2 is missing and 3 is duplicated.",
    "story": "Like seating guests by name tag: each person knows their chair, so you swap until everyone is seated or a seat is taken twice.",
    "when": [
     "Values are exactly the numbers 1 to the list length (or 0 to the list length), or a rearrangement with one missing or duplicate.",
@@ -1130,7 +1601,7 @@
     "First Missing Positive",
     "Set Mismatch"
    ],
-   "md": "When values are exactly the index range, each value knows its home: value v belongs at index v-1 (or v). Swap each misplaced value home until every slot is correct or holds an out-of-range value; then scan for mismatches. Each swap places one value permanently → O(n) total.\n\n**Invariant:** after the while-loop at i, either a[i] is correct or a[i] is out of range / a duplicate of its home.\n\n**Classroom notes:** The guard 0 <= j < n and the inequality check are both required: without the guard an out-of-range value indexes outside the array; without the inequality two equal values swap forever. This rearranges the input in place, so it is unsuitable when the original order must be preserved. Values must be exactly 1..n (or 0..n); otherwise use a hash set.",
+   "md": "### How it works\n1. `i = 0`. While `i < n`: let `j = a[i] − 1`.\n2. If `0 <= j < n` and `a[j] != a[i]`, swap `a[i]` and `a[j]` (do not advance `i`); otherwise `i += 1`.\n3. Scan: every `i` with `a[i] != i + 1` is a mismatch (missing `i + 1`, duplicate `a[i]`).\n\n### Why it works\nEach swap puts at least one value permanently in its home, so there are at most n swaps. Values that cannot be placed are exactly the out-of-range values and the extra copies.\n\n### Cost\nO(n) time, O(1) extra space (the array itself is rearranged).\n\n### Watch out\n- Both guards matter: the range check, and `a[j] != a[i]` (otherwise equal values swap forever).\n- It mutates the input; if the array is read-only, use XOR or the sum formula, or Floyd (A4).\n- First Missing Positive: out-of-range values are simply skipped; the answer is the first index without its value.",
    "template": {
     "title": "Cyclic sort skeleton",
     "src": "def cyclic_sort(a):\n    i = 0\n    while i < len(a):\n        j = a[i] - 1              # home of a[i]\n        if 0 <= j < len(a) and a[i] != a[j]:\n            a[i], a[j] = a[j], a[i]\n        else:\n            i += 1\n    return a"
@@ -1165,15 +1636,15 @@
      "why": "Home-index swaps make the single misplaced slot expose both the duplicate and the missing value."
     }
    ],
-   "cue": "Numbers 1..n permuted → swap each to its home chair, scan mismatches.",
+   "cue": "Values in 1..n, O(1) space → cyclic sort, then scan for mismatches.",
    "keys": [
     "values 1..n",
     "home index",
     "swap",
     "mismatch"
    ],
-   "mnemonic": "Name-tag chairs: swap home till gaps expose impostors.",
-   "palace": "Pip hosts a masquerade in a creaky reading room smelling of perfume and floor wax. Every guest wears a chair number as a name tag and knows exactly one home chair. Pip swaps each guest home until chairs fill, squeaking across the floor. A chair already taken by the same number exposes a duplicate; an empty chair exposes the missing guest. Each swap seats someone permanently. Pip panics delightedly while the parcel glows brighter.",
+   "mnemonic": "Throw each book into its numbered pigeonhole; wrong holes reveal the missing.",
+   "palace": "Station 13 — the numbered pigeonholes. Every book carries a number and the wall has pigeonholes 1..n. A porter picks up a book and throws it straight into its numbered hole, catching the book that was there and throwing that one home too. Books with impossible numbers, or whose hole already holds a twin, are set aside. Afterwards, every hole holding the wrong number names a missing book. Rule: values in 1..n → put each value at index value − 1.",
    "proof": "Each value knows its correct position, so swapping it home places it permanently. Each swap fixes at least one value, so total work is linear despite the inner loop. After sorting, any slot whose value does not match its index reveals a missing or duplicate number.",
    "edges": [
     "Value out of range (e.g. 0 or n+1): skip it; it never has a home in 1..n.",
@@ -1190,13 +1661,45 @@
      "q": "Why is total work O(n) despite the while loop?",
      "a": "Each swap places one value in its final spot permanently."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Find what is missing",
+     "idea": "Place values home; empty homes are the missing numbers.",
+     "core": [
+      "Missing Number",
+      "Find All Numbers Disappeared in an Array"
+     ]
+    },
+    {
+     "name": "Duplicate and missing together",
+     "idea": "The mismatched index gives the missing value; its content is the duplicate.",
+     "core": [
+      "Set Mismatch",
+      "Find the Repeating and Missing Number"
+     ]
+    },
+    {
+     "name": "First missing positive",
+     "idea": "Ignore out-of-range values; first index without its value is the answer.",
+     "core": [
+      "First Missing Positive"
+     ]
+    },
+    {
+     "name": "Cycle decomposition",
+     "idea": "Each cycle of length L in the \"where it should go\" graph needs L − 1 swaps.",
+     "core": [
+      "Minimum Swaps to Sort"
+     ]
+    }
    ]
   },
   {
    "id": "A14",
    "name": "Linked list reversal (3-pointer / recursive)",
    "trigger": "reverse whole list or sublist; reverse nodes in k-group",
-   "boils": "In the Grand Library, Pip must reverse a one-way chain of signpost boxes, 1 to 2 to 3 to 4, in place, using no new chain. Rebuilding the chain with 100 fresh boxes copies every link and spends a whole extra shelf of space. Pip instead marches three markers along the corridor: Prev behind, Cur flipping, and Next saved safely in a pocket. At box 2, Pip pockets box 3 first, spins box 2 to point backward at box 1, then advances both marching markers. Pocketing Next before flipping is the whole trick, because overwriting Cur's link without saving its successor loses the rest of the corridor in fog. Box by box, the reversed prefix grows behind Prev while the untouched suffix waits ahead of Cur. At the end, 4 points to 3 to 2 to 1, and Prev is the new entrance, with extra space for only three markers.",
+   "boils": "Reversing a linked list means turning every arrow around. The danger is losing the rest of the list once you change a node's next pointer. Walk with three pointers: `prev` (already reversed part), `cur` (node being flipped) and `nxt` (saved before flipping). Example: 1 → 2 → 3: save 2, point 1 to None; save 3, point 2 to 1; point 3 to 2; the new head is 3. Reversing a sublist or groups of k is the same move plus careful reconnection of the two cut points.",
    "story": "Like turning a one-way street around by relinking each signpost to point the other way, saving the next sign before you flip.",
    "when": [
     "You have a one-way chain of boxes and must reverse it in place.",
@@ -1222,7 +1725,7 @@
     "Reverse Nodes in k-Group",
     "Swap Nodes in Pairs"
    ],
-   "md": "Iterative: `prev, cur = None, head`; each step saves `nxt = cur.next`, points `cur.next = prev`, advances both. The saved next pointer is what prevents losing the rest of the list. Sublist reversal: locate the segment, reverse it, reconnect the two boundary nodes.\n\n**Invariant:** `prev` heads the already-reversed prefix; `cur` heads the untouched suffix.\n\n**Classroom notes:** The save-before-flip order is the whole trick; reversing it loses the tail. For sublist reversal, reconnect both boundary nodes after flipping, or the list splits. Recursive reversal uses linear call stack, so the iterative version is preferred for long lists. A dummy head simplifies reversing a prefix that includes the first node. Complexity: the iterative walk flips each node's link exactly once using three pointers, so time is O(n) and extra space is O(1) (recursive reversal would use O(n) call stack).",
+   "md": "### How it works\n1. `prev, cur = None, head`.\n2. While `cur`: `nxt = cur.next`; `cur.next = prev`; `prev, cur = cur, nxt`.\n3. `prev` is the new head.\n4. **Sublist [m, n]:** walk to the node before position m, reverse n − m + 1 nodes, then attach the reversed block between the node before and the node after.\n5. **Groups of k:** check that k nodes remain, reverse them, connect the previous group's tail to the new group head, repeat.\n\n### Why it works\nAt every step `prev` heads the reversed prefix and `cur` heads the untouched suffix; saving `nxt` first means no node is lost.\n\n### Cost\nO(n) time, O(1) space iteratively (O(n) stack recursively).\n\n### Watch out\n- Save `next` before overwriting it.\n- Use a dummy node when the reversed part may include the head.\n- Keep a pointer to the first node of a block: after reversal it becomes the block's tail, which you must reconnect.",
    "template": {
     "title": "Iterative reversal",
     "src": "def reverse(head):\n    prev, cur = None, head\n    while cur:\n        nxt = cur.next\n        cur.next = prev\n        prev, cur = cur, nxt\n    return prev"
@@ -1257,15 +1760,15 @@
      "why": "Each k-group is reversed in place with the same three-pointer flip, and boundaries are reconnected."
     }
    ],
-   "cue": "Reverse a one-way chain → save next link before you flip it.",
+   "cue": "Reverse all or part of a list → prev/cur/next, save next before flipping.",
    "keys": [
     "reverse",
     "save next",
     "flip",
     "prev/cur/next"
    ],
-   "mnemonic": "Pocket next sign, flip backwards, march onward.",
-   "palace": "Pip tiptoes down a one-way library corridor of signpost boxes that groan and smell of chalk and brass polish. Three markers march along: Prev behind, Cur flipping, Next saved safely in Pip's pocket. Before each flip, Pip pockets Next, spins Cur to point backward, then advances both markers. Forget the pocket and the rest of the corridor vanishes into fog. At the end Prev stands as the new entrance. Pip gasps triumphantly as sunrise creeps closer.",
+   "mnemonic": "Grab the next sleeve, spin the dancer, step forward.",
+   "palace": "Station 14 — the conga line. A conga line of readers, each with a hand on the shoulder in front. A guide walks down the line: before turning each dancer around, the guide grabs the next dancer's sleeve so nobody drifts off, then spins the dancer to face backwards with a hand on the previous dancer. At the end the last dancer leads. Rule: reverse links → save next, flip, advance.",
    "proof": "Saving the next pointer before overwriting prevents losing the rest of the chain. Each node's link is flipped exactly once, so the whole reversal is linear. Only three position markers are needed, so almost no extra memory is used.",
    "edges": [
     "Empty list: return None immediately.",
@@ -1282,13 +1785,46 @@
      "q": "Why save cur.next before flipping?",
      "a": "Otherwise the rest of the list is lost when the link is overwritten."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Reverse the whole list",
+     "idea": "prev / cur / nxt walk; prev is the new head.",
+     "core": [
+      "Reverse Linked List",
+      "Reverse a Doubly Linked List"
+     ]
+    },
+    {
+     "name": "Reverse a sublist",
+     "idea": "Stop before m, reverse the block, reconnect both ends.",
+     "core": [
+      "Reverse Linked List II"
+     ]
+    },
+    {
+     "name": "Reverse in groups or pairs",
+     "idea": "Check k nodes remain, reverse, link the previous tail to the new head.",
+     "core": [
+      "Reverse Nodes in k-Group",
+      "Swap Nodes in Pairs"
+     ]
+    },
+    {
+     "name": "Reverse to work from the least significant digit",
+     "idea": "Reverse, do the arithmetic with carries, reverse back.",
+     "core": [
+      "Plus One Linked List",
+      "Multiply Two Linked Lists"
+     ]
+    }
    ]
   },
   {
    "id": "A15",
    "name": "Linked list merge / reorder / split",
    "trigger": "merge two/sorted lists, odd-even list, reorder L0→Ln→L1→Ln-1, sort a list",
-   "boils": "In the Grand Library, Pip shuffles a chain of lettered boxes with no random access, having to reorder 1, 2, 3, 4, 5 into 1, 5, 2, 4, 3 without copying the chain to a shelf. Copying 100 boxes to an array first costs a whole extra shelf of memory. Pip instead composes three reusable moves. First, sprint-and-tortoise feet split the chain after box 3. Second, Pip reverses the second half, 4, 5, into 5, 4, relinking each box backward. Third, Pip zips the halves tooth by tooth: first-half box, flipped box, first-half box, flipped box, leaving the last first-half box at the end. The same merge move, picking whichever front box is smaller, joins two sorted chains. Each move walks the chain once with a dummy door weight anchored and never moved, so reshuffling stays in place. The dummy anchor never moves, so the first merged box always has a safe place to attach.",
+   "boils": "Most linked-list puzzles are built from three moves: split (find the middle with fast/slow pointers), reverse (A14) and merge (weave two lists together with a dummy head and a tail pointer). Reorder List is split + reverse the second half + alternate merge; Sort List is split + sort each half + merge (merge sort). Because lists have no random access, you never index — you relink. Example: merge 1→4 and 2→3: the tail picks 1, then 2, then 3, then 4.",
    "story": "Like shuffling a deck by cutting it in half, flipping one half, and interleaving — three simple moves that build many shuffles.",
    "when": [
     "You have one or two chains of boxes and need to merge, split, reorder, or sort.",
@@ -1317,7 +1853,7 @@
     "Sort List",
     "Partition List"
    ],
-   "md": "Three composable moves: **split** (fast/slow midpoint), **reverse** (A14), **merge** (dummy head + tail pointer picking the smaller front). Reorder List = split + reverse second half + alternate merge. Sort List = split + recursive sort + merge (merge sort on pointers).\n\n**Invariant:** dummy head never moves; tail always points at the last node of the merged prefix.\n\n**Classroom notes:** The dummy head never moves and the tail always points at the last merged node; dropping the dummy loses the first node. For Sort List, the merge must be stable or equal elements may reorder. Reorder List requires the second half to be reversed before the alternate merge, otherwise the order comes out wrong. These three moves compose because each preserves the list structure. Complexity: split, reverse, and merge each traverse the list once, so reorder/merge are O(n) time and O(1) extra space; Sort List repeats split+merge at O(log n) levels, so it is O(n log n) time with O(log n) recursion stack. For Reorder List the split must leave the first half at least as long as the second (the template starts fast at head.next), so alternating merge never strands a node.",
+   "md": "### How it works\n1. **Merge:** `dummy = tail = Node()`; while both lists exist, attach the smaller head to `tail` and advance it; attach the leftover list.\n2. **Split by a rule:** build two (or more) chains with their own dummy heads (odd/even positions, < x and ≥ x), then join them.\n3. **Reorder:** find the middle, reverse the second half, then alternately take one node from each half.\n4. **Sort:** split at the middle, sort both halves recursively, merge.\n\n### Why it works\nThe dummy head never moves and `tail` always points at the last node of the finished prefix, so each step appends exactly one node to a correct partial result.\n\n### Cost\nMerge, split and reorder are O(n) time and O(1) space; Sort List is O(n log n) time with O(log n) recursion.\n\n### Watch out\n- Cut the list (`slow.next = None`) after splitting, or the halves stay connected.\n- Terminate the last chain (`tail.next = None`) to avoid accidental cycles.\n- Copy List with Random Pointer: either a hash map old → new, or interleave copies (A → A' → B → B') and then split.",
    "examples": [
     {
      "title": "Reorder List",
@@ -1348,15 +1884,15 @@
      "why": "The dummy head never moves and tail always points at the last merged node, keeping the merge simple."
     }
    ],
-   "cue": "Chain needs reshuffle → cut middle, flip second half, interleave.",
+   "cue": "Rearrange or sort a list → compose split, reverse and merge (dummy head).",
    "keys": [
     "split",
     "reverse",
     "merge",
     "compose"
    ],
-   "mnemonic": "Cut, flip second half, interleave; merge smallest fronts.",
-   "palace": "A chain of library boxes shuffles itself like a deck wearing tap shoes, clicking and smelling of cardboard and glue. Pip anchors the merge with a dummy door weight that never moves. Fast and slow feet find the midpoint; Pip cuts there, flips the second half dancing backward, then interleaves the halves tooth by tooth. For sorted chains, the tail instead grabs whichever front box is smaller. Pip squeals with delight as the parcel gives a hopeful thump.",
+   "mnemonic": "Snip in the middle, flip one half, zip them with a dummy tab.",
+   "palace": "Station 15 — the zipper workshop. A tailor holds a dummy tab at the top of an empty zipper and joins two half-zippers tooth by tooth, always taking the lower tooth next. To reorder a chain, the tailor snips it in the middle, flips the second half, and zips the halves together. Rule: list puzzle → split, reverse, merge with a dummy head.",
    "proof": "Splitting finds the midpoint with fast/slow pointers, reversing flips a half in place, and merging combines two chains by always picking the smaller front. Each move is linear with constant extra memory. Different questions combine them in different orders, but each move's invariant keeps the composition correct.",
    "edges": [
     "Empty or single-node list: split produces an empty second half; merge and reverse must handle None.",
@@ -1373,13 +1909,58 @@
      "q": "What three reusable moves does this pattern combine?",
      "a": "Split, reverse, and merge."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Merge sorted lists",
+     "idea": "Dummy head + tail pointer; append the smaller head.",
+     "core": [
+      "Merge Two Sorted Lists"
+     ]
+    },
+    {
+     "name": "Split by a rule and stitch",
+     "idea": "Separate dummy-headed chains, then join them.",
+     "core": [
+      "Odd Even Linked List",
+      "Partition List"
+     ]
+    },
+    {
+     "name": "Split, reverse and weave",
+     "idea": "Middle → reverse second half → alternate merge.",
+     "core": [
+      "Reorder List"
+     ]
+    },
+    {
+     "name": "Merge sort on a list",
+     "idea": "Split at the middle, sort halves, merge.",
+     "core": [
+      "Sort List"
+     ]
+    },
+    {
+     "name": "Copy with extra pointers",
+     "idea": "Map old → new nodes, or interleave copies and split.",
+     "core": [
+      "Copy List with Random Pointer"
+     ]
+    },
+    {
+     "name": "Delete without the head",
+     "idea": "Copy the next node into this one and skip the next node.",
+     "core": [
+      "Delete Node in a Linked List"
+     ]
+    }
    ]
   },
   {
    "id": "A16",
    "name": "Boyer–Moore majority vote",
    "trigger": "element appearing more than n/2 (or n/3) times, O(1) space",
-   "boils": "In the Grand Library, ballot books rain onto desks, nine ballots reading A, B, A, C, A, B, A, D, A, and one name appears more than half the time. Counting every name in a ledger table finds it, but the table needs a row per distinct name on a 100-ballot shelf. Pip instead holds one candidate name and one clicker counter. A matching ballot clicks up, a rival ballot clicks down, and one majority vote and one rival vote annihilate each other. Here A leads, B cancels it to zero, A retakes the lead, and the counter never lets a rival majority survive, because a true over-half name outnumbers all rivals combined. At zero clicks, Pip crowns the current ballot as the new candidate. The final candidate, A, survives the raffle; if no majority is guaranteed, Pip recounts that survivor in a second pass.",
+   "boils": "Find the value that appears more than half the time (or more than n/3) using O(1) memory. Pair up different values and cancel them: each cancellation removes one copy of the majority and one other value, so the majority survives because it has more copies than everything else combined. In code: keep a candidate and a counter; same value → +1, different → −1, counter at 0 → take the current value as the new candidate. Example: [2, 2, 1, 1, 2]: counter goes 1, 2, 1, 0, then 2 becomes the candidate again with 1.",
    "story": "Like an election where you cancel one vote for A with one vote for B; the candidate with more than half the votes is the last one standing.",
    "when": [
     "You need an item appearing more than half (or one-third) of the time.",
@@ -1403,7 +1984,7 @@
    "classics": [
     "Majority Element I/II"
    ],
-   "md": "Keep a candidate and a counter: same → +1, different → −1; at 0 pick a new candidate. Pairing-off argument: each decrement cancels one majority vote with one non-majority vote; the majority survives because it has more than half. For n/3 keep two candidates (at most two can exceed n/3), then verify both in a second pass.\n\n**Invariant:** counter = surplus of candidate over all other elements in the scanned prefix.\n\n**Classroom notes:** The first pass alone is not enough when no majority is guaranteed: a false survivor can remain, so always count candidates in a second pass. The cancellation argument extends to n/k by keeping k-1 candidates. Pairing is the intuitive view, but the invariant is that the counter equals the candidate's surplus in the scanned prefix. Do not skip verification in production code. Complexity: the first pass examines each element once with O(1) counters (one candidate for n/2, two for n/3), and the n/3 verification pass is one more linear scan, so time is O(n) and extra space is O(1).",
+   "md": "### How it works\n1. `cand, count = None, 0`.\n2. For each x: if `count == 0`, `cand = x`; then `count += 1` if `x == cand` else `count -= 1`.\n3. If a majority is not guaranteed, count `cand` in a second pass to verify.\n4. **> n/3:** keep two candidates and two counters; a value that matches neither decrements both; verify both at the end. (> n/k: keep k − 1 candidates.)\n\n### Why it works\nThe counter is the surplus of the candidate over the values it has cancelled. A value with more than half the copies cannot be fully cancelled, so it is the final candidate.\n\n### Cost\nO(n) time, O(1) space.\n\n### Watch out\n- Always verify unless the problem guarantees a majority.\n- In the n/3 version, check \"matches a candidate\" before \"counter is zero\".\n- The same \"eliminate, then verify\" shape finds a celebrity: each comparison eliminates one person.",
    "examples": [
     {
      "title": "Majority Element",
@@ -1434,15 +2015,15 @@
      "why": "Two candidates cover the at most two possible majority elements, and a verification pass removes false survivors."
     }
    ],
-   "cue": "Name over half the shelf → cancel pairs; survivor is candidate.",
+   "cue": "Element appearing > n/2 (or n/3) in O(1) space → Boyer–Moore cancellation, then verify.",
    "keys": [
     "majority",
     "cancel pairs",
     "candidate/counter",
     "O(1) space"
    ],
-   "mnemonic": "Click up matches, click down rivals; majority survives.",
-   "palace": "Ballot books rain onto the library desks, thudding and smelling of hot paper and glue. Pip holds one candidate name and a clicker counter. Match? Click up. Different? Click down, as rival ballots annihilate in absurd confetti puffs. At zero clicks, Pip crowns the current ballot as new candidate. A true over-half name outnumbers every rival combined, so Pip triumphs with it still standing; doubtful survivors get a recount. The parcel glows greedily in Pip's pack.",
+   "mnemonic": "Different hats shake hands and leave; the majority hat remains.",
+   "palace": "Station 16 — the voting hall. Readers enter one by one wearing colored hats. Whenever two readers with different hats meet, they shake hands and both leave the hall. At closing time, the only hats left inside belong to the majority. A clerk then counts that color once more to be sure. Rule: majority with O(1) space → cancel different pairs, verify the survivor.",
    "proof": "Each decrement cancels one majority vote with one non-majority vote, and the majority has more than half so it survives the cancellations. One candidate and one counter suffice. For more-than-n/3, keep two candidates and verify both in a second pass because cancellation leaves at most two survivors.",
    "edges": [
     "No majority exists: the algorithm still returns a candidate, so a verification pass is needed.",
@@ -1459,13 +2040,38 @@
      "q": "Why is a second verification pass needed for n/3?",
      "a": "Cancellation leaves at most two survivors, and one may be a false survivor."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Majority > n/2",
+     "idea": "One candidate, one counter.",
+     "core": [
+      "Majority Element",
+      "Boyer-Moore Majority Vote"
+     ]
+    },
+    {
+     "name": "Majority > n/k",
+     "idea": "k − 1 candidates, then verify each.",
+     "core": [
+      "Majority Element II",
+      "Elements Appearing More Than n/k Times"
+     ]
+    },
+    {
+     "name": "Eliminate, then verify",
+     "idea": "Each comparison rules one candidate out; check the survivor.",
+     "core": [
+      "Find the Celebrity"
+     ]
+    }
    ]
   },
   {
    "id": "A17",
    "name": "Kadane's algorithm",
    "trigger": "maximum subarray sum; circular variant; maximum product variant",
-   "boils": "In the Grand Library, Pip walks a shelf of signed coin-books, -2, 3, -1, 4, -5, and needs the stretch with the biggest total. Trying every stretch of 100 books means about 5,050 stretches, each needing a fresh sum. Pip instead trails a glowing ribbon for the best stretch ending at the current book. At each book, Pip faces one choice: stretch the old ribbon by adding this coin, or snip it and start a fresh ribbon here. Pip keeps whichever ending-here total is larger, and crowns the best ribbon ever seen. Here the fresh start at 3 beats extending -2, then the ribbon grows through -1 and 4 to total 6, the stretch 3, -1, 4. All-negative books leave Pip clutching the least-bad single coin, never an empty zero stretch. For products, Pip trails a worst ribbon too, because a negative coin flips best and worst.",
+   "boils": "Find the contiguous stretch with the largest sum. At each position the best stretch ending there either extends the best stretch ending at the previous position, or starts fresh at this item — whichever is larger. Keep that 'best ending here' and the best seen overall. Example: [−2, 3, −1, 4, −5]: ending sums are −2, 3, 2, 6, 1; the answer is 6 (3, −1, 4).",
    "story": "Like deciding each day whether to extend your winning streak or start a new one; the best streak so far is the answer.",
    "when": [
     "You need the maximum (or minimum) sum of a stretch of a list.",
@@ -1492,7 +2098,7 @@
     "Maximum Sum Circular Subarray",
     "Maximum Product Subarray"
    ],
-   "md": "`best_ending_here = max(x, best_ending_here + x)` — either extend the previous subarray or start fresh at x. Track the global max. It is a 1-state DP rolled into two variables. Circular variant: answer = max(normal Kadane, total − min-subarray), with the all-negative edge case. Product variant: track max AND min ending here (a negative flips them).\n\n**Invariant:** best_ending_here is the max sum of a subarray that MUST end at the current index.\n\n**Classroom notes:** The circular variant's total minus min subarray fails when the min subarray is the whole array (all negatives): that candidate would be the empty wrap-around (0), so special-case all-negative inputs and return the normal Kadane answer (the largest single element). The product variant needs both max and min because a negative can turn the worst into the best. Kadane is a one-state dynamic program; recognizing it as DP helps with variants. Initialize best with the first element, not 0, to handle all-negative inputs. Complexity: one scan maintains the two running values, so time is O(n) with O(1) extra space.",
+   "md": "### How it works\n1. `cur = best = a[0]`.\n2. For each next x: `cur = max(x, cur + x)`; `best = max(best, cur)`.\n3. **Minimum subarray:** same with `min`.\n4. **Circular:** answer = max(normal Kadane, total − minimum subarray), except when all numbers are negative (then the normal answer).\n5. **Product:** keep both the max and min product ending here, because multiplying by a negative swaps them.\n\n### Why it works\nThis is a one-variable dynamic program: the best subarray ending at i is either `[i]` alone or the best one ending at i − 1 plus `a[i]`. Every subarray ends somewhere, so the best over all positions is the answer.\n\n### Cost\nO(n) time, O(1) space.\n\n### Watch out\n- Initialise with the first element, not 0, or all-negative inputs return 0.\n- Circular case: if the minimum subarray is the whole array, total − min would be an empty stretch.\n- 2-D maximum rectangle: fix a top and bottom row, sum columns, run Kadane on that row of sums.",
    "examples": [
     {
      "title": "Maximum Subarray",
@@ -1523,15 +2129,15 @@
      "why": "A negative flips max and min, so tracking both lets a future negative recover a large product."
     }
    ],
-   "cue": "Biggest stretch sum anywhere → extend streak or restart fresh here.",
+   "cue": "Maximum contiguous sum/product → Kadane: extend or restart, keep the best.",
    "keys": [
     "Kadane",
     "extend or restart",
     "running best",
     "negatives ok"
    ],
-   "mnemonic": "Extend winning ribbon or snip fresh; crown best ever.",
-   "palace": "Pip stomps along a shelf of signed coin-books that clang and smell of copper and sweat. A glowing ribbon trails Pip's current streak. Each book asks a choice: stretch the old ribbon by adding this book, or snip it and start a fresh ribbon here. Pip keeps whichever ending-here total is larger, and crowns the best ribbon ever seen. All-negative books leave Pip clutching the least-bad single coin. The parcel pounds hot against Pip's chest.",
+   "mnemonic": "Extend the ribbon or cut and restart; the trophy keeps the best.",
+   "palace": "Station 17 — the ribbon walk. A reader walks along a shelf trailing a ribbon that measures the best total ending at the current book. At each book the reader asks: is my ribbon worth keeping? If the ribbon's total plus this book is worse than the book alone, the ribbon is cut and restarted here. A trophy on the wall shows the best ribbon ever. Rule: best contiguous sum → extend or restart at each item.",
    "proof": "The best stretch ending at position i either extends the best ending at i-1 or starts fresh at i, so tracking those two running numbers finds the answer in one walk. Negative values are handled by the max with the element alone. For products, a negative flips max and min, so both must be tracked to recover a large positive later.",
    "edges": [
     "All negative values: the answer is the largest (least negative) single element, not 0.",
@@ -1548,13 +2154,52 @@
      "q": "Why track the minimum too in the product variant?",
      "a": "A negative can flip max and min, so the minimum may become the max later."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Maximum subarray",
+     "idea": "cur = max(x, cur + x).",
+     "core": [
+      "Maximum Subarray",
+      "Maximum Sum Subarray"
+     ]
+    },
+    {
+     "name": "Minimum subarray",
+     "idea": "Same recurrence with min.",
+     "core": [
+      "Smallest Sum Contiguous Subarray"
+     ]
+    },
+    {
+     "name": "Circular arrays",
+     "idea": "max(normal, total − min), guarding the all-negative case.",
+     "core": [
+      "Maximum Sum Circular Subarray"
+     ]
+    },
+    {
+     "name": "Products",
+     "idea": "Track max and min ending here; a negative swaps them.",
+     "core": [
+      "Maximum Product Subarray"
+     ]
+    },
+    {
+     "name": "Kadane on transformed values",
+     "idea": "Map items to +1/−1 (or column sums in 2-D) and run Kadane.",
+     "core": [
+      "Maximum Difference of 0s and 1s in a Binary String",
+      "Maximum Sum Rectangle"
+     ]
+    }
    ]
   },
   {
    "id": "A18",
    "name": "Two-pass scans",
    "trigger": "product except self; candy; trapping rain water; gas station",
-   "boils": "In the Grand Library, each answer book needs the product of every other book on a shelf 1, 2, 3, 4, with no division allowed. Multiplying the other three books separately for each of 100 books means about 10,000 multiplications, and division breaks entirely when a zero book appears. Pip first walks left to right, stashing in each answer slot the product of everything strictly left of it: 1, 1, 2, 6. Then Pip walks back right to left with one running right-product in a pocket. At book 4, pocket 1 leaves 6, then the pocket becomes 4; at book 3, 2 times 4 makes 8; continuing gives 12 and 24 at the front. The finished shelf reads 24, 12, 8, 6. Two one-way walks combine left and right information at every book, with only the output shelf stored. Candy counts and rainwater levels reuse this left-then-right combining idea with their own combining rule.",
+   "boils": "Sometimes each position's answer depends on everything to its left and everything to its right — product of all others, candies that satisfy both neighbours, distance to the nearest 'c'. Do one pass left to right to collect left-side information, one pass right to left for the right side, and combine. Example: product except self of [1, 2, 3, 4]: left products [1, 1, 2, 6], right products [24, 12, 4, 1], answer [24, 12, 8, 6].",
    "story": "Like computing each student's score from both their left neighbors and right neighbors, doing one sweep each direction.",
    "when": [
     "Each position's answer depends on items to its left AND right.",
@@ -1582,7 +2227,7 @@
     "Trapping Rain Water",
     "Gas Station"
    ],
-   "md": "When each position needs information from BOTH sides, compute left-to-right aggregates in pass 1 and combine with right-to-left aggregates in pass 2 (often folding pass 2 into a single running variable to keep O(1) space).\n\n**Invariant:** after pass 1, `L[i]` = aggregate of everything strictly left of i; pass 2 supplies the right side.\n\n**Classroom notes:** The second pass can be folded into one running variable only when the combination is associative and the running variable is updated after using it. For Candy, take the max of the two passes rather than summing, because constraints from both sides must both hold. If left and right constraints conflict, the max (not sum) resolves them. Storing the whole right array is simpler but costs linear extra memory. Complexity: the two passes each visit every position once, so time is O(n); folding the right-to-left pass into one running aggregate keeps extra space O(1) beyond the output array.",
+   "md": "### How it works\n1. Pass 1 (left → right): `L[i]` = aggregate of everything before i (product, max, nearest position…).\n2. Pass 2 (right → left): keep a running aggregate of everything after i and combine it with `L[i]`.\n3. Often the second array is replaced by a single running variable.\n\n### Why it works\nEvery position's answer splits into \"left part\" and \"right part\", and each pass computes one part exactly once for all positions.\n\n### Cost\nO(n) time; O(1) extra space when the second pass uses a running variable (output excluded).\n\n### Watch out\n- When both sides impose constraints (Candy), take the **max** of the two requirements, not the sum.\n- Division-free product: the left/right product trick avoids dividing by zero.\n- Track running max/min from each side to find the unsorted window or a partition point.",
    "examples": [
     {
      "title": "Product of Array Except Self",
@@ -1613,15 +2258,15 @@
      "why": "Each child's candy count must satisfy both neighbors, so two passes combine the left and right constraints."
     }
    ],
-   "cue": "Needs left and right totals → sweep left, sweep back, combine both.",
+   "cue": "Each position needs left and right information → two passes, combine.",
    "keys": [
     "two passes",
     "left aggregate",
     "right aggregate",
     "combine"
    ],
-   "mnemonic": "Left products stashed; right pocket multiplies back.",
-   "palace": "Pip sprints down a dusty library aisle, sandals slapping and chalk dust stinging Pip's nose. Left-to-right, Pip stashes at each book the product of every book strictly left of it. Then Pip sprints back right-to-left with one running right-product in a pocket, multiplying each stashed answer by everything strictly right. No division, no second shelf stored. The two sandals meet perfectly at each book. Pip whoops, breathless, as the parcel flashes in triumph.",
+   "mnemonic": "One usher writes left notes, the other walks back and adds the right side.",
+   "palace": "Station 18 — the two-way corridor. Two ushers walk a corridor of chairs: the first walks left to right writing on each chair what lies behind it; the second walks right to left reading those notes and adding what lies ahead. Each chair ends up with a full picture without anyone walking twice per chair. Rule: answer needs both sides → one pass each way, then combine.",
    "proof": "Left-side summaries can be computed in one walk and right-side in another, then combined at each position. Folding the second walk into a single running variable keeps extra memory small. Each position's answer uses information from both sides.",
    "edges": [
     "Single element: left and right aggregates are both identity (1 for product, 0 for sum) and the element is unchanged.",
@@ -1638,13 +2283,53 @@
      "q": "How can extra space stay small?",
      "a": "Fold the second pass into a single running variable instead of storing the right aggregates."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Prefix × suffix combine",
+     "idea": "Left aggregate times right aggregate, no division.",
+     "core": [
+      "Product of Array Except Self",
+      "Product Array Puzzle"
+     ]
+    },
+    {
+     "name": "Constraints from both neighbours",
+     "idea": "Satisfy the left rule in pass 1, the right rule in pass 2, keep the max.",
+     "core": [
+      "Candy",
+      "Maximum Building Height"
+     ]
+    },
+    {
+     "name": "Nearest something on either side",
+     "idea": "Distance to the last seen target from the left and from the right.",
+     "core": [
+      "Shortest Distance to a Character"
+     ]
+    },
+    {
+     "name": "Running max from the left, min from the right",
+     "idea": "Compare the two to find the unsorted window or a split point.",
+     "core": [
+      "Shortest Unsorted Continuous Subarray",
+      "Partition Array into Disjoint Intervals"
+     ]
+    },
+    {
+     "name": "Right-to-left running maximum",
+     "idea": "Keep an item only if it is at least the best seen to its right.",
+     "core": [
+      "Delete Nodes Greater on the Right"
+     ]
+    }
    ]
   },
   {
    "id": "A19",
    "name": "Interval merge / insert / intersect",
    "trigger": "merge overlapping ranges; insert interval; interval list intersections; non-overlapping count",
-   "boils": "In the Grand Library, Pip pins meeting ribbons on a calendar, 1-3, 2-6, 8-10, 9-12, ordered by start time, and must merge overlaps. Comparing every pair of 100 ribbons means 4,950 pair checks. Pip notices that sorting by start time makes only neighbours possible overlap partners: a ribbon can only meet the ribbon currently being stretched. Pip walks in start order holding one open ribbon. The next ribbon starts at 2, at or before the open end 3, so Pip stretches the open ribbon to the later end, 6. A clear gap ends that ribbon and starts a fresh one; similarly 8-10 stretches to 8-12. The merged calendar reads 1-6 and 8-12. Sorting the slips by start is the expensive step; afterwards each ribbon is examined once, so no pair is ever checked twice. Pip never scans backward, because sorted starts guarantee any later overlap partner arrives later in the walk.",
+   "boils": "Intervals overlap when one starts before the other ends. Sorting by start puts overlapping intervals next to each other, so one sweep can merge them: keep the current merged block; if the next interval starts before the block ends, extend the block's end; otherwise close the block and start a new one. Example: [1,3], [2,6], [8,10]: [1,3] and [2,6] merge into [1,6]; [8,10] starts after 6, so it is a new block.",
    "story": "Like merging overlapping calendar events by walking through them sorted by start time and extending the current meeting when the next one overlaps.",
    "when": [
     "Input is a list of ranges [start, end].",
@@ -1671,7 +2356,7 @@
     "Interval List Intersections",
     "Non-overlapping Intervals"
    ],
-   "md": "Sort by start. Sweep: if the next interval's start ≤ current end, they overlap → extend end to max; else emit and start a new cluster. Insert = merge the new interval into the sorted stream. Intersection of two lists = two pointers advancing whichever interval ends first.\n\n**Invariant:** the open cluster's end is the max end of everything merged into it; emitted clusters are disjoint and sorted.\n\n**Classroom notes:** The overlap test next.start <= current.end uses <=; if touching intervals should not merge, use <. Sorting by start is required; sorting by end breaks the neighbor-overlap property. For intersection of two lists, advance whichever interval ends first, not both. Insert is a special case of merge with one extra interval. Complexity: sorting dominates at O(n log n); the sweep then examines each interval once and emits/merges in O(n), with O(n) space for the sorted/output lists.",
+   "md": "### How it works\n1. Sort intervals by start.\n2. For each interval: if it starts ≤ the current block's end, set `end = max(end, interval.end)`; else output the block and start a new one.\n3. **Insert:** add everything ending before the new interval, merge everything overlapping it, add the rest.\n4. **Intersect two sorted lists:** two pointers; the overlap is `[max(starts), min(ends)]` if valid; advance the interval that ends first.\n\n### Why it works\nAfter sorting, an interval can only overlap the block immediately before it, and the block's end is the maximum end of everything merged so far.\n\n### Cost\nO(n log n) for the sort, O(n) for the sweep.\n\n### Watch out\n- Decide whether touching intervals (`[1,2]` and `[2,3]`) count as overlapping: `<=` vs `<`.\n- Use `max` for the merged end — a long interval may contain later ones.\n- For \"maximum non-overlapping\" or \"minimum removals\", sort by **end** instead (F1).",
    "template": {
     "title": "Merge intervals",
     "src": "def merge(intervals):\n    intervals.sort(key=lambda iv: iv[0])\n    out = []\n    for s, e in intervals:\n        if out and s <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out"
@@ -1706,15 +2391,15 @@
      "why": "The new interval is merged into the sorted stream, extending its bounds over every overlapping neighbor."
     }
    ],
-   "cue": "Overlapping ranges to merge → sort by start, extend current meeting.",
+   "cue": "Overlapping intervals → sort by start, merge into the current block.",
    "keys": [
     "intervals",
     "sort by start",
     "merge neighbors",
     "one sweep"
    ],
-   "mnemonic": "Sort by start; stretch ribbon over overlapping neighbors.",
-   "palace": "Pip pins meeting ribbons on the reading-room calendar, ink reeking and a warning bell chiming. First Pip sorts every ribbon by start time, making neighbors the only possible overlap partners. Walking in order, Pip stretches the current ribbon to the later end whenever the next ribbon starts at or before that end. A clear gap ends the ribbon and starts a fresh one. Overlapping meetings melt into one absurd giant ribbon. Pip cheers as the parcel glows before sunrise.",
+   "mnemonic": "Pin strips by start time; glue each one that touches the current block.",
+   "palace": "Station 19 — the reservation board. A clerk pins reservation strips on a long board in order of start time. Each new strip that touches the current strip is glued onto it, stretching it to the later end. A strip that starts after the gap closes begins a new glued block. Rule: overlapping ranges → sort by start, glue while they overlap.",
    "proof": "Sorting by start makes overlaps only happen between neighbors, so one walk merging or comparing adjacent ranges solves it. Each range is examined once. No need to check every pair.",
    "edges": [
     "Empty list: return an empty list.",
@@ -1731,13 +2416,43 @@
      "q": "Why sort first?",
      "a": "So overlaps only occur between neighbors, enabling a single sweep."
     }
+   ],
+   "subpatterns": [
+    {
+     "name": "Merge overlapping intervals",
+     "idea": "Sort by start; extend while overlapping.",
+     "core": [
+      "Merge Intervals"
+     ]
+    },
+    {
+     "name": "Insert into a sorted list",
+     "idea": "Copy before, merge the overlapping run, copy after.",
+     "core": [
+      "Insert Interval"
+     ]
+    },
+    {
+     "name": "Intersect two interval lists",
+     "idea": "Two pointers; advance whichever ends first.",
+     "core": [
+      "Interval List Intersections"
+     ]
+    },
+    {
+     "name": "Overlap check",
+     "idea": "After sorting, any start < previous end is a conflict.",
+     "core": [
+      "Meeting Rooms"
+     ]
+    }
    ]
   },
   {
    "id": "A20",
    "name": "Sweep line with events",
    "trigger": "meeting rooms II; skyline; employee free time; maximum concurrent intervals",
-   "boils": "In the Grand Library, Pip must know whether three meeting rooms suffice for meetings 0-30, 5-10, and 15-20 pinned along a timeline. Checking every minute, or comparing every pair of 100 meetings (4,950 checks), wastes the morning. Pip notices the number of busy rooms only changes when a door opens or closes, never between those moments. So Pip turns each meeting into two door events, plus 1 at its start and minus 1 at its end, and sorts the doors by minute, shutting doors before opening doors at the same minute. Sweeping the sorted doors, the counter runs 1, 2, 1, 2, 1, 0, and its screaming peak is 2. That peak is exactly the fewest rooms needed, because the counter always equals the rooms occupied at the current minute. Sorting the door events dominates the work; the sweep itself touches each event once.",
+   "boils": "To know how many intervals are active at the busiest moment (rooms needed, maximum overlap), turn each interval into two events: +1 at its start and −1 at its end. Sort all events by time and sweep, keeping a running count; its peak is the answer. Example: meetings [0,30], [5,10], [15,20]: events 0:+1, 5:+1, 10:−1, 15:+1, 20:−1, 30:−1 give counts 1, 2, 1, 2, 1, 0 — two rooms.",
    "story": "Like counting how many meetings are happening at once by marking doors opening (+1) and closing (-1), then walking the timeline.",
    "when": [
     "You need maximum concurrent ranges, a skyline, or free gaps between ranges.",
@@ -1765,7 +2480,7 @@
     "Employee Free Time",
     "Car Pooling"
    ],
-   "md": "Turn each interval into (+1 at start, −1 at end) events, sort by time (ties: ends before starts if touching doesn't count as overlap), sweep a running counter; its maximum is the answer. For skyline, the counter lives in a heap of active heights. For free time, merge all intervals then read the gaps.\n\n**Invariant:** counter = number of intervals covering the current sweep position.\n\n**Classroom notes:** Tie-breaking at equal times is the subtle part: if an end and a start share a time, decide whether they overlap and sort accordingly (ends before starts for non-overlap). For skyline, the active set is a heap of heights, and lazy deletion of expired buildings keeps it correct. For free time, merge all intervals first and read the gaps between them. The running counter must be updated by the event's delta, not by recomputing. Complexity: each interval creates two events, sorting 2n events dominates at O(n log n), and the sweep processes each event once in O(n); beyond the event list (O(n) space), the counter itself is O(1) (a heap of active heights is O(n) in the skyline variant).",
+   "md": "### How it works\n1. For every interval create `(start, +1)` and `(end, −1)`.\n2. Sort by time; at equal times put ends before starts if touching intervals do not overlap.\n3. Sweep, adding each delta to a running counter; track the maximum.\n4. When you also need *which* items are active (skyline heights), keep them in a heap or sorted map instead of a single counter.\n\n### Why it works\nAt any moment the running sum equals (intervals started) − (intervals ended) = intervals covering that moment.\n\n### Cost\nO(n log n) for sorting events, O(n) for the sweep.\n\n### Watch out\n- The tie-break at equal times decides the answer for touching intervals.\n- Equivalent heap approach for rooms: sort by start, keep a min-heap of end times, pop ends ≤ the new start.\n- Skyline: remove expired buildings lazily from the max-heap; output a point whenever the current max height changes.",
    "examples": [
     {
      "title": "Meeting Rooms II",
@@ -1796,15 +2511,15 @@
      "why": "Active heights in a heap make the current maximum height available in O(1) at each sweep point."
     }
    ],
-   "cue": "Peak overlaps at once → sort door events, run +1/-1 counter.",
+   "cue": "How many overlap at once → +1/−1 events, sort, sweep the running count.",
    "keys": [
     "sweep line",
     "events",
     "+1/-1",
     "peak"
    ],
-   "mnemonic": "Door events sorted; counter peak counts busy rooms.",
-   "palace": "Meeting-room doors along the library timeline slam open and shut, shouting plus-one and minus-one while hot coffee smells drift by. Pip sorts every door event by minute, handling shut doors before open doors at the same minute. Sweeping the timeline, Pip runs a counter of rooms currently occupied and records its screaming peak. That peak is the fewest rooms that never overflow. Pip panics joyfully as the parcel glows like a five-alarm clock.",
+   "mnemonic": "Turnstile clicks +1 in, −1 out; the red needle marks the crowd's peak.",
+   "palace": "Station 20 — the turnstile counter. At the reading-room door a turnstile clicks +1 for every visitor entering and −1 for every visitor leaving, all logged in time order. A red needle marks the highest number of people ever inside at once — the number of seats needed. Rule: maximum overlap → start/end events, sorted sweep.",
    "proof": "The overlap count only changes at range boundaries, so turning each range into a +1 at start and -1 at end and sorting those events lets a sweep find the peak. Each range becomes two events, so total work is O(n log n). Ends are processed before starts when touching should not count as overlap.",
    "edges": [
     "Empty list: the peak is 0.",
@@ -1820,6 +2535,339 @@
     {
      "q": "What does the running counter represent?",
      "a": "The number of ranges covering the current sweep position."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Maximum concurrency",
+     "idea": "+1 at start, −1 at end, track the peak.",
+     "core": [
+      "Meeting Rooms II",
+      "Number of Conflicts"
+     ]
+    },
+    {
+     "name": "Free time between busy times",
+     "idea": "Merge everyone's busy intervals, then read the gaps.",
+     "core": [
+      "Employee Free Time"
+     ]
+    },
+    {
+     "name": "Active set with a heap",
+     "idea": "Keep active heights in a max-heap; report when the top changes.",
+     "core": [
+      "The Skyline Problem"
+     ]
+    },
+    {
+     "name": "Area or length of a union",
+     "idea": "Sweep x and keep the covered length of the active set.",
+     "core": [
+      "Rectangle Area II"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A21",
+   "name": "Stack: matching, parsing & evaluation",
+   "trigger": "valid parentheses; decode string; evaluate RPN / basic calculator; simplify path; min stack; asteroid collision — the most recent unfinished thing must be resolved first",
+   "boils": "When things open and close in nested pairs — brackets, tags, function calls, folders — the next thing to close must be the most recently opened thing that is still open. A stack gives exactly that: push on open, pop on close. If a closer meets the wrong opener (or none), the input is invalid. The same idea evaluates nested expressions: at an opening bracket, save what you have built so far; at the closing bracket, restore it and combine. Example: '([])': push (, push [, ] matches [ → pop, ) matches ( → pop; empty stack → valid.",
+   "story": "Like stacking plates: the last plate put down is the first one you can pick up, so the most recent unfinished task is always on top.",
+   "when": [
+    "Things open and close in nested pairs: brackets, tags, function calls, folders.",
+    "The newest unfinished item must be dealt with before older ones.",
+    "You must evaluate or decode an expression with nesting or operator precedence.",
+    "A newcomer fights or cancels the most recent survivor (asteroids, adjacent duplicates)."
+   ],
+   "looks": [
+    "Are these brackets balanced?",
+    "Decode 3[a2[c]] into the expanded string.",
+    "Evaluate an arithmetic expression with + - * / (and parentheses).",
+    "Simplify a Unix path such as /a/./b/../c."
+   ],
+   "modules": [
+    "stacks"
+   ],
+   "complexity": [
+    "O(n) time",
+    "O(n) space"
+   ],
+   "classics": [
+    "Valid Parentheses",
+    "Min Stack",
+    "Evaluate Reverse Polish Notation",
+    "Decode String",
+    "Basic Calculator I/II",
+    "Asteroid Collision",
+    "Simplify Path",
+    "Implement Queue using Stacks"
+   ],
+   "md": "### How it works\n1. Scan the input; push each opener (or the current partial result) onto the stack.\n2. On a closer: the stack must be non-empty and its top must match; pop and combine.\n3. At the end the stack must be empty (nothing left open).\n4. **Precedence without a parser:** keep a stack of signed terms; `+`/`−` push a new term, `*`/`/` fold into the top term; the answer is the sum.\n5. **Simulation:** compare each newcomer with the top survivor (asteroids, adjacent duplicates, path `..`).\n\n### Why it works\nOpeners and closers nest, so a closer always belongs to the most recent unfinished opener — the top of the stack. Push/pop keeps the stack equal to the list of unfinished items.\n\n### Cost\nO(n) time, O(n) space — every item is pushed and popped at most once.\n\n### Watch out\n- Check for an empty stack before popping.\n- When saving context, save everything needed to resume (string *and* repeat count, result *and* sign).\n- Build multi-digit numbers digit by digit and skip spaces.",
+   "template": {
+    "title": "Balanced brackets",
+    "src": "def is_valid(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []                    # openers still waiting for their closer\n    for ch in s:\n        if ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False      # closer with no matching opener on top\n        else:\n            stack.append(ch)\n    return not stack              # leftover openers were never closed"
+   },
+   "examples": [
+    {
+     "title": "Decode String",
+     "difficulty": "Medium",
+     "ask": "Expand an encoded string such as 3[a2[c]] (k[...] means repeat the inside k times; brackets can nest).",
+     "walk": [
+      "Scan left to right, building the current text and any repeat count digit by digit.",
+      "At '[', push (text so far, repeat count) and start a fresh inner text.",
+      "At ']', pop the saved context and set text = saved text + inner text × count.",
+      "Letters simply extend the current text; the final text is the answer."
+     ],
+     "code": "def decode_string(s):\n    stack = []                    # (text built so far, repeat count) saved at each '['\n    cur, k = \"\", 0\n    for ch in s:\n        if ch.isdigit():\n            k = k * 10 + int(ch)\n        elif ch == '[':\n            stack.append((cur, k))\n            cur, k = \"\", 0\n        elif ch == ']':\n            prev, times = stack.pop()\n            cur = prev + cur * times\n        else:\n            cur += ch\n    return cur",
+     "complexity": "O(output length) time, O(n) space",
+     "why": "Each bracket pair is one call frame: the stack restores exactly the context that was interrupted."
+    },
+    {
+     "title": "Basic Calculator II",
+     "difficulty": "Medium",
+     "ask": "Evaluate an expression with non-negative integers, + - * / and spaces (integer division truncates toward zero).",
+     "walk": [
+      "Read numbers digit by digit and remember the operator that came before the current number.",
+      "When the next operator (or the end) arrives, apply the remembered one: + pushes the number, − pushes its negative.",
+      "* and / pop the top term, combine it with the number and push the result back, so they bind tighter.",
+      "The answer is the sum of the stack."
+     ],
+     "code": "def calculate(s):\n    stack = []                    # signed terms; * and / fold into the top term\n    num, op = 0, '+'\n    for i, ch in enumerate(s):\n        if ch.isdigit():\n            num = num * 10 + int(ch)\n        if (not ch.isdigit() and ch != ' ') or i == len(s) - 1:\n            if op == '+':\n                stack.append(num)\n            elif op == '-':\n                stack.append(-num)\n            elif op == '*':\n                stack.append(stack.pop() * num)\n            else:\n                top = stack.pop()\n                q = abs(top) // num   # integer division truncating toward zero\n                stack.append(q if top >= 0 else -q)\n            op, num = ch, 0\n    return sum(stack)",
+     "complexity": "O(n) time, O(n) space",
+     "why": "Pending additive terms wait on the stack while multiplication and division fold into the most recent term — precedence without a parser."
+    }
+   ],
+   "cue": "Nested pairs or 'most recent unfinished' → stack: push on open, pop on close.",
+   "keys": [
+    "stack",
+    "most recent open",
+    "push on open",
+    "pop on close"
+   ],
+   "mnemonic": "Card tower: the top card is the only one a closer may answer.",
+   "palace": "Station 21 — the bookmark tower. In the sorting room Pip stacks bookmark cards on a wobbling tower. Every opening bracket puts a card on top; every closing bracket must match the top card, or the tower honks and falls. At a '[' Pip slips the half-written sentence onto the tower and starts a fresh one; at ']' Pip takes it back and glues the repeated words on. Rule: nested open/close → push on open, pop on close.",
+   "proof": "Openers and closers nest, so the closer of any pair must belong to the most recently opened pair that is still unfinished — exactly the top of the stack. Pushing on every open and popping on every close keeps the stack equal to the list of unfinished items, so a mismatch or an empty stack is a real error, and an empty stack at the end proves everything was closed. Each item enters and leaves the stack once, giving linear time.",
+   "edges": [
+    "Empty input: nothing is open, so it is balanced (or evaluates to 0).",
+    "A closer meets an empty stack: fail immediately instead of popping.",
+    "Openers left over at the end: the input is unbalanced.",
+    "Multi-digit numbers and spaces: build numbers digit by digit and skip spaces before acting on an operator."
+   ],
+   "selfcheck": [
+    {
+     "q": "Balanced brackets: what does a closer compare against?",
+     "a": "Only the top of the stack — the most recent opener still waiting."
+    },
+    {
+     "q": "Decode String: what do you push at '['?",
+     "a": "The text built so far and the repeat count, so both can be restored at the matching ']'."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Bracket matching",
+     "idea": "Push openers; a closer must match the top.",
+     "core": [
+      "Valid Parentheses",
+      "Minimum Remove to Make Valid Parentheses",
+      "Minimum Add to Make Parentheses Valid",
+      "Longest Valid Parentheses"
+     ]
+    },
+    {
+     "name": "Nested decoding (save and restore context)",
+     "idea": "Push the partial result at \"[\", combine at \"]\".",
+     "core": [
+      "Decode String",
+      "Parsing A Boolean Expression"
+     ]
+    },
+    {
+     "name": "Expression evaluation",
+     "idea": "Operand stack; precedence by folding * and / into the top term.",
+     "core": [
+      "Evaluate Reverse Polish Notation",
+      "Basic Calculator II",
+      "Basic Calculator",
+      "Infix to Postfix Conversion"
+     ]
+    },
+    {
+     "name": "Simulation against the top survivor",
+     "idea": "Each newcomer fights, cancels or merges with the top.",
+     "core": [
+      "Asteroid Collision",
+      "Remove All Adjacent Duplicates in String II",
+      "Simplify Path",
+      "Validate Stack Sequences"
+     ]
+    },
+    {
+     "name": "Stack and queue design",
+     "idea": "Store extra state per entry; two stacks make a queue.",
+     "core": [
+      "Min Stack",
+      "Implement Queue Using Stacks",
+      "Implement Stack using Queues",
+      "Design Circular Queue"
+     ]
+    },
+    {
+     "name": "Call-stack timing",
+     "idea": "Push on function start, pop on end, charge time to the top.",
+     "core": [
+      "Exclusive Time of Functions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A22",
+   "name": "Matrix traversal & in-place transforms",
+   "trigger": "spiral / diagonal order; rotate or transpose an image; set matrix zeroes; game of life; matrix simulation — move through a 2-D grid by index arithmetic, not graph search",
+   "boils": "Matrix questions that are not about connectivity are index arithmetic: visit cells in a fixed order (spiral, diagonals), or transform the grid in place (rotate, transpose, zero rows). For a spiral, keep four borders and shrink one after walking each side. For a quarter turn, transpose (swap a[r][c] with a[c][r]) and then reverse each row — two simple in-place passes. When changing a cell would spoil values still needed, first write notes in cells that are safe (first row/column, spare states), then apply them. Example: [[1,2],[3,4]] rotated clockwise is [[3,1],[4,2]].",
+   "story": "Like reading a wall of tiles by walking its edges inward, and turning a picture by flipping it twice instead of copying it.",
+   "when": [
+    "The input is a 2-D grid and you must visit cells in a fixed geometric order (spiral, diagonal, layer by layer).",
+    "You must rotate, transpose, flip or shift a matrix in place.",
+    "Updating one cell would spoil information other cells still need (set zeroes, Game of Life).",
+    "There is no 'reach' or 'shortest path' question — just index arithmetic over rows and columns."
+   ],
+   "looks": [
+    "Return all elements of a matrix in spiral order.",
+    "Rotate an n×n image by 90 degrees in place.",
+    "If a cell is 0, set its whole row and column to 0 using O(1) extra space.",
+    "Compute the next state of Conway's Game of Life in place."
+   ],
+   "modules": [
+    "matrices"
+   ],
+   "complexity": [
+    "O(m·n) time",
+    "O(1) extra space for in-place transforms"
+   ],
+   "classics": [
+    "Spiral Matrix I/II",
+    "Rotate Image",
+    "Set Matrix Zeroes",
+    "Game of Life",
+    "Diagonal Traverse",
+    "Transpose Matrix",
+    "Toeplitz Matrix",
+    "Candy Crush"
+   ],
+   "md": "### How it works\n1. **Spiral:** borders `top, bottom, left, right`; walk the top row, right column, bottom row, left column, shrinking each border after its walk; re-check `top <= bottom` and `left <= right` before the last two walks.\n2. **Diagonals:** cells with equal `r − c` share a diagonal; equal `r + c` share an anti-diagonal.\n3. **Rotate 90° clockwise:** transpose, then reverse each row (counter-clockwise: transpose, then reverse each column).\n4. **In-place with dependencies:** mark decisions in row 0 / column 0 (Set Matrix Zeroes) or encode old and new state in one cell (Game of Life), then apply in a second pass.\n\n### Why it works\nEach technique reads every cell before overwriting it, or keeps its old value recoverable. Transpose and flip are simple symmetries whose composition is the rotation.\n\n### Cost\nO(m·n) time; O(1) extra space for the in-place versions.\n\n### Watch out\n- Transpose only the upper triangle (`c > r`), or the swaps cancel out.\n- Record whether row 0 / column 0 originally contained zeros before using them as markers.\n- Non-square rotation needs a new matrix.\n- If the question is about regions or distances, use grid-graph patterns (H6, H3).",
+   "template": {
+    "title": "Spiral order",
+    "src": "def spiral_order(mat):\n    out = []\n    if not mat or not mat[0]:\n        return out\n    top, bottom, left, right = 0, len(mat) - 1, 0, len(mat[0]) - 1\n    while top <= bottom and left <= right:\n        for c in range(left, right + 1):\n            out.append(mat[top][c])\n        top += 1\n        for r in range(top, bottom + 1):\n            out.append(mat[r][right])\n        right -= 1\n        if top <= bottom:                 # a row is left to walk back along\n            for c in range(right, left - 1, -1):\n                out.append(mat[bottom][c])\n            bottom -= 1\n        if left <= right:                 # a column is left to walk back up\n            for r in range(bottom, top - 1, -1):\n                out.append(mat[r][left])\n            left += 1\n    return out"
+   },
+   "examples": [
+    {
+     "title": "Rotate Image",
+     "difficulty": "Medium",
+     "ask": "Rotate an n×n matrix 90 degrees clockwise in place.",
+     "walk": [
+      "Transpose: swap matrix[r][c] with matrix[c][r] for every c > r (the upper triangle only).",
+      "Reverse each row.",
+      "Cell (r, c) moves to (c, r) and then to (c, n−1−r), which is exactly where a clockwise quarter turn sends it.",
+      "Both passes are in place, so no second matrix is needed."
+     ],
+     "code": "def rotate(matrix):\n    n = len(matrix)\n    for r in range(n):                    # transpose: swap across the main diagonal\n        for c in range(r + 1, n):\n            matrix[r][c], matrix[c][r] = matrix[c][r], matrix[r][c]\n    for row in matrix:                    # then mirror each row left to right\n        row.reverse()",
+     "complexity": "O(n^2) time, O(1) space",
+     "why": "Two simple in-place symmetries compose into the rotation, so every cell moves once without a buffer."
+    },
+    {
+     "title": "Set Matrix Zeroes",
+     "difficulty": "Medium",
+     "ask": "If an element is 0, set its entire row and column to 0, in place, using O(1) extra space.",
+     "walk": [
+      "Remember whether row 0 and column 0 originally contain a zero.",
+      "For every other zero at (r, c), mark matrix[r][0] = 0 and matrix[0][c] = 0.",
+      "Zero every inner cell whose row marker or column marker is 0.",
+      "Finally zero row 0 and/or column 0 if they originally contained a zero."
+     ],
+     "code": "def set_zeroes(matrix):\n    R, C = len(matrix), len(matrix[0])\n    first_row_zero = any(matrix[0][c] == 0 for c in range(C))\n    first_col_zero = any(matrix[r][0] == 0 for r in range(R))\n    for r in range(1, R):                 # record zeros in row 0 / column 0\n        for c in range(1, C):\n            if matrix[r][c] == 0:\n                matrix[r][0] = 0\n                matrix[0][c] = 0\n    for r in range(1, R):                 # apply the markers to the inner cells\n        for c in range(1, C):\n            if matrix[r][0] == 0 or matrix[0][c] == 0:\n                matrix[r][c] = 0\n    if first_row_zero:                    # markers themselves are applied last\n        for c in range(C):\n            matrix[0][c] = 0\n    if first_col_zero:\n        for r in range(R):\n            matrix[r][0] = 0",
+     "complexity": "O(m·n) time, O(1) space",
+     "why": "The first row and column store the decisions, and they are applied last, so no unread information is destroyed."
+    }
+   ],
+   "cue": "Matrix order or in-place transform → shrinking borders, transpose + flip, markers in row 0.",
+   "keys": [
+    "boundaries",
+    "transpose",
+    "flip",
+    "marker row"
+   ],
+   "mnemonic": "Four ropes shrink inward; flip the wall twice to turn it.",
+   "palace": "Station 22 — the tiled map room. Four brass ropes frame a wall of tiles. Pip walks the top rope, slides down the right, comes back along the bottom and climbs the left, pulling each rope one step inward after walking it, reading every tile once. To turn the wall a quarter turn, Pip swaps tiles across the diagonal like trading cards and then flips every row. Rule: grid in a fixed order or turned in place → shrinking borders; transpose, then flip.",
+   "proof": "Each boundary rope marks the edge of the unread region, so walking a side and pulling that rope inward reads those tiles once and never again; the loop ends when the ropes cross, after exactly m·n reads. For rotation, the transpose sends (r, c) to (c, r) and the row flip sends (c, r) to (c, n−1−r), which is exactly where a clockwise quarter turn puts the cell, so two in-place passes equal one rotation. Markers live only in cells whose own fate is decided last, so no unread information is lost.",
+   "edges": [
+    "Empty matrix or empty rows: return an empty result immediately.",
+    "Single row or single column: the spiral's re-checks stop it from emitting cells twice.",
+    "Non-square matrix: rotation needs a new matrix; spiral order and set-zeroes still work in place.",
+    "Zeros already in the first row or column: record them before using row 0 and column 0 as markers."
+   ],
+   "selfcheck": [
+    {
+     "q": "How do you rotate an n×n matrix 90° clockwise in place?",
+     "a": "Transpose it (swap across the main diagonal), then reverse each row."
+    },
+    {
+     "q": "Why are the extra checks needed inside the spiral loop?",
+     "a": "After the top and right walks the remaining region may be a single row or column; without re-checking, the bottom or left walk would emit it again."
+    }
+   ],
+   "subpatterns": [
+    {
+     "name": "Spiral and layer traversal",
+     "idea": "Four borders shrinking inward.",
+     "core": [
+      "Spiral Matrix",
+      "Spiral Matrix II"
+     ]
+    },
+    {
+     "name": "Diagonals",
+     "idea": "Group by r − c (or r + c).",
+     "core": [
+      "Diagonal Traverse",
+      "Sort the Matrix Diagonally",
+      "Toeplitz Matrix"
+     ]
+    },
+    {
+     "name": "Rotate, transpose, flip",
+     "idea": "Transpose then reverse rows = clockwise turn.",
+     "core": [
+      "Rotate Image",
+      "Transpose Matrix"
+     ]
+    },
+    {
+     "name": "In-place marking and state encoding",
+     "idea": "Markers in row/column 0, or extra states per cell.",
+     "core": [
+      "Set Matrix Zeros",
+      "Game of Life"
+     ]
+    },
+    {
+     "name": "Simulation on a grid",
+     "idea": "Apply the rules in rounds: mark, then move (gravity, balls).",
+     "core": [
+      "Candy Crush",
+      "Where Will the Ball Fall"
+     ]
+    },
+    {
+     "name": "Row and column precomputation",
+     "idea": "Reuse per-row and per-column counts; skip zero entries.",
+     "core": [
+      "Bomb Enemy",
+      "Sparse Matrix Multiplication"
+     ]
     }
    ]
   }

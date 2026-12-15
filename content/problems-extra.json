@@ -121,7 +121,7 @@
    "rotation trick"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "After enqueueing a new item at the back, rotate the older items behind it so the newest ends up at the front.",
@@ -203,8 +203,8 @@
    "smallest available"
   ],
   "atlas": [
-   "I6",
-   "I2"
+   "I2",
+   "I6"
   ],
   "hints": [
    "Track which numbers are in use, and always hand out the smallest free one.",
@@ -259,7 +259,7 @@
    "modulo indexing"
   ],
   "atlas": [
-   "I6"
+   "A21"
   ],
   "hints": [
    "Keep head and tail indices and advance them modulo the capacity.",
@@ -394,8 +394,7 @@
    "partition dp"
   ],
   "atlas": [
-   "E7",
-   "E6"
+   "D8"
   ],
   "hints": [
    "Let dp[i] be the best total for the first i elements. The last group ending at i has some length up to k.",
@@ -837,9 +836,7 @@
    "running accumulator",
    "empty-input handling"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "This needs no clever structure: walk the array once in order, adding each element into a running total.",
    "Start the total at zero so an empty array naturally sums to zero."
@@ -858,10 +855,7 @@
    "counting scan",
    "modulo by two"
   ],
-  "atlas": [
-   "A2",
-   "J9"
-  ],
+  "atlas": [],
   "hints": [
    "Scan the array once and test each element's parity rather than any positional property.",
    "Increment the counter only for elements whose remainder modulo two is one."
@@ -880,9 +874,7 @@
    "early exit",
    "sortedness invariant"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Sortedness is a local property: every adjacent pair must satisfy left element no greater than right element.",
    "Walk neighbouring pairs once and fail fast on the first violation."
@@ -986,9 +978,7 @@
    "recursive decomposition",
    "base case handling"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Split the problem into the first element plus the sum of the rest — that decomposition is the whole solution.",
    "The empty remainder is the base case and contributes zero."
@@ -1071,10 +1061,7 @@
    "minimum selection",
    "swap into place"
   ],
-  "atlas": [
-   "B8",
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Maintain a boundary: everything left of it is sorted, everything right is untouched.",
    "Each pass scans the unsorted region for its minimum index and swaps that element onto the boundary, then advances the boundary."
@@ -1093,10 +1080,7 @@
    "shrinking unsorted range",
    "sorted-pass detection"
   ],
-  "atlas": [
-   "B8",
-   "A1"
-  ],
+  "atlas": [],
   "hints": [
    "One left-to-right pass pushing larger elements rightward parks the maximum at the end of the active range.",
    "Shorten the range by one each pass, and stop early if a full pass makes no swaps."
@@ -1115,10 +1099,7 @@
    "shifting instead of swapping",
    "insertion position"
   ],
-  "atlas": [
-   "B8",
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Keep the prefix sorted; for the next key, shift every larger prefix element one step right to open its slot.",
    "Place the key into the freed slot — shifting preserves the relative order of equal elements."
@@ -1180,10 +1161,7 @@
    "recursive range shrink",
    "early termination"
   ],
-  "atlas": [
-   "B8",
-   "A1"
-  ],
+  "atlas": [],
   "hints": [
    "One recursive call should represent one bubbling pass over the current range plus a call on the range shortened by one.",
    "If a pass swaps nothing the array is sorted and the recursion can stop."
@@ -1202,10 +1180,7 @@
    "insert by shifting",
    "sorted prefix invariant"
   ],
-  "atlas": [
-   "B8",
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recursion first sorts everything except the last element, shrinking the problem from the right.",
    "Then shift larger prefix elements right and drop the saved key into the gap it belongs in."
@@ -1224,9 +1199,7 @@
    "first-match semantics",
    "unsorted input"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "With no ordering guarantee, examining elements in order until the target appears is the only option.",
    "Return the index at the moment of the match; reaching the end means the target is absent."
@@ -1245,9 +1218,7 @@
    "running best value",
    "empty-array edge case"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Seed the best-so-far with the first element and replace it whenever a larger one appears.",
    "One pass suffices because the maximum only needs comparisons, no ordering of the rest."
@@ -1266,10 +1237,7 @@
    "distinct values",
    "single pass"
   ],
-  "atlas": [
-   "C1",
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Track the largest and second-largest distinct values together in one pass instead of sorting.",
    "When a new maximum appears, demote the old maximum to second place; ignore duplicates of the current maximum."
@@ -1289,8 +1257,8 @@
    "duplicate skipping"
   ],
   "atlas": [
-   "A1",
-   "A2"
+   "A2",
+   "I2"
   ],
   "hints": [
    "Sorted inputs allow a merge-style walk: always advance the pointer at the smaller front element and emit it.",
@@ -1311,7 +1279,7 @@
    "duplicate handling"
   ],
   "atlas": [
-   "A1",
+   "A2",
    "I2"
   ],
   "hints": [
@@ -1619,7 +1587,7 @@
    "insert at bottom"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "The top element must end up at the very bottom, so a plain pop-and-push-back routine restores the original order instead of reversing it.",
@@ -2434,7 +2402,7 @@
    "top pointer"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "All stack action happens at one end, so keep a top index pointing at the most recent element.",
@@ -2455,7 +2423,7 @@
    "circular buffer"
   ],
   "atlas": [
-   "I6"
+   "A21"
   ],
   "hints": [
    "Keep explicit front and rear indices; enqueue advances the rear, dequeue advances the front.",
@@ -2476,7 +2444,7 @@
    "LIFO"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "The head of the list is the natural top: insertion and removal there are both constant time.",
@@ -2497,7 +2465,7 @@
    "FIFO"
   ],
   "atlas": [
-   "I6"
+   "A21"
   ],
   "hints": [
    "Keep both head (front) and tail (back) references so neither operation needs a traversal.",
@@ -2518,7 +2486,7 @@
    "stack of operators"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Operands go straight to the output; operators wait on a stack until something of higher or equal precedence forces them out.",
@@ -2539,7 +2507,7 @@
    "stack of operators"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Reverse the infix string (swapping parentheses) and convert it as if making postfix, then reverse the result.",
@@ -2560,7 +2528,7 @@
    "parenthesisation"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Scan from right to left: operands are pushed, and each operator combines the top two stack items.",
@@ -2581,7 +2549,7 @@
    "reverse scan"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Scan the prefix expression from right to left, pushing operands onto a stack.",
@@ -2602,7 +2570,7 @@
    "parenthesisation"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Scan left to right: push operands, and on an operator pop two operands and push the combined parenthesised string.",
@@ -2623,7 +2591,7 @@
    "expression conversion"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Scan left to right pushing operands; on an operator, pop two items and push back operator-then-operands.",
@@ -3779,7 +3747,7 @@
    "parentheses"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: operators must wait on a stack until their operands and precedence are resolved.",
@@ -3975,7 +3943,7 @@
    "LIFO order"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: a closing bracket must match the most recent still-open bracket, which is stack discipline.",
@@ -4211,8 +4179,7 @@
    "verification pass"
   ],
   "atlas": [
-   "A16",
-   "A1"
+   "A16"
   ],
   "hints": [
    "Recognition: each knows query eliminates exactly one of the pair, since if a knows b then a is no celebrity, and if not then b is not.",
@@ -4973,7 +4940,7 @@
    "unbalanced counts"
   ],
   "atlas": [
-   "A10",
+   "A21",
    "I1"
   ],
   "hints": [
@@ -5147,8 +5114,7 @@
    "memoized subboards"
   ],
   "atlas": [
-   "E6",
-   "D8"
+   "F4"
   ],
   "hints": [
    "Recognition: the optimal first cut of a rectangle splits it into two independent subboards, so rectangle dimensions are the state.",
@@ -5608,8 +5574,8 @@
    "break versus survive branch"
   ],
   "atlas": [
-   "E6",
-   "D8"
+   "D8",
+   "E14"
   ],
   "hints": [
    "Dropping from a floor splits the problem: if it breaks you lose an egg and search below, if it survives you keep all eggs and search above.",
@@ -6023,7 +5989,7 @@
    "constant-time minimum"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: the minimum must survive pops, so it cannot be recomputed by scanning on demand.",
@@ -6173,7 +6139,7 @@
    "pop-and-restore"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: stacks only expose the top, so reaching the bottom requires temporarily removing everything above it.",
@@ -6194,7 +6160,7 @@
    "set intersection"
   ],
   "atlas": [
-   "A1"
+   "A2"
   ],
   "hints": [
    "Recognition: sorted order lets you discard values that cannot be in every array without checking all pairs.",
@@ -6215,7 +6181,7 @@
    "half reversal"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: queue operations only touch the front, so the second half must be rotated to the front piece by piece.",
@@ -6257,7 +6223,7 @@
    "node identity"
   ],
   "atlas": [
-   "A1"
+   "A5"
   ],
   "hints": [
    "Recognition: two lists merging into a shared tail is a Y shape, and the shared part is reached after different-length prefixes.",
@@ -7915,8 +7881,7 @@
    "meld two heap trees"
   ],
   "atlas": [
-   "G10",
-   "C2"
+   "C1"
   ],
   "hints": [
    "Recognition: in array form a heap is just elements in heap order, so merging two heaps is concatenating them and restoring the heap property.",
@@ -7937,8 +7902,7 @@
    "constant-time middle access"
   ],
   "atlas": [
-   "I5",
-   "A15"
+   "A21"
   ],
   "hints": [
    "Recognition: the middle must stay available in constant time, so the structure must maintain a pointer to it as elements come and go.",
@@ -7980,8 +7944,7 @@
    "recursive settlement search"
   ],
   "atlas": [
-   "D5",
-   "D8"
+   "C4"
   ],
   "hints": [
    "Recognition: only each person's net balance matters for settlement, after which the problem is matching debtors to creditors in fewest transactions.",
@@ -8002,8 +7965,7 @@
    "recursive settlement"
   ],
   "atlas": [
-   "D5",
-   "H1"
+   "C4"
   ],
   "hints": [
    "Recognition: the loan graph is a red herring for counting, since each vertex collapses to one net balance of money owed or due.",
@@ -8111,9 +8073,7 @@
    "running minimum",
    "no ordering assumed"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognition: with no sortedness promised, the minimum is found by comparing every element against the best seen so far in one pass.",
    "Initialise the best value to the first element and replace it whenever a smaller element appears."
@@ -8174,9 +8134,7 @@
    "running minimum and maximum",
    "pairwise comparisons"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognition: both extremes are whole-array order statistics, so one pass maintaining a running minimum and a running maximum suffices.",
    "Initialise both extremes from the first element or first pair, then compare each remaining element against both running values."
@@ -8330,7 +8288,7 @@
    "counting swaps"
   ],
   "atlas": [
-   "A10",
+   "A21",
    "F7"
   ],
   "hints": [
@@ -8549,8 +8507,7 @@
    "linked storage in an array"
   ],
   "atlas": [
-   "I6",
-   "I5"
+   "A21"
   ],
   "hints": [
    "Pre-partitioning the array into N fixed slices wastes space because one queue may need more room while another sits empty.",
@@ -8681,8 +8638,7 @@
    "top pointers"
   ],
   "atlas": [
-   "I6",
-   "I5"
+   "A21"
   ],
   "hints": [
    "Fixed equal slices for each stack waste space, because one stack may overflow while its neighbours sit empty.",
@@ -8747,7 +8703,7 @@
    "choice per position"
   ],
   "atlas": [
-   "D3",
+   "D1",
    "D2"
   ],
   "hints": [
@@ -8945,7 +8901,7 @@
    "LIFO order"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "The innermost open bracket must close first, which is exactly last-in-first-out behaviour.",
@@ -9310,7 +9266,7 @@
    "enqueue dequeue"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: the oldest element must leave first, so insertion and removal happen at opposite ends.",
@@ -9331,7 +9287,7 @@
    "two-stack reversal"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: a stack reverses order, so pouring one stack into another turns stack order into queue order.",
@@ -9527,7 +9483,7 @@
    "expression parsing"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: redundancy is local to each parenthesis pair, namely when nothing but one operand (or nothing at all) sits inside it.",
@@ -9591,8 +9547,8 @@
    "right-to-left scan"
   ],
   "atlas": [
-   "B1",
-   "B9"
+   "B9",
+   "B1"
   ],
   "hints": [
    "Recognition: the answer depends only on values to the right, so scanning from right to left lets a structure of seen values answer each query.",
@@ -9676,7 +9632,7 @@
    "rotation"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: only the first K elements change order, and a stack is the natural way to flip exactly those K.",
@@ -9739,7 +9695,7 @@
    "call-stack ordering"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: recursion reverses naturally because the front element is handled after everything behind it is processed.",
@@ -9781,7 +9737,7 @@
    "in-place rotation"
   ],
   "atlas": [
-   "A18",
+   "A22",
    "A1"
   ],
   "hints": [
@@ -9953,7 +9909,6 @@
    "character frequencies"
   ],
   "atlas": [
-   "C1",
    "I1"
   ],
   "hints": [
@@ -10278,7 +10233,7 @@
    "stack restriction"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: only the top is reachable, so elements must be parked elsewhere to let buried ones surface.",
@@ -10387,7 +10342,7 @@
    "top index"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: last in must be first out, so only one end of the storage is ever touched.",
@@ -10408,7 +10363,7 @@
    "head insertion"
   ],
   "atlas": [
-   "A10",
+   "A21",
    "A15"
   ],
   "hints": [
@@ -10430,7 +10385,7 @@
    "feasibility check"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: the next push is forced by the given order, so there is no real choice to search.",
@@ -10451,7 +10406,7 @@
    "single-end operations"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: a deque's two ends are enough, and a stack only ever needs one of them.",
@@ -10472,7 +10427,7 @@
    "LIFO emulation"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: queues remove from the front, so the newest element must be brought to the front after each push.",
@@ -10842,7 +10797,7 @@
    "top pointers"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: splitting the array into fixed halves wastes space whenever one stack grows large while the other stays empty.",
@@ -10863,7 +10818,7 @@
    "set operations"
   ],
   "atlas": [
-   "A1",
+   "A2",
    "I2"
   ],
   "hints": [
@@ -10927,7 +10882,7 @@
    "index stack"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Recognition: a closing bracket is valid only against the most recent unmatched opening bracket, and anything breaking that match resets the run.",
@@ -11080,7 +11035,6 @@
    "cost function"
   ],
   "atlas": [
-   "E6",
    "D8"
   ],
   "hints": [
@@ -11144,9 +11098,7 @@
    "square grid",
    "fixed row width"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise a rectangle when every row looks identical and has full width.",
    "Use an outer loop for rows and an inner loop that always runs the full size, whatever the row number."
@@ -11165,9 +11117,7 @@
    "growing rows",
    "star triangle"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise the triangle by counting stars per row: it increases by exactly one each time.",
    "Let the outer loop count rows and make the inner loop run once per star, up to the current row number."
@@ -11186,9 +11136,7 @@
    "row-wise numbers",
    "growing rows"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise it when each row is a prefix of the counting sequence and rows get longer.",
    "Nest the value loop inside the row loop and print the column position rather than a fixed symbol."
@@ -11207,9 +11155,7 @@
    "repeated value",
    "growing rows"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise it because the value only changes at row boundaries, never inside a row.",
    "Use the outer row loop for the value to repeat and the inner loop only for how many times to print it."
@@ -11228,9 +11174,7 @@
    "shrinking rows",
    "reverse counting"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise the inverted triangle because rows shorten steadily from the top.",
    "Make the inner loop run from the full size down to the current row, so each row is one shorter than the one above."
@@ -11249,9 +11193,7 @@
    "shrinking rows",
    "row-wise numbers"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise it as the number version of the inverted star triangle: long first row, short last row.",
    "Bound the inner value loop by the remaining count for that row, not by the row number itself."
@@ -11270,9 +11212,7 @@
    "centred pyramid",
    "leading spaces"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise the pyramid by the single star on top and two extra stars added per row.",
    "Nest three passes per row: shrinking leading spaces first, then the growing star run, with a fresh line after each row."
@@ -11291,9 +11231,7 @@
    "inverted pyramid",
    "leading spaces"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise it as the pyramid flipped vertically, with the single star now at the bottom.",
    "Grow the leading-space pass per row while the star pass shrinks by two, keeping the total width constant."
@@ -11312,10 +11250,7 @@
    "centred diamond",
    "mirror rows"
   ],
-  "atlas": [
-   "A2",
-   "A1"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise the diamond as two pyramids joined at their wide bases.",
    "Run the growing centred pattern for the top half, then the shrinking centred pattern for the bottom half without repeating the widest row."
@@ -11334,9 +11269,7 @@
    "grow then shrink",
    "star triangle"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise it as a triangle that keeps growing, then reverses and shortens, all against the left edge.",
    "First loop the inner count upward to the size, then loop it downward again for the lower half."
@@ -11355,9 +11288,7 @@
    "alternating values",
    "parity of position"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise it because the digits strictly alternate with no two neighbours alike.",
    "Decide each digit from the combined parity of the row and column positions so the alternation carries across the row."
@@ -11376,10 +11307,7 @@
    "mirrored numbers",
    "central gap"
   ],
-  "atlas": [
-   "A2",
-   "A1"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise the crown by the ascending run on the left mirrored by a descending run on the right.",
    "Per row print the ascending run, then the gap sized from the row, then the descending run to close the mirror."
@@ -11398,9 +11326,7 @@
    "running counter",
    "growing rows"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise it because numbers never repeat or reset from row to row.",
    "Keep a single counter outside the row loop, advancing it once per printed number inside the inner loop."
@@ -11419,9 +11345,7 @@
    "letter sequences",
    "growing rows"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise the letter version of the increasing number triangle: every row begins the same way.",
    "Nest the letter loop inside the row loop and derive each letter from its column position."
@@ -11440,9 +11364,7 @@
    "letter sequences",
    "shrinking rows"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise it as the inverted letter triangle, widest at the top.",
    "Bound the inner letter loop by the remaining count for the row so letters fall away from the right end."
@@ -11461,9 +11383,7 @@
    "repeated letter",
    "growing rows"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise it because each row is one letter repeated, and the letter advances only between rows.",
    "Take the letter to repeat from the outer row loop and use the inner loop purely for the repeat count."
@@ -11482,10 +11402,7 @@
    "centred pyramid",
    "mirrored letters"
   ],
-  "atlas": [
-   "A2",
-   "A1"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise the hill because each row peaks at its row letter and mirrors back down.",
    "Per row print shrinking leading spaces, then the ascending run to the peak, then the descending run."
@@ -11504,9 +11421,7 @@
    "letter sequences",
    "growing rows"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise it because the rightmost letter of each row is also the row's name in the sequence.",
    "Let the inner loop count up from the first letter to the current row's end letter for that row."
@@ -11525,10 +11440,7 @@
    "symmetric void",
    "mirrored halves"
   ],
-  "atlas": [
-   "A2",
-   "A1"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise the void because stars sit only at the two edges and spaces fill the middle.",
    "Per row print a run of stars, the middle space gap, then the mirrored star run, shrinking the outer runs toward the centre."
@@ -11547,10 +11459,7 @@
    "symmetric void",
    "mirrored halves"
   ],
-  "atlas": [
-   "A2",
-   "A1"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise it as the reverse of the shrinking-gap void: stars start as one block and split apart.",
    "Grow the star runs on both sides per row while the middle gap widens, then repeat the rows in reverse for the bottom half."
@@ -11569,9 +11478,7 @@
    "hollow border",
    "edge check"
   ],
-  "atlas": [
-   "A2"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise the hollow square because rows differ only between the top, middle, and bottom.",
    "Decide each cell by whether it sits on an edge of the square, printing a star there and a space otherwise."
@@ -11590,10 +11497,7 @@
    "concentric rings",
    "distance to edge"
   ],
-  "atlas": [
-   "A2",
-   "A1"
-  ],
+  "atlas": [],
   "hints": [
    "Recognise the rings because the value depends only on how far a cell sits from the nearest edge.",
    "For each cell take the smallest of its distances to the four edges and subtract that from the outer value."
@@ -11601,5 +11505,308 @@
   "pitfall": "Using distance to only one edge creates stripes instead of closed concentric rings.",
   "moduleNum": 1,
   "lc": null
+ },
+ {
+  "name": "My Calendar I",
+  "url": "https://leetcode.com/problems/my-calendar-i/",
+  "difficulty": "Medium",
+  "ask": "Implement book(start, end) that adds the half-open interval [start, end) and returns true only if it does not overlap any existing booking.",
+  "concepts": [
+   "ordered set",
+   "floor and ceiling",
+   "interval overlap"
+  ],
+  "atlas": [
+   "B9",
+   "A19"
+  ],
+  "hints": [
+   "A new booking can only collide with the booking that starts just before it or the one that starts just after it.",
+   "Keep bookings sorted by start; bisect the new start, check the previous booking's end and the next booking's start, then insert."
+  ],
+  "pitfall": "Comparing against every booking (O(n) per call) or treating touching intervals [a, b) and [b, c) as overlapping.",
+  "moduleNum": 32,
+  "lc": {
+   "n": 729,
+   "slug": "my-calendar-i",
+   "title": "My Calendar I",
+   "url": "https://leetcode.com/problems/my-calendar-i/",
+   "paid": false
+  }
+ },
+ {
+  "name": "Range Sum Query - Mutable",
+  "url": "https://leetcode.com/problems/range-sum-query-mutable/",
+  "difficulty": "Medium",
+  "ask": "Support update(index, val) and sumRange(left, right) on an integer array, with many calls of each.",
+  "concepts": [
+   "segment tree",
+   "Fenwick tree",
+   "point update range query"
+  ],
+  "atlas": [
+   "B11",
+   "B12"
+  ],
+  "hints": [
+   "Prefix sums answer a range in O(1) but every update would cost O(n); you need both operations in O(log n).",
+   "Store sums of power-of-two blocks (segment tree or Fenwick tree); an update touches O(log n) blocks and a range is covered by O(log n) blocks."
+  ],
+  "pitfall": "Using an inclusive right end in a half-open query (or the reverse), or forgetting that update sets the value rather than adding to it.",
+  "moduleNum": 33,
+  "lc": {
+   "n": 307,
+   "slug": "range-sum-query-mutable",
+   "title": "Range Sum Query - Mutable",
+   "url": "https://leetcode.com/problems/range-sum-query-mutable/",
+   "paid": false
+  }
+ },
+ {
+  "name": "Count of Smaller Numbers After Self",
+  "url": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/",
+  "difficulty": "Hard",
+  "ask": "For every element, count how many elements to its right are strictly smaller.",
+  "concepts": [
+   "merge sort with indices",
+   "Fenwick tree",
+   "coordinate compression"
+  ],
+  "atlas": [
+   "B7",
+   "B12",
+   "B10"
+  ],
+  "hints": [
+   "Scanning right to left, you need \"how many values seen so far are smaller than this one\" — a counting structure over value ranks.",
+   "Either compress values and use a Fenwick tree (prefix(rank − 1), then add(rank)), or merge-sort (value, index) pairs and credit right-half items taken earlier."
+  ],
+  "pitfall": "Counting equal values as smaller, or losing the original positions when sorting pairs.",
+  "moduleNum": 34,
+  "lc": {
+   "n": 315,
+   "slug": "count-of-smaller-numbers-after-self",
+   "title": "Count of Smaller Numbers After Self",
+   "url": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/",
+   "paid": false
+  }
+ },
+ {
+  "name": "Concatenated Words",
+  "url": "https://leetcode.com/problems/concatenated-words/",
+  "difficulty": "Hard",
+  "ask": "Given a list of distinct words, return every word that can be formed by concatenating at least two shorter words from the list.",
+  "concepts": [
+   "trie",
+   "DFS with memo",
+   "word break"
+  ],
+  "atlas": [
+   "G9",
+   "G8",
+   "D7"
+  ],
+  "hints": [
+   "For one word this is Word Break with the other words as the dictionary; a trie lets you find every dictionary word starting at a position in one walk.",
+   "Walk the trie from position i; at each end node recurse on the rest of the word; memoise by start index and never accept the whole word as a single piece."
+  ],
+  "pitfall": "Counting a word as its own concatenation, or re-running the walk from scratch for every start position without memoisation.",
+  "moduleNum": 22,
+  "lc": {
+   "n": 472,
+   "slug": "concatenated-words",
+   "title": "Concatenated Words",
+   "url": "https://leetcode.com/problems/concatenated-words/",
+   "paid": false
+  }
+ },
+ {
+  "name": "Satisfiability of Equality Equations",
+  "url": "https://leetcode.com/problems/satisfiability-of-equality-equations/",
+  "difficulty": "Medium",
+  "ask": "Given equations like \"a==b\" and \"b!=c\" over single-letter variables, decide whether values can be assigned so all equations hold.",
+  "concepts": [
+   "union-find",
+   "two passes",
+   "constraint checking"
+  ],
+  "atlas": [
+   "H8"
+  ],
+  "hints": [
+   "Equalities only merge variables into groups; inequalities only forbid two groups from being the same.",
+   "First union every \"==\" pair, then check that no \"!=\" pair has both variables in the same group."
+  ],
+  "pitfall": "Processing equations in input order, so an inequality is checked before all equalities have been merged.",
+  "moduleNum": 25,
+  "lc": {
+   "n": 990,
+   "slug": "satisfiability-of-equality-equations",
+   "title": "Satisfiability of Equality Equations",
+   "url": "https://leetcode.com/problems/satisfiability-of-equality-equations/",
+   "paid": false
+  }
+ },
+ {
+  "name": "Course Schedule IV",
+  "url": "https://leetcode.com/problems/course-schedule-iv/",
+  "difficulty": "Medium",
+  "ask": "Given prerequisite pairs among n courses and many queries (u, v), answer for each query whether u is a direct or indirect prerequisite of v.",
+  "concepts": [
+   "transitive closure",
+   "Floyd–Warshall",
+   "topological order"
+  ],
+  "atlas": [
+   "H11",
+   "H7"
+  ],
+  "hints": [
+   "Each query asks about reachability in a directed graph; with n up to 100 you can precompute it for every pair.",
+   "Run a boolean Floyd–Warshall: reach[i][j] |= reach[i][k] and reach[k][j], with k as the outer loop."
+  ],
+  "pitfall": "Answering each query with a fresh DFS when there are many queries, or putting k in an inner loop.",
+  "moduleNum": 39,
+  "lc": {
+   "n": 1462,
+   "slug": "course-schedule-iv",
+   "title": "Course Schedule IV",
+   "url": "https://leetcode.com/problems/course-schedule-iv/",
+   "paid": false
+  }
+ },
+ {
+  "name": "Maximum Number of Accepted Invitations",
+  "url": "https://leetcode.com/problems/maximum-number-of-accepted-invitations/",
+  "difficulty": "Medium",
+  "ask": "In an m × n grid, grid[i][j] = 1 means boy i may invite girl j; each boy invites at most one girl and each girl accepts at most one invitation. Return the maximum number of accepted invitations.",
+  "concepts": [
+   "bipartite matching",
+   "augmenting paths",
+   "Kuhn algorithm"
+  ],
+  "atlas": [
+   "H16"
+  ],
+  "hints": [
+   "Boys and girls are the two sides of a bipartite graph; you want the largest set of disjoint pairs.",
+   "For each boy, try to find a girl who is free or whose current partner can be re-matched to another girl (augmenting path DFS with a seen set per boy)."
+  ],
+  "pitfall": "Greedily giving each boy his first available girl, which can block later boys; reuse of the seen set across different boys.",
+  "moduleNum": 41,
+  "lc": {
+   "n": 1820,
+   "slug": "maximum-number-of-accepted-invitations",
+   "title": "Maximum Number of Accepted Invitations",
+   "url": "https://leetcode.com/problems/maximum-number-of-accepted-invitations/",
+   "paid": true
+  }
+ },
+ {
+  "name": "Insert Delete GetRandom O(1) - Duplicates allowed",
+  "url": "https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/",
+  "difficulty": "Hard",
+  "ask": "Support insert, remove and getRandom on a multiset in O(1) average time, where getRandom returns each copy with equal probability.",
+  "concepts": [
+   "array + hash map",
+   "swap with last",
+   "index sets"
+  ],
+  "atlas": [
+   "I5"
+  ],
+  "hints": [
+   "Random picks need an array; O(1) removal from the middle needs the swap-with-last trick.",
+   "Map each value to a set of indices; when removing, take any index of x, move the last element there, and update that element's index set."
+  ],
+  "pitfall": "Forgetting the case where the removed index is the last position, or updating the moved value's indices before removing x's index.",
+  "moduleNum": 26,
+  "lc": {
+   "n": 381,
+   "slug": "insert-delete-getrandom-o1-duplicates-allowed",
+   "title": "Insert Delete GetRandom O(1) - Duplicates allowed",
+   "url": "https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/",
+   "paid": false
+  }
+ },
+ {
+  "name": "Random Pick with Blacklist",
+  "url": "https://leetcode.com/problems/random-pick-with-blacklist/",
+  "difficulty": "Hard",
+  "ask": "Pick a uniformly random integer in [0, n) that is not in the blacklist, calling the random generator as few times as possible.",
+  "concepts": [
+   "remapping",
+   "hash map",
+   "uniform sampling"
+  ],
+  "atlas": [
+   "I5"
+  ],
+  "hints": [
+   "Only n − len(blacklist) numbers are allowed, so sample from [0, n − len(blacklist)).",
+   "Each blacklisted number in that low range is remapped to an allowed number in the high range; build the map once."
+  ],
+  "pitfall": "Rejection sampling (retrying until allowed), which is slow when most numbers are blacklisted.",
+  "moduleNum": 26,
+  "lc": {
+   "n": 710,
+   "slug": "random-pick-with-blacklist",
+   "title": "Random Pick with Blacklist",
+   "url": "https://leetcode.com/problems/random-pick-with-blacklist/",
+   "paid": false
+  }
+ },
+ {
+  "name": "Peeking Iterator",
+  "url": "https://leetcode.com/problems/peeking-iterator/",
+  "difficulty": "Medium",
+  "ask": "Wrap an existing iterator so that it also supports peek(), returning the next element without advancing.",
+  "concepts": [
+   "iterator design",
+   "look-ahead cache"
+  ],
+  "atlas": [
+   "I7"
+  ],
+  "hints": [
+   "You cannot un-read an element from the underlying iterator, so read one element ahead and keep it.",
+   "peek returns the cached element; next returns it and refills the cache; hasNext checks whether the cache holds a value."
+  ],
+  "pitfall": "Calling the underlying next() inside peek without caching, which loses elements.",
+  "moduleNum": 26,
+  "lc": {
+   "n": 284,
+   "slug": "peeking-iterator",
+   "title": "Peeking Iterator",
+   "url": "https://leetcode.com/problems/peeking-iterator/",
+   "paid": false
+  }
+ },
+ {
+  "name": "Design Underground System",
+  "url": "https://leetcode.com/problems/design-underground-system/",
+  "difficulty": "Medium",
+  "ask": "Implement checkIn(id, station, t), checkOut(id, station, t) and getAverageTime(start, end) for trips between stations.",
+  "concepts": [
+   "hash map design",
+   "running aggregates"
+  ],
+  "atlas": [
+   "I8",
+   "I1"
+  ],
+  "hints": [
+   "A passenger is in at most one trip at a time, so the open trip can be stored per id.",
+   "On check-out, add the trip duration to a (total, count) pair keyed by (start, end); the average is total / count."
+  ],
+  "pitfall": "Storing every trip and recomputing averages on each query, or keying routes by end station only.",
+  "moduleNum": 26,
+  "lc": {
+   "n": 1396,
+   "slug": "design-underground-system",
+   "title": "Design Underground System",
+   "url": "https://leetcode.com/problems/design-underground-system/",
+   "paid": false
+  }
  }
 ]

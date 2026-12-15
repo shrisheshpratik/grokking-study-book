@@ -15,6 +15,13 @@ function normSet(s) {
   return new Set(t)
 }
 function normStr(s) { return [...normSet(s)].sort().join(" ") }
+// word ORDER matters: "Integer to Roman" vs "Roman to Integer" share every word
+function orderedTokens(s) { return tokens(s).filter(w => w !== "problem") }
+function orderSim(a, b) {   // longest common subsequence of the two token lists / longer length
+  const x = orderedTokens(a), y = orderedTokens(b), dp = new Array(y.length + 1).fill(0)
+  for (const t of x) { let prev = 0; for (let j = 1; j <= y.length; j++) { const tmp = dp[j]; dp[j] = t === y[j - 1] ? prev + 1 : Math.max(dp[j], dp[j - 1]); prev = tmp } }
+  return dp[y.length] / Math.max(x.length, y.length, 1)
+}
 
 const lcIdx = lc.map(p => ({ ...p, set: normSet(p.title), key: normStr(p.title) }))
 const byKey = new Map()
@@ -209,7 +216,7 @@ const ALIASES = {
   "unique paths iii": "unique-paths-iii",
   "rectangle area": "rectangle-area",
   "rectangle area ii": "rectangle-area-ii",
-  "convex polygon": "erect-the-fence",
+  "convex polygon": "convex-polygon",
   "bulb switcher": "bulb-switcher", "bulb switcher ii": "bulb-switcher-ii", "bulb switcher iii": "bulb-switcher-iii",
   "nim game": "nim-game",
   "repeated dna sequences": "repeated-dna-sequences",
@@ -395,6 +402,10 @@ function matchOne(title) {
   // exact normalized match
   const exact = byKey.get(norm)
   if (exact && exact.length === 1) return { p: exact[0], how: "exact" }
+  if (exact && exact.length > 1) {   // same words in a different order: prefer the same word order
+    const ranked = [...exact].sort((a, b) => orderSim(title, b.title) - orderSim(title, a.title))
+    if (orderSim(title, ranked[0].title) > orderSim(title, ranked[1].title)) return { p: ranked[0], how: "exact" }
+  }
   // fuzzy via inverted index candidates
   const E = normSet(title)
   const cand = new Set()
@@ -405,7 +416,7 @@ function matchOne(title) {
     for (const t of E) if (p.set.has(t)) inter++
     const uni = E.size + p.set.size - inter
     const score = uni ? inter / uni : 0
-    if (score > bestScore) { second = bestScore; bestScore = score; best = p }
+    if (score > bestScore || (score === bestScore && best && orderSim(title, p.title) > orderSim(title, best.title))) { second = bestScore; bestScore = score; best = p }
     else if (score > second) second = score
   }
   if (best && bestScore >= 0.85) return { p: best, how: "fuzzy-high:" + bestScore.toFixed(2) }

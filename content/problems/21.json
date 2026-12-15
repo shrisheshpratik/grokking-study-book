@@ -103,7 +103,7 @@
   "name": "Word Ladder",
   "url": "https://www.educative.io/courses/grokking-coding-interview/word-ladder",
   "difficulty": "Hard",
-  "ask": "Given beginWord, endWord, and a dictionary wordList, return the minimum number of single-character mutations to transform beginWord into endWord, where each intermediate word must be in wordList. If impossible, return 0.",
+  "ask": "Given beginWord, endWord, and a dictionary wordList, return the number of words in the shortest transformation sequence from beginWord to endWord (one more than the number of single-character changes), where each intermediate word must be in wordList. If impossible, return 0.",
   "concepts": [
    "BFS shortest path",
    "Word graph",
@@ -111,6 +111,7 @@
    "Unweighted graph"
   ],
   "atlas": [
+   "H4",
    "H5"
   ],
   "hints": [
@@ -251,6 +252,7 @@
    "8 neighbors per state"
   ],
   "atlas": [
+   "H4",
    "H5"
   ],
   "hints": [

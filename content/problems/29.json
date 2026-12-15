@@ -157,7 +157,7 @@
   "name": "Non-overlapping Intervals",
   "url": "https://www.educative.io/courses/grokking-coding-interview/non-overlapping-intervals",
   "difficulty": "Medium",
-  "ask": "Given intervals (start, end], find the minimum number to remove so the rest do not overlap (touching endpoints do not count as overlap).",
+  "ask": "Given intervals [start, end], find the minimum number to remove so the rest do not overlap (touching endpoints do not count as overlap).",
   "concepts": [
    "interval scheduling",
    "greedy by end",
@@ -297,7 +297,7 @@
    "operand handling"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "In postfix form operators come after their operands; what data structure naturally pairs an operator with its most recent operands?",
@@ -678,7 +678,7 @@
    "direction handling"
   ],
   "atlas": [
-   "A10"
+   "A21"
   ],
   "hints": [
    "Collisions only happen when a right-moving asteroid is followed by a left-moving one; which side should you process to resolve them in order?",
@@ -716,7 +716,7 @@
    "right-to-left"
   ],
   "atlas": [
-   "J3"
+   "J9"
   ],
   "hints": [
    "Addition proceeds from the least significant bit; how do you handle different lengths and carry?",
@@ -735,7 +735,7 @@
    "carry propagation"
   ],
   "atlas": [
-   "J3"
+   "J9"
   ],
   "hints": [
    "Multiply digit by digit like on paper; where does each product digit land in the result?",
@@ -849,7 +849,7 @@
    "overflow clamping"
   ],
   "atlas": [
-   "E8"
+   "J9"
   ],
   "hints": [
    "Parsing proceeds in stages (whitespace, sign, digits, stop); what triggers each transition and when do you stop?",
